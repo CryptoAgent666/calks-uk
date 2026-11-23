@@ -1,5 +1,9 @@
 # CHANGELOG — Calks.uk
 
+## 2026-11-23 — NS&I rates and advisory fuel rates
+
+Monitor alert of 23 November, checked by hand. NS&I variable rates rose on 19 November 2026: Direct Saver 4.00%, Direct ISA 4.05%, Junior ISA 3.90%, Income Bonds 3.93% gross / 4.00% AER; Premium Bonds unchanged at 4.35%. The NS&I page, its Income Bonds example and the savings calculator default use the new rates. HMRC advisory fuel rates from 1 December 2026 (petrol 16/19/29p, diesel 16/18/25p). Ledger now 1,846 entries; 6 new guards.
+
 ## 2026-11-17 (round 21) — Estates, care, student loans and Moneyfacts
 
 Twenty-first `/calkcheck` pass (report: `AUDIT-2026-11-17.md`): 62 defects on 20 pages from round 3, 4 HIGH.

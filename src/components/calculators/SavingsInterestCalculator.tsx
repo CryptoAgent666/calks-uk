@@ -35,7 +35,7 @@ function calculate(principal: number, rate: number, compounding: string, years: 
 
 export default function SavingsInterestCalculator() {
   const [principal, setPrincipal] = useState('10000')
-  const [rate, setRate] = useState('3.75')
+  const [rate, setRate] = useState('4.00') // NS&I Direct Saver from 19 November 2026
   const [compound, setCompound] = useState('annual')
   const [years, setYears] = useState('3')
   const [taxBand, setTaxBand] = useState('basic')

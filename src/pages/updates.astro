@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getWebPageSchema, getBreadcrumbSchema } from '@/utils/seo'
 
 const schemas = [
-  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-11-17'),
+  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-11-23'),
   getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Updates', url: '/updates/' },
@@ -25,6 +25,26 @@ const schemas = [
 
     <div class="space-y-8">
       <!-- November 2026 — Budget 2026 rates applied by date on the mileage log and capital allowances calculators -->
+      <article class="relative pl-8 border-l-2 border-primary/20">
+        <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+        <div class="mb-2">
+          <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+            November 2026
+          </span>
+        </div>
+        <h2 class="text-lg font-semibold mb-2">NS&amp;I rates rise after the Bank Rate increase</h2>
+        <ul class="text-sm text-muted-foreground space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">NS&amp;I.</strong> From 19 November 2026 Direct Saver pays 4.00%, the Direct ISA 4.05%, the Junior ISA 3.90% and Income Bonds 3.93% gross (4.00% AER). Premium Bonds stay at 4.35%. The <a href="/calculator/ns-i-savings-calculator/" class="text-primary hover:underline">NS&amp;I savings</a> page and its worked example use the new rates.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Company car fuel.</strong> HMRC's advisory fuel rates from 1 December 2026 are on the <a href="/calculator/business-mileage-record-calculator/" class="text-primary hover:underline">mileage log</a> page: petrol 16p, 19p and 29p, diesel 16p, 18p and 25p a mile.</span>
+          </li>
+        </ul>
+      </article>
+
       <article class="relative pl-8 border-l-2 border-primary/20">
         <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
         <div class="mb-2">

@@ -19431,8 +19431,8 @@
       "official_value": "1 in 21,000",
       "confidence": "high",
       "freshness_note": "Shortened from 22,000 to 1 for the September 2026 draw. The ledger row said 22,000 while its own note quoted 1/21000 — the row contradicted itself.",
-      "verified_date": "2026-11-17",
-      "verify_method": "monitor alert 2026-11-17"
+      "verified_date": "2026-11-23",
+      "verify_method": "monitor alert 2026-11-23"
     },
     {
       "key": "premium_bonds_prize_fund_rate",
@@ -19460,8 +19460,8 @@
       "resolve_note": "variable/market value - applied current figure; refresh manually (not annual monitor)",
       "official_value": "4.35",
       "confidence": "high",
-      "verified_date": "2026-11-17",
-      "verify_method": "monitor alert 2026-11-17",
+      "verified_date": "2026-11-23",
+      "verify_method": "monitor alert 2026-11-23",
       "freshness_note": "Corrected 2026-08-29..31: NS&I raised the prize fund rate to 4.35% and shortened the odds to 21,000 to 1 for the SEPTEMBER 2026 draw (PR260818, 18 Aug 2026), up from 3.80% / 22,000 in July. Found by diffing duplicate ledger rows against each other and then against the live component — the technique calk-uz-2c described. Before the fix four surfaces disagreed: code 3.80%, ledger 4.0, a duplicate ledger row 4.15, and prose 4.00%."
     },
     {
@@ -32820,7 +32820,7 @@
     },
     {
       "key": "nsi_direct_saver_rate",
-      "value": "3.75",
+      "value": 4.0,
       "unit": "% AER",
       "law": "NS&I product terms (market)",
       "theme": "savings",
@@ -32833,13 +32833,13 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.nsandi.com/products",
+      "source_url": "https://www.nsandi.com/interest-rates",
       "status": "current",
       "change_frequency": "",
-      "note": "NS&I rates at 27 Sep 2026: Direct Saver 3.75% (from 18 Aug 2026), Direct ISA 3.80%, Junior ISA 3.70%, Income Bonds 3.69% gross / 3.75% AER, Guaranteed Growth Bonds 1-5 yr 4.81-4.85% AER, Green Savings Bonds Issue 9 (3-yr) 4.45%.",
-      "official_value": "3.75",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27-r5",
+      "note": "From 19 November 2026 (was 3.75% from 18 August 2026).",
+      "official_value": 4.0,
+      "verified_date": "2026-11-23",
+      "verify_method": "monitor alert 2026-11-23",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "NS&I variable rates change without notice: refresh each calkcheck cycle"
@@ -39573,9 +39573,9 @@
         "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/advisory-fuel-rates",
-      "status": "current",
+      "status": "superseded",
       "change_frequency": "",
-      "note": "",
+      "note": "Replaced by the 1 December 2026 rates.",
       "official_value": "petrol 14/17/27p; diesel 15/16/22p (1600cc or less, 1601-2000cc, over 2000cc)",
       "verified_date": "2026-11-03",
       "verify_method": "calkcheck 2026-11-03 r20",
@@ -39967,12 +39967,12 @@
       "source_url": "https://www.nsandi.com/interest-rates",
       "status": "current",
       "change_frequency": "",
-      "note": "Variable rates unchanged since 18 Aug 2026.",
+      "note": "Fixed rates unchanged at 23 November 2026; variable rates rose on 19 November 2026.",
       "official_value": "British Savings Bonds 4.99/5.07/5.10/5.17% AER (from 6 Oct 2026); Green Savings Bonds 4.73% (from 20 Oct 2026)",
       "confidence": "high",
       "changes_next_fy": "Check after each Bank Rate change.",
-      "verified_date": "2026-11-09",
-      "verify_method": "monitor alert 2026-11-09"
+      "verified_date": "2026-11-23",
+      "verify_method": "monitor alert 2026-11-23"
     },
     {
       "key": "free_childcare_min_earnings_lower_ages",
@@ -40341,14 +40341,60 @@
       "changes_next_fy": "Annual.",
       "verified_date": "2026-11-17",
       "verify_method": "calkcheck 2026-11-17 r21"
+    },
+    {
+      "key": "nsandi_variable_rates_19_nov_2026",
+      "value": "Direct Saver 4.00%; Direct ISA 4.05%; Junior ISA 3.90%; Income Bonds 3.93% gross / 4.00% AER",
+      "unit": "percent",
+      "law": "NS&I variable rates from 19 November 2026",
+      "theme": "savings",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/SavingsInterestCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nsandi.com/historical-interest-rates",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Premium Bonds 4.35% and 21,000 to 1 unchanged.",
+      "official_value": "Direct Saver 4.00%; Direct ISA 4.05%; Junior ISA 3.90%; Income Bonds 3.93% gross / 4.00% AER",
+      "confidence": "high",
+      "changes_next_fy": "Check after each Bank Rate change.",
+      "verified_date": "2026-11-23",
+      "verify_method": "monitor alert 2026-11-23"
+    },
+    {
+      "key": "advisory_fuel_rates_dec_2026",
+      "value": "petrol 16/19/29p; diesel 16/18/25p; LPG 11/13/20p; electric 7p home, 15p public",
+      "unit": "pence/mile",
+      "law": "HMRC advisory fuel rates from 1 December 2026",
+      "theme": "auto",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/advisory-fuel-rates",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Bands: petrol/LPG 1400cc, 1401-2000cc, over 2000cc; diesel 1600cc, 1601-2000cc, over 2000cc.",
+      "official_value": "petrol 16/19/29p; diesel 16/18/25p; LPG 11/13/20p; electric 7p home, 15p public",
+      "confidence": "high",
+      "changes_next_fy": "Quarterly; next 1 March 2027.",
+      "verified_date": "2026-11-23",
+      "verify_method": "monitor alert 2026-11-23"
     }
   ],
   "status_summary": {
-    "current": 1769,
+    "current": 1770,
     "retired": 24,
     "historical": 24,
     "superseded_by_component": 4,
-    "superseded": 15,
+    "superseded": 16,
     "uncertain": 8
   },
   "theme_counts": {
