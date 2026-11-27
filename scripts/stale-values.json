@@ -95,29 +95,50 @@
    "ctx": "tax credit|disab|WTC|working tax"
   },
   {
-   "was": "26.11",
-   "now": "26.32",
-   "what": "ofgem_price_cap_electricity_unit_rate (Jul-Sep 2026 cap; roll this entry every quarter)"
+   "was": "26.32",
+   "now": "32.69",
+   "what": "ofgem_price_cap_electricity_unit_rate (Oct-Dec 2026 cap; roll this entry every quarter)",
+   "ctx": "^(?!.*New Ofgem cap from 1 October to 31 December 2026).*(kWh|p/|useState|rate|ofgem|price cap|cap|\\|\\|)"
   },
   {
-   "was": "57.19",
-   "now": "54.83",
-   "what": "ofgem_price_cap_electricity_standing_charge (Jul-Sep 2026 cap)"
+   "was": "54.83",
+   "now": "54.77",
+   "what": "ofgem_price_cap_electricity_standing_charge (Oct-Dec 2026 cap)",
+   "ctx": "^(?!.*New Ofgem cap from 1 October to 31 December 2026).*(standing|a day|p/day|useState|STANDING|ofgem|price cap)"
   },
   {
-   "was": "7.33",
-   "now": "7.97",
-   "what": "ofgem_price_cap_gas_unit_rate (Jul-Sep 2026 cap)",
-   "ctx": "kWh|gas|GAS|p/|useState"
+   "was": "7.97",
+   "now": "10.96",
+   "what": "ofgem_price_cap_gas_unit_rate (Oct-Dec 2026 cap)",
+   "ctx": "^(?!.*New Ofgem cap from 1 October to 31 December 2026).*(kWh|gas|GAS|p/|useState)"
   },
   {
-   "was": "29.04",
-   "now": "29.68",
-   "what": "ofgem_price_cap_gas_standing_charge (Jul-Sep 2026 cap)"
+   "was": "29.68",
+   "now": "29.65",
+   "what": "ofgem_price_cap_gas_standing_charge (Oct-Dec 2026 cap)",
+   "ctx": "^(?!.*New Ofgem cap from 1 October to 31 December 2026).*(standing|a day|p/day|useState|STANDING|gas|ofgem)"
+  },
+  {
+   "was": "84.51",
+   "now": "84.42",
+   "what": "ofgem_price_cap_combined_standing_charge (Oct-Dec 2026 cap)",
+   "ctx": "standing|a day|combined"
+  },
+  {
+   "was": "1,723",
+   "now": "2,166",
+   "what": "ofgem_price_cap_typical_dd_bill (Oct-Dec 2026 cap)",
+   "ctx": "^(?!.*New Ofgem cap from 1 October to 31 December 2026).*(ofgem|cap|energy|typical|bill)"
+  },
+  {
+   "was": "avg: 144",
+   "now": "181 (Ofgem cap Jan-Mar 2027 £2,166.58 / 12)",
+   "what": "cost-of-living_energy_monthly_default",
+   "ctx": "energy"
   },
   {
    "was": "6.76",
-   "now": "7.97",
+   "now": "10.96",
    "what": "ofgem_price_cap_gas_unit_rate (Apr-Jun 2025 value left in prose)",
    "ctx": "kWh|gas"
   },
@@ -2256,7 +2277,7 @@
   },
   {
    "was": "30-40% below the peak",
-   "now": "£1,723 typical bill, roughly 60% below the £4,279 peak",
+   "now": "£2,166 typical bill from January 2027, roughly half the £4,279 peak",
    "what": "cost-of-living_energy_vs_peak",
    "ctx": "energy"
   },
@@ -3613,7 +3634,8 @@
   {
    "was": "£24.52",
    "now": "Band B after single person discount, current year",
-   "what": "ctr_example_after_spd (round 12)"
+   "what": "ctr_example_after_spd (round 12)",
+   "ctx": "council tax|\\bband [a-h]\\b|single person discount|\\bCTR\\b|council tax reduction"
   },
   {
    "was": "most common statutory approach",

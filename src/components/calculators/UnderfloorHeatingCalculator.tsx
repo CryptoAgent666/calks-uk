@@ -18,8 +18,8 @@ const SYSTEMS: Record<SystemType, { name: string; electric: boolean; rates: Reco
 // Heat-demand method: the same heat is delivered whatever the system
 const HEAT_W_PER_SQM = 100
 const HEATING_DAYS = 180
-const ELECTRICITY_P_PER_KWH = 26.32 // Ofgem price cap, 1 October to 31 December 2026
-const GAS_P_PER_KWH = 7.97 // Ofgem price cap, 1 October to 31 December 2026
+const ELECTRICITY_P_PER_KWH = 32.69 // Ofgem price cap, 1 January to 31 March 2027
+const GAS_P_PER_KWH = 10.96 // Ofgem price cap, 1 January to 31 March 2027
 const BOILER_EFFICIENCY = 0.9
 
 function calculate(type: SystemType, area: number, hoursPerDay: number, project: ProjectType) {
@@ -73,7 +73,7 @@ export default function UnderfloorHeatingCalculator() {
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             <p>{result.info.description}</p>
-            <p>Running cost assumes {HEAT_W_PER_SQM} W/m² of heat for the hours you enter on {HEATING_DAYS} days a year ({Math.round(result.heatKwh).toLocaleString('en-GB')} kWh), at the October to December 2026 price cap: {ELECTRICITY_P_PER_KWH}p/kWh electricity, or {GAS_P_PER_KWH}p/kWh gas through a {BOILER_EFFICIENCY * 100}% efficient boiler. Standing charges are left out. Your home's heat loss may differ.</p>
+            <p>Running cost assumes {HEAT_W_PER_SQM} W/m² of heat for the hours you enter on {HEATING_DAYS} days a year ({Math.round(result.heatKwh).toLocaleString('en-GB')} kWh), at the January to March 2027 price cap: {ELECTRICITY_P_PER_KWH}p/kWh electricity, or {GAS_P_PER_KWH}p/kWh gas through a {BOILER_EFFICIENCY * 100}% efficient boiler. Standing charges are left out. Your home's heat loss may differ.</p>
             <p>Install rates are Checkatrade's (June 2026) and leave out floor finishes, screed or levelling, and insulation boards.</p>
           </div>
         </div>

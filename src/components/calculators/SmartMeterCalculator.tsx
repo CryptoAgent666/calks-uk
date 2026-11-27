@@ -32,8 +32,8 @@ function calculate(appliances: { watts: number; hours: number }[], elecRate: num
 
 export default function SmartMeterCalculator() {
   const [items, setItems] = useState(APPLIANCES.map(a => ({ ...a })))
-  const [rate, setRate] = useState('26.32')
-  const [standing, setStanding] = useState('54.83')
+  const [rate, setRate] = useState('32.69')
+  const [standing, setStanding] = useState('54.77')
 
   const r = parseFloat(rate) || 0
   const sc = parseFloat(standing) || 0
@@ -47,7 +47,7 @@ export default function SmartMeterCalculator() {
         <div><label className="block text-sm font-medium mb-2">Electricity Rate (p/kWh)</label><input type="number" min="0" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className="w-48 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Electricity Rate (p/kWh)" /></div>
         <div><label className="block text-sm font-medium mb-2">Standing Charge (p/day)</label><input type="number" min="0" step="0.1" value={standing} onChange={(e) => setStanding(e.target.value)} className="w-48 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Standing Charge (p/day)" /></div>
       </div>
-      <p className="text-xs text-muted-foreground">Rates start at the Ofgem cap average for Direct Debit, October to December 2026. Appliance rows show usage only.</p>
+      <p className="text-xs text-muted-foreground">Rates start at the Ofgem cap average for Direct Debit, January to March 2027. Appliance rows show usage only.</p>
 
       <div className="space-y-2">
         {items.map((item, i) => (

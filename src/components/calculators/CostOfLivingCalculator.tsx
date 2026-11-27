@@ -6,7 +6,7 @@ import { formatCurrency, ukIncomeTax } from '@/utils'
 const AVERAGES: Record<string, { label: string; avg: number }> = {
   rent: { label: 'Rent / Mortgage', avg: 1406 }, // ONS average UK private rent, September 2026
   council_tax: { label: 'Council Tax', avg: 199 }, // England average Band D 2026/27 £2,392 / 12
-  energy: { label: 'Energy (gas + electric)', avg: 144 }, // Ofgem cap 1 Oct to 31 Dec 2026, £1,723 / 12
+  energy: { label: 'Energy (gas + electric)', avg: 181 }, // Ofgem cap 1 Jan to 31 Mar 2027, £2,166.58 / 12
   water: { label: 'Water', avg: 53 }, // Water UK 2026/27 average bill £639 / 12
   broadband: { label: 'Broadband + Phone', avg: 45 },
   food: { label: 'Food & Groceries', avg: 350 },
@@ -59,7 +59,7 @@ export default function CostOfLivingCalculator() {
           </div>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground">Prefilled for a whole household, so overwrite them with your own bills. Rent: ONS UK average, September 2026 (£1,406). Council Tax: England average Band D, 2026/27 (£2,392 a year). Energy: Ofgem cap, October to December 2026 (£1,723 a year). Water: Water UK average, 2026/27 (£639 a year). The other lines are illustrative round figures.</p>
+      <p className="text-xs text-muted-foreground">Prefilled for a whole household, so overwrite them with your own bills. Rent: ONS UK average, September 2026 (£1,406). Council Tax: England average Band D, 2026/27 (£2,392 a year). Energy: Ofgem cap, January to March 2027 (£2,166 a year). Water: Water UK average, 2026/27 (£639 a year). The other lines are illustrative round figures.</p>
 
       <div className="space-y-4 animate-fade-in-up">
         <div className={`rounded-2xl p-6 text-center ${surplus >= 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>

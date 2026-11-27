@@ -7,7 +7,7 @@ type OldEfficiency = 'old' | 'medium' | 'good'
 const INSTALL_COSTS: Record<BoilerType, number> = { combi: 2800, system: 3500, regular: 3200 }
 const EFFICIENCY: Record<OldEfficiency, number> = { old: 65, medium: 78, good: 85 }
 const NEW_EFFICIENCY = 94
-// Gas standing charge at the Ofgem cap from 1 Oct 2026: 29.68p a day x 365 = £108.33 (incl. 5% VAT).
+// Gas standing charge at the Ofgem cap from 1 Jan 2027: 29.65p a day x 365 = £108.22 (incl. 5% VAT).
 // It is paid whatever the boiler, so the efficiency saving applies only to the unit-rate part.
 const DEFAULT_STANDING_CHARGE = 108
 
@@ -56,7 +56,7 @@ export default function BoilerReplacementCalculator() {
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>Old boiler: ~{result.oldEffPct}% efficient. New A-rated: ~{result.newEff}%. The new boiler burns ~{result.savingPct.toFixed(0)}% less gas for the same heat.</p>
-          <p className="mt-1">The saving applies to the {formatCurrency(result.unitCost)} spent on gas units, not the standing charge, which you pay whatever the boiler. New annual bill: about {formatCurrency(result.newBill)}. Default standing charge: 29.68p a day at the Ofgem cap from 1 October 2026.</p>
+          <p className="mt-1">The saving applies to the {formatCurrency(result.unitCost)} spent on gas units, not the standing charge, which you pay whatever the boiler. New annual bill: about {formatCurrency(result.newBill)}. Default standing charge: 29.65p a day at the Ofgem cap from 1 January 2027.</p>
         </div>
       </div>
     </div>

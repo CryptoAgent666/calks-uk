@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
-const GAS_RATE = 7.97 // p/kWh Ofgem price cap 1 Oct–31 Dec 2026, incl. 5% VAT
-const GAS_STANDING = 29.68 // p/day
+const GAS_RATE = 10.96 // p/kWh Ofgem price cap 1 Jan–31 Mar 2027, incl. 5% VAT
+const GAS_STANDING = 29.65 // p/day
 
 function calculate(kwhPerYear: number, rate: number, standing: number) {
   const unitCost = kwhPerYear * (rate / 100)
