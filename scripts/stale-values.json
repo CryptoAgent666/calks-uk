@@ -5495,6 +5495,155 @@
    "was": "At NS&I rates on 23 November 2026",
    "now": "December date",
    "what": "NS&I rate date (1 December 2026)"
+  },
+  {
+   "was": "£500.5 million",
+   "now": "December prize fund",
+   "what": "Premium Bonds fund (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "138.1 billion bonds",
+   "now": "December bond count",
+   "what": "Premium Bonds count (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "96 prizes of £100,000",
+   "now": "December counts",
+   "what": "Premium Bonds counts (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "192 of £50,000",
+   "now": "December counts",
+   "what": "Premium Bonds counts (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "385 of £25,000",
+   "now": "December counts",
+   "what": "Premium Bonds counts (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "2.38 million of each",
+   "now": "December counts",
+   "what": "Premium Bonds counts (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "November 2026 draw",
+   "now": "December draw",
+   "what": "Premium Bonds allocation (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "£550,037",
+   "now": "September HPI",
+   "what": "uk_hpi London (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "£221,445",
+   "now": "September HPI",
+   "what": "uk_hpi North West (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "£166,943",
+   "now": "September HPI",
+   "what": "uk_hpi North East (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "£1,232,640",
+   "now": "September HPI",
+   "what": "uk_hpi Kensington and Chelsea (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "House Price Index average prices for July 2026",
+   "now": "September HPI",
+   "what": "uk_hpi month label (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "average UK price at £273,000 in July 2026",
+   "now": "September HPI",
+   "what": "uk_hpi month label (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "£1.23 million in Kensington",
+   "now": "September HPI",
+   "what": "uk_hpi local averages (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "July 2026 UK House Price Index",
+   "now": "September HPI",
+   "what": "uk_hpi month label FAQ (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "£1.73 a litre",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "£1.73/litre",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "£1.73/L",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "£1.73,",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 1 December 2026)",
+   "ctx": "litre|petrol"
+  },
+  {
+   "was": "£1.99",
+   "now": "dated DESNZ price",
+   "what": "pump price diesel (monitor alert 1 December 2026)",
+   "ctx": "diesel"
+  },
+  {
+   "was": "172.78p",
+   "now": "week of twenty-third November",
+   "what": "pump price petrol (monitor alert 1 December 2026)",
+   "ctx": "litre|w/c|ULSP"
+  },
+  {
+   "was": "198.58p",
+   "now": "week of twenty-third November",
+   "what": "pump price diesel (monitor alert 1 December 2026)",
+   "ctx": "litre|w/c|ULSD"
+  },
+  {
+   "was": "week commencing 2 November 2026",
+   "now": "latest DESNZ week",
+   "what": "pump price week label (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "useState('173')",
+   "now": "current pump price default",
+   "what": "pump price petrol default (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "PETROL_P = 173",
+   "now": "dated DESNZ default",
+   "what": "petrol default (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "DIESEL_P = 199",
+   "now": "dated DESNZ default",
+   "what": "diesel default (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "81.75p",
+   "now": "recomputed tax share",
+   "what": "fuel tax share (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "91.03p",
+   "now": "recomputed remainder",
+   "what": "fuel tax share (monitor alert 1 December 2026)"
+  },
+  {
+   "was": "costs £2,360 in fuel",
+   "now": "EV savings petrol side at current price",
+   "what": "EV savings example (monitor alert 1 December 2026)"
   }
  ]
 }

@@ -1,5 +1,9 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-01 — Pump prices, Premium Bonds December draw, September house prices
+
+Monitor alert of 1 December (18 sources), checked by hand. Pump prices moved to the DESNZ week of 23 November (161.96p petrol / 193.29p diesel, from 172.78p / 198.58p) with derived sums recomputed. Premium Bonds use the December 2026 draw (6,613,509 prizes, £503,453,350; rate 4.35% and odds 21,000 to 1 unchanged). Price per square foot uses the September 2026 UK House Price Index (UK £273,000 unchanged; London, North West, North East and local averages updated). The Ofgem change is the 1 January 2027 cap, already prepared on branch `rates/ofgem-2027-01` and not in force yet. NS&I fixed and Direct Saver rates were applied earlier today. Boiler Upgrade Scheme, Warm Homes grant, flat-rate expenses, continuous residence and eight legislation.gov.uk pages: no change to the figures the site uses.
+
 ## 2026-12-01 — NS&I fixed-term bonds taxed at maturity; planned savings tax rates
 
 Reader report, checked at source. NS&I: Guaranteed Growth Bonds and Green Savings Bonds count all their interest in the tax year the bond matures; the NS&I savings calculator gains an "All at maturity" tax option (the year-by-year method understated tax, e.g. £35 instead of about £277 on £20,000 for 2 years at 5.25%). Fixed rates from 26 November 2026: British Savings Bonds 5.21/5.25/5.27/5.35% AER, Green Savings Bonds Issue 11 5.15%. The 24/44/49% savings and property income rates from April 2027 are now described as planned (Finance Bill 2026-27, still before Parliament) on every page and widget that states them.

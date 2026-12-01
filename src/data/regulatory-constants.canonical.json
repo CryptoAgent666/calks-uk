@@ -1623,8 +1623,8 @@
       "status": "current",
       "change_frequency": "",
       "note": "BUS: £7,500 ASHP/GSHP, £2,500 air-to-air, £5,000 biomass; +£1,500 off-gas uplift to Mar 2027; England and Wales; no insulation or EPC condition since 2024 (boiler-replacement, gas-cost and insulation prose said otherwise until 2026-09-27).",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27-r5"
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01"
     },
     {
       "key": "bps_phase_out_year",
@@ -11832,8 +11832,8 @@
       "official_value": "marriage value (still payable)",
       "confidence": "medium",
       "freshness_note": "Re-verified 2026-10-13: LAFRA 2024 s.37 (new price method) and Sch 4 para 17 ('no marriage or hope value') are both still 'Prospective' on legislation.gov.uk, so marriage value is still payable at 80 years or less. (Earlier notes citing s.8 were wrong: s.8 is about permitted leases of houses.)",
-      "verified_date": "2026-10-30",
-      "verify_method": "tier2-tail",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "verify_note": "legislation.gov.uk 30 Oct 2026: LAFRA 2024 s.37 still prospective, so marriage value stays payable at 50%. Unchanged."
     },
     {
@@ -11855,8 +11855,8 @@
       "official_value": "50%",
       "confidence": "medium",
       "freshness_note": "Re-verified 2026-10-13: the 1993 Act Sch 13 50% share is still in force; LAFRA 2024 s.37 / Sch 4 para 17 are uncommenced ('Prospective').",
-      "verified_date": "2026-10-30",
-      "verify_method": "tier2-tail",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "verify_note": "legislation.gov.uk 30 Oct 2026: LAFRA 2024 s.37 still prospective, so marriage value stays payable at 50%. Unchanged."
     },
     {
@@ -19431,8 +19431,8 @@
       "official_value": "1 in 21,000",
       "confidence": "high",
       "freshness_note": "Shortened from 22,000 to 1 for the September 2026 draw. The ledger row said 22,000 while its own note quoted 1/21000 — the row contradicted itself.",
-      "verified_date": "2026-11-23",
-      "verify_method": "monitor alert 2026-11-23"
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01"
     },
     {
       "key": "premium_bonds_prize_fund_rate",
@@ -19460,8 +19460,8 @@
       "resolve_note": "variable/market value - applied current figure; refresh manually (not annual monitor)",
       "official_value": "4.35",
       "confidence": "high",
-      "verified_date": "2026-11-23",
-      "verify_method": "monitor alert 2026-11-23",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "freshness_note": "Corrected 2026-08-29..31: NS&I raised the prize fund rate to 4.35% and shortened the odds to 21,000 to 1 for the SEPTEMBER 2026 draw (PR260818, 18 Aug 2026), up from 3.80% / 22,000 in July. Found by diffing duplicate ledger rows against each other and then against the live component — the technique calk-uz-2c described. Before the fix four surfaces disagreed: code 3.80%, ledger 4.0, a duplicate ledger row 4.15, and prose 4.00%."
     },
     {
@@ -31490,8 +31490,8 @@
       "official_value": "36000",
       "confidence": "high",
       "freshness_note": "Added by calkcheck round 2 (2026-09-26) after a stale or missing value was found; verified at the source URL.",
-      "verified_date": "2026-09-26",
-      "verify_method": "calkcheck-2026-09-26-r2"
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01"
     },
     {
       "key": "iht_unused_pensions_in_estate_from",
@@ -32691,7 +32691,7 @@
     },
     {
       "key": "pump_price_petrol_ppl",
-      "value": 172.78,
+      "value": 161.96,
       "unit": "pence/litre",
       "law": "DESNZ weekly road fuel prices (market)",
       "theme": "transport",
@@ -32712,18 +32712,18 @@
       "source_url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
       "status": "current",
       "change_frequency": "",
-      "note": "DESNZ week commencing 2 November 2026; defaults round to 173p.",
-      "official_value": 172.78,
-      "verified_date": "2026-11-09",
-      "verify_method": "monitor alert 2026-11-09",
+      "note": "DESNZ week commencing 23 November 2026; defaults round to 162p.",
+      "official_value": 161.96,
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Market figure: refresh defaults and dated prose each calkcheck cycle (DESNZ CSV weekly)",
-      "verify_note": "DESNZ CSV 30 Oct 2026: 174.57p w/c 19 Oct, 174.07p w/c 26 Oct. Within about 1p of the dated 175.28p (w/c 12 Oct) and the 175p default, so no site change. Refresh in the next calkcheck cycle."
+      "verify_note": "DESNZ CSV 24 Nov 2026: 172.78p w/c 2 Nov, 170.71p w/c 9 Nov, 167.07p w/c 16 Nov, 161.96p w/c 23 Nov (end of August 161.61p). Rolled site-wide with derived sums."
     },
     {
       "key": "pump_price_diesel_ppl",
-      "value": 198.58,
+      "value": 193.29,
       "unit": "pence/litre",
       "law": "DESNZ weekly road fuel prices (market)",
       "theme": "transport",
@@ -32740,10 +32740,10 @@
       "source_url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
       "status": "current",
       "change_frequency": "",
-      "note": "DESNZ week commencing 2 November 2026; defaults round to 199p.",
-      "official_value": 198.58,
-      "verified_date": "2026-11-09",
-      "verify_method": "monitor alert 2026-11-09",
+      "note": "DESNZ week commencing 23 November 2026; defaults round to 193p.",
+      "official_value": 193.29,
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Market figure: refresh each calkcheck cycle",
@@ -32838,8 +32838,8 @@
       "change_frequency": "",
       "note": "From 19 November 2026 (was 3.75% from 18 August 2026).",
       "official_value": 4.0,
-      "verified_date": "2026-11-23",
-      "verify_method": "monitor alert 2026-11-23",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "NS&I variable rates change without notice: refresh each calkcheck cycle"
@@ -33278,8 +33278,8 @@
       "change_frequency": "",
       "note": "Periodical allowance to adjust to loss of support after divorce limited to 3 years in Scotland.",
       "official_value": "3",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r6",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high"
     },
     {
@@ -33903,8 +33903,8 @@
       "change_frequency": "",
       "note": "SBRR kept for 36 months after taking on a second property on or after 27 Nov 2025 (12 months before).",
       "official_value": "36",
-      "verified_date": "2026-09-28",
-      "verify_method": "site-improvement-2026-09-28",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high"
     },
     {
@@ -34484,8 +34484,8 @@
       "change_frequency": "",
       "note": "Replaced the Consumer Protection from Unfair Trading Regulations 2008 (revoked 6 Apr 2025). Discount and late-payment pages cited the 2008 Regulations until 2026-09-28.",
       "official_value": "6 April 2025",
-      "verified_date": "2026-10-30",
-      "verify_method": "calkcheck-2026-09-28-r8",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high",
       "verify_note": "legislation.gov.uk 30 Oct 2026: Part 4 Ch 1 versions 24/05/2024 and 06/04/2025; commencement 6 Apr 2025 unchanged. Hash change is the page banner."
     },
@@ -36270,7 +36270,7 @@
     {
       "key": "paye_flat_rate_expenses_max",
       "status": "current",
-      "verified_date": "2026-10-30",
+      "verified_date": "2026-12-01",
       "confidence": "high",
       "value": 185,
       "unit": "GBP/year",
@@ -36288,7 +36288,8 @@
       ],
       "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim32712",
       "note": "Most trades £60–£140",
-      "verify_note": "EIM32712 30 Oct 2026 (updated 21 Oct 2026): ambulance staff on active service still £185, the highest listed. Unchanged."
+      "verify_note": "EIM32712 30 Oct 2026 (updated 21 Oct 2026): ambulance staff on active service still £185, the highest listed. Unchanged.",
+      "verify_method": "monitor alert 2026-12-01"
     },
     {
       "key": "self_assessment_simplified_expenses_wfh_monthly",
@@ -37093,13 +37094,38 @@
         "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-july-2026",
-      "status": "current",
+      "status": "superseded",
       "change_frequency": "monthly",
-      "note": "UK average £273,000 July 2026 (England £293,479, London £550,037, NW £221,445, NE £166,943). House-price-per-sq-ft benchmarks = HPI / ~96 m² (1,033 sq ft, English Housing Survey average). August data due 21 Oct 2026.",
+      "note": "UK average £273,000 July 2026 (England £293,479, London £550,037, NW £221,445, NE £166,943). House-price-per-sq-ft benchmarks = HPI / ~96 m² (1,033 sq ft, English Housing Survey average). August data due 21 Oct 2026. Replaced by the September 2026 release (18 Nov 2026).",
       "official_value": "273000",
       "confidence": "high",
       "verified_date": "2026-10-19",
       "verify_method": "calkcheck-2026-10-19-r12"
+    },
+    {
+      "key": "uk_hpi_average_price_sept_2026",
+      "value": "273000",
+      "unit": "GBP",
+      "law": "UK House Price Index (official statistic)",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HousePriceSqFtCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-september-2026",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "UK average £273,000 September 2026, +1.2% a year (England £292,998, London £545,579, NW £220,477, NE £166,649; Kensington and Chelsea £1,170,938, Blackpool £137,330, Bristol £350,229, Manchester £254,604, Newcastle upon Tyne £211,451, Liverpool £189,281, Sunderland £150,440). House-price-per-sq-ft benchmarks = HPI / ~96 m² (1,033 sq ft, English Housing Survey average); rounded constants 265/530/215/160 unchanged. October data due 16 Dec 2026.",
+      "official_value": "273000",
+      "confidence": "high",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
+      "next_change_date": "2026-12-16"
     },
     {
       "key": "ons_sickness_absence_days_2025",
@@ -37144,8 +37170,8 @@
       "note": "Annual leave by days worked a week: >6 = 38; >5-6 = 35; >4-5 = 31 (6.2 weeks); >3-4 = 25; >2-3 = 20; >1-2 = 13; 1 or less = 7.5. AWO 2025 continues for 2026 with NMW/NLW uplifts.",
       "official_value": "31",
       "confidence": "high",
-      "verified_date": "2026-10-20",
-      "verify_method": "calkcheck-2026-10-20-r13"
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01"
     },
     {
       "key": "scotland_agricultural_annual_leave_table",
@@ -37940,8 +37966,8 @@
       "change_frequency": "",
       "note": "Cyclists, motorcyclists and pedestrians stay on the Judicial College Guidelines.",
       "official_value": "soft-tissue neck, back or shoulder; users of a motor vehicle other than a motorcycle; England and Wales",
-      "verified_date": "2026-11-01",
-      "verify_method": "calkcheck 2026-11-01 r15",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -38501,8 +38527,8 @@
       "change_frequency": "",
       "note": "",
       "official_value": "5 m² permeable rule between principal elevation and highway; no 50% limit",
-      "verified_date": "2026-11-01",
-      "verify_method": "calkcheck 2026-11-01 r17",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -38617,8 +38643,8 @@
       "change_frequency": "",
       "note": "From 1 October 2021.",
       "official_value": "18",
-      "verified_date": "2026-11-01",
-      "verify_method": "calkcheck 2026-11-01 r18",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -39508,8 +39534,8 @@
       "change_frequency": "",
       "note": "",
       "official_value": "count back from up to 28 days after application, CR routes only",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r20",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -39786,8 +39812,8 @@
       "change_frequency": "",
       "note": "Off-gas oil or LPG homes, England and Wales, until March 2027.",
       "official_value": 1500,
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r20",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01",
       "confidence": "high",
       "changes_next_fy": "Ends March 2027."
     },
@@ -39943,14 +39969,38 @@
         "src/data/faqs.ts"
       ],
       "source_url": "https://www.nsandi.com/get-to-know-us/monthly-prize-allocation",
-      "status": "current",
+      "status": "superseded",
       "change_frequency": "",
-      "note": "6,575,175 prizes; prize fund rate 4.35%, odds 21,000 to 1 unchanged.",
+      "note": "6,575,175 prizes; prize fund rate 4.35%, odds 21,000 to 1 unchanged. Replaced by the December 2026 draw.",
       "official_value": 500535100,
       "confidence": "high",
       "changes_next_fy": "Monthly.",
       "verified_date": "2026-11-09",
       "verify_method": "monitor alert 2026-11-09"
+    },
+    {
+      "key": "premium_bonds_prize_allocation_dec_2026",
+      "value": 503453350,
+      "unit": "GBP",
+      "law": "NS&I monthly prize allocation, December 2026 draw",
+      "theme": "savings",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/data/premium-bonds.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nsandi.com/get-to-know-us/monthly-prize-allocation",
+      "status": "current",
+      "change_frequency": "",
+      "note": "6,613,509 prizes (2 x £1m, 97 x £100k, 193 x £50k, 386 x £25k, 968 x £10k, 1,933 x £5k, 20,138 x £1k, 60,414 x £500, 2,395,289 each of £100 and £50, 1,738,800 x £25); prize fund rate 4.35%, odds 21,000 to 1 unchanged. NS&I estimate for January 2027: 6,597,766 prizes worth £502,254,675.",
+      "official_value": 503453350,
+      "confidence": "high",
+      "changes_next_fy": "Monthly.",
+      "verified_date": "2026-12-01",
+      "verify_method": "monitor alert 2026-12-01"
     },
     {
       "key": "nsandi_fixed_bond_rates_oct_2026",
