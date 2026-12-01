@@ -426,7 +426,7 @@ export default function Budget2026Calculator() {
 
         {/* Savings and rental income */}
         <div className="rounded-xl border border-border p-4 text-sm space-y-3">
-          <h4 className="font-semibold">Tax on savings and rental income: 24%, 44% and 49% from 6 April 2027</h4>
+          <h4 className="font-semibold">Tax on savings and rental income: 24%, 44% and 49% planned from 6 April 2027</h4>
           {inputs.rent + inputs.interest > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -434,7 +434,7 @@ export default function Budget2026Calculator() {
                   <tr className="border-b border-border">
                     <th className="text-left py-2 font-medium text-muted-foreground">Tax on</th>
                     <th className="text-right py-2 font-medium text-muted-foreground">2026/27</th>
-                    <th className="text-right py-2 font-medium text-muted-foreground">2027/28</th>
+                    <th className="text-right py-2 font-medium text-muted-foreground">2027/28 (planned)</th>
                     <th className="text-right py-2 font-medium text-muted-foreground">Change</th>
                   </tr>
                 </thead>
@@ -468,7 +468,7 @@ export default function Budget2026Calculator() {
             <p className="text-muted-foreground">Enter any rental profit or savings interest above to compare the tax on it this year and next. The rates in 2026/27 are 20%, 40% and 45%.</p>
           )}
           <p className="text-muted-foreground">
-            These rates replace the 22%, 42% and 47% in Finance Act 2026. The savings rates apply across the UK; the property rates apply in England, Wales and Northern Ireland. Your Personal Savings Allowance here is {formatCurrency(r.psa)} and the £5,000 starting rate limit is unchanged. Rent is taken before any mortgage interest credit, which the <a href="/calculator/landlord-tax-calculator/" className="text-primary underline">landlord tax calculator</a> handles.
+            Finance Bill 2026-27, still before Parliament, would bring in these rates in place of the 22%, 42% and 47% set by Finance Act 2026. The savings rates apply across the UK; the property rates apply in England, Wales and Northern Ireland. Your Personal Savings Allowance here is {formatCurrency(r.psa)} and the £5,000 starting rate limit is unchanged. Rent is taken before any mortgage interest credit, which the <a href="/calculator/landlord-tax-calculator/" className="text-primary underline">landlord tax calculator</a> handles.
           </p>
           <SourceLine id="savings-rates" />
         </div>
@@ -492,9 +492,9 @@ export default function Budget2026Calculator() {
           {inputs.cashSavings <= 0 ? (
             <p className="text-muted-foreground">Enter how much cash you save each year to check it against the limit.</p>
           ) : r.cashExcessOverall > 0 ? (
-            <p className="font-medium">{formatCurrency(CASH_ISA_LIMIT)} of your {formatCurrency(inputs.cashSavings)} can go into a cash ISA. The other {formatCurrency(r.cashExcessOverall)} is above the overall allowance and sits outside an ISA, where interest above your {formatCurrency(r.psa)} Personal Savings Allowance is taxed at {(r.savingsRate2027 * 100).toFixed(0)}% from 6 April 2027.</p>
+            <p className="font-medium">{formatCurrency(CASH_ISA_LIMIT)} of your {formatCurrency(inputs.cashSavings)} can go into a cash ISA. The other {formatCurrency(r.cashExcessOverall)} is above the overall allowance and sits outside an ISA, where interest above your {formatCurrency(r.psa)} Personal Savings Allowance is taxed at a planned {(r.savingsRate2027 * 100).toFixed(0)}% from 6 April 2027.</p>
           ) : (
-            <p className="font-medium">All of your {formatCurrency(inputs.cashSavings)} a year fits inside a cash ISA, so none of it needs to sit where interest above your {formatCurrency(r.psa)} Personal Savings Allowance is taxed at {(r.savingsRate2027 * 100).toFixed(0)}% from 6 April 2027.</p>
+            <p className="font-medium">All of your {formatCurrency(inputs.cashSavings)} a year fits inside a cash ISA, so none of it needs to sit where interest above your {formatCurrency(r.psa)} Personal Savings Allowance is taxed at a planned {(r.savingsRate2027 * 100).toFixed(0)}% from 6 April 2027.</p>
           )}
           <SourceLine id="cash-isa" />
         </div>

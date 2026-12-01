@@ -50,7 +50,7 @@ export default function RealReturnCalculator() {
           </div>
         )}
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>Leave tax at 0% for an ISA or interest inside your Personal Savings Allowance (£1,000 basic rate, £500 higher rate, nil additional rate). Above that, tax on savings interest is 20%, 40% or 45% in 2026/27, rising to 24%, 44% or 49% from April 2027. The rate is applied to each year's return, which suits interest better than gains taxed on sale.</p>
+          <p>Leave tax at 0% for an ISA or interest inside your Personal Savings Allowance (£1,000 basic rate, £500 higher rate, nil additional rate). Above that, tax on savings interest is 20%, 40% or 45% in 2026/27, with 24%, 44% or 49% planned from April 2027 (not yet law). The rate is applied to each year's return, which suits interest better than gains taxed on sale.</p>
         </div>
       </div>
     </div>

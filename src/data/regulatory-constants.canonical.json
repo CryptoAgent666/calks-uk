@@ -31562,11 +31562,11 @@
       "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
       "status": "current",
       "change_frequency": "",
-      "note": "Budget 2026 raised these from the 22/42/47 in FA 2026 s.5; Finance Bill 2026-27. UK-wide, from 6 April 2027.",
+      "note": "Budget 2026 raised these from the 22/42/47 in FA 2026 s.5; Finance Bill 2026-27. UK-wide, from 6 April 2027. Planned: Finance Bill 2026-27 still before Parliament at 1 December 2026 (bills.parliament.uk/bills/4316).",
       "official_value": "24",
       "confidence": "high",
       "freshness_note": "Added 2026-09-26 (browser-qa batch): verified against the primary source.",
-      "verified_date": "2026-10-31",
+      "verified_date": "2026-12-01",
       "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31",
       "changes_next_fy": "Apply 6 April 2027 (IsaCalculator, SavingsInterestCalculator, Budget2026Calculator already carry the 2027/28 rate)."
     },
@@ -31589,11 +31589,11 @@
       "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
       "status": "current",
       "change_frequency": "",
-      "note": "Budget 2026 raised these from the 22/42/47 in FA 2026 s.5; Finance Bill 2026-27. UK-wide, from 6 April 2027.",
+      "note": "Budget 2026 raised these from the 22/42/47 in FA 2026 s.5; Finance Bill 2026-27. UK-wide, from 6 April 2027. Planned: Finance Bill 2026-27 still before Parliament at 1 December 2026 (bills.parliament.uk/bills/4316).",
       "official_value": "44",
       "confidence": "high",
       "freshness_note": "Added 2026-09-26 (browser-qa batch): verified against the primary source.",
-      "verified_date": "2026-10-31",
+      "verified_date": "2026-12-01",
       "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31",
       "changes_next_fy": "Apply 6 April 2027 (IsaCalculator, SavingsInterestCalculator, Budget2026Calculator already carry the 2027/28 rate)."
     },
@@ -31616,11 +31616,11 @@
       "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
       "status": "current",
       "change_frequency": "",
-      "note": "Budget 2026 raised these from the 22/42/47 in FA 2026 s.5; Finance Bill 2026-27. UK-wide, from 6 April 2027.",
+      "note": "Budget 2026 raised these from the 22/42/47 in FA 2026 s.5; Finance Bill 2026-27. UK-wide, from 6 April 2027. Planned: Finance Bill 2026-27 still before Parliament at 1 December 2026 (bills.parliament.uk/bills/4316).",
       "official_value": "49",
       "confidence": "high",
       "freshness_note": "Added 2026-09-26 (browser-qa batch): verified against the primary source.",
-      "verified_date": "2026-10-31",
+      "verified_date": "2026-12-01",
       "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31",
       "changes_next_fy": "Apply 6 April 2027 (IsaCalculator, SavingsInterestCalculator, Budget2026Calculator already carry the 2027/28 rate)."
     },
@@ -34532,10 +34532,10 @@
       "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
       "status": "current",
       "change_frequency": "",
-      "note": "Budget 2026 replaced 22/42/47 (FA 2026 s.7). England, Wales, NI. Finance cost credit follows the property basic rate, so 24% (FA 2026 Sch 1 para 40).",
+      "note": "Budget 2026 replaced 22/42/47 (FA 2026 s.7). England, Wales, NI. Finance cost credit follows the property basic rate, so 24% (FA 2026 Sch 1 para 40). Planned: Finance Bill 2026-27 still before Parliament at 1 December 2026 (bills.parliament.uk/bills/4316).",
       "official_value": "24% / 44% / 49%",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31",
+      "verified_date": "2026-12-01",
+      "verify_method": "reader report 2026-12-01, checked at source",
       "confidence": "high",
       "changes_next_fy": "Apply 6 April 2027: LandlordTaxCalculator and BuyToLetYieldCalculator have no year switch yet and stay on 2026/27 until then."
     },
@@ -39965,9 +39965,9 @@
         "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.nsandi.com/interest-rates",
-      "status": "current",
+      "status": "superseded",
       "change_frequency": "",
-      "note": "Fixed rates unchanged at 23 November 2026; variable rates rose on 19 November 2026.",
+      "note": "Replaced by the issues on sale from 26 November 2026.",
       "official_value": "British Savings Bonds 4.99/5.07/5.10/5.17% AER (from 6 Oct 2026); Green Savings Bonds 4.73% (from 20 Oct 2026)",
       "confidence": "high",
       "changes_next_fy": "Check after each Bank Rate change.",
@@ -40387,14 +40387,60 @@
       "changes_next_fy": "Quarterly; next 1 March 2027.",
       "verified_date": "2026-11-23",
       "verify_method": "monitor alert 2026-11-23"
+    },
+    {
+      "key": "nsandi_fixed_bond_rates_26_nov_2026",
+      "value": "British Savings Bonds 5.21/5.25/5.27/5.35% AER for 1/2/3/5 years (Growth gross = AER; Income 5.09/5.13/5.15/5.23% gross); Green Savings Bonds Issue 11 5.15% for 3 years",
+      "unit": "percent",
+      "law": "NS&I fixed-rate issues from 26 November 2026",
+      "theme": "savings",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nsandi.com/interest-rates",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Issue numbers: 94, 82, 84, 76; Green 11.",
+      "official_value": "British Savings Bonds 5.21/5.25/5.27/5.35% AER for 1/2/3/5 years (Growth gross = AER; Income 5.09/5.13/5.15/5.23% gross); Green Savings Bonds Issue 11 5.15% for 3 years",
+      "confidence": "high",
+      "changes_next_fy": "Check after each Bank Rate change.",
+      "verified_date": "2026-12-01",
+      "verify_method": "reader report 2026-12-01, checked at source"
+    },
+    {
+      "key": "nsandi_growth_green_bonds_taxed_at_maturity",
+      "value": "all interest counts as taxable income in the tax year the bond matures",
+      "unit": "rule",
+      "law": "NS&I product terms",
+      "theme": "savings",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/SavingsInterestCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nsandi.com/products/guaranteed-growth-bonds",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Same on https://www.nsandi.com/products/green-savings-bonds.",
+      "official_value": "all interest counts as taxable income in the tax year the bond matures",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-01",
+      "verify_method": "reader report 2026-12-01, checked at source"
     }
   ],
   "status_summary": {
-    "current": 1770,
+    "current": 1771,
     "retired": 24,
     "historical": 24,
     "superseded_by_component": 4,
-    "superseded": 16,
+    "superseded": 17,
     "uncertain": 8
   },
   "theme_counts": {

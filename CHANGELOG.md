@@ -1,5 +1,9 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-01 — NS&I fixed-term bonds taxed at maturity; planned savings tax rates
+
+Reader report, checked at source. NS&I: Guaranteed Growth Bonds and Green Savings Bonds count all their interest in the tax year the bond matures; the NS&I savings calculator gains an "All at maturity" tax option (the year-by-year method understated tax, e.g. £35 instead of about £277 on £20,000 for 2 years at 5.25%). Fixed rates from 26 November 2026: British Savings Bonds 5.21/5.25/5.27/5.35% AER, Green Savings Bonds Issue 11 5.15%. The 24/44/49% savings and property income rates from April 2027 are now described as planned (Finance Bill 2026-27, still before Parliament) on every page and widget that states them.
+
 ## 2026-11-23 — NS&I rates and advisory fuel rates
 
 Monitor alert of 23 November, checked by hand. NS&I variable rates rose on 19 November 2026: Direct Saver 4.00%, Direct ISA 4.05%, Junior ISA 3.90%, Income Bonds 3.93% gross / 4.00% AER; Premium Bonds unchanged at 4.35%. The NS&I page, its Income Bonds example and the savings calculator default use the new rates. HMRC advisory fuel rates from 1 December 2026 (petrol 16/19/29p, diesel 16/18/25p). Ledger now 1,846 entries; 6 new guards.
