@@ -63,11 +63,11 @@ export const CASH_ISA_LIMIT = 20_000
 export const PERSONAL_SAVINGS_ALLOWANCE = { basic: 1_000, higher: 500, additional: 0 }
 export const SAVINGS_STARTING_RATE_BAND = 5_000
 export const SAVINGS_RATES_NOW = { basic: 0.2, higher: 0.4, additional: 0.45 }
-/** OOTLAR 1.1 and Annex A: savings rates for 2027/28, UK-wide. */
+/** OOTLAR 1.1 and Annex A: planned savings rates for 2027/28, UK-wide (Finance Bill 2026-27, not yet law). */
 export const SAVINGS_RATES_FROM_2027 = { basic: 0.24, higher: 0.44, additional: 0.49 }
 /** 2026/27: property income is charged at the main rates (Annex A). */
 export const PROPERTY_RATES_NOW = { basic: 0.2, higher: 0.4, additional: 0.45 }
-/** OOTLAR 1.2 and Annex A: property rates for 2027/28, England, Wales and Northern Ireland. */
+/** OOTLAR 1.2 and Annex A: planned property rates for 2027/28, England, Wales and Northern Ireland (Finance Bill 2026-27, not yet law). */
 export const PROPERTY_RATES_FROM_2027 = { basic: 0.24, higher: 0.44, additional: 0.49 }
 
 /** Fuel duty on petrol and diesel, pence per litre (Annex A). */
@@ -137,7 +137,7 @@ export const APRIL_2027_SCHEDULE: ScheduleItem[] = [
     from: '20% / 40% / 45%',
     to: '24% / 44% / 49%',
     detail:
-      'Budget 2026 set the savings rates at 24%, 44% and 49% across the UK, replacing the 22%, 42% and 47% in Finance Act 2026; the Personal Savings Allowance of £1,000, £500 or nil and the £5,000 starting rate limit are unchanged.',
+      'Budget 2026 plans savings rates of 24%, 44% and 49% across the UK in place of the 22%, 42% and 47% in Finance Act 2026, through Finance Bill 2026-27, which is not yet law; the Personal Savings Allowance of £1,000, £500 or nil and the £5,000 starting rate limit are unchanged.',
     ...OOTLAR,
   },
   {
@@ -148,7 +148,7 @@ export const APRIL_2027_SCHEDULE: ScheduleItem[] = [
     from: '20% / 40% / 45%',
     to: '24% / 44% / 49%',
     detail:
-      'Budget 2026 set the property rates at 24%, 44% and 49% for England, Wales and Northern Ireland, replacing the 22%, 42% and 47% in Finance Act 2026; the devolved governments of Scotland and Wales can set property income rates under their income tax powers.',
+      'Budget 2026 plans property rates of 24%, 44% and 49% for England, Wales and Northern Ireland in place of the 22%, 42% and 47% in Finance Act 2026, through Finance Bill 2026-27, which is not yet law; the devolved governments of Scotland and Wales can set property income rates under their income tax powers.',
     ...OOTLAR,
   },
   {

@@ -3,13 +3,13 @@ import { formatCurrency } from '@/utils'
 
 const SQFT_PER_SQM = 10.7639
 
-// Rough benchmarks: UK HPI July 2026 average prices divided by the English Housing Survey
+// Rough benchmarks: UK HPI September 2026 average prices divided by the English Housing Survey
 // average home of about 96 m² (about 1,033 sq ft). Estimates, not measured £/sq ft series.
 const AVG_HOME_SQFT = 96 * SQFT_PER_SQM
 const UK_AVG = 265        // £273,000 / 1,033 sq ft
-const LONDON_AVG = 530    // £550,037 / 1,033 sq ft, about double the UK figure
-const NORTH_EAST_AVG = 160 // £166,943 / 1,033 sq ft
-const NORTH_WEST_AVG = 215 // £221,445 / 1,033 sq ft
+const LONDON_AVG = 530    // £545,579 / 1,033 sq ft, about double the UK figure
+const NORTH_EAST_AVG = 160 // £166,649 / 1,033 sq ft
+const NORTH_WEST_AVG = 215 // £220,477 / 1,033 sq ft
 
 type Unit = 'sqft' | 'sqm'
 
@@ -87,7 +87,7 @@ export default function HousePriceSqFtCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground text-center">
             <p className="font-medium text-foreground">{result.comparison}</p>
             <p className="mt-1">Rough guide: UK about £{UK_AVG}/sq ft, London about £{LONDON_AVG}/sq ft or more, North West about £{NORTH_WEST_AVG}, North East about £{NORTH_EAST_AVG}.</p>
-            <p className="mt-1 text-xs">Estimates: UK House Price Index average prices for July 2026 divided by the English Housing Survey average home of about 96 m² ({Math.round(AVG_HOME_SQFT).toLocaleString('en-GB')} sq ft). Compare with sold prices on your street for a real benchmark.</p>
+            <p className="mt-1 text-xs">Estimates: UK House Price Index average prices for September 2026 divided by the English Housing Survey average home of about 96 m² ({Math.round(AVG_HOME_SQFT).toLocaleString('en-GB')} sq ft). Compare with sold prices on your street for a real benchmark.</p>
           </div>
         </div>
       )}

@@ -42,7 +42,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'budget-2026-calculator',
     title: 'Budget 2026 Calculator: What It Means for Your Money',
-    description: 'What Budget 2026 means for you: fuel duty, 24/44/49% tax on savings and rent from April 2027, the £20,000 cash ISA limit and your 2026/27 take-home.',
+    description: 'What Budget 2026 means for you: fuel duty, planned 24/44/49% tax on savings and rent from April 2027, the £20,000 cash ISA limit and your 2026/27 take-home.',
     category: 'tax',
     icon: 'Receipt',
     keywords: ['budget 2026', 'autumn budget 2026', 'how does the budget affect me', 'budget calculator', 'april 2027 tax changes', 'fuel duty 2027', 'cash isa limit 2027'],

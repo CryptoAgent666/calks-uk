@@ -3,8 +3,9 @@ import { formatCurrency } from '@/utils'
 
 const ISA_ALLOWANCE = 20_000
 
-// Tax the same interest would pay outside an ISA: savings rates for 2026/27, then 24/44/49% from
-// 6 April 2027 (Budget 2026, OOTLAR 1.1); the Personal Savings Allowance is unchanged.
+// Tax the same interest would pay outside an ISA: savings rates for 2026/27, then the planned 24/44/49%
+// from 6 April 2027 (Budget 2026, OOTLAR 1.1; Finance Bill 2026-27, not yet law); the Personal Savings
+// Allowance is unchanged.
 const TAX_BANDS: Record<string, { label: string; now: number; from2027: number; psa: number }> = {
   basic: { label: 'Basic rate (20%)', now: 0.20, from2027: 0.24, psa: 1_000 },
   higher: { label: 'Higher rate (40%)', now: 0.40, from2027: 0.44, psa: 500 },
@@ -95,7 +96,7 @@ export default function IsaCalculator() {
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Tax-Free Interest</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.interestEarned)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Tax Saved (vs taxed account)</p><p className="text-lg font-bold">{formatCurrency(result.taxSaved)}</p></div>
           </div>
-          <p className="text-xs text-muted-foreground">Tax saved assumes this is your only savings interest: each year's interest above your Personal Savings Allowance (£{TAX_BANDS[band].psa.toLocaleString()}) would be taxed at your savings rate, which rises by 4 points from 6 April 2027 (to 24%, 44% or 49%).</p>
+          <p className="text-xs text-muted-foreground">Tax saved assumes this is your only savings interest: each year's interest above your Personal Savings Allowance (£{TAX_BANDS[band].psa.toLocaleString()}) would be taxed at your savings rate, including the planned 4-point rise from 6 April 2027 (to 24%, 44% or 49%, not yet law).</p>
         </div>
       )}
     </div>
