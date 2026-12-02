@@ -78,7 +78,8 @@ function yearsMonths(months: number) {
 export default function OffsetMortgageCalculator() {
   const [mortgage, setMortgage] = useState('250000')
   const [savings, setSavings] = useState('30000')
-  const [rate, setRate] = useState('4.5')
+  // Default near the market: Moneyfacts average 2-year fix 5.97%, 5-year 6.00% (early November 2026, Bank Rate 4.00%)
+  const [rate, setRate] = useState('6')
   const [term, setTerm] = useState('25')
   const [taxBand, setTaxBand] = useState('higher')
 

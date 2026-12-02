@@ -81,7 +81,7 @@ function calculate(salary: number, amount: number, pensionType: string, scotland
     employerNISaving2029 = calcEmployerNI(salary) - calcEmployerNI(salary - niFree)
   } else {
     // Relief at source: you pay 80% from net pay and the provider adds 20% basic-rate relief.
-    // Higher, advanced and additional rate relief is reclaimed through Self Assessment. No NI saving.
+    // Higher, advanced and additional rate relief is reclaimed through Self Assessment or a direct claim to HMRC. No NI saving.
     reliefAtSource = amount * 0.20
     selfAssessmentRelief = Math.max(0, taxBefore - incomeTax(salary, scotland, amount))
     takeHomeAfter = takeHomeBefore - amount * 0.80 + selfAssessmentRelief
@@ -148,7 +148,7 @@ export default function SalaryPensionCalculator() {
               ) : (
                 <>
                   <tr className="border-b border-border/50"><td className="py-2 text-green-600">Relief Added by Provider (20%)</td><td></td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.reliefAtSource)}</td></tr>
-                  <tr className="border-b border-border/50"><td className="py-2 text-green-600">Extra Relief via Self Assessment</td><td></td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.selfAssessmentRelief)}</td></tr>
+                  <tr className="border-b border-border/50"><td className="py-2 text-green-600">Extra Relief (Self Assessment or HMRC claim)</td><td></td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.selfAssessmentRelief)}</td></tr>
                   <tr className="border-b border-border/50"><td className="py-2">NI Saved</td><td></td><td className="text-right tabular-nums">{formatCurrency(0)}</td></tr>
                 </>
               )}
@@ -159,7 +159,7 @@ export default function SalaryPensionCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             {isSacrifice
               ? <p>From 6 April 2029 only the first £2,000 a year of sacrificed pay stays free of National Insurance (employee and employer). {result.capFrom2029 ? `At today's rates your NI saving would fall to ${formatCurrency(result.niSaving2029)} and your employer's to ${formatCurrency(result.employerNISaving2029)}. ` : ''}Income tax relief is unaffected.</p>
-              : <p>You pay {formatCurrency(result.pensionContrib * 0.8)} from net pay. After-tax take-home includes the extra relief you reclaim through Self Assessment. Relief at source never saves National Insurance.</p>}
+              : <p>You pay {formatCurrency(result.pensionContrib * 0.8)} from net pay. After-tax take-home includes the extra relief you reclaim through Self Assessment or directly from HMRC. Relief at source never saves National Insurance.</p>}
             {result.belowLEL && <p className="text-destructive">Pay after sacrifice ({formatCurrency(result.newGross)}) is below the lower earnings limit of £6,708, so the year would not count towards your State Pension and Statutory Maternity Pay or contribution-based benefits could be lost.</p>}
             {result.nearMinimumWage && <p>Sacrifice cannot take your pay below the National Minimum Wage (£12.71 an hour at 21 and over). For a 37.5-hour week that is {formatCurrency(Math.round(NLW_FULL_TIME))} a year, so check the reduced pay against your own hours.</p>}
             {result.overAllowance && <p>Pension input above the £60,000 annual allowance (less if tapered) is taxed back through the annual allowance charge, which this calculator does not model.</p>}

@@ -4,6 +4,18 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-02 (round 23) — Student loan write-off dates, Pension Credit couples, speeding in Scotland and NI
+
+Twenty-third `/calkcheck` pass (report: `AUDIT-2026-12-02-b.md`): the pages from round 5 (27 September), with landlord tax in place of buy-to-let mortgage (rechecked in round 22). 70 defects on 20/20 pages, 4 HIGH, 17 MED, 49 LOW.
+
+**HIGH:** student loan total cost counted every write-off term from 2026/27 (new first-due-April input; published 2027/28 thresholds Plan 1 £28,005, Plan 5 £26,025); Pension Credit paid a couple the severe disability amount when only one partner qualified; speeding fines offered a course and £100 penalty in Scotland and Northern Ireland (new nation select: no course in Scotland, NI £60 + £5 levy); boiler replacement treated 15-year-old boilers as non-condensing (condensing required since April 2005).
+
+**Engines:** employee vs contractor taxes the contractor salary once the Personal Allowance tapers; irregular-hours holiday capped at 28 days (WTR reg 15B(4)); non-dom asks the foreign income type (dividends and interest at their own rates); landlord tax shows a loss carried forward instead of a negative profit; offset mortgage default 6%; shared parental pay gains the proposed £201.11 rate.
+
+**Prose:** apprenticeship levy carry-forward and units from 28 April 2026; SLC overseas thresholds in GBP; s57ZF compensation; capital allowance Budget 2026 changes marked planned on depreciation, capital allowances and AIA pages; NS&I best buy 4.75%; MTD and property allowance for landlords; LBTT/LTT penalties by country; protein costs; SLC byline on student loan pages.
+
+Ledger now 1,900 entries; 58 new guards.
+
 ## 2026-12-02 (round 22) — IR35 small-client test, 53 Child Benefit weeks, pensions taper
 
 Twenty-second `/calkcheck` pass (report: `AUDIT-2026-12-02.md`): the 20 pages from round 4 (27 September), rechecked by hand. 96 defects, 1 HIGH, 23 MED, 72 LOW.

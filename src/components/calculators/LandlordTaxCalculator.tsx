@@ -37,6 +37,8 @@ function incomeTax(gross: number, region: Region): number {
 function calculate(rentalIncome: number, mortgageInterest: number, expenses: number, otherIncome: number, region: Region = 'ruk') {
   const profit = rentalIncome - expenses
   const taxableProfit = Math.max(0, profit)
+  // A property loss is not set against other income: it is carried forward against future rental profits
+  const lossCarriedForward = Math.max(0, -profit)
   const totalIncome = otherIncome + taxableProfit
 
   // The tax the rent adds is the bill on everything less the bill on the other
@@ -60,7 +62,7 @@ function calculate(rentalIncome: number, mortgageInterest: number, expenses: num
   const netProfit = profitAfterInterest - netTaxOnRental
   const effectiveRate = profitAfterInterest > 0 ? (netTaxOnRental / profitAfterInterest) * 100 : null
 
-  return { rentalIncome, expenses, profit, mortgageInterest, profitAfterInterest, mortgageRelief, relievedInterest, carriedForward, taxOnRental, netTaxOnRental, netProfit, effectiveRate }
+  return { rentalIncome, expenses, profit, taxableProfit, lossCarriedForward, mortgageInterest, profitAfterInterest, mortgageRelief, relievedInterest, carriedForward, taxOnRental, netTaxOnRental, netProfit, effectiveRate }
 }
 
 export default function LandlordTaxCalculator() {
@@ -104,17 +106,18 @@ export default function LandlordTaxCalculator() {
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Rental Income</td><td className="text-right tabular-nums">{formatCurrency(result.rentalIncome)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Expenses</td><td className="text-right tabular-nums">-{formatCurrency(result.expenses)}</td></tr>
-              <tr className="border-b border-border font-medium"><td className="py-2">Taxable Rental Profit</td><td className="text-right tabular-nums">{formatCurrency(result.profit)}</td></tr>
+              <tr className="border-b border-border font-medium"><td className="py-2">Taxable Rental Profit</td><td className="text-right tabular-nums">{formatCurrency(result.taxableProfit)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income Tax on Rental Profit{region === 'scotland' ? ' (Scottish rates)' : ''}</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.taxOnRental)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-green-600">Section 24 Credit (20% of {formatCurrency(result.relievedInterest)})</td><td className="text-right tabular-nums text-green-600">+{formatCurrency(result.mortgageRelief)}</td></tr>
               <tr className="border-b border-border/50 font-medium"><td className="py-2 text-destructive">Tax Due on Rental</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.netTaxOnRental)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Mortgage Interest Paid</td><td className="text-right tabular-nums">-{formatCurrency(result.mortgageInterest)}</td></tr>
               <tr className="font-semibold"><td className="py-2 text-primary">Profit After Interest and Tax</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.netProfit)}</td></tr>
+              {result.lossCarriedForward > 0 && <tr className="border-t border-border/50"><td className="py-2 text-muted-foreground">Rental loss carried forward to set against future rental profits</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.lossCarriedForward)}</td></tr>}
               {result.carriedForward > 0 && <tr className="border-t border-border/50"><td className="py-2 text-muted-foreground">Unused interest carried forward to next year</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.carriedForward)}</td></tr>}
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Under Section 24, mortgage interest is not deducted from rental profit. Instead you get a 20% tax credit, limited to the lower of the interest, your rental profit and your income above the Personal Allowance. Interest that misses out is carried forward. Budget 2026 plans rates of 24%, 44% and 49% for property income in England, Wales and NI from 6 April 2027 (not yet law), and the credit, which follows the property basic rate, would rise to 24%. The figures above use 2026/27 rates.</p>
+            <p>Under Section 24, mortgage interest is not deducted from rental profit. Instead you get a 20% tax credit, limited to the lower of the interest, your rental profit and your income above the Personal Allowance. Interest that misses out is carried forward. Budget 2026 plans rates of 24%, 44% and 49% for property income in England, Wales and NI from 6 April 2027 (not yet law), and the credit, which follows the property basic rate, would rise to 24%. The figures above use 2026/27 rates and actual expenses; the £1,000 property allowance, which replaces expenses and cannot be combined with the finance cost credit, is not modelled.</p>
           </div>
         </div>
       )}

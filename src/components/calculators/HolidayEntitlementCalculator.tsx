@@ -10,11 +10,13 @@ type WorkPattern = 'full-time' | 'part-time' | 'irregular'
 function calculate(pattern: WorkPattern, daysPerWeek: number, hoursPerWeek: number, weeksWorked = FULL_YEAR_WEEKS_WORKED, monthsRemaining = 12) {
   const hoursPerDay = daysPerWeek > 0 ? hoursPerWeek / daysPerWeek : 0
   if (pattern === 'irregular') {
-    // Accrues at 12.07% of hours actually worked, capped at 5.6 weeks of the average working week
+    // Accrues at 12.07% of hours actually worked, capped at 28 days a leave year (WTR 1998 reg 15B(4)),
+    // converted to hours at the average working day, so the cap is 5.6 weeks for up to 5 days a week
     const hoursWorked = hoursPerWeek * Math.min(Math.max(weeksWorked, 0), 52)
-    const hours = Math.min(hoursWorked * IRREGULAR_ACCRUAL, STATUTORY_WEEKS * hoursPerWeek)
+    const capHours = Math.min(STATUTORY_WEEKS * daysPerWeek, MAX_STATUTORY_DAYS) * hoursPerDay
+    const hours = Math.min(hoursWorked * IRREGULAR_ACCRUAL, capHours)
     const days = hoursPerDay > 0 ? hours / hoursPerDay : 0
-    return { days, hours, weeks: hoursPerWeek > 0 ? hours / hoursPerWeek : 0, fullYearDays: days, roundedDays: days, hoursWorked, fraction: 1 }
+    return { days, hours, weeks: hoursPerWeek > 0 ? hours / hoursPerWeek : 0, fullYearDays: days, roundedDays: days, hoursWorked, accrued: hoursWorked * IRREGULAR_ACCRUAL, capHours, fraction: 1 }
   }
   // Full-time and part-time with a regular pattern: 5.6 weeks of the working week, capped at 28 days
   const fullYearDays = Math.min(daysPerWeek * STATUTORY_WEEKS, MAX_STATUTORY_DAYS)
@@ -22,7 +24,7 @@ function calculate(pattern: WorkPattern, daysPerWeek: number, hoursPerWeek: numb
   const days = fullYearDays * fraction
   const hours = days * hoursPerDay
   const roundedDays = Math.ceil(days * 2 - 1e-9) / 2 // rounded up to the nearest half day
-  return { days, hours, weeks: daysPerWeek > 0 ? days / daysPerWeek : 0, fullYearDays, roundedDays, hoursWorked: 0, fraction }
+  return { days, hours, weeks: daysPerWeek > 0 ? days / daysPerWeek : 0, fullYearDays, roundedDays, hoursWorked: 0, accrued: 0, capHours: 0, fraction }
 }
 
 export default function HolidayEntitlementCalculator() {
@@ -91,7 +93,7 @@ export default function HolidayEntitlementCalculator() {
           <p className="font-medium text-foreground">UK Statutory Minimum:</p>
           <p>All workers are entitled to {STATUTORY_WEEKS} weeks' paid holiday per year, capped at {MAX_STATUTORY_DAYS} days.</p>
           {pattern === 'irregular' ? (
-            <p>Holiday accrues at 12.07% of hours worked: {result.hoursWorked.toFixed(1)} hours worked &times; 12.07% = <span className="font-medium text-foreground">{result.hours.toFixed(1)} hours</span>, capped at 5.6 weeks of your average week.</p>
+            <p>Holiday accrues at 12.07% of hours worked: {result.hoursWorked.toFixed(1)} hours worked &times; 12.07% = {result.accrued.toFixed(1)} hours. Statutory leave is capped at 5.6 weeks and never more than 28 days a leave year ({result.capHours.toFixed(1)} hours at your average day), so your entitlement is <span className="font-medium text-foreground">{result.hours.toFixed(1)} hours</span>.</p>
           ) : (
             <p>For a {d}-day week, the full-year figure is <span className="font-medium text-foreground">{result.fullYearDays.toFixed(1)} days</span> (max {MAX_STATUTORY_DAYS} days).</p>
           )}

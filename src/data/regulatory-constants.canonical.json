@@ -12597,7 +12597,8 @@
       "change_frequency": "",
       "note": "Lower Earnings Limit GBP129/week cited for SMP eligibility (pregnancy-due-date-calculator)",
       "fixed": true,
-      "fixed_date": "2026-06-16"
+      "fixed_date": "2026-06-16",
+      "changes_next_fy": "£133 for 2027/28 (Budget 2026 OOTLAR Annex A)."
     },
     {
       "key": "ltd_optimal_salary",
@@ -19468,7 +19469,7 @@
       "resolve_note": "variable/market value - applied current figure; refresh manually (not annual monitor)",
       "official_value": "4.35",
       "confidence": "high",
-      "verified_date": "2026-12-01",
+      "verified_date": "2026-12-02",
       "verify_method": "monitor alert 2026-12-01",
       "freshness_note": "Corrected 2026-08-29..31: NS&I raised the prize fund rate to 4.35% and shortened the odds to 21,000 to 1 for the SEPTEMBER 2026 draw (PR260818, 18 Aug 2026), up from 3.80% / 22,000 in July. Found by diffing duplicate ledger rows against each other and then against the live component — the technique calk-uz-2c described. Before the fix four surfaces disagreed: code 3.80%, ledger 4.0, a duplicate ledger row 4.15, and prose 4.00%."
     },
@@ -24318,7 +24319,8 @@
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-10-06"
+      "verified_date": "2026-10-06",
+      "changes_next_fy": "£133 from April 2027 (Budget 2026 OOTLAR Annex A)."
     },
     {
       "key": "spp_notice_weeks_before_due_date",
@@ -41031,6 +41033,645 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-02",
       "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "apprenticeship_units_start_date",
+      "value": "28 April 2026",
+      "unit": "date",
+      "law": "Apprenticeship unit funding rules 2026 to 2027",
+      "theme": "business",
+      "surfaces": [
+        "prose",
+        "code"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/ApprenticeshipLevyCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/apprenticeship-unit-funding-rules-2026-to-2027/apprenticeship-unit-funding-rules-april-2026-to-31-july-2026",
+      "status": "current",
+      "change_frequency": "one-off",
+      "note": "",
+      "official_value": "28 April 2026",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "apprenticeship_levy_transfer_allowance_pct",
+      "value": 50,
+      "unit": "percent of previous-year declared levy (English share)",
+      "law": "Apprenticeship funding rules 2026 to 2027 v3 para 234",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/ApprenticeshipLevyCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/apprenticeship-funding-rules",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Transfers go to other employers including flexi-job apprenticeship agencies.",
+      "official_value": 50,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "apprenticeship_levy_allowance_carry_forward",
+      "value": "monthly, within the tax year only",
+      "unit": "rule",
+      "law": "Apprenticeship levy guidance",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/ApprenticeshipLevyCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/guidance/pay-apprenticeship-levy",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "monthly, within the tax year only",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "holiday_irregular_hours_accrual_cap_days",
+      "value": 28,
+      "unit": "days per leave year",
+      "law": "Working Time Regulations 1998 reg 15B(4) (GB only; not in NI SR 2016/49)",
+      "theme": "pay",
+      "surfaces": [
+        "code",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HolidayEntitlementCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/15B",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": 28,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "fya_ev_chargepoints_end",
+      "value": "31 March 2027 (CT) / 5 April 2027 (IT)",
+      "unit": "date",
+      "law": "CAA 2001 s45EA",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/first-year-allowances-for-zero-emission-cars-and-electric-vehicle-chargepoints/capital-allowances-extension-of-first-year-allowances-for-zero-emission-cars-and-chargepoints",
+      "status": "current",
+      "change_frequency": "one-off",
+      "note": "",
+      "official_value": "31 March 2027 (CT) / 5 April 2027 (IT)",
+      "confidence": "high",
+      "changes_next_fy": "Ends after 31 Mar / 5 Apr 2027 unless extended; Finance Bill 2026-27 does not extend it.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "student_loan_plan1_threshold_2027_28",
+      "value": 28005,
+      "unit": "GBP a year",
+      "law": "Education (Student Loans) (Repayment) Regulations 2009",
+      "theme": "education",
+      "surfaces": [
+        "code",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentLoanTotalCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/news/student-loans-interest-rates-and-repayment-threshold-announcement--7",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Applies 6 April 2027 to 5 April 2028.",
+      "official_value": 28005,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "student_loan_plan5_threshold_2027_28",
+      "value": 26025,
+      "unit": "GBP a year",
+      "law": "Education (Student Loans) (Repayment) Regulations 2009",
+      "theme": "education",
+      "surfaces": [
+        "code",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentLoanTotalCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/news/student-loans-repayment-threshold-announcement",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Applies 6 April 2027 to 5 April 2028.",
+      "official_value": 26025,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "student_loan_plan2_threshold_2027_28",
+      "value": 29385,
+      "unit": "GBP a year",
+      "law": "Education (Student Loans) (Repayment) Regulations 2009",
+      "theme": "education",
+      "surfaces": [
+        "code",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentLoanTotalCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/news/student-loans-repayment-threshold-announcement",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Frozen; upper interest threshold also stays £52,885.",
+      "official_value": 29385,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "student_loan_plan5_earliest_repayment",
+      "value": "6 April 2026",
+      "unit": "date",
+      "law": "SI 2022/1335 reg 65",
+      "theme": "education",
+      "surfaces": [
+        "code"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentLoanTotalCostCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2022/1335/regulation/65",
+      "status": "current",
+      "change_frequency": "one-off",
+      "note": "",
+      "official_value": "6 April 2026",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "student_loan_plan2_overseas_threshold_usa_2026_27",
+      "value": 35260,
+      "unit": "GBP a year",
+      "law": "SLC overseas earnings thresholds 2026-27",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/overseas-earnings-thresholds-for-plan-2-student-loans/overseas-earnings-thresholds-for-plan-2-student-loans-2026-27",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "France/Germany/Spain/Italy/Belgium £23,510 (fixed £327.20 a month if not reported); USA fixed £490.80; Ireland/Netherlands £29,385.",
+      "official_value": 35260,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "student_loan_overseas_notify_rule",
+      "value": "leaving the UK for more than 3 months",
+      "unit": "rule",
+      "law": "SLC repayment rules",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/repaying-your-student-loan/if-you-move-abroad",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "leaving the UK for more than 3 months",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "era1996_s57ZF_compensation",
+      "value": "2 x hourly rate x hours refused",
+      "unit": "formula",
+      "law": "Employment Rights Act 1996 s57ZF(5)",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1996/18/section/57ZF",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "2 x hourly rate x hours refused",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "owr_limit",
+      "value": "lower of £300,000 and 30% of employment income",
+      "unit": "rule",
+      "law": "ITEPA 2003 s690 (from 6 April 2025)",
+      "theme": "tax",
+      "surfaces": [
+        "prose",
+        "code"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/NonDomTaxCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/globally-mobile-employees/overseas-workday-relief",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "lower of £300,000 and 30% of employment income",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "fig_claim_also_loses",
+      "value": "Personal Allowance, CGT annual exempt amount, Marriage Allowance, Married Couple's Allowance, Blind Person's Allowance",
+      "unit": "rule",
+      "law": "ITTOIA 2005 s845A-845F (FIG regime)",
+      "theme": "tax",
+      "surfaces": [
+        "prose",
+        "code"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/NonDomTaxCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/guidance/check-if-you-can-claim-the-4-year-foreign-income-and-gains-regime",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Claimed income still counts towards adjusted net income.",
+      "official_value": "Personal Allowance, CGT annual exempt amount, Marriage Allowance, Married Couple's Allowance, Blind Person's Allowance",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "misc_income_reporting_bands",
+      "value": "£1,000 to £2,500 tell HMRC; over £2,500 Self Assessment",
+      "unit": "rule",
+      "law": "HMRC cryptoasset guidance",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-receive-cryptoassets",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "£1,000 to £2,500 tell HMRC; over £2,500 Self Assessment",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "sa_late_filing_daily_penalty_cap",
+      "value": 900,
+      "unit": "GBP (10 a day for up to 90 days)",
+      "law": "FA 2009 Sch 55",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/self-assessment-tax-returns/penalties",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": 900,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "lbtt_ftb_max_saving",
+      "value": 600,
+      "unit": "GBP",
+      "law": "LBTT (Scotland) Act 2013, first-time buyer relief (nil band £175,000)",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://revenue.scot/taxes/land-buildings-transaction-tax/residential-property",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": 600,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "ltt_late_filing_penalties",
+      "value": "£100; £300 or 5% at 6 and 12 months; no daily penalty",
+      "unit": "rule",
+      "law": "Tax Collection and Management (Wales) Act 2016",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://gov.wales/ltt-ldt-tax-penalties-guide",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "£100; £300 or 5% at 6 and 12 months; no daily penalty",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "moneyfacts_avg_2yr_fix_2026_11",
+      "value": 5.97,
+      "unit": "percent",
+      "law": "Moneyfacts (market, indicative)",
+      "theme": "mortgage",
+      "surfaces": [
+        "prose",
+        "code"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/OffsetMortgageCalculator.tsx"
+      ],
+      "source_url": "https://moneyfactscompare.co.uk/news/banking/bank-of-england-base-rate-november-2026/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "5-year fix 6.00%, 2-year tracker 4.68%, start of November 2026; offset default rate set to 6%.",
+      "official_value": 5.97,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "speeding_ni_conditional_offer",
+      "value": 60,
+      "unit": "GBP + 3 points (+ £5 offender levy)",
+      "law": "Road Traffic Offenders (NI) Order 1996",
+      "theme": "auto",
+      "surfaces": [
+        "code",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SpeedFineCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/speed-limits-and-penalties-breaking-them",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "NI speed awareness course £84.70.",
+      "official_value": 60,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "speeding_scotland_course_available",
+      "value": "none (conditional offer £100 + 3 points)",
+      "unit": "rule",
+      "law": "Transport Scotland safety camera programme",
+      "theme": "auto",
+      "surfaces": [
+        "code",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SpeedFineCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://transportscotland.gov.uk/media/33613/scottish-safety-camera-programme-faqs.pdf",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "none (conditional offer £100 + 3 points)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "victim_surcharge_fine_cap",
+      "value": 2000,
+      "unit": "GBP (40% of fine)",
+      "law": "Criminal Justice Act 2003 (Surcharge) Order 2022",
+      "theme": "auto",
+      "surfaces": [
+        "code",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SpeedFineCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://sentencingcouncil.org.uk/sentencing-and-the-council/types-of-sentence/other-orders-made-on-sentencing/what-is-the-victim-surcharge/",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": 2000,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "easy_access_best_buy_2026_11",
+      "value": 4.75,
+      "unit": "percent AER (incl. 12-month bonus)",
+      "law": "Moneyfacts (market, indicative)",
+      "theme": "investment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.moneyfactscompare.co.uk/news/savings/best-uk-savings-rates-this-week/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "Chase, 26 Nov 2026; no top easy-access account without a bonus listed.",
+      "official_value": 4.75,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "nsi_customers_and_funds",
+      "value": "24 million customers, £251 billion",
+      "unit": "count",
+      "law": "NS&I annual report 2025-26",
+      "theme": "investment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/collections/nsi-annual-reports",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "24 million customers, £251 billion",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "pension_credit_sda_couple_rule",
+      "value": "both qualify: £172.10; both qualify but CA paid for one, or one qualifies and other blind: £86.05; only one qualifies: £0",
+      "unit": "rule",
+      "law": "State Pension Credit Regulations 2002 Sch I para 1, reg 6(5)",
+      "theme": "benefits",
+      "surfaces": [
+        "code",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionCreditCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2002/1792/schedule/I",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "both qualify: £172.10; both qualify but CA paid for one, or one qualifies and other blind: £86.05; only one qualifies: £0",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "condensing_boiler_mandatory_from",
+      "value": "1 April 2005 (gas, England and Wales)",
+      "unit": "date",
+      "law": "Building Regulations Part L 2005",
+      "theme": "energy",
+      "surfaces": [
+        "prose",
+        "code"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/BoilerReplacementCalculator.tsx"
+      ],
+      "source_url": "https://hbf.co.uk/news/part-l-unexpected-amendment-for-april-2005",
+      "status": "current",
+      "change_frequency": "one-off",
+      "note": "",
+      "official_value": "1 April 2005 (gas, England and Wales)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "protein_cost_per_50g_2026_12",
+      "value": "lentils £0.55-0.85, chicken £1.30-1.80, whey £1.75-2.50, eggs about £2.30",
+      "unit": "GBP (indicative)",
+      "law": "Supermarket listings via trolley.co.uk",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.trolley.co.uk/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "lentils £0.55-0.85, chicken £1.30-1.80, whey £1.75-2.50, eggs about £2.30",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
     }
   ],
   "status_summary": {

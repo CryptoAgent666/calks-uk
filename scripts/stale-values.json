@@ -6122,6 +6122,366 @@
    "was": "fitted professionally at £15-£30/m² labour",
    "now": "solid wood labour",
    "what": "flooring labour (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "drift in and out of paying",
+   "now": "allowance carries forward",
+   "what": "apprenticeship levy (calkcheck round 23, 2 December 2026)",
+   "ctx": "levy|allowance"
+  },
+  {
+   "was": "from August 2026 on apprenticeship units",
+   "now": "units since late April",
+   "what": "apprenticeship levy (calkcheck round 23, 2 December 2026)",
+   "ctx": "apprenticeship"
+  },
+  {
+   "was": "from August 2026 apprenticeship units",
+   "now": "units since late April",
+   "what": "apprenticeship levy (calkcheck round 23, 2 December 2026)",
+   "ctx": "apprenticeship"
+  },
+  {
+   "was": "apprenticeship units from August 2026",
+   "now": "units since late April",
+   "what": "apprenticeship levy (calkcheck round 23, 2 December 2026)",
+   "ctx": "levy|apprenticeship"
+  },
+  {
+   "was": "50% of their unused funds",
+   "now": "half of the previous year's levy",
+   "what": "apprenticeship levy (calkcheck round 23, 2 December 2026)",
+   "ctx": "levy|transfer"
+  },
+  {
+   "was": "declared to HMRC at the start of the tax year",
+   "now": "reported the first time the levy is paid",
+   "what": "apprenticeship levy (calkcheck round 23, 2 December 2026)",
+   "ctx": "allowance|connected"
+  },
+  {
+   "was": "capped at 5.6 weeks of your average week",
+   "now": "capped at twenty-eight days",
+   "what": "holiday entitlement (calkcheck round 23, 2 December 2026)",
+   "ctx": "12.07"
+  },
+  {
+   "was": "holiday pay equals 12.07% of the pay earned",
+   "now": "rolled-up holiday pay only",
+   "what": "holiday entitlement (calkcheck round 23, 2 December 2026)",
+   "ctx": "irregular|zero-hours"
+  },
+  {
+   "was": "you accrue one twelfth of your annual entitlement each month",
+   "now": "first year only",
+   "what": "holiday entitlement (calkcheck round 23, 2 December 2026)",
+   "ctx": "holiday year"
+  },
+  {
+   "was": "somewhere between 25% and 50%",
+   "now": "derived burden figures",
+   "what": "employee vs contractor (calkcheck round 23, 2 December 2026)",
+   "ctx": "burden|tax and NI"
+  },
+  {
+   "was": "(12% from April 2027)",
+   "now": "planned cut, Finance Bill",
+   "what": "depreciation (calkcheck round 23, 2 December 2026)",
+   "ctx": "main pool|writing down"
+  },
+  {
+   "was": "rising to 50% for expenditure on or after 1 January 2027",
+   "now": "planned, subject to the Finance Bill",
+   "what": "depreciation (calkcheck round 23, 2 December 2026)",
+   "ctx": "first-year allowance"
+  },
+  {
+   "was": "has to be claimed back through self-assessment",
+   "now": "Self Assessment or directly from HMRC",
+   "what": "salary sacrifice pension (calkcheck round 23, 2 December 2026)",
+   "ctx": "relief at source"
+  },
+  {
+   "was": "the earnings that count towards your State Pension",
+   "now": "lower earnings limit point only",
+   "what": "salary sacrifice pension (calkcheck round 23, 2 December 2026)",
+   "ctx": "sacrifice"
+  },
+  {
+   "was": "Extra Relief via Self Assessment",
+   "now": "Self Assessment or HMRC claim",
+   "what": "salary sacrifice pension (calkcheck round 23, 2 December 2026)",
+   "ctx": "Relief"
+  },
+  {
+   "was": "Contractor Corp + Div Tax",
+   "now": "Corp + Income Tax tile",
+   "what": "employee vs contractor (calkcheck round 23, 2 December 2026)",
+   "ctx": "Contractor"
+  },
+  {
+   "was": "roughly $40,000 in the United States",
+   "now": "overseas thresholds set in pounds",
+   "what": "student loan repayment (calkcheck round 23, 2 December 2026)",
+   "ctx": "student loan|SLC|Plan 2"
+  },
+  {
+   "was": "€34,000 across much of Europe",
+   "now": "overseas thresholds set in pounds",
+   "what": "student loan repayment (calkcheck round 23, 2 December 2026)",
+   "ctx": "student loan|SLC|Plan 2"
+  },
+  {
+   "was": "should be declared within 30 days",
+   "now": "tell the SLC if away more than three months",
+   "what": "student loan repayment (calkcheck round 23, 2 December 2026)",
+   "ctx": "overseas|SLC"
+  },
+  {
+   "was": "apply the UK threshold and charge 9%",
+   "now": "fixed monthly repayment for the country band",
+   "what": "student loan repayment (calkcheck round 23, 2 December 2026)",
+   "ctx": "SLC|overseas"
+  },
+  {
+   "was": "cleared 25 years after the course ended",
+   "now": "counted from the first April due",
+   "what": "student loan repayment (calkcheck round 23, 2 December 2026)",
+   "ctx": "Plan 1"
+  },
+  {
+   "was": "Plans 1, 4 and 5 are charged at RPI alone",
+   "now": "lower of RPI and Bank Rate plus one point",
+   "what": "student loan repayment (calkcheck round 23, 2 December 2026)",
+   "ctx": "RPI|Plan"
+  },
+  {
+   "was": "repays about £86,900 over 40 years",
+   "now": "recomputed with the published threshold",
+   "what": "student loan total cost (calkcheck round 23, 2 December 2026)",
+   "ctx": "Plan 5"
+  },
+  {
+   "was": "£86,916 repaid against £94,882",
+   "now": "recomputed with the published threshold",
+   "what": "student loan total cost (calkcheck round 23, 2 December 2026)",
+   "ctx": "Over 40 years|repaid"
+  },
+  {
+   "was": "threshold rises with RPI at 3%",
+   "now": "published April threshold",
+   "what": "student loan total cost (calkcheck round 23, 2 December 2026)",
+   "ctx": "April 2027"
+  },
+  {
+   "was": "at the same £194.32 per week",
+   "now": "or ninety per cent if lower",
+   "what": "paternity pay (calkcheck round 23, 2 December 2026)",
+   "ctx": "Shared Parental|37 weeks"
+  },
+  {
+   "was": "compensation worked out from your hourly pay",
+   "now": "twice the hourly rate",
+   "what": "paternity pay (calkcheck round 23, 2 December 2026)",
+   "ctx": "s57ZF|tribunal"
+  },
+  {
+   "was": "Only registered childminders and nurseries qualify",
+   "now": "any registered or approved provider",
+   "what": "childcare cost (calkcheck round 23, 2 December 2026)",
+   "ctx": "Universal Credit|childcare"
+  },
+  {
+   "was": "Italy, Dubai and Switzerland absorbed",
+   "now": "unsourced claim removed",
+   "what": "non-dom (calkcheck round 23, 2 December 2026)",
+   "ctx": "Switzerland"
+  },
+  {
+   "was": "a non-domiciled person was liable only on UK assets.",
+   "now": "until deemed domiciled",
+   "what": "non-dom (calkcheck round 23, 2 December 2026)",
+   "ctx": "Inheritance Tax"
+  },
+  {
+   "was": "then £10 a day after 3 months, on top of slabs",
+   "now": "daily penalty capped at ninety days",
+   "what": "crypto tax (calkcheck round 23, 2 December 2026)",
+   "ctx": "crypto|Self Assessment|penalt"
+  },
+  {
+   "was": "effective rate can reach 63%",
+   "now": "can exceed the whole profit after interest",
+   "what": "landlord tax (calkcheck round 23, 2 December 2026)",
+   "ctx": "Section 24|mortgaged"
+  },
+  {
+   "was": "Replacement Furniture Relief",
+   "now": "Replacement of Domestic Items Relief",
+   "what": "landlord tax (calkcheck round 23, 2 December 2026)",
+   "ctx": "landlord|like-for-like"
+  },
+  {
+   "was": "first-time buyer relief worth up to £175,000",
+   "now": "raises the nil-rate band",
+   "what": "LBTT (calkcheck round 23, 2 December 2026)",
+   "ctx": "LBTT|Scotland"
+  },
+  {
+   "was": "followed by £10 a day once the return is 3 months late",
+   "now": "penalties split by country",
+   "what": "LBTT/LTT (calkcheck round 23, 2 December 2026)",
+   "ctx": "Revenue Scotland|Welsh Revenue"
+  },
+  {
+   "was": "buyers below about £325k usually pay least in Wales",
+   "now": "recomputed crossover",
+   "what": "LBTT/LTT (calkcheck round 23, 2 December 2026)",
+   "ctx": "LBTT|LTT"
+  },
+  {
+   "was": "Average fixed rates were above 5.5% in September 2026",
+   "now": "November Moneyfacts figures",
+   "what": "offset mortgage (calkcheck round 23, 2 December 2026)",
+   "ctx": "offset|fixed"
+  },
+  {
+   "was": "rather than the 4.5% default",
+   "now": "six per cent default",
+   "what": "offset mortgage (calkcheck round 23, 2 December 2026)",
+   "ctx": "offset"
+  },
+  {
+   "was": "offset at 4.8% and it saves £2,400",
+   "now": "recomputed at the new default",
+   "what": "offset mortgage (calkcheck round 23, 2 December 2026)",
+   "ctx": "offset|Personal Savings Allowance"
+  },
+  {
+   "was": "£1,167.25 a month instead of £1,389.58",
+   "now": "recomputed at the new default",
+   "what": "offset mortgage (calkcheck round 23, 2 December 2026)",
+   "ctx": "offset|Lower payments|month"
+  },
+  {
+   "was": "3 years 11 months off a 25-year term",
+   "now": "recomputed at the new default",
+   "what": "offset mortgage (calkcheck round 23, 2 December 2026)",
+   "ctx": "offset"
+  },
+  {
+   "was": "so 4.8% where a standard product is 4.5%",
+   "now": "recomputed premium wording",
+   "what": "offset mortgage (calkcheck round 23, 2 December 2026)",
+   "ctx": "offset|premium"
+  },
+  {
+   "was": "takes 4 hours, often online",
+   "now": "about three hours, mostly online",
+   "what": "speed fine (calkcheck round 23, 2 December 2026)",
+   "ctx": "speed awareness|course"
+  },
+  {
+   "was": "takes 4 hours and is often",
+   "now": "about three hours, mostly online",
+   "what": "speed fine (calkcheck round 23, 2 December 2026)",
+   "ctx": "course"
+  },
+  {
+   "was": "24 months for a third",
+   "now": "section thirty-five wording",
+   "what": "speed fine (calkcheck round 23, 2 December 2026)",
+   "ctx": "Totting|ban|disqualif"
+  },
+  {
+   "was": "about 4.55% when Moneyfacts",
+   "now": "late November best buy",
+   "what": "NS&I savings (calkcheck round 23, 2 December 2026)",
+   "ctx": "Moneyfacts|easy"
+  },
+  {
+   "was": "about 4.55% on the best",
+   "now": "late November best buy",
+   "what": "NS&I savings (calkcheck round 23, 2 December 2026)",
+   "ctx": "Moneyfacts"
+  },
+  {
+   "was": "arrives within 1 to 3 working days",
+   "now": "can take three to five days",
+   "what": "NS&I savings (calkcheck round 23, 2 December 2026)",
+   "ctx": "cashed in|Premium"
+  },
+  {
+   "was": "Around 25 million UK savers",
+   "now": "annual report figures",
+   "what": "NS&I savings (calkcheck round 23, 2 December 2026)",
+   "ctx": "NS&I"
+  },
+  {
+   "was": "against about £35 if the interest",
+   "now": "anniversary tax year wording",
+   "what": "NS&I savings (calkcheck round 23, 2 December 2026)",
+   "ctx": "Growth Bond"
+  },
+  {
+   "was": "One of us (+£86.05/week)",
+   "now": "both partners must qualify",
+   "what": "pension credit (calkcheck round 23, 2 December 2026)",
+   "ctx": "Severe disability|pc-sda|option"
+  },
+  {
+   "was": "15+ years old (~65%)",
+   "now": "non-condensing label",
+   "what": "boiler replacement (calkcheck round 23, 2 December 2026)",
+   "ctx": "option"
+  },
+  {
+   "was": "or £200 to £500 a year",
+   "now": "quarter to a third of gas units",
+   "what": "boiler replacement (calkcheck round 23, 2 December 2026)",
+   "ctx": "boiler|heating bill"
+  },
+  {
+   "was": "worth £200 to £500 a year for a typical home",
+   "now": "quarter to a third of gas units",
+   "what": "boiler replacement (calkcheck round 23, 2 December 2026)",
+   "ctx": "boiler"
+  },
+  {
+   "was": "Replacing a 20-year-old boiler",
+   "now": "non-condensing boiler title",
+   "what": "boiler replacement (calkcheck round 23, 2 December 2026)",
+   "ctx": "Example|boiler"
+  },
+  {
+   "was": "£0.35 from lentils",
+   "now": "late autumn supermarket prices",
+   "what": "protein intake (calkcheck round 23, 2 December 2026)",
+   "ctx": "protein"
+  },
+  {
+   "was": "tofu 8 g",
+   "now": "firm tofu range",
+   "what": "protein intake (calkcheck round 23, 2 December 2026)",
+   "ctx": "quinoa|tofu"
+  },
+  {
+   "was": "does beat one or two large servings",
+   "now": "may help",
+   "what": "protein intake (calkcheck round 23, 2 December 2026)",
+   "ctx": "meals"
+  },
+  {
+   "was": "about £190 to £240 a year for a typical home",
+   "now": "January cap saving range",
+   "what": "boiler replacement (Ofgem January 2027 merge, 2 December 2026)",
+   "ctx": "boiler|gas units"
+  },
+  {
+   "was": "costs £1,130 a year to run",
+   "now": "January cap worked example",
+   "what": "boiler replacement (Ofgem January 2027 merge, 2 December 2026)",
+   "ctx": "boiler"
   }
  ]
 }
