@@ -4,6 +4,18 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-02 (round 24) — VAT return boxes, Teachers' Pension lump sum, free school meals by nation
+
+Twenty-fourth `/calkcheck` pass (report: `AUDIT-2026-12-02-c.md`): the pages from round 6 (28 September) apart from landlord tax (rechecked in round 23), plus income tax from round 7. 74 defects on 20/20 pages, 0 HIGH, 15 MED, 59 LOW. Every default answer was right; the wrong answers were in cases the defaults did not show.
+
+**Engines:** VAT return shows Boxes 1-7, counts zero-rated/exempt sales in Box 6 and applies partial exemption (standard method, de minimis £1,875 a quarter); Teachers' Pension caps the tax-free lump sum at the £268,275 LSA and adds a today's-money figure; AIA adds Class 4 NI for sole traders (26/42/62/47) and Scottish rates; student loan early repayment uses the published 2027/28 thresholds and the Plan 1/4 interest cap; free school meals gains a nation select (Wales Years 7-8, £7,400; Scotland P6-7 routes, £995 a month; NI £15,900 net, no infant meals); calorie calculator shows maintenance only under 18 and hides loss targets below BMI 18.5; car lease vs buy adds VED from year 2 (£200, supplement £440 over £40k/£50k EV); rent vs buy default growth 3% -> 2%; pay rise CPI 3.1% -> 3.6%; property CGT takes part years; BNPL Pay in 4 up to three instalments a month.
+
+**Prose:** CPI 3.6% (October), CIPD 3%, Brightmine 3.2%; TPS employer 17.68% from April 2027 and the proposed member-rate cut; FCA BNPL figures; AJ Bell yield 3.3%; dividend rates unchanged in 2027/28 while savings and property income go to 24/44/49 (planned); umbrella regulation expected December 2027 and rolled-up holiday pay limits; night work "at least 7 hours" and AfC unsocial-hours rates; SDLT non-resident refund and shared ownership SDLT; PPR final period 36 months for disability/care and absences; employers' liability GB only (NI Order 1972); Scottish periodical allowance s9(1)(d) and s13(2); NHS 600 kcal deficit.
+
+**Sitewide sweep:** trading allowance £3,000 marked planned (seven places on five pages); First Homes and shared ownership income caps "£80,000 or less" (four places); no sideways scroll at 375 px on spousal maintenance and shared ownership; calorie cards with thousands separators.
+
+Ledger now 1,935 entries; 66 new guards.
+
 ## 2026-12-02 (round 23) — Student loan write-off dates, Pension Credit couples, speeding in Scotland and NI
 
 Twenty-third `/calkcheck` pass (report: `AUDIT-2026-12-02-b.md`): the pages from round 5 (27 September), with landlord tax in place of buy-to-let mortgage (rechecked in round 22). 70 defects on 20/20 pages, 4 HIGH, 17 MED, 49 LOW.

@@ -98,7 +98,7 @@ export default function RentVsBuyCalculator() {
   const [rate, setRate] = useState('5.97')
   const [term, setTerm] = useState('25')
   const [rent, setRent] = useState('1200')
-  const [hGrowth, setHGrowth] = useState('3')
+  const [hGrowth, setHGrowth] = useState('2')
   const [rGrowth, setRGrowth] = useState('3')
   const [years, setYears] = useState('10')
   const [ftb, setFtb] = useState(true)
@@ -125,8 +125,8 @@ export default function RentVsBuyCalculator() {
         <div><label className="block text-sm font-medium mb-2">Mortgage Rate (%)</label><input type="number" min="0" max="15" step="0.01" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label="Mortgage Rate (%)" /><p className="text-xs text-muted-foreground mt-1">5.97% = average 2-year fix, Moneyfacts, start of Nov 2026</p></div>
         <div><label className="block text-sm font-medium mb-2">Mortgage Term (years)</label><input type="number" min="1" max="40" value={term} onChange={(e) => setTerm(e.target.value)} className={inputClass} aria-label="Mortgage Term (years)" /></div>
         <div><label className="block text-sm font-medium mb-2">Monthly Rent</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={rent} onChange={(e) => setRent(e.target.value)} className={moneyClass} aria-label="Monthly Rent" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">House Price Growth (%/yr)</label><input type="number" min="-5" max="15" step="0.5" value={hGrowth} onChange={(e) => setHGrowth(e.target.value)} className={inputClass} aria-label="House Price Growth (%/yr)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Rent Growth (%/yr)</label><input type="number" min="0" max="15" step="0.5" value={rGrowth} onChange={(e) => setRGrowth(e.target.value)} className={inputClass} aria-label="Rent Growth (%/yr)" /></div>
+        <div><label className="block text-sm font-medium mb-2">House Price Growth (%/yr)</label><input type="number" min="-5" max="15" step="0.5" value={hGrowth} onChange={(e) => setHGrowth(e.target.value)} className={inputClass} aria-label="House Price Growth (%/yr)" /><p className="text-xs text-muted-foreground mt-1">2% = long-run assumption. ONS: house prices +1.2% in the year to Sep 2026</p></div>
+        <div><label className="block text-sm font-medium mb-2">Rent Growth (%/yr)</label><input type="number" min="0" max="15" step="0.5" value={rGrowth} onChange={(e) => setRGrowth(e.target.value)} className={inputClass} aria-label="Rent Growth (%/yr)" /><p className="text-xs text-muted-foreground mt-1">ONS: rents +3.8% in the year to Oct 2026</p></div>
         <div><label className="block text-sm font-medium mb-2">Comparison Period (years)</label><input type="number" min="1" max="40" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Comparison Period (years)" /></div>
         <div><label className="block text-sm font-medium mb-2">Legal &amp; Survey Fees</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={buyCosts} onChange={(e) => setBuyCosts(e.target.value)} className={moneyClass} aria-label="Legal and Survey Fees" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Maintenance (% of value/yr)</label><input type="number" min="0" max="5" step="0.1" value={maint} onChange={(e) => setMaint(e.target.value)} className={inputClass} aria-label="Maintenance (% of value per year)" /></div>

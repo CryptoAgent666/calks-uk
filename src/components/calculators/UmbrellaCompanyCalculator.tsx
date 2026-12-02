@@ -109,7 +109,7 @@ export default function UmbrellaCompanyCalculator() {
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>2026/27 annual estimate for England, Wales and Northern Ireland, with no student loan. Qualifying earnings are pay between £6,240 and £50,270; setting your pension to 0% treats you as opted out, so the employer 3% stops too. Holiday pay is funded from the same assignment income, so these annual figures include it whether it is rolled up (12.07%) or banked.</p>
+            <p>2026/27 annual estimate for England, Wales and Northern Ireland, with no student loan. Qualifying earnings are pay between £6,240 and £50,270; setting your pension to 0% treats you as opted out, so the employer 3% stops too. Holiday pay is funded from the same assignment income, so these annual figures include it whether it is banked or rolled up at 12.07% (allowed only for irregular-hours and part-year workers).</p>
           </div>
         </div>
       )}

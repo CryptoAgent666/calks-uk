@@ -6482,6 +6482,402 @@
    "now": "January cap worked example",
    "what": "boiler replacement (Ofgem January 2027 merge, 2 December 2026)",
    "ctx": "boiler"
+  },
+  {
+   "was": "new kitchen or a new boiler",
+   "now": "extension or a loft conversion",
+   "what": "property CGT improvements (calkcheck round 24, 2 December 2026)",
+   "ctx": "property gain|improvement|enhancement"
+  },
+  {
+   "was": "then £10 a day once the return is 3 months late, with interest",
+   "now": "whichever is higher",
+   "what": "UK property return penalties (calkcheck round 24, 2 December 2026)",
+   "ctx": "60 days|UK property|late"
+  },
+  {
+   "was": "£50k becomes £272k",
+   "now": "takes three tax years",
+   "what": "rent vs buy deposit growth (calkcheck round 24, 2 December 2026)",
+   "ctx": "ISA|deposit"
+  },
+  {
+   "was": "grows to £272k over 25 years",
+   "now": "takes three tax years",
+   "what": "rent vs buy deposit growth (calkcheck round 24, 2 December 2026)",
+   "ctx": "ISA|deposit"
+  },
+  {
+   "was": "buying ahead by £46,365 after 10 years, and ahead from year 3",
+   "now": "buying ahead from year seven",
+   "what": "rent vs buy example (calkcheck round 24, 2 December 2026)",
+   "ctx": "Net position|buying"
+  },
+  {
+   "was": "3% house price and rent growth",
+   "now": "long-run house price assumption",
+   "what": "rent vs buy example (calkcheck round 24, 2 December 2026)",
+   "ctx": "deposit|Assumptions"
+  },
+  {
+   "was": "leasehold adds <a href=\"/calculator/ground-rent-calculator/\"",
+   "now": "peppercorn ground rent",
+   "what": "rent vs buy leasehold (calkcheck round 24, 2 December 2026)",
+   "ctx": "service charge"
+  },
+  {
+   "was": "leasehold ground rent of £100-£500",
+   "now": "peppercorn ground rent",
+   "what": "rent vs buy leasehold (calkcheck round 24, 2 December 2026)",
+   "ctx": "service charge|leasehold"
+  },
+  {
+   "was": "local first-time buyers earning under £80k",
+   "now": "household income cap",
+   "what": "First Homes income cap (calkcheck round 24, 2 December 2026)",
+   "ctx": "First Homes"
+  },
+  {
+   "was": "against a saving of £6,200 or more",
+   "now": "relief at source or salary sacrifice",
+   "what": "income tax pension example (calkcheck round 24, 2 December 2026)",
+   "ctx": "pension"
+  },
+  {
+   "was": "salary sacrifice for childcare",
+   "now": "closed to new entrants",
+   "what": "childcare vouchers (calkcheck round 24, 2 December 2026)",
+   "ctx": "Gift Aid|childcare"
+  },
+  {
+   "was": "3.1% in the 12 months to August 2026",
+   "now": "October CPI",
+   "what": "CPI (calkcheck round 24, 2 December 2026)",
+   "ctx": "CPI|inflation"
+  },
+  {
+   "was": "Labour Market Outlook for summer 2026",
+   "now": "CIPD autumn outlook",
+   "what": "pay awards (calkcheck round 24, 2 December 2026)",
+   "ctx": "CIPD|pay award"
+  },
+  {
+   "was": "1.10526 ÷ 1.031 − 1",
+   "now": "October CPI",
+   "what": "pay rise real terms example (calkcheck round 24, 2 December 2026)",
+   "ctx": "Real|inflation"
+  },
+  {
+   "was": "which the government expects in 2027",
+   "now": "December target",
+   "what": "umbrella regulation (calkcheck round 24, 2 December 2026)",
+   "ctx": "umbrella|Fair Work"
+  },
+  {
+   "was": "Giant Pay, Parasol, NumberMill, Brookson",
+   "now": "check current accreditation",
+   "what": "umbrella brands (calkcheck round 24, 2 December 2026)",
+   "ctx": "umbrella|FCSA|Professional Passport"
+  },
+  {
+   "was": "Giant, Parasol, NumberMill and ClearSky",
+   "now": "check current accreditation",
+   "what": "umbrella brands (calkcheck round 24, 2 December 2026)",
+   "ctx": "umbrella|FCSA|Professional Passport"
+  },
+  {
+   "was": "£75 to £90 an hour",
+   "now": "about sixty-seven pounds an hour minimum",
+   "what": "freelance minimum rate (calkcheck round 24, 2 December 2026)",
+   "ctx": "hour"
+  },
+  {
+   "was": "must be 7 hours long",
+   "now": "at least seven hours",
+   "what": "night period (calkcheck round 24, 2 December 2026)",
+   "ctx": "night|midnight"
+  },
+  {
+   "was": "different 7-hour period",
+   "now": "at least seven hours",
+   "what": "night period (calkcheck round 24, 2 December 2026)",
+   "ctx": "night|midnight"
+  },
+  {
+   "was": "set by sector between 4 and 16.5%",
+   "now": "sector rates with first-year discount",
+   "what": "VAT flat rate scheme (calkcheck round 24, 2 December 2026)",
+   "ctx": "Flat Rate|flat rate"
+  },
+  {
+   "was": "between 4 and 16.5%",
+   "now": "sector rates with first-year discount",
+   "what": "VAT flat rate scheme (calkcheck round 24, 2 December 2026)",
+   "ctx": "Flat Rate|flat rate"
+  },
+  {
+   "was": "Manual spreadsheet uploads were banned",
+   "now": "digital links",
+   "what": "MTD for VAT (calkcheck round 24, 2 December 2026)",
+   "ctx": "MTD|spreadsheet|digital"
+  },
+  {
+   "was": "MOSS or OSS",
+   "now": "EU OSS or IOSS",
+   "what": "VAT records (calkcheck round 24, 2 December 2026)",
+   "ctx": "OSS|records"
+  },
+  {
+   "was": "Direct Debit buys 3 extra days",
+   "now": "extra working days",
+   "what": "VAT Direct Debit (calkcheck round 24, 2 December 2026)",
+   "ctx": "Direct Debit"
+  },
+  {
+   "was": "gives 3 extra days",
+   "now": "extra working days",
+   "what": "VAT Direct Debit (calkcheck round 24, 2 December 2026)",
+   "ctx": "Direct Debit"
+  },
+  {
+   "was": "15-25% rise against 3-5%",
+   "now": "job-switch premium",
+   "what": "pay rise switching (calkcheck round 24, 2 December 2026)",
+   "ctx": "Switch|switch|counter"
+  },
+  {
+   "was": "households earning under £80k",
+   "now": "household income cap",
+   "what": "First Homes income cap (calkcheck round 24, 2 December 2026)",
+   "ctx": "First Homes"
+  },
+  {
+   "was": "household income must be under £80,000",
+   "now": "or less",
+   "what": "shared ownership income cap (calkcheck round 24, 2 December 2026)",
+   "ctx": "shared ownership|London|afford"
+  },
+  {
+   "was": "Household income must be under £80,000",
+   "now": "or less",
+   "what": "shared ownership income cap (calkcheck round 24, 2 December 2026)",
+   "ctx": "London|afford"
+  },
+  {
+   "was": "allowance (£3,000 from 6 April 2027)",
+   "now": "planned from April",
+   "what": "trading allowance Budget 2026 (calkcheck round 24, 2 December 2026)",
+   "ctx": "trading allowance|Trading Allowance"
+  },
+  {
+   "was": "which rises to £3,000 from 6 April 2027",
+   "now": "plans to raise",
+   "what": "trading allowance Budget 2026 (calkcheck round 24, 2 December 2026)",
+   "ctx": "trading allowance"
+  },
+  {
+   "was": "threshold (rising to £3,000 from 6 April 2027",
+   "now": "planned to rise",
+   "what": "trading allowance Budget 2026 (calkcheck round 24, 2 December 2026)",
+   "ctx": "trading allowance"
+  },
+  {
+   "was": "tax year (£3,000 from 6 April 2027)",
+   "now": "planned from April",
+   "what": "trading allowance Budget 2026 (calkcheck round 24, 2 December 2026)",
+   "ctx": "self-employ|register"
+  },
+  {
+   "was": "BNPL use at 26% of UK adults",
+   "now": "Financial Lives survey",
+   "what": "BNPL usage (calkcheck round 24, 2 December 2026)",
+   "ctx": "BNPL|Financial Lives"
+  },
+  {
+   "was": "£6+ billion outstanding",
+   "now": "PS one of twenty-six lending figure",
+   "what": "BNPL lending (calkcheck round 24, 2 December 2026)",
+   "ctx": "BNPL"
+  },
+  {
+   "was": "spend 30-50% more on BNPL",
+   "now": "Citizens Advice research",
+   "what": "BNPL spending (calkcheck round 24, 2 December 2026)",
+   "ctx": "BNPL|cash"
+  },
+  {
+   "was": "£350+ running across 2-3 platforms",
+   "now": "Citizens Advice research",
+   "what": "BNPL spending (calkcheck round 24, 2 December 2026)",
+   "ctx": "BNPL"
+  },
+  {
+   "was": "about 3.4% in 2026",
+   "now": "AJ Bell autumn dashboard",
+   "what": "FTSE dividend yield (calkcheck round 24, 2 December 2026)",
+   "ctx": "FTSE"
+  },
+  {
+   "was": "forecast of about 3.4%",
+   "now": "AJ Bell autumn dashboard",
+   "what": "FTSE dividend yield (calkcheck round 24, 2 December 2026)",
+   "ctx": "FTSE"
+  },
+  {
+   "was": "Couples can make more of it",
+   "now": "Married couples and civil partners",
+   "what": "dividend allowance couples (calkcheck round 24, 2 December 2026)",
+   "ctx": "dividend|spouse|allowance"
+  },
+  {
+   "was": "12% above £104,414",
+   "now": "twelve per cent from the top threshold",
+   "what": "TPS contribution tiers (calkcheck round 24, 2 December 2026)",
+   "ctx": "£104,413"
+  },
+  {
+   "was": "revalued each April by CPI plus 1.6% until you retire",
+   "now": "CPI alone once you leave",
+   "what": "TPS revaluation (calkcheck round 24, 2 December 2026)",
+   "ctx": "Teacher|career average|CPI"
+  },
+  {
+   "was": "remedy working through between",
+   "now": "Court of Appeal",
+   "what": "McCloud remedy (calkcheck round 24, 2 December 2026)",
+   "ctx": "McCloud"
+  },
+  {
+   "was": "Max Tax-Free Lump Sum",
+   "now": "Max Lump Sum",
+   "what": "TPS lump sum allowance (calkcheck round 24, 2 December 2026)",
+   "ctx": "Lump|lump"
+  },
+  {
+   "was": "which charge RPI only (4.1%",
+   "now": "lower of RPI and Bank Rate plus one",
+   "what": "student loan interest Plans 1 and 4 (calkcheck round 24, 2 December 2026)",
+   "ctx": "Plan|RPI"
+  },
+  {
+   "was": "More than half of recent",
+   "now": "DfE forecasts",
+   "what": "Plan 5 repayment forecast (calkcheck round 24, 2 December 2026)",
+   "ctx": "Plan 5"
+  },
+  {
+   "was": "depreciation records for 5 years",
+   "now": "six years from the end of the accounting period",
+   "what": "AIA record keeping (calkcheck round 24, 2 December 2026)",
+   "ctx": "AIA|asset|records"
+  },
+  {
+   "was": "Insurance is never included",
+   "now": "rarely included",
+   "what": "car lease insurance (calkcheck round 24, 2 December 2026)",
+   "ctx": "lease|Contract Hire"
+  },
+  {
+   "was": "Insurance, tax and servicing are left out",
+   "now": "road tax on the buy side",
+   "what": "car lease road tax (calkcheck round 24, 2 December 2026)",
+   "ctx": "Compared|lease|left out"
+  },
+  {
+   "was": "Leasing is £5,037 cheaper",
+   "now": "road tax included",
+   "what": "car lease example (calkcheck round 24, 2 December 2026)",
+   "ctx": "lease|HP"
+  },
+  {
+   "was": "a net cost of £16,737",
+   "now": "road tax included",
+   "what": "car lease example (calkcheck round 24, 2 December 2026)",
+   "ctx": "depreciation|lease|HP"
+  },
+  {
+   "was": "around the four to five year mark",
+   "now": "five years or more",
+   "what": "car lease break-even (calkcheck round 24, 2 December 2026)",
+   "ctx": "buying|leasing"
+  },
+  {
+   "was": "virtually all UK businesses",
+   "now": "businesses in Great Britain",
+   "what": "employers liability scope (calkcheck round 24, 2 December 2026)",
+   "ctx": "Employers|1969|liability"
+  },
+  {
+   "was": "legal requirement for most UK businesses",
+   "now": "businesses in Great Britain",
+   "what": "employers liability scope (calkcheck round 24, 2 December 2026)",
+   "ctx": "Employers|liability"
+  },
+  {
+   "was": "Legal requirement for UK businesses",
+   "now": "employers in Great Britain",
+   "what": "employers liability scope (calkcheck round 24, 2 December 2026)",
+   "ctx": "liability"
+  },
+  {
+   "was": "capped at 3 years in Scotland",
+   "now": "dependency support in Scotland",
+   "what": "Scottish periodical allowance (calkcheck round 24, 2 December 2026)",
+   "ctx": "Scotland"
+  },
+  {
+   "was": "3 years at most in Scotland",
+   "now": "dependency support in Scotland",
+   "what": "Scottish periodical allowance (calkcheck round 24, 2 December 2026)",
+   "ctx": "Scotland"
+  },
+  {
+   "was": "Choosing Scotland caps it at 3 years",
+   "now": "section nine",
+   "what": "Scottish periodical allowance (calkcheck round 24, 2 December 2026)",
+   "ctx": "Scotland"
+  },
+  {
+   "was": "P6 and P7 if you get Scottish Child Payment. Wales",
+   "now": "choose the nation",
+   "what": "free school meals nations (calkcheck round 24, 2 December 2026)",
+   "ctx": "Scotland|Wales"
+  },
+  {
+   "was": "typically 1,400 to 1,800 kcal",
+   "now": "about eleven hundred",
+   "what": "BMR range (calkcheck round 24, 2 December 2026)",
+   "ctx": "BMR"
+  },
+  {
+   "was": "deficit of 500 to 750 kcal",
+   "now": "NHS suggests cutting around",
+   "what": "calorie deficit (calkcheck round 24, 2 December 2026)",
+   "ctx": "kg|deficit"
+  },
+  {
+   "was": "the FDA allows a tolerance",
+   "now": "label gives an average",
+   "what": "calorie labels (calkcheck round 24, 2 December 2026)",
+   "ctx": "calorie|label|FDA"
+  },
+  {
+   "was": "70% of dieters regaining",
+   "now": "weight regain is likely",
+   "what": "crash diets (calkcheck round 24, 2 December 2026)",
+   "ctx": "diet|regain"
+  },
+  {
+   "was": "15 to 25% below it to lose",
+   "now": "fixed deficit cards",
+   "what": "calorie targets (calkcheck round 24, 2 December 2026)",
+   "ctx": "TDEE|maintenance|lose"
+  },
+  {
+   "was": "Gain (0.5kg/wk)",
+   "now": "Lean Gain",
+   "what": "calorie gain card (calkcheck round 24, 2 December 2026)",
+   "ctx": "Gain"
   }
  ]
 }

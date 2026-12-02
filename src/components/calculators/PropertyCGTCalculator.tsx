@@ -17,11 +17,12 @@ function calculate(purchasePrice: number, salePrice: number, costs: number, impr
   // Partial Private Residence Relief. The final 9 months always count once the
   // property has been your main home. If you lived there up to the sale they
   // already fall inside the occupation period, so they are not added twice.
+  // Years can be entered with decimals (2.5 = 2 years 6 months); relief is worked in whole months.
   let pprRelief = 0
   let pprMonths = 0
-  const totalMonths = yearsOwned * 12
+  const totalMonths = Math.round(yearsOwned * 12)
   if (totalMonths > 0 && lived > 0) {
-    const occupied = lived * 12
+    const occupied = Math.round(lived * 12)
     pprMonths = livedUntilSale ? Math.max(occupied, FINAL_PERIOD_MONTHS) : occupied + FINAL_PERIOD_MONTHS
     pprMonths = Math.min(pprMonths, totalMonths)
     pprRelief = gain * (pprMonths / totalMonths)
@@ -59,8 +60,8 @@ export default function PropertyCGTCalculator() {
   const c = parseFloat(costs.replace(/,/g,'')) || 0
   const imp = parseFloat(improvements.replace(/,/g,'')) || 0
   const inc = parseFloat(income.replace(/,/g,'')) || 0
-  const yo = parseInt(yearsOwned) || 0
-  const yl = parseInt(yearsLived) || 0
+  const yo = Math.max(0, parseFloat(yearsOwned) || 0)
+  const yl = Math.max(0, parseFloat(yearsLived) || 0)
   const untilSale = livedUntilSale === 'yes'
   const result = useMemo(() => calculate(p, s, c, imp, inc, mainHome, yo, yl, untilSale), [p, s, c, imp, inc, mainHome, yo, yl, untilSale])
 
@@ -72,12 +73,13 @@ export default function PropertyCGTCalculator() {
         <div><label className="block text-sm font-medium mb-2">Buying/Selling Costs</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={costs} onChange={(e) => setCosts(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Buying/Selling Costs" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Improvements</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={improvements} onChange={(e) => setImprovements(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Improvements" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Other Income</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Other Income" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Years Owned</label><input type="number" min="0" max="50" value={yearsOwned} onChange={(e) => setYearsOwned(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years Owned" /></div>
+        <div><label className="block text-sm font-medium mb-2">Years Owned</label><input type="number" min="0" max="50" step="any" value={yearsOwned} onChange={(e) => setYearsOwned(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years Owned" /></div>
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={mainHome} onChange={(e) => setMainHome(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I lived in it as my main home at some point (Private Residence Relief)</span></label>
+      <p className="text-xs text-muted-foreground">Own it jointly? Enter your own share of the prices, costs and improvements: each owner works out the tax on their share, with their own £3,000 exemption and their own income. Years can include months as decimals (2.5 = 2 years 6 months).</p>
       {mainHome && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div><label className="block text-sm font-medium mb-2">Years Lived In as Main Home</label><input type="number" min="0" max="50" value={yearsLived} onChange={(e) => setYearsLived(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years Lived In as Main Home" /></div>
+          <div><label className="block text-sm font-medium mb-2">Years Lived In as Main Home</label><input type="number" min="0" max="50" step="any" value={yearsLived} onChange={(e) => setYearsLived(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years Lived In as Main Home" /></div>
           <div><label className="block text-sm font-medium mb-2">Did You Live There Until the Sale?</label><select value={livedUntilSale} onChange={(e) => setLivedUntilSale(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Did You Live There Until the Sale?"><option value="no">No, I moved out before selling</option><option value="yes">Yes, it was my home up to the sale</option></select></div>
         </div>
       )}
@@ -105,7 +107,7 @@ export default function PropertyCGTCalculator() {
                 </tbody>
               </table>
               <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-                <p>CGT on property: 18% on the part of the gain inside your unused basic rate band, 24% above it. Report and pay within 60 days of completion. The last 9 months of ownership always count for relief if the property was your main home at some point. Letting Relief, which now applies only where you shared the home with a tenant, is not included.</p>
+                <p>CGT on property: 18% on the part of the gain inside your unused basic rate band, 24% above it. Report and pay within 60 days of completion. The last 9 months of ownership always count for relief if the property was your main home at some point (36 months if it is your only home and you are disabled or in long-term residential care). Letting Relief, which now applies only where you shared the home with a tenant, is not included, and nor are absences that still qualify for relief: up to 3 years for any reason, up to 4 years living away for work in the UK and any period working abroad, provided you lived there before and afterwards unless your work prevented it. Gift Aid donations and pension contributions paid net of basic-rate relief widen your basic rate band, so more of the gain can fall at 18% than shown here.</p>
               </div>
             </>
           )}

@@ -3,7 +3,9 @@ import { formatCurrency, formatPercent } from '@/utils'
 import ShareRow, { useUrlParam } from '@/components/ShareRow'
 
 const PERSONAL_ALLOWANCE = 12_570
-const BASIC_RATE_LIMIT = 50_270      // gross income where 40% starts on a full allowance
+// Reference only: gross income where 40% starts on a full allowance. The calculation below uses
+// PERSONAL_ALLOWANCE + BASIC_RATE_BAND so the 40% band moves down when the allowance tapers.
+const BASIC_RATE_LIMIT = 50_270
 const BASIC_RATE_BAND = 37_700       // width of the 20% band in taxable income
 const HIGHER_RATE_LIMIT = 125_140    // taxable income where 45% starts
 const PA_TAPER_START = 100_000
@@ -20,13 +22,6 @@ function calculateEmployeeNI(gross: number) {
   const additional = Math.max(0, gross - NI_UPPER_EARNINGS_LIMIT)
   return main * NI_MAIN_RATE + additional * NI_ADDITIONAL_RATE
 }
-
-const TAX_BANDS = [
-  { name: 'Personal Allowance', rate: 0, from: 0, to: PERSONAL_ALLOWANCE },
-  { name: 'Basic Rate', rate: 0.20, from: PERSONAL_ALLOWANCE, to: BASIC_RATE_LIMIT },
-  { name: 'Higher Rate', rate: 0.40, from: BASIC_RATE_LIMIT, to: HIGHER_RATE_LIMIT },
-  { name: 'Additional Rate', rate: 0.45, from: HIGHER_RATE_LIMIT, to: Infinity },
-]
 
 function calculateIncomeTax(gross: number) {
   // Personal Allowance taper: reduced by £1 for every £2 over £100,000

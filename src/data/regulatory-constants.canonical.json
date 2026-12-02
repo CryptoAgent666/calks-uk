@@ -7133,13 +7133,16 @@
         "src/data/budget-2026.ts",
         "src/components/calculators/Budget2026Calculator.tsx"
       ],
-      "source_url": "https://www.gov.uk/government/publications/changes-to-tax-rates-for-property-savings-and-dividend-income/change-to-tax-rates-for-property-savings-and-dividend-income-technical-note",
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
       "status": "current",
       "change_frequency": "",
       "note": "Dividend Tax Calculator: RATES.additional = 0.3935, also labelled 'Additional Rate (39.35%)'",
       "official_value": "39.35",
       "confidence": "high",
-      "freshness_note": "Dividend additional rate remains 39.35% for 2026-27. Budget 2025 raised the ordinary and upper rates by 2pp from 6 Apr 2026 but explicitly left the additional rate unchanged. Confirmed by HMRC technic"
+      "freshness_note": "Dividend additional rate remains 39.35% for 2026-27. Budget 2025 raised the ordinary and upper rates by 2pp from 6 Apr 2026 but explicitly left the additional rate unchanged. Confirmed by HMRC technic",
+      "changes_next_fy": "Unchanged for 2027/28 (Budget 2026 Annex A); savings and property income planned at 24/44/49 from 6 April 2027.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
     },
     {
       "key": "dividend_allowance",
@@ -7165,13 +7168,16 @@
         "src/data/calculators.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/tax-on-dividends",
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
       "status": "current",
       "change_frequency": "",
       "note": "Dividend allowance GBP500 (divAllowance) in AnnualTaxSummaryCalculator",
       "official_value": "500",
       "confidence": "high",
-      "freshness_note": "Dividend allowance remains GBP 500 for 2026-27. HMRC technical note states 'the dividend allowance will remain unchanged' at 500; gov.uk/tax-on-dividends confirms GBP 500."
+      "freshness_note": "Dividend allowance remains GBP 500 for 2026-27. HMRC technical note states 'the dividend allowance will remain unchanged' at 500; gov.uk/tax-on-dividends confirms GBP 500.",
+      "changes_next_fy": "Unchanged for 2027/28 (Budget 2026 Annex A); savings and property income planned at 24/44/49 from 6 April 2027.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
     },
     {
       "key": "dividend_basic_rate",
@@ -7200,7 +7206,7 @@
         "src/data/budget-2026.ts",
         "src/components/calculators/Budget2026Calculator.tsx"
       ],
-      "source_url": "https://www.gov.uk/government/publications/changes-to-tax-rates-for-property-savings-dividend-income/changes-to-tax-rates-for-property-savings-dividend-income",
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
       "status": "current",
       "change_frequency": "",
       "note": "Dividend basic rate 10.75% (0.1075) in AnnualTaxSummaryCalculator",
@@ -7208,7 +7214,10 @@
       "confidence": "high",
       "freshness_note": "APPLIED 2026-06. Budget 2025 raised the dividend ordinary (basic) rate from 8.75% to 10.75% effective 6 Apr 2026 (current 2026-27 year). Site updated to 10.75% across all dividend calculators. Confirmed by three primary gov.uk",
       "fixed": true,
-      "fixed_date": "2026-06-16"
+      "fixed_date": "2026-06-16",
+      "changes_next_fy": "Unchanged for 2027/28 (Budget 2026 Annex A); savings and property income planned at 24/44/49 from 6 April 2027.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
     },
     {
       "key": "dividend_higher_rate",
@@ -7230,7 +7239,7 @@
         "src/data/budget-2026.ts",
         "src/components/calculators/Budget2026Calculator.tsx"
       ],
-      "source_url": "https://www.gov.uk/government/publications/changes-to-tax-rates-for-property-savings-dividend-income/changes-to-tax-rates-for-property-savings-dividend-income",
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
       "status": "current",
       "change_frequency": "",
       "note": "Dividend higher rate 35.75% (0.3575) in AnnualTaxSummaryCalculator",
@@ -7238,7 +7247,10 @@
       "confidence": "high",
       "freshness_note": "APPLIED 2026-06. Budget 2025 raised the dividend upper (higher) rate from 33.75% to 35.75% effective 6 Apr 2026 (current 2026-27 year). Site updated to 35.75% across all dividend calculators. Confirmed by three primary gov.uk",
       "fixed": true,
-      "fixed_date": "2026-06-16"
+      "fixed_date": "2026-06-16",
+      "changes_next_fy": "Unchanged for 2027/28 (Budget 2026 Annex A); savings and property income planned at 24/44/49 from 6 April 2027.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
     },
     {
       "key": "divorce_court_fee",
@@ -12807,12 +12819,15 @@
         "computed"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/TeachersPensionCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/tax-on-your-private-pension",
       "status": "current",
       "change_frequency": "",
-      "note": "annuity/pension-drawdown/pension-lump-sum/pension-annual-allowance: max lifetime tax-free lump sum £268,275 (replaced LTA from Apr 2024)"
+      "note": "TPS widget splits the maximum lump sum into tax-free (up to £268,275) and taxable parts; a TPS pension above about £62,600 a year gives a partly taxable maximum lump sum.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
     },
     {
       "key": "magistrates_speeding_fine_max",
@@ -18139,14 +18154,14 @@
       "source_url": "https://www.gov.uk/government/publications/student-loans-a-guide-to-terms-and-conditions/student-loans-a-guide-to-terms-and-conditions-2026-to-2027",
       "status": "current",
       "change_frequency": "",
-      "note": "StudentLoanTotalCostCalculator: Plan 1 interest rate (plans.plan1.interest = 4.3)",
+      "note": "Lower of RPI and Bank Rate + 1% (early-repay engine holds Bank Rate at 4%).",
       "official_value": "4.1",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-09-10",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
     },
     {
       "key": "plan1_student_loan_rate",
@@ -18551,14 +18566,14 @@
       "source_url": "https://www.gov.uk/repaying-your-student-loan/what-you-pay",
       "status": "current",
       "change_frequency": "",
-      "note": "Student Loan Early Repay Calculator: Plan 4 (Scotland) interest rate 4.3%",
+      "note": "Lower of RPI and Bank Rate + 1% (early-repay engine holds Bank Rate at 4%).",
       "official_value": "4.1",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-09-10",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
     },
     {
       "key": "plan4_repayment_rate",
@@ -26012,10 +26027,10 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.teacherspensions.co.uk/employers/managing-members/contributions/calculating-contributions.aspx",
+      "source_url": "https://assets.publishing.service.gov.uk/media/6a45148a8effd97622f53a70/Teachers_Pension_Scheme_E_W_2024_Actuarial_Valuation_Summary.pdf",
       "status": "current",
       "change_frequency": "",
-      "note": "teachers-pension-calculator: employer contribution 28.68% of pensionable pay. NOTE teacher-pay-calculator prose cites 23.68% (inconsistent)",
+      "note": "28.68% until 31 March 2027; prose gives both.",
       "conflict": true,
       "conflict_values": [
         28.68,
@@ -26023,7 +26038,10 @@
       ],
       "official_value": "28.68",
       "confidence": "high",
-      "freshness_note": "TPS (England & Wales) employer contribution rate is 28.68% (incl. 0.08% admin levy), held to March 2027. conflict_value 23.68 is the pre-Apr-2024 rate and is wrong. Current."
+      "freshness_note": "TPS (England & Wales) employer contribution rate is 28.68% (incl. 0.08% admin levy), held to March 2027. conflict_value 23.68 is the pre-Apr-2024 rate and is wrong. Current.",
+      "changes_next_fy": "17.68% from 1 April 2027 (2024 valuation: 17.6% + 0.08% administration levy).",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
     },
     {
       "key": "termination_payment_tax_free_threshold",
@@ -26242,8 +26260,9 @@
       "resolve_note": "FIXED 2026-07-08: tier 2 is 8.9% (band £36,199–£48,727.99 for 2026-27). Applied in both TPS components.",
       "official_value": "8.9",
       "official_source": "https://www.teacherspensions.co.uk/news/employers/2026/03/changes-to-member-contributions.aspx",
-      "verified_date": "2026-07-08",
-      "verify_method": "tier2-llm"
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source",
+      "changes_next_fy": "Proposed 0.2-point cut from April 2027 (consultation closed 30 Oct 2026, response due 2027); not yet law."
     },
     {
       "key": "tps_contribution_rate_tier3",
@@ -26266,10 +26285,11 @@
       "resolve_note": "FIXED 2026-07-08: tier 3 is 9.9% (band £48,728–£57,776.99 for 2026-27). Applied in both TPS components.",
       "official_value": "9.9",
       "official_source": "https://www.teacherspensions.co.uk/news/employers/2026/03/changes-to-member-contributions.aspx",
-      "verified_date": "2026-08-29",
-      "verify_method": "phase4 apply session: verified against primary source, applied to code, reconciled",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source",
       "confidence": "high",
-      "freshness_note": "Confirmed 2026-08-29 against TeachersPensionCalculator.tsx, which already carries the full 1 Apr 2026 tier table (7.4/8.9/9.9/10.5/11.6/12 with ceilings 36,198.99 / 48,727.99 / 57,776.99 / 76,572.99 / 104,413.99). The ledger row was merely still labelled uncertain. used_by corrected: TeacherPayCalculator does not carry these."
+      "freshness_note": "Confirmed 2026-08-29 against TeachersPensionCalculator.tsx, which already carries the full 1 Apr 2026 tier table (7.4/8.9/9.9/10.5/11.6/12 with ceilings 36,198.99 / 48,727.99 / 57,776.99 / 76,572.99 / 104,413.99). The ledger row was merely still labelled uncertain. used_by corrected: TeacherPayCalculator does not carry these.",
+      "changes_next_fy": "Proposed 0.2-point cut from April 2027 (consultation closed 30 Oct 2026, response due 2027); not yet law."
     },
     {
       "key": "tps_contribution_rate_tier4",
@@ -26292,10 +26312,11 @@
       "resolve_note": "FIXED 2026-07-08: tier 4 is 10.5% (band £57,777–£76,572.99 for 2026-27). Applied in both TPS components.",
       "official_value": "10.5",
       "official_source": "https://www.teacherspensions.co.uk/news/employers/2026/03/changes-to-member-contributions.aspx",
-      "verified_date": "2026-08-29",
-      "verify_method": "phase4 apply session: verified against primary source, applied to code, reconciled",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source",
       "confidence": "high",
-      "freshness_note": "Confirmed 2026-08-29 against TeachersPensionCalculator.tsx, which already carries the full 1 Apr 2026 tier table (7.4/8.9/9.9/10.5/11.6/12 with ceilings 36,198.99 / 48,727.99 / 57,776.99 / 76,572.99 / 104,413.99). The ledger row was merely still labelled uncertain. used_by corrected: TeacherPayCalculator does not carry these."
+      "freshness_note": "Confirmed 2026-08-29 against TeachersPensionCalculator.tsx, which already carries the full 1 Apr 2026 tier table (7.4/8.9/9.9/10.5/11.6/12 with ceilings 36,198.99 / 48,727.99 / 57,776.99 / 76,572.99 / 104,413.99). The ledger row was merely still labelled uncertain. used_by corrected: TeacherPayCalculator does not carry these.",
+      "changes_next_fy": "Proposed 0.2-point cut from April 2027 (consultation closed 30 Oct 2026, response due 2027); not yet law."
     },
     {
       "key": "tps_contribution_rate_tier5",
@@ -26318,10 +26339,11 @@
       "resolve_note": "FIXED 2026-07-08: tier 5 is 11.6% (band £76,573–£104,413.99 for 2026-27). Applied in both TPS components.",
       "official_value": "11.6",
       "official_source": "https://www.teacherspensions.co.uk/news/employers/2026/03/changes-to-member-contributions.aspx",
-      "verified_date": "2026-08-29",
-      "verify_method": "phase4 apply session: verified against primary source, applied to code, reconciled",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source",
       "confidence": "high",
-      "freshness_note": "Confirmed 2026-08-29 against TeachersPensionCalculator.tsx, which already carries the full 1 Apr 2026 tier table (7.4/8.9/9.9/10.5/11.6/12 with ceilings 36,198.99 / 48,727.99 / 57,776.99 / 76,572.99 / 104,413.99). The ledger row was merely still labelled uncertain. used_by corrected: TeacherPayCalculator does not carry these."
+      "freshness_note": "Confirmed 2026-08-29 against TeachersPensionCalculator.tsx, which already carries the full 1 Apr 2026 tier table (7.4/8.9/9.9/10.5/11.6/12 with ceilings 36,198.99 / 48,727.99 / 57,776.99 / 76,572.99 / 104,413.99). The ledger row was merely still labelled uncertain. used_by corrected: TeacherPayCalculator does not carry these.",
+      "changes_next_fy": "Proposed 0.2-point cut from April 2027 (consultation closed 30 Oct 2026, response due 2027); not yet law."
     },
     {
       "key": "tps_contribution_rate_tier6",
@@ -26344,10 +26366,11 @@
       "resolve_note": "FIXED 2026-07-08: top tier 6 is 12% (£104,414 and above for 2026-27). Applied in both TPS components.",
       "official_value": "12",
       "official_source": "https://www.teacherspensions.co.uk/news/employers/2026/03/changes-to-member-contributions.aspx",
-      "verified_date": "2026-08-29",
-      "verify_method": "phase4 apply session: verified against primary source, applied to code, reconciled",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source",
       "confidence": "high",
-      "freshness_note": "Confirmed 2026-08-29 against TeachersPensionCalculator.tsx, which already carries the full 1 Apr 2026 tier table (7.4/8.9/9.9/10.5/11.6/12 with ceilings 36,198.99 / 48,727.99 / 57,776.99 / 76,572.99 / 104,413.99). The ledger row was merely still labelled uncertain. used_by corrected: TeacherPayCalculator does not carry these."
+      "freshness_note": "Confirmed 2026-08-29 against TeachersPensionCalculator.tsx, which already carries the full 1 Apr 2026 tier table (7.4/8.9/9.9/10.5/11.6/12 with ceilings 36,198.99 / 48,727.99 / 57,776.99 / 76,572.99 / 104,413.99). The ledger row was merely still labelled uncertain. used_by corrected: TeacherPayCalculator does not carry these.",
+      "changes_next_fy": "Proposed 0.2-point cut from April 2027 (consultation closed 30 Oct 2026, response due 2027); not yet law."
     },
     {
       "key": "tps_lump_sum_commutation_ratio",
@@ -28919,7 +28942,8 @@
       "used_by": [
         "src/components/calculators/CarTaxCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/CarLeaseVsBuyCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/vehicle-tax-rate-tables",
       "status": "current",
@@ -28928,8 +28952,8 @@
       "official_value": "440",
       "confidence": "high",
       "freshness_note": "Expensive/premium car supplement is 440/year for 5 years (from the second time the vehicle is taxed), list price over 40,000; current on live gov.uk table for 2026-27.",
-      "verified_date": "2026-11-09",
-      "verify_method": "monitor alert 2026-11-09",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source",
       "changes_next_fy": "460 from 1 April 2027 (Annex A corrected 5 November 2026)."
     },
     {
@@ -29608,15 +29632,16 @@
       ],
       "used_by": [
         "src/components/calculators/CarTaxCalculator.tsx",
-        "src/components/calculators/PayPerMileCalculator.tsx"
+        "src/components/calculators/PayPerMileCalculator.tsx",
+        "src/components/calculators/CarLeaseVsBuyCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/vehicle-tax-rate-tables",
       "status": "current",
       "change_frequency": "",
       "note": "Car Tax calc: STANDARD_RATE = 200, VED standard rate (year 2+) 2026/27, all vehicles incl. EVs from April 2025; also stated in prose",
       "changes_next_fy": "£210 from 1 April 2027, first-year table in Annex A (Budget 2026): CarTaxCalculator.",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31"
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
     },
     {
       "key": "visa_fee_british_citizenship",
@@ -33144,7 +33169,7 @@
     },
     {
       "key": "cpi_12_month_rate",
-      "value": "3.1",
+      "value": "3.6",
       "unit": "%",
       "law": "ONS Consumer price inflation (statistic)",
       "theme": "other",
@@ -33157,16 +33182,16 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/august2026",
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
       "status": "current",
       "change_frequency": "",
-      "note": "CPI 3.1% in the 12 months to August 2026 (July 2.9%), released 16 Sep 2026. PayRiseCalculator default inflation (was 3.5%); prose said \"predicted 2.0-2.5%\".",
-      "official_value": "3.1",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r6",
+      "note": "CPI 3.6% in the 12 months to October 2026 (September 3.5%), released 18 Nov 2026. PayRiseCalculator default inflation 3.6 (was 3.1).",
+      "official_value": "3.6",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source",
       "confidence": "high",
       "volatile": true,
-      "changes_next_fy": "Monthly ONS release (September figure due ~21 Oct 2026)"
+      "changes_next_fy": "Monthly ONS release (November figure due 16 Dec 2026)"
     },
     {
       "key": "umbrella_paye_joint_liability_from",
@@ -41672,6 +41697,823 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-02",
       "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+    },
+    {
+      "key": "ons_uk_house_price_annual_change_sep_2026",
+      "value": "1.2",
+      "unit": "%",
+      "law": "ONS private rent and house prices",
+      "theme": "mortgage",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/RentVsBuyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "UK average £273,000, 12 months to September 2026. Shown as a hint; rent-vs-buy default growth is a 2% long-run assumption.",
+      "official_value": "1.2",
+      "confidence": "high",
+      "changes_next_fy": "Monthly; dated in prose.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "ons_uk_private_rent_annual_change_oct_2026",
+      "value": "3.8",
+      "unit": "%",
+      "law": "ONS private rent and house prices",
+      "theme": "mortgage",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RentVsBuyCalculator.tsx"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "UK average rent £1,411, 12 months to October 2026.",
+      "official_value": "3.8",
+      "confidence": "high",
+      "changes_next_fy": "Monthly; dated in prose.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "rent_vs_buy_default_house_price_growth",
+      "value": "2",
+      "unit": "% a year",
+      "law": "assumption (long-run)",
+      "theme": "mortgage",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RentVsBuyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Default changed 3 -> 2 in round 24; example: buying ahead £11,305 from year 7 (3%: £46,365 from year 3; 1.2%: renting ahead £14,557).",
+      "official_value": "2",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "sdlt_non_resident_refund_presence_days",
+      "value": "183",
+      "unit": "days in a continuous 365-day period",
+      "law": "FA 2003 Sch 9A",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StampDutyFTBCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/apply-for-a-repayment-of-the-non-uk-resident-stamp-duty-land-tax-surcharge",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Window starts no more than 364 days before completion and ends no more than 365 days after; claim within 2 years of the effective date.",
+      "official_value": "183",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "cgt_ppr_final_period_disabled_care_months",
+      "value": "36",
+      "unit": "months",
+      "law": "TCGA 1992 s225E",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PropertyCGTCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-sell-home",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Only home, and the owner is disabled or in long-term residential care (or their spouse is). Standard final period 9 months.",
+      "official_value": "36",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "cgt_ppr_absence_any_reason_years",
+      "value": "3",
+      "unit": "years",
+      "law": "TCGA 1992 s223",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PropertyCGTCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-sell-home",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Qualifying absence needs occupation before and after (relaxed for work).",
+      "official_value": "3",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "cgt_ppr_absence_uk_work_years",
+      "value": "4",
+      "unit": "years",
+      "law": "TCGA 1992 s223",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PropertyCGTCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-sell-home",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Working elsewhere in the UK; any period working abroad also qualifies.",
+      "official_value": "4",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "cgt_uk_property_return_late_6_12_month_penalty",
+      "value": "£300 or 5% of the tax due, whichever is higher",
+      "unit": "GBP",
+      "law": "FA 2009 Sch 55",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/compliance-checks-penalties-for-late-filing-ccfs18a",
+      "status": "current",
+      "change_frequency": "",
+      "note": "At 6 months and again at 12 months late; £100 initial penalty. Budget 2026 plans to change late-payment penalties when the sale is on an SA return (Finance Bill).",
+      "official_value": "£300 or 5% of the tax due, whichever is higher",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "childcare_vouchers_closed_new_entrants",
+      "value": "4 October 2018",
+      "unit": "date",
+      "law": "policy",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/help-with-childcare-costs",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Existing members can keep using them while they stay with the same employer.",
+      "official_value": "4 October 2018",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "sdlt_shared_ownership_ftb_relief_mv_cap",
+      "value": "500000",
+      "unit": "GBP",
+      "law": "FA 2003 Sch 6ZA para 6-8",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/stamp-duty-land-tax-manual/sdltm29885",
+      "status": "current",
+      "change_frequency": "",
+      "note": "FTB relief applies whether or not a market value election is made; no SDLT on the rent for a FTB.",
+      "official_value": "500000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "cipd_median_expected_pay_award",
+      "value": "3",
+      "unit": "%",
+      "law": "CIPD Labour Market Outlook (market data)",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.cipd.org/uk/knowledge/reports/labour-market-outlook/",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "Autumn 2026 (fieldwork 17 Sep-11 Oct 2026, n=2,051).",
+      "official_value": "3",
+      "confidence": "medium",
+      "changes_next_fy": "Quarterly",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "brightmine_median_pay_award",
+      "value": "3.2",
+      "unit": "%",
+      "law": "Brightmine pay trends (market data)",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.brightmine.com/uk/resources/total-rewards/pay-trends/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "Three months to October 2026.",
+      "official_value": "3.2",
+      "confidence": "medium",
+      "changes_next_fy": "Monthly",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "ons_regular_pay_growth",
+      "value": "3.5",
+      "unit": "%",
+      "law": "ONS Labour market overview",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/november2026",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "July to September 2026, regular pay.",
+      "official_value": "3.5",
+      "confidence": "high",
+      "changes_next_fy": "Monthly",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "umbrella_regulation_era2025_expected",
+      "value": "December 2027",
+      "unit": "date",
+      "law": "Employment Rights Act 2025 (roadmap)",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Expected date for umbrella company regulation under the ERA 2025 roadmap.",
+      "official_value": "December 2027",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "afc_unsocial_hours_england",
+      "value": "47/41/35/30 (Sat and nights); 94/83/69/60 (Sun and bank holidays)",
+      "unit": "% by band 1/2/3/4-9",
+      "law": "NHS Terms and Conditions Handbook s2 (England)",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhsemployers.org/publications/tchandbook",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Night = at least 7 hours including midnight to 5am under WTR; AfC unsocial hours = 8pm-6am Mon-Fri and all Saturday.",
+      "official_value": "47/41/35/30 (Sat and nights); 94/83/69/60 (Sun and bank holidays)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "afc_unsocial_hours_scotland_bands1_3",
+      "value": "50/44/37",
+      "unit": "% by band 1/2/3",
+      "law": "NHSScotland AfC Handbook",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.msg.scot.nhs.uk/pay-and-conditions/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Scottish handbook copy of 30 June 2026.",
+      "official_value": "50/44/37",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "vat_frs_sector_rate_range",
+      "value": "4-14.5",
+      "unit": "%",
+      "law": "VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "1% off in the first year of VAT registration; limited cost trader 16.5% separately.",
+      "official_value": "4-14.5",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "vat_annual_accounting_limits",
+      "value": "join £1,350,000; leave above £1,600,000",
+      "unit": "GBP turnover",
+      "law": "VAT Notice 732",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/vat-annual-accounting-scheme",
+      "status": "current",
+      "change_frequency": "",
+      "note": "9 monthly or 3 quarterly interim payments. Cash accounting has the same limits.",
+      "official_value": "join £1,350,000; leave above £1,600,000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "vat_partial_exemption_de_minimis",
+      "value": "£625 a month on average and no more than 50% of input VAT",
+      "unit": "GBP",
+      "law": "VAT Regulations 1995 reg 106",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/VatReturnCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/partial-exemption-vat-notice-706",
+      "status": "current",
+      "change_frequency": "",
+      "note": "£1,875 a quarter; standard method recovery % rounded up to the next whole number.",
+      "official_value": "£625 a month on average and no more than 50% of input VAT",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "tps_member_rates_2027_proposed",
+      "value": "-0.2 points on every tier above 7.4%",
+      "unit": "percentage points",
+      "law": "Teachers' Pension Scheme (Amendment) Regulations 2027 (proposed)",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/teachers-pension-scheme-regulations-2027-proposed-amendments",
+      "status": "current",
+      "change_frequency": "",
+      "note": "e.g. 8.9 -> 8.7%, 12 -> 11.8%. Consultation closed 30 Oct 2026.",
+      "official_value": "-0.2 points on every tier above 7.4%",
+      "confidence": "medium",
+      "changes_next_fy": "Response due 2027; apply only once made.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "bnpl_users_2024",
+      "value": "20% of UK adults (10.9 million), 12 months to May 2024",
+      "unit": "share of adults",
+      "law": "FCA Financial Lives 2024 (PS26/1 para 1.6)",
+      "theme": "debt",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.fca.org.uk/publication/policy/ps26-1.pdf",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "20% of UK adults (10.9 million), 12 months to May 2024",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "bnpl_lending_2024",
+      "value": "13 billion",
+      "unit": "GBP a year (over)",
+      "law": "FCA PS26/1",
+      "theme": "debt",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.fca.org.uk/publication/policy/ps26-1.pdf",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Over £13bn of BNPL lending in 2024.",
+      "official_value": "13 billion",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "clearpay_late_fee_cap",
+      "value": "£6 on orders under £24; otherwise the lower of £24 or 25% of the order",
+      "unit": "GBP",
+      "law": "provider terms (market)",
+      "theme": "debt",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.clearpay.co.uk/en-GB/help/48211546787481-What-is-spend-cap",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "£6 on orders under £24; otherwise the lower of £24 or 25% of the order",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "bnpl_pay_in_4_max_instalments_per_month",
+      "value": "3",
+      "unit": "instalments",
+      "law": "product structure (fortnightly)",
+      "theme": "debt",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/BNPLCalculator.tsx"
+      ],
+      "source_url": "https://www.fca.org.uk/publication/policy/ps26-1.pdf",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Fortnightly instalments: up to three can fall in one calendar month.",
+      "official_value": "3",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "ftse100_forward_dividend_yield_2026",
+      "value": "3.3",
+      "unit": "%",
+      "law": "AJ Bell Dividend Dashboard Q3 2026 (market data)",
+      "theme": "investment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ajbell.co.uk/sites/ajbell/files/AJB_Q3-2026-Dividend-dashboard.pdf",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "Data as of 14 Sep 2026.",
+      "official_value": "3.3",
+      "confidence": "medium",
+      "changes_next_fy": "Quarterly",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "plan4_writeoff_pre_2007",
+      "value": "age 65 or 30 years, whichever comes first",
+      "unit": "rule",
+      "law": "Education (Student Loans) (Repayment) Regulations",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentLoanEarlyRepayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Plan 4 loans first taken before 1 August 2007. Stated in notes, not modelled.",
+      "official_value": "age 65 or 30 years, whichever comes first",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "aia_sole_trader_marginal_rates_with_class4",
+      "value": "26/42/62/47 (England, Wales, NI); Scotland 26/27/48/44/47/50",
+      "unit": "% income tax + Class 4 NI",
+      "law": "derived (ITA 2007 + SSCBA 1992 s15)",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AnnualInvestmentAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/self-employed-national-insurance-rates",
+      "status": "current",
+      "change_frequency": "",
+      "note": "62% = 40% + 20% PA taper + 2% Class 4 in the £100k-£125,140 zone. Derived.",
+      "official_value": "26/42/62/47 (England, Wales, NI); Scotland 26/27/48/44/47/50",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "fsm_ni_uc_net_earnings_threshold",
+      "value": "15900",
+      "unit": "GBP a year (net, after tax)",
+      "law": "Education (NI) Order 1986 / DE eligibility criteria 2026-27",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FreeschoolMealsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/nutrition-and-school-meals",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "2026-27 school year (was £15,390 in 2025-26). No universal infant meals in NI.",
+      "official_value": "15900",
+      "confidence": "high",
+      "changes_next_fy": "Set each school year by the Department of Education (NI).",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "fsm_scotland_secondary_uc_monthly_earned_income_limit",
+      "value": "995",
+      "unit": "GBP a month earned income",
+      "law": "Education (Scotland) Act 1980 s53 / regulations",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FreeschoolMealsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.mygov.scot/school-meals",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Secondary pupils; P1-P5 universal; P6-P7 via Scottish Child Payment, Pension Credit, income-based ESA or Part VI support (mygov.scot updated 30 Oct 2026).",
+      "official_value": "995",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "fsm_wales_y7_8_uc_no_income_limit",
+      "value": "Years 7 and 8 on Universal Credit, no income limit",
+      "unit": "rule",
+      "law": "Welsh Government policy",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FreeschoolMealsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.wales/free-school-meals-rolled-out-pupils-years-7-and-8",
+      "status": "current",
+      "change_frequency": "",
+      "note": "From September 2026; all local authorities serving by January 2027 (press release 6 Nov 2026).",
+      "official_value": "Years 7 and 8 on Universal Credit, no income limit",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "fsm_wales_secondary_uc_threshold",
+      "value": "7400",
+      "unit": "GBP a year after tax (less than)",
+      "law": "Welsh Government",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FreeschoolMealsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.wales/free-school-meals-information-parents-and-carers",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Year 9 and above: UC household earnings must be less than £7,400 (page updated 11 Sep 2026).",
+      "official_value": "7400",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "car_lease_rental_restriction",
+      "value": "15",
+      "unit": "% of rental disallowed",
+      "law": "ITTOIA 2005 s48 / CTA 2009 s56",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/business-income-manual/bim47714",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Cars with CO2 emissions over 50g/km (from April 2021).",
+      "official_value": "15",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "el_ni_legislation",
+      "value": "Employer's Liability (Defective Equipment and Compulsory Insurance) (Northern Ireland) Order 1972",
+      "unit": "law",
+      "law": "NISI 1972/963 (N.I. 6); SR 1999/448 reg 3",
+      "theme": "insurance",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EmployersLiabilityCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/nisi/1972/963/contents",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The 1969 Act does not extend to NI (s7(2)); NI minimum cover also £5m; enforced by HSENI.",
+      "official_value": "Employer's Liability (Defective Equipment and Compulsory Insurance) (Northern Ireland) Order 1972",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "nhs_weight_loss_daily_deficit",
+      "value": "600",
+      "unit": "kcal a day",
+      "law": "NHS Better Health guidance",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhs.uk/better-health/lose-weight/calorie-counting/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "NHS: aim to reduce intake by around 600 calories a day.",
+      "official_value": "600",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "bmi_underweight_threshold",
+      "value": "18.5",
+      "unit": "kg/m2",
+      "law": "NHS adult BMI ranges",
+      "theme": "health",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/CalorieCalculator.tsx"
+      ],
+      "source_url": "https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Calorie calculator hides loss targets below 18.5 and for under-18s (maintenance only, NICE NG246).",
+      "official_value": "18.5",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
     }
   ],
   "status_summary": {

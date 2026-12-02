@@ -3,17 +3,19 @@ import { formatCurrency } from '@/utils'
 
 type Plan = 'pay3' | 'pay4' | 'financing'
 
-// perMonth = most instalments that can fall in one calendar month (Pay in 4 is collected every 2 weeks).
+// perMonth = most instalments that can fall in one calendar month. Pay in 4 is collected every 2 weeks,
+// so a purchase on the 1st has instalments on the 1st, 15th and 29th: up to three in one month.
 const PLANS: Record<Plan, { name: string; instalments: number; perMonth: number }> = {
   pay3: { name: 'Pay in 3 (monthly, interest-free)', instalments: 3, perMonth: 1 },
-  pay4: { name: 'Pay in 4 (every 2 weeks, interest-free)', instalments: 4, perMonth: 2 },
+  pay4: { name: 'Pay in 4 (every 2 weeks, interest-free)', instalments: 4, perMonth: 3 },
   financing: { name: 'Monthly financing (with interest)', instalments: 12, perMonth: 1 },
 }
 
-// Section 75 of the Consumer Credit Act covers single items with a cash price over £100 and up to £30,000.
-// It applies to BNPL (deferred payment credit) agreements made from 15 July 2026, when FCA regulation began.
+// Section 75 of the Consumer Credit Act covers each single item with a cash price over £100 and up to
+// £30,000, not the basket total. For interest-free BNPL (deferred payment credit, FCA PS26/1) it applies to
+// agreements made from 15 July 2026 with a lender that is not the retailer. Interest-bearing financing has
+// always been regulated credit, so Section 75 applies to it whatever the date.
 const S75_MIN = 100
-const S75_MAX = 30_000
 
 function calculate(amount: number, plan: Plan, customInstalments: number, customApr: number, lateFee = 6, missed = 0, otherMonthly = 0) {
   const info = PLANS[plan]
@@ -31,7 +33,8 @@ function calculate(amount: number, plan: Plan, customInstalments: number, custom
   const totalWithFees = totalPaid + lateFees
   const monthlyCommitment = payment * Math.min(info.perMonth, instalments)
   const combinedMonthly = monthlyCommitment + otherMonthly
-  const section75 = amount > S75_MIN && amount <= S75_MAX
+  // A purchase of £100 or less cannot contain an item over £100; above that, at least one item may qualify.
+  const section75 = amount > S75_MIN
 
   return { payment, totalPaid, interest, instalments, lateFees, totalWithFees, monthlyCommitment, combinedMonthly, section75, hasInterest: apr > 0 }
 }
@@ -90,8 +93,12 @@ export default function BNPLCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">All BNPL, per Month</p><p className="text-lg font-bold">{formatCurrency(result.combinedMonthly)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-            <p>This purchase adds up to {formatCurrency(result.monthlyCommitment)} a month{PLANS[plan].perMonth > 1 ? ' (two fortnightly instalments can fall in the same month)' : ''}, taking your BNPL total to {formatCurrency(result.combinedMonthly)} a month.</p>
-            <p>BNPL agreements made from 15 July 2026 are regulated by the FCA: the lender must check you can afford it, tell you the late fee before you sign and help if you struggle, and you can complain to the Financial Ombudsman. {result.section75 ? 'Section 75 protection also applies, as the item costs over £100 and no more than £30,000.' : 'Section 75 only covers items costing over £100 and up to £30,000.'} Agreements made before 15 July 2026 are not regulated. Missed payments can be reported to credit reference agencies.</p>
+            <p>This purchase adds up to {formatCurrency(result.monthlyCommitment)} a month{PLANS[plan].perMonth > 1 ? ' (up to three fortnightly instalments can fall in the same calendar month)' : ''}, taking your BNPL total to {formatCurrency(result.combinedMonthly)} a month.</p>
+            {plan === 'financing' ? (
+              <p>Interest-bearing financing is a regulated credit agreement whatever date you signed it: the lender must check you can afford it, you can complain to the Financial Ombudsman, and Section 75 covers each single item costing over £100 and up to £30,000. Missed payments can be reported to credit reference agencies.</p>
+            ) : (
+              <p>Interest-free BNPL agreements made from 15 July 2026 with a lender that is not the retailer are regulated by the FCA: the lender must check you can afford it, tell you the late fee before you sign and help if you struggle, and you can complain to the Financial Ombudsman. {result.section75 ? 'Section 75 protection also applies to those agreements for each single item costing over £100 and up to £30,000.' : 'Section 75 does not apply here, as it only covers single items costing over £100.'} Agreements made before 15 July 2026 are not regulated. Missed payments can be reported to credit reference agencies.</p>
+            )}
           </div>
         </div>
       )}

@@ -7,23 +7,41 @@ import { formatCurrency } from '@/utils'
 const RPI_2026 = 4.1
 // Plan 2 cap from 1 Sep 2026, confirmed to Aug 2027 only; the model assumes it continues.
 const PLAN2_CAP = 6
+// Plans 1 and 4 charge the lower of RPI and Bank Rate + 1%. Bank Rate is 4.00% (since 5 Nov 2026) and is
+// held there, so RPI applies unless the RPI assumption goes above 5%. Plan 5 charges RPI only.
+const BANK_RATE = 4
 const REPAYMENT_RATE = 0.09
 
 type PlanId = 'plan1' | 'plan2' | 'plan4' | 'plan5'
 
 // writeOff = years after the April you were first due to repay (gov.uk/repaying-your-student-loan/
 // when-your-student-loan-gets-written-off-or-cancelled). Plan 1 loans first taken before 1 Sep 2006
-// are written off at 65 instead, which is not modelled. fixedYears = model years (year 1 = 2026/27)
-// with the threshold held at its 2026/27 level: Plan 2 is frozen at £29,385 to April 2030, Plans 1,
-// 4 and 5 rise with RPI from April 2027. upper = Plan 2 income at which interest reaches the maximum.
-const PLANS: Record<PlanId, { threshold: number; upper?: number; writeOff: number; fixedYears: number }> = {
-  plan1: { threshold: 26_900, writeOff: 25, fixedYears: 1 },
-  plan2: { threshold: 29_385, upper: 52_885, writeOff: 30, fixedYears: 4 },
-  plan4: { threshold: 33_795, writeOff: 30, fixedYears: 1 },
-  plan5: { threshold: 25_000, writeOff: 40, fixedYears: 1 },
+// are written off at 65 instead, and Plan 4 loans first taken before 1 Aug 2007 at 65 or after 30
+// years, whichever is first; neither age rule is modelled. known = published thresholds by model year
+// (year 1 = 2026/27): Plan 2 is frozen at £29,385 to April 2030; Plan 1 is £28,005 and Plan 5 £26,025
+// in 2027/28; Plan 4's 2027/28 figure is not yet published. After the last known year each threshold
+// rises with the RPI assumption. upper = Plan 2 income at which interest reaches the maximum (frozen
+// alongside the threshold).
+const PLANS: Record<PlanId, { known: number[]; upper?: number; writeOff: number }> = {
+  plan1: { known: [26_900, 28_005], writeOff: 25 },
+  plan2: { known: [29_385, 29_385, 29_385, 29_385], upper: 52_885, writeOff: 30 },
+  plan4: { known: [33_795], writeOff: 30 },
+  plan5: { known: [25_000, 26_025], writeOff: 40 },
+}
+
+// Repayment threshold (and Plan 2 upper interest threshold) in model year `year`.
+function thresholdsFor(plan: PlanId, year: number, rpiAssumption: number) {
+  const p = PLANS[plan]
+  const last = p.known.length
+  const base = p.known[Math.min(year, last) - 1]
+  const uprate = Math.pow(1 + rpiAssumption / 100, Math.max(0, year - last))
+  const threshold = base * uprate
+  const upper = p.upper ? p.upper * (threshold / p.known[0]) : threshold
+  return { threshold, upper }
 }
 
 function interestRate(plan: PlanId, rpi: number, salary: number, lower: number, upper: number) {
+  if (plan === 'plan1' || plan === 'plan4') return Math.min(rpi, BANK_RATE + 1)
   if (plan !== 'plan2') return rpi
   const min = Math.min(rpi, PLAN2_CAP)
   const max = Math.min(rpi + 3, PLAN2_CAP)
@@ -33,7 +51,6 @@ function interestRate(plan: PlanId, rpi: number, salary: number, lower: number, 
 
 // Month-by-month repayments until the balance clears or the loan is written off.
 function simulate(plan: PlanId, startBalance: number, startSalary: number, salaryGrowth: number, rpiAssumption: number, maxMonths: number) {
-  const p = PLANS[plan]
   const payments: number[] = []
   let balance = startBalance
   let salary = startSalary
@@ -41,9 +58,7 @@ function simulate(plan: PlanId, startBalance: number, startSalary: number, salar
   let totalPaid = 0
   while (balance > 0.005 && months < maxMonths) {
     const year = Math.floor(months / 12) + 1
-    const uprate = Math.pow(1 + rpiAssumption / 100, Math.max(0, year - p.fixedYears))
-    const threshold = p.threshold * uprate
-    const upper = (p.upper ?? p.threshold) * uprate
+    const { threshold, upper } = thresholdsFor(plan, year, rpiAssumption)
     const rate = interestRate(plan, year === 1 ? RPI_2026 : rpiAssumption, salary, threshold, upper)
     balance += balance * (rate / 100 / 12)
     const payment = Math.min(Math.max(0, salary - threshold) * REPAYMENT_RATE / 12, balance)
@@ -61,9 +76,9 @@ function calculate(planId: string, balance: number, salary: number, lumpSum: num
   const p = PLANS[plan]
   const maxMonths = Math.max(0, p.writeOff - yearsRepaid) * 12
   const lump = Math.min(Math.max(0, lumpSum), balance)
-  const firstThreshold = p.threshold
-  const firstYearRate = interestRate(plan, RPI_2026, salary, firstThreshold, p.upper ?? firstThreshold)
-  const monthlyRepayment = Math.max(0, salary - firstThreshold) * REPAYMENT_RATE / 12
+  const first = thresholdsFor(plan, 1, rpiAssumption)
+  const firstYearRate = interestRate(plan, RPI_2026, salary, first.threshold, first.upper)
+  const monthlyRepayment = Math.max(0, salary - first.threshold) * REPAYMENT_RATE / 12
 
   const normal = simulate(plan, balance, salary, salaryGrowth, rpiAssumption, maxMonths)
   const withLump = simulate(plan, balance - lump, salary, salaryGrowth, rpiAssumption, maxMonths)
@@ -163,7 +178,7 @@ export default function StudentLoanEarlyRepayCalculator() {
           )}
 
           <p className="text-xs text-muted-foreground">
-            Rate in year 1: {result.firstYearRate.toFixed(2)}%. Plan 2 interest runs from RPI at {formatCurrency(29385)} to the 6% cap at {formatCurrency(52885)} (the cap is confirmed only to August 2027 and assumed to continue); Plans 1, 4 and 5 charge RPI (4.1% for 2026/27), using your RPI assumption after that. The Plan 2 threshold stays at {formatCurrency(29385)} until April 2030; the others rise with RPI from April 2027. Write-off: Plan 1 after 25 years (at 65 if your first loan was before September 2006), Plans 2 and 4 after 30 years, Plan 5 after 40 years, counted from the April you were first due to repay. Figures are in cash terms and ignore any investment charges.
+            Rate in year 1: {result.firstYearRate.toFixed(2)}%. Plan 2 interest runs from RPI at {formatCurrency(29385)} to the 6% cap at {formatCurrency(52885)} (the cap is confirmed only to August 2027 and assumed to continue). Plan 5 charges RPI (4.1% from September 2026); Plans 1 and 4 charge the lower of RPI and Bank Rate + 1%, which is RPI at 4.1% with Bank Rate at 4%. Later years use your RPI assumption, with Bank Rate held at 4%. The Plan 2 threshold stays at {formatCurrency(29385)} until April 2030. From April 2027 the Plan 1 threshold is {formatCurrency(28005)} and Plan 5 is {formatCurrency(26025)}; Plan 4 and later years rise with your RPI assumption. Write-off: Plan 1 after 25 years (at 65 if your first loan was before September 2006), Plans 2 and 4 after 30 years (Plan 4 at 65 if sooner, where the first loan was before August 2007), Plan 5 after 40 years, counted from the April you were first due to repay. Figures are in cash terms and ignore any investment charges.
           </p>
         </div>
       )}
