@@ -103,7 +103,7 @@ export default function StampDutyFTBCalculator() {
             <p>0% on the first £300,000</p>
             <p>5% on £300,001 to £500,000</p>
             <p>Properties over £500,000 pay standard rates.</p>
-            <p>Non-UK residents pay an extra 2% on the whole price on top of these rates. SDLT is rounded down to the whole pound.</p>
+            <p>Non-UK residents pay an extra 2% on the whole price on top of these rates, repayable if you spend 183 days in the UK in a continuous 365-day period within the year either side of completion (claim within 2 years). SDLT is rounded down to the whole pound.</p>
           </div>
         </div>
       )}

@@ -75,11 +75,11 @@ export default function SpousalMaintenanceCalculator() {
             <p className="text-2xl font-bold text-primary mt-1">{formatCurrency(result.monthlyLow)} to {formatCurrency(result.monthlyHigh)}</p>
             <p className="text-sm text-muted-foreground mt-1">
               {y > 0
-                ? <>Rule-of-thumb term: about {result.duration} {result.duration === 1 ? 'year' : 'years'}{jurisdiction === 'scotland' ? (result.capped ? ' (capped at 3 years in Scotland)' : ' (3 years at most in Scotland)') : ' (half the length of the marriage)'}</>
+                ? <>Rule-of-thumb term: about {result.duration} {result.duration === 1 ? 'year' : 'years'}{jurisdiction === 'scotland' ? ' (3-year limit on dependency support in Scotland, s9(1)(d))' : ' (half the length of the marriage)'}</>
                 : 'Enter the length of the marriage to see a rule-of-thumb term'}
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl border border-border p-4 text-center"><p className="text-xs text-muted-foreground">20% of the gap</p><p className="text-lg font-bold">{formatCurrency(result.low)}/yr</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">25% of the gap</p><p className="text-lg font-bold">{formatCurrency(result.mid)}/yr</p></div>
             <div className="rounded-xl border border-border p-4 text-center"><p className="text-xs text-muted-foreground">33% of the gap</p><p className="text-lg font-bold">{formatCurrency(result.high)}/yr</p></div>
@@ -92,8 +92,8 @@ export default function SpousalMaintenanceCalculator() {
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>{jurisdiction === 'scotland'
-              ? 'Scotland has no formula either. Under section 9(1)(d) of the Family Law (Scotland) Act 1985, support for a spouse who was financially dependent runs for no more than three years from divorce; longer awards need serious financial hardship.'
-              : 'England & Wales has no formula for spousal maintenance. Under section 25 of the Matrimonial Causes Act 1973 courts weigh income and earning capacity, needs, the standard of living, ages, the length of the marriage and childcare, and must consider a clean break. There is no rule tying the term to the length of the marriage.'} The 20%, 25% and 33% shares of the income gap and the half-the-marriage term are rules of thumb, not law. This is a rough guide only, so seek legal advice.</p>
+              ? 'Scotland has no formula either. Under section 9(1)(d) of the Family Law (Scotland) Act 1985, support for a spouse who was financially dependent runs for no more than three years from divorce; longer awards need serious financial hardship. A periodical allowance is ordered only where a capital sum or a transfer of property would be inappropriate or insufficient (section 13(2)).'
+              : 'England & Wales has no formula for spousal maintenance. Under sections 25 and 25A of the Matrimonial Causes Act 1973 courts weigh income and earning capacity, needs, the standard of living, ages, the length of the marriage and childcare, and must consider a clean break. There is no rule tying the term to the length of the marriage.'} The 20%, 25% and 33% shares of the income gap and the half-the-marriage term are rules of thumb, not law. This is a rough guide only, so seek legal advice.</p>
           </div>
         </div>
       )}
