@@ -8,9 +8,10 @@ const BUS_GRANT = 7500
 const BUS_OFF_GAS_UPLIFT = 1500
 
 // Default fuel prices in pence per kWh of fuel.
-// Heating oil: BoilerJuice UK average kerosene 116.06p per litre (1,000 litres, inc. VAT), 27 Sep 2026,
-// at about 10.35 kWh per litre = 11.2p/kWh. LPG: assumed bulk-tank price, users should enter their own quote.
-const DEFAULT_OIL = 11.2
+// Heating oil: BoilerJuice UK average kerosene 94.68p per litre excluding VAT, 2 Dec 2026 (1,000 litres),
+// 99.4p including 5% VAT, at about 10.35 kWh per litre = 9.6p/kWh. https://www.boilerjuice.com/heating-oil-prices/
+// LPG: assumed bulk-tank price, users should enter their own quote.
+const DEFAULT_OIL = 9.6
 const DEFAULT_LPG = 8.5
 
 function busGrant(currentFuel: string, useGrant: boolean) {
@@ -37,10 +38,18 @@ function calculate(houseSize: number, currentFuel: string, boilerEfficiency: num
   const netInstallCost = installCost - grant
 
   const annualSaving = currentCost - heatPumpCost
-  const payback = annualSaving > 0 ? netInstallCost / annualSaving : 0
-  const saving10yr = annualSaving * 10 - netInstallCost
 
-  return { heatDemand, currentCost, heatPumpCost, heatPumpElec, grant, netInstallCost, annualSaving, payback, saving10yr }
+  return { heatDemand, currentCost, heatPumpCost, heatPumpElec, grant, netInstallCost, annualSaving }
+}
+
+// Payback counts only the extra spend: the net heat pump cost after the grant, less any boiler
+// replacement the household would otherwise have paid for. A negative extra cost means the heat
+// pump is cheaper to install than the boiler it replaces.
+function paybackFigures(annualSaving: number, netInstallCost: number, boilerAvoided: number) {
+  const extraCost = netInstallCost - Math.max(boilerAvoided, 0)
+  const payback = annualSaving > 0 ? Math.max(extraCost, 0) / annualSaving : 0
+  const saving10yr = annualSaving * 10 - extraCost
+  return { extraCost, payback, saving10yr }
 }
 
 export default function HeatPumpCalculator() {
@@ -54,8 +63,11 @@ export default function HeatPumpCalculator() {
   const [installCost, setInstallCost] = useState('12000')
   const [lpg, setLpg] = useState(String(DEFAULT_LPG))
   const [useGrant, setUseGrant] = useState(true)
+  const [boilerAvoided, setBoilerAvoided] = useState('0')
 
   const result = useMemo(() => calculate(parseFloat(size)||0, fuel, parseFloat(boilerEff)||85, parseFloat(cop)||3, parseFloat(elec)||32.69, parseFloat(gas)||10.96, parseFloat(oil)||DEFAULT_OIL, parseFloat(lpg)||DEFAULT_LPG, parseFloat(installCost.replace(/,/g,''))||0, useGrant), [size, fuel, boilerEff, cop, elec, gas, oil, lpg, installCost, useGrant])
+  const boilerAvoidedValue = parseFloat(boilerAvoided.replace(/,/g, '')) || 0
+  const pb = useMemo(() => paybackFigures(result.annualSaving, result.netInstallCost, boilerAvoidedValue), [result, boilerAvoidedValue])
 
   return (
     <div className="space-y-6">
@@ -66,9 +78,10 @@ export default function HeatPumpCalculator() {
         <div><label className="block text-sm font-medium mb-2">Heat Pump COP</label><input type="number" min="2" max="5" step="0.1" value={cop} onChange={(e) => setCop(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Heat Pump COP" /></div>
         <div><label className="block text-sm font-medium mb-2">Electricity (p/kWh)</label><input type="number" min="0" step="0.1" value={elec} onChange={(e) => setElec(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Electricity (p/kWh)" /></div>
         {fuel === 'gas' && <div><label className="block text-sm font-medium mb-2">Gas (p/kWh)</label><input type="number" min="0" step="0.1" value={gas} onChange={(e) => setGas(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Gas (p/kWh)" /></div>}
-        {fuel === 'oil' && <div><label className="block text-sm font-medium mb-2">Heating Oil (p/kWh)</label><input type="number" min="0" step="0.1" value={oil} onChange={(e) => setOil(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Heating Oil (p/kWh)" /><p className="text-xs text-muted-foreground mt-1">Kerosene at 116p a litre is about 11.2p/kWh (BoilerJuice UK average, 27 Sep 2026)</p></div>}
+        {fuel === 'oil' && <div><label className="block text-sm font-medium mb-2">Heating Oil (p/kWh)</label><input type="number" min="0" step="0.1" value={oil} onChange={(e) => setOil(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Heating Oil (p/kWh)" /><p className="text-xs text-muted-foreground mt-1">Kerosene at 99.4p a litre is about 9.6p/kWh (BoilerJuice, 2 December 2026, 1,000 litres including VAT)</p></div>}
         {fuel === 'lpg' && <div><label className="block text-sm font-medium mb-2">LPG (p/kWh)</label><input type="number" min="0" step="0.1" value={lpg} onChange={(e) => setLpg(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="LPG (p/kWh)" /><p className="text-xs text-muted-foreground mt-1">Assumed bulk-tank price. Enter the rate from your own supplier</p></div>}
         <div><label className="block text-sm font-medium mb-2">Installation Cost</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={installCost} onChange={(e) => setInstallCost(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Installation Cost" /></div></div>
+        <div><label className="block text-sm font-medium mb-2">Boiler replacement cost avoided (£)</label><input type="text" inputMode="numeric" value={boilerAvoided} onChange={(e) => setBoilerAvoided(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Boiler replacement cost avoided (£)" /><p className="text-xs text-muted-foreground mt-1">Optional: what a new boiler would cost if yours needs replacing anyway</p></div>
       </div>
 
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={useGrant} onChange={(e) => setUseGrant(e.target.checked)} className="h-5 w-5 rounded border-border" aria-label="Deduct Boiler Upgrade Scheme grant" /><span className="text-sm">Deduct Boiler Upgrade Scheme grant (£7,500, or £9,000 when replacing oil or LPG until March 2027)</span></label>
@@ -81,13 +94,16 @@ export default function HeatPumpCalculator() {
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Annual Saving</p><p className="text-lg font-bold text-primary">{formatCurrency(result.annualSaving)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Payback Period</p><p className="text-lg font-bold">{result.annualSaving > 0 ? `${result.payback.toFixed(1)} years` : 'Never at these rates'}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">10-Year Net Saving</p><p className={`text-lg font-bold ${result.saving10yr > 0 ? 'text-green-600' : 'text-destructive'}`}>{formatCurrency(result.saving10yr)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Payback Period</p><p className="text-lg font-bold">{result.annualSaving <= 0 ? 'Never at these rates' : pb.extraCost <= 0 ? 'Immediate' : `${pb.payback.toFixed(1)} years`}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">10-Year Net Saving</p><p className={`text-lg font-bold ${pb.saving10yr > 0 ? 'text-green-600' : 'text-destructive'}`}>{formatCurrency(pb.saving10yr)}</p></div>
           </div>
           <p className="text-xs text-muted-foreground">
             {result.grant > 0
-              ? `Payback and the 10-year figure use the net installation cost of ${formatCurrency(result.netInstallCost)}, after the ${formatCurrency(result.grant)} Boiler Upgrade Scheme grant.`
-              : `Payback and the 10-year figure use the full installation cost of ${formatCurrency(result.netInstallCost)}, with no grant deducted.`}
+              ? `Payback and the 10-year figure use the net installation cost of ${formatCurrency(result.netInstallCost)}, after the ${formatCurrency(result.grant)} Boiler Upgrade Scheme grant`
+              : `Payback and the 10-year figure use the full installation cost of ${formatCurrency(result.netInstallCost)}, with no grant deducted`}
+            {boilerAvoidedValue > 0
+              ? `, less the ${formatCurrency(boilerAvoidedValue)} boiler replacement you would otherwise pay for: ${pb.extraCost >= 0 ? `${formatCurrency(pb.extraCost)} extra` : `${formatCurrency(-pb.extraCost)} less than the boiler`}.`
+              : '.'}
           </p>
         </div>
       )}

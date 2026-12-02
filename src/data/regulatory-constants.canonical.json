@@ -9136,9 +9136,9 @@
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "Help with Fees max monthly income GBP1,420 single (court-fee-calculator)",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27-r4"
+      "note": "Full-remission threshold (£1,420 single, £2,130 couple, plus child additions); above it partial help may still apply (gov.uk/get-help-with-court-fees).",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
     },
     {
       "key": "hicbc_charge_rate_per_200",
@@ -11324,16 +11324,16 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-status-manual/esm10006",
       "status": "current",
       "change_frequency": "",
       "note": "Small company test: not more than 50 employees (prose said \"fewer than 50\"); with turnover not more than £15m and balance sheet not more than £7.5m (from financial years beginning 6 Apr 2025).",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27-r4"
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
     },
     {
       "key": "ir35_small_client_turnover_exemption",
-      "value": "15000000",
+      "value": "10200000",
       "unit": "GBP",
       "law": "IR35 / off-payroll working",
       "theme": "business_tax",
@@ -11341,18 +11341,19 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts",
-        "src/components/calculators/ContractorDayRateCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-status-manual/esm10006",
       "status": "current",
       "change_frequency": "",
-      "note": "Small client = meets two of: turnover up to £15m, balance sheet up to £7.5m, 50 or fewer employees (Companies Act thresholds from 6 Apr 2025). Pages said \"turnover under £15M\" alone until 2026-09-28.",
+      "note": "Off-payroll size test for 2026/27: two of turnover over £10.2m, balance sheet over £5.1m, over 50 employees, for two consecutive years, judged on the last filed accounts. Corrected 2 Dec 2026: the ledger and prose had the £15m Companies Act limit as current since round 4.",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8"
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source",
+      "official_value": "10200000",
+      "changes_next_fy": "Companies Act limits £15m turnover / £7.5m balance sheet apply to financial years from 6 Apr 2025 but first affect off-payroll size in 2027/28 at the earliest (ESM10006A)."
     },
     {
       "key": "isa_annual_allowance",
@@ -13326,7 +13327,10 @@
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "MarriageAllowanceCalculator note: you can backdate claims for up to 4 tax years"
+      "note": "MarriageAllowanceCalculator note: you can backdate claims for up to 4 tax years",
+      "changes_next_fy": "Earliest backdated year is 2022/23 until 5 Apr 2027, then 2023/24: roll calculator-content (marriage allowance example and prose), faqs marriage allowance, MarriageAllowanceCalculator.tsx note, BPA prose/FAQ.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
     },
     {
       "key": "marriage_allowance_max_saving",
@@ -22844,7 +22848,10 @@
       "source_url": "https://www.gov.uk/shared-parental-leave-and-pay",
       "status": "current",
       "change_frequency": "",
-      "note": "shared-parental-pay-calculator: ShPP £194.32/week prose; up to 37 weeks pay / 50 weeks leave shared. NOTE shared-parental-leave-calculator howItWorks[1] uses stale £184.03"
+      "note": "shared-parental-pay-calculator: ShPP £194.32/week prose; up to 37 weeks pay / 50 weeks leave shared. NOTE shared-parental-leave-calculator howItWorks[1] uses stale £184.03",
+      "changes_next_fy": "£201.11 from 4 April 2027 (proposed benefit and pension rates 2027 to 2028, gov.uk, 11 Nov 2026).",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
     },
     {
       "key": "side_hustle_trading_allowance",
@@ -23188,7 +23195,9 @@
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-10-06"
+      "verified_date": "2026-12-02",
+      "changes_next_fy": "£133 from April 2027 (proposed rates 2027 to 2028, gov.uk, 11 Nov 2026).",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
     },
     {
       "key": "smp_employer_reclaim_rate",
@@ -23351,7 +23360,9 @@
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-10-06"
+      "verified_date": "2026-12-02",
+      "changes_next_fy": "£133 from April 2027 (proposed rates 2027 to 2028, gov.uk, 11 Nov 2026).",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
     },
     {
       "key": "smp_lower_rate_weeks",
@@ -23421,7 +23432,9 @@
       "official_value": "194.32",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
-      "verified_date": "2026-10-06"
+      "verified_date": "2026-12-02",
+      "changes_next_fy": "£201.11 from 4 April 2027 (proposed benefit and pension rates 2027 to 2028, gov.uk, 11 Nov 2026).",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
     },
     {
       "key": "smp_total_paid_weeks",
@@ -32508,7 +32521,7 @@
     },
     {
       "key": "off_payroll_small_company_balance_sheet",
-      "value": "7500000",
+      "value": "5100000",
       "unit": "GBP",
       "law": "Companies Act 2006 s382 (as amended April 2025)",
       "theme": "business",
@@ -32519,14 +32532,15 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.icaew.com/insights/tax-news/2025/feb-2025/changes-to-size-thresholds-for-off-payroll-working",
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-status-manual/esm10006",
       "status": "current",
       "change_frequency": "",
-      "note": "Small client test for off-payroll rules: balance sheet not more than £7.5m (was £5.1m), turnover not more than £15m, not more than 50 employees; financial years from 6 Apr 2025.",
-      "official_value": "7500000",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27-r4",
-      "confidence": "medium"
+      "note": "2026/27 off-payroll size test (with £10.2m turnover and 50 employees, two of three, two consecutive years). Corrected 2 Dec 2026 from £7.5m.",
+      "official_value": "5100000",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source",
+      "confidence": "medium",
+      "changes_next_fy": "£7.5m from 2027/28 at the earliest (ESM10006A)."
     },
     {
       "key": "nhs_afc_intermediate_points_2026_27",
@@ -32755,7 +32769,7 @@
     },
     {
       "key": "heating_oil_kerosene_ppkwh",
-      "value": "11.2",
+      "value": "9.6",
       "unit": "pence/kWh",
       "law": "BoilerJuice kerosene price (market)",
       "theme": "energy",
@@ -32765,13 +32779,13 @@
       "used_by": [
         "src/components/calculators/HeatPumpCalculator.tsx"
       ],
-      "source_url": "https://www.boilerjuice.com/kerosene-prices/",
+      "source_url": "https://www.boilerjuice.com/heating-oil-prices/",
       "status": "current",
-      "change_frequency": "",
-      "note": "Kerosene 116.06p/L on 27 Sep 2026 at ~10.35 kWh/L. HeatPumpCalculator oil default was a hidden 5.5p/kWh.",
-      "official_value": "11.2",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27-r4",
+      "change_frequency": "market",
+      "note": "BoilerJuice 2 Dec 2026: 94.68p a litre ex VAT, 99.4p with 5% VAT, 1,000 litres, at 10.35 kWh a litre. Was 11.2p (116p a litre) on 27 Sep 2026.",
+      "official_value": "9.6",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source",
       "confidence": "medium",
       "volatile": true,
       "changes_next_fy": "Market figure: refresh each calkcheck cycle"
@@ -38204,10 +38218,10 @@
       "change_frequency": "",
       "note": "From 1 April 2024.",
       "official_value": "23.7",
-      "verified_date": "2026-11-01",
-      "verify_method": "calkcheck 2026-11-01 r16",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source",
       "confidence": "high",
-      "changes_next_fy": "Next change 1 April 2027."
+      "changes_next_fy": "15.5% (plus 0.08% levy) proposed from 1 Apr 2027 after the 2024 valuation; consultation 19 Nov 2026 to 14 Jan 2027 (gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027). Member rates unchanged."
     },
     {
       "key": "police_unsocial_hours_allowance",
@@ -40487,6 +40501,536 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-01",
       "verify_method": "reader report 2026-12-01, checked at source"
+    },
+    {
+      "key": "off_payroll_companies_act_limits_future",
+      "value": "£15m turnover / £7.5m balance sheet",
+      "unit": "GBP",
+      "law": "Companies Act 2006 s382 as amended from 6 April 2025; ITEPA 2003 s60A",
+      "theme": "business_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-status-manual/esm10006a",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Apply to financial years from 6 Apr 2025; first affect off-payroll client size in 2027/28 at the earliest.",
+      "official_value": "£15m turnover / £7.5m balance sheet",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "student_loan_unearned_income_limit",
+      "value": "2000",
+      "unit": "GBP",
+      "law": "Education (Student Loans) (Repayment) Regulations 2009 reg 29(4)(c)",
+      "theme": "student_loan",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TaxYearComparisonCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2009/470/regulation/29",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Above £2,000 the whole of the unearned income counts towards Self Assessment repayments (SLC terms guide 2026 §5.7).",
+      "official_value": "2000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "child_benefit_weeks_2026_27",
+      "value": "53",
+      "unit": "weeks",
+      "law": "ITEPA 2003 s681H(3)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HighIncomeChildBenefitCalculator.tsx",
+        "src/components/calculators/ChildBenefitCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/1/section/681H",
+      "status": "current",
+      "change_frequency": "",
+      "note": "A week is in the tax year if its Monday is; 2026/27 has Mondays 6 Apr 2026 to 5 Apr 2027. Two children £2,382.35, eldest £1,433.65, each other child £948.70.",
+      "official_value": "53",
+      "confidence": "high",
+      "changes_next_fy": "2027/28 has 52 Mondays (12 Apr 2027 to 3 Apr 2028): set WEEKS_IN_TAX_YEAR back to 52 in HighIncomeChildBenefitCalculator.tsx and ChildBenefitCalculator.tsx and roll the 53-week prose totals in April 2027.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "hicbc_overpayment_offset",
+      "value": "planned: Finance Bill 2026-27 lets HMRC offset Child Benefit overpayments against HICBC, retrospective to Jan 2013",
+      "unit": "rule",
+      "law": "Finance Bill 2026-27",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/income-tax-child-benefit-overpayments-and-the-high-income-child-benefit-charge/child-benefit-overpayments-and-the-high-income-child-benefit-charge",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "planned: Finance Bill 2026-27 lets HMRC offset Child Benefit overpayments against HICBC, retrospective to Jan 2013",
+      "confidence": "high",
+      "changes_next_fy": "Reword as law at Royal Assent of Finance Bill 2026-27.",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "companies_house_incorporation_fee_paper",
+      "value": "124",
+      "unit": "GBP",
+      "law": "Registrar of Companies (Fees) Regulations",
+      "theme": "business_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "124",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "companies_house_incorporation_fee_same_day",
+      "value": "156",
+      "unit": "GBP",
+      "law": "Registrar of Companies (Fees) Regulations",
+      "theme": "business_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Same-day incorporation through software only.",
+      "official_value": "156",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "incorporation_relief_claim_required_from",
+      "value": "transfers on or after 6 April 2026",
+      "unit": "date",
+      "law": "TCGA 1992 s162 as amended by FA 2026",
+      "theme": "business_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/capital-gains-manual/cg65735",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Relief must be claimed; deadline the first anniversary of the 31 January after the tax year of transfer.",
+      "official_value": "transfers on or after 6 April 2026",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "pension_taa_reduction_rounding",
+      "value": "reduction = half of adjusted income over £260,000, rounded down to £1; floor £10,000",
+      "unit": "rule",
+      "law": "Finance Act 2004 s228ZA",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionTaxReliefCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2004/12/section/228ZA",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Applies only when threshold income exceeds £200,000.",
+      "official_value": "reduction = half of adjusted income over £260,000, rounded down to £1; floor £10,000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "ae_default_fund_charge_cap",
+      "value": "0.75",
+      "unit": "percent",
+      "law": "Occupational Pension Schemes (Charges and Governance) Regulations 2015 reg 6",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2015/879/regulation/6",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "0.75",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "small_pots_auto_consolidation_limit",
+      "value": "1000",
+      "unit": "GBP",
+      "law": "Pension Schemes Act 2026 s22",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/22/section/22/enacted",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Dormant auto-enrolment pots of £1,000 or less; regulations pending (Royal Assent 29 Apr 2026).",
+      "official_value": "1000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "lloyds_overdraft_standard_ear",
+      "value": "29.9 (personalised 19.9 to 49.9)",
+      "unit": "percent EAR",
+      "law": "market",
+      "theme": "other",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/OverdraftCostCalculator.tsx",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.moneysavingexpert.com/news/2025/06/lloyds-bos-halifax-overdraft-changes/",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Barclays 35% (first £15 free), HSBC 39.9% (first £25 free), NatWest 39.49%, checked 2 Dec 2026 on the banks’ pages.",
+      "official_value": "29.9 (personalised 19.9 to 49.9)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "boe_credit_card_effective_rate",
+      "value": "21.48",
+      "unit": "percent",
+      "law": "market",
+      "theme": "other",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.bankofengland.co.uk/statistics/money-and-credit/2026/october-2026",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "October 2026 effective rate on interest-charging card balances; Moneyfacts average advertised purchase APR 35.8% (Feb 2026).",
+      "official_value": "21.48",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "ashp_permitted_development_unit_volume",
+      "value": "1.5 m³ on a house (0.6 m³ on a block of flats); 1 m boundary rule removed; two units on a detached house",
+      "unit": "rule",
+      "law": "GPDO 2015 Sch 2 Part 14 Class G (England), as amended May 2025",
+      "theme": "other",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2015/596/schedule/2/part/14",
+      "status": "current",
+      "change_frequency": "",
+      "note": "MCS planning standards still apply; listed buildings and some conservation-area sites need permission.",
+      "official_value": "1.5 m³ on a house (0.6 m³ on a block of flats); 1 m boundary rule removed; two units on a detached house",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "bus_hybrid_heat_pump_eligible",
+      "value": "no",
+      "unit": "rule",
+      "law": "Boiler Upgrade Scheme (England and Wales) Regulations 2022",
+      "theme": "other",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/apply-boiler-upgrade-scheme/what-you-can-get",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "no",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "money_claim_online_max_claim",
+      "value": "99999.99",
+      "unit": "GBP",
+      "law": "Practice Direction 7E",
+      "theme": "other",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/CourtFeeCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/civil-court-fees-ex50",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "99999.99",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "court_fee_possession_claim_high_court",
+      "value": "559",
+      "unit": "GBP",
+      "law": "Civil Proceedings Fees Order 2008 as amended by SI 2026/642",
+      "theme": "other",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/civil-court-fees-ex50",
+      "status": "current",
+      "change_frequency": "",
+      "note": "County court £415.",
+      "official_value": "559",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "court_fee_financial_order_consent",
+      "value": "62",
+      "unit": "GBP",
+      "law": "Family Proceedings Fees Order 2008 as amended by SI 2026/642",
+      "theme": "other",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/civil-court-fees-ex50",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Contested £321.",
+      "official_value": "62",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "small_claims_costs_recoverable",
+      "value": "court fees, fixed issue costs and limited expenses",
+      "unit": "rule",
+      "law": "CPR 27.14(2)",
+      "theme": "other",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part27",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "court fees, fixed issue costs and limited expenses",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "critical_illness_smoker_premium_per_100k_25y",
+      "value": "25: 24.66; 30: 35.20; 35: 52.62; 40: 78.56; 45: 119.74; 50: 191.16 (55: 305.18 extrapolated)",
+      "unit": "GBP a month",
+      "law": "market",
+      "theme": "other",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CriticalIllnessCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.iaminsured.co.uk/critical-illness-cover/average-cost/",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "iam insured average cost tables labelled December 2026; non-smoker table unchanged.",
+      "official_value": "25: 24.66; 30: 35.20; 35: 52.62; 40: 78.56; 45: 119.74; 50: 191.16 (55: 305.18 extrapolated)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "annuity_lg_level_single_per_100k_30_nov_2026",
+      "value": "60: 6919; 65: 7483; 70: 8027",
+      "unit": "GBP a year",
+      "law": "market",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legalandgeneral.com/retirement/pension-annuity/best-annuity-rates/",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "",
+      "official_value": "60: 6919; 65: 7483; 70: 8027",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "moneyfacts_best_1yr_fixed_bond",
+      "value": "5.21",
+      "unit": "percent",
+      "law": "market",
+      "theme": "isa_savings",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://moneyfactsgroup.co.uk/media-centre/consumer/savers-spoiled-for-choice-as-5-deals-surge/",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "17 November 2026.",
+      "official_value": "5.21",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "council_tax_disabled_band_a_discount",
+      "value": "17",
+      "unit": "percent",
+      "law": "Council Tax (Reductions for Disabilities) Regulations 1992",
+      "theme": "council_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/council-tax/discounts-for-disabled-people",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Disabled band reduction needs an extra room, bathroom or wheelchair space; Band A properties get 17% off instead of moving down a band.",
+      "official_value": "17",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+    },
+    {
+      "key": "disabled_persons_railcard_price",
+      "value": "20 a year (54 for 3 years)",
+      "unit": "GBP",
+      "law": "Rail Delivery Group",
+      "theme": "other",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.railcard.co.uk/disabled-persons-railcard/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "20 a year (54 for 3 years)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-02",
+      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
     }
   ],
   "status_summary": {

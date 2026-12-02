@@ -83,19 +83,20 @@ export default function BuyToLetMortgageCalculator() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">LTV</p><p className="text-lg font-bold">{formatPercent(result.ltv)}</p></div>
             <div className={`rounded-xl p-3 text-center ${result.meetsStressTest ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Rental Cover at {result.stressRate.toFixed(2)}%</p><p className={`text-lg font-bold ${result.meetsStressTest ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatPercent(result.stressedICR)}</p><p className="text-xs text-muted-foreground">{result.meetsStressTest ? 'Meets' : 'Below'} {result.requiredICR}%</p></div>
-            <div className={`rounded-xl p-3 text-center ${result.monthlyProfit > 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Monthly Cashflow</p><p className={`text-lg font-bold ${result.monthlyProfit > 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(result.monthlyProfit)}</p></div>
+            <div className={`rounded-xl p-3 text-center ${result.monthlyProfit > 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Monthly Cashflow (before costs and tax)</p><p className={`text-lg font-bold ${result.monthlyProfit > 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(result.monthlyProfit)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Mortgage</p><p className="text-lg font-bold">{formatCurrency(result.mortgage)}</p></div>
           </div>
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Stressed interest ({result.stressRate.toFixed(2)}%)</td><td className="text-right tabular-nums">{formatCurrency(result.stressedInterest)}/month</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Rent needed for {result.requiredICR}% cover</td><td className="text-right tabular-nums">{formatCurrency(result.rentNeeded)}/month</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2">Maximum loan the rent supports</td><td className="text-right tabular-nums font-semibold">{formatCurrency(result.maxLoanFromRent)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2">Maximum loan the rent supports (lenders also cap the LTV, typically at 75%)</td><td className="text-right tabular-nums font-semibold">{formatCurrency(result.maxLoanFromRent)}</td></tr>
               <tr><td className="py-2">Cover at your pay rate ({r.toFixed(2)}%)</td><td className="text-right tabular-nums">{formatPercent(result.payRateCover)}</td></tr>
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>PRA rules (SS13/16) make lenders test the rent at the higher of your pay rate plus 2 points or 5.5%, unless the rate is fixed for 5 years or more, when the pay rate can be used. 125% cover is the usual minimum for limited companies and basic-rate taxpayers, 145% for higher and additional-rate taxpayers. Individual lenders set their own stress rates and may allow top-slicing from personal income. Additional-property SDLT surcharge (5%) applies.</p>
+            <p>PRA rules (SS13/16) make lenders test the rent at the higher of your pay rate plus 2 points or 5.5%, unless the rate is fixed for 5 years or more, when the pay rate can be used. 125% cover is the usual minimum for limited companies and basic-rate taxpayers, 145% for higher and additional-rate taxpayers. Individual lenders set their own stress rates and may allow top-slicing from personal income. Cashflow is rent minus interest, before letting costs, voids and tax.</p>
+            <p className="mt-2">Stamp duty: in England and Northern Ireland the 5% additional-property surcharge applies if you will own more than one home worth £40,000 or more at the end of the purchase day (and are not replacing your main home), and always when a company buys. Scotland charges an 8% Additional Dwelling Supplement instead, and Wales higher Land Transaction Tax rates.</p>
           </div>
         </div>
       )}

@@ -1,9 +1,15 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
-// SMP / ShPP 2026/27 (gov.uk/shared-parental-leave-and-pay)
-const SHPP_RATE = 194.32 // per week, or 90% of AWE if lower
-const LEL = 129 // average weekly earnings needed for SMP / ShPP
+// SMP / ShPP flat weekly rate (or 90% of AWE if lower) and the earnings threshold
+// (lower earnings limit) needed for SMP / ShPP. 2026/27 from gov.uk/shared-parental-leave-and-pay;
+// 2027/28 proposed in DWP "Proposed benefit and pension rates 2027 to 2028" (11 Nov 2026),
+// paid from the first Sunday in April, 4 April 2027.
+const RATE_OPTIONS = {
+  '2026': { rate: 194.32, lel: 129, label: '£194.32 (2026/27)' },
+  '2027': { rate: 201.11, lel: 133, label: '£201.11 (from 4 April 2027, proposed)' },
+} as const
+type RateYear = keyof typeof RATE_OPTIONS
 const MAX_LEAVE_WEEKS = 52 // maternity leave + SPL across both parents
 const MAX_PAID_WEEKS = 39 // SMP + ShPP across both parents
 const COMPULSORY_MAT = 2 // first 2 weeks after birth, mother only, cannot be shared
@@ -12,7 +18,8 @@ const HIGHER_RATE_WEEKS = 6 // SMP only: first 6 weeks at 90% of AWE, no cap
 // motherWeeks = the mother's total weeks off (maternity leave plus any SPL she books),
 // partnerWeeks = the partner's SPL. Weekly statutory pay is taken in order: the
 // mother's weeks first, then the partner's, until the 39 paid weeks run out.
-function calculate(motherWeeks: number, partnerWeeks: number, weeklyPay1: number, weeklyPay2: number) {
+function calculate(motherWeeks: number, partnerWeeks: number, weeklyPay1: number, weeklyPay2: number, rateYear: RateYear = '2026') {
+  const { rate: SHPP_RATE, lel: LEL } = RATE_OPTIONS[rateYear]
   const mWeeks = Math.min(MAX_LEAVE_WEEKS, Math.max(COMPULSORY_MAT, Math.floor(motherWeeks)))
   const pWeeks = Math.min(Math.max(0, Math.floor(partnerWeeks)), MAX_LEAVE_WEEKS - mWeeks)
   const partnerCapped = Math.max(0, Math.floor(partnerWeeks)) > pWeeks
@@ -20,7 +27,7 @@ function calculate(motherWeeks: number, partnerWeeks: number, weeklyPay1: number
   const motherEligible = weeklyPay1 >= LEL
   const partnerEligible = weeklyPay2 >= LEL
 
-  // Mother: SMP for her first 6 weeks at 90% of AWE, then £194.32 or 90% if lower
+  // Mother: SMP for her first 6 weeks at 90% of AWE, then the flat rate or 90% if lower
   const motherPaidWeeks = Math.min(mWeeks, MAX_PAID_WEEKS)
   const motherHigher = Math.min(motherPaidWeeks, HIGHER_RATE_WEEKS)
   const motherStandard = motherPaidWeeks - motherHigher
@@ -42,6 +49,7 @@ function calculate(motherWeeks: number, partnerWeeks: number, weeklyPay1: number
     motherTotal, partnerTotal, grandTotal: motherTotal + partnerTotal,
     totalWeeksUsed, paidWeeks, unpaidWeeks: totalWeeksUsed - paidWeeks,
     remainingWeeks: MAX_LEAVE_WEEKS - totalWeeksUsed, motherRate, partnerRate,
+    flatRate: SHPP_RATE, lel: LEL,
   }
 }
 
@@ -50,12 +58,13 @@ export default function SharedParentalLeaveCalculator() {
   const [partnerWeeks, setPartnerWeeks] = useState('10')
   const [pay1, setPay1] = useState('600')
   const [pay2, setPay2] = useState('500')
+  const [rateYear, setRateYear] = useState<RateYear>('2026')
 
   const mw = parseInt(motherWeeks) || 0
   const pw = parseInt(partnerWeeks) || 0
   const p1 = parseFloat(pay1.replace(/,/g, '')) || 0
   const p2 = parseFloat(pay2.replace(/,/g, '')) || 0
-  const result = useMemo(() => calculate(mw, pw, p1, p2), [mw, pw, p1, p2])
+  const result = useMemo(() => calculate(mw, pw, p1, p2, rateYear), [mw, pw, p1, p2, rateYear])
 
   return (
     <div className="space-y-6">
@@ -65,6 +74,9 @@ export default function SharedParentalLeaveCalculator() {
         <div><label className="block text-sm font-medium mb-2">Mother's Weekly Pay</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={pay1} onChange={(e) => setPay1(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Mother's Weekly Pay" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Partner's Weekly Pay</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={pay2} onChange={(e) => setPay2(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Partner's Weekly Pay" /></div></div>
       </div>
+      <div className="max-w-sm"><label className="block text-sm font-medium mb-2">Statutory Weekly Rate</label><select value={rateYear} onChange={(e) => setRateYear(e.target.value as RateYear)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Statutory Weekly Rate">
+        {(Object.keys(RATE_OPTIONS) as RateYear[]).map((k) => <option key={k} value={k}>{RATE_OPTIONS[k].label}</option>)}
+      </select><p className="text-xs text-muted-foreground mt-1">Earnings threshold £{result.lel} a week</p></div>
 
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
@@ -79,12 +91,13 @@ export default function SharedParentalLeaveCalculator() {
         {(result.partnerCapped || !result.motherEligible || !result.partnerEligible) && (
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             {result.partnerCapped && <p>The partner's leave has been cut to {result.pWeeks} weeks, because the two of you cannot take more than 52 weeks in total.</p>}
-            {!result.motherEligible && <p>The mother's average pay is below £{LEL} a week, so she gets no Statutory Maternity Pay. She may qualify for Maternity Allowance instead, which this calculator does not include.</p>}
-            {!result.partnerEligible && <p>The partner's average pay is below £{LEL} a week, so their leave is unpaid (no ShPP).</p>}
+            {!result.motherEligible && <p>The mother's average pay is below £{result.lel} a week, so she gets no Statutory Maternity Pay. She may qualify for Maternity Allowance instead, which this calculator does not include. The partner's ShPP shown assumes she gets Maternity Allowance and ends it early: without SMP or Maternity Allowance there is no ShPP for either parent.</p>}
+            {!result.partnerEligible && <p>The partner's average pay is below £{result.lel} a week, so their leave is unpaid (no ShPP).</p>}
           </div>
         )}
-        <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>Up to 52 weeks of leave and 39 weeks of statutory pay in total. The first 2 weeks after birth are compulsory maternity leave, so up to 50 weeks of leave and 37 weeks of ShPP can be shared. Only the mother's first 6 weeks of SMP are paid at 90% of earnings; after that, and for all ShPP, the rate is £{SHPP_RATE}/week or 90% of earnings if lower.</p>
+        <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
+          <p>Up to 52 weeks of leave and 39 weeks of statutory pay in total. The first 2 weeks after birth are compulsory maternity leave, so up to 50 weeks of leave and 37 weeks of ShPP can be shared. Only the mother's first 6 weeks of SMP are paid at 90% of earnings; after that, and for all ShPP, the rate is £{result.flatRate.toFixed(2)}/week or 90% of earnings if lower.</p>
+          <p>Leave that runs past 4 April 2027 is paid at both rates: £194.32 for weeks before that date and the proposed £201.11 after it, so the real total falls between the two settings. The partner's 2 weeks of Paternity Leave and Pay are separate from this pool and can be taken before or after shared leave.</p>
         </div>
       </div>
     </div>

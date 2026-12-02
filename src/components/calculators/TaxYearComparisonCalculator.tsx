@@ -77,6 +77,10 @@ type Region = 'ruk' | 'scotland'
 const BASIC_BAND = 37_700
 const ADDITIONAL_THRESHOLD = 125_140
 const DIVIDEND_ALLOWANCE = 500
+// Student loan repayments under Self Assessment: unearned income (dividends,
+// interest, property) is ignored up to £2,000 a year; above that the WHOLE
+// amount joins the repayment base (SI 2009/470 reg 29(4)(c)).
+const SL_UNEARNED_LIMIT = 2_000
 
 // The taper is based on adjusted net income, which includes dividends.
 function taperedPA(totalIncome: number): number {
@@ -127,8 +131,9 @@ function yearResult(salary: number, dividends: number, region: Region, plan: str
   const dividendsAfterPA = Math.max(0, dividends - Math.max(0, pa - salary))
   const tax = region === 'scotland' ? scotTax(taxableSalary, y.scotBands) : rukTax(taxableSalary)
   const nic = ni(salary)
-  const sl = y.slPlans[plan] && salary > y.slPlans[plan].threshold
-    ? (salary - y.slPlans[plan].threshold) * y.slPlans[plan].rate
+  const slBase = salary + (dividends > SL_UNEARNED_LIMIT ? dividends : 0)
+  const sl = y.slPlans[plan] && slBase > y.slPlans[plan].threshold
+    ? (slBase - y.slPlans[plan].threshold) * y.slPlans[plan].rate
     : 0
   const dv = divTax(taxableSalary, dividendsAfterPA, y)
   const takeHome = salary + dividends - tax - nic - sl - dv
@@ -205,7 +210,9 @@ export default function TaxYearComparisonCalculator() {
             </p>
             <p className="text-sm text-muted-foreground mt-1">
               {Math.abs(result.delta) < 0.01
-                ? 'No change: rUK thresholds are frozen until April 2031'
+                ? (region === 'scotland'
+                  ? 'No change at this income: the Scottish band changes only reach salaries above £15,397'
+                  : 'No change: rUK thresholds are frozen until April 2031')
                 : `${formatCurrency(Math.abs(result.delta) / 12)}/month ${result.delta >= 0 ? 'better' : 'worse'} off`}
             </p>
           </div>

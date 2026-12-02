@@ -74,7 +74,7 @@ function reverseCalc(annual: number, hoursPerWeek: number, weeksPerYear: number)
 export default function HourlyToSalaryCalculator() {
   const [mode, setMode] = useState<'hourly' | 'annual'>('hourly')
   const [region, setRegion] = useState<Region>('ruk')
-  const [hourly, setHourly] = useState('')
+  const [hourly, setHourly] = useState('18.50') // matches the worked example on the page
   const [annual, setAnnual] = useState('')
   const [hours, setHours] = useState('37.5')
   const [days, setDays] = useState('5')

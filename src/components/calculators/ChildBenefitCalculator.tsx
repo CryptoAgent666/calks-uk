@@ -7,10 +7,15 @@ const ADDITIONAL_CHILD_WEEKLY = 17.90
 const HICBC_START = 60_000
 const HICBC_END = 80_000
 const HICBC_STEP = 200 // 1% of the benefit for every whole £200 over £60,000
+// ITEPA 2003 s681H(3): a week is in the tax year if the Monday it begins with is.
+// 2026/27 runs from Monday 6 April 2026 to Monday 5 April 2027, so it holds 53
+// Child Benefit weeks (all taken here at the 2026/27 rates).
+const WEEKS_IN_TAX_YEAR = 53
 
 function calculate(children: number, higherIncome: number) {
   const weeklyBenefit = (children >= 1 ? FIRST_CHILD_WEEKLY : 0) + Math.max(0, children - 1) * ADDITIONAL_CHILD_WEEKLY
-  const annualBenefit = weeklyBenefit * 52
+  const annualBenefit = weeklyBenefit * WEEKS_IN_TAX_YEAR
+  const monthlyBenefit = weeklyBenefit * 52 / 12
 
   // ITEPA 2003 s681C: 1% for every whole £200 of adjusted net income over £60,000,
   // capped at 100%. The percentage, the benefit total and the charge are each rounded
@@ -23,7 +28,7 @@ function calculate(children: number, higherIncome: number) {
   const hicbcCharge = Math.floor(Math.floor(annualBenefit) * hicbcRate / 100)
   const netBenefit = annualBenefit - hicbcCharge
 
-  return { weeklyBenefit, annualBenefit, hicbcRate, hicbcCharge, netBenefit }
+  return { weeklyBenefit, annualBenefit, monthlyBenefit, hicbcRate, hicbcCharge, netBenefit }
 }
 
 export default function ChildBenefitCalculator() {
@@ -51,9 +56,9 @@ export default function ChildBenefitCalculator() {
       {c > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Annual Child Benefit (net)</p>
+            <p className="text-sm text-muted-foreground">Child Benefit for 2026/27 (net)</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.netBenefit)}</p>
-            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.weeklyBenefit)}/week &middot; {formatCurrency(result.annualBenefit / 12)}/month</p>
+            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.weeklyBenefit)}/week &middot; {formatCurrency(result.monthlyBenefit)}/month</p>
           </div>
 
           {result.hicbcRate > 0 && (
@@ -72,6 +77,7 @@ export default function ChildBenefitCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p>First child: <span className="font-medium text-foreground">{formatCurrency(FIRST_CHILD_WEEKLY)}/week</span></p>
             <p>Each additional child: <span className="font-medium text-foreground">{formatCurrency(ADDITIONAL_CHILD_WEEKLY)}/week</span></p>
+            <p>2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), so the year&apos;s total and the charge cover 53 weeks; a usual year has 52. The last week may be paid at the April 2027 rate, so the total can be pennies higher.</p>
             <p>HICBC: 1% of the benefit for every whole £{HICBC_STEP} of adjusted net income over £{HICBC_START.toLocaleString('en-GB')}, so all of it at £{HICBC_END.toLocaleString('en-GB')} or more. The percentage and the charge are rounded down.</p>
           </div>
         </div>

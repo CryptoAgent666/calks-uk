@@ -1063,11 +1063,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'overdraft-cost-calculator',
     title: 'Overdraft Cost Calculator',
-    description: 'Calculate the interest cost of using your overdraft. Most UK banks charge ~39.9% EAR.',
+    description: 'Work out the interest cost of using your overdraft by balance and days. Big UK banks charge 29.9% to 39.9% EAR on arranged overdrafts.',
     category: 'loans',
     icon: 'CreditCard',
     keywords: ['overdraft', 'overdraft cost', 'overdraft interest', 'bank overdraft'],
-    metaTitle: 'Overdraft Cost Calculator UK 2026 (40% EAR)',
+    metaTitle: 'Overdraft Cost Calculator UK 2026 (30% to 40% EAR)',
     priority: 2,
   },
   {

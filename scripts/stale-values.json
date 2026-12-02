@@ -5693,6 +5693,435 @@
    "was": "Net 5-year saving: ~£3,550",
    "now": "EV savings at calculator defaults",
    "what": "EV savings example (January 2027 cap, merge 1 December 2026)"
+  },
+  {
+   "was": "basic-rate limit (£50,270)",
+   "now": "higher-rate threshold wording",
+   "what": "tax year comparison (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "largest stealth tax rise of the decade",
+   "now": "unsourced superlative removed",
+   "what": "tax year comparison (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "taking their tax-free amount to £13,830",
+   "now": "tax reduction wording",
+   "what": "marriage allowance (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "recover what was given for the period afterwards",
+   "now": "runs to the end of the tax year",
+   "what": "marriage allowance (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "works for that year only and not for those that follow",
+   "now": "claim rolls forward",
+   "what": "marriage allowance (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "The lower earner must make less than £12,570",
+   "now": "normally under the allowance",
+   "what": "marriage allowance (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "effective tax rates of 71-77%",
+   "now": "old band marginal rates",
+   "what": "HICBC (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "an eldest child on their own is worth £1,407",
+   "now": "fifty-three week total",
+   "what": "HICBC (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "HMRC will automatically offset",
+   "now": "planned enabling legislation",
+   "what": "HICBC offset (calkcheck round 22, 2 December 2026)",
+   "ctx": "Child Benefit|charge"
+  },
+  {
+   "was": "better for them to make the Child Benefit claim",
+   "now": "higher earner pays whoever claims",
+   "what": "HICBC claimant (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "they should be the one making the claim",
+   "now": "higher earner pays whoever claims",
+   "what": "HICBC claimant (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "The non-earning parent should always be the claimant",
+   "now": "higher earner pays whoever claims",
+   "what": "HICBC claimant (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "backdated by up to 4 tax years",
+   "now": "general claim time limit",
+   "what": "BPA backdating (calkcheck round 22, 2 December 2026)",
+   "ctx": "Blind|BPA|registered"
+  },
+  {
+   "was": "Registering at Companies House costs between £12 and £100",
+   "now": "current incorporation fees",
+   "what": "Companies House fee (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "£1,200 to £2,400 a sole trader saves",
+   "now": "consistent accountancy range",
+   "what": "sole trader vs Ltd (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "gym membership and similar benefits",
+   "now": "optional remuneration rules",
+   "what": "sole trader vs Ltd (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "usually sets salary at the £5,000 Secondary Threshold",
+   "now": "allowance-level salary still wins",
+   "what": "director salary (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Class 2 NI disappeared in April 2024",
+   "now": "compulsory Class Two ended",
+   "what": "sole trader vs Ltd (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Everything is reported on one Self Assessment return",
+   "now": "Making Tax Digital",
+   "what": "sole trader admin (calkcheck round 22, 2 December 2026)",
+   "ctx": "sole trader|Class 4"
+  },
+  {
+   "was": "files one Self Assessment by 31 January",
+   "now": "Making Tax Digital",
+   "what": "sole trader admin (calkcheck round 22, 2 December 2026)",
+   "ctx": "sole trader"
+  },
+  {
+   "was": "£2,337.40",
+   "now": "fifty-three week total",
+   "what": "Child Benefit 2026/27 total (calkcheck round 22, 2 December 2026)",
+   "ctx": "Child Benefit|HICBC|× 52"
+  },
+  {
+   "was": "£1,169.40",
+   "now": "fifty-three week net",
+   "what": "Child Benefit 2026/27 net (calkcheck round 22, 2 December 2026)",
+   "ctx": "Child Benefit|HICBC|retained|leaving"
+  },
+  {
+   "was": "roughly £11.69 for every £100",
+   "now": "fifty-three week step value",
+   "what": "Child Benefit taper step (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "cheap in the morning and evening and expensive at midday",
+   "now": "actual Cosy windows",
+   "what": "Octopus Cosy (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Turnover across NHS staff averages 12%",
+   "now": "removed unsourced figure",
+   "what": "NHS pay (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "pay rises are announced annually for implementation in April",
+   "now": "Pay Review Body cycle",
+   "what": "NHS pay (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "and employers pay in a further 23.7%",
+   "now": "dated employer rate",
+   "what": "NHS pension employer rate (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "three separate discontinuous blocks per parent",
+   "now": "booking blocks wording",
+   "what": "shared parental leave (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Parental Allowance will extend",
+   "now": "planned wording",
+   "what": "shared parental leave (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "whatever your rate and nothing has to be claimed back",
+   "now": "net pay non-taxpayer caveat",
+   "what": "pension tax relief (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "has to ask for the rest through self-assessment",
+   "now": "self assessment or HMRC",
+   "what": "pension tax relief (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "open market rates of 6 to 7%",
+   "now": "dated annuity quotes",
+   "what": "pension consolidation (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "annuity rates sit at 6 to 7%",
+   "now": "dated annuity quotes",
+   "what": "pension consolidation (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "banned them on newer ones",
+   "now": "over-fifty-five scope",
+   "what": "pension exit charges (calkcheck round 22, 2 December 2026)",
+   "ctx": "exit"
+  },
+  {
+   "was": "plans started since then cannot charge them,",
+   "now": "over-fifty-five scope",
+   "what": "pension exit charges (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Every pot carries a platform fee",
+   "now": "personal pensions only",
+   "what": "pension consolidation (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "turnover of not more than £15m, a balance sheet",
+   "now": "current off-payroll size test",
+   "what": "IR35 small client (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "meeting two of: turnover up to £15 million",
+   "now": "current off-payroll size test",
+   "what": "IR35 small client (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "turnover of £15 million or less",
+   "now": "current off-payroll size test",
+   "what": "IR35 small client (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "2017 in the public sector",
+   "now": "public authorities of any size",
+   "what": "IR35 history (calkcheck round 22, 2 December 2026)",
+   "ctx": "IR35|status|off-payroll"
+  },
+  {
+   "was": "Umbrella pension contributions stay deductible",
+   "now": "salary sacrifice with cap",
+   "what": "umbrella pension (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Additional-property SDLT surcharge (5%) applies",
+   "now": "conditional surcharge",
+   "what": "BTL SDLT (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "well short of the 95% available",
+   "now": "LTV wording",
+   "what": "BTL deposit (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "multi-unit blocks need 30-40% down",
+   "now": "specialist lending wording",
+   "what": "BTL HMO (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Interest-only on a 2-year fix at 5.2%",
+   "now": "example at default rate",
+   "what": "BTL example (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "typically saves £2,000-£5,000",
+   "now": "before extraction caveat",
+   "what": "BTL Ltd saving (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "typically saving £2,000-£5,000",
+   "now": "before extraction caveat",
+   "what": "BTL Ltd saving (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Lloyds and HSBC at 39.9%",
+   "now": "Lloyds standard rate",
+   "what": "overdraft rates (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "most credit cards at 20-25% APR",
+   "now": "effective and advertised card rates",
+   "what": "overdraft vs cards (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "credit card at 18-25% APR",
+   "now": "effective and advertised card rates",
+   "what": "overdraft vs cards (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "declined-transaction charges of £10-£30",
+   "now": "refused-payment fee wording",
+   "what": "overdraft fees (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "30% of UK employers now offer a salary advance",
+   "now": "removed unsourced claim",
+   "what": "overdraft alternatives (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "FCA 2023 data puts average use",
+   "now": "removed unsourced claim",
+   "what": "overdraft use (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Most major banks charge between 35% and 40% EAR",
+   "now": "Lloyds group exception",
+   "what": "overdraft rates (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Arrangement fees have largely disappeared",
+   "now": "banned since April twenty twenty",
+   "what": "overdraft fees (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Most UK banks charge ~39.9% EAR",
+   "now": "range with Lloyds",
+   "what": "overdraft description (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "against £150 to £300 of home electricity",
+   "now": "home charging at the page rate",
+   "what": "MPG EV comparison (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "roughly 120 to 150 MPGe",
+   "now": "US equivalence",
+   "what": "MPG EV comparison (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "WLTP has applied to new UK cars since 2017",
+   "now": "models and all new cars dates",
+   "what": "WLTP (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Hard acceleration and braking waste 30 to 40%",
+   "now": "stop-start range with source",
+   "what": "driving style (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "under-inflated by half a bar cost 5 to 10%",
+   "now": "around one to three per cent",
+   "what": "tyre pressure (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "return 50 to 65 MPG combined",
+   "now": "real-world ranges",
+   "what": "MPG ranges (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Small car: 45-60 MPG",
+   "now": "real-world ranges",
+   "what": "MPG ranges (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "installations under 0.6m³ generally fall within",
+   "now": "May twenty twenty-five rules",
+   "what": "heat pump permitted development (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "ideally 1m from the boundary",
+   "now": "boundary rule removed",
+   "what": "heat pump permitted development (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "payback typically lands somewhere between 5 and 15 years",
+   "now": "price-independent payback",
+   "what": "heat pump payback (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Heat in Buildings strategy",
+   "now": "Heat and Buildings Strategy",
+   "what": "heat pump policy (calkcheck round 22, 2 December 2026)",
+   "ctx": "gas boiler|2035"
+  },
+  {
+   "was": "const DEFAULT_OIL = 11.2",
+   "now": "December oil price",
+   "what": "heat pump oil default (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Kerosene at 116p a litre",
+   "now": "December oil price",
+   "what": "heat pump oil note (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Air source units manage that down to -15",
+   "now": "COP falls in cold",
+   "what": "heat pump COP (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "with the installation alone at £20k to £30k",
+   "now": "consistent GSHP range",
+   "what": "GSHP cost (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "roughly 40-50% of applicants succeed",
+   "now": "removed unsourced figure",
+   "what": "Help with Fees (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "roughly 40-50% of applications succeed",
+   "now": "removed unsourced figure",
+   "what": "Help with Fees (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "The maximum gross monthly income is £1,420",
+   "now": "full help threshold",
+   "what": "Help with Fees (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "must not exceed £1,420 as a single person",
+   "now": "full help threshold",
+   "what": "Help with Fees (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "each side usually bears only its own fixed costs",
+   "now": "CPR rule on recoverable fees",
+   "what": "small claims costs (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "each side generally bears only its own fixed costs",
+   "now": "CPR rule on recoverable fees",
+   "what": "small claims costs (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Other court fees include divorce petitions",
+   "now": "divorce applications",
+   "what": "court fees (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "const smokerFactor = isSmoker ? 1.6 : 1",
+   "now": "smoker table",
+   "what": "critical illness smoker (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "Smoker (+60%)",
+   "now": "published smoker quotes",
+   "what": "critical illness smoker (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "around 30 major conditions",
+   "now": "varies by insurer",
+   "what": "critical illness conditions (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "non-slip strips are required",
+   "now": "recommended",
+   "what": "flooring stairs (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "A damp-proof membrane is required over concrete subfloors",
+   "now": "wood and laminate need a DPM",
+   "what": "flooring DPM (calkcheck round 22, 2 December 2026)"
+  },
+  {
+   "was": "fitted professionally at £15-£30/m² labour",
+   "now": "solid wood labour",
+   "what": "flooring labour (calkcheck round 22, 2 December 2026)"
   }
  ]
 }
