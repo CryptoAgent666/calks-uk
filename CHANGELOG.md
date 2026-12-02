@@ -1,5 +1,17 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-02 (round 22) — IR35 small-client test, 53 Child Benefit weeks, pensions taper
+
+Twenty-second `/calkcheck` pass (report: `AUDIT-2026-12-02.md`): the 20 pages from round 4 (27 September), rechecked by hand. 96 defects, 1 HIGH, 23 MED, 72 LOW.
+
+**HIGH:** the off-payroll small-client test for 2026/27 is still £10.2m turnover / £5.1m balance sheet / 50 employees (two of three, two consecutive years). The £15m / £7.5m Companies Act limits first count in 2027/28 at the earliest (HMRC ESM10006A). Round 4 had put the new limits in as current; fixed on seven pages and in the ledger.
+
+**Engines:** HICBC and Child Benefit use 53 weeks for 2026/27 (ITEPA s681H(3)); pension tax relief applies the tapered annual allowance; sole trader vs Ltd taxes the salary once the Personal Allowance tapers; tax year comparison adds dividends over £2,000 to student loan repayments; marriage allowance shows "No gain" instead of "Not eligible" above £12,570; shared parental leave can use the proposed £201.11 from 4 April 2027; IR35 has Scottish rates and pays for employer NI on a small profit; heat pump oil 9.6p/kWh and an avoided-boiler input; critical illness uses the published smoker table; hourly-to-salary and pension relief open on their worked examples.
+
+**Prose:** heat pump permitted development (May 2025) and Octopus Cosy windows; Help with Fees partial help and small-claims fee recovery (CPR 27.14); overdraft rates (Lloyds 29.9%) and card rates; BTL example at 5.5% and conditional surcharge; NHS employer rate 2026/27 with the proposed 15.5%; annuity quotes; Companies House fees; Making Tax Digital.
+
+Ledger now 1,873 entries; 84 new guards.
+
 ## 2026-12-01 — Pump prices, Premium Bonds December draw, September house prices
 
 Monitor alert of 1 December (18 sources), checked by hand. Pump prices moved to the DESNZ week of 23 November (161.96p petrol / 193.29p diesel, from 172.78p / 198.58p) with derived sums recomputed. Premium Bonds use the December 2026 draw (6,613,509 prizes, £503,453,350; rate 4.35% and odds 21,000 to 1 unchanged). Price per square foot uses the September 2026 UK House Price Index (UK £273,000 unchanged; London, North West, North East and local averages updated). The Ofgem change is the 1 January 2027 cap, already prepared on branch `rates/ofgem-2027-01` and not in force yet. NS&I fixed and Direct Saver rates were applied earlier today. Boiler Upgrade Scheme, Warm Homes grant, flat-rate expenses, continuous residence and eight legislation.gov.uk pages: no change to the figures the site uses.

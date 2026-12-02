@@ -1,12 +1,12 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, ukIncomeTax, ukCorporationTax, ukDividendTax } from '@/utils'
+import { formatCurrency, ukIncomeTax, ukCorporationTax, ukDividendTax, ukPersonalAllowance } from '@/utils'
 
 function calculate(profit: number) {
   // SOLE TRADER
   const stTax = ukIncomeTax(profit)
   let stClass4 = 0
   if (profit > 12_570) { if (profit <= 50_270) stClass4 = (profit - 12_570) * 0.06; else stClass4 = (50_270 - 12_570) * 0.06 + (profit - 50_270) * 0.02 }
-  // Mandatory Class 2 NI was abolished from 6 April 2024. Self-employed profits
+  // Compulsory Class 2 NI was abolished from 6 April 2024. Self-employed profits
   // at or above the Small Profits Threshold (£7,105) are treated as paid, so no
   // charge applies; voluntary Class 2 (£3.65/wk) is opt-in and not modelled here.
   const stClass2 = 0
@@ -26,13 +26,16 @@ function calculate(profit: number) {
   // 10.75% / 35.75% / 39.35% bands. Shared with the side-by-side comparison page so
   // the two cannot drift apart.
   const ltdDivTax = ukDividendTax(ltdDividends, ltdSalary)
-  const ltdTotal = ltdCorpTax + ltdDivTax + ltdEmployerNI + ltdAccountancy
+  // Once salary + dividends pass £100,000 the Personal Allowance tapers, so part
+  // (above £125,140, all) of the £12,570 salary becomes taxable.
+  const ltdSalaryTax = ukIncomeTax(ltdSalary, ukPersonalAllowance(ltdSalary + ltdDividends))
+  const ltdTotal = ltdCorpTax + ltdDivTax + ltdSalaryTax + ltdEmployerNI + ltdAccountancy
   const ltdTakeHome = profit - ltdTotal
 
   const saving = ltdTakeHome - stTakeHome
   const ltdBetter = saving > 0
 
-  return { stTax, stClass4, stClass2, stTotal, stTakeHome, ltdSalary, ltdEmployerNI, ltdCorpTax, ltdDividends, ltdDivTax, ltdAccountancy, ltdTotal, ltdTakeHome, saving, ltdBetter }
+  return { stTax, stClass4, stClass2, stTotal, stTakeHome, ltdSalary, ltdEmployerNI, ltdCorpTax, ltdDividends, ltdDivTax, ltdSalaryTax, ltdAccountancy, ltdTotal, ltdTakeHome, saving, ltdBetter }
 }
 
 export default function SoleTraderVsLtdCalculator() {
@@ -78,6 +81,7 @@ export default function SoleTraderVsLtdCalculator() {
               <p className="font-semibold mb-2">Ltd Company Breakdown</p>
               <p>Corp Tax: <span className="float-right">{formatCurrency(result.ltdCorpTax)}</span></p>
               <p>Dividend Tax: <span className="float-right">{formatCurrency(result.ltdDivTax)}</span></p>
+              {result.ltdSalaryTax > 0 && <p>Income Tax on salary: <span className="float-right">{formatCurrency(result.ltdSalaryTax)}</span></p>}
               <p>Employer NI: <span className="float-right">{formatCurrency(result.ltdEmployerNI)}</span></p>
               <p>Accountancy: <span className="float-right">{formatCurrency(result.ltdAccountancy)}</span></p>
             </div>

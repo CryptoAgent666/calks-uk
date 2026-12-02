@@ -1,8 +1,12 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 
-const FIRST_CHILD = 27.05 * 52
-const ADDITIONAL_CHILD = 17.90 * 52
+// ITEPA 2003 s681H(3): a week is in the tax year if the Monday it begins with
+// is. 2026/27 runs from Monday 6 April 2026 to Monday 5 April 2027, so it holds
+// 53 Child Benefit weeks (all taken here at the 2026/27 rates).
+const WEEKS_IN_TAX_YEAR = 53
+const FIRST_CHILD = 27.05 * WEEKS_IN_TAX_YEAR
+const ADDITIONAL_CHILD = 17.90 * WEEKS_IN_TAX_YEAR
 const HICBC_START = 60_000
 const HICBC_END = 80_000
 
@@ -52,6 +56,8 @@ export default function HighIncomeChildBenefitCalculator() {
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Net Benefit</p><p className="text-lg font-bold text-primary">{formatCurrency(result.netBenefit)}/yr</p></div>
           </div>
 
+          <p className="text-xs text-muted-foreground">2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), all counted for the charge. The last week may be paid at the April 2027 rate, so the total can be pennies higher.</p>
+
           {result.clawbackPct > 0 && (
             <>
               <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
@@ -67,7 +73,7 @@ export default function HighIncomeChildBenefitCalculator() {
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p className="font-medium text-foreground">Should you still claim?</p>
-            <p className="mt-1">Even at 100% clawback, claiming Child Benefit protects your NI record (state pension credits) if you're not working. The non-earning parent should always be the claimant.</p>
+            <p className="mt-1">Even at 100% clawback, claiming Child Benefit protects your NI record (state pension credits) if you're not working. Whoever claims, the partner with the higher income pays the charge, so make the claim in the lower earner's name: that is who gets the NI credits.</p>
             <p className="mt-1">You can opt out of payments while keeping the NI credit by ticking the box on the claim form.</p>
           </div>
         </div>

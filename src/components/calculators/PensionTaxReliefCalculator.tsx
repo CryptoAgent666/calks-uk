@@ -18,6 +18,23 @@ const SCOT_BANDS = [
 ]
 const ANNUAL_ALLOWANCE = 60_000
 const NO_EARNINGS_LIMIT = 3_600 // gross relief available even with little or no earnings
+// Tapered annual allowance (FA 2004 s228ZA): applies when threshold income is over £200,000
+// AND adjusted income is over £260,000; £1 lost per £2 of adjusted income above £260,000
+// (the reduction rounded down to the pound, s228ZA(2)), with a £10,000 floor.
+const TAPER_THRESHOLD_INCOME = 200_000
+const TAPER_ADJUSTED_INCOME = 260_000
+const MIN_TAPERED_ALLOWANCE = 10_000
+
+// Threshold income = net income less gross relief-at-source contributions. Adjusted income
+// adds employer contributions to net income (RAS contributions are not deducted), but this
+// calculator does not ask for employer contributions, so it uses the salary: any employer
+// contribution would only lower the allowance further.
+function annualAllowance(salary: number, rasGross: number) {
+  const thresholdIncome = salary - rasGross
+  const adjustedIncome = salary
+  if (thresholdIncome <= TAPER_THRESHOLD_INCOME || adjustedIncome <= TAPER_ADJUSTED_INCOME) return ANNUAL_ALLOWANCE
+  return Math.max(MIN_TAPERED_ALLOWANCE, ANNUAL_ALLOWANCE - Math.floor((adjustedIncome - TAPER_ADJUSTED_INCOME) / 2))
+}
 
 function personalAllowance(adjustedNetIncome: number) {
   if (adjustedNetIncome <= 100_000) return 12_570
@@ -51,23 +68,29 @@ function calculate(contribution: number, salary: number, scotland = false) {
   const basicRelief = relievableGross * 0.20
   const grossContribution = contribution + basicRelief
 
-  // Above the £60,000 annual allowance the annual allowance charge takes the relief back
-  const reliefBase = Math.min(relievableGross, ANNUAL_ALLOWANCE)
+  // Above the annual allowance (£60,000, or less once tapered) the annual allowance charge
+  // takes the relief back
+  const allowance = annualAllowance(salary, relievableGross)
+  const reliefBase = Math.min(relievableGross, allowance)
   const extraRelief = Math.max(0, incomeTax(salary, scotland) - incomeTax(salary, scotland, reliefBase))
   const totalRelief = reliefBase * 0.20 + extraRelief
   // What the pension costs you after all relief (and after any annual allowance clawback)
   const netCost = grossContribution - totalRelief
-  const effectiveRate = reliefBase > 0 ? (totalRelief / reliefBase) * 100 : 0
+  // Relief as a share of everything grossed up within the earnings limit, so an
+  // annual allowance charge shows up as a lower effective rate
+  const effectiveRate = relievableGross > 0 ? (totalRelief / relievableGross) * 100 : 0
 
   return {
     contribution, grossContribution, basicRelief, extraRelief, totalRelief, netCost, effectiveRate,
-    overEarnings: requestedGross > earningsCap, overAllowance: relievableGross > ANNUAL_ALLOWANCE,
+    allowance, tapered: allowance < ANNUAL_ALLOWANCE,
+    overEarnings: requestedGross > earningsCap, overAllowance: relievableGross > allowance,
   }
 }
 
 export default function PensionTaxReliefCalculator() {
-  const [contribution, setContribution] = useState('')
-  const [salary, setSalary] = useState('50000')
+  // Defaults match the worked example on the page: £500 a month net on a £60,000 salary
+  const [contribution, setContribution] = useState('6000')
+  const [salary, setSalary] = useState('60000')
   const [scotland, setScotland] = useState(false)
 
   const c = parseFloat(contribution.replace(/,/g, '')) || 0
@@ -105,9 +128,11 @@ export default function PensionTaxReliefCalculator() {
           </div>
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
+            <p>This works on relief at source (personal pensions, SIPPs and some workplace schemes). If your workplace scheme uses a net pay arrangement, the relief is already in your payslip and there is nothing to claim.</p>
             <p>Extra relief covers higher, advanced and additional rate tax, plus any Personal Allowance restored when the gross contribution brings adjusted net income back towards £100,000.</p>
             {result.overEarnings && <p>Relief is limited to contributions of up to 100% of your UK earnings (or £3,600 gross if higher). The part above that gets no tax relief.</p>}
-            {result.overAllowance && <p>Gross contributions above the £60,000 annual allowance are taxed back through the annual allowance charge, so relief is shown on the first £60,000 only. Employer contributions also count, unused allowance from the last three years can be carried forward, and adjusted income over £260,000 (with threshold income over £200,000) tapers the allowance to as little as £10,000.</p>}
+            {result.tapered && <p>Your threshold income (salary less your gross contribution) is over £200,000 and your adjusted income is over £260,000, so your annual allowance is tapered to {formatCurrency(result.allowance)}. Employer contributions count towards adjusted income and towards the allowance, so any your employer pays reduce it further.</p>}
+            {result.overAllowance && <p>Gross contributions above the {formatCurrency(result.allowance)} annual allowance are taxed back through the annual allowance charge, so relief is shown on the first {formatCurrency(result.allowance)} only. Employer contributions also count, and unused allowance from the last three years can be carried forward.{result.tapered ? '' : ' Adjusted income over £260,000 (with threshold income over £200,000) tapers the allowance to as little as £10,000.'}</p>}
           </div>
         </div>
       )}

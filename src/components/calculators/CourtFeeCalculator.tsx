@@ -64,6 +64,7 @@ export default function CourtFeeCalculator() {
             <button key={a} onClick={() => setAmount(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a >= 1000 ? `${a/1000}K` : a}</button>
           ))}
         </div>
+        <p className="text-xs text-muted-foreground mt-2">Money Claim Online takes claims up to £99,999.99. A claim of £100,000 or more is issued on paper form N1, at the same fee.</p>
       </div>
 
       {val > 0 && (
@@ -75,7 +76,7 @@ export default function CourtFeeCalculator() {
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>Court fees for money claims in England & Wales. The same fees apply online (Money Claim Online) and on paper. Fees differ for other claim types.</p>
-            <p className="mt-1">Help with Fees may reduce or waive the fee on benefits or a low income: gross monthly income up to £1,420 single or £2,130 for a couple, plus allowances for children, and savings under the limit for your fee (£4,250 for fees up to £1,420). This calculator does not check eligibility.</p>
+            <p className="mt-1">Help with Fees may reduce or waive the fee on benefits or a low income: full help with gross monthly income up to £1,420 single or £2,130 for a couple, plus allowances for children, some help above that depending on the fee, and savings under the limit for your fee (£4,250 for fees up to £1,420). If you win, the court can order the other side to repay your fees. This calculator does not check eligibility.</p>
           </div>
         </div>
       )}

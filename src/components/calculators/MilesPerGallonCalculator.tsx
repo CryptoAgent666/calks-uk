@@ -53,8 +53,8 @@ export default function MilesPerGallonCalculator() {
       )}
 
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-        <p className="font-medium text-foreground">Typical MPG by vehicle type:</p>
-        <p>Small car: 45-60 MPG | Family car: 35-50 MPG | SUV: 25-40 MPG | Van: 25-35 MPG</p>
+        <p className="font-medium text-foreground">Typical real-world MPG by vehicle type (petrol cars):</p>
+        <p>Small car: 45-55 MPG | Family car: 40-50 MPG | SUV: 35-45 MPG | Van: 25-35 MPG</p>
         <p className="mt-2">Petrol and diesel buttons use the UK average pump prices for the week commencing 23 November 2026 (DESNZ weekly road fuel prices: 161.96p and 193.29p a litre). Prices change weekly, so enter what you paid for the most accurate cost per mile.</p>
       </div>
     </div>
