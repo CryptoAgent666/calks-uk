@@ -11,6 +11,9 @@ const { lastUpdated = 'April 2026', category, slug = '' } = Astro.props
 // Grade and exam tools sit in the education category but have no student-finance
 // figures behind them, so they get their own line and no dated rates badge.
 const VERIFICATION_BY_SLUG: Record<string, string> = {
+  'student-loan-repayment-calculator': 'Verified against SLC and GOV.UK 2026/27 thresholds and interest rates',
+  'student-loan-early-repay-calculator': 'Verified against SLC and GOV.UK 2026/27 thresholds and interest rates',
+  'student-loan-interest-calculator': 'Verified against SLC and GOV.UK 2026/27 thresholds and interest rates',
   'annuity-calculator': 'Annuity rates from Hargreaves Lansdown, 29 October 2026; tax rules checked against GOV.UK',
   'plaster-calculator': 'Checked against British Gypsum data and Checkatrade prices, 2026',
   'paint-calculator': 'Checked against Dulux product data, HSE guidance and Checkatrade prices, 2026',

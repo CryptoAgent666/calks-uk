@@ -1,37 +1,71 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, ukPersonalAllowance, ukIncomeTax, ukDividendTax, UK_BASIC_BAND, UK_ADDITIONAL_THRESHOLD } from '@/utils'
 
 // 4-year foreign income and gains (FIG) regime, from 6 April 2025 (rUK income tax rates, 2026/27)
-const PA = 12_570
-const BASIC_BAND = 37_700
-const ADDITIONAL_THRESHOLD = 125_140
 
-function personalAllowance(income: number) {
-  if (income <= 100_000) return PA
-  return Math.max(0, PA - Math.floor((income - 100_000) / 2))
+type ForeignType = 'other' | 'interest' | 'dividends'
+
+const FOREIGN_TYPES: Record<ForeignType, string> = {
+  other: 'Rents / other income',
+  interest: 'Interest',
+  dividends: 'Dividends',
 }
 
-function incomeTax(income: number, pa: number) {
-  const taxable = Math.max(0, income - pa)
+// Savings income 2026/27: Personal Savings Allowance by band, starting rate for savings £5,000
+// (reduced £1 for £1 by non-savings taxable income), then 20% / 40% / 45%.
+const PSA = { basic: 1_000, higher: 500, additional: 0 }
+const STARTING_RATE_BAND = 5_000
+
+function overlap(from: number, to: number, lo: number, hi: number) {
+  return Math.max(0, Math.min(to, hi) - Math.max(from, lo))
+}
+
+// Tax on interest stacked on top of non-savings income (UK income here), 2026/27
+function interestTax(interest: number, nonSavings: number) {
+  if (interest <= 0) return 0
+  const pa = ukPersonalAllowance(nonSavings + interest)
+  const nonSavingsTaxable = Math.max(0, nonSavings - pa)
+  const totalTaxable = Math.max(0, nonSavings + interest - pa)
+  const psa = totalTaxable > UK_ADDITIONAL_THRESHOLD ? PSA.additional : totalTaxable > UK_BASIC_BAND ? PSA.higher : PSA.basic
+
+  let remaining = interest - Math.min(interest, Math.max(0, pa - nonSavings))
+  let position = nonSavingsTaxable
+  const coveredByStarting = Math.min(remaining, Math.max(0, STARTING_RATE_BAND - nonSavingsTaxable))
+  remaining -= coveredByStarting
+  position += coveredByStarting
+  const coveredByPsa = Math.min(remaining, psa)
+  remaining -= coveredByPsa
+  position += coveredByPsa
+
+  const end = position + remaining
   return (
-    Math.min(taxable, BASIC_BAND) * 0.20 +
-    Math.max(0, Math.min(taxable, ADDITIONAL_THRESHOLD) - BASIC_BAND) * 0.40 +
-    Math.max(0, taxable - ADDITIONAL_THRESHOLD) * 0.45
+    overlap(position, end, 0, UK_BASIC_BAND) * 0.20 +
+    overlap(position, end, UK_BASIC_BAND, UK_ADDITIONAL_THRESHOLD) * 0.40 +
+    overlap(position, end, UK_ADDITIONAL_THRESHOLD, Infinity) * 0.45
   )
 }
 
+// Tax on the foreign income when it is not claimed, stacked on top of the UK income
+function foreignIncomeTax(ukIncome: number, foreignIncome: number, type: ForeignType) {
+  const pa = ukPersonalAllowance(ukIncome + foreignIncome)
+  if (type === 'dividends') return ukDividendTax(foreignIncome, ukIncome)
+  if (type === 'interest') return interestTax(foreignIncome, ukIncome)
+  return ukIncomeTax(ukIncome + foreignIncome, pa) - ukIncomeTax(ukIncome, pa)
+}
+
 // yearOfResidence: which year of UK residence this is, after at least 10 years non-resident (1 = first year)
-function calculate(ukIncome: number, foreignIncome: number, yearOfResidence: number) {
+function calculate(ukIncome: number, foreignIncome: number, yearOfResidence: number, type: ForeignType = 'other') {
   const year = Math.max(1, Math.floor(yearOfResidence))
   const eligible = year <= 4
 
   // Claiming FIG: foreign income and gains exempt, but no Personal Allowance (and no CGT annual exempt amount) for the year
-  const taxIfClaim = incomeTax(ukIncome, 0)
+  const taxIfClaim = ukIncomeTax(ukIncome, 0)
 
-  // Not claiming: worldwide income taxed, Personal Allowance kept (tapered on total income over £100,000)
+  // Not claiming: worldwide income taxed, Personal Allowance kept (tapered on total income over £100,000).
+  // Foreign dividends and interest are taxed at their own rates with their own allowances.
   const totalIncome = ukIncome + foreignIncome
-  const taxNoClaim = incomeTax(totalIncome, personalAllowance(totalIncome))
-  const ukTaxNoClaim = incomeTax(ukIncome, personalAllowance(totalIncome))
+  const ukTaxNoClaim = ukIncomeTax(ukIncome, ukPersonalAllowance(totalIncome))
+  const taxNoClaim = ukTaxNoClaim + foreignIncomeTax(ukIncome, foreignIncome, type)
 
   const claim = eligible && foreignIncome > 0 && taxIfClaim < taxNoClaim
   const totalTax = claim ? taxIfClaim : taxNoClaim
@@ -50,11 +84,12 @@ export default function NonDomTaxCalculator() {
   const [ukIncome, setUkIncome] = useState('60000')
   const [foreignIncome, setForeignIncome] = useState('40000')
   const [years, setYears] = useState('2')
+  const [foreignType, setForeignType] = useState<ForeignType>('other')
 
   const uk = parseFloat(ukIncome.replace(/,/g,'')) || 0
   const fi = parseFloat(foreignIncome.replace(/,/g,'')) || 0
   const y = parseInt(years) || 1
-  const result = useMemo(() => calculate(uk, fi, y), [uk, fi, y])
+  const result = useMemo(() => calculate(uk, fi, y, foreignType), [uk, fi, y, foreignType])
 
   const status = !result.eligible
     ? 'FIG period ended: all worldwide income taxable'
@@ -66,6 +101,12 @@ export default function NonDomTaxCalculator() {
         <div><label className="block text-sm font-medium mb-2">UK Income</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={ukIncome} onChange={(e) => setUkIncome(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="UK Income" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Foreign Income</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={foreignIncome} onChange={(e) => setForeignIncome(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Foreign Income" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Year of UK Residence</label><input type="number" min="1" max="20" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Year of UK Residence" /><p className="text-xs text-muted-foreground mt-1">After at least 10 years non-resident (1 = first year)</p></div>
+      </div>
+      <div>
+        <label className="block text-sm font-medium mb-2">Type of foreign income</label>
+        <select value={foreignType} onChange={(e) => setForeignType(e.target.value as ForeignType)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Type of foreign income">
+          {(Object.keys(FOREIGN_TYPES) as ForeignType[]).map(k => <option key={k} value={k}>{FOREIGN_TYPES[k]}</option>)}
+        </select>
       </div>
 
       <div className="space-y-4 animate-fade-in-up">
@@ -83,7 +124,9 @@ export default function NonDomTaxCalculator() {
           <p className="text-sm text-center font-medium">
             {result.claim
               ? `Claiming saves ${formatCurrency(result.saving)} this year`
-              : `Claiming would cost ${formatCurrency(-result.saving)} more, because you lose the Personal Allowance`}
+              : Math.abs(result.saving) < 0.005
+                ? 'Claiming makes no difference to your income tax this year, and it would still cost you the Capital Gains Tax annual exempt amount'
+                : `Claiming would cost ${formatCurrency(-result.saving)} more, because you lose the Personal Allowance`}
           </p>
         )}
 
@@ -98,7 +141,7 @@ export default function NonDomTaxCalculator() {
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p className="font-medium text-foreground">New rules from April 2025:</p>
-          <p>The old remittance basis is abolished and domicile no longer matters. In your first 4 years of UK residence after at least 10 years abroad you can claim the Foreign Income and Gains (FIG) regime, year by year, on your Self Assessment return. A claim exempts foreign income and gains but costs you the Personal Allowance and the Capital Gains Tax annual exempt amount for that year. Foreign employment earnings are not covered. After 4 years, all worldwide income is taxable. No more £30K/£60K annual charges. Figures use rUK income tax rates and ignore foreign tax credit relief.</p>
+          <p>The old remittance basis is abolished and domicile no longer matters. In your first 4 years of UK residence after at least 10 years abroad you can claim the Foreign Income and Gains (FIG) regime, year by year, on your Self Assessment return. A claim exempts the foreign income and gains you choose to claim on, but any claim costs you the Personal Allowance and the Capital Gains Tax annual exempt amount for that year, plus the Marriage Allowance, Married Couple&apos;s Allowance and Blind Person&apos;s Allowance if you would otherwise get them, and the claimed income still counts towards adjusted net income for the High Income Child Benefit Charge and childcare support. Foreign employment earnings are not covered, though Overseas Workday Relief can exempt pay for work done abroad in the same four years, up to the lower of £300,000 and 30% of employment income. After 4 years, all worldwide income is taxable. No more £30K/£60K annual charges. Figures use rUK income tax rates, tax foreign dividends and interest at their own rates and allowances, and ignore foreign tax credit relief.</p>
         </div>
       </div>
     </div>

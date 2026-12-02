@@ -31,7 +31,16 @@ const NPCC: Record<number, { fpnFrom: number; courseFrom: number; courseTo: numb
   70: { fpnFrom: 79, courseFrom: 79, courseTo: 86, summonsFrom: 96 },
 }
 
-const FIXED_PENALTY = 100 // plus 3 points (gov.uk/speeding-penalties)
+const FIXED_PENALTY = 100 // plus 3 points (gov.uk/speeding-penalties); also the Scottish conditional offer
+// Where the offence happened. The Sentencing Council guideline and NPCC thresholds are for England and Wales.
+// Scotland: no speed awareness courses, conditional offer £100 + 3 points (Transport Scotland safety camera FAQ);
+// Scottish courts do not use the guideline. Northern Ireland: PSNI follows the NPCC guidance; conditional offer
+// £60 + £5 offender levy + 3 points, course £84.70 (nidirect, speed limits and penalties); NI courts have their own guidance.
+type Nation = 'ew' | 'scotland' | 'ni'
+const NI_FIXED_PENALTY = 60
+const NI_OFFENDER_LEVY = 5
+const NI_COURSE_FEE = 84.7
+const VICTIM_SURCHARGE_CAP = 2000 // England and Wales: 40% of the fine, capped at £2,000
 const LOW_INCOME_WEEKLY = 120 // relevant weekly income deemed £120 at or below this, or on benefits
 const CAP_ROAD = 1000 // level 3 fine
 const CAP_MOTORWAY = 2500 // level 4 fine
@@ -70,6 +79,7 @@ export default function SpeedFineCalculator() {
   const [speed, setSpeed] = useState('40')
   const [income, setIncome] = useState('500')
   const [motorway, setMotorway] = useState(false)
+  const [nation, setNation] = useState<Nation>('ew')
 
   const l = parseInt(limit) || 0
   const s = parseInt(speed) || 0
@@ -79,6 +89,38 @@ export default function SpeedFineCalculator() {
   const routeText = (() => {
     const n = result.npcc
     if (!n || !result.band) return null
+    if (nation === 'scotland') {
+      return {
+        title: 'Scotland: conditional offer or court',
+        detail: `Speed awareness courses are not offered in Scotland. The usual outcome is a conditional offer of a fixed penalty of ${formatCurrency(FIXED_PENALTY)} and 3 points, unless the speed was excessive, when the offence is reported to the procurator fiscal and goes to court. Scottish courts do not use the Sentencing Council guideline, so the band and fine above are only indicative.`,
+      }
+    }
+    if (nation === 'ni') {
+      const niOffer = `a conditional offer of ${formatCurrency(NI_FIXED_PENALTY)} plus a ${formatCurrency(NI_OFFENDER_LEVY)} offender levy and 3 points`
+      const niCourt = 'Courts in Northern Ireland follow their own sentencing guidance, so the band and fine above are only indicative.'
+      switch (result.route) {
+        case 'course':
+          return {
+            title: 'Speed awareness course or conditional offer',
+            detail: `The PSNI follows the same NPCC guidance, so a speed awareness course (about ${formatCurrency(NI_COURSE_FEE)}, depending on the provider) can be offered from ${n.courseFrom} to ${n.courseTo} mph in a ${l} limit, with no points, if you have not attended one in the last 3 years. Otherwise the usual outcome is ${niOffer}. ${niCourt}`,
+          }
+        case 'fixed':
+          return {
+            title: 'Conditional offer likely',
+            detail: `Above ${n.courseTo} mph in a ${l} limit a course is not normally offered. The usual outcome is ${niOffer}. ${niCourt}`,
+          }
+        case 'summons':
+          return {
+            title: 'Court summons',
+            detail: `From ${n.summonsFrom} mph in a ${l} limit, police guidance is to summons you to court rather than offer a fixed penalty or course. ${niCourt} Costs are added on top.`,
+          }
+        default:
+          return {
+            title: 'Below the usual enforcement threshold',
+            detail: `Police guidance normally starts enforcement at ${n.fpnFrom} mph in a ${l} limit, but the police can still prosecute below it. ${niCourt}`,
+          }
+      }
+    }
     switch (result.route) {
       case 'course':
         return {
@@ -93,7 +135,7 @@ export default function SpeedFineCalculator() {
       case 'summons':
         return {
           title: 'Court summons',
-          detail: `From ${n.summonsFrom} mph in a ${l} limit, police guidance is to summons you to court rather than offer a fixed penalty or course. Expect the court fine above plus a victim surcharge of 40% of the fine and prosecution costs.`,
+          detail: `From ${n.summonsFrom} mph in a ${l} limit, police guidance is to summons you to court rather than offer a fixed penalty or course. Expect the court fine above plus a victim surcharge of 40% of the fine (capped at ${formatCurrency(VICTIM_SURCHARGE_CAP)}) and prosecution costs.`,
         }
       default:
         return {
@@ -105,7 +147,15 @@ export default function SpeedFineCalculator() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium mb-2">Where were you caught?</label>
+          <select value={nation} onChange={(e) => setNation(e.target.value as Nation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where were you caught?">
+            <option value="ew">England and Wales</option>
+            <option value="scotland">Scotland</option>
+            <option value="ni">Northern Ireland</option>
+          </select>
+        </div>
         <div>
           <label className="block text-sm font-medium mb-2">Speed Limit (mph)</label>
           <select value={limit} onChange={(e) => setLimit(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Speed Limit (mph)">
@@ -132,7 +182,7 @@ export default function SpeedFineCalculator() {
           <div className={`rounded-2xl p-6 text-center ${result.band ? 'bg-destructive/10' : 'bg-green-100 dark:bg-green-950'}`}>
             {result.band ? (
               <>
-                <p className="text-sm font-semibold">Band {result.band} court fine (starting point)</p>
+                <p className="text-sm font-semibold">Band {result.band} court fine (starting point){nation === 'ew' ? '' : ', England and Wales guideline, indicative only'}</p>
                 <p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(result.fine)}</p>
                 <p className="text-sm text-muted-foreground mt-1">{result.points}</p>
                 <p className="text-xs text-muted-foreground mt-1">Range {formatCurrency(result.rangeMin)} to {formatCurrency(result.rangeMax)}, capped at {formatCurrency(result.cap)}</p>

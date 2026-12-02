@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, ukCorporationTax, ukDividendTax, ukIncomeTax } from '@/utils'
+import { formatCurrency, ukCorporationTax, ukDividendTax, ukIncomeTax, ukPersonalAllowance } from '@/utils'
 
 // 2026/27
 const EMPLOYER_NI = 0.15
@@ -54,12 +54,14 @@ function calculate(annualCost: number) {
   const contrCorpTax = ukCorporationTax(contrCorpProfit)
   const contrDividends = contrCorpProfit - contrCorpTax
   const contrDivTax = ukDividendTax(contrDividends, contrSalary)
-  const contrTakeHome = contrSalary + contrDividends - contrDivTax
+  // Once salary + dividends pass £100,000 the Personal Allowance tapers, so part (or all) of the £12,570 salary becomes taxable
+  const contrSalaryTax = ukIncomeTax(contrSalary, ukPersonalAllowance(contrSalary + contrDividends))
+  const contrTakeHome = contrSalary - contrSalaryTax + contrDividends - contrDivTax
 
   return {
     empSalary, empNI, empPension, empTotal, empIncomeTax, empEmployeeNI, empOwnPension, empTakeHome,
     empPensionPot: empPension + empOwnPension,
-    dayRate, contrCorpTax, contrDividends, contrDivTax, contrTakeHome,
+    dayRate, contrCorpTax, contrDividends, contrDivTax, contrSalaryTax, contrTakeHome,
     saving: contrTakeHome - empTakeHome,
   }
 }
@@ -83,10 +85,10 @@ export default function EmployeeVsContractorCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Employer NI</p><p className="text-lg font-bold">{formatCurrency(result.empNI)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Employer Pension (3%)</p><p className="text-lg font-bold">{formatCurrency(result.empPension)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Employee Tax + NI</p><p className="text-lg font-bold">{formatCurrency(result.empIncomeTax + result.empEmployeeNI)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Contractor Corp + Div Tax</p><p className="text-lg font-bold">{formatCurrency(result.contrCorpTax + result.contrDivTax)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Contractor Corp + Income Tax</p><p className="text-lg font-bold">{formatCurrency(result.contrCorpTax + result.contrDivTax + result.contrSalaryTax)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Same cost to the hiring company ({formatCurrency(c)}). The employee's salary is what is left after 15% employer NI above £5,000 and a 3% employer pension on qualifying earnings (£6,240 to £50,270); take-home is after income tax, NI and a 5% employee pension contribution with tax relief. The contractor takes a £12,570 salary and the rest as dividends after Corporation Tax. {result.saving > 0 ? 'The contractor keeps more because company profits pay Corporation Tax and dividend tax rather than PAYE and NI.' : 'At this budget the employee keeps more.'} But a contractor gets no sick pay, holiday pay, employer pension or employment rights, and inside IR35 the dividend route is not available.</p>
+            <p>Same cost to the hiring company ({formatCurrency(c)}). The employee's salary is what is left after 15% employer NI above £5,000 and a 3% employer pension on qualifying earnings (£6,240 to £50,270); take-home is after income tax, NI and a 5% employee pension contribution with tax relief. The contractor takes a £12,570 salary and the rest as dividends after Corporation Tax{result.contrSalaryTax > 0 ? '; with salary and dividends above £100,000 the Personal Allowance tapers, so part of that salary is taxed too' : ''}. {result.saving > 0 ? 'The contractor keeps more because company profits pay Corporation Tax and dividend tax rather than PAYE and NI.' : 'At this budget the employee keeps more.'} But a contractor gets no sick pay, holiday pay, employer pension or employment rights, and inside IR35 the dividend route is not available.</p>
           </div>
         </div>
       )}

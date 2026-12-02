@@ -17,12 +17,17 @@ const SC_THRESHOLD_COUPLE = 329.75
 const SC_MAX_SINGLE = 17.96
 const SC_MAX_COUPLE = 20.10
 
-// disabledCount / carerCount: how many people in the claim qualify for that amount (0, 1, or 2 for a couple)
+// disabledCount: how many severe disability amounts are payable (State Pension Credit Regs 2002, reg 6(5) and Sch I
+// para 1). Single: 1 if you get a qualifying disability benefit, no other adult normally lives with you and nobody gets
+// Carer's Allowance for you. Couple: 2 only if BOTH get a qualifying benefit and nobody gets Carer's Allowance for either;
+// 1 if both qualify but Carer's Allowance is paid for one, or one qualifies and the other is certified blind;
+// 0 if only one partner gets a qualifying benefit.
+// carerCount: how many people in the claim qualify for the carer amount (0, 1, or 2 for a couple)
 function calculate(isSingle: boolean, weeklyIncome: number, weeklyPension: number, hasSavings: boolean, savings: number, disabledCount: number | boolean, carerCount: number | boolean, savingsCreditAge: boolean) {
   const guarantee = isSingle ? SINGLE_GUARANTEE : COUPLE_GUARANTEE
   const disabled = Math.min(Math.max(Number(disabledCount) || 0, 0), isSingle ? 1 : 2)
   const carers = Math.min(Math.max(Number(carerCount) || 0, 0), isSingle ? 1 : 2)
-  let additionalAmount = disabled * SEVERE_DISABILITY // couple where both qualify: 2 x £86.05 = £172.10
+  let additionalAmount = disabled * SEVERE_DISABILITY // couple, both qualify, no Carer's Allowance for either: 2 x £86.05 = £172.10
   additionalAmount += carers * CARER_ADDITION // couple where both qualify: 2 x £48.15 = £96.30
 
   const totalGuarantee = guarantee + additionalAmount
@@ -58,6 +63,8 @@ export default function PensionCreditCalculator() {
   const [hasSavings, setHasSavings] = useState(false)
   const [savings, setSavings] = useState('5000')
   const [disabled, setDisabled] = useState(0)
+  // Couple: 'none' and 'oneOnly' pay nothing; 'lower' pays one amount; 'both' pays two
+  const [sdaCouple, setSdaCouple] = useState('none')
   const [carers, setCarers] = useState(0)
   const [savingsCreditAge, setSavingsCreditAge] = useState(false)
   const [coupleAge, setCoupleAge] = useState('both')
@@ -65,7 +72,8 @@ export default function PensionCreditCalculator() {
   const i = parseFloat(income) || 0
   const p = parseFloat(pension) || 0
   const s = parseFloat(savings.replace(/,/g, '')) || 0
-  const result = useMemo(() => calculate(single, i, p, hasSavings, hasSavings ? s : 0, disabled, carers, savingsCreditAge), [single, i, p, hasSavings, s, disabled, carers, savingsCreditAge])
+  const disabledCount = single ? disabled : sdaCouple === 'both' ? 2 : sdaCouple === 'lower' ? 1 : 0
+  const result = useMemo(() => calculate(single, i, p, hasSavings, hasSavings ? s : 0, disabledCount, carers, savingsCreditAge), [single, i, p, hasSavings, s, disabledCount, carers, savingsCreditAge])
   // A couple qualifies only if both have reached State Pension age, or one gets Housing Benefit for people over that age
   const coupleBlocked = !single && coupleAge === 'blocked'
 
@@ -88,8 +96,9 @@ export default function PensionCreditCalculator() {
         {single ? (
           <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={disabled > 0} onChange={(e) => setDisabled(e.target.checked ? 1 : 0)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Severe disability (+£86.05/week)</span></label>
         ) : (
-          <div className="flex items-center gap-3"><label htmlFor="pc-sda" className="text-sm">Severe disability amount</label><select id="pc-sda" value={disabled} onChange={(e) => setDisabled(parseInt(e.target.value) || 0)} className="rounded-xl border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Severe disability amount"><option value={0}>Neither of us</option><option value={1}>One of us (+£86.05/week)</option><option value={2}>Both of us (+£172.10/week)</option></select></div>
+          <div className="flex flex-wrap items-center gap-3"><label htmlFor="pc-sda" className="text-sm">Severe disability amount</label><select id="pc-sda" value={sdaCouple} onChange={(e) => setSdaCouple(e.target.value)} className="rounded-xl border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Severe disability amount"><option value="none">Neither of us gets a qualifying disability benefit</option><option value="oneOnly">Only one of us gets one (no extra amount)</option><option value="lower">Both of us get one, but Carer&apos;s Allowance is paid for one of us, or one gets one and the other is registered blind (+£86.05/week)</option><option value="both">Both of us get one and nobody gets Carer&apos;s Allowance for either of us (+£172.10/week)</option></select></div>
         )}
+        {(single ? disabled > 0 : sdaCouple !== 'none') && <p className="ml-8 text-xs text-muted-foreground">{single ? 'Paid if you get a qualifying disability benefit such as Attendance Allowance or the daily living part of PIP, no other adult normally lives with you, and nobody gets Carer’s Allowance for looking after you.' : 'For a couple, both partners must get a qualifying disability benefit such as Attendance Allowance or the daily living part of PIP (or one gets it and the other is registered blind), and no other adult normally lives with you.'}</p>}
         {single ? (
           <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={carers > 0} onChange={(e) => setCarers(e.target.checked ? 1 : 0)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Carer (+£48.15/week)</span></label>
         ) : (

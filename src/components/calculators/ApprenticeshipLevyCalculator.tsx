@@ -10,6 +10,7 @@ function calculate(payBill: number) {
   const monthlyLevy = netLevy / 12
   const isLevyPayer = payBill > 3_000_000
   // The automatic 10% government top-up was removed from 1 August 2026, so the training fund equals the levy paid
+  // (assuming the whole pay bill goes to staff living in England; otherwise HMRC applies the English percentage)
   const totalFunding = netLevy
 
   return { grossLevy, netLevy, monthlyLevy, isLevyPayer, totalFunding, payBill }
@@ -38,7 +39,7 @@ export default function ApprenticeshipLevyCalculator() {
                 <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Training Fund</p><p className="text-xl font-bold text-primary">{formatCurrency(result.totalFunding)}</p></div>
               </div>
               <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-                <p>Levy: 0.5% of pay bill minus £15,000 allowance. Funds go into your apprenticeship service account. There is no government top-up on funds from 1 August 2026, and funds entering the account from August 2026 expire after 12 months (older funds after 24). They pay for apprenticeship training and assessment, and apprenticeship units from August 2026. Can transfer up to 50% to other employers, such as supply chain partners.</p>
+                <p>Levy: 0.5% of pay bill minus £15,000 allowance; unused monthly allowance carries forward within the tax year. Funds go into your apprenticeship service account, assuming all your staff live in England (otherwise only your English percentage of the levy does). There is no government top-up on funds from 1 August 2026, and funds entering the account from August 2026 expire after 12 months (older funds after 24). They pay for apprenticeship training and assessment, and apprenticeship units since 28 April 2026. You can transfer up to 50% of the previous year's levy to other employers, such as supply chain partners.</p>
               </div>
             </>
           )}

@@ -87,7 +87,7 @@ export default function ProteinIntakeCalculator() {
           </div>
         </div>
       )}
-      <p className="text-xs text-muted-foreground">For adults aged 18 and over; children and teenagers have their own reference intakes. If you have kidney disease, or are pregnant or breastfeeding, talk to your GP or midwife before raising your protein.</p>
+      <p className="text-xs text-muted-foreground">For adults aged 18 and over; children and teenagers have their own reference intakes. If you are well above a healthy weight, enter a target or healthy weight instead, because grams per kilogram of current weight overstate what you need. If you have kidney disease, or are pregnant or breastfeeding, talk to your GP or midwife before raising your protein.</p>
     </div>
   )
 }
