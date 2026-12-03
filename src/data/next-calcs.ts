@@ -13,7 +13,7 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
   'gcse-grade-calculator': [
     { slug: 'progress-8-calculator', why: 'Turn Attainment 8 into a Progress 8 score' },
     { slug: 'ks2-sats-scaled-score-calculator', why: 'Convert KS2 SATs raw marks to scaled scores' },
-    { slug: 'a-level-grade-calculator', why: 'See which university offers your grades meet' },
+    { slug: 'a-level-grade-calculator', why: 'Check which grade offers, such as ABB, your grades meet' },
   ],
   // Education cluster: grades to points to offers, and the mark still needed
   'a-level-grade-calculator': [
@@ -22,14 +22,14 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
     { slug: 'degree-classification-calculator', why: 'Plan ahead for a First or a 2:1 at university' },
   ],
   'ucas-points-calculator': [
-    { slug: 'a-level-grade-calculator', why: 'Match your A-level grades to typical offers' },
+    { slug: 'a-level-grade-calculator', why: 'Check your A-level grades against offers such as ABB' },
     { slug: 'weighted-grade-calculator', why: 'Find the mark you need on papers still to sit' },
     { slug: 'student-maintenance-loan-calculator', why: 'Work out your maintenance loan for university' },
   ],
   'weighted-grade-calculator': [
     { slug: 'degree-classification-calculator', why: 'Combine year averages into a degree class' },
-    { slug: 'exam-score-calculator', why: 'Turn raw marks on one paper into a percentage' },
     { slug: 'a-level-grade-calculator', why: 'Turn expected grades into a profile such as ABB' },
+    { slug: 'ucas-points-calculator', why: 'Add up UCAS Tariff points across your qualifications' },
   ],
   'premium-bonds-calculator': [
     { slug: 'ns-i-savings-calculator', why: 'Compare with interest from an NS&I savings account' },

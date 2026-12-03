@@ -44916,11 +44916,11 @@
       "source_url": "https://www.ucas.com/ucas/undergraduate/getting-started/when-apply",
       "status": "current",
       "change_frequency": "annual (cycle dates)",
-      "note": "ucas-points and a-level-grade pages. Results day 2027 not yet published by JCQ at check.",
+      "note": "ucas-points and a-level-grade pages. Clearing 2 July 2027 and 18 October 2027 re-read on the UCAS page 4 December 2026. Results day: see jcq_alevel_results_day_2027.",
       "official_value": "Equal consideration 13 January 2027 18:00 (Oxford, Cambridge, most medicine/dentistry/vet 15 October 2026); applications sent to choices if received by 30 June 2027; Clearing opens 2 July 2027; last day to add a Clearing choice 18 October 2027",
       "confidence": "high",
-      "verified_date": "2026-12-03",
-      "verify_method": "Education pack build 2026-12-04, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "a-level offers and exam-score merge, 4 December 2026, checked at source"
     },
     {
       "key": "gcse_9to1_anchor_points",
@@ -45123,11 +45123,11 @@
       "source_url": "https://www.aqa.org.uk/subjects/english/a-level/english-7712/specification/scheme-of-assessment",
       "status": "current",
       "change_frequency": "on specification change",
-      "note": "",
+      "note": "Scaling factors x2, x2, x1.5 (max scaled 150, 150, 75; total 375), cited in the weighted-grade Raw marks paragraph and FAQ.",
       "official_value": "40/40/20 (NEA)",
       "confidence": "high",
-      "verified_date": "2026-12-03",
-      "verify_method": "Education pack build 2026-12-04, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "a-level offers and exam-score merge, 4 December 2026, checked at source"
     },
     {
       "key": "aqa_alevel_french_7652_paper_weights",
@@ -45172,6 +45172,114 @@
       "confidence": "high",
       "verified_date": "2026-12-04",
       "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "jcq_alevel_results_day_2027",
+      "value": "12 August 2027",
+      "unit": "date",
+      "law": "JCQ key dates in the examination cycle, June 2027 series",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.jcq.org.uk/wp-content/uploads/sites/2/2026/05/Key_Dates_June2027_FINAL.pdf",
+      "status": "current",
+      "change_frequency": "annual (exam series)",
+      "note": "a-level-grade page. GCE and Extended Project results released to candidates Thu 12/08/2027; restricted release to centres 11/08/2027; GCSE 19/08/2027. Listed on jcq.org.uk/exams-office/key-dates-and-timetables as 'June 2027 GQ exam series'. 2026: 13 August, students could access applications from 08:00 and add a Clearing choice from 13:00 (UCAS Confirmation and Clearing adviser toolkit, 2026); 2027 UCAS times not yet published.",
+      "official_value": "12 August 2027",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "a-level offers and exam-score merge, 4 December 2026, checked at source"
+    },
+    {
+      "key": "oxford_alevel_offer_range",
+      "value": "A*A*A to AAA",
+      "unit": "A-level grades",
+      "law": "University of Oxford undergraduate admissions requirements, UK qualifications",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.ox.ac.uk/admissions/undergraduate/courses/admissions-requirements/uk-qualifications",
+      "status": "current",
+      "change_frequency": "on admissions policy change",
+      "note": "a-level-grade page. 'Offers for students studying A-levels range between A*A*A and AAA depending on the course.' ox.ac.uk returns 403 to plain fetches; read via r.jina.ai. Law (Jurisprudence) course page, 2027 entry: AAA.",
+      "official_value": "A*A*A to AAA",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "a-level offers and exam-score merge, 4 December 2026, checked at source"
+    },
+    {
+      "key": "cambridge_alevel_min_offers_2027",
+      "value": "Law A*AA; English A*AA; Mathematics A*A*A",
+      "unit": "A-level grades",
+      "law": "University of Cambridge course pages, minimum offer level, 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.undergraduate.study.cam.ac.uk/courses/law-ba-hons",
+      "status": "current",
+      "change_frequency": "annual (entry year)",
+      "note": "a-level-grade page (Law and Mathematics cited). Mathematics: 'Colleges usually require A* in Mathematics and/or Further Mathematics', plus STEP (page gives both one and two STEP papers at grade 1). Pages say requirements are for entry in 2027 or deferred entry in 2028. Maths URL: https://www.undergraduate.study.cam.ac.uk/courses/mathematics-ba-hons-mmath",
+      "official_value": "Law A*AA; English A*AA; Mathematics A*A*A",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "a-level offers and exam-score merge, 4 December 2026, checked at source"
+    },
+    {
+      "key": "russell_group_contextual_offer",
+      "value": "typically one or two grades below the advertised offer",
+      "unit": "text",
+      "law": "Russell Group admissions key messages 2026 (PDF dated 10 August 2026)",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.russellgroup.ac.uk/sites/default/files/2026-08/Russell%20Group%20admissions%20key%20messages%202026.pdf",
+      "status": "current",
+      "change_frequency": "annual (results statement)",
+      "note": "a-level-grade page. Same statement: Clearing 'is now an established part of the admissions cycle for many universities'. Russell Group who-we-are page: 24 universities, 'high-tariff, representing the top third of universities when ranked on average entry tariff'; no typical A-level offers published by the group.",
+      "official_value": "typically one or two grades below the advertised offer",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "a-level offers and exam-score merge, 4 December 2026, checked at source"
+    },
+    {
+      "key": "aqa_alevel_chemistry_7405_raw_marks",
+      "value": "105/105/90 (x1, total 300)",
+      "unit": "raw marks",
+      "law": "AQA A-level Chemistry 7405 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WeightedGradeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "weighted-grade-calculator Raw marks tab default papers and worked example: 78 + 81 so far, 70% of 300 = 210, Paper 3 needs 51 of 90. Weights 35/35/30; 'Grade boundaries will be set using this total scaled mark.'",
+      "official_value": "105/105/90 (x1, total 300)",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "a-level offers and exam-score merge, 4 December 2026, checked at source"
     },
     {
       "surfaces": [

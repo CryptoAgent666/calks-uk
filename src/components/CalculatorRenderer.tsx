@@ -240,8 +240,6 @@ const calculators: Record<string, React.LazyExoticComponent<() => JSX.Element>> 
   // Construction extra
   'plaster-calculator': lazy(() => import('./calculators/PlasterCalculator')),
   'staircase-calculator': lazy(() => import('./calculators/StaircaseCalculator')),
-  // Education extra
-  'exam-score-calculator': lazy(() => import('./calculators/ExamScoreCalculator')),
   // Math extra
   'roman-numeral-converter': lazy(() => import('./calculators/RomanNumeralConverter')),
   // Business extra

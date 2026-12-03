@@ -19,9 +19,8 @@ const VERIFICATION_BY_SLUG: Record<string, string> = {
   'gravel-calculator': 'Planning rules from the Planning Portal and GOV.UK guidance; prices from merchants, November 2026',
   'wallpaper-calculator': 'Roll sizes from published guides; labour from Checkatrade, October 2026',
   'gcse-grade-calculator': 'Checked against Ofqual, DfE, Department of Education NI and Qualifications Wales grading guidance, December 2026',
-  'a-level-grade-calculator': 'Checked against Ofqual guidance and the UCAS Tariff and key dates for 2027 entry',
+  'a-level-grade-calculator': 'Checked against Ofqual guidance, the UCAS Tariff, UCAS and JCQ key dates for 2027 entry and university admissions pages, December 2026',
   'gpa-calculator': 'Checked against the Higher Education Academy GPA scale and Office for Students data; classification is indicative',
-  'exam-score-calculator': 'Methodology reviewed for 2026',
   'weighted-grade-calculator': 'A-level paper weightings checked against AQA and OCR specifications, December 2026',
   // UCAS Tariff points are UCAS's, published per entry year, not student-finance rates
   'ucas-points-calculator': 'Checked against the UCAS Tariff tables and key dates for 2027 entry, December 2026',
@@ -109,7 +108,7 @@ const DATED_BADGE_CATEGORIES = new Set([
 // A slug override changes the wording only; the dated badge goes only where there are
 // no government rates behind the page (grade and exam tools).
 const NO_BADGE_SLUGS = new Set([
-  'gcse-grade-calculator', 'a-level-grade-calculator', 'gpa-calculator', 'exam-score-calculator',
+  'gcse-grade-calculator', 'a-level-grade-calculator', 'gpa-calculator',
   'weighted-grade-calculator', 'progress-8-calculator', 'ks2-sats-scaled-score-calculator',
   'degree-classification-calculator', 'ucas-points-calculator',
 ])

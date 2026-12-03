@@ -164,7 +164,7 @@ export default function UcasPointsCalculator() {
           </div>
           {has('as') && has('alevel') && <p className="mt-3">An AS in the same subject as one of your A levels may not count as well: UCAS says some universities do not count a lower qualification in the same subject as a higher one.</p>}
           {has('higher') && has('adv-higher') && <p className="mt-3">If a Higher and an Advanced Higher are in the same subject, check whether the university counts both; some count only the higher one.</p>}
-          <p className="mt-3">Working from predicted A-level grades? The <a href="/calculator/a-level-grade-calculator/" className="text-primary underline">A-level grade calculator</a> sets them against typical university offers, and the <a href="/calculator/gcse-grade-calculator/" className="text-primary underline">GCSE grade calculator</a> covers the year 11 results most sixth forms ask for.</p>
+          <p className="mt-3">Working from predicted A-level grades? The <a href="/calculator/a-level-grade-calculator/" className="text-primary underline">A-level grade calculator</a> checks them against grade offers such as ABB, and the <a href="/calculator/gcse-grade-calculator/" className="text-primary underline">GCSE grade calculator</a> covers the year 11 results most sixth forms ask for.</p>
         </div>
       </div>
     </div>

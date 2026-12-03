@@ -62,6 +62,10 @@
 /calculator/contractor-vs-perm-calculator /calculator/employee-vs-contractor-calculator/ 301
 /embed/contractor-vs-perm-calculator/ /embed/employee-vs-contractor-calculator/ 301
 /embed/contractor-vs-perm-calculator /embed/employee-vs-contractor-calculator/ 301
+/calculator/exam-score-calculator/ /calculator/weighted-grade-calculator/#raw-marks 301
+/calculator/exam-score-calculator /calculator/weighted-grade-calculator/#raw-marks 301
+/embed/exam-score-calculator/ /embed/weighted-grade-calculator/#raw-marks 301
+/embed/exam-score-calculator /embed/weighted-grade-calculator/#raw-marks 301
 
 # 6. Catch-all for plural-typo: /calculators/<slug>/ → /calculator/<slug>/
 # (Google or external links may guess plural form since listing is at /calculators/)
