@@ -60,14 +60,24 @@ function loadAnalytics(): void {
   if (document.querySelector('script[src*="googletagmanager.com/gtag"]')) return
   const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void }
   w.dataLayer = w.dataLayer || []
-  const gtag = (...args: unknown[]) => { (w.dataLayer as unknown[]).push(args) }
+  // gtag.js only executes `arguments` objects; a pushed plain array is ignored, which is why
+  // GA4 had no app traffic at all (0 hits from the app's localhost host, 90 days to Dec 2026).
+  const gtag = function (..._args: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params
+    ;(w.dataLayer as unknown[]).push(arguments)
+  }
   w.gtag = gtag
   const s = document.createElement('script')
   s.async = true
   s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
   document.head.appendChild(s)
   gtag('js', new Date())
-  gtag('config', GA_ID, { app_platform: getPlatform() })
+  // Strip calculator inputs from the URL GA sees (window.__gaCleanUrl, Layout.astro).
+  const clean = (window as unknown as { __gaCleanUrl?: (href: string) => string }).__gaCleanUrl
+  const page: Record<string, string> = clean ? { page_location: clean(location.href) } : {}
+  if (clean && document.referrer) page.page_referrer = clean(document.referrer)
+  gtag('set', page)
+  gtag('config', GA_ID, { ...page, app_platform: getPlatform() })
 }
 
 /** UMP (GDPR) consent → non-personalised adaptive banner pinned to the bottom. */

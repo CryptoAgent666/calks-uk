@@ -143,6 +143,19 @@ const canonical = canonicalUrl || `${siteUrl}${Astro.url.pathname}`
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Shared calculator links carry the inputs in the query string (?salary=52000, ShareRow.tsx).
+      // GA must never receive them, so page_location and page_referrer keep only campaign and
+      // click-id parameters plus the site-search q. Also used by src/scripts/native-app.ts.
+      window.__gaCleanUrl = function (href) {
+        try {
+          var u = new URL(href, location.href);
+          var keep = /^(utm_[a-z_]+|gclid|gclsrc|gbraid|wbraid|dclid|msclkid|_gl|q)$/;
+          var out = new URLSearchParams();
+          u.searchParams.forEach(function (v, k) { if (keep.test(k)) out.append(k, v); });
+          var qs = out.toString();
+          return u.origin + u.pathname + (qs ? '?' + qs : '');
+        } catch (_) { return ''; }
+      };
       if (!window.__IS_CAPACITOR__) {
         gtag('consent', 'default', {
           ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
@@ -157,7 +170,10 @@ const canonical = canonicalUrl || `${siteUrl}${Astro.url.pathname}`
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7ZTS02YTBC';
         document.head.appendChild(s);
         gtag('js', new Date());
-        gtag('config', 'G-7ZTS02YTBC');
+        var gaPage = { page_location: window.__gaCleanUrl(location.href) };
+        if (document.referrer) gaPage.page_referrer = window.__gaCleanUrl(document.referrer);
+        gtag('set', gaPage);
+        gtag('config', 'G-7ZTS02YTBC', gaPage);
       }
     </script>
 

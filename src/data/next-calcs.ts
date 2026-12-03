@@ -1,0 +1,123 @@
+import type { CalculatorMeta } from './types'
+import { getCalculatorBySlug, getRelatedCalculators } from './calculators'
+
+/**
+ * "Next calculation" block shown straight under a calculator's result.
+ *
+ * Hand-picked for the pages that bring most search clicks (GSC, 90 days to 1 Dec 2026):
+ * the step a visitor on that page most plausibly takes next, with a short reason.
+ * Every other calculator falls back to the first entries of getRelatedCalculators().
+ * Keep reasons free of rates and amounts, so they never go stale.
+ */
+export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> = {
+  'gcse-grade-calculator': [
+    { slug: 'progress-8-calculator', why: 'Turn Attainment 8 into a Progress 8 score' },
+    { slug: 'ks2-sats-scaled-score-calculator', why: 'Convert KS2 SATs raw marks to scaled scores' },
+    { slug: 'a-level-grade-calculator', why: 'See which university offers your grades meet' },
+  ],
+  'premium-bonds-calculator': [
+    { slug: 'ns-i-savings-calculator', why: 'Compare with interest from an NS&I savings account' },
+    { slug: 'savings-interest-tax-calculator', why: 'Check whether your savings interest is taxed' },
+    { slug: 'isa-calculator', why: 'See how the same money grows tax-free in an ISA' },
+  ],
+  'ns-i-savings-calculator': [
+    { slug: 'premium-bonds-calculator', why: 'Your odds of winning with the same savings' },
+    { slug: 'savings-interest-tax-calculator', why: 'Tax on interest above your Personal Savings Allowance' },
+    { slug: 'isa-calculator', why: 'Tax-free growth inside an ISA' },
+  ],
+  'weight-converter': [
+    { slug: 'kg-to-stone-converter', why: 'Kilograms to stone and pounds, with a full chart' },
+    { slug: 'bmi-calculator', why: 'Check your BMI and healthy weight range' },
+    { slug: 'ideal-weight-calculator', why: 'Ideal weight for your height by four formulas' },
+  ],
+  'kg-to-stone-converter': [
+    { slug: 'stone-to-kg-converter', why: 'The other way: stone and pounds to kilograms' },
+    { slug: 'bmi-calculator', why: 'Check your BMI and healthy weight range' },
+    { slug: 'weight-loss-calculator', why: 'How long to reach a target weight' },
+  ],
+  'car-insurance-estimate-calculator': [
+    { slug: 'car-tax-calculator', why: 'Annual road tax (VED) for the same car' },
+    { slug: 'car-finance-calculator', why: 'Compare PCP, HP and a personal loan' },
+    { slug: 'fuel-cost-calculator', why: 'What your usual journeys cost in fuel' },
+  ],
+  'zero-hours-calculator': [
+    { slug: 'holiday-entitlement-calculator', why: 'Holiday entitlement for irregular hours' },
+    { slug: 'sick-pay-calculator', why: 'Statutory Sick Pay on variable earnings' },
+    { slug: 'take-home-pay-calculator', why: 'Net pay after tax and National Insurance' },
+  ],
+  'ground-rent-calculator': [
+    { slug: 'lease-extension-calculator', why: 'Estimate the premium to extend your lease' },
+    { slug: 'service-charge-calculator', why: 'Break down your annual service charge' },
+    { slug: 'mortgage-repayment-calculator', why: 'Monthly repayments on the flat' },
+  ],
+  'service-charge-calculator': [
+    { slug: 'ground-rent-calculator', why: 'How your ground rent grows and if it is onerous' },
+    { slug: 'lease-extension-calculator', why: 'Estimate the premium to extend your lease' },
+    { slug: 'council-tax-calculator', why: 'Your council tax bill by band' },
+  ],
+  'fence-paint-calculator': [
+    { slug: 'fencing-calculator', why: 'Panels, posts and cost for a new fence' },
+    { slug: 'decking-calculator', why: 'Boards, joists and screws for a deck' },
+    { slug: 'paint-calculator', why: 'Paint for walls and rooms' },
+  ],
+  'number-to-words-calculator': [
+    { slug: 'roman-numeral-converter', why: 'Numbers to Roman numerals and back' },
+    { slug: 'vat-calculator', why: 'Add or remove VAT from an amount' },
+    { slug: 'percentage-calculator', why: 'Percentages and percentage change' },
+  ],
+  'farm-tenancy-calculator': [
+    { slug: 'farm-operating-cost-calculator', why: 'Cost per hectare and break-even price' },
+    { slug: 'elm-payment-calculator', why: 'Sustainable Farming Incentive payments' },
+    { slug: 'agricultural-worker-wage-calculator', why: 'Minimum pay for farm workers' },
+  ],
+  'business-rates-calculator': [
+    { slug: 'corporation-tax-calculator', why: 'Corporation Tax with marginal relief' },
+    { slug: 'sole-trader-tax-calculator', why: 'Income tax and Class 4 NI if you are self-employed' },
+    { slug: 'break-even-calculator', why: 'Sales you need to cover your costs' },
+  ],
+  'cost-of-living-comparison-calculator': [
+    { slug: 'take-home-pay-calculator', why: 'Net pay after tax and National Insurance' },
+    { slug: 'cost-of-living-calculator', why: 'Your monthly budget against take-home pay' },
+    { slug: 'energy-bill-calculator', why: 'Gas and electricity at the current price cap' },
+  ],
+  'clothing-size-converter': [
+    { slug: 'shoe-size-converter', why: 'UK, EU and US shoe sizes' },
+    { slug: 'length-converter', why: 'Inches to centimetres for measurements' },
+    { slug: 'kg-to-stone-converter', why: 'Kilograms to stone and pounds' },
+  ],
+  'night-shift-calculator': [
+    { slug: 'overtime-calculator', why: 'Overtime pay at any multiplier' },
+    { slug: 'take-home-pay-calculator', why: 'Net pay after tax and National Insurance' },
+    { slug: 'holiday-entitlement-calculator', why: 'Holiday entitlement for your shift pattern' },
+  ],
+  'car-import-duty-calculator': [
+    { slug: 'car-tax-calculator', why: 'Annual road tax (VED) once it is registered' },
+    { slug: 'currency-converter', why: 'Convert the purchase price to pounds' },
+    { slug: 'car-insurance-estimate-calculator', why: 'Estimate the insurance premium' },
+  ],
+  'first-homes-scheme-calculator': [
+    { slug: 'stamp-duty-first-time-buyer-calculator', why: 'First-time buyer Stamp Duty relief' },
+    { slug: 'mortgage-affordability-calculator', why: 'How much you could borrow' },
+    { slug: 'shared-ownership-calculator', why: 'Compare with buying a share' },
+  ],
+}
+
+export interface NextCalculation {
+  calc: CalculatorMeta
+  why?: string
+}
+
+/** Up to three next steps for `slug`: hand-picked if listed above, else the top related calculators. */
+export function getNextCalculations(slug: string, limit = 3): NextCalculation[] {
+  const picked: NextCalculation[] = []
+  for (const { slug: s, why } of NEXT_CALCULATIONS[slug] ?? []) {
+    const calc = getCalculatorBySlug(s)
+    if (calc && calc.slug !== slug) picked.push({ calc, why })
+  }
+  if (picked.length >= limit) return picked.slice(0, limit)
+  const taken = new Set(picked.map((n) => n.calc.slug))
+  const fill = getRelatedCalculators(slug, limit + taken.size)
+    .filter((c) => !taken.has(c.slug))
+    .map((calc) => ({ calc }))
+  return [...picked, ...fill].slice(0, limit)
+}
