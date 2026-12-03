@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getWebPageSchema, getBreadcrumbSchema } from '@/utils/seo'
 
 const schemas = [
-  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-03'),
+  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-04'),
   getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Updates', url: '/updates/' },
@@ -24,6 +24,39 @@ const schemas = [
     <p class="text-sm text-muted-foreground mb-8">Rate changes, new calculators and site improvements</p>
 
     <div class="space-y-8">
+      <!-- 4 December 2026 — farm, education, employment and money pages: two new farm calculators, eleven pages rebuilt -->
+      <article class="relative pl-8 border-l-2 border-primary/20">
+        <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+        <div class="mb-2">
+          <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+            December 2026
+          </span>
+        </div>
+        <h2 class="text-lg font-semibold mb-2">Farm inheritance tax, UCAS points for 2027 entry and eleven pages rebuilt</h2>
+        <ul class="text-sm text-muted-foreground space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">New: farm inheritance tax.</strong> The <a href="/calculator/farm-inheritance-tax-calculator/" class="text-primary hover:underline">farm inheritance tax calculator</a> applies the £2.5m allowance for 100% agricultural and business relief from 6 April 2026, 50% relief above it, a late spouse&apos;s unused allowance and the option to pay over 10 years without interest. The farm operating cost page had said a £10m farm faces about £1.5m of tax; with the nil-rate band counted it is £1,370,000, or £740,000 with a late spouse&apos;s allowances.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">New: land rent per acre.</strong> The <a href="/calculator/land-rent-per-acre-calculator/" class="text-primary hover:underline">land rent calculator</a> converts acres and hectares and compares your rent with Defra&apos;s 2024/25 averages for England: £230 a hectare on a Farm Business Tenancy and £174 under the 1986 Act.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Exams and university.</strong> The <a href="/calculator/ucas-points-calculator/" class="text-primary hover:underline">UCAS points calculator</a> uses the 2027-entry Tariff for A levels, BTECs, T Levels, Highers and the IB, where the IB values went up. The <a href="/calculator/weighted-grade-calculator/" class="text-primary hover:underline">weighted grade calculator</a> now tells you the mark you need on what is left for a First, 2:1 or any target, and the <a href="/calculator/gcse-grade-calculator/" class="text-primary hover:underline">GCSE grade calculator</a> compares 9 to 1 with the old letters and the CCEA scale. A-level paper weightings now follow the exam board specifications.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Work and pay.</strong> The <a href="/calculator/holiday-entitlement-calculator/" class="text-primary hover:underline">holiday entitlement calculator</a> caps irregular-hours leave at 28 days, as the law does, and now covers leavers and rolled-up holiday pay. The <a href="/calculator/bonus-tax-calculator/" class="text-primary hover:underline">bonus tax calculator</a> adds student loans and pension sacrifice and shows how much of the tax in the 60% band is collected later. <a href="/calculator/company-car-tax-calculator/" class="text-primary hover:underline">Company car tax</a> is worked out at your own marginal rate with fuel benefit and contributions, and <a href="/calculator/paternity-pay-calculator/" class="text-primary hover:underline">paternity pay</a> takes monthly or yearly pay and gives the qualifying-week dates.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Money.</strong> The <a href="/calculator/car-insurance-estimate-calculator/" class="text-primary hover:underline">car insurance calculator</a> now allows for where you live and uses Q3 2026 premium data. The <a href="/calculator/personal-loan-calculator/" class="text-primary hover:underline">personal loan calculator</a> compares terms from 1 to 7 years and shows what settling early costs under the current rules. The <a href="/calculator/inflation-calculator/" class="text-primary hover:underline">inflation calculator</a> runs to October 2026 and adds CPIH next to CPI and RPI.</span>
+          </li>
+        </ul>
+      </article>
+
       <!-- 3 December 2026 — index clean-up: 11 duplicate calculators merged into the pages that cover the same need -->
       <article class="relative pl-8 border-l-2 border-primary/20">
         <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
