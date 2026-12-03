@@ -1,5 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import CalcTabs from '@/components/CalcTabs'
+import MortgageOverpaymentCalculator from './MortgageOverpaymentCalculator'
+
+// Mortgage overpayments and early repayment on one page since December 2026: overpaying each
+// month (formerly mortgage-overpayment-calculator) and clearing the loan now against the early
+// repayment charge (the comparison below).
 
 // Compares two ways of using cash that could clear the mortgage today:
 //  A) repay now and pay the early repayment charge (ERC);
@@ -55,7 +61,7 @@ function period(monthsCount: number) {
 
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
-export default function MortgageEarlyRepaymentCalculator() {
+function RepayInFull() {
   const [balance, setBalance] = useState('180000')
   const [rate, setRate] = useState('4.5')
   const [years, setYears] = useState('20')
@@ -118,5 +124,17 @@ export default function MortgageEarlyRepaymentCalculator() {
         </div>
       )}
     </div>
+  )
+}
+
+export default function MortgageEarlyRepaymentCalculator() {
+  return (
+    <CalcTabs
+      label="Mortgage overpayment calculators"
+      tabs={[
+        { id: 'overpay', label: 'Overpay each month', render: () => <MortgageOverpaymentCalculator /> },
+        { id: 'repay-in-full', label: 'Repay in full (ERC)', render: () => <RepayInFull /> },
+      ]}
+    />
   )
 }

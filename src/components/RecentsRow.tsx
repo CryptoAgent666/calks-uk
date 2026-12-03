@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { migrateSlugList } from '@/data/slug-aliases'
 
 /**
  * Homepage strip: the visitor's favourite and recently used calculators.
@@ -14,10 +15,11 @@ interface Chip {
   title: string
 }
 
+// Old slugs of merged calculators are mapped to the page that replaced them.
 function readList(key: string): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(key) || '[]')
-    return Array.isArray(v) ? v.filter((s) => typeof s === 'string') : []
+    return Array.isArray(v) ? migrateSlugList(v.filter((s) => typeof s === 'string')) : []
   } catch {
     return []
   }

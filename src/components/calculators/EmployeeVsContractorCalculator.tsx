@@ -1,5 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, ukCorporationTax, ukDividendTax, ukIncomeTax, ukPersonalAllowance } from '@/utils'
+import CalcTabs from '@/components/CalcTabs'
+import ContractorVsPermCalculator from './ContractorVsPermCalculator'
+
+// Contractor against permanent on one page since December 2026: day rate against salary on
+// take-home pay (formerly contractor-vs-perm-calculator, now the first tab) and the same client
+// budget paid as a salary or as a contract (this file's original tool).
 
 // 2026/27
 const EMPLOYER_NI = 0.15
@@ -66,7 +72,7 @@ function calculate(annualCost: number) {
   }
 }
 
-export default function EmployeeVsContractorCalculator() {
+function SameBudget() {
   const [cost, setCost] = useState('60000')
   const c = parseFloat(cost.replace(/,/g,'')) || 0
   const result = useMemo(() => calculate(c), [c])
@@ -93,5 +99,17 @@ export default function EmployeeVsContractorCalculator() {
         </div>
       )}
     </div>
+  )
+}
+
+export default function EmployeeVsContractorCalculator() {
+  return (
+    <CalcTabs
+      label="Contractor vs permanent calculators"
+      tabs={[
+        { id: 'day-rate', label: 'Day rate vs salary', render: () => <ContractorVsPermCalculator /> },
+        { id: 'same-budget', label: 'Same client budget', render: () => <SameBudget /> },
+      ]}
+    />
   )
 }

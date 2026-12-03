@@ -45,8 +45,6 @@ const calculators: Record<string, React.LazyExoticComponent<() => JSX.Element>> 
   // Mortgage & Property
   'mortgage-repayment-calculator': lazy(() => import('./calculators/MortgageRepaymentCalculator')),
   'mortgage-affordability-calculator': lazy(() => import('./calculators/MortgageAffordabilityCalculator')),
-  'mortgage-overpayment-calculator': lazy(() => import('./calculators/MortgageOverpaymentCalculator')),
-  'rental-yield-calculator': lazy(() => import('./calculators/RentalYieldCalculator')),
   'rent-vs-buy-calculator': lazy(() => import('./calculators/RentVsBuyCalculator')),
   'shared-ownership-calculator': lazy(() => import('./calculators/SharedOwnershipCalculator')),
   'equity-release-calculator': lazy(() => import('./calculators/EquityReleaseCalculator')),
@@ -198,7 +196,6 @@ const calculators: Record<string, React.LazyExoticComponent<() => JSX.Element>> 
   'apr-calculator': lazy(() => import('./calculators/APRCalculator')),
   'bnpl-calculator': lazy(() => import('./calculators/BNPLCalculator')),
   // Pension extra
-  'salary-sacrifice-pension-calculator': lazy(() => import('./calculators/SalaryPensionCalculator')),
   // Tools extra
   'temperature-converter': lazy(() => import('./calculators/TemperatureConverter')),
   'length-converter': lazy(() => import('./calculators/LengthConverter')),
@@ -325,7 +322,6 @@ const calculators: Record<string, React.LazyExoticComponent<() => JSX.Element>> 
   'pension-annual-allowance-calculator': lazy(() => import('./calculators/PensionAnnualAllowanceCalculator')),
   'state-pension-age-calculator': lazy(() => import('./calculators/StatePensionAgeCalculator')),
   // Loans
-  'student-loan-early-repay-calculator': lazy(() => import('./calculators/StudentLoanEarlyRepayCalculator')),
   // Pension
   'pension-pot-calculator': lazy(() => import('./calculators/PensionPotCalculator')),
   'teachers-pension-calculator': lazy(() => import('./calculators/TeachersPensionCalculator')),
@@ -399,7 +395,6 @@ const calculators: Record<string, React.LazyExoticComponent<() => JSX.Element>> 
   'elm-payment-calculator': lazy(() => import('./calculators/ELMPaymentCalculator')),
   'farm-tenancy-calculator': lazy(() => import('./calculators/FarmTenancyCalculator')),
   // Education
-  'student-loan-total-cost-calculator': lazy(() => import('./calculators/StudentLoanTotalCostCalculator')),
   // Pay
   'ev-salary-sacrifice-calculator': lazy(() => import('./calculators/EVSalarySacrificeCalculator')),
   // Auto
@@ -424,7 +419,6 @@ const calculators: Record<string, React.LazyExoticComponent<() => JSX.Element>> 
   // Education
   'a-level-grade-calculator': lazy(() => import('./calculators/ALevelGradeCalculator')),
   // Loans
-  'student-loan-plan4-calculator': lazy(() => import('./calculators/PostgraduateLoanRepaymentCalculator')),
   // Tax (trending)
   'crypto-carf-calculator': lazy(() => import('./calculators/CryptoTaxCARFCalculator')),
   'employer-ni-rise-calculator': lazy(() => import('./calculators/EmployerNIRiseCalculator')),
@@ -434,7 +428,6 @@ const calculators: Record<string, React.LazyExoticComponent<() => JSX.Element>> 
   'high-council-tax-calculator': lazy(() => import('./calculators/HighCouncilTaxCalculator')),
   'ni-salary-sacrifice-2029-calculator': lazy(() => import('./calculators/NISalarySacrificeCalculator')),
   // Business
-  'sole-trader-vs-ltd-comparison-calculator': lazy(() => import('./calculators/SoleTraderVsLtdComparisonCalculator')),
   'apprenticeship-levy-calculator': lazy(() => import('./calculators/ApprenticeshipLevyCalculator')),
   // Mortgage
   'mortgage-early-repayment-calculator': lazy(() => import('./calculators/MortgageEarlyRepaymentCalculator')),
@@ -445,7 +438,6 @@ const calculators: Record<string, React.LazyExoticComponent<() => JSX.Element>> 
   // Tax
   'council-tax-reduction-calculator': lazy(() => import('./calculators/CouncilTaxReductionCalculator')),
   // Education
-  'student-budget-planner-calculator': lazy(() => import('./calculators/StudentBudgetPlannerCalculator')),
   // Benefits
   'care-cost-calculator': lazy(() => import('./calculators/CareCostCalculator')),
   // Pay
@@ -464,12 +456,9 @@ const calculators: Record<string, React.LazyExoticComponent<() => JSX.Element>> 
   'exponent-calculator': lazy(() => import('./calculators/ExponentialCalculator')),
   'logarithm-calculator': lazy(() => import('./calculators/LogarithmCalculator')),
   // Business
-  'employee-cost-breakdown-calculator': lazy(() => import('./calculators/EmployeeCostBreakdownCalculator')),
-  'contractor-vs-perm-calculator': lazy(() => import('./calculators/ContractorVsPermCalculator')),
   // Education
   'postgraduate-loan-cost-calculator': lazy(() => import('./calculators/PostgraduateLoanCostCalculator')),
   // Tools
-  'wedding-cost-calculator': lazy(() => import('./calculators/WeddingCostCalculator')),
   'time-duration-calculator': lazy(() => import('./calculators/TimeDurationCalculator')),
   'split-bill-calculator': lazy(() => import('./calculators/SplitBillCalculator')),
   'speed-distance-time-calculator': lazy(() => import('./calculators/SpeedDistanceTimeCalculator')),

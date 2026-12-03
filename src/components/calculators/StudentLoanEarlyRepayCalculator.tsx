@@ -3,7 +3,7 @@ import { formatCurrency } from '@/utils'
 
 // 2026/27 rules (gov.uk/repaying-your-student-loan/what-you-pay). Interest in year 1 uses the RPI
 // set for 1 Sep 2026 to 31 Aug 2027 (4.1%); later years use the assumed RPI. Same model as the
-// student-loan-total-cost calculator.
+// total-cost tab (StudentLoanTotalCostCalculator).
 const RPI_2026 = 4.1
 // Plan 2 cap from 1 Sep 2026, confirmed to Aug 2027 only; the model assumes it continues.
 const PLAN2_CAP = 6

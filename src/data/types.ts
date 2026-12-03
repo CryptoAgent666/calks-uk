@@ -34,6 +34,11 @@ export interface CalculatorMeta {
   isTrending?: boolean
   /** Hand-picked slugs shown first in "Related Calculators"; the rest is scored by keyword overlap. */
   related?: string[]
+  /**
+   * Kept on the site, in the app and in site search, but `noindex, follow` and left out of the
+   * sitemap: generic tools with no UK angle and no search clicks (December 2026 index clean-up).
+   */
+  noindex?: boolean
 }
 
 export interface Category {

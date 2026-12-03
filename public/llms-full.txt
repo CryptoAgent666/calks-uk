@@ -6,7 +6,7 @@ Site: https://calks.uk
 Author: Konstantin Iakovlev
 Contact: info@calks.uk
 Last updated: October 2026
-Coverage: 339 calculators across 20 categories
+Coverage: 341 calculators across 20 categories
 
 ---
 

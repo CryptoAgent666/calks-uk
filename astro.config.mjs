@@ -3,6 +3,11 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { CALCULATORS } from './src/data/calculators.ts';
+
+// Calculator pages flagged `noindex` in src/data/calculators.ts stay on the site but
+// leave the sitemap, so the sitemap only lists URLs we ask Google to index.
+const NOINDEX_PATHS = CALCULATORS.filter((c) => c.noindex).map((c) => `/calculator/${c.slug}/`);
 
 export default defineConfig({
   site: 'https://calks.uk',
@@ -16,12 +21,14 @@ export default defineConfig({
     react(),
     sitemap({
       // Exclude pages that shouldn't be indexed: search endpoint, PWA offline
-      // fallback, 404, and /embed/ widgets (noindex duplicates of /calculator/)
+      // fallback, 404, /embed/ widgets (noindex duplicates of /calculator/) and
+      // calculator pages flagged noindex
       filter: (page) =>
         !page.includes('/offline/') &&
         !page.includes('/search/') &&
         !page.includes('/embed/') &&
-        !page.includes('/404'),
+        !page.includes('/404') &&
+        !NOINDEX_PATHS.some((p) => page.endsWith(p)),
       // Segment sitemap into 200-URL chunks for better crawl monitoring per group
       entryLimit: 200,
       // Add lastmod (current build time) and per-page-type priority/changefreq

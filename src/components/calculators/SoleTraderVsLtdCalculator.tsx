@@ -1,6 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, ukIncomeTax, ukCorporationTax, ukDividendTax, ukPersonalAllowance } from '@/utils'
 
+// Profit levels for the side-by-side table under the calculator (#by-profit). The table was a
+// separate page, sole-trader-vs-ltd-comparison-calculator, until December 2026; it now uses the
+// same calculate() as the interactive part, so the two cannot disagree.
+const TABLE_PROFITS = [20_000, 30_000, 40_000, 50_000, 60_000, 75_000, 100_000]
+
 function calculate(profit: number) {
   // SOLE TRADER
   const stTax = ukIncomeTax(profit)
@@ -17,14 +22,13 @@ function calculate(profit: number) {
   const ltdSalary = 12_570
   const ltdEmployerNI = Math.max(0, (ltdSalary - 5_000) * 0.15)
   // Accountancy is a company expense, so it comes off profit before Corporation Tax
-  // (as on the side-by-side comparison page), not out of the post-tax dividends.
+  // (as in the table by profit level below), not out of the post-tax dividends.
   const ltdAccountancy = 1200
   const ltdCorpProfit = profit - ltdSalary - ltdEmployerNI - ltdAccountancy
   const ltdCorpTax = ukCorporationTax(ltdCorpProfit)
   const ltdDividends = ltdCorpProfit - ltdCorpTax
   // Dividends stack on top of the £12,570 salary across the £500 allowance and the
-  // 10.75% / 35.75% / 39.35% bands. Shared with the side-by-side comparison page so
-  // the two cannot drift apart.
+  // 10.75% / 35.75% / 39.35% bands.
   const ltdDivTax = ukDividendTax(ltdDividends, ltdSalary)
   // Once salary + dividends pass £100,000 the Personal Allowance tapers, so part
   // (above £125,140, all) of the £12,570 salary becomes taxable.
@@ -43,6 +47,7 @@ export default function SoleTraderVsLtdCalculator() {
 
   const p = parseFloat(profit.replace(/,/g, '')) || 0
   const result = useMemo(() => calculate(p), [p])
+  const table = useMemo(() => TABLE_PROFITS.map((profit) => ({ profit, ...calculate(profit) })), [])
 
   return (
     <div className="space-y-6">
@@ -92,6 +97,26 @@ export default function SoleTraderVsLtdCalculator() {
           </div>
         </div>
       )}
+
+      <section aria-labelledby="by-profit" className="space-y-3 border-t border-border pt-6">
+        <h3 id="by-profit" className="text-base font-semibold scroll-mt-24">Sole trader vs limited company by profit level (2026/27)</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead><tr className="border-b border-border"><th className="text-left py-2 pr-2 font-medium text-muted-foreground">Profit</th><th className="text-right py-2 px-2 font-medium text-muted-foreground">Sole trader tax &amp; NI</th><th className="text-right py-2 px-2 font-medium text-muted-foreground">Sole trader take-home</th><th className="text-right py-2 px-2 font-medium text-muted-foreground">Ltd tax &amp; costs</th><th className="text-right py-2 px-2 font-medium text-muted-foreground">Ltd take-home</th><th className="text-right py-2 pl-2 font-medium text-muted-foreground">Ltd vs sole trader</th></tr></thead>
+            <tbody>{table.map((r) => (
+              <tr key={r.profit} className="border-b border-border/50">
+                <td className="py-2.5 pr-2 font-medium">{formatCurrency(r.profit)}</td>
+                <td className="text-right tabular-nums px-2 text-muted-foreground">{formatCurrency(r.stTotal)}</td>
+                <td className="text-right tabular-nums px-2">{formatCurrency(r.stTakeHome)}</td>
+                <td className="text-right tabular-nums px-2 text-muted-foreground">{formatCurrency(r.ltdTotal)}</td>
+                <td className="text-right tabular-nums px-2">{formatCurrency(r.ltdTakeHome)}</td>
+                <td className={`text-right tabular-nums pl-2 font-medium ${r.saving > 0 ? 'text-green-700 dark:text-green-400' : r.saving < 0 ? 'text-destructive' : ''}`}>{r.saving > 0 ? '+' : ''}{formatCurrency(r.saving)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p className="text-xs text-muted-foreground">Same assumptions as above, with all profit drawn each year. Ltd tax &amp; costs = Corporation Tax + dividend tax + employer NI + £1,200 accountancy. The £1,135.50 of employer NI on the £12,570 salary is due because the £10,500 Employment Allowance cannot be claimed when the director is the company&apos;s only employee paid above the £5,000 secondary threshold. The sole trader column carries no accountancy cost, although a sole trader who uses an accountant pays for that too. The last column is the Ltd take-home minus the sole trader take-home.</p>
+      </section>
     </div>
   )
 }
