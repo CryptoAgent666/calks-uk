@@ -7829,6 +7829,47 @@
    "was": "Results day is a Thursday in mid-August",
    "now": "A-level results day as set in the JCQ key dates for the June series",
    "what": "JCQ has published 12 August 2027: A-level offers and results day checked at source (a-level page, 4 December 2026)"
+  },
+  {
+   "was": "4 April 2027",
+   "now": "after the April uprating, day not yet set",
+   "what": "proposed 2027/28 SMP/ShPP rate: the Up-rating Order 2027 is not laid and HCWS427 says rates mainly start 12 April 2027, so no exact April day for statutory pay; drop this entry if the made Order sets 4 April (parental pages and bank holidays, 4 December 2026)",
+   "ctx": "^(?!.*<strong class=\"text-foreground\">).*(201\\.11|ShPP|SMP|SPP|shared parental|maternity|paternity|adoption|first Sunday)"
+  },
+  {
+   "was": "leave starting on Monday 4 January 2027",
+   "now": "a Wednesday start that holds whatever day in early April the rate changes",
+   "what": "maternity worked example assumed the rate changed by Monday 5 April 2027 (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "the bank holidays of whichever nation you select",
+   "now": "weekdays only, bank holidays taken off by hand",
+   "what": "date calculator has no nation setting and counts Monday to Friday only (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "accounts for these automatically based on the nation you select",
+   "now": "weekdays only, bank holidays taken off by hand",
+   "what": "date calculator has no nation setting and counts Monday to Friday only (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "include or exclude weekends and UK bank holidays",
+   "now": "weekdays only, bank holidays taken off by hand",
+   "what": "date calculator has no bank holiday option (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "Working days (excluding weekends and bank holidays)",
+   "now": "bank holidays taken off by hand",
+   "what": "date calculator example: the tool does not remove bank holidays (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "61 once bank holidays go",
+   "now": "England and Wales keeps one more working day than Scotland or Northern Ireland",
+   "what": "1 Jan to 31 Mar 2026 has one bank holiday in England and Wales (62 working days) and two in Scotland or Northern Ireland (61) (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "8 UK bank holidays",
+   "now": "usually eight in England and Wales, nine in Scotland, ten in Northern Ireland",
+   "what": "bank holiday count differs by nation, and Scotland has ten in 2026 (parental pages and bank holidays, 4 December 2026)"
   }
  ]
 }

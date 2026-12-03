@@ -22965,12 +22965,18 @@
       ],
       "used_by": [
         "src/components/calculators/SharedParentalLeaveCalculator.tsx",
-        "src/components/calculators/SharedParentalPayCalculator.tsx"
+        "src/components/calculators/SharedParentalPayCalculator.tsx",
+        "src/data/paternity-pay.ts"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/shared-parental-leave-and-pay",
       "status": "current",
       "change_frequency": "",
-      "note": "SHPP_RATE constant (2026/27) - statutory weekly flat rate, or 90% of AWE if lower. Also shown in prose FAQ text."
+      "note": "RATE_2026 (SPP_RATE from src/data/paternity-pay.ts, same statutory rate) - weekly flat rate, or 90% of AWE if lower. Both ShPP calculators take the rate by week from the due date since 2026-12-04.",
+      "official_value": "194.32",
+      "confidence": "high",
+      "changes_next_fy": "£201.11 proposed for weeks after the April 2027 uprating; the day is set by the Social Security Benefits Up-rating Order 2027, not yet laid (uprating statement HCWS427, 28 Oct 2026: rates 'mainly' from 12 April 2027). Not 4 April 2027.",
+      "verified_date": "2026-12-04",
+      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
     },
     {
       "key": "shpp_weekly_rate",
@@ -22990,10 +22996,10 @@
       "source_url": "https://www.gov.uk/shared-parental-leave-and-pay",
       "status": "current",
       "change_frequency": "",
-      "note": "shared-parental-pay-calculator: ShPP £194.32/week prose; up to 37 weeks pay / 50 weeks leave shared. NOTE shared-parental-leave-calculator howItWorks[1] uses stale £184.03",
-      "changes_next_fy": "£201.11 from 4 April 2027 (proposed benefit and pension rates 2027 to 2028, gov.uk, 11 Nov 2026).",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+      "note": "shared-parental-pay-calculator: ShPP £194.32/week prose; up to 37 weeks pay / 50 weeks leave shared.",
+      "changes_next_fy": "£201.11 proposed for weeks after the April 2027 uprating; the day is set by the Social Security Benefits Up-rating Order 2027, not yet laid (uprating statement HCWS427, 28 Oct 2026: rates 'mainly' from 12 April 2027). Not 4 April 2027.",
+      "verified_date": "2026-12-04",
+      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
     },
     {
       "key": "side_hustle_trading_allowance",
@@ -23577,9 +23583,9 @@
       "official_value": "194.32",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
-      "verified_date": "2026-12-02",
-      "changes_next_fy": "£201.11 from 4 April 2027 (proposed benefit and pension rates 2027 to 2028, gov.uk, 11 Nov 2026).",
-      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+      "verified_date": "2026-12-04",
+      "changes_next_fy": "£201.11 proposed for weeks after the April 2027 uprating; the day is set by the Social Security Benefits Up-rating Order 2027, not yet laid (uprating statement HCWS427, 28 Oct 2026: rates 'mainly' from 12 April 2027). Not 4 April 2027.",
+      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
     },
     {
       "key": "smp_total_paid_weeks",
@@ -39535,7 +39541,7 @@
     },
     {
       "key": "self_employed_adopters_pay_plan",
-      "value": "parental pay for eligible self-employed adopters from April 2029, GB",
+      "value": "Parental Allowance: parental pay for eligible self-employed adopters from April 2029, GB",
       "unit": "plan",
       "law": "Budget 2026",
       "theme": "pay",
@@ -39549,10 +39555,10 @@
       "source_url": "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
       "status": "current",
       "change_frequency": "",
-      "note": "Not in force.",
-      "official_value": "parental pay for eligible self-employed adopters from April 2029, GB",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r19",
+      "note": "Not in force. Budget 2026 Table 6.1 line 6: 'Parental Pay: Establish a Parental Allowance for fathers, partners and adopters in Great Britain from April 2029'; policy text adds recently employed/unemployed and broken or irregular work patterns with sufficient work and earnings history. adoption-pay-calculator prose and FAQ.",
+      "official_value": "Parental Allowance: parental pay for eligible self-employed adopters from April 2029, GB",
+      "verified_date": "2026-12-04",
+      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -42902,12 +42908,12 @@
       "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
       "status": "current",
       "change_frequency": "",
-      "note": "Proposed from April 2027 (also Maternity Allowance); shown as a caveat, 2026/27 £194.32 stays. £600 AWE leave from 4 Jan 2027 about £9,829.10.",
+      "note": "Proposed from the April 2027 uprating (also Maternity Allowance); shown as a caveat, 2026/27 £194.32 stays. £600 AWE leave from Wednesday 6 Jan 2027 about £9,829.10 (6 x £540 + 7 x £194.32 + 26 x £201.11) if the change falls in 1-7 April 2027; the exact day is not yet set.",
       "official_value": "201.11",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
     },
     {
       "key": "smp_earnings_threshold_from_apr_2027",
@@ -45725,16 +45731,17 @@
         "src/data/holiday-entitlement.ts",
         "src/data/employment-examples.ts",
         "src/components/calculators/HolidayEntitlementCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/bank-holidays.json",
       "status": "current",
       "change_frequency": "annual",
-      "note": "Scotland 2026 includes the 15 June 2026 World Cup holiday. Roll each January for the next calendar year.",
+      "note": "Scotland 2026 includes the 15 June 2026 World Cup holiday. Roll each January for the next calendar year. date-calculator and time-duration prose use 'usually 8 / 9 / 10' with the Scotland 2026 exception; the date calculator counts Monday to Friday only, so its copy tells users to remove bank holidays themselves (1 Jan to 31 Mar 2026: 63 working days, 62 E&W, 61 Scotland or NI).",
       "official_value": "England and Wales 8 and 8; Scotland 10 and 9; Northern Ireland 10 and 10",
       "confidence": "high",
       "verified_date": "2026-12-04",
-      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
     },
     {
       "key": "ni_class1_weekly_pt_uel_2026_27",
@@ -46183,6 +46190,106 @@
       "confidence": "high",
       "verified_date": "2026-12-03",
       "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "shpp_standard_weekly_rate_from_apr_2027",
+      "value": "201.11",
+      "unit": "GBP/week",
+      "law": "proposed benefit and pension rates 2027-28 (11 Nov 2026)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/components/calculators/SharedParentalPayCalculator.tsx",
+        "src/components/calculators/SharedParentalLeaveCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Statutory Shared Parental Pay standard rate 2027-28 (proposed), listed separately in the DWP table. Applied to weeks starting on or after RATE_YEAR_2027_FROM (2027-04-06) in src/data/paternity-pay.ts; proposed for weeks after the April 2027 uprating; the day is set by the Social Security Benefits Up-rating Order 2027, not yet laid (uprating statement HCWS427, 28 Oct 2026: rates 'mainly' from 12 April 2027). Not 4 April 2027.",
+      "official_value": "201.11",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
+    },
+    {
+      "key": "shpp_earnings_threshold_from_apr_2027",
+      "value": "133",
+      "unit": "GBP/week",
+      "law": "Class 1 LEL 2027-28; SI 2014/3051 reg. 30(1)(b)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/components/calculators/SharedParentalPayCalculator.tsx",
+        "src/components/calculators/SharedParentalLeaveCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "ShPP earnings threshold 2027-28 (proposed; also OOTLAR Annex A LEL £133). The limit that counts is the one in force at the end of the relevant week (15th week before the expected week of birth), so £133 applies where that week starts on or after Sunday 18 July 2027.",
+      "official_value": "133",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
+    },
+    {
+      "key": "parental_allowance_from_apr_2029",
+      "value": "Parental Allowance for fathers, partners and adopters in GB from April 2029 (planned)",
+      "unit": "plan",
+      "law": "Budget 2026 (Table 6.1, line 6)",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
+      "status": "current",
+      "change_frequency": "",
+      "note": "shared-parental-leave and shared-parental-pay prose. Budget 2026: 'extending parental pay to eligible self-employed fathers, partners and adopters in Great Britain from April 2029'; also people recently employed or unemployed, or with a broken or irregular pattern of employment, who miss SPP/SAP but have sufficient work and earnings history. Not in force; no rate or legislation yet.",
+      "official_value": "Parental Allowance for fathers, partners and adopters in GB from April 2029 (planned)",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
+    },
+    {
+      "key": "statutory_pay_uprating_day_2027",
+      "value": "not yet set",
+      "unit": "date",
+      "law": "Social Security Benefits Up-rating Order 2027 (not yet laid)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/components/calculators/SharedParentalPayCalculator.tsx",
+        "src/components/calculators/SharedParentalLeaveCalculator.tsx",
+        "src/components/calculators/MaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://questions-statements.parliament.uk/written-statements/detail/2026-10-28/hcws427",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Day the 2027-28 SMP/SPP/SAP/ShPP rate starts. HCWS427 (28 Oct 2026) only says rates 'mainly come into effect from 12 April 2027'. In 2026 SI 2026/148 art. 1(3)(c),(e) moved SMP on Sunday 5 April and SPP/SAP/ShPP on Monday 6 April. Site uses 'after the April 2027 uprating' and RATE_YEAR_2027_FROM = 2027-04-06 as the switch. When the draft Order is laid (usually Jan-Feb), set the real day in paternity-pay.ts and the prose.",
+      "official_value": "not yet set",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
     }
   ],
   "status_summary": {
