@@ -94,7 +94,7 @@ export default function FirstHomesSchemeCalculator() {
   const [deposit, setDeposit] = useState('21000')
   const [salary, setSalary] = useState('30000')
   const [partner, setPartner] = useState('25000')
-  const [rate, setRate] = useState('5.5')
+  const [rate, setRate] = useState('6')
   const [term, setTerm] = useState('30')
   const [growth, setGrowth] = useState('3')
   const [resaleYears, setResaleYears] = useState('5')
@@ -120,7 +120,7 @@ export default function FirstHomesSchemeCalculator() {
         <div><label className="block text-sm font-medium mb-2">Deposit</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={deposit} onChange={(e) => setDeposit(e.target.value)} className={moneyInputClass} aria-label="Deposit" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Your income (before tax)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className={moneyInputClass} aria-label="Your income before tax" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Joint buyer's income (before tax)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={partner} onChange={(e) => setPartner(e.target.value)} className={moneyInputClass} aria-label="Joint buyer's income before tax" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Mortgage rate (%)</label><input type="number" min="0" max="15" step="0.05" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label="Mortgage rate (%)" /><p className="text-xs text-muted-foreground mt-1">Typical 2026 rate; check lenders.</p></div>
+        <div><label className="block text-sm font-medium mb-2">Mortgage rate (%)</label><input type="number" min="0" max="15" step="0.05" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label="Mortgage rate (%)" /><p className="text-xs text-muted-foreground mt-1">Typical late-2026 rate at 90% loan to value; check lenders.</p></div>
         <div><label className="block text-sm font-medium mb-2">Mortgage term (years)</label><input type="number" min="5" max="40" value={term} onChange={(e) => setTerm(e.target.value)} className={inputClass} aria-label="Mortgage term (years)" /></div>
         <div><label className="block text-sm font-medium mb-2">House price growth (% a year)</label><input type="number" min="-10" max="15" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className={inputClass} aria-label="House price growth (% a year)" /></div>
         <div><label className="block text-sm font-medium mb-2">Sell after (years)</label><input type="number" min="1" max="40" value={resaleYears} onChange={(e) => setResaleYears(e.target.value)} className={inputClass} aria-label="Sell after (years)" /></div>
@@ -162,7 +162,7 @@ export default function FirstHomesSchemeCalculator() {
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             <p>First Homes: 30-50% off homes in England for first-time buyers. On the first sale of a new-build, the price after the discount must be no more than £250,000 (£420,000 in London); the cap does not apply to later resales. Household income must be no more than £80,000 (£90,000 in London), and a mortgage must cover at least half the price. Stamp duty is charged on the discounted price. When you sell, you normally have to sell to another eligible buyer at the same percentage discount; a council can allow an open-market sale after 6 months of unsuccessful marketing, in which case you repay the discount percentage of the sale price.</p>
-            <p>National planning policy stopped requiring 25% of affordable homes to be First Homes in December 2024, so supply now depends on councils. Your First Home, a separate equity loan scheme for first-time buyers of new-build homes in England, starts in April 2027: a government equity loan of up to 20%, a reduced deposit and five years interest free.</p>
+            <p>The National Planning Policy Framework that applies from 17 August 2026 no longer provides for First Homes and treats the 2021 statement that created them as superseded. New First Homes come from planning agreements already in place or from local policy, and resales of existing First Homes continue. Your First Home, a separate equity loan scheme for first-time buyers of new-build homes in England, opens for applications in February 2027, with first sales from April 2027: a deposit of at least 2.5%, a government equity loan of 20%, interest free for 5 years, and household income up to £110,000 (£140,000 in London).</p>
           </div>
         </div>
       )}

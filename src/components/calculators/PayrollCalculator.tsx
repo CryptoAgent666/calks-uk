@@ -24,6 +24,10 @@ const SCOTTISH_BANDS = [
 const FLAT_CODES: Record<string, number> = { BR: 0.20, D0: 0.40, D1: 0.45 }
 const SCOTTISH_FLAT_CODES: Record<string, number> = { BR: 0.20, D0: 0.21, D1: 0.42, D2: 0.45, D3: 0.48 }
 
+const PERSONAL_ALLOWANCE = 12_570
+const TAPER_START = 100_000
+// Auto-enrolment earnings trigger: below it the employer contributes only if the worker opts in
+const AE_TRIGGER = 10_000
 const NI_PRIMARY_THRESHOLD = 12_570
 const NI_UPPER_EARNINGS_LIMIT = 50_270
 const NI_SECONDARY_THRESHOLD = 5_000
@@ -133,6 +137,22 @@ function calculate(grossSalary: number, taxCode: string, pensionPct: number, pen
   const monthlyTax = r2(incomeTaxForCode(taxablePay * 12, code) / 12)
   const monthlyNI = r2(employeeNI(niPay * 12) / 12)
 
+  // Personal Allowance taper: the allowance falls by £1 for every £2 of adjusted
+  // net income over £100,000 (relief at source contributions reduce it, grossed
+  // up). Payroll applies the code as issued, so on a standard or higher L code
+  // the shortfall is collected later. Lower codes may already include the taper.
+  const adjustedNetIncome = taxablePay * 12 - (pensionMethod === 'ras' ? contribution * 12 : 0)
+  let taper: { allowance: number; annualShortfall: number } | null = null
+  if (code.allowance >= PERSONAL_ALLOWANCE && code.flatRate === null && !code.noTax && adjustedNetIncome > TAPER_START) {
+    const reduction = Math.min(PERSONAL_ALLOWANCE, Math.floor((adjustedNetIncome - TAPER_START) / 2))
+    const remaining = code.allowance - reduction
+    const taperedCode: ParsedTaxCode = remaining >= 0 ? { ...code, allowance: remaining } : { ...code, allowance: 0, kAddition: -remaining }
+    taper = {
+      allowance: PERSONAL_ALLOWANCE - reduction,
+      annualShortfall: r2(incomeTaxForCode(taxablePay * 12, taperedCode) - incomeTaxForCode(taxablePay * 12, code)),
+    }
+  }
+
   // Student and postgraduate loans: % of pay above the monthly threshold,
   // rounded down to the pound as payroll does
   const sl = STUDENT_LOANS[studentLoan] || STUDENT_LOANS.none
@@ -153,7 +173,7 @@ function calculate(grossSalary: number, taxCode: string, pensionPct: number, pen
   const totalEmployerCost = r2(monthlyGross + monthlyErNI + monthlyErPension)
 
   return {
-    code, monthlyGross, monthlySacrifice, monthlyTax, monthlyNI, monthlyContribution: r2(contribution), monthlyPension,
+    code, taper, monthlyGross, monthlySacrifice, monthlyTax, monthlyNI, monthlyContribution: r2(contribution), monthlyPension,
     monthlySL, monthlyPGL, monthlyNetPay, monthlyErNI, monthlyErNISaving, monthlyErPension, totalEmployerCost,
     annualGross: grossSalary, annualNet: monthlyNetPay * 12,
   }
@@ -208,6 +228,10 @@ export default function PayrollCalculator() {
           {method === 'ras' && result.monthlyContribution > 0 && (
             <p className="text-xs text-muted-foreground">The pension provider claims the other 20% ({formatCurrency(result.monthlyContribution - result.monthlyPension)}) from HMRC. Higher and additional rate taxpayers claim further relief through Self Assessment.</p>
           )}
+          {result.taper && result.taper.annualShortfall > 0 && (
+            <div className="rounded-xl bg-amber-50 dark:bg-amber-950 p-4 text-sm">At this pay your personal allowance tapers to {formatCurrency(result.taper.allowance)}: it falls by £1 for every £2 of income over £100,000 and is gone at £125,140. Payroll applies the code as issued, and HMRC normally sends a lower one once it knows your pay (0T from £125,140). On this code about {formatCurrency(result.taper.annualShortfall)} a year more tax is due, collected later through a new code or Self Assessment.</div>
+          )}
+          <p className="text-xs text-muted-foreground">Worked on annual figures divided by 12. A real payslip uses HMRC&rsquo;s rounded monthly thresholds, so it can differ by a few pence.</p>
 
           <h3 className="text-sm font-semibold">Employer Costs (monthly)</h3>
           <div className="grid grid-cols-3 gap-3">
@@ -215,6 +239,9 @@ export default function PayrollCalculator() {
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Employer pension (3% of qualifying earnings)</p><p className="text-lg font-bold">{formatCurrency(result.monthlyErPension)}</p></div>
             <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Total Employer Cost</p><p className="text-lg font-bold text-primary">{formatCurrency(result.totalEmployerCost)}</p></div>
           </div>
+          {s > QE_LOWER && s < AE_TRIGGER && (
+            <p className="text-xs text-muted-foreground">Below the £10,000 auto-enrolment earnings trigger the worker is not enrolled automatically, so this employer contribution is due only if they opt in.</p>
+          )}
           {result.monthlySacrifice > 0 && (
             <p className="text-xs text-muted-foreground">Salary sacrifice saves the employer {formatCurrency(result.monthlyErNISaving)} a month in NI. The sacrificed {formatCurrency(result.monthlySacrifice)} is paid into the pension by the employer and is included in the total cost.</p>
           )}

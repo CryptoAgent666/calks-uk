@@ -4,6 +4,8 @@ import { formatCurrency } from '@/utils'
 // Auto-enrolment qualifying earnings band 2026/27
 const QE_LOWER = 6_240
 const QE_UPPER = 50_270
+// Auto-enrolment earnings trigger: below it the employer contributes only if the worker opts in
+const AE_TRIGGER = 10_000
 
 // Employment Allowance 2026/27, set against the whole business's employer NI bill
 const EMPLOYMENT_ALLOWANCE = 10_500
@@ -76,6 +78,9 @@ export default function EmployeeCostBreakdownCalculator() {
           </table>
           <div className="rounded-xl border border-border p-4 text-xs text-muted-foreground space-y-1">
             <p>The Employment Allowance applies once to the whole business, so tick it only if your other staff have not used it up. You cannot claim if more than half your work is in the public sector (charities excepted), if your company&rsquo;s sole director is its only employee liable for employer NI, or for household staff other than care or support workers.</p>
+            {s > QE_LOWER && s < AE_TRIGGER && (
+              <p>Below the £10,000 auto-enrolment earnings trigger the worker is not enrolled automatically, so the employer pension is due only if they opt in. Without it the total is {formatCurrency(result.totalCost - result.pension)}.</p>
+            )}
             <p>Employer NI is 0% on pay up to £50,270 for employees under 21 and apprentices under 25; this calculator does not apply that rate. A day worked assumes a 5-day week less 28 days of statutory holiday, and a paid hour a 37.5-hour week.</p>
           </div>
         </div>

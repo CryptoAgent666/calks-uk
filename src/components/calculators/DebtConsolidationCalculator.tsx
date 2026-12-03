@@ -101,8 +101,8 @@ export default function DebtConsolidationCalculator() {
       </div>
 
       <h3 className="text-sm font-semibold">Consolidation Loan</h3>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Consolidation APR (%)</label><input type="number" min="0" max="30" step="0.1" value={consApr} onChange={(e) => setConsApr(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Consolidation APR (%)" /></div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div><label className="block text-sm font-medium mb-2">Interest rate (% a year, before fees)</label><input type="number" min="0" max="30" step="0.1" value={consApr} onChange={(e) => setConsApr(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Consolidation loan interest rate (% a year, before fees)" /></div>
         <div><label className="block text-sm font-medium mb-2">Term (years)</label><input type="number" min="1" max="10" value={consTerm} onChange={(e) => setConsTerm(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Term (years)" /></div>
         <div><label className="block text-sm font-medium mb-2">Arrangement Fee (£, optional)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={fee} onChange={(e) => setFee(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Loan arrangement fee (£)" /></div></div>
       </div>
@@ -124,7 +124,7 @@ export default function DebtConsolidationCalculator() {
             <div className={`rounded-xl p-4 text-center ${result.savesInterest ? 'bg-green-100 dark:bg-green-950' : 'bg-orange-100 dark:bg-orange-950'}`}><p className="text-xs text-muted-foreground">{result.arrangementFee > 0 ? 'Interest and Fees' : 'Interest'} {result.savesInterest ? 'Saved' : 'Extra'}</p><p className={`text-xl font-bold ${result.savesInterest ? 'text-green-700 dark:text-green-400' : 'text-orange-700 dark:text-orange-400'}`}>{result.anyNeverRepays ? 'n/a' : formatCurrency(Math.abs(result.interestSaving))}</p></div>
           </div>
           {!result.savesInterest && <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">Lower monthly payment but MORE total interest. You'll pay {formatCurrency(Math.abs(result.interestSaving))} extra over the term. Consider a shorter term or higher monthly payment.</div>}
-          <p className="text-xs text-muted-foreground">Current interest assumes you keep paying the amounts entered until each debt is cleared. APRs and overdraft EARs are converted to a monthly rate as annual effective rates. The arrangement fee is treated as paid upfront, not added to the loan. Check whether any existing loan charges an early repayment fee for settling it, and add that to the fee box.</p>
+          <p className="text-xs text-muted-foreground">Current interest assumes you keep paying the amounts entered until each debt is cleared. APRs and overdraft EARs are converted to a monthly rate as annual effective rates. The arrangement fee is treated as paid upfront, not added to the loan. An advertised APR already includes compulsory fees, so if you enter the APR as the rate, do not put the new loan's arrangement fee in the fee box as well, or it is counted twice. Check whether any existing loan charges an early repayment fee for settling it, and add that to the fee box.</p>
         </div>
       )}
     </div>

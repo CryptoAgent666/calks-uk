@@ -365,7 +365,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'pension-calculator',
     title: 'Workplace Pension Calculator',
-    description: 'Free UK workplace pension calculator. See your projected pot at 65, employer contributions, and 20%/40%/45% tax relief. Updated for 2026/27.',
+    description: 'Free UK workplace pension calculator. See your projected pot at retirement, employer contributions, and your net cost after 20%/40%/45% or Scottish-rate tax relief. Updated for 2026/27.',
     category: 'pension',
     icon: 'PiggyBank',
     keywords: ['workplace pension', 'auto enrolment', 'pension contributions', 'pension pot'],

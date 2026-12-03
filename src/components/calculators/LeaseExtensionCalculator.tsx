@@ -148,7 +148,7 @@ export default function LeaseExtensionCalculator() {
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             <p>{result.hasMV ? 'With 80 years or less left, the freeholder is entitled to half of the marriage value, which is why the premium jumps once a lease reaches 80 years.' : 'With more than 80 years left, marriage value is disregarded, so the premium is only the loss of ground rent and reversion.'} The premium uses the current method under the Leasehold Reform, Housing and Urban Development Act 1993 and assumes the ground rent stays at today's level for the rest of the term. The typical relativity is an approximate average of published graphs (such as Savills 2015 and Gerald Eve 2016); your valuer's figure may differ.</p>
-            <p>The Leasehold and Freehold Reform Act 2024 would remove marriage value and set the rates by regulation, but those valuation changes are not yet in force. Get a RICS valuer's report before serving a Section 42 notice, because the notice must state the premium you propose.</p>
+            <p>The Leasehold and Freehold Reform Act 2024 would remove marriage value and set the rates by regulation, but those valuation changes are not yet in force: the government says they first need the Commonhold and Leasehold Reform Bill (introduced 19 November 2026) and regulations setting the rates. Get a RICS valuer's report before serving a Section 42 notice, because the notice must state the premium you propose.</p>
           </div>
         </div>
       )}

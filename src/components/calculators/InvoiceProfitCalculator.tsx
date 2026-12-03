@@ -1,11 +1,14 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 
-// VAT rate on the invoice: standard 20%, reduced 5%, zero-rated 0%, or no VAT if not registered
+// VAT rate on the invoice: standard 20%, reduced 5%, zero-rated 0%, no VAT added because the customer
+// accounts for it (domestic reverse charge, B2B services abroad) or the supply is outside the scope,
+// or no VAT if not registered
 const VAT_OPTIONS = [
   { value: '20', label: '20% (standard rate)' },
   { value: '5', label: '5% (reduced rate)' },
   { value: '0', label: '0% (zero-rated)' },
+  { value: 'rc', label: 'Reverse charge or outside the scope' },
   { value: 'none', label: 'Not VAT registered' },
 ]
 
@@ -33,7 +36,7 @@ export default function InvoiceProfitCalculator() {
   const m = parseFloat(materials.replace(/,/g,'')) || 0
   const l = parseFloat(labour.replace(/,/g,'')) || 0
   const o = parseFloat(overhead.replace(/,/g,'')) || 0
-  const vatRate = vat === 'none' ? 0 : parseFloat(vat)
+  const vatRate = vat === 'none' || vat === 'rc' ? 0 : parseFloat(vat)
   const result = useMemo(() => calculate(r, m, l, o, vatRate), [r, m, l, o, vatRate])
 
   return (
@@ -44,6 +47,7 @@ export default function InvoiceProfitCalculator() {
         <div><label className="block text-sm font-medium mb-2">Labour</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={labour} onChange={(e) => setLabour(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Labour" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Overheads</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={overhead} onChange={(e) => setOverhead(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Overheads" /></div></div>
       </div>
+      <p className="text-xs text-muted-foreground">VAT registered: enter costs without the VAT you reclaim. Not registered: include the VAT you paid, as it is a real cost to you.</p>
       <div className="sm:w-1/2"><label className="block text-sm font-medium mb-2">VAT on this invoice</label><select value={vat} onChange={(e) => setVat(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="VAT on this invoice">{VAT_OPTIONS.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}</select></div>
 
       {r > 0 && (
@@ -52,7 +56,7 @@ export default function InvoiceProfitCalculator() {
             <div className={`rounded-xl p-4 text-center ${result.profit > 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Profit</p><p className={`text-xl font-bold ${result.profit > 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(result.profit)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Margin</p><p className="text-xl font-bold">{formatPercent(result.margin)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Markup</p><p className="text-xl font-bold">{result.markup === null ? 'n/a' : formatPercent(result.markup)}</p></div>
-            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Invoice Total</p><p className="text-xl font-bold text-primary">{formatCurrency(result.invoiceTotal)}</p><p className="text-xs text-muted-foreground mt-1">{vat === 'none' ? 'No VAT charged' : `incl. ${formatCurrency(result.vat)} VAT at ${vat}%`}</p></div>
+            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Invoice Total</p><p className="text-xl font-bold text-primary">{formatCurrency(result.invoiceTotal)}</p><p className="text-xs text-muted-foreground mt-1">{vat === 'none' ? 'No VAT charged' : vat === 'rc' ? 'No VAT added: the customer accounts for any VAT' : `incl. ${formatCurrency(result.vat)} VAT at ${vat}%`}</p></div>
           </div>
         </div>
       )}

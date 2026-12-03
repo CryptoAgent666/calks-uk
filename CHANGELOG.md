@@ -1,5 +1,19 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-03 (round 26) — Payroll above £100k, workplace pension relief, leasehold law
+
+Twenty-sixth `/calkcheck` pass (report: `AUDIT-2026-12-03-b.md`): the pages from round 8 (28 September, `AUDIT-2026-09-28-c.md`), with the workplace pension calculator (rewritten outside round 8's sample) in place of car finance (rechecked in round 25). 76 defects on 20/20 pages, 1 HIGH, 14 MED, 61 LOW. Every default output was right; the defects were in legal status, prose and non-default cases.
+
+**HIGH:** ground rent calculator warned that a rent over £250 (£1,000 in London) can make the lease an assured tenancy; the Renters' Rights Act 2025 s31 ended that for leases over 21 years on 27 December 2025.
+
+**Engines and UI:** payroll warns when an L code is used above £100,000 (£150k on 1257L: £5,656.50 a year collected later; Scotland £6,033.60); workplace pension takes the income tax rate including Scottish rates (£70k higher rate: £110.08 a month net, was £146.77 shown); debt-free shows "—" and a warning when a strategy never clears (was £7,037,464,921.13 of "interest"); ground rent takes a rent review interval (£250 at 3% over 99 years: £101,809 reviewed every 25 years against £147,157 yearly) and compares the rent with the proposed £250 cap; First Homes default rate 6% (£1,133.15 a month); invoice profit reverse charge / outside scope option; debt consolidation rate field "before fees"; opt-in caveats under the £10,000 auto-enrolment trigger; service charge hides the s20 trigger at a 0% share.
+
+**Prose:** Finance Act 2026 s5/s7 already set 22/42/47 savings and property rates for 2027/28 (England, Wales and NI for property), Budget 2026 plans 24/44/49; retirement living standards £32,700 / £45,400 (Pensions UK, June 2026); payslip legal minimum; RTI penalties per month by employee count; payroll example on HMRC monthly figures (£1,048 PT, £1,048.25 tax-free pay); CIS business test, 5-year bar for fraud only, materials estimate; IVA fees and scope (E, W and NI), Breathing Space E and W; overdraft single interest rate (PS19/16); APR advert rule (CONC 3.5); Commonhold and Leasehold Reform Bill introduced 19 Nov 2026 (£250 cap expected 2028); LFRA 2024 service-charge commencement (SI 2026/1128: 1 Apr 2027, 1 Nov 2027, 1 Nov 2028 for social landlords); valuation rates consultation closed 21 Oct 2026; First Homes dropped from the NPPF (17 Aug 2026); Your First Home applications from February 2027 (also on three other pages); Professional and Career Development Loans closed; moving cost FAQ itemised (£8,044 + £5,000 SDLT); unsourced figures removed (credit score points, snowflake 20-30%, 3M households, day-rate falls, PPI 12-15%).
+
+**Sitewide:** byline and disclaimer sources for ground rent, lease extension, Right to Buy, First Homes, moving cost and postgraduate loan; Your First Home dates on home-buying total cost, first home buyer and mortgage repayment pages.
+
+Ledger now 1,972 entries; 71 new guards (1,440).
+
 ## 2026-12-03 (round 25) — Tax bands above £100k, LGPS in today's money, car tax supplement
 
 Twenty-fifth `/calkcheck` pass (report: `AUDIT-2026-12-03.md`): the pages from round 7 (28 September) apart from income tax (rechecked in round 24), sole trader tax, Premium Bonds and the maintenance loan (rechecked in October and November), plus four pages rewritten outside rounds 7-8's samples (annual tax summary, LGPS pension, tax bracket visualiser, car finance). 74 defects on 20/20 pages, 3 HIGH, 16 MED, 55 LOW.

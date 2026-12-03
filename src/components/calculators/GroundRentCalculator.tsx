@@ -2,19 +2,26 @@ import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
 const DOUBLING_PERIODS = [10, 15, 20, 25, 33]
-// Housing Act 1988 Sch 1 paras 3A-3B: a long lease with a ground rent above these amounts can be
-// an assured tenancy if the flat is the leaseholder's only or main home.
-const ASSURED_RENT_LIMIT = 250
-const ASSURED_RENT_LIMIT_LONDON = 1000
+// Proposed cap on ground rent under existing leases: Commonhold and Leasehold Reform Bill, introduced
+// 19 November 2026. Not law; the government plans it to start six months after Royal Assent (expected
+// 2028), with the rent falling to a peppercorn after 40 years. (The Housing Act 1988 assured tenancy
+// test at £250/£1,000 no longer applies to leases over 21 years: Renters' Rights Act 2025 s31, from
+// 27 December 2025.)
+const PROPOSED_CAP = 250
 const MAX_TABLE_ROWS = 30
 
 type Band = { from: number; to: number; startRent: number; endRent: number; total: number; cumulative: number }
 
-function calculate(currentRent: number, escalation: string, escalationRate: number, doublingPeriod: number, yearsRemaining: number, london: boolean) {
+function calculate(currentRent: number, escalation: string, escalationRate: number, doublingPeriod: number, yearsRemaining: number, reviewEvery: number) {
   const years = Math.max(0, Math.floor(yearsRemaining))
-  const limit = london ? ASSURED_RENT_LIMIT_LONDON : ASSURED_RENT_LIMIT
-  // Rows group the years between rent changes (doubling), the whole term (fixed) or 10-year blocks
-  const bandLength = escalation === 'doubling' ? doublingPeriod : escalation === 'fixed' ? Math.max(years, 1) : 10
+  const limit = PROPOSED_CAP
+  // RPI or fixed % clauses usually review every few years: the rent stays flat between reviews and
+  // then rises by the compound increase since the last review. 1 = a rise every year.
+  const review = Math.max(1, Math.floor(reviewEvery) || 1)
+  const indexed = escalation === 'rpi' || escalation === 'percentage'
+  // Rows group the years between rent changes (doubling, or reviews of 5 years or more), the whole
+  // term (fixed) or 10-year blocks
+  const bandLength = escalation === 'doubling' ? doublingPeriod : escalation === 'fixed' ? Math.max(years, 1) : indexed && review >= 5 ? review : 10
 
   const bands: Band[] = []
   let rent = currentRent
@@ -33,9 +40,10 @@ function calculate(currentRent: number, escalation: string, escalationRate: numb
     if (y - bandStart + 1 === bandLength || y === years) {
       bands.push({ from: bandStart, to: y, startRent: bandStartRent, endRent: rent, total: bandTotal, cumulative })
     }
-    // Escalation applies from the following year
+    // Escalation applies from the following year; an RPI or % review applies the compound
+    // increase for the whole review period
     if (escalation === 'doubling' && y % doublingPeriod === 0) rent *= 2
-    else if (escalation === 'rpi' || escalation === 'percentage') rent *= 1 + escalationRate / 100
+    else if (indexed && y % review === 0) rent *= Math.pow(1 + escalationRate / 100, review)
     if (y - bandStart + 1 === bandLength) {
       bandStart = y + 1
       bandStartRent = rent
@@ -58,13 +66,14 @@ export default function GroundRentCalculator() {
   const [period, setPeriod] = useState('25')
   const [rate, setRate] = useState('3')
   const [years, setYears] = useState('90')
-  const [london, setLondon] = useState(false)
+  const [reviewEvery, setReviewEvery] = useState('1')
 
   const r = parseFloat(rent) || 0
   const rt = parseFloat(rate) || 0
   const p = parseInt(period) || 25
   const y = Math.min(parseInt(years) || 0, 999)
-  const result = useMemo(() => calculate(r, escalation, rt, p, y, london), [r, escalation, rt, p, y, london])
+  const rv = Math.min(Math.max(parseInt(reviewEvery) || 1, 1), 99)
+  const result = useMemo(() => calculate(r, escalation, rt, p, y, rv), [r, escalation, rt, p, y, rv])
   const shownBands = result.bands.slice(0, MAX_TABLE_ROWS)
 
   return (
@@ -74,14 +83,14 @@ export default function GroundRentCalculator() {
         <div><label className="block text-sm font-medium mb-2">Escalation</label><select value={escalation} onChange={(e) => setEscalation(e.target.value)} className={inputClass} aria-label="Escalation"><option value="fixed">Fixed (no increase)</option><option value="doubling">Doubling</option><option value="rpi">RPI-linked (assumed rate)</option><option value="percentage">Fixed % increase a year</option></select></div>
         {escalation === 'doubling' && <div><label className="block text-sm font-medium mb-2">Doubles every</label><select value={period} onChange={(e) => setPeriod(e.target.value)} className={inputClass} aria-label="Doubling period (years)">{DOUBLING_PERIODS.map(d => <option key={d} value={d}>{d} years</option>)}</select></div>}
         {(escalation === 'rpi' || escalation === 'percentage') && <div><label className="block text-sm font-medium mb-2">{escalation === 'rpi' ? 'Assumed RPI (% a year)' : 'Annual increase (%)'}</label><input type="number" min="0" max="10" step="0.5" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label={escalation === 'rpi' ? 'Assumed RPI (% a year)' : 'Annual increase (%)'} /></div>}
+        {(escalation === 'rpi' || escalation === 'percentage') && <div><label className="block text-sm font-medium mb-2">Rent review every (years)</label><input type="number" min="1" max="99" value={reviewEvery} onChange={(e) => setReviewEvery(e.target.value)} className={inputClass} aria-label="Rent review every (years)" /><p className="text-xs text-muted-foreground mt-1">1 = a rise every year. Many leases review every 5, 10 or 25 years, with the rent flat in between.</p></div>}
         <div><label className="block text-sm font-medium mb-2">Years left on the lease</label><input type="number" min="1" max="999" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Years left on the lease" /></div>
       </div>
-      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={london} onChange={(e) => setLondon(e.target.checked)} className="h-5 w-5 rounded border-border" aria-label="Flat is in Greater London" /><span className="text-sm">Flat is in Greater London (£1,000 assured tenancy limit instead of £250)</span></label>
 
       {(result.overLimitNow || result.firstYearOverLimit > 0 || result.isDoubling) && (
         <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-sm text-orange-800 dark:text-orange-300 space-y-1">
-          {result.overLimitNow && <p>This ground rent is above {formatCurrency(result.limit)} a year{london ? ' (Greater London)' : ' (outside Greater London)'}. If the flat is your only or main home, the lease can count as an assured tenancy under the Housing Act 1988, which gives the freeholder stronger possession rights if the ground rent falls into arrears.</p>}
-          {!result.overLimitNow && result.firstYearOverLimit > 0 && <p>On this escalation the rent passes {formatCurrency(result.limit)} a year in year {result.firstYearOverLimit}, the level at which the lease can count as an assured tenancy under the Housing Act 1988.</p>}
+          {result.overLimitNow && <p>This ground rent is above {formatCurrency(result.limit)} a year, the cap on existing leases proposed in the Commonhold and Leasehold Reform Bill (introduced 19 November 2026). The Bill is not law: if it passes, the cap is planned to start six months after Royal Assent, expected in 2028, and the rent would fall to a peppercorn after 40 years.</p>}
+          {!result.overLimitNow && result.firstYearOverLimit > 0 && <p>On this escalation the rent passes {formatCurrency(result.limit)} a year in year {result.firstYearOverLimit}, above the cap proposed in the Commonhold and Leasehold Reform Bill (not law; planned from 2028 if the Bill passes).</p>}
           {result.isDoubling && <p>Doubling clauses are the escalation most often treated as onerous by lenders and buyers, and can make a flat hard to mortgage or sell.</p>}
         </div>
       )}
@@ -102,8 +111,9 @@ export default function GroundRentCalculator() {
           {result.bands.length > MAX_TABLE_ROWS && <p className="text-xs text-muted-foreground">The table shows the first {MAX_TABLE_ROWS} periods; the total covers all {result.years} years.</p>}
         </div>
       )}
-      <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-        <p>Since 30 June 2022 most new long residential leases in England and Wales must have a peppercorn (zero) ground rent under the Leasehold Reform (Ground Rent) Act 2022; for retirement homes the rule applied from 1 April 2023. Existing leases keep their ground rent. A statutory lease extension reduces the ground rent to a peppercorn. The government proposed in January 2026 to cap ground rent on existing leases at £250 a year, moving to a peppercorn after 40 years, but that cap is not yet law.</p>
+      <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+        <p>Since 30 June 2022 most new long residential leases in England and Wales must have a peppercorn (zero) ground rent under the Leasehold Reform (Ground Rent) Act 2022; for retirement homes the rule applied from 1 April 2023. Existing leases keep their ground rent. A statutory lease extension reduces the ground rent to a peppercorn. The Commonhold and Leasehold Reform Bill, introduced on 19 November 2026, would cap ground rent on existing leases at £250 a year, moving to a peppercorn after 40 years, but it is not yet law.</p>
+        <p>Until 27 December 2025 a ground rent above £250 a year (£1,000 in Greater London) could make a long lease of your only or main home an assured tenancy under the Housing Act 1988, giving the freeholder stronger possession rights over rent arrears. The Renters' Rights Act 2025 ended that: a lease of more than 21 years can no longer be an assured tenancy.</p>
       </div>
     </div>
   )
