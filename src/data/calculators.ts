@@ -1,4 +1,12 @@
 import type { CalculatorMeta } from './types'
+import { ODDS as PB_ODDS, ELIGIBLE_BONDS as PB_ELIGIBLE, JACKPOTS as PB_JACKPOTS } from './premium-bonds'
+
+// Premium Bonds meta description: the same odds the page uses (1 in ODDS per £1 bond each month), so a
+// change of odds in premium-bonds.ts moves the search snippet too. Cheap maths only: HeaderSearch ships this file.
+const pbChanceMonth = (holding: number) => 1 - Math.pow(1 - 1 / PB_ODDS, holding)
+const pbJackpotYearOneIn = (holding: number) => 1 / (1 - Math.pow(1 - PB_JACKPOTS / PB_ELIGIBLE, holding * 12))
+const pbPct = (x: number) => `${Math.round(x * 100)}%`
+const PB_META_DESCRIPTION = `With £50,000 in Premium Bonds: ${pbPct(pbChanceMonth(50_000))} chance of a prize each month, about ${(50_000 / PB_ODDS).toFixed(1)} prizes a month, 1 in ${Math.round(pbJackpotYearOneIn(50_000) / 1000).toLocaleString('en-GB')},000 odds of £1 million a year. With £10,000: ${pbPct(pbChanceMonth(10_000))} a month.`
 
 export const CALCULATORS: CalculatorMeta[] = [
   // ========================================
@@ -121,13 +129,40 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'self-assessment-tax-calculator',
     title: 'Self-Assessment Tax Calculator',
-    description: 'Calculate your Self Assessment tax bill for 2026/27. Income tax, with Scottish bands if they apply, + Class 4 NI (6%/2%). No compulsory Class 2. Payments on Account if bill exceeds £1,000.',
+    description: 'Self Assessment bill for 2025/26 (due 31 January 2027) or 2026/27: income tax with Scottish bands, Class 4 NI at 6%/2%, PAYE already paid and payments on account.',
     category: 'tax',
     icon: 'Receipt',
-    keywords: ['self assessment', 'self employed tax', 'tax return', 'freelancer tax'],
-    metaTitle: 'Self-Assessment Tax Calculator UK 2026/27 — Self-Employed Tax',
+    keywords: ['self assessment', 'self employed tax', 'tax return', 'freelancer tax', 'self assessment calculator', 'tax bill 31 january'],
+    metaTitle: 'Self Assessment Tax Calculator 2025/26 (Due 31 Jan 2027)',
     priority: 1,
-    financialYear: '2026-27',
+    financialYear: '2025-26',
+    related: ['self-assessment-penalty-calculator', 'payments-on-account-calculator', 'sole-trader-tax-calculator', 'making-tax-digital-calculator'],
+  },
+  {
+    slug: 'self-assessment-penalty-calculator',
+    title: 'Self Assessment Late Penalty Calculator',
+    description: 'HMRC penalties and interest on a late tax return or payment: £100, then £10 a day after 3 months, 5% or £300 at 6 and 12 months, 5% late payment and daily interest.',
+    category: 'tax',
+    icon: 'Receipt',
+    keywords: ['self assessment penalty', 'late tax return penalty', 'HMRC late filing penalty', 'Self Assessment late payment penalty', 'HMRC late payment interest', 'missed tax return deadline', '31 January deadline'],
+    metaTitle: 'Self Assessment Late Penalty Calculator: £100, £10 a Day',
+    priority: 1,
+    financialYear: '2025-26',
+    isNew: true,
+    related: ['self-assessment-tax-calculator', 'payments-on-account-calculator', 'making-tax-digital-calculator', 'sole-trader-tax-calculator'],
+  },
+  {
+    slug: 'payments-on-account-calculator',
+    title: 'Payments on Account Calculator',
+    description: 'Do you owe payments on account? Two halves of your Self Assessment tax, due 31 January and 31 July 2027, unless it is under £1,000 or over 80% was taxed at source.',
+    category: 'tax',
+    icon: 'Receipt',
+    keywords: ['payments on account', 'payment on account', 'self assessment 31 july', 'balancing payment', 'SA303', 'reduce payments on account', 'first year self employed tax'],
+    metaTitle: 'Payments on Account Calculator 2027: Jan & July Bills',
+    priority: 1,
+    financialYear: '2025-26',
+    isNew: true,
+    related: ['self-assessment-tax-calculator', 'self-assessment-penalty-calculator', 'sole-trader-tax-calculator', 'freelance-tax-calculator'],
   },
   {
     slug: 'capital-gains-tax-calculator',
@@ -1444,21 +1479,21 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'lifetime-isa-calculator',
     title: 'Lifetime ISA Calculator',
-    description: 'Calculate LISA growth with the 25% government bonus. For first homes (up to £450K) or retirement (60+).',
+    description: 'Can you pay more than £4,000 into a Lifetime ISA? No: £4,000 a tax year is the limit, earning a 25% bonus of up to £1,000. See growth for a first home or age 60.',
     category: 'investment',
     icon: 'TrendingUp',
     keywords: ['LISA', 'lifetime ISA', 'government bonus', 'first home', 'help to buy ISA'],
-    metaTitle: 'Lifetime ISA Calculator UK 2026/27 — 25% Bonus + £4,000 Limit',
+    metaTitle: 'Lifetime ISA Calculator: £4,000 Limit, £1,000 Bonus a Year',
     priority: 1,
   },
   {
     slug: 'premium-bonds-calculator',
     title: 'Premium Bonds Odds Calculator',
-    description: 'Odds of winning Premium Bonds with £50,000, £10,000 or £1,000: prizes a month, average and typical winnings, and your chance of the £1 million jackpot.',
+    description: PB_META_DESCRIPTION,
     category: 'investment',
     icon: 'TrendingUp',
     keywords: ['premium bonds', 'NS&I', 'prize draw', 'tax free savings'],
-    metaTitle: 'Premium Bonds Odds of Winning: £1k to £50k and £1 Million',
+    metaTitle: 'Odds of Winning Premium Bonds With £50,000 or £10,000',
     priority: 2,
   },
   // BENEFITS (additional)
@@ -1698,13 +1733,13 @@ export const CALCULATORS: CalculatorMeta[] = [
   // TAX
   { slug: 'annual-tax-summary-calculator', title: 'Annual Tax Summary Calculator', description: 'Calculate your total tax bill from all income sources — salary, dividends, self-employment, rental and capital gains.', category: 'tax', icon: 'Receipt', keywords: ['annual tax', 'tax summary', 'total tax', 'all income', 'tax bill'], priority: 1 , metaTitle: 'Annual Tax Summary Calculator UK 2026/27' },
   // BUSINESS
-  { slug: 'business-rates-calculator', title: 'Business Rates Calculator', description: 'Business rates 2026/27 from rateable value after the April 2026 revaluation: retail, hospitality and leisure multipliers and small business rate relief.', category: 'business', icon: 'Briefcase', keywords: ['business rates', 'rateable value', 'SBRR', 'small business rate relief', 'retail hospitality leisure multiplier', 'commercial property'], priority: 2, metaTitle: 'Business Rates Calculator 2026/27: Rateable Value & Relief' },
+  { slug: 'business-rates-calculator', title: 'Business Rates Calculator', description: 'Business rates 2026/27 from rateable value: England 43.2p to 50.8p (38.2p or 43p for shops, pubs and cafés), small business rate relief, Wales and Scotland.', category: 'business', icon: 'Briefcase', keywords: ['business rates', 'rateable value', 'SBRR', 'small business rate relief', 'retail hospitality leisure multiplier', 'commercial property'], priority: 2, metaTitle: 'Business Rates Calculator UK 2026/27 + Rate Relief' },
   { slug: 'rd-tax-credit-calculator', title: 'R&D Tax Credit Calculator', description: 'Estimate R&D tax relief under the merged scheme: a 20% credit worth 15p per £1 for profitable companies, 16.2p for loss-makers and about 27p under ERIS.', category: 'business', icon: 'Briefcase', keywords: ['R&D', 'tax credits', 'RDEC', 'research development', 'innovation'], priority: 2 , metaTitle: 'R&D Tax Credit Calculator UK 2026' },
   { slug: 'cis-calculator', title: 'CIS Subcontractor Tax Calculator', description: 'Work out CIS deductions on a subcontractor invoice at 20% registered, 30% unverified or 0% gross status, with materials excluded and the net payment due.', category: 'business', icon: 'Briefcase', keywords: ['CIS', 'construction industry scheme', 'subcontractor', 'CIS deduction'], priority: 2 , metaTitle: 'CIS Calculator UK 2026/27' },
   // INSURANCE
   { slug: 'pet-insurance-calculator', title: 'Pet Insurance Calculator', description: 'Estimate pet insurance premiums for dogs and cats by age, breed and cover level.', category: 'insurance', icon: 'ShieldCheck', keywords: ['pet insurance', 'dog insurance', 'cat insurance', 'vet fees'], priority: 2 , metaTitle: 'Pet Insurance Calculator UK 2026' },
   // EDUCATION
-  { slug: 'student-maintenance-loan-calculator', title: 'Student Maintenance Loan Calculator', description: 'Estimate your maintenance loan based on household income and living situation. England 2026/27 rates for a dependent student not on benefits.', category: 'education', icon: 'GraduationCap', keywords: ['maintenance loan', 'student loan', 'student finance', 'living costs loan'], priority: 1 , metaTitle: 'Student Maintenance Loan Calculator UK 2026/27' },
+  { slug: 'student-maintenance-loan-calculator', title: 'Student Maintenance Loan Calculator', description: 'How much maintenance loan will I get? England 2026/27: up to £10,830 away from home, £14,135 in London, £9,118 at home, less on household income over £25,000.', category: 'education', icon: 'GraduationCap', keywords: ['maintenance loan', 'student loan', 'student finance', 'living costs loan'], priority: 1 , metaTitle: 'Maintenance Loan Calculator 2026/27: Up to £14,135 a Year' },
   // ENERGY
   { slug: 'boiler-replacement-calculator', title: 'Boiler Replacement Cost Calculator', description: 'Compare old vs new boiler efficiency. Calculate installation cost, annual savings and payback period.', category: 'energy', icon: 'Zap', keywords: ['boiler', 'boiler replacement', 'gas boiler', 'new boiler cost'], priority: 2 , metaTitle: 'Boiler Replacement Cost Calculator UK 2026' },
   { slug: 'double-glazing-calculator', title: 'Double Glazing Savings Calculator', description: 'Work out double glazing costs and annual energy savings by house type from Energy Saving Trust figures. See the payback period and 20-year net saving.', category: 'energy', icon: 'Zap', keywords: ['double glazing', 'windows', 'energy saving', 'UPVC'], priority: 2 , metaTitle: 'Double Glazing Savings Calculator UK 2026' },
@@ -1784,7 +1819,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'birthday-calculator', title: 'Birthday Calculator', description: 'Find your day of birth, star sign, Chinese zodiac, days alive and upcoming milestone birthdays.', category: 'tools', icon: 'Wrench', keywords: ['birthday', 'star sign', 'zodiac', 'born on', 'days alive'], priority: 2 , metaTitle: 'Birthday Calculator — Next Birthday Countdown' },
   // INSURANCE
   { slug: 'employers-liability-calculator', title: "Employers' Liability Insurance Calculator", description: "Estimate employers' liability insurance premiums by industry and annual wages. A legal requirement for employers in Great Britain, with an equivalent law in Northern Ireland.", category: 'insurance', icon: 'ShieldCheck', keywords: ['employers liability', 'EL insurance', 'business insurance', 'employee insurance'], priority: 2 , metaTitle: 'Employers\' Liability Insurance Calculator UK 2026' },
-  { slug: 'car-insurance-estimate-calculator', title: 'Car Insurance Estimate Calculator', description: 'Car insurance calculator for a UK estimate by age, cover level, no-claims years, insurance group 1-50 and mileage, with a table of estimated costs for 13 groups from 1 to 50.', category: 'insurance', icon: 'ShieldCheck', keywords: ['car insurance', 'motor insurance', 'NCB', 'insurance group', 'insurance quote'], priority: 1 , metaTitle: 'Car Insurance Calculator UK: Cost by Age & Insurance Group' },
+  { slug: 'car-insurance-estimate-calculator', title: 'Car Insurance Estimate Calculator', description: 'How much will my car insurance be? A free UK estimate by age, no-claims years, insurance group 1-50, cover and mileage, with no personal details needed.', category: 'insurance', icon: 'ShieldCheck', keywords: ['car insurance', 'motor insurance', 'NCB', 'insurance group', 'insurance quote'], priority: 1 , metaTitle: 'Car Insurance Calculator UK: How Much Will Mine Cost?' },
   { slug: 'home-insurance-calculator', title: 'Home Insurance Estimate Calculator', description: 'Estimate UK home insurance premiums for buildings, contents or combined cover by property type, rebuild cost and contents value, based on ABI averages.', category: 'insurance', icon: 'ShieldCheck', keywords: ['home insurance', 'buildings insurance', 'contents insurance', 'house insurance'], priority: 2 , metaTitle: 'Home Insurance Calculator UK 2026' },
   { slug: 'critical-illness-calculator', title: 'Critical Illness Cover Calculator', description: 'Estimate critical illness insurance premiums by age, cover amount, term and smoker status.', category: 'insurance', icon: 'ShieldCheck', keywords: ['critical illness', 'CI cover', 'serious illness', 'cancer cover'], priority: 2 , metaTitle: 'Critical Illness Cover Calculator UK 2026' },
   // AUTO
