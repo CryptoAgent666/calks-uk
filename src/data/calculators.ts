@@ -1184,11 +1184,12 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'ucas-points-calculator',
     title: 'UCAS Tariff Points Calculator',
-    description: 'Calculate your UCAS tariff points from A-Levels, AS-Levels, BTEC and EPQ qualifications. Uses the UCAS Tariff tables for 2026 entry.',
+    description: 'UCAS Tariff points for 2027 entry from A levels, AS, EPQ, BTECs, T Levels, Highers and the IB, shown as A-level grades with the gap to your offer.',
     category: 'education',
     icon: 'GraduationCap',
-    keywords: ['UCAS', 'tariff points', 'A-level points', 'university', 'BTEC points'],
-    metaTitle: 'UCAS Points Calculator UK 2026 — A-Level Grades',
+    keywords: ['UCAS points', 'UCAS tariff', 'tariff points', 'A-level points', 'BTEC points', 'EPQ points', 'Scottish Highers', 'IB points', 'university offer'],
+    metaTitle: 'UCAS Points Calculator 2027 Entry: A Level, BTEC, Highers',
+    related: ['a-level-grade-calculator', 'gcse-grade-calculator', 'weighted-grade-calculator', 'student-maintenance-loan-calculator'],
     priority: 1,
   },
   {
@@ -1671,7 +1672,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // LEGAL (additional)
   { slug: 'spousal-maintenance-calculator', title: 'Spousal Maintenance Calculator', description: 'Rough guide to spousal maintenance after divorce in England, Wales or Scotland: rule-of-thumb shares of the net income gap and an indicative term.', category: 'legal', icon: 'Scale', keywords: ['spousal maintenance', 'alimony', 'divorce maintenance', 'spousal support'], priority: 2 , metaTitle: 'Spousal Maintenance Calculator UK 2026' },
   // EDUCATION (additional)
-  { slug: 'gcse-grade-calculator', title: 'Attainment 8 & GCSE Grade Calculator', description: 'Work out your Attainment 8 score the DfE way, with English and maths double weighted and former-EBacc and open slots, plus your GCSE average grade and passes.', category: 'education', icon: 'GraduationCap', keywords: ['GCSE', 'GCSE grades', 'attainment 8', '9-1 grades', 'school results'], priority: 1 , metaTitle: 'Attainment 8 Calculator 2026: GCSE Points & Average Grade' },
+  { slug: 'gcse-grade-calculator', title: 'Attainment 8 & GCSE Grade Calculator', description: 'Work out your Attainment 8 score the DfE way, with English and maths double weighted and former-EBacc and open slots, plus your GCSE average grade and passes.', category: 'education', icon: 'GraduationCap', keywords: ['GCSE', 'GCSE grades', 'attainment 8', '9-1 grades', 'old GCSE grades', 'school results'], related: ['progress-8-calculator', 'a-level-grade-calculator', 'ucas-points-calculator', 'ks2-sats-scaled-score-calculator'], priority: 1 , metaTitle: 'Attainment 8 Calculator 2026: GCSE Points & Average Grade' },
   { slug: 'progress-8-calculator', title: 'Progress 8 Calculator', description: 'Work out a pupil Progress 8 score from Attainment 8 and KS2 scaled scores using the DfE prior attainment averages, see the band it falls in, and why 2025 and 2026 have no official score.', category: 'education', icon: 'GraduationCap', keywords: ['Progress 8', 'Progress 8 score', 'attainment 8', 'KS2 scaled score', 'school performance tables'], priority: 2 , metaTitle: 'Progress 8 Calculator: Score from Attainment 8 & KS2' },
   { slug: 'university-cost-calculator', title: 'University Cost Calculator', description: 'Calculate the total cost of university including tuition fees, maintenance loan and living costs. England 2026/27: £9,790 fees, Plan 5.', category: 'education', icon: 'GraduationCap', keywords: ['university cost', 'uni fees', 'student debt', 'tuition fees', 'student finance'], priority: 2 , metaTitle: 'UK University Cost Calculator 2026' },
   { slug: 'ks2-sats-scaled-score-calculator', title: 'KS2 SATs Scaled Score Calculator (Raw to Scaled, 2026)', description: 'Turn KS2 SATs raw marks into 2026 scaled scores with the official STA tables for reading, maths and GPS, and see the 100 and 110 thresholds.', category: 'education', icon: 'GraduationCap', keywords: ['KS2 SATs', 'scaled score', 'raw score to scaled score', 'SATs results', 'expected standard', 'year 6 SATs'], priority: 2, isTrending: true, metaTitle: 'KS2 SATs Scaled Score Calculator 2026: Raw to Scaled' },
@@ -1807,7 +1808,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'blind-persons-allowance-calculator', title: "Blind Person's Allowance Calculator", description: "Work out the tax saved by Blind Person's Allowance in 2026/27: £3,250 added to your Personal Allowance, for England, Wales, NI and Scottish taxpayers.", category: 'tax', icon: 'Receipt', keywords: ['blind person', 'BPA', 'sight impaired', 'disability allowance'], priority: 2 , metaTitle: 'Blind Person\'s Allowance Calculator UK 2026/27' },
   { slug: 'property-cgt-calculator', title: 'Capital Gains Tax on Property Calculator', description: 'Calculate CGT on residential property sales with PPR relief, costs and improvements deductions.', category: 'tax', icon: 'Receipt', keywords: ['property CGT', 'house sale tax', 'PPR relief', 'residential CGT'], priority: 1 , metaTitle: 'Property CGT Calculator UK 2026/27 (24% Higher Rate)' },
   // EDUCATION
-  { slug: 'weighted-grade-calculator', title: 'Weighted Average Grade Calculator', description: 'Calculate weighted average from assessment components with different weightings. See UK degree classification.', category: 'education', icon: 'GraduationCap', keywords: ['weighted average', 'weighted grade', 'module grades', 'assessment weighting'], priority: 2 , metaTitle: 'Weighted Grade Calculator UK' },
+  { slug: 'weighted-grade-calculator', title: 'Weighted Grade Calculator: Average and Mark Needed', description: 'Weighted average from coursework, exams or module credits, plus the mark you need on what is left for a First, 2:1, 2:2 or a target of your own.', category: 'education', icon: 'GraduationCap', keywords: ['weighted grade', 'weighted average', 'what mark do I need', 'final exam mark', 'module grades', 'assessment weighting'], related: ['degree-classification-calculator', 'exam-score-calculator', 'a-level-grade-calculator', 'ucas-points-calculator'], priority: 2 , metaTitle: 'Weighted Grade Calculator UK: What Mark Do I Need?' },
   // IMMIGRATION
   { slug: 'cost-of-living-comparison-calculator', title: 'UK Cost of Living Comparison', description: 'Compare cost of living between UK cities. See rent, food, transport differences and equivalent salary.', category: 'tools', icon: 'Globe', keywords: ['cost of living', 'city comparison', 'relocation', 'UK cities'], priority: 2 , metaTitle: 'UK Cost of Living Comparison Calculator 2026' },
   // PENSION
@@ -1909,7 +1910,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // AUTO
   { slug: 'congestion-charge-calculator', title: 'London Congestion Charge Calculator', description: 'Work out your annual London Congestion Charge at £18 a day, with the 25% electric-car Auto Pay discount, the 90% residents\' rate and Blue Badge exemption.', category: 'auto', icon: 'Car', keywords: ['congestion charge', 'London driving', 'C-charge', 'central London'], priority: 2 , metaTitle: 'London Congestion Charge Calculator 2026 (£18/day)' },
   // EDUCATION
-  { slug: 'a-level-grade-calculator', title: 'A-Level Grade Calculator', description: 'Turn your A-level grades into a grade profile such as ABB, see the points total and which typical university offers it meets.', category: 'education', icon: 'GraduationCap', keywords: ['A-Level', 'A-Level grades', 'grade profile', 'university offers'], priority: 1 , metaTitle: 'A-Level Grade Calculator 2026: Grade Profile & Offers' },
+  { slug: 'a-level-grade-calculator', title: 'A-Level Grade Calculator', description: 'Turn your A-level grades into a grade profile such as ABB, see the points total and which typical university offers it meets.', category: 'education', icon: 'GraduationCap', keywords: ['A-Level', 'A-Level grades', 'grade profile', 'university offers'], related: ['ucas-points-calculator', 'gcse-grade-calculator', 'weighted-grade-calculator', 'degree-classification-calculator'], priority: 1 , metaTitle: 'A-Level Grade Calculator 2026: Grade Profile & Offers' },
   // LOANS
   // TAX (trending)
   { slug: 'crypto-carf-calculator', title: 'Crypto Tax CARF Calculator', description: 'Track crypto disposals, calculate CGT and understand CARF automatic reporting from 2026.', category: 'tax', icon: 'Receipt', keywords: ['crypto CARF', 'crypto reporting', 'crypto CGT', 'bitcoin tax'], priority: 2, isTrending: true , metaTitle: 'Crypto CARF Calculator UK 2026 — OECD Reporting' },
