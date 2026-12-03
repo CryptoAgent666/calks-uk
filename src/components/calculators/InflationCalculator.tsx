@@ -1,10 +1,9 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
-import { LATEST_INDEX_MONTH, firstIndexYear, indexForYear, type InflationSeries } from '@/data/uk-inflation-index'
+import { LATEST_INDEX_MONTH, SERIES_LABEL, firstIndexYear, indexForYear, type InflationSeries } from '@/data/uk-inflation-index'
 
 type Mode = 'history' | 'projection'
 
-const SERIES_LABEL: Record<InflationSeries, string> = { cpi: 'CPI', rpi: 'RPI' }
 const LAST_DATA_YEAR = LATEST_INDEX_MONTH.year
 const LAST_PROJECTION_YEAR = 2100
 const MAX_ASSUMED_RATE = 20
@@ -48,12 +47,17 @@ function isCoveredYear(series: InflationSeries, year: number) {
   return Number.isInteger(year) && indexForYear(series, year) !== null
 }
 
+// The current year has no annual average yet, so it is the latest published month
+function yearLabel(year: number) {
+  return year === LAST_DATA_YEAR ? LATEST_INDEX_MONTH.label : String(year)
+}
+
 export default function InflationCalculator() {
   const [mode, setMode] = useState<Mode>('history')
   const [amount, setAmount] = useState('100')
   const [series, setSeries] = useState<InflationSeries>('cpi')
   const [yearFrom, setYearFrom] = useState('2000')
-  const [yearTo, setYearTo] = useState('2025')
+  const [yearTo, setYearTo] = useState(String(LAST_DATA_YEAR))
   const [targetYear, setTargetYear] = useState('2036')
   const [rate, setRate] = useState('2') // the Bank of England's CPI target, as a neutral starting assumption
 
@@ -96,6 +100,7 @@ export default function InflationCalculator() {
               <label className="block text-sm font-medium mb-2">Price Index</label>
               <select value={series} onChange={(e) => setSeries(e.target.value as InflationSeries)} className={inputClass} aria-label="Price Index">
                 <option value="cpi">CPI</option>
+                <option value="cpih">CPIH</option>
                 <option value="rpi">RPI</option>
               </select>
             </div>
@@ -134,16 +139,16 @@ export default function InflationCalculator() {
       {mode === 'history' && a > 0 && history && yf !== yt && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">{formatCurrency(a)} in {yf} is equivalent to</p>
+            <p className="text-sm text-muted-foreground">{formatCurrency(a)} in {yearLabel(yf)} is equivalent to</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(history.adjusted)}</p>
-            <p className="text-sm text-muted-foreground mt-1">in {yt} ({SERIES_LABEL[series]}, ONS annual average index)</p>
+            <p className="text-sm text-muted-foreground mt-1">in {yearLabel(yt)} ({SERIES_LABEL[series]}, ONS index)</p>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Buying Power of £1 from {yf}</p><p className={`text-lg font-bold ${history.buyingPowerChange < 0 ? 'text-destructive' : ''}`}>{buyingPowerWording(history.buyingPowerChange)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Price Change, {yf} to {yt}</p><p className="text-lg font-bold">{history.priceChange > 0 ? '+' : ''}{history.priceChange.toFixed(1)}%</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Price Multiplier</p><p className="text-lg font-bold">{history.factor.toFixed(2)}x</p></div>
           </div>
-          {usesLatestMonth && <p className="text-xs text-muted-foreground">{LAST_DATA_YEAR} has no annual average yet, so it uses {LATEST_INDEX_MONTH.label}, the latest month published.</p>}
+          <p className="text-xs text-muted-foreground">Uses ONS annual average index values{usesLatestMonth ? `; ${LAST_DATA_YEAR} has no annual average yet, so it uses ${LATEST_INDEX_MONTH.label}, the latest month published` : ''}.{series === 'rpi' ? ' RPI is no longer an accredited official statistic, though it is still used in contracts, index-linked gilts and student loan interest.' : ''}</p>
         </div>
       )}
 

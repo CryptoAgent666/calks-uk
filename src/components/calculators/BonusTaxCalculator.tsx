@@ -1,165 +1,155 @@
-import { useState, useMemo } from 'react'
+import { useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
+import ShareRow, { useUrlParam } from '@/components/ShareRow'
+import { bonusTax } from '@/data/bonus-tax'
+import { NI_PERIODS, STUDENT_LOANS, TAPER_START, TAPER_END, type PayFrequency, type StudentLoanPlan, type TaxRegion } from '@/data/uk-paye'
 
-const PA = 12_570
-const BASIC = 50_270
-const HIGHER = 125_140
+const inputClass =
+  'w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const selectClass =
+  'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
-// Scottish income tax 2026/27 (gov.uk/scottish-income-tax), same bands as ScottishIncomeTaxCalculator:
-// widths of TAXABLE income after the Personal Allowance, so starter to £3,967, basic to £16,956,
-// intermediate to £31,092, higher to £62,430, advanced to £125,140, top above. With the full
-// allowance these match £16,537 / £29,526 / £43,662 / £75,000 of gross pay; above £100,000 every
-// threshold moves down as the allowance tapers.
-type TaxRegion = 'ruk' | 'scotland'
-const SCOTTISH_BANDS = [
-  { rate: 0.19, width: 3_967 },
-  { rate: 0.20, width: 12_989 },
-  { rate: 0.21, width: 14_136 },
-  { rate: 0.42, width: 31_338 },
-  { rate: 0.45, width: 62_710 },
-  { rate: 0.48, width: Infinity },
-]
-
-// Employee Class 1 NI thresholds 2026/27 per earnings period (gov.uk rates and thresholds for employers)
-type PayFrequency = 'monthly' | 'weekly'
-const NI_PERIODS: Record<PayFrequency, { periods: number; pt: number; uel: number }> = {
-  monthly: { periods: 12, pt: 1_048, uel: 4_189 },
-  weekly: { periods: 52, pt: 242, uel: 967 },
+function MoneyInput({ id, label, value, onChange, placeholder, hint }: { id: string; label: string; value: string; onChange: (v: string) => void; placeholder: string; hint?: string }) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium mb-2">{label}</label>
+      <div className="relative">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
+        <input id={id} type="text" inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className={inputClass} />
+      </div>
+      {hint && <p className="text-xs text-muted-foreground mt-1">{hint}</p>}
+    </div>
+  )
 }
 
-// Income tax: annual (cumulative PAYE) basis, so the figure is where PAYE ends up by 5 April.
-// Employee NI: worked out per pay period for employees (non-cumulative), so a bonus paid in one
-// period loses more NI than an annual calculation suggests. Directors use an annual earnings period.
-function calculate(salary: number, bonus: number, frequency: PayFrequency = 'monthly', isDirector = false, region: TaxRegion = 'ruk') {
-  const { periods, pt, uel } = NI_PERIODS[frequency]
-  const periodPay = salary / periods
-
-  const taxOnBonus = calcTax(salary + bonus, region) - calcTax(salary, region)
-  const niOnBonus = isDirector
-    ? calcNI(salary + bonus, PA, BASIC) - calcNI(salary, PA, BASIC)
-    : calcNI(periodPay + bonus, pt, uel) - calcNI(periodPay, pt, uel)
-
-  const totalDeductions = taxOnBonus + niOnBonus
-  const netBonus = bonus - totalDeductions
-
-  // Normal pay period vs the period the bonus is paid in
-  const normalTax = calcTax(salary, region) / periods
-  const normalNI = isDirector ? calcNI(salary, PA, BASIC) / periods : calcNI(periodPay, pt, uel)
-  const normalNet = periodPay - normalTax - normalNI
-  const bonusPeriodGross = periodPay + bonus
-  const bonusPeriodNet = normalNet + netBonus
-
-  return {
-    bonus, taxOnBonus, niOnBonus, totalDeductions, netBonus,
-    effectiveRate: bonus > 0 ? (totalDeductions / bonus) * 100 : 0,
-    periodPay, normalNet, bonusPeriodGross, bonusPeriodNet,
-  }
-}
-
-function calcTax(income: number, region: TaxRegion = 'ruk') {
-  let pa = PA
-  if (income > 100_000) pa = Math.max(0, PA - Math.floor((income - 100_000) / 2))
-  if (region === 'scotland') {
-    let remaining = Math.max(0, income - pa)
-    let scottishTax = 0
-    for (const band of SCOTTISH_BANDS) {
-      const slice = Math.min(remaining, band.width)
-      scottishTax += slice * band.rate
-      remaining -= slice
-    }
-    return scottishTax
-  }
-  let tax = 0
-  if (income > pa) {
-    if (income <= BASIC) tax = (income - pa) * 0.20
-    else if (income <= HIGHER) tax = 37_700 * 0.20 + (income - pa - 37_700) * 0.40
-    else tax = 37_700 * 0.20 + (HIGHER - 37_700) * 0.40 + (income - HIGHER) * 0.45
-  }
-  return tax
-}
-
-// Employee Class 1 NI: 8% between the primary threshold and UEL, 2% above
-function calcNI(pay: number, pt: number, uel: number) {
-  if (pay <= pt) return 0
-  if (pay <= uel) return (pay - pt) * 0.08
-  return (uel - pt) * 0.08 + (pay - uel) * 0.02
-}
+const num = (v: string) => parseFloat(v.replace(/[,£\s]/g, '')) || 0
+const pick = <T extends string>(v: string, allowed: readonly T[], fallback: T): T => (allowed.includes(v as T) ? (v as T) : fallback)
 
 export default function BonusTaxCalculator() {
-  const [salary, setSalary] = useState('35000')
-  const [bonus, setBonus] = useState('5000')
-  const [frequency, setFrequency] = useState<PayFrequency>('monthly')
-  const [isDirector, setIsDirector] = useState(false)
-  const [region, setRegion] = useState<TaxRegion>('ruk')
+  const [salary, setSalary] = useUrlParam('salary', '40000')
+  const [bonus, setBonus] = useUrlParam('bonus', '5000')
+  const [sacrifice, setSacrifice] = useUrlParam('pension', '')
+  const [freqRaw, setFrequency] = useUrlParam('freq', 'monthly')
+  const [regionRaw, setRegion] = useUrlParam('region', 'ruk')
+  const [planRaw, setPlan] = useUrlParam('loan', 'none')
+  const [pg, setPg] = useUrlParam('pg', '0')
+  const [dir, setDir] = useUrlParam('director', '0')
 
-  const s = parseFloat(salary.replace(/,/g, '')) || 0
-  const b = parseFloat(bonus.replace(/,/g, '')) || 0
-  const result = useMemo(() => calculate(s, b, frequency, isDirector, region), [s, b, frequency, isDirector, region])
+  const frequency = pick<PayFrequency>(freqRaw, ['monthly', 'weekly'], 'monthly')
+  const region = pick<TaxRegion>(regionRaw, ['ruk', 'scotland'], 'ruk')
+  const plan = pick<StudentLoanPlan>(planRaw, Object.keys(STUDENT_LOANS) as StudentLoanPlan[], 'none')
+  const postgrad = pg === '1'
+  const director = dir === '1'
+
+  const s = num(salary)
+  const b = num(bonus)
+  const sac = num(sacrifice)
+  const r = useMemo(
+    () => bonusTax({ salary: s, bonus: b, sacrifice: sac, frequency, director, region, plan, postgrad }),
+    [s, b, sac, frequency, director, region, plan, postgrad],
+  )
   const periodLabel = frequency === 'monthly' ? 'month' : 'week'
+  const ni = NI_PERIODS[frequency]
+  const hasLoan = plan !== 'none' || postgrad
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <MoneyInput id="bonus-salary" label="Annual salary (before the bonus)" value={salary} onChange={setSalary} placeholder="40,000" hint="Taxable pay, after any pension you already sacrifice" />
+        <MoneyInput id="bonus-amount" label="Bonus (gross)" value={bonus} onChange={setBonus} placeholder="5,000" />
         <div>
-          <label className="block text-sm font-medium mb-2">Annual Salary (before bonus)</label>
-          <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} placeholder="35,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Salary (before bonus)" /></div>
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-2">Bonus Amount</label>
-          <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input type="text" inputMode="numeric" value={bonus} onChange={(e) => setBonus(e.target.value)} placeholder="5,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Bonus Amount" /></div>
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-2">Pay Frequency</label>
-          <select value={frequency} onChange={(e) => setFrequency(e.target.value as PayFrequency)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Pay Frequency">
+          <label htmlFor="bonus-freq" className="block text-sm font-medium mb-2">Pay frequency</label>
+          <select id="bonus-freq" value={frequency} onChange={(e) => setFrequency(e.target.value)} className={selectClass}>
             <option value="monthly">Monthly</option>
             <option value="weekly">Weekly</option>
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">Income Tax Rates</label>
-          <select value={region} onChange={(e) => setRegion(e.target.value as TaxRegion)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Income Tax Rates">
+          <label htmlFor="bonus-region" className="block text-sm font-medium mb-2">Income tax rates</label>
+          <select id="bonus-region" value={region} onChange={(e) => setRegion(e.target.value)} className={selectClass}>
             <option value="ruk">England, Wales or Northern Ireland</option>
             <option value="scotland">Scotland</option>
           </select>
         </div>
-        <div className="flex items-end sm:col-span-2">
-          <label className="flex items-center gap-3 cursor-pointer pb-3"><input type="checkbox" checked={isDirector} onChange={(e) => setIsDirector(e.target.checked)} className="h-5 w-5 rounded border-border" aria-label="Company director" /><span className="text-sm">Company director (NI on an annual earnings period)</span></label>
+        <div>
+          <label htmlFor="bonus-loan" className="block text-sm font-medium mb-2">Student loan</label>
+          <select id="bonus-loan" value={plan} onChange={(e) => setPlan(e.target.value)} className={selectClass}>
+            {(Object.keys(STUDENT_LOANS) as StudentLoanPlan[]).map((k) => (
+              <option key={k} value={k}>{STUDENT_LOANS[k].label}</option>
+            ))}
+          </select>
         </div>
+        <MoneyInput id="bonus-sacrifice" label="Part of the bonus into your pension (optional)" value={sacrifice} onChange={setSacrifice} placeholder="0" hint="Bonus sacrifice, agreed before the bonus is paid" />
+        <label htmlFor="bonus-pg" className="flex items-center gap-3 cursor-pointer">
+          <input id="bonus-pg" type="checkbox" checked={postgrad} onChange={(e) => setPg(e.target.checked ? '1' : '0')} className="h-5 w-5 rounded border-border" />
+          <span className="text-sm">I also repay a Postgraduate Loan</span>
+        </label>
+        <label htmlFor="bonus-director" className="flex items-center gap-3 cursor-pointer">
+          <input id="bonus-director" type="checkbox" checked={director} onChange={(e) => setDir(e.target.checked ? '1' : '0')} className="h-5 w-5 rounded border-border" />
+          <span className="text-sm">Company director (NI on an annual earnings period)</span>
+        </label>
       </div>
 
       {b > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Bonus After Tax</p>
-            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.netBonus)}</p>
-            <p className="text-sm text-muted-foreground mt-1">of {formatCurrency(result.bonus)} bonus</p>
+            <p className="text-sm text-muted-foreground">Bonus you take home</p>
+            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.netBonus)}</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              from a {formatCurrency(r.cashBonus)} cash bonus{r.sacrifice > 0 && <>, plus {formatCurrency(r.sacrifice)} paid into your pension</>}
+            </p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Gross Bonus</p><p className="text-lg font-bold">{formatCurrency(result.bonus)}</p></div>
-            <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Income Tax</p><p className="text-lg font-bold text-destructive">-{formatCurrency(result.taxOnBonus)}</p></div>
-            <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">National Insurance</p><p className="text-lg font-bold text-destructive">-{formatCurrency(result.niOnBonus)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Effective Rate</p><p className="text-lg font-bold">{formatPercent(result.effectiveRate)}</p></div>
+          <div className={`grid grid-cols-2 ${hasLoan ? 'sm:grid-cols-4' : 'sm:grid-cols-3'} gap-3`}>
+            <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Income tax</p><p className="text-lg font-bold text-destructive">-{formatCurrency(r.taxOnBonus)}</p></div>
+            <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">National Insurance</p><p className="text-lg font-bold text-destructive">-{formatCurrency(r.niOnBonus)}</p></div>
+            {hasLoan && <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Student loan</p><p className="text-lg font-bold text-destructive">-{formatCurrency(r.slOnBonus)}</p></div>}
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Lost to deductions</p><p className="text-lg font-bold">{formatPercent(r.effectiveRate * 100)}</p></div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center">
               <p className="text-xs text-muted-foreground">Normal {periodLabel}</p>
-              <p className="text-lg font-bold">{formatCurrency(result.normalNet)}</p>
-              <p className="text-xs text-muted-foreground">take-home from {formatCurrency(result.periodPay)} gross</p>
+              <p className="text-lg font-bold">{formatCurrency(r.normalNet)}</p>
+              <p className="text-xs text-muted-foreground">take-home from {formatCurrency(r.periodPay)} gross</p>
             </div>
             <div className="rounded-xl bg-muted/50 p-4 text-center">
               <p className="text-xs text-muted-foreground">Bonus {periodLabel}</p>
-              <p className="text-lg font-bold">{formatCurrency(result.bonusPeriodNet)}</p>
-              <p className="text-xs text-muted-foreground">take-home from {formatCurrency(result.bonusPeriodGross)} gross</p>
+              <p className="text-lg font-bold">{formatCurrency(r.bonusPeriodNet)}</p>
+              <p className="text-xs text-muted-foreground">take-home from {formatCurrency(r.bonusPeriodGross)} gross</p>
             </div>
           </div>
+
+          {r.inTaperBand && (
+            <div className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm space-y-2">
+              <p>
+                <span className="font-semibold">The 60% band.</span> Salary plus bonus comes to {formatCurrency(r.income)}. Between {formatCurrency(TAPER_START)} and {formatCurrency(TAPER_END)} you lose £1 of Personal Allowance for every £2, so your allowance falls to {formatCurrency(r.allowance)}
+                {region === 'scotland' ? ' and that slice is taxed at 67.5%.' : ' and that slice is taxed at 60%.'}
+              </p>
+              {r.sacrificeToRestore > 0 && (
+                <p>Putting {r.sacrifice > 0 ? 'another ' : ''}{formatCurrency(r.sacrificeToRestore)} of the bonus into your pension would bring your income back to {formatCurrency(TAPER_START)} and restore the full allowance.</p>
+              )}
+              {r.taperLater > 0.5 && (
+                <p>
+                  Payroll usually takes about {formatCurrency(r.payeTaxOnBonus)} of tax in the bonus {periodLabel}, because your tax code still gives the full allowance. The other {formatCurrency(r.taperLater)} is the allowance the bonus takes away; HMRC collects it later through a new tax code, a P800 or Self Assessment.
+                </p>
+              )}
+            </div>
+          )}
+
+          {r.sacrifice > 0 && (
+            <p className="rounded-xl border border-border p-4 text-sm">
+              Sacrificing {formatCurrency(r.sacrifice)} of the bonus costs you {formatCurrency(r.sacrificeCost)} of take-home pay: you would have kept {formatCurrency(r.netNoSacrifice)} of the full bonus as cash. Your employer may add the employer NI it saves.
+            </p>
+          )}
+
           <p className="text-xs text-muted-foreground">
-            {isDirector
-              ? 'Directors pay NI on an annual earnings period, so NI on the bonus is worked out on annual pay. '
-              : `NI is worked out on each ${periodLabel}'s pay on its own (2026/27: 8% between ${frequency === 'monthly' ? '£1,048 and £4,189 a month' : '£242 and £967 a week'}, 2% above), so a bonus paid in one ${periodLabel} loses more NI than an annual calculation suggests. `}
-            Income tax is shown on the annual basis that cumulative PAYE reaches by 5 April. The bonus payslip can show more tax, which comes back through lower tax in later pay periods. Pension and student loan deductions are not included.
+            Income tax is the annual figure that cumulative PAYE reaches by 5 April (2026/27 bands), so the bonus payslip can differ and evens out in later pay.{' '}
+            {director
+              ? 'Directors pay NI on an annual earnings period, so NI on the bonus is worked out on the whole year. '
+              : `NI is worked out on each ${periodLabel} on its own (8% between ${formatCurrency(ni.pt)} and ${formatCurrency(ni.uel)} a ${periodLabel}, 2% above), so it does not even out. `}
+            {hasLoan && 'Student loan deductions also work on the pay period: 9% (6% for a Postgraduate Loan) of pay above the period threshold, pence dropped. '}
+            Pension contributions taken from pay are not included unless you enter a bonus sacrifice.
           </p>
+          <ShareRow params={{ salary, bonus, pension: sacrifice, freq: frequency, region, loan: plan, pg, director: dir }} />
         </div>
       )}
     </div>

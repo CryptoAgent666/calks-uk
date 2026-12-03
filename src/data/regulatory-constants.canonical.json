@@ -1476,7 +1476,9 @@
       "fixed": true,
       "fixed_date": "2026-06-16",
       "official_value": 29200,
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-03",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "confidence": "high"
     },
     {
       "key": "blind_persons_allowance",
@@ -4371,21 +4373,22 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "",
       "note": "CompanyCarTaxCalculator getBikRate(): 4% diesel supplement for non-RDE2 compliant diesel cars",
-      "official_value": "4%",
+      "official_value": "4",
       "confidence": "high",
       "freshness_note": "gov.uk confirms diesel supplement of 4% (since 6 Apr 2018) for cars not certified to RDE2; still 4% for 2026-27, capped at 37%.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "company_car_bik_electric_trajectory",
-      "value": "2% to 2024/25, 3% in 2025/26, 4% in 2026/27, 5% in 2027/28, then 7%/9%",
+      "value": "4% in 2026/27, 5% in 2027/28, 7% in 2028/29, 9% in 2029/30, 10% in 2030/31 (announced)",
       "unit": "%",
       "law": "HMRC company car BiK",
       "theme": "other",
@@ -4393,17 +4396,19 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts",
+        "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
       "status": "current",
       "change_frequency": "",
       "note": "CompanyCarTaxCalculator code comment: scheduled EV BiK percentage trajectory by tax year",
-      "official_value": "2% (2024/25), 3% (2025/26), 4% (2026/27), 5% (2027/28), 7% (2028/29), 9% (2029/30)",
+      "official_value": "4% (2026/27), 5% (2027/28), 7% (2028/29), 9% (2029/30), 10% (2030/31, announced at Budget 2026)",
       "confidence": "high",
       "freshness_note": "Appendix 2 shows zero-emission cars at 4% for 2026-27; gov.uk 2028-2030 publication confirms 5%/7%/9% trajectory, matching stored values.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "company_car_bik_ev",
@@ -4415,17 +4420,18 @@
         "computed"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/company-car-tax.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "",
       "note": "company-car-tax/benefits-in-kind/ev-salary-sacrifice: EV BiK 4% 2026/27 (3% 2025/26, rising 5%/7%/9% to 2029/30); ICE up to 37%",
-      "official_value": "4%",
+      "official_value": "4",
       "confidence": "high",
       "freshness_note": "gov.uk Appendix 2 lists zero CO2 emission cars at 4% appropriate percentage for tax year 2026-27 (NEDC and WLTP).",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "company_car_bik_phev_under50_base",
@@ -4437,17 +4443,18 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "",
       "note": "CompanyCarTaxCalculator getBikRate(): plug-in hybrid <=50g base BiK percentage (4% + CO2-based increment) for 2026/27",
-      "official_value": "4%",
+      "official_value": "4",
       "confidence": "high",
       "freshness_note": "gov.uk Appendix 2: 1-50 g/km cars with >=130-mile electric range = 4% base for 2026-27, rising by CO2/range band (7/10/14/16%).",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "company_car_bik_rate_51_to_54",
@@ -4459,14 +4466,19 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "",
       "note": "CompanyCarTaxCalculator getBikRate(): BiK percentage for CO2 51-54 g/km, 2026/27",
       "fixed": true,
-      "fixed_date": "2026-06-16"
+      "fixed_date": "2026-06-16",
+      "official_value": "17",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "confidence": "high"
     },
     {
       "key": "company_car_bik_rate_55_base",
@@ -4478,14 +4490,19 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "",
       "note": "CompanyCarTaxCalculator getBikRate(): BiK percentage base at 55 g/km (+1% per 5g above), 2026/27",
       "fixed": true,
-      "fixed_date": "2026-06-16"
+      "fixed_date": "2026-06-16",
+      "official_value": "18",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "confidence": "high"
     },
     {
       "key": "company_car_bik_rate_electric",
@@ -4497,12 +4514,17 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "",
-      "note": "CompanyCarTaxCalculator getBikRate(): pure-EV Benefit-in-Kind appropriate percentage for 2026/27"
+      "note": "CompanyCarTaxCalculator getBikRate(): pure-EV Benefit-in-Kind appropriate percentage for 2026/27",
+      "official_value": "4",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "confidence": "high"
     },
     {
       "key": "company_car_bik_rate_max",
@@ -4514,12 +4536,17 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "",
-      "note": "CompanyCarTaxCalculator getBikRate(): maximum BiK appropriate percentage cap"
+      "note": "CompanyCarTaxCalculator getBikRate(): maximum BiK appropriate percentage cap",
+      "official_value": "37",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "confidence": "high"
     },
     {
       "key": "company_car_bik_rate_under50_petrol",
@@ -4555,14 +4582,15 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "annual",
       "confidence": "high",
-      "verified_date": "2026-08-29",
-      "verify_method": "phase4 apply session: verified against primary source, applied to code, reconciled",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
       "note": "1-50 g/km, electric range 130 miles or more.",
       "official_value": "4",
       "freshness_note": "Verified 2026-08-29 against the official source and inventoried during the phase4 apply session."
@@ -4577,14 +4605,15 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "annual",
       "confidence": "high",
-      "verified_date": "2026-08-29",
-      "verify_method": "phase4 apply session: verified against primary source, applied to code, reconciled",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
       "note": "1-50 g/km, electric range 70 to 129 miles.",
       "official_value": "7",
       "freshness_note": "Verified 2026-08-29 against the official source and inventoried during the phase4 apply session."
@@ -4599,14 +4628,15 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "annual",
       "confidence": "high",
-      "verified_date": "2026-08-29",
-      "verify_method": "phase4 apply session: verified against primary source, applied to code, reconciled",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
       "note": "1-50 g/km, electric range 40 to 69 miles.",
       "official_value": "10",
       "freshness_note": "Verified 2026-08-29 against the official source and inventoried during the phase4 apply session."
@@ -4621,14 +4651,15 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "annual",
       "confidence": "high",
-      "verified_date": "2026-08-29",
-      "verify_method": "phase4 apply session: verified against primary source, applied to code, reconciled",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
       "note": "1-50 g/km, electric range 30 to 39 miles.",
       "official_value": "14",
       "freshness_note": "Verified 2026-08-29 against the official source and inventoried during the phase4 apply session."
@@ -4643,14 +4674,15 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "annual",
       "confidence": "high",
-      "verified_date": "2026-08-29",
-      "verify_method": "phase4 apply session: verified against primary source, applied to code, reconciled",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
       "note": "1-50 g/km, electric range under 30 miles.",
       "official_value": "16",
       "freshness_note": "Verified 2026-08-29 against the official source and inventoried during the phase4 apply session."
@@ -4665,14 +4697,15 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/company-car-tax.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
       "change_frequency": "annual",
       "confidence": "high",
-      "verified_date": "2026-08-29",
-      "verify_method": "phase4 apply session: verified against primary source, applied to code, reconciled",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
       "note": "70-79 g/km both sit at 21%: the table pauses here before resuming at 22% from 80 g/km. Missing this plateau overstated every car from 75 g/km up by 1pp.",
       "official_value": "21",
       "freshness_note": "Verified 2026-08-29 against the official source and inventoried during the phase4 apply session."
@@ -4791,7 +4824,9 @@
         "computed"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/company-car-tax.ts",
+        "src/data/employment-examples.ts"
       ],
       "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim25580",
       "status": "current",
@@ -4800,7 +4835,9 @@
       "fixed": true,
       "fixed_date": "2026-06-16",
       "official_value": 29200,
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-03",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "confidence": "high"
     },
     {
       "key": "compulsory_maternity_leave_weeks",
@@ -8071,17 +8108,18 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/calculator-content.ts"
       ],
-      "source_url": "https://handbook.fca.org.uk/handbook/CONC/3/5.html",
+      "source_url": "https://handbook.fca.org.uk/glossary/G3354",
       "status": "current",
       "change_frequency": "",
-      "note": "Lenders must offer advertised representative APR to >=51% of accepted applicants (personal-loan, apr)",
+      "note": "Representative APR: the rate at or below which the firm reasonably expects at least 51% of agreements from the promotion to be provided (FCA glossary). CONC 3.5.5R lists the representative example contents (https://handbook.fca.org.uk/handbook/CONC/3/5.html).",
       "official_value": "51",
       "confidence": "high",
       "freshness_note": "CONC 3.5: representative APR is the rate at or below which the firm reasonably expects credit to be provided under at least 51% of agreements from the promotion.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source"
     },
     {
       "key": "first_homes_income_cap",
@@ -8942,17 +8980,19 @@
         "prose"
       ],
       "used_by": [
+        "src/data/gcse-grade-scales.ts",
+        "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/publications/gcse-9-to-1-grade-scale-explained/gcse-9-to-1-grade-scale-explained",
+      "source_url": "https://educationhub.blog.gov.uk/2017/03/education-in-the-media-29-march-2017/",
       "status": "current",
       "change_frequency": "",
       "note": "Grade 5 = strong pass; grade 4 = standard pass for English/Maths (gcse-grade-calculator)",
-      "official_value": "5",
+      "official_value": 5,
       "confidence": "high",
       "freshness_note": "DfE: grade 5 = strong pass, grade 4 = standard pass on the 9-1 scale; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "gift_aid_basic_rate_gross_up",
@@ -9578,10 +9618,14 @@
       "used_by": [
         "src/components/calculators/ZeroHoursCalculator.tsx"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement",
       "status": "current",
       "change_frequency": "",
-      "note": "ZeroHoursCalculator: holidayPay = annualPay * 0.1207; 12.07% statutory holiday accrual (5.6/46.4 weeks), computed and shown in prose"
+      "note": "ZeroHoursCalculator: holidayPay = annualPay * 0.1207; 12.07% statutory holiday accrual (5.6/46.4 weeks), computed and shown in prose",
+      "official_value": "12.07",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "confidence": "high"
     },
     {
       "key": "holiday_entitlement_statutory_weeks",
@@ -9602,8 +9646,8 @@
       "official_value": "5.6 weeks (28 days cap)",
       "confidence": "high",
       "freshness_note": "gov.uk: 5.6 weeks' paid holiday a year = 28 days for a 5-day week, capped at 28 days; Working Time Regs 1998, unchanged.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "holiday_entitlement_weeks",
@@ -9637,12 +9681,20 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/HolidayEntitlementCalculator.tsx"
+        "src/components/calculators/HolidayEntitlementCalculator.tsx",
+        "src/data/holiday-entitlement.ts",
+        "src/data/employment-examples.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement",
       "status": "current",
       "change_frequency": "",
-      "note": "Holiday Entitlement calculator: irregular/zero-hours workers accrue holiday at 12.07% of hours worked (0.1207)"
+      "note": "Holiday Entitlement calculator: irregular/zero-hours workers accrue holiday at 12.07% of hours worked (0.1207)",
+      "official_value": "12.07",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "confidence": "high"
     },
     {
       "key": "holiday_statutory_max_days",
@@ -9654,7 +9706,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/HolidayEntitlementCalculator.tsx"
+        "src/components/calculators/HolidayEntitlementCalculator.tsx",
+        "src/data/holiday-entitlement.ts"
       ],
       "source_url": "https://www.gov.uk/holiday-entitlement-rights",
       "status": "current",
@@ -9662,7 +9715,9 @@
       "note": "Holiday Entitlement calculator: MAX_STATUTORY_DAYS = 28 days statutory cap on paid holiday (also in prose 'max 28 days')",
       "official_value": "28",
       "confidence": "high",
-      "freshness_note": "Statutory paid holiday capped at 28 days (5.6 weeks) for a 5-day week. Working Time Regulations 1998; unchanged."
+      "freshness_note": "Statutory paid holiday capped at 28 days (5.6 weeks) for a 5-day week. Working Time Regulations 1998; unchanged.",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "holiday_statutory_weeks",
@@ -9674,7 +9729,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/HolidayEntitlementCalculator.tsx"
+        "src/components/calculators/HolidayEntitlementCalculator.tsx",
+        "src/data/holiday-entitlement.ts"
       ],
       "source_url": "https://www.gov.uk/holiday-entitlement-rights",
       "status": "current",
@@ -9682,7 +9738,9 @@
       "note": "Holiday Entitlement calculator: STATUTORY_WEEKS = 5.6 weeks' paid statutory holiday per year (also in prose)",
       "official_value": "5.6",
       "confidence": "high",
-      "freshness_note": "Statutory minimum annual leave = 5.6 weeks. Unchanged."
+      "freshness_note": "Statutory minimum annual leave = 5.6 weeks. Unchanged.",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "home_office_simplified_weekly",
@@ -9873,17 +9931,22 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/business-relief-inheritance-tax",
       "status": "current",
       "change_frequency": "",
-      "note": "inheritance-tax/farm-operating: from Apr 2026 first £2.5m combined BPR/APR at 100%, above £2.5m reduces to 50% (effective 20% IHT)",
+      "note": "inheritance-tax/farm-operating/farm-inheritance-tax: from 6 Apr 2026 first £2.5m of combined BPR/APR property at 100% (the 100% relief allowance, IHTA s.124D inserted by FA 2026 Sch 12), excess at 50% (effective 20% IHT)",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "freshness_note": " 2026-09-26: farm-operating-cost prose/FAQ still computed extra tax from the old £1m cap (£200k-£1.8M); fixed to £0-£1.5M (£1M with a transferred spouse allowance).",
-      "verified_date": "2026-09-26",
-      "verify_method": "calkcheck-2026-09-26-r2"
+      "freshness_note": " 2026-09-26: farm-operating-cost prose/FAQ still computed extra tax from the old £1m cap; fixed. 2026-12-03 farm pack: the £10M farm example now computed from src/data/farm-iht.ts (no other estate, after the £325k NRB): £1,370,000 single, £740,000 with a late spouse's allowance and NRB transferred in full (was \"about £1.5M / £1M\", which ignored the NRB and the transferred NRB).",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source",
+      "official_value": "2500000",
+      "confidence": "high"
     },
     {
       "key": "iht_bpr_apr_100pct_cap_from_april",
@@ -9895,7 +9958,8 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/farm-iht.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/changes-to-agricultural-property-relief-and-business-property-relief/agricultural-property-relief-and-business-property-relief-changes",
       "status": "current",
@@ -9903,11 +9967,11 @@
       "note": "From April 2026 first GBP2.5m combined BPR/APR retains 100%, above reduces to 50% (inheritance-tax-calculator)",
       "official_value": "2500000",
       "confidence": "high",
-      "freshness_note": "BPR/APR reform: from 6 April 2026 the allowance for the 100% rate of relief is £2.5m (50% relief above). Originally announced as £1m, but on 23 Dec 2025 the government increased it to £2,500,000 befor 2026-09-26: farm-operating-cost prose/FAQ still computed extra tax from the old £1m cap (£200k-£1.8M); fixed to £0-£1.5M (£1M with a transferred spouse allowance).",
+      "freshness_note": "BPR/APR reform: from 6 April 2026 the allowance for the 100% rate of relief is £2.5m (50% relief above). Originally announced as £1m, but on 23 Dec 2025 the government increased it to £2,500,000 befor 2026-12-03: re-checked at the policy paper and FA 2026 Sch 12 for the farm pack; the farm-operating-cost £10M example is now computed (£1,370,000 / £740,000).",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-09-26",
-      "verify_method": "calkcheck-2026-09-26-r2"
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_charity_reduced_rate",
@@ -9919,7 +9983,8 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/inheritance-tax-reduced-rate-calculator",
       "status": "current",
@@ -9927,7 +9992,9 @@
       "note": "inheritance-tax-calculator: rate reduced to 36% if at least 10% of net estate to charity",
       "official_value": "36",
       "confidence": "high",
-      "freshness_note": "Reduced IHT rate of 36% applies where at least 10% of the net estate is left to charity. Unchanged for 2026-27."
+      "freshness_note": "Reduced IHT rate of 36% applies where at least 10% of the net estate is left to charity. Unchanged for 2026-27.",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_couple_combined_threshold",
@@ -10028,7 +10095,9 @@
         "src/data/calculators.ts",
         "src/data/faqs.ts",
         "src/data/budget-2026.ts",
-        "src/components/calculators/Budget2026Calculator.tsx"
+        "src/components/calculators/Budget2026Calculator.tsx",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026-to-5-april-2028",
       "status": "current",
@@ -10036,7 +10105,9 @@
       "note": "InheritanceTaxCalculator: NIL_RATE_BAND constant (also a quick-amount button value)",
       "official_value": "325000",
       "confidence": "high",
-      "freshness_note": "NRB £325,000, frozen for 2026-27 and 2027-28 (frozen to 5 April 2030 by Autumn Budget 2024, extended to 5 April 2031 by Budget 2025)."
+      "freshness_note": "NRB £325,000, frozen for 2026-27 and 2027-28 (frozen to 5 April 2030 by Autumn Budget 2024, extended to 5 April 2031 by Budget 2025).",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_pension_in_estate_start_date",
@@ -10157,7 +10228,11 @@
       "used_by": [
         "src/components/calculators/InheritanceTaxCalculator.tsx",
         "src/components/calculators/InheritanceTaxPensionCalculator.tsx",
-        "src/data/calculators.ts"
+        "src/data/calculators.ts",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026-to-5-april-2028",
       "status": "current",
@@ -10165,7 +10240,9 @@
       "note": "InheritanceTaxCalculator: IHT_RATE constant (0.40); also shown as 'IHT at 40%' in results table",
       "official_value": "40",
       "confidence": "high",
-      "freshness_note": "Standard IHT rate of 40% on value above the nil-rate bands. Unchanged for 2026-27."
+      "freshness_note": "Standard IHT rate of 40% on value above the nil-rate bands. Unchanged for 2026-27.",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_reduced_charity_rate",
@@ -10185,7 +10262,9 @@
       "note": "Reduced IHT rate 36% if 10%+ of estate to charity (inheritance-tax-calculator)",
       "official_value": "36",
       "confidence": "high",
-      "freshness_note": "Duplicate of the 36% reduced charity rate (≥10% of net estate to charity). Unchanged for 2026-27."
+      "freshness_note": "Duplicate of the 36% reduced charity rate (≥10% of net estate to charity). Unchanged for 2026-27.",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_residence_nil_rate_band",
@@ -10202,7 +10281,9 @@
         "src/components/calculators/InheritanceTaxPensionCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/calculators.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026-to-5-april-2028",
       "status": "current",
@@ -10210,7 +10291,9 @@
       "note": "InheritanceTaxCalculator: RNRB constant - residence nil-rate band when property passes to direct descendants",
       "official_value": "175000",
       "confidence": "high",
-      "freshness_note": "RNRB £175,000, frozen for 2026-27 and 2027-28. Unchanged."
+      "freshness_note": "RNRB £175,000, frozen for 2026-27 and 2027-28. Unchanged.",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_rnrb_taper_estate_threshold",
@@ -10245,7 +10328,9 @@
       "used_by": [
         "src/components/calculators/InheritanceTaxCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026-to-5-april-2028",
       "status": "current",
@@ -10253,7 +10338,9 @@
       "note": "InheritanceTaxCalculator: RNRB_TAPER_START - RNRB reduced by GBP1 for every GBP2 of estate above GBP2,000,000",
       "official_value": "2000000",
       "confidence": "high",
-      "freshness_note": "Duplicate of the £2,000,000 RNRB taper threshold. Confirmed frozen for 2026-27."
+      "freshness_note": "Duplicate of the £2,000,000 RNRB taper threshold. Confirmed frozen for 2026-27.",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_small_gifts_exemption",
@@ -15748,7 +15835,10 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/BenefitsInKindCalculator.tsx"
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/company-car-tax.ts",
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
       "status": "current",
@@ -15757,7 +15847,8 @@
       "official_value": "15",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
-      "verified_date": "2026-10-06"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "ni_employer_secondary_rate",
@@ -17512,7 +17603,8 @@
         "src/components/calculators/SecondJobTaxCalculator.tsx",
         "src/data/budget-2026.ts",
         "src/components/calculators/Budget2026Calculator.tsx",
-        "src/data/self-assessment.ts"
+        "src/data/self-assessment.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -17520,7 +17612,9 @@
       "note": "Income Tax personal allowance; PAYE tax-free threshold in AgencyWorkerCalculator",
       "official_value": "12570",
       "confidence": "high",
-      "freshness_note": "Personal allowance 12570 for 2026-27. Frozen. Restatement."
+      "freshness_note": "Personal allowance 12570 for 2026-27. Frozen. Restatement.",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "personal_allowance_effective_marginal_rate_100k_125k",
@@ -17558,7 +17652,8 @@
         "src/data/tax-trap.ts",
         "src/components/calculators/SixtyPercentTaxTrapCalculator.tsx",
         "src/data/faqs.ts",
-        "src/data/calculators.ts"
+        "src/data/calculators.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -17566,7 +17661,9 @@
       "note": "income-tax-calculator: PA fully eliminated at £125,140; also additional-rate threshold",
       "official_value": "125140",
       "confidence": "high",
-      "freshness_note": "PA fully tapered to nil at 125140 (=100000 + 2x12570) for 2026-27. Frozen."
+      "freshness_note": "PA fully tapered to nil at 125140 (=100000 + 2x12570) for 2026-27. Frozen.",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "personal_allowance_taper_marginal_rate",
@@ -17657,7 +17754,9 @@
         "src/data/tax-trap.ts",
         "src/components/calculators/SixtyPercentTaxTrapCalculator.tsx",
         "src/data/calculators.ts",
-        "src/data/self-assessment.ts"
+        "src/data/self-assessment.ts",
+        "src/data/uk-paye.ts",
+        "src/data/bonus-tax.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -17665,7 +17764,9 @@
       "note": "Personal allowance tapered (GBP1 per GBP2) above GBP100,000 income",
       "official_value": "100000",
       "confidence": "high",
-      "freshness_note": "PA taper threshold 100000 for 2026-27. Unchanged. Restatement."
+      "freshness_note": "PA taper threshold 100000 for 2026-27. Unchanged. Restatement.",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "personal_allowance_taper_zero_point",
@@ -18202,7 +18303,8 @@
         "src/components/calculators/TakeHomePayCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/faqs.ts",
-        "src/data/second-job.ts"
+        "src/data/second-job.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-loans-a-guide-to-terms-and-conditions/student-loans-a-guide-to-terms-and-conditions-2026-to-2027",
       "status": "current",
@@ -18211,8 +18313,8 @@
       "official_value": "26900",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
-      "verified_date": "2026-09-10",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "plan1_student_loan_writeoff_years",
@@ -18492,7 +18594,8 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts",
         "src/data/second-job.ts",
-        "src/components/calculators/SecondJobTaxCalculator.tsx"
+        "src/components/calculators/SecondJobTaxCalculator.tsx",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-loans-a-guide-to-terms-and-conditions/student-loans-a-guide-to-terms-and-conditions-2026-to-2027",
       "status": "current",
@@ -18501,8 +18604,8 @@
       "official_value": "29385",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
-      "verified_date": "2026-09-10",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "plan2_student_loan_writeoff_years",
@@ -18656,7 +18759,8 @@
         "src/components/calculators/TakeHomePayCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/faqs.ts",
-        "src/data/second-job.ts"
+        "src/data/second-job.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/repaying-your-student-loan/what-you-pay",
       "status": "current",
@@ -18665,8 +18769,8 @@
       "official_value": "33795",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
-      "verified_date": "2026-09-10",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "plan4_student_loan_writeoff_years",
@@ -18987,7 +19091,8 @@
         "src/components/calculators/TakeHomePayCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/faqs.ts",
-        "src/data/second-job.ts"
+        "src/data/second-job.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-loans-a-guide-to-terms-and-conditions/student-loans-a-guide-to-terms-and-conditions-2026-to-2027",
       "status": "current",
@@ -18996,8 +19101,8 @@
       "official_value": "25000",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
-      "verified_date": "2026-09-10",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "plan5_student_loan_writeoff_years",
@@ -19284,7 +19389,8 @@
         "src/data/calculator-content.ts",
         "src/data/calculators.ts",
         "src/data/faqs.ts",
-        "src/data/second-job.ts"
+        "src/data/second-job.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/special-rules-for-student-loans",
       "status": "current",
@@ -19293,8 +19399,8 @@
       "official_value": "21000",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
-      "verified_date": "2026-09-10",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "postgraduate_loan_writeoff_years",
@@ -20439,17 +20545,21 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/holiday-entitlement.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/HolidayEntitlementCalculator.tsx",
+        "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.gov.uk/government/publications/simplifying-holiday-entitlement-and-holiday-pay-calculations/holiday-pay-and-entitlement-reforms-from-1-january-2024",
+      "source_url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/16A",
       "status": "current",
       "change_frequency": "",
       "note": "12.07% rolled-up holiday pay for irregular workers from April 2024 (holiday-entitlement-calculator)",
       "official_value": "12.07%",
       "confidence": "high",
       "freshness_note": "gov.uk publication: rolled-up holiday pay is '12.07% of a worker's total pay' for irregular-hours/part-year workers, leave years from 1 Apr 2024; unchanged.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "sbrr_full_relief_threshold",
@@ -23245,15 +23355,18 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/paternity-pay.ts"
       ],
-      "source_url": "https://www.gov.uk/recover-statutory-payments",
+      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
       "status": "current",
       "change_frequency": "",
-      "note": "maternity-pay-calculator: employers reclaim 92% of SMP (109% with Small Employers' Relief)",
+      "note": "maternity-pay-calculator: employers reclaim 92% of SMP (109% with Small Employers' Relief) | 92% applies to SPP too (paternity page).",
       "official_value": "92",
       "confidence": "high",
-      "freshness_note": "Standard employers reclaim 92% of SMP. Small employers (Class 1 NIC <= £45,000) reclaim 100% + 9% compensation (109%) for 2026-27. The 92% standard rate is unchanged."
+      "freshness_note": "Standard employers reclaim 92% of SMP. Small employers (Class 1 NIC <= £45,000) reclaim 100% + 9% compensation (109%) for 2026-27. The 92% standard rate is unchanged.",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "smp_first_6_weeks_pct",
@@ -24323,7 +24436,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/PaternityPayCalculator.tsx"
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/paternity-pay.ts"
       ],
       "source_url": "https://www.gov.uk/paternity-pay-leave/pay",
       "status": "current",
@@ -24331,7 +24445,9 @@
       "note": "SPP = lower of 90% of Average Weekly Earnings or flat rate; Paternity Pay Calculator",
       "official_value": "90",
       "confidence": "high",
-      "freshness_note": "SPP = lower of £194.32 or 90% of AWE. The 90% cap on AWE is unchanged."
+      "freshness_note": "SPP = lower of £194.32 or 90% of AWE. The 90% cap on AWE is unchanged.",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "spp_lower_earnings_limit",
@@ -24343,7 +24459,10 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/PaternityPayCalculator.tsx"
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/paternity-pay.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
       "status": "current",
@@ -24354,8 +24473,9 @@
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-10-06",
-      "changes_next_fy": "£133 from April 2027 (Budget 2026 OOTLAR Annex A)."
+      "verified_date": "2026-12-04",
+      "changes_next_fy": "£133 from April 2027 (Budget 2026 OOTLAR Annex A).",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "spp_notice_weeks_before_due_date",
@@ -24367,7 +24487,9 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/PaternityPayCalculator.tsx"
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/paternity-pay.ts",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/employers-paternity-pay-leave/notice-period",
       "status": "current",
@@ -24375,7 +24497,9 @@
       "note": "Must give 15 weeks' notice before the due date to claim SPP; Paternity Pay Calculator",
       "official_value": "15",
       "confidence": "high",
-      "freshness_note": "Employee must give notice of entitlement (form SC3) at least 15 weeks before the expected week of childbirth. Standard requirement still applies (a temporary 28-day notice easing applied only to babie"
+      "freshness_note": "Employee must give notice of entitlement (form SC3) at least 15 weeks before the expected week of childbirth. Standard requirement still applies (a temporary 28-day notice easing applied only to babie",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "spp_weekly_rate",
@@ -24391,7 +24515,9 @@
         "src/components/calculators/PaternityPayCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/calculators.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/paternity-pay.ts",
+        "src/data/employment-examples.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
       "status": "current",
@@ -24400,7 +24526,8 @@
       "official_value": "194.32",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
-      "verified_date": "2026-10-06"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "spp_weeks",
@@ -24415,7 +24542,8 @@
       "used_by": [
         "src/components/calculators/PaternityPayCalculator.tsx",
         "src/data/calculators.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/paternity-pay.ts"
       ],
       "source_url": "https://www.gov.uk/paternity-pay-leave/pay",
       "status": "current",
@@ -24423,7 +24551,9 @@
       "note": "SPP paid for 2 weeks (as 1 or 2 consecutive weeks); also stated in prose; Paternity Pay Calculator",
       "official_value": "2",
       "confidence": "high",
-      "freshness_note": "Up to 2 weeks of statutory paternity leave/pay. Unchanged."
+      "freshness_note": "Up to 2 weeks of statutory paternity leave/pay. Unchanged.",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "ssp_lower_earnings_limit",
@@ -24989,7 +25119,9 @@
       "note": "28 days statutory holiday including bank holidays (holiday-entitlement-calculator)",
       "official_value": "28",
       "confidence": "high",
-      "freshness_note": "Duplicate: 28 days statutory holiday (5.6 weeks). Unchanged."
+      "freshness_note": "Duplicate: 28 days statutory holiday (5.6 weeks). Unchanged.",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "statutory_holiday_entitlement_days",
@@ -25009,7 +25141,9 @@
       "note": "holiday-entitlement-calculator: '5.6 weeks (28 days)'",
       "official_value": "28",
       "confidence": "high",
-      "freshness_note": "Duplicate: 28 days statutory leave (5.6 weeks). Unchanged."
+      "freshness_note": "Duplicate: 28 days statutory leave (5.6 weeks). Unchanged.",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "statutory_holiday_entitlement_weeks",
@@ -27202,7 +27336,7 @@
       "key": "ucas_alevel_a_points",
       "value": "48",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27210,21 +27344,21 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level A = 48 points (ucas-points, a-level-grade)",
       "official_value": "48",
       "confidence": "high",
       "freshness_note": "UCAS Tariff (post-2017, stable): A-level A = 48 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_alevel_astar_points",
       "value": "56",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27232,21 +27366,21 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level A* = 56 points (ucas-points, a-level-grade)",
       "official_value": "56",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level A* = 56 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_alevel_b_points",
       "value": "40",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27254,21 +27388,21 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level B = 40 points (ucas-points, a-level-grade)",
       "official_value": "40",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level B = 40 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_alevel_c_points",
       "value": "32",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27276,21 +27410,21 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level C = 32 points (ucas-points, a-level-grade)",
       "official_value": "32",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level C = 32 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_alevel_d_points",
       "value": "24",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27298,21 +27432,21 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level D = 24 points (ucas-points, a-level-grade)",
       "official_value": "24",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level D = 24 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_alevel_e_points",
       "value": "16",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27320,219 +27454,246 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level E = 16 points (ucas-points, a-level-grade)",
       "official_value": "16",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level E = 16 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_a",
       "value": "48",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS A = 48 official UCAS Tariff points",
       "official_value": "48",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level A = 48 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_a_star",
       "value": "56",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS A* = 56 official UCAS Tariff points",
       "official_value": "56",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level A* = 56 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_b",
       "value": "40",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS B = 40 official UCAS Tariff points",
       "official_value": "40",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level B = 40 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_c",
       "value": "32",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS C = 32 official UCAS Tariff points",
       "official_value": "32",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level C = 32 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_d",
       "value": "24",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS D = 24 official UCAS Tariff points",
       "official_value": "24",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level D = 24 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_e",
       "value": "16",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS E = 16 official UCAS Tariff points",
       "official_value": "16",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level E = 16 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_as_level",
       "value": "A=20, B=16, C=12, D=10, E=6",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://en.wikipedia.org/wiki/UCAS_Tariff",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: AS_LEVEL_POINTS map — official UCAS Tariff points for AS-Level grades",
       "official_value": "A=20, B=16, C=12, D=10, E=6",
-      "confidence": "medium",
+      "confidence": "high",
       "freshness_note": "APPLIED 2026-06/07 (phase4-reconcile 2026-07-03; code fixed in commit 9023ed9 + residual prose 2026-07-03). Official post-2017 UCAS GCE AS Tariff is A=20, B=16, C=12, D=10, E=6; stored D=8,E=4 are wrong (old->new: D 8->10, E 4->6). A/B/C correct. Live UCAS calculator returned 403; corroborated by Cambridge International and Wikipedia 'New tariff' table.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_btec_extended_diploma",
       "value": "D*D*D*=168, D*D*D=160, D*DD=152, DDD=144, DDM=128, DMM=112, MMM=96, MMP=80, MPP=64, PPP=48",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: BTEC_POINTS map — official UCAS Tariff points for BTEC Extended Diploma grade combinations",
       "official_value": "D*D*D*=168, D*D*D=160, D*DD=152, DDD=144, DDM=128, DMM=112, MMM=96, MMP=80, MPP=64, PPP=48",
       "confidence": "high",
       "freshness_note": "UCAS Tariff for Pearson BTEC Extended Diploma; DDD=144 confirmed directly, full ladder is the standard UCAS mapping and matches stored values.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_epq",
       "value": "A*=28, A=24, B=20, C=16, D=12, E=8",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.wjec.co.uk/media/2xdjs1mo/extended-project-ucas-points.pdf",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: EPQ_POINTS map — official UCAS Tariff points for the Extended Project Qualification",
       "official_value": "A*=28, A=24, B=20, C=16, D=12, E=8",
       "confidence": "high",
       "freshness_note": "UCAS Tariff for the EPQ (Extended Project): A*=28 down to E=8 (half an A-level); matches stored values.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tlevel_distinction_star_points",
       "value": "168",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27540,15 +27701,15 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://support.tlevels.gov.uk/hc/en-gb/articles/4403403900434-How-do-T-Levels-work-with-UCAS-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "T-Level Distinction* = 168 UCAS points (= A*A*A*) (ucas-points, a-level-grade)",
-      "official_value": "168",
+      "official_value": 168,
       "confidence": "high",
       "freshness_note": "A T-Level Distinction* attracts 168 UCAS points, equal to 3 A* at A-level (A*A*A*); matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ulez_daily_charge",
@@ -27726,12 +27887,17 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/company-car-tax.ts"
       ],
-      "source_url": "https://www.gov.uk/tax-company-benefits",
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/1/section/132",
       "status": "current",
       "change_frequency": "",
-      "note": "benefits-in-kind-calculator: P11D price reduced by capital contributions up to £5,000"
+      "note": "benefits-in-kind-calculator: P11D price reduced by capital contributions up to £5,000",
+      "official_value": "5000",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "confidence": "high"
     },
     {
       "key": "vat_deregistration_threshold",
@@ -32284,7 +32450,7 @@
     },
     {
       "key": "abi_average_motor_premium_paid",
-      "value": "566",
+      "value": "562",
       "unit": "GBP/year",
       "law": "ABI Motor Insurance Premium Tracker (market)",
       "theme": "insurance",
@@ -32298,16 +32464,16 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.abi.org.uk/news/news-articles/2026/7/record3.2-billion-paid-out-to-support-motor-insurance-customers-in-q2-2026/",
+      "source_url": "https://www.insurancetimes.co.uk/news/motor-insurance-payouts-remain-at-record-32bn/1460222.article",
       "status": "current",
       "change_frequency": "",
-      "note": "Average comprehensive price paid Q2 2026 (£560 Q1). Calculator default profile calibrated to ~£560.",
-      "official_value": "566",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27",
-      "confidence": "medium",
+      "note": "Average comprehensive price paid Q3 2026 (Q2 £566, Q3 2025 £551). ABI tracker published 9-10 Nov 2026, read via Insurance Times and Which? because abi.org.uk returns a Cloudflare challenge. Calculator default profile calibrated to about £560.",
+      "official_value": "562",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "confidence": "high",
       "volatile": true,
-      "changes_next_fy": "Quarterly: ABI publishes each quarter (Q3 2026 due ~Oct 2026)"
+      "changes_next_fy": "Quarterly: Q4 2026 tracker due around February 2027. Roll ABI_AVERAGE_PAID in car-insurance-model.ts."
     },
     {
       "key": "mortgage_avg_two_year_fix_moneyfacts",
@@ -33045,15 +33211,16 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/PaternityPayCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/paternity-pay-leave/eligibility",
       "status": "current",
       "change_frequency": "",
       "note": "Paternity LEAVE is a day-one right for babies due in or after the week of 5 April 2026; paternity PAY still needs 26 weeks continuous employment by the 15th week before the due week and average earnings of at least £129/week. Page said \"April 2024 made it a day-one right\".",
       "official_value": "6 April 2026",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27-r5",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
       "confidence": "high"
     },
     {
@@ -33207,15 +33374,16 @@
       "used_by": [
         "src/components/calculators/PayRiseCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/uk-inflation-index.ts"
       ],
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
       "status": "current",
       "change_frequency": "",
       "note": "CPI 3.6% in the 12 months to October 2026 (September 3.5%), released 18 Nov 2026. PayRiseCalculator default inflation 3.6 (was 3.1).",
       "official_value": "3.6",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 24 2026-12-02, checked at source",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Monthly ONS release (November figure due 16 Dec 2026)"
@@ -34282,15 +34450,16 @@
         "src/components/calculators/DebtFreeCalculator.tsx",
         "src/components/calculators/CarFinanceCalculator.tsx",
         "src/components/calculators/DebtConsolidationCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/personal-loan.ts"
       ],
       "source_url": "https://handbook.fca.org.uk/handbook/concapp1/concapp1s2",
       "status": "current",
       "change_frequency": "",
       "note": "UK APR is an annual effective rate: the monthly rate is (1+APR)^(1/12)-1, not APR/12. Five calculators used APR/12 (and the APR calculator showed monthly rate x12) until 2026-09-28.",
       "official_value": "(1+APR)^(1/12)-1 monthly",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
       "confidence": "high"
     },
     {
@@ -34304,15 +34473,17 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/personal-loan.ts",
+        "src/components/calculators/PersonalLoanCalculator.tsx"
       ],
       "source_url": "https://www.legislation.gov.uk/ukpga/1974/39/section/95A",
       "status": "current",
       "change_frequency": "",
-      "note": "Compensation only if early repayments exceed £8,000 in any 12 months; never more than the interest that would have been paid. Settlement statement within 7 working days.",
+      "note": "Compensation only if early repayments exceed £8,000 in any 12 months, on a fixed-rate agreement; never more than the interest that would have been paid. Settlement statement within 7 working days. personal-loan.ts S95A_THRESHOLD and earlySettlement().",
       "official_value": "1% (0.5% if a year or less remains), only above £8,000 in 12 months",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
       "confidence": "high"
     },
     {
@@ -36106,7 +36277,7 @@
     {
       "key": "company_car_bik_rate_120_124gkm",
       "status": "current",
-      "verified_date": "2026-10-19",
+      "verified_date": "2026-12-04",
       "confidence": "high",
       "value": 30,
       "unit": "percent",
@@ -36120,10 +36291,12 @@
       ],
       "used_by": [
         "src/components/calculators/CompanyCarTaxCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/company-car-tax.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
-      "note": "Prose example said 29% (2022/23–2024/25 rate) until round 10; benefits-in-kind page said 180 g/km = 30% (37% in 2026/27)"
+      "note": "Prose example said 29% (2022/23–2024/25 rate) until round 10; benefits-in-kind page said 180 g/km = 30% (37% in 2026/27)",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "van_benefit_charge",
@@ -36205,7 +36378,7 @@
     {
       "key": "ni_class1_primary_threshold_monthly",
       "status": "current",
-      "verified_date": "2026-12-03",
+      "verified_date": "2026-12-04",
       "confidence": "high",
       "value": 1048,
       "unit": "GBP/month",
@@ -36217,15 +36390,16 @@
       ],
       "used_by": [
         "src/components/calculators/SettlementAgreementCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
-      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "ni_class1_upper_earnings_limit_monthly",
       "status": "current",
-      "verified_date": "2026-10-19",
+      "verified_date": "2026-12-04",
       "confidence": "high",
       "value": 4189,
       "unit": "GBP/month",
@@ -36236,9 +36410,12 @@
         "component"
       ],
       "used_by": [
-        "src/components/calculators/SettlementAgreementCalculator.tsx"
+        "src/components/calculators/SettlementAgreementCalculator.tsx",
+        "src/data/uk-paye.ts",
+        "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
+      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "redundancy_weekly_pay_cap_northern_ireland",
@@ -36433,36 +36610,45 @@
       "value": "A*=56, A=48, B=40, C=32, D=24, E=16",
       "unit": "UCAS points",
       "official_value": "same as an A level (size band 4)",
-      "law": "UCAS Tariff tables 2026 entry",
+      "law": "UCAS Tariff tables 2027 entry (WJEC Level 3 Advanced Skills Baccalaureate Wales)",
       "theme": "education",
       "surfaces": [
         "prose"
       ],
       "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
         "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.ucas.com/media/205211/download",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "confidence": "high",
       "status": "current",
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tlevel_pass_c_or_above_points",
       "value": 96,
       "unit": "UCAS points",
       "official_value": "Pass (C or above) 96; Pass (D or E) 72",
-      "law": "UCAS Tariff tables 2026 entry",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "education",
       "surfaces": [
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/media/205211/download",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "confidence": "high",
       "status": "current",
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "congestion_charge_cvd_ev_van_discount",
@@ -36636,12 +36822,15 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/components/calculators/EmployersLiabilityCalculator.tsx"
+        "src/components/calculators/EmployersLiabilityCalculator.tsx",
+        "src/components/calculators/CarInsuranceEstimateCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/insurance-premium-tax",
       "confidence": "high",
       "status": "current",
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source"
     },
     {
       "key": "est_double_glazing_saving_semi",
@@ -37312,7 +37501,11 @@
       "used_by": [
         "src/components/calculators/FarmTenancyCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculators.ts",
+        "public/llms-full.txt"
       ],
       "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
       "status": "current",
@@ -37320,8 +37513,8 @@
       "note": "FBT average £230/ha; 1986 Act (FAT) £174; seasonal £166; informal £253; LFA grazing £93; dairy £285 (dairy FBT £296); general cropping FBT £205; East Midlands FBT £301; London & South East £293. Updated 12 Mar 2026.",
       "official_value": "230",
       "confidence": "high",
-      "verified_date": "2026-10-20",
-      "verify_method": "calkcheck-2026-10-20-r13"
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "sfi26_grazing_livestock_units",
@@ -39445,15 +39638,16 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/uk-inflation-index.ts"
       ],
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
       "status": "current",
       "change_frequency": "",
       "note": "",
       "official_value": "1988 49.6; 2000 72.7; 2024 133.9",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r19",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -39758,9 +39952,9 @@
     },
     {
       "key": "ons_cpi_rpi_annual_index",
-      "value": "annual D7BT from 1988, CHAW from 1987; September 2026 CPI 144.1, RPI 422.1",
+      "value": "annual D7BT and L522 from 1988, CHAW from 1987; October 2026 CPI 144.9, CPIH 144.6, RPI 424.5",
       "unit": "index",
-      "law": "ONS MM23, release of 21 October 2026",
+      "law": "ONS MM23, release of 18 November 2026",
       "theme": "other",
       "surfaces": [
         "computed"
@@ -39774,12 +39968,12 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
       "status": "current",
       "change_frequency": "",
-      "note": "RPI: series CHAW. Compared with the ONS CSV on 3 November 2026.",
-      "official_value": "annual D7BT from 1988, CHAW from 1987; September 2026 CPI 144.1, RPI 422.1",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r20",
+      "note": "CPIH: series L522 (added 2026-12-04). RPI: series CHAW. Annual values and October 2026 compared with the ONS CSV downloads (release date 18-11-2026). CPI before 1996 and CPIH before 2005 are ONS modelled estimates.",
+      "official_value": "annual D7BT and L522 from 1988, CHAW from 1987; October 2026 CPI 144.9, CPIH 144.6, RPI 424.5",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
       "confidence": "high",
-      "changes_next_fy": "Roll LATEST_INDEX_MONTH at each ONS release; next 18 November 2026."
+      "changes_next_fy": "Roll LATEST_INDEX_MONTH at each ONS release; next 16 December 2026 (November figures)."
     },
     {
       "key": "council_tax_premiums_england",
@@ -40208,17 +40402,18 @@
       "used_by": [
         "src/data/car-insurance-model.ts",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/CarInsuranceEstimateCalculator.tsx"
       ],
       "source_url": "https://www.insurancetimes.co.uk/news/motor-insurance-payouts-remain-at-record-32bn/1460222.article",
       "status": "current",
       "change_frequency": "",
-      "note": "Read via trade press; abi.org.uk returns 403. Q2 £566.",
+      "note": "Read via trade press (Insurance Times 10 Nov 2026, Which? 9 Nov 2026); abi.org.uk returns 403. Q2 £566. Same figure as the rolling key abi_average_motor_premium_paid.",
       "official_value": 562,
       "confidence": "high",
       "changes_next_fy": "Quarterly.",
-      "verified_date": "2026-11-17",
-      "verify_method": "calkcheck 2026-11-17 r21"
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source"
     },
     {
       "key": "conc_persistent_debt_trigger",
@@ -40253,17 +40448,18 @@
       ],
       "used_by": [
         "src/components/calculators/BonusTaxCalculator.tsx",
-        "src/components/calculators/NISalarySacrificeCalculator.tsx"
+        "src/components/calculators/NISalarySacrificeCalculator.tsx",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/scottish-income-tax",
       "status": "current",
       "change_frequency": "",
-      "note": "Widths of taxable income; copied from ScottishIncomeTaxCalculator.",
+      "note": "Widths of taxable income; copied from ScottishIncomeTaxCalculator. | 2026-12-04: uk-paye.ts SCOTTISH_BANDS uses the same widths (gov.uk bands 12,571-16,537 / 29,526 / 43,662 / 75,000 / 125,140).",
       "official_value": "3,967 / 12,989 / 14,136 / 31,338 / 62,710 / open at 19/20/21/42/45/48%",
       "confidence": "high",
       "changes_next_fy": "Roll with the Scottish Budget.",
-      "verified_date": "2026-11-17",
-      "verify_method": "calkcheck 2026-11-17 r21"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "nhs_funded_nursing_care_2026_27",
@@ -40345,7 +40541,10 @@
       ],
       "used_by": [
         "src/components/calculators/InheritanceTaxCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/inheritance-tax",
       "status": "current",
@@ -40354,8 +40553,8 @@
       "official_value": "unused NRB and RNRB transfer as percentages; RNRB taper applies to the combined band",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-11-17",
-      "verify_method": "calkcheck 2026-11-17 r21"
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "car_import_preferential_origin_partners",
@@ -41179,7 +41378,9 @@
       "used_by": [
         "src/components/calculators/HolidayEntitlementCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/holiday-entitlement.ts",
+        "src/data/employment-examples.ts"
       ],
       "source_url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/15B",
       "status": "current",
@@ -41188,8 +41389,8 @@
       "official_value": 28,
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     },
     {
       "key": "fya_ev_chargepoints_end",
@@ -43838,10 +44039,2050 @@
       "confidence": "high",
       "verified_date": "2026-12-03",
       "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_apr_bpr_reduced_relief_pct",
+      "value": "50",
+      "unit": "%",
+      "law": "IHTA 1984 ss.104, 116 as amended by FA 2026 Sch 12",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/11/schedule/12",
+      "status": "current",
+      "change_frequency": "",
+      "note": "APR/BPR at 50% on qualifying property above the 100% relief allowance (and always for not-listed shares and pre-Sept-1995 let land); effective IHT 20%.",
+      "official_value": "50",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_100pct_relief_allowance_with_spouse_max",
+      "value": "5000000",
+      "unit": "GBP",
+      "law": "IHTA 1984 s.124E (FA 2026 Sch 12)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm25537",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Unused 100% relief allowance transfers to the surviving spouse/civil partner as a percentage (max 100%): IHTM25537 example £800k used -> 68% -> £4.2m. First death before 6 Apr 2026: full £2.5m treated as unused, even if relief was claimed (gov.uk/business-relief-inheritance-tax).",
+      "official_value": "5000000",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_100pct_relief_allowance_transfer_claim_deadline",
+      "value": "later of 4 years after the death or 6 months after the personal representatives start acting",
+      "unit": "rule",
+      "law": "IHTA 1984 s.124E",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/business-relief-inheritance-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Claim for the transferred 100% relief allowance.",
+      "official_value": "later of 4 years after the death or 6 months after the personal representatives start acting",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_not_listed_shares_relief_pct",
+      "value": "50",
+      "unit": "%",
+      "law": "IHTA 1984 s.104 (FA 2026 Sch 12)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm25570",
+      "status": "current",
+      "change_frequency": "",
+      "note": "AIM and other shares designated not listed on a recognised stock exchange: 50% BPR whatever their value, outside the £2.5m allowance.",
+      "official_value": "50",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_apr_bpr_instalment_years",
+      "value": "10",
+      "unit": "years",
+      "law": "IHTA 1984 s.227(2)(aa) and s.234 (FA 2026 Sch 12 para 13)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm25580",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Tax on any APR/BPR property can be paid in 10 equal yearly instalments, interest-free if paid on time, for deaths on or after 6 Apr 2026 (IHTM30214). Sale ends the option. First instalment due at the end of the sixth month after the death (gov.uk/paying-inheritance-tax/yearly-instalments).",
+      "official_value": "10",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_100pct_relief_allowance_indexation_from",
+      "value": "6 April 2031",
+      "unit": "date",
+      "law": "IHTA 1984 s.124L (FA 2026 Sch 12)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/11/schedule/12",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The £2.5m allowance is CPI-indexed, with no increase before 6 April 2031.",
+      "official_value": "6 April 2031",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_nrb_rnrb_frozen_to",
+      "value": "5 April 2031",
+      "unit": "date",
+      "law": "FA 2021 s.86 as amended by FA 2026 s.72",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "public/llms-full.txt"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/11/section/72",
+      "status": "current",
+      "change_frequency": "",
+      "note": "NRB £325,000, RNRB £175,000 and the £2m RNRB taper threshold frozen to 5 April 2031. NB the gov.uk thresholds table still shows RNRB to 5 April 2030; the statute governs.",
+      "official_value": "5 April 2031",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_rnrb_taper_measured_before_reliefs",
+      "value": "estate value before APR/BPR and exemptions",
+      "unit": "rule",
+      "law": "IHTA 1984 s.8D-8E",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/inheritance-tax-residence-nil-rate-band",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The £2m taper uses the net estate before reliefs, so a single estate of £2.35m or more loses the RNRB even if mostly relieved farmland (£2.7m with a transferred RNRB).",
+      "official_value": "estate value before APR/BPR and exemptions",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_apr_let_land_100pct_tenancy_start",
+      "value": "1 September 1995",
+      "unit": "date",
+      "law": "IHTA 1984 s.116",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/agricultural-relief-on-inheritance-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Let land gets 100% APR (within the allowance) if the tenancy began on or after 1 Sept 1995 (all FBTs) or under a short-term grazing licence; older tenancies usually 50%, outside the allowance (IHTM25570).",
+      "official_value": "1 September 1995",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_apr_ownership_periods_years",
+      "value": "2/7",
+      "unit": "years",
+      "law": "IHTA 1984 s.117",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/agricultural-relief-on-inheritance-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "APR needs 2 years of occupation for agriculture by the owner, or 7 years of ownership where someone else farms it. BPR: 2 years of ownership.",
+      "official_value": "2/7",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_relief_allowance_lifetime_gifts_from",
+      "value": "30 October 2024",
+      "unit": "date",
+      "law": "FA 2026 Sch 12 (commencement)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/agricultural-relief-on-inheritance-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Gifts of APR/BPR property made on or after 30 Oct 2024 where the donor dies within 7 years and on or after 6 Apr 2026 use the allowance first, earliest gift first.",
+      "official_value": "30 October 2024",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_trust_100pct_relief_allowance",
+      "value": "2500000",
+      "unit": "GBP",
+      "law": "IHTA 1984 Part 5 Ch 2A (FA 2026 Sch 12)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm25510",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Trusts holding qualifying property on 30 Oct 2024 get their own £2.5m for relevant property charges; later trusts take allowance from the settlor's transfers, up to £2.5m across all the settlor's trusts. Exit charges now use unrelieved values.",
+      "official_value": "2500000",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_couple_max_farm_tax_free",
+      "value": "5650000",
+      "unit": "GBP",
+      "law": "HMRC policy paper (APR/BPR changes)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/changes-to-agricultural-property-relief-and-business-property-relief/agricultural-property-relief-and-business-property-relief-changes",
+      "status": "current",
+      "change_frequency": "",
+      "note": "HMRC: a couple can pass on up to £5.65m of qualifying assets with no IHT (2 x £2.5m allowance + 2 x £325k NRB). Farm-only estate: single nil-tax up to £3.15m, widowed with full transfers £6.3m (derived).",
+      "official_value": "5650000",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_tax_apportioned_by_value",
+      "value": "IHT attributed to each property in proportion to value",
+      "unit": "rule",
+      "law": "IHTA 1984 s.265",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1984/51/section/265",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Used to split the bill between instalment (APR/BPR) property and other assets.",
+      "official_value": "IHT attributed to each property in proportion to value",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_s39a_interaction_specific_gifts",
+      "value": "specific gifts reduced by the s.39A(4) fraction when relievable property is in the residue",
+      "unit": "rule",
+      "law": "IHTA 1984 s.39A",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm26104",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Applies to exempt gifts too (e.g. a cash legacy to charity), wasting relief. Explained in the farm IHT FAQ; not modelled.",
+      "official_value": "specific gifts reduced by the s.39A(4) fraction when relievable property is in the residue",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_fat",
+      "value": "174",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "Full Agricultural Tenancy (pre-Sept 1995, mostly AHA 1986) mean £174/ha (95% CI 148-199) = £70.42/acre.",
+      "official_value": "174",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_seasonal",
+      "value": "166",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "Seasonal (<12 months, incl. grazing licences) mean £166/ha (CI 149-183) = £67.18/acre; average seasonal term 10 months (table 6).",
+      "official_value": "166",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_all",
+      "value": "218",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "All agreements mean £218/ha (CI 199-236) = £88.22/acre. Highest region West Midlands £259, lowest North West £151; dairy £285 highest, LFA grazing £93 lowest.",
+      "official_value": "218",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_informal",
+      "value": "253",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "Informal agreements mean £253/ha (CI 225-280).",
+      "official_value": "253",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_land_only_fbt",
+      "value": "242",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "Land-only FBT mean £242/ha (CI 213-270).",
+      "official_value": "242",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_table3",
+      "value": "15 groups x 5 agreement types, mean with 95% CI",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "All 75 cells of dataset table 3 (current prices, 2017 typology) transcribed into src/data/farm-rents.ts RENT_BENCHMARKS and checked against the CSV, 0 differences. East seasonal suppressed by Defra.",
+      "official_value": "15 groups x 5 agreement types, mean with 95% CI",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_fbt_iqr",
+      "value": "150-334",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "FBT 25th-75th percentile £150-£334/ha (table 4) = £61-£135/acre.",
+      "official_value": "150-334",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rent_reviews_2024_25",
+      "value": "17",
+      "unit": "%",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "public/llms-full.txt"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "17% of agreements had a recorded rent review; mean change +8% (FAT +4%, FBT +6%, informal +13%); median +3%; 25th percentile -7% (table 5).",
+      "official_value": "17",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_fbt_average_term_months_2024_25",
+      "value": "67",
+      "unit": "months",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "Average FBT term 67 months = 5 years 7 months (table 6).",
+      "official_value": "67",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "acre_in_hectares",
+      "value": "0.40468564224",
+      "unit": "ha",
+      "law": "Weights and Measures Act 1985 Sch 1 (acre = 4,840 sq yd; yard = 0.9144 m)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+      "status": "current",
+      "change_frequency": "fixed",
+      "note": "1 acre = 0.40468564224 ha; 1 ha = 2.4710538 acres.",
+      "official_value": "0.40468564224",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_btec_diploma",
+      "value": "D*D*=112, D*D=104, DD=96, DM=80, MM=64, MP=48, PP=32",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Pearson BTEC Level 3 National Diploma (first teaching 2016).",
+      "official_value": "D*D*=112, D*D=104, DD=96, DM=80, MM=64, MP=48, PP=32",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_btec_foundation_diploma",
+      "value": "D*=84, D=72, M=48, P=24",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Pearson BTEC Level 3 National Foundation Diploma.",
+      "official_value": "D*=84, D=72, M=48, P=24",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_btec_extended_certificate",
+      "value": "D*=56, D=48, M=32, P=16",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Pearson BTEC Level 3 National Extended Certificate; AAQ versions carry the same points. Used in the UCAS worked example (A level B + C + EC Distinction = 120).",
+      "official_value": "D*=56, D=48, M=32, P=16",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_btec_certificate",
+      "value": "D*=28, D=24, M=16, P=8",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Pearson BTEC Level 3 National Certificate.",
+      "official_value": "D*=28, D=24, M=16, P=8",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_tlevel",
+      "value": "Distinction*=168, Distinction=144, Merit=120, Pass (C+ core)=96, Pass (D/E core)=72",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "T Level overall grade.",
+      "official_value": "Distinction*=168, Distinction=144, Merit=120, Pass (C+ core)=96, Pass (D/E core)=72",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_scottish_higher",
+      "value": "A=33, B=27, C=21, D=15",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry (TARIFF SCOTLAND)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "AAABB = 153 in prose and FAQ.",
+      "official_value": "A=33, B=27, C=21, D=15",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_scottish_advanced_higher",
+      "value": "A=56, B=48, C=40, D=32",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry (TARIFF SCOTLAND)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Scores like an A level.",
+      "official_value": "A=56, B=48, C=40, D=32",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_ib_higher_level",
+      "value": "7=56, 6=48, 5=40, 4=32, 3=24, 2=16, 1=12",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry (IBO Certificate, Higher Level)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Changed for 2027 entry: 2026-entry values were 5=32, 4=24, 3=12, 2=0, 1=0 (7 and 6 unchanged). Worked IB example 220 (2027) vs 204 (2026).",
+      "official_value": "7=56, 6=48, 5=40, 4=32, 3=24, 2=16, 1=12",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_ib_standard_level",
+      "value": "7=28, 6=24, 5=20, 4=16, 3=12, 2=8, 1=6",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry (IBO Certificate, Standard Level)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Half the Higher Level value. 2026-entry values were 5=16, 4=12, 3=6, 2=0, 1=0.",
+      "official_value": "7=28, 6=24, 5=20, 4=16, 3=12, 2=8, 1=6",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_ib_tok_extended_essay",
+      "value": "A=12, B=10, C=8, D=6, E=4",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry (IBO Theory of Knowledge, Extended Essay)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Each of TOK and EE.",
+      "official_value": "A=12, B=10, C=8, D=6, E=4",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_2027_key_dates",
+      "value": "Equal consideration 13 January 2027 18:00 (Oxford, Cambridge, most medicine/dentistry/vet 15 October 2026); applications sent to choices if received by 30 June 2027; Clearing opens 2 July 2027; last day to add a Clearing choice 18 October 2027",
+      "unit": "text",
+      "law": "UCAS key dates, 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/ucas/undergraduate/getting-started/when-apply",
+      "status": "current",
+      "change_frequency": "annual (cycle dates)",
+      "note": "ucas-points and a-level-grade pages. Results day 2027 not yet published by JCQ at check.",
+      "official_value": "Equal consideration 13 January 2027 18:00 (Oxford, Cambridge, most medicine/dentistry/vet 15 October 2026); applications sent to choices if received by 30 June 2027; Clearing opens 2 July 2027; last day to add a Clearing choice 18 October 2027",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "gcse_9to1_anchor_points",
+      "value": "bottom of 7 = bottom of A; bottom of 4 = bottom of C; bottom of 1 = bottom of G; 9 and 8 cover the old A*",
+      "unit": "rule",
+      "law": "Ofqual, GCSE 9 to 1 grade scale explained (30 June 2025)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/gcse-grade-scales.ts",
+        "src/components/calculators/GCSEGradeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/gcse-9-to-1-grade-scale-explained/gcse-9-to-1-grade-scale-explained",
+      "status": "current",
+      "change_frequency": "structural",
+      "note": "Old letters to numbers used on the page: A*=8-9, A=7, B=5-6, C=4-5, D=3, E=2-3, F=1-2, G=1 (overlap on Ofqual chart).",
+      "official_value": "bottom of 7 = bottom of A; bottom of 4 = bottom of C; bottom of 1 = bottom of G; 9 and 8 cover the old A*",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "gcse_standard_pass_grade",
+      "value": 4,
+      "unit": "grade",
+      "law": "DfE, Education Secretary letter of 28 March 2017",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/gcse-grade-scales.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://educationhub.blog.gov.uk/2017/03/education-in-the-media-29-march-2017/",
+      "status": "current",
+      "change_frequency": "structural",
+      "note": "Grade 4 = standard pass, grade 5 = strong pass.",
+      "official_value": 4,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ccea_gcse_grade_scale",
+      "value": "A*, A, B, C*, C, D, E, F, G; A* realigned to grade 9 standard and C* equated to grade 5, from summer 2019",
+      "unit": "rule",
+      "law": "Department of Education NI, Minister's statement of 28 June 2016; NI Direct",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/gcse-grade-scales.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://dera.ioe.ac.uk/id/eprint/26777/1/ministers-qualifications-statement-june-2016.pdf",
+      "status": "current",
+      "change_frequency": "structural",
+      "note": "NI Direct (https://www.nidirect.gov.uk/articles/gcses) confirms the change applies to CCEA GCSEs from 2019. CCEA site refused automated fetch (403).",
+      "official_value": "A*, A, B, C*, C, D, E, F, G; A* realigned to grade 9 standard and C* equated to grade 5, from summer 2019",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "wales_gcse_grade_scale",
+      "value": "A* to G (double award A*A* to GG); Made-for-Wales GCSEs first awarded 2027 (second phase 2028) keep A* to G",
+      "unit": "rule",
+      "law": "Qualifications Wales, approach to GCSE standards; WJEC guide to results June 2026",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/gcse-grade-scales.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://qualifications.wales/regulation/approach-to-gcse-standards/",
+      "status": "current",
+      "change_frequency": "structural",
+      "note": "",
+      "official_value": "A* to G (double award A*A* to GG); Made-for-Wales GCSEs first awarded 2027 (second phase 2028) keep A* to G",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "aqa_alevel_maths_7357_paper_weights",
+      "value": "33⅓/33⅓/33⅓",
+      "unit": "percent of A level",
+      "law": "AQA A-level Mathematics 7357 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/mathematics/a-level/mathematics-7357/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "Three papers, 100 marks each.",
+      "official_value": "33⅓/33⅓/33⅓",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "aqa_alevel_biology_7402_paper_weights",
+      "value": "35/35/30",
+      "unit": "percent of A level",
+      "law": "AQA A-level Biology 7402 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "Raw marks 91/91/78. Weighted-grade worked example 80/70/85 = 78.0. Old prose said 33/33/34.",
+      "official_value": "35/35/30",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "aqa_alevel_physics_7408_paper_weights",
+      "value": "34/34/32",
+      "unit": "percent of A level",
+      "law": "AQA A-level Physics 7408 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/physics/a-level/physics-7408/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "Old prose said 33/33/34.",
+      "official_value": "34/34/32",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ocr_alevel_chemistry_h432_paper_weights",
+      "value": "37/37/26",
+      "unit": "percent of A level",
+      "law": "OCR A Level Chemistry A H432 specification v3.1 (May 2026)",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ocr.org.uk/Images/171720-specification-accredited-a-level-gce-chemistry-a-h432.pdf",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "Components 01/02/03; practical endorsement (04) reported separately.",
+      "official_value": "37/37/26",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "aqa_alevel_english_lit_a_7712_weights",
+      "value": "40/40/20 (NEA)",
+      "unit": "percent of A level",
+      "law": "AQA A-level English Literature A 7712 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/english/a-level/english-7712/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "",
+      "official_value": "40/40/20 (NEA)",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "aqa_alevel_french_7652_paper_weights",
+      "value": "50/20/30",
+      "unit": "percent of A level",
+      "law": "AQA A-level French 7652 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/french/a-level/french-7652/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "Paper 1 listening, reading and writing 50%; Paper 2 writing (essays on two works) 20%; Paper 3 speaking 30%. Old prose said writing 50%, speaking and listening 25% each.",
+      "official_value": "50/20/30",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "qaa_credits_per_full_time_year",
+      "value": 120,
+      "unit": "credits",
+      "law": "QAA Higher Education Credit Framework for England (June 2025)",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.qaa.ac.uk/the-quality-code/higher-education-credit-framework-for-england",
+      "status": "current",
+      "change_frequency": "structural",
+      "note": "Models based on the study of 120 credits in a typical academic year.",
+      "official_value": 120,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "Age bands compared with Sep 2025 (17-20 £2,031 a year earlier). 17 regions drive REGIONS in car-insurance-model.ts; regionFactor = region average / £713. Landing page https://www.confused.com/car-insurance/price-index.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "confused_car_insurance_price_index_q3_2026",
+      "value": "UK average quote £713; by age 17-20 £1,860, 20-29 £1,254, 30-39 £843, 40-49 £689, 50-59 £545, 60-69 £457, 70+ £480; age 17 £1,755, 18 £2,083, 19 £1,853; regions Inner London £1,079 ... Central and North Wales £517",
+      "unit": "GBP/year (average of five cheapest quotes, comprehensive)",
+      "law": "Confused.com Car Insurance Price Index with WTW, Q3 2026 (market)",
+      "theme": "insurance",
+      "used_by": [
+        "src/data/car-insurance-model.ts",
+        "src/components/calculators/CarInsuranceEstimateCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.confused.com/-/media/confused/price-index/historic-price-index/price-index-q3-2026/q3-2026-car-price-index-report.pdf",
+      "volatile": true,
+      "changes_next_fy": "Quarterly: Q4 2026 index due around January 2027.",
+      "official_value": "UK average quote £713; by age 17-20 £1,860, 20-29 £1,254, 30-39 £843, 40-49 £689, 50-59 £545, 60-69 £457, 70+ £480; age 17 £1,755, 18 £2,083, 19 £1,853; regions Inner London £1,079 ... Central and North Wales £517"
+    },
+    {
+      "surfaces": [
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Explains why third party only usually costs more than comprehensive; the model keeps its own cover factors (TPO 1.05, TPFT 0.95).",
+      "confidence": "medium",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "uswitch_car_insurance_by_cover_2026",
+      "value": "comprehensive £566; third party, fire and theft £949; third party only £1,252 (January to November 2026)",
+      "unit": "GBP/year (average quote)",
+      "law": "Uswitch car insurance data (market)",
+      "theme": "insurance",
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.uswitch.com/car-insurance/",
+      "volatile": true,
+      "official_value": "comprehensive £566; third party, fire and theft £949; third party only £1,252 (January to November 2026)"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Group band medians from https://www.moneysupermarket.com/car-insurance/groups/ (October 2026). Timing medians August to October 2026. Each figure labelled with its period on the page.",
+      "confidence": "medium",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "msm_car_insurance_stats_oct_2026",
+      "value": "group band medians 1-10 £418.16, 11-20 £483.32, 21-30 £537.81, 31-40 £644.34, 41-50 £789.61; NCB 0 yrs £1,165.71, 5 yrs £593.83, 9+ yrs £419.52; paid annually £515.65 vs monthly £543.80; bought on the day £692 vs 28 days ahead £411; voluntary excess £448/£500/£749; mileage £520.45/£509.21",
+      "unit": "GBP/year (median quotes)",
+      "law": "MoneySuperMarket car insurance statistics and group pages (market)",
+      "theme": "insurance",
+      "used_by": [
+        "src/data/car-insurance-model.ts",
+        "src/components/calculators/CarInsuranceEstimateCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.moneysupermarket.com/car-insurance/car-insurance-statistics/",
+      "volatile": true,
+      "official_value": "group band medians 1-10 £418.16, 11-20 £483.32, 21-30 £537.81, 31-40 £644.34, 41-50 £789.61; NCB 0 yrs £1,165.71, 5 yrs £593.83, 9+ yrs £419.52; paid annually £515.65 vs monthly £543.80; bought on the day £692 vs 28 days ahead £411; voluntary excess £448/£500/£749; mileage £520.45/£509.21"
+    },
+    {
+      "surfaces": [
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "12 months to October 2026, released 18 Nov 2026 (September 6.8%, October 2025 -2.0%).",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "ons_cpi_motor_insurance_12m_oct_2026",
+      "value": "7.4",
+      "unit": "%",
+      "law": "ONS MM23 L7U3 (CPI 12.5.4.1 motor vehicle insurance, annual rate)",
+      "theme": "insurance",
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l7u3/mm23",
+      "volatile": true,
+      "changes_next_fy": "Monthly ONS release (November figure due 16 Dec 2026).",
+      "official_value": "7.4"
+    },
+    {
+      "surfaces": [
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "",
+      "note": "ENBP is worked out for the channel the customer first used; the rule does not stop renewal prices rising year on year.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "fca_gipp_renewal_price_rule",
+      "value": "renewal price no higher than the equivalent new business price, from 1 January 2022 (home and motor)",
+      "unit": "rule",
+      "law": "FCA PS21/5 general insurance pricing practices (ICOBS 6B)",
+      "theme": "insurance",
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.fca.org.uk/publication/policy/ps21-5.pdf",
+      "official_value": "renewal price no higher than the equivalent new business price, from 1 January 2022 (home and motor)"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "",
+      "note": "personal-loan.ts NOTICE_DAYS 28, DEFERRAL_DAYS 30. Reg 5 sets the date 28 days after the notice. The 1983 Rebate Regulations deferment (2 months up to 5 years, 1 month longer) only survived for older agreements until 31 May 2007 / 31 May 2010.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "cca_early_settlement_date_deferral",
+      "value": "settlement date 28 days after notice; lender may defer by one month or 30 days on agreements over one year (up to about 58 days of interest)",
+      "unit": "rule",
+      "law": "Consumer Credit (Early Settlement) Regulations 2004 regs 5 and 6; CCA 1974 s94",
+      "theme": "loans",
+      "used_by": [
+        "src/data/personal-loan.ts",
+        "src/components/calculators/PersonalLoanCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2004/1483/regulation/6",
+      "official_value": "settlement date 28 days after notice; lender may defer by one month or 30 days on agreements over one year (up to about 58 days of interest)"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "October 2026 values. DEFAULT_APR 7.1 = the £10k figure to one decimal place; the page table and examples use 7.1%.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "boe_quoted_personal_loan_rates_oct_2026",
+      "value": "£10,000 7.11%; £5,000 11.2%",
+      "unit": "% (monthly average quoted rate, not seasonally adjusted)",
+      "law": "Bank of England Bankstats IUMHPTL and IUMBX67 (market)",
+      "theme": "loans",
+      "used_by": [
+        "src/data/personal-loan.ts",
+        "src/components/calculators/PersonalLoanCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2025&Dateto=now&SeriesCodes=IUMBX67,IUMHPTL,IUMBX68&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
+      "volatile": true,
+      "changes_next_fy": "Monthly Bankstats release; refresh with the page, not on every release.",
+      "official_value": "£10,000 7.11%; £5,000 11.2%"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "12 months to October 2026 (September: CPIH 3.6, RPI 3.9). LATEST_INDEX_MONTH.rate in uk-inflation-index.ts.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "ons_cpih_rpi_12_month_rate_oct_2026",
+      "value": "CPIH 3.7; RPI 4.2",
+      "unit": "%",
+      "law": "ONS MM23 L55O and CZBH (12-month rates)",
+      "theme": "other",
+      "used_by": [
+        "src/data/uk-inflation-index.ts",
+        "src/components/calculators/InflationCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
+      "volatile": true,
+      "changes_next_fy": "Monthly ONS release (November figure due 16 Dec 2026).",
+      "official_value": "CPIH 3.7; RPI 4.2"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "",
+      "note": "Generated from the ONS CSV downloads, release 18-11-2026. CPI monthly peak 11.1% October 2022; 2026 CPI range 2.6% (June) to 3.6% (October).",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "ons_inflation_annual_average_rates",
+      "value": "CPI (D7G7), CPIH (L55O), RPI (CZBH) annual average rates 2000-2025; 2025: CPI 3.4, CPIH 3.9, RPI 4.1",
+      "unit": "%",
+      "law": "ONS MM23 annual average rates",
+      "theme": "other",
+      "used_by": [
+        "src/data/uk-inflation-index.ts",
+        "src/components/calculators/InflationCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
+      "changes_next_fy": "Add 2026 annual averages with the January 2027 figures (published February 2027).",
+      "official_value": "CPI (D7G7), CPIH (L55O), RPI (CZBH) annual average rates 2000-2025; 2025: CPI 3.4, CPIH 3.9, RPI 4.1"
+    },
+    {
+      "surfaces": [
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "",
+      "note": "December 2003 switch: https://www.bankofengland.co.uk/-/media/boe/files/letter/2003/chancellor-letter-annex-101203.pdf",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "boe_inflation_target",
+      "value": "2% CPI; open letter to the Chancellor if more than 1 percentage point either side; CPI target since December 2003 (replaced 2.5% RPIX)",
+      "unit": "rule",
+      "law": "Bank of England remit (set by HM Treasury)",
+      "theme": "other",
+      "used_by": [
+        "src/components/calculators/InflationCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.bankofengland.co.uk/monetary-policy/inflation",
+      "official_value": "2% CPI; open letter to the Chancellor if more than 1 percentage point either side; CPI target since December 2003 (replaced 2.5% RPIX)"
+    },
+    {
+      "surfaces": [
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "",
+      "note": "Judicial review dismissed 1 September 2022. RPI no longer an accredited official statistic (ONS October 2026 bulletin).",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "uksa_rpi_reform_2030",
+      "value": "CPIH methods and data sources brought into RPI from February 2030",
+      "unit": "rule",
+      "law": "UK Statistics Authority and HM Treasury response, 25 November 2020",
+      "theme": "other",
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://uksa.statisticsauthority.gov.uk/news/response-to-the-joint-consultation-on-reforming-the-methodology-of-the-retail-prices-index",
+      "official_value": "CPIH methods and data sources brought into RPI from February 2030"
+    },
+    {
+      "key": "holiday_irregular_accrual_rounding",
+      "value": "per pay period: under 0.5 hour counts as 0, 0.5 hour or more as 1 hour",
+      "unit": "rule",
+      "law": "Working Time Regulations 1998 reg 15B(5)",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/holiday-entitlement.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/HolidayEntitlementCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "gov.uk example: 30 hours in a weekly pay period x 12.07% = 3.621, so 4 hours. Calculator rounds each pay period, not the year total.",
+      "official_value": "per pay period: under 0.5 hour counts as 0, 0.5 hour or more as 1 hour",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "holiday_part_day_rounding",
+      "value": "fraction of a day: under a half counts as a half day, over a half as a whole day",
+      "unit": "rule",
+      "law": "Working Time Regulations 1998 reg 15A(2)",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/holiday-entitlement.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/HolidayEntitlementCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "gov.uk starter example: 28 / 12 = 2.33, rounded up to 2.5 days.",
+      "official_value": "fraction of a day: under a half counts as a half day, over a half as a whole day",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "holiday_carry_over_max_days_28_day_worker",
+      "value": 8,
+      "unit": "days",
+      "law": "Working Time Regulations 1998 reg 13A (carry-over of the additional 1.6 weeks)",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": 8,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "holiday_sickness_carry_over_days",
+      "value": "20 (regular hours, whole year) / 28 (irregular hours or part-year)",
+      "unit": "days",
+      "law": "Working Time Regulations 1998 reg 13 (sickness carry-over)",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "20 (regular hours, whole year) / 28 (irregular hours or part-year)",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "holiday_sickness_carry_over_window_months",
+      "value": 18,
+      "unit": "months",
+      "law": "Working Time Regulations 1998 reg 13(15)",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/13",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Carried-over sickness leave must be taken within 18 months of the end of the leave year it arose in.",
+      "official_value": 18,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "holiday_records_retention_years",
+      "value": "6 years from the date made, from 6 April 2026",
+      "unit": "rule",
+      "law": "Working Time Regulations 1998, holiday record-keeping duty from 6 April 2026",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/holiday-entitlement-rights/holiday-pay",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "6 years from the date made, from 6 April 2026",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "holiday_notice_rule",
+      "value": "twice the length of the leave, plus 1 day",
+      "unit": "rule",
+      "law": "Working Time Regulations 1998 reg 15(4)",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/holiday-entitlement-rights/booking-time-off",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "twice the length of the leave, plus 1 day",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "bank_holiday_counts_2026_2027",
+      "value": "England and Wales 8 and 8; Scotland 10 and 9; Northern Ireland 10 and 10",
+      "unit": "days",
+      "law": "Banking and Financial Dealings Act 1971 / royal proclamation",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/holiday-entitlement.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/HolidayEntitlementCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/bank-holidays.json",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Scotland 2026 includes the 15 June 2026 World Cup holiday. Roll each January for the next calendar year.",
+      "official_value": "England and Wales 8 and 8; Scotland 10 and 9; Northern Ireland 10 and 10",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "ni_class1_weekly_pt_uel_2026_27",
+      "value": "242 / 967",
+      "unit": "GBP/week",
+      "law": "NI Class 1 (2026-27)",
+      "theme": "national_insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/uk-paye.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Primary threshold / upper earnings limit per week; unchanged for 2027-28 (Budget 2026 Annex A).",
+      "official_value": "242 / 967",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "student_loan_period_thresholds_2026_27",
+      "value": "Plan 1 2,241.66 / 517.30; Plan 2 2,448.75 / 565.09; Plan 4 2,816.25 / 649.90; Plan 5 2,083.33 / 480.76; Postgraduate 1,750 / 403.84 (monthly / weekly)",
+      "unit": "GBP",
+      "law": "Education (Student Loans) (Repayment) Regulations 2009",
+      "theme": "student_loans",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/uk-paye.ts",
+        "src/data/bonus-tax.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/BonusTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "9% above the threshold (6% Postgraduate), per pay period; deductions rounded down to the pound.",
+      "official_value": "Plan 1 2,241.66 / 517.30; Plan 2 2,448.75 / 565.09; Plan 4 2,816.25 / 649.90; Plan 5 2,083.33 / 480.76; Postgraduate 1,750 / 403.84 (monthly / weekly)",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "earnings_receipt_timing_rule",
+      "value": "earlier of payment and becoming entitled to payment",
+      "unit": "rule",
+      "law": "ITEPA 2003 s.18",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/1/section/18",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Bonus page: decides which tax year a bonus falls in.",
+      "official_value": "earlier of payment and becoming entitled to payment",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "company_car_fuel_benefit_multiplier_2027_28",
+      "value": 30200,
+      "unit": "GBP",
+      "law": "ITEPA 2003 s.150 (to be set by SI)",
+      "theme": "company_car",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/company-car-tax.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Announced at Budget 2026 (OOTLAR 2.x: car fuel benefit charge multiplier £30,200 for 2027-28, legislation by statutory instrument). Status announced until the SI is made.",
+      "official_value": 30200,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "announced": true
+    },
+    {
+      "key": "company_car_payrolling_mandatory_from",
+      "value": "6 April 2027",
+      "unit": "date",
+      "law": "Finance Bill 2026-27 (mandatory payrolling of benefits in kind)",
+      "theme": "company_car",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
+      "status": "current",
+      "change_frequency": "once",
+      "note": "Cars, vans, fuel and medical benefits from 6 April 2027; legislation in Finance Bill 2026-27, so the pages say \"due to\".",
+      "official_value": "6 April 2027",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "company_car_bik_table_2027_28_to_2030_31",
+      "value": "1-50 g/km: 2027/28 5/8/11/15/17% by range, then 18% (2028/29), 19% (2029/30), 20% (2030/31) whatever the range; 75 g/km+ rises 1 point a year from 2028/29; cap 37/37/38/39/40%",
+      "unit": "percent",
+      "law": "ITEPA 2003 s.139; Budget 2026 Annex A (2030/31 announced)",
+      "theme": "company_car",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/company-car-tax.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Calculator later-years table: ZERO_EMISSION, RANGE_BANDS, LOW_CO2_ROWS, ABOVE_75_OFFSET, MAX_PERCENT in company-car-tax.ts match Annex A row for row (checked 2026-12-04).",
+      "official_value": "1-50 g/km: 2027/28 5/8/11/15/17% by range, then 18% (2028/29), 19% (2029/30), 20% (2030/31) whatever the range; 75 g/km+ rises 1 point a year from 2028/29; cap 37/37/38/39/40%",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "company_car_phev_deemed_1gkm_rule",
+      "value": "registered 1 Jan 2025 to 5 Apr 2028, 51 g/km or more on V5C, electric range at least 1 mile, Euro status not 6d-ISC-FCM or 6e: taxed as 1 g/km",
+      "unit": "rule",
+      "law": "ITEPA 2003 s.139 as amended (deemed CO2 for PHEVs)",
+      "theme": "company_car",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/company-car-tax.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-company-benefits/tax-on-company-cars",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "registered 1 Jan 2025 to 5 Apr 2028, 51 g/km or more on V5C, electric range at least 1 mile, Euro status not 6d-ISC-FCM or 6e: taxed as 1 g/km",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "company_car_unavailable_period_min_days",
+      "value": 30,
+      "unit": "days",
+      "law": "ITEPA 2003 s.143",
+      "theme": "company_car",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/company-car-tax.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/1/section/143",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": 30,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "company_car_opra_exempt_max_co2",
+      "value": 75,
+      "unit": "g/km",
+      "law": "Optional remuneration arrangements (ITEPA 2003, Finance Act 2017)",
+      "theme": "company_car",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/company-car-tax.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/CompanyCarTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/salary-sacrifice-and-the-effects-on-paye",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "At 75 g/km or less the normal car benefit is used even under salary sacrifice; above it, the higher of the benefit and the salary given up.",
+      "official_value": 75,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "spp_standard_weekly_rate_from_apr_2027",
+      "value": "201.11",
+      "unit": "GBP/week",
+      "law": "Social Security Benefits Up-rating Order 2027 (proposed)",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Proposed rate for weeks after the April 2027 uprating; same figure as smp_standard_weekly_rate_from_apr_2027.",
+      "official_value": "201.11",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "spp_earnings_threshold_from_apr_2027",
+      "value": "133",
+      "unit": "GBP/week",
+      "law": "Class 1 LEL 2027-28 (SSCBA 1992 s.171ZA(2)(c))",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "The LEL that counts is the one in force at the end of the qualifying week, so £133 applies where the expected week of childbirth starts on or after Sunday 18 July 2027. Also in the proposed benefit rates 2027-28.",
+      "official_value": "133",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "statutory_pay_recovery_small_employer_rate",
+      "value": "109",
+      "unit": "%",
+      "law": "Small Employers' Relief (statutory pay recovery)",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "92% otherwise (smp_employer_reclaim_rate).",
+      "official_value": "109",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "small_employers_relief_class1_ni_limit",
+      "value": 45000,
+      "unit": "GBP",
+      "law": "Small Employers' Relief: total Class 1 NI in the last complete tax year",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": 45000,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "spp_leave_window_weeks",
+      "value": 52,
+      "unit": "weeks",
+      "law": "Paternity and Adoption Leave Regulations 2002 (as amended 2024)",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/employers-paternity-pay-leave/entitlement",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Leave must end within 52 weeks of the birth (or the due date if the baby is early).",
+      "official_value": 52,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "spp_leave_notice_days",
+      "value": 28,
+      "unit": "days",
+      "law": "Paternity and Adoption Leave Regulations 2002 (as amended 2024)",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/data/employment-examples.ts",
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/employers-paternity-pay-leave/notice-period",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": 28,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "spp_refusal_form_spp1_days",
+      "value": 28,
+      "unit": "days",
+      "law": "SPP employer guidance (form SPP1)",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/employers-paternity-pay-leave/refuse-pay-form-spp1",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": 28,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "spp_records_retention",
+      "value": "3 years from the end of the tax year they relate to",
+      "unit": "rule",
+      "law": "SPP employer guidance (records)",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/employers-paternity-pay-leave/records",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "3 years from the end of the tax year they relate to",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "paternity_antenatal_time_off",
+      "value": "2 appointments, up to 6.5 hours each, unpaid",
+      "unit": "rule",
+      "law": "Employment Rights Act 1996 s.57ZE",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/paternity-pay-leave",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "",
+      "official_value": "2 appointments, up to 6.5 hours each, unpaid",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "employment page rewrite 2026-12-04, checked at source"
     }
   ],
   "status_summary": {
-    "current": 1771,
+    "current": 1782,
     "retired": 24,
     "historical": 24,
     "superseded_by_component": 4,

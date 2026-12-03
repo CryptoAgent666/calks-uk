@@ -1,95 +1,171 @@
 import { useState, useMemo } from 'react'
+import {
+  QUALS, qualById, pointsFor, tariffTotal, aLevelEquivalent, evenProfile, topUpFor,
+  COMMON_OFFERS, ENTRY_YEAR, type Entry, type QualId, type TariffQual,
+} from '@/data/ucas-tariff'
 
-const A_LEVEL_POINTS: Record<string, number> = { 'A*': 56, 'A': 48, 'B': 40, 'C': 32, 'D': 24, 'E': 16 }
-const BTEC_POINTS: Record<string, number> = { 'D*D*D*': 168, 'D*D*D': 160, 'D*DD': 152, 'DDD': 144, 'DDM': 128, 'DMM': 112, 'MMM': 96, 'MMP': 80, 'MPP': 64, 'PPP': 48 }
-const AS_LEVEL_POINTS: Record<string, number> = { 'A': 20, 'B': 16, 'C': 12, 'D': 10, 'E': 6 }
-const EPQ_POINTS: Record<string, number> = { 'A*': 28, 'A': 24, 'B': 20, 'C': 16, 'D': 12, 'E': 8 }
+// Tariff values, grade profiles and the top-up maths live in src/data/ucas-tariff.ts, shared with
+// the page copy and its tables (UCAS Tariff tables for 2027 entry).
+
+const DEFAULT_ENTRIES: Entry[] = [
+  { qual: 'alevel', grade: 'A' },
+  { qual: 'alevel', grade: 'B' },
+  { qual: 'alevel', grade: 'B' },
+]
+const GROUPS: TariffQual['group'][] = ['England, Wales and NI', 'Vocational', 'Scotland', 'International Baccalaureate']
+
+/** A middle grade to start a new row on, so the total moves visibly but plausibly */
+const startGrade = (id: QualId) => {
+  const g = qualById(id).grades
+  return g[Math.min(2, g.length - 1)][0]
+}
+
+function describe(total: number): string {
+  if (total < 48) return 'below three A levels at E (48 points)'
+  const exact = evenProfile(total)
+  if (exact) return `the same as ${exact} at A level`
+  const below = aLevelEquivalent(total)
+  const above = aLevelEquivalent(total + 8)
+  if (below && total >= 168) return `more than A*A*A* at A level (${below.points})`
+  return below && above ? `between ${below.profile} (${below.points}) and ${above.profile} (${above.points}) at A level` : ''
+}
 
 export default function UcasPointsCalculator() {
-  const [aLevels, setALevels] = useState<string[]>(['A', 'B', 'B'])
-  const [asLevels, setAsLevels] = useState<string[]>([])
-  const [epq, setEpq] = useState('')
-  const [btec, setBtec] = useState('')
+  const [entries, setEntries] = useState<Entry[]>(DEFAULT_ENTRIES)
+  const [target, setTarget] = useState('136')
 
-  const total = useMemo(() => {
-    let points = 0
-    aLevels.forEach(g => { points += A_LEVEL_POINTS[g] || 0 })
-    asLevels.forEach(g => { points += AS_LEVEL_POINTS[g] || 0 })
-    if (epq) points += EPQ_POINTS[epq] || 0
-    if (btec) points += BTEC_POINTS[btec] || 0
-    return points
-  }, [aLevels, asLevels, epq, btec])
+  const addEntry = () => {
+    const qual = entries.length ? entries[entries.length - 1].qual : 'alevel'
+    setEntries([...entries, { qual, grade: startGrade(qual) }])
+  }
+  const removeEntry = (i: number) => setEntries(entries.filter((_, idx) => idx !== i))
+  const updateEntry = (i: number, patch: Partial<Entry>) =>
+    setEntries(entries.map((e, idx) => {
+      if (idx !== i) return e
+      // a new qualification has its own grade scale
+      if (patch.qual && patch.qual !== e.qual) return { qual: patch.qual, grade: startGrade(patch.qual) }
+      return { ...e, ...patch }
+    }))
 
-  const addALevel = () => setALevels(prev => [...prev, 'C'])
-  const removeALevel = (i: number) => setALevels(prev => prev.filter((_, idx) => idx !== i))
-  const updateALevel = (i: number, grade: string) => setALevels(prev => prev.map((g, idx) => idx === i ? grade : g))
-
-  const addASLevel = () => setAsLevels(prev => [...prev, 'C'])
-  const removeASLevel = (i: number) => setAsLevels(prev => prev.filter((_, idx) => idx !== i))
+  const r = useMemo(() => tariffTotal(entries), [entries])
+  const t = Math.max(0, Math.round(parseFloat(target) || 0))
+  const gap = t - r.total
+  const topUp = topUpFor(gap)
+  const has = (id: QualId) => entries.some((e) => e.qual === id)
 
   return (
     <div className="space-y-6">
-      {/* A-Levels */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold">A-Levels</h3>
-          <button onClick={addALevel} className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">+ Add A-Level</button>
+          <h3 className="text-sm font-semibold">Your qualifications and grades</h3>
+          <button onClick={addEntry} className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">+ Add</button>
         </div>
         <div className="space-y-2">
-          {aLevels.map((grade, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <span className="text-sm text-muted-foreground w-20">A-Level {i + 1}</span>
-              <select value={grade} onChange={(e) => updateALevel(i, e.target.value)} className="flex-1 rounded-lg border border-input bg-background px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
-                {Object.entries(A_LEVEL_POINTS).map(([g, p]) => <option key={g} value={g}>{g} ({p} points)</option>)}
+          {entries.map((e, i) => (
+            <div key={i} className="flex flex-wrap items-center gap-2">
+              <select
+                value={e.qual}
+                onChange={(ev) => updateEntry(i, { qual: ev.target.value as QualId })}
+                aria-label={`Qualification ${i + 1}`}
+                className="min-w-0 flex-1 basis-48 rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring"
+              >
+                {GROUPS.map((g) => (
+                  <optgroup key={g} label={g}>
+                    {QUALS.filter((q) => q.group === g).map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}
+                  </optgroup>
+                ))}
               </select>
-              <button onClick={() => removeALevel(i)} className="px-2 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
+              <select
+                value={e.grade}
+                onChange={(ev) => updateEntry(i, { grade: ev.target.value })}
+                aria-label={`Grade for qualification ${i + 1}`}
+                className="min-w-0 basis-36 flex-1 sm:flex-none rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring"
+              >
+                {qualById(e.qual).grades.map(([g, p]) => <option key={g} value={g}>{g} ({p} points)</option>)}
+              </select>
+              <button onClick={() => removeEntry(i)} aria-label={`Remove qualification ${i + 1}`} className="px-2.5 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
             </div>
           ))}
+          {entries.length === 0 && <p className="text-sm text-muted-foreground">No qualifications yet. Press + Add to start.</p>}
         </div>
       </div>
 
-      {/* AS-Levels */}
-      <div>
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold">AS-Levels (optional)</h3>
-          <button onClick={addASLevel} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">+ Add AS-Level</button>
+      <div className="max-w-xs">
+        <label htmlFor="ucas-target" className="block text-sm font-medium mb-2">Offer you are aiming for (UCAS points)</label>
+        <input
+          id="ucas-target"
+          type="number"
+          inputMode="numeric"
+          min="0"
+          step="8"
+          value={target}
+          onChange={(ev) => setTarget(ev.target.value)}
+          className="w-full rounded-lg border border-input bg-background px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring"
+        />
+      </div>
+
+      <div className="space-y-4 animate-fade-in-up" aria-live="polite">
+        <div className="rounded-2xl bg-primary/10 p-6 text-center">
+          <p className="text-sm text-muted-foreground">Total UCAS Tariff points ({ENTRY_YEAR} entry)</p>
+          <p className="text-4xl font-bold text-primary mt-1">{r.total}</p>
+          {entries.length > 0 && <p className="text-sm text-muted-foreground mt-2">That is {describe(r.total)}.</p>}
         </div>
-        {asLevels.map((grade, i) => (
-          <div key={i} className="flex items-center gap-2 mb-2">
-            <span className="text-sm text-muted-foreground w-20">AS {i + 1}</span>
-            <select value={grade} onChange={(e) => setAsLevels(prev => prev.map((g, idx) => idx === i ? e.target.value : g))} className="flex-1 rounded-lg border border-input bg-background px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
-              {Object.entries(AS_LEVEL_POINTS).map(([g, p]) => <option key={g} value={g}>{g} ({p} points)</option>)}
-            </select>
-            <button onClick={() => removeASLevel(i)} className="px-2 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
+
+        {t > 0 && (
+          <div className={`rounded-xl p-4 text-sm ${gap <= 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-orange-100 dark:bg-orange-950'}`}>
+            {gap <= 0 ? (
+              <p className="font-medium text-green-800 dark:text-green-300">You meet a {t}-point offer{gap < 0 ? ` with ${-gap} points to spare` : ' exactly'}.</p>
+            ) : (
+              <>
+                <p className="font-medium text-orange-800 dark:text-orange-300">You are {gap} points short of {t}.</p>
+                <p className="mt-1 text-muted-foreground">
+                  {topUp.epq || topUp.as
+                    ? <>On its own, {[topUp.epq && `an EPQ at ${topUp.epq[0]} (${topUp.epq[1]})`, topUp.as && `an AS at ${topUp.as[0]} (${topUp.as[1]})`].filter(Boolean).join(' or ')} would close the gap, if the course counts them.</>
+                    : <>That is more than an EPQ at A* (28 points) can add, so it needs higher grades in your main qualifications.</>}
+                </p>
+              </>
+            )}
+            <p className="mt-2 text-xs text-muted-foreground">Many courses make offers in grades, not points, and some count only your best three A levels or name required subjects. Check the course page.</p>
           </div>
-        ))}
-      </div>
+        )}
 
-      {/* EPQ */}
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium mb-2">EPQ (optional)</label>
-          <select value={epq} onChange={(e) => setEpq(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="EPQ (optional)">
-            <option value="">None</option>
-            {Object.entries(EPQ_POINTS).map(([g, p]) => <option key={g} value={g}>{g} ({p} points)</option>)}
-          </select>
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-2">BTEC Extended Diploma (optional)</label>
-          <select value={btec} onChange={(e) => setBtec(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="BTEC Extended Diploma (optional)">
-            <option value="">None</option>
-            {Object.entries(BTEC_POINTS).map(([g, p]) => <option key={g} value={g}>{g} ({p} points)</option>)}
-          </select>
-        </div>
-      </div>
+        {r.aLevelCount > 3 && (
+          <div className="rounded-xl bg-muted/50 p-4 text-center text-sm">
+            <p className="text-muted-foreground">Best three A levels only</p>
+            <p className="text-xl font-bold">{r.bestThreeALevels} points</p>
+            <p className="text-xs text-muted-foreground mt-1">UCAS notes that some universities accept Tariff points only from your highest-scoring three A levels.</p>
+          </div>
+        )}
 
-      {/* Total */}
-      <div className="rounded-2xl bg-primary/10 p-6 text-center animate-fade-in-up">
-        <p className="text-sm text-muted-foreground">Total UCAS Tariff Points</p>
-        <p className="text-4xl font-bold text-primary mt-1">{total}</p>
-        <p className="text-sm text-muted-foreground mt-2">
-          {total >= 144 ? 'Competitive for top universities' : total >= 112 ? 'Good range of university options' : total >= 80 ? 'Many universities accept this' : 'Consider additional qualifications'}
-        </p>
+        {entries.length > 0 && (
+          <div className="rounded-xl border border-border overflow-hidden">
+            <table className="w-full text-sm">
+              <tbody>
+                {entries.map((e, i) => (
+                  <tr key={i} className="border-b border-border last:border-0">
+                    <td className="p-2.5 text-muted-foreground">{qualById(e.qual).short} {e.grade}</td>
+                    <td className="p-2.5 text-right tabular-nums font-medium">{pointsFor(e.qual, e.grade)}</td>
+                  </tr>
+                ))}
+                <tr className="bg-muted/30"><td className="p-2.5 font-semibold">Total</td><td className="p-2.5 text-right tabular-nums font-bold">{r.total}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
+          <p className="font-medium text-foreground">Typical offers in points</p>
+          <div className="flex flex-wrap gap-2 mt-2">
+            {COMMON_OFFERS.map((o) => (
+              <span key={o} className={`px-2 py-1 rounded text-xs ${r.total >= o ? 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300' : 'bg-muted'}`}>
+                {o} ({evenProfile(o)}) {r.total >= o ? 'met' : 'not met'}
+              </span>
+            ))}
+          </div>
+          {has('as') && has('alevel') && <p className="mt-3">An AS in the same subject as one of your A levels may not count as well: UCAS says some universities do not count a lower qualification in the same subject as a higher one.</p>}
+          {has('higher') && has('adv-higher') && <p className="mt-3">If a Higher and an Advanced Higher are in the same subject, check whether the university counts both; some count only the higher one.</p>}
+          <p className="mt-3">Working from predicted A-level grades? The <a href="/calculator/a-level-grade-calculator/" className="text-primary underline">A-level grade calculator</a> sets them against typical university offers, and the <a href="/calculator/gcse-grade-calculator/" className="text-primary underline">GCSE grade calculator</a> covers the year 11 results most sixth forms ask for.</p>
+        </div>
       </div>
     </div>
   )

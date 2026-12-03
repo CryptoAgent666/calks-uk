@@ -20,11 +20,11 @@ Calks.uk provides over 330 free UK-focused calculators across 20 categories. All
 - Health & Wellbeing: BMI, calories, macros, heart rate zones, sleep calculator
 - Construction: Bricks, concrete, tiles, timber, flooring, roofing, insulation
 - Energy: Energy bills, solar panels, EV savings, heat pump, EPC rating
-- Education: Student loan repayment, UCAS points, GPA, university costs
+- Education: GCSE grades and Attainment 8, A-level grades, UCAS Tariff points (2027 entry), weighted grades and the mark needed, degree classification, student loan repayment, university costs
 - Insurance: Life, home, car, pet, travel, income protection
 - Immigration: Visa fees, ILR, citizenship, spouse visa, points calculator
 - Legal: Court fees, probate, divorce settlement, personal injury
-- Farming: Crop yield, fertiliser, farm costs, ELM payments
+- Farming: Crop yield, fertiliser, farm costs, ELM payments, farm rent per acre, farm inheritance tax (APR/BPR)
 - Maths: Percentage, fractions, standard deviation, probability
 - Gardening: Lawn seed, mulch, topsoil, raised beds, fencing
 - Everyday Tools: Currency converter, tip calculator, date calculator, unit converters
@@ -38,6 +38,7 @@ All rates and thresholds come from official UK government sources:
 - Office for National Statistics (inflation indices)
 - The Pensions Regulator (auto-enrolment rates)
 - Student Loans Company (repayment thresholds)
+- UCAS, Ofqual and exam board specifications (Tariff points, GCSE grading, A-level paper weightings)
 
 ## Tax Year
 

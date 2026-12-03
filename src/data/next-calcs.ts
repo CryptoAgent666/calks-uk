@@ -15,6 +15,22 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
     { slug: 'ks2-sats-scaled-score-calculator', why: 'Convert KS2 SATs raw marks to scaled scores' },
     { slug: 'a-level-grade-calculator', why: 'See which university offers your grades meet' },
   ],
+  // Education cluster: grades to points to offers, and the mark still needed
+  'a-level-grade-calculator': [
+    { slug: 'ucas-points-calculator', why: 'Add AS, EPQ, BTEC or Highers to your Tariff total' },
+    { slug: 'weighted-grade-calculator', why: 'Find the mark you need on papers still to sit' },
+    { slug: 'degree-classification-calculator', why: 'Plan ahead for a First or a 2:1 at university' },
+  ],
+  'ucas-points-calculator': [
+    { slug: 'a-level-grade-calculator', why: 'Match your A-level grades to typical offers' },
+    { slug: 'weighted-grade-calculator', why: 'Find the mark you need on papers still to sit' },
+    { slug: 'student-maintenance-loan-calculator', why: 'Work out your maintenance loan for university' },
+  ],
+  'weighted-grade-calculator': [
+    { slug: 'degree-classification-calculator', why: 'Combine year averages into a degree class' },
+    { slug: 'exam-score-calculator', why: 'Turn raw marks on one paper into a percentage' },
+    { slug: 'a-level-grade-calculator', why: 'Turn expected grades into a profile such as ABB' },
+  ],
   'premium-bonds-calculator': [
     { slug: 'ns-i-savings-calculator', why: 'Compare with interest from an NS&I savings account' },
     { slug: 'savings-interest-tax-calculator', why: 'Check whether your savings interest is taxed' },
@@ -66,9 +82,19 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
     { slug: 'percentage-calculator', why: 'Percentages and percentage change' },
   ],
   'farm-tenancy-calculator': [
+    { slug: 'land-rent-per-acre-calculator', why: 'Rent per acre and per hectare for the whole holding' },
     { slug: 'farm-operating-cost-calculator', why: 'Cost per hectare and break-even price' },
     { slug: 'elm-payment-calculator', why: 'Sustainable Farming Incentive payments' },
-    { slug: 'agricultural-worker-wage-calculator', why: 'Minimum pay for farm workers' },
+  ],
+  'land-rent-per-acre-calculator': [
+    { slug: 'farm-tenancy-calculator', why: 'Tenancy types, rent reviews and compensation' },
+    { slug: 'farm-operating-cost-calculator', why: 'Cost per hectare and break-even price' },
+    { slug: 'farm-inheritance-tax-calculator', why: 'Inheritance tax relief on farmed and let land' },
+  ],
+  'farm-inheritance-tax-calculator': [
+    { slug: 'inheritance-tax-calculator', why: 'The whole estate, with gifts and the residence band' },
+    { slug: 'inheritance-tax-pension-calculator', why: 'Pensions that will count towards the estate' },
+    { slug: 'land-rent-per-acre-calculator', why: 'What the land would let for instead' },
   ],
   'business-rates-calculator': [
     { slug: 'corporation-tax-calculator', why: 'Corporation Tax with marginal relief' },
@@ -94,6 +120,26 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
     { slug: 'car-tax-calculator', why: 'Annual road tax (VED) once it is registered' },
     { slug: 'currency-converter', why: 'Convert the purchase price to pounds' },
     { slug: 'car-insurance-estimate-calculator', why: 'Estimate the insurance premium' },
+  ],
+  'holiday-entitlement-calculator': [
+    { slug: 'zero-hours-calculator', why: 'Holiday pay on varying hours by the 52-week average' },
+    { slug: 'notice-period-calculator', why: 'Notice you owe or are owed when you leave' },
+    { slug: 'pro-rata-salary-calculator', why: 'Pay for a part-time or part-year job' },
+  ],
+  'bonus-tax-calculator': [
+    { slug: 'sixty-percent-tax-trap-calculator', why: 'What the Personal Allowance taper costs you' },
+    { slug: 'salary-sacrifice-calculator', why: 'Compare sacrifice with paying in from net pay' },
+    { slug: 'take-home-pay-calculator', why: 'Take-home pay in an ordinary month' },
+  ],
+  'company-car-tax-calculator': [
+    { slug: 'ev-salary-sacrifice-calculator', why: 'An electric car through salary sacrifice' },
+    { slug: 'benefits-in-kind-calculator', why: 'Tax on other perks from your employer' },
+    { slug: 'mileage-allowance-calculator', why: 'Tax-free mileage in your own car instead' },
+  ],
+  'paternity-pay-calculator': [
+    { slug: 'shared-parental-pay-calculator', why: 'Share leave and pay with your partner' },
+    { slug: 'maternity-pay-calculator', why: 'Statutory Maternity Pay week by week' },
+    { slug: 'take-home-pay-calculator', why: 'Net pay for the month with paternity pay in it' },
   ],
   'first-homes-scheme-calculator': [
     { slug: 'stamp-duty-first-time-buyer-calculator', why: 'First-time buyer Stamp Duty relief' },

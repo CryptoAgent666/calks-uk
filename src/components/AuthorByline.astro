@@ -18,11 +18,13 @@ const VERIFICATION_BY_SLUG: Record<string, string> = {
   'paint-calculator': 'Checked against Dulux product data, HSE guidance and Checkatrade prices, 2026',
   'gravel-calculator': 'Planning rules from the Planning Portal and GOV.UK guidance; prices from merchants, November 2026',
   'wallpaper-calculator': 'Roll sizes from published guides; labour from Checkatrade, October 2026',
-  'gcse-grade-calculator': 'Checked against Ofqual 9 to 1 grading, 2026',
-  'a-level-grade-calculator': 'Checked against Ofqual and UCAS 2026 guidance',
+  'gcse-grade-calculator': 'Checked against Ofqual, DfE, Department of Education NI and Qualifications Wales grading guidance, December 2026',
+  'a-level-grade-calculator': 'Checked against Ofqual guidance and the UCAS Tariff and key dates for 2027 entry',
   'gpa-calculator': 'Checked against the Higher Education Academy GPA scale and Office for Students data; classification is indicative',
   'exam-score-calculator': 'Methodology reviewed for 2026',
-  'weighted-grade-calculator': 'Methodology reviewed for 2026',
+  'weighted-grade-calculator': 'A-level paper weightings checked against AQA and OCR specifications, December 2026',
+  // UCAS Tariff points are UCAS's, published per entry year, not student-finance rates
+  'ucas-points-calculator': 'Checked against the UCAS Tariff tables and key dates for 2027 entry, December 2026',
   'progress-8-calculator': 'Checked against DfE and Standards and Testing Agency publications, 2026',
   'ks2-sats-scaled-score-calculator': 'Checked against DfE and Standards and Testing Agency publications, 2026',
   'degree-classification-calculator': 'Checked against published university regulations, 2026; classification is indicative',
@@ -30,6 +32,8 @@ const VERIFICATION_BY_SLUG: Record<string, string> = {
   'self-assessment-tax-calculator': 'Verified against HMRC and GOV.UK 2025/26 and 2026/27 rates, December 2026',
   'self-assessment-penalty-calculator': 'Verified against GOV.UK, HMRC interest rates of 24 November 2026 and Finance Act 2009',
   'payments-on-account-calculator': 'Verified against GOV.UK and HMRC Self Assessment manual, December 2026',
+  'farm-inheritance-tax-calculator': 'Verified against Finance Act 2026 Schedule 12, HMRC Inheritance Tax Manual and GOV.UK, December 2026',
+  'land-rent-per-acre-calculator': 'Checked against Defra Farm Rents in England 2024/25 (published February 2026)',
   'service-charge-calculator': 'Checked against the Landlord and Tenant Act 1985 and GOV.UK leasehold guidance',
   // leasehold law, Right to Buy and scheme rules come from statute and GOV.UK, not lenders or the FCA
   'ground-rent-calculator': 'Checked against legislation.gov.uk and GOV.UK leasehold guidance, December 2026',
@@ -107,7 +111,7 @@ const DATED_BADGE_CATEGORIES = new Set([
 const NO_BADGE_SLUGS = new Set([
   'gcse-grade-calculator', 'a-level-grade-calculator', 'gpa-calculator', 'exam-score-calculator',
   'weighted-grade-calculator', 'progress-8-calculator', 'ks2-sats-scaled-score-calculator',
-  'degree-classification-calculator',
+  'degree-classification-calculator', 'ucas-points-calculator',
 ])
 const showDatedBadge = !!category && DATED_BADGE_CATEGORIES.has(category) && !NO_BADGE_SLUGS.has(slug)
 
