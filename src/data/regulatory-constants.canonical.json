@@ -8942,17 +8942,19 @@
         "prose"
       ],
       "used_by": [
+        "src/data/gcse-grade-scales.ts",
+        "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/publications/gcse-9-to-1-grade-scale-explained/gcse-9-to-1-grade-scale-explained",
+      "source_url": "https://educationhub.blog.gov.uk/2017/03/education-in-the-media-29-march-2017/",
       "status": "current",
       "change_frequency": "",
       "note": "Grade 5 = strong pass; grade 4 = standard pass for English/Maths (gcse-grade-calculator)",
-      "official_value": "5",
+      "official_value": 5,
       "confidence": "high",
       "freshness_note": "DfE: grade 5 = strong pass, grade 4 = standard pass on the 9-1 scale; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "gift_aid_basic_rate_gross_up",
@@ -27227,7 +27229,7 @@
       "key": "ucas_alevel_a_points",
       "value": "48",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27235,21 +27237,21 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level A = 48 points (ucas-points, a-level-grade)",
       "official_value": "48",
       "confidence": "high",
       "freshness_note": "UCAS Tariff (post-2017, stable): A-level A = 48 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_alevel_astar_points",
       "value": "56",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27257,21 +27259,21 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level A* = 56 points (ucas-points, a-level-grade)",
       "official_value": "56",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level A* = 56 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_alevel_b_points",
       "value": "40",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27279,21 +27281,21 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level B = 40 points (ucas-points, a-level-grade)",
       "official_value": "40",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level B = 40 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_alevel_c_points",
       "value": "32",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27301,21 +27303,21 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level C = 32 points (ucas-points, a-level-grade)",
       "official_value": "32",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level C = 32 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_alevel_d_points",
       "value": "24",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27323,21 +27325,21 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level D = 24 points (ucas-points, a-level-grade)",
       "official_value": "24",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level D = 24 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_alevel_e_points",
       "value": "16",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27345,219 +27347,246 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS A-Level E = 16 points (ucas-points, a-level-grade)",
       "official_value": "16",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level E = 16 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_a",
       "value": "48",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS A = 48 official UCAS Tariff points",
       "official_value": "48",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level A = 48 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_a_star",
       "value": "56",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS A* = 56 official UCAS Tariff points",
       "official_value": "56",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level A* = 56 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_b",
       "value": "40",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS B = 40 official UCAS Tariff points",
       "official_value": "40",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level B = 40 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_c",
       "value": "32",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS C = 32 official UCAS Tariff points",
       "official_value": "32",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level C = 32 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_d",
       "value": "24",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS D = 24 official UCAS Tariff points",
       "official_value": "24",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level D = 24 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_a_level_e",
       "value": "16",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: A_LEVEL_POINTS E = 16 official UCAS Tariff points",
       "official_value": "16",
       "confidence": "high",
       "freshness_note": "UCAS Tariff: A-level E = 16 points; matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_as_level",
       "value": "A=20, B=16, C=12, D=10, E=6",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://en.wikipedia.org/wiki/UCAS_Tariff",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: AS_LEVEL_POINTS map — official UCAS Tariff points for AS-Level grades",
       "official_value": "A=20, B=16, C=12, D=10, E=6",
-      "confidence": "medium",
+      "confidence": "high",
       "freshness_note": "APPLIED 2026-06/07 (phase4-reconcile 2026-07-03; code fixed in commit 9023ed9 + residual prose 2026-07-03). Official post-2017 UCAS GCE AS Tariff is A=20, B=16, C=12, D=10, E=6; stored D=8,E=4 are wrong (old->new: D 8->10, E 4->6). A/B/C correct. Live UCAS calculator returned 403; corroborated by Cambridge International and Wikipedia 'New tariff' table.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_btec_extended_diploma",
       "value": "D*D*D*=168, D*D*D=160, D*DD=152, DDD=144, DDM=128, DMM=112, MMM=96, MMP=80, MPP=64, PPP=48",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: BTEC_POINTS map — official UCAS Tariff points for BTEC Extended Diploma grade combinations",
       "official_value": "D*D*D*=168, D*D*D=160, D*DD=152, DDD=144, DDM=128, DMM=112, MMM=96, MMP=80, MPP=64, PPP=48",
       "confidence": "high",
       "freshness_note": "UCAS Tariff for Pearson BTEC Extended Diploma; DDD=144 confirmed directly, full ladder is the standard UCAS mapping and matches stored values.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tariff_epq",
       "value": "A*=28, A=24, B=20, C=16, D=12, E=8",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/UcasPointsCalculator.tsx"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.wjec.co.uk/media/2xdjs1mo/extended-project-ucas-points.pdf",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "UCAS Points calculator: EPQ_POINTS map — official UCAS Tariff points for the Extended Project Qualification",
       "official_value": "A*=28, A=24, B=20, C=16, D=12, E=8",
       "confidence": "high",
       "freshness_note": "UCAS Tariff for the EPQ (Extended Project): A*=28 down to E=8 (half an A-level); matches stored values.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tlevel_distinction_star_points",
       "value": "168",
       "unit": "points",
-      "law": "UCAS Tariff",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "other",
       "surfaces": [
         "prose"
@@ -27565,15 +27594,15 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://support.tlevels.gov.uk/hc/en-gb/articles/4403403900434-How-do-T-Levels-work-with-UCAS-points",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "status": "current",
       "change_frequency": "",
       "note": "T-Level Distinction* = 168 UCAS points (= A*A*A*) (ucas-points, a-level-grade)",
-      "official_value": "168",
+      "official_value": 168,
       "confidence": "high",
       "freshness_note": "A T-Level Distinction* attracts 168 UCAS points, equal to 3 A* at A-level (A*A*A*); matches stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ulez_daily_charge",
@@ -36458,36 +36487,45 @@
       "value": "A*=56, A=48, B=40, C=32, D=24, E=16",
       "unit": "UCAS points",
       "official_value": "same as an A level (size band 4)",
-      "law": "UCAS Tariff tables 2026 entry",
+      "law": "UCAS Tariff tables 2027 entry (WJEC Level 3 Advanced Skills Baccalaureate Wales)",
       "theme": "education",
       "surfaces": [
         "prose"
       ],
       "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
         "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.ucas.com/media/205211/download",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "confidence": "high",
       "status": "current",
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "ucas_tlevel_pass_c_or_above_points",
       "value": 96,
       "unit": "UCAS points",
       "official_value": "Pass (C or above) 96; Pass (D or E) 72",
-      "law": "UCAS Tariff tables 2026 entry",
+      "law": "UCAS Tariff tables 2027 entry",
       "theme": "education",
       "surfaces": [
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ucas.com/media/205211/download",
+      "source_url": "https://www.ucas.com/media/229086/download",
       "confidence": "high",
       "status": "current",
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     },
     {
       "key": "congestion_charge_cvd_ev_van_discount",
@@ -44483,6 +44521,530 @@
       "confidence": "high",
       "verified_date": "2026-12-03",
       "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_btec_diploma",
+      "value": "D*D*=112, D*D=104, DD=96, DM=80, MM=64, MP=48, PP=32",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Pearson BTEC Level 3 National Diploma (first teaching 2016).",
+      "official_value": "D*D*=112, D*D=104, DD=96, DM=80, MM=64, MP=48, PP=32",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_btec_foundation_diploma",
+      "value": "D*=84, D=72, M=48, P=24",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Pearson BTEC Level 3 National Foundation Diploma.",
+      "official_value": "D*=84, D=72, M=48, P=24",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_btec_extended_certificate",
+      "value": "D*=56, D=48, M=32, P=16",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Pearson BTEC Level 3 National Extended Certificate; AAQ versions carry the same points. Used in the UCAS worked example (A level B + C + EC Distinction = 120).",
+      "official_value": "D*=56, D=48, M=32, P=16",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_btec_certificate",
+      "value": "D*=28, D=24, M=16, P=8",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Pearson BTEC Level 3 National Certificate.",
+      "official_value": "D*=28, D=24, M=16, P=8",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_tlevel",
+      "value": "Distinction*=168, Distinction=144, Merit=120, Pass (C+ core)=96, Pass (D/E core)=72",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "T Level overall grade.",
+      "official_value": "Distinction*=168, Distinction=144, Merit=120, Pass (C+ core)=96, Pass (D/E core)=72",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_scottish_higher",
+      "value": "A=33, B=27, C=21, D=15",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry (TARIFF SCOTLAND)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "AAABB = 153 in prose and FAQ.",
+      "official_value": "A=33, B=27, C=21, D=15",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_scottish_advanced_higher",
+      "value": "A=56, B=48, C=40, D=32",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry (TARIFF SCOTLAND)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Scores like an A level.",
+      "official_value": "A=56, B=48, C=40, D=32",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_ib_higher_level",
+      "value": "7=56, 6=48, 5=40, 4=32, 3=24, 2=16, 1=12",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry (IBO Certificate, Higher Level)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Changed for 2027 entry: 2026-entry values were 5=32, 4=24, 3=12, 2=0, 1=0 (7 and 6 unchanged). Worked IB example 220 (2027) vs 204 (2026).",
+      "official_value": "7=56, 6=48, 5=40, 4=32, 3=24, 2=16, 1=12",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_ib_standard_level",
+      "value": "7=28, 6=24, 5=20, 4=16, 3=12, 2=8, 1=6",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry (IBO Certificate, Standard Level)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Half the Higher Level value. 2026-entry values were 5=16, 4=12, 3=6, 2=0, 1=0.",
+      "official_value": "7=28, 6=24, 5=20, 4=16, 3=12, 2=8, 1=6",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_tariff_2027_ib_tok_extended_essay",
+      "value": "A=12, B=10, C=8, D=6, E=4",
+      "unit": "points",
+      "law": "UCAS Tariff tables 2027 entry (IBO Theory of Knowledge, Extended Essay)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/components/calculators/UcasPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual (UCAS tables per entry year)",
+      "note": "Each of TOK and EE.",
+      "official_value": "A=12, B=10, C=8, D=6, E=4",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ucas_2027_key_dates",
+      "value": "Equal consideration 13 January 2027 18:00 (Oxford, Cambridge, most medicine/dentistry/vet 15 October 2026); applications sent to choices if received by 30 June 2027; Clearing opens 2 July 2027; last day to add a Clearing choice 18 October 2027",
+      "unit": "text",
+      "law": "UCAS key dates, 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/ucas/undergraduate/getting-started/when-apply",
+      "status": "current",
+      "change_frequency": "annual (cycle dates)",
+      "note": "ucas-points and a-level-grade pages. Results day 2027 not yet published by JCQ at check.",
+      "official_value": "Equal consideration 13 January 2027 18:00 (Oxford, Cambridge, most medicine/dentistry/vet 15 October 2026); applications sent to choices if received by 30 June 2027; Clearing opens 2 July 2027; last day to add a Clearing choice 18 October 2027",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "gcse_9to1_anchor_points",
+      "value": "bottom of 7 = bottom of A; bottom of 4 = bottom of C; bottom of 1 = bottom of G; 9 and 8 cover the old A*",
+      "unit": "rule",
+      "law": "Ofqual, GCSE 9 to 1 grade scale explained (30 June 2025)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/gcse-grade-scales.ts",
+        "src/components/calculators/GCSEGradeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/gcse-9-to-1-grade-scale-explained/gcse-9-to-1-grade-scale-explained",
+      "status": "current",
+      "change_frequency": "structural",
+      "note": "Old letters to numbers used on the page: A*=8-9, A=7, B=5-6, C=4-5, D=3, E=2-3, F=1-2, G=1 (overlap on Ofqual chart).",
+      "official_value": "bottom of 7 = bottom of A; bottom of 4 = bottom of C; bottom of 1 = bottom of G; 9 and 8 cover the old A*",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "gcse_standard_pass_grade",
+      "value": 4,
+      "unit": "grade",
+      "law": "DfE, Education Secretary letter of 28 March 2017",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/gcse-grade-scales.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://educationhub.blog.gov.uk/2017/03/education-in-the-media-29-march-2017/",
+      "status": "current",
+      "change_frequency": "structural",
+      "note": "Grade 4 = standard pass, grade 5 = strong pass.",
+      "official_value": 4,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ccea_gcse_grade_scale",
+      "value": "A*, A, B, C*, C, D, E, F, G; A* realigned to grade 9 standard and C* equated to grade 5, from summer 2019",
+      "unit": "rule",
+      "law": "Department of Education NI, Minister's statement of 28 June 2016; NI Direct",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/gcse-grade-scales.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://dera.ioe.ac.uk/id/eprint/26777/1/ministers-qualifications-statement-june-2016.pdf",
+      "status": "current",
+      "change_frequency": "structural",
+      "note": "NI Direct (https://www.nidirect.gov.uk/articles/gcses) confirms the change applies to CCEA GCSEs from 2019. CCEA site refused automated fetch (403).",
+      "official_value": "A*, A, B, C*, C, D, E, F, G; A* realigned to grade 9 standard and C* equated to grade 5, from summer 2019",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "wales_gcse_grade_scale",
+      "value": "A* to G (double award A*A* to GG); Made-for-Wales GCSEs first awarded 2027 (second phase 2028) keep A* to G",
+      "unit": "rule",
+      "law": "Qualifications Wales, approach to GCSE standards; WJEC guide to results June 2026",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/gcse-grade-scales.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://qualifications.wales/regulation/approach-to-gcse-standards/",
+      "status": "current",
+      "change_frequency": "structural",
+      "note": "",
+      "official_value": "A* to G (double award A*A* to GG); Made-for-Wales GCSEs first awarded 2027 (second phase 2028) keep A* to G",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "aqa_alevel_maths_7357_paper_weights",
+      "value": "33⅓/33⅓/33⅓",
+      "unit": "percent of A level",
+      "law": "AQA A-level Mathematics 7357 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/mathematics/a-level/mathematics-7357/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "Three papers, 100 marks each.",
+      "official_value": "33⅓/33⅓/33⅓",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "aqa_alevel_biology_7402_paper_weights",
+      "value": "35/35/30",
+      "unit": "percent of A level",
+      "law": "AQA A-level Biology 7402 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "Raw marks 91/91/78. Weighted-grade worked example 80/70/85 = 78.0. Old prose said 33/33/34.",
+      "official_value": "35/35/30",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "aqa_alevel_physics_7408_paper_weights",
+      "value": "34/34/32",
+      "unit": "percent of A level",
+      "law": "AQA A-level Physics 7408 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/physics/a-level/physics-7408/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "Old prose said 33/33/34.",
+      "official_value": "34/34/32",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "ocr_alevel_chemistry_h432_paper_weights",
+      "value": "37/37/26",
+      "unit": "percent of A level",
+      "law": "OCR A Level Chemistry A H432 specification v3.1 (May 2026)",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ocr.org.uk/Images/171720-specification-accredited-a-level-gce-chemistry-a-h432.pdf",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "Components 01/02/03; practical endorsement (04) reported separately.",
+      "official_value": "37/37/26",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "aqa_alevel_english_lit_a_7712_weights",
+      "value": "40/40/20 (NEA)",
+      "unit": "percent of A level",
+      "law": "AQA A-level English Literature A 7712 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/english/a-level/english-7712/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "",
+      "official_value": "40/40/20 (NEA)",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "aqa_alevel_french_7652_paper_weights",
+      "value": "50/20/30",
+      "unit": "percent of A level",
+      "law": "AQA A-level French 7652 scheme of assessment",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/subjects/french/a-level/french-7652/specification/scheme-of-assessment",
+      "status": "current",
+      "change_frequency": "on specification change",
+      "note": "Paper 1 listening, reading and writing 50%; Paper 2 writing (essays on two works) 20%; Paper 3 speaking 30%. Old prose said writing 50%, speaking and listening 25% each.",
+      "official_value": "50/20/30",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
+    },
+    {
+      "key": "qaa_credits_per_full_time_year",
+      "value": 120,
+      "unit": "credits",
+      "law": "QAA Higher Education Credit Framework for England (June 2025)",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.qaa.ac.uk/the-quality-code/higher-education-credit-framework-for-england",
+      "status": "current",
+      "change_frequency": "structural",
+      "note": "Models based on the study of 120 credits in a typical academic year.",
+      "official_value": 120,
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "Education pack build 2026-12-04, checked at source"
     }
   ],
   "status_summary": {

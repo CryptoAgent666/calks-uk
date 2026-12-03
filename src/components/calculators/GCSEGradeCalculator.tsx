@@ -3,11 +3,13 @@ import {
   GRADE_POINTS, GRADES, COMBINED_GRADES, UNKNOWN_GRADE, NATIONAL_A8, SUBJECTS, DEFAULT_ROWS,
   attainment8, gradesNeeded, isUnknown, rowPoints, type Row, type SubjectType,
 } from '@/data/attainment8'
+import { OLD_LETTERS, letterToNumbers } from '@/data/gcse-grade-scales'
 
 // Slot rules, grade points and the national average live in src/data/attainment8.ts,
 // shared with the Progress 8 calculator so the two pages cannot drift apart.
 
-const OLD_TO_NEW: Record<string, string> = { 'A*': '8-9', 'A': '7', 'B': '5-6', 'C': '4', 'D': '3', 'E': '2', 'F': '1-2', 'G': '1' }
+// Old letters to 9-1 from Ofqual's chart, shared with the page's grade-scales section
+const OLD_TO_NEW: [string, string][] = OLD_LETTERS.map((l) => [l, letterToNumbers(l)])
 
 function summary(rows: Row[]) {
   // Every grade awarded, with combined science counting as two GCSEs; slots not yet known are left out
@@ -153,11 +155,11 @@ export default function GCSEGradeCalculator() {
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p className="font-medium text-foreground mb-1">Old grades to new (9-1):</p>
           <div className="flex flex-wrap gap-2">
-            {Object.entries(OLD_TO_NEW).map(([old, newG]) => (
+            {OLD_TO_NEW.map(([old, newG]) => (
               <span key={old} className="px-2 py-1 rounded bg-muted text-xs">{old} = {newG}</span>
             ))}
           </div>
-          <p className="text-xs mt-2">Grade 4 matches the bottom of the old C and grade 7 the bottom of the old A. Grade 5 sits across a high C and a low B. Wales and Northern Ireland still grade most GCSEs A* to G.</p>
+          <p className="text-xs mt-2">Grade 4 matches the bottom of the old C and grade 7 the bottom of the old A. Grade 5 sits across a high C and a low B. Wales and Northern Ireland still grade most GCSEs A* to G: see <a href="#gcse-grades-compared" className="text-primary underline">grades compared across the UK</a> below.</p>
         </div>
       </div>
     </div>

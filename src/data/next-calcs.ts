@@ -15,6 +15,22 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
     { slug: 'ks2-sats-scaled-score-calculator', why: 'Convert KS2 SATs raw marks to scaled scores' },
     { slug: 'a-level-grade-calculator', why: 'See which university offers your grades meet' },
   ],
+  // Education cluster: grades to points to offers, and the mark still needed
+  'a-level-grade-calculator': [
+    { slug: 'ucas-points-calculator', why: 'Add AS, EPQ, BTEC or Highers to your Tariff total' },
+    { slug: 'weighted-grade-calculator', why: 'Find the mark you need on papers still to sit' },
+    { slug: 'degree-classification-calculator', why: 'Plan ahead for a First or a 2:1 at university' },
+  ],
+  'ucas-points-calculator': [
+    { slug: 'a-level-grade-calculator', why: 'Match your A-level grades to typical offers' },
+    { slug: 'weighted-grade-calculator', why: 'Find the mark you need on papers still to sit' },
+    { slug: 'student-maintenance-loan-calculator', why: 'Work out your maintenance loan for university' },
+  ],
+  'weighted-grade-calculator': [
+    { slug: 'degree-classification-calculator', why: 'Combine year averages into a degree class' },
+    { slug: 'exam-score-calculator', why: 'Turn raw marks on one paper into a percentage' },
+    { slug: 'a-level-grade-calculator', why: 'Turn expected grades into a profile such as ABB' },
+  ],
   'premium-bonds-calculator': [
     { slug: 'ns-i-savings-calculator', why: 'Compare with interest from an NS&I savings account' },
     { slug: 'savings-interest-tax-calculator', why: 'Check whether your savings interest is taxed' },

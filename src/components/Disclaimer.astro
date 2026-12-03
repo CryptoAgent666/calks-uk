@@ -53,11 +53,12 @@ const SOURCE_BY_SLUG: Record<string, string> = {
   // State Pension age is set by statute and administered by DWP, not The Pensions Regulator
   'state-pension-age-calculator': 'GOV.UK, the DWP and the Pensions Acts on legislation.gov.uk',
   // grade and exam tools: no student-finance figures behind them
-  'gcse-grade-calculator': 'Ofqual',
+  'gcse-grade-calculator': 'Ofqual, the DfE, the Department of Education NI and Qualifications Wales',
   'a-level-grade-calculator': 'Ofqual and UCAS',
   'gpa-calculator': 'UK degree classification conventions and the Higher Education Academy GPA scale',
   'exam-score-calculator': '',
   'weighted-grade-calculator': '',
+  'ucas-points-calculator': 'the UCAS Tariff tables',
   'progress-8-calculator': 'DfE and Standards and Testing Agency publications',
   'ks2-sats-scaled-score-calculator': 'DfE and Standards and Testing Agency publications',
   'degree-classification-calculator': "universities' published regulations",
@@ -118,6 +119,7 @@ const SOURCE_BY_SLUG: Record<string, string> = {
 
 // A closed scheme is not reviewed "for the 2026/27 tax year".
 const PERIOD_BY_SLUG: Record<string, string> = {
+  'ucas-points-calculator': '2027 entry',
   'tax-credits-calculator': '2026 (tax credits closed on 5 April 2025)',
   'self-assessment-tax-calculator': 'the 2025/26 and 2026/27 tax years',
   'self-assessment-penalty-calculator': 'returns due 31 January 2027 and earlier',
@@ -127,6 +129,7 @@ const PERIOD_BY_SLUG: Record<string, string> = {
 
 // A health page that has nothing to do with diet should not send readers to a dietitian.
 const ADVICE_BY_SLUG: Record<string, string> = {
+  'ucas-points-calculator': 'It is not an offer or an admissions decision: check entry requirements with each university.',
   'heart-rate-zone-calculator': 'It is not medical advice: talk to your GP or specialist before acting on the numbers.',
   'waist-hip-ratio-calculator': 'It is not medical advice: talk to your GP before acting on the numbers.',
   'sleep-calculator': 'It is not medical advice: talk to your GP if sleep problems affect your daily life.',

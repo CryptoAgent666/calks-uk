@@ -7630,6 +7630,59 @@
    "was": "20% of the £7.5M above the cap",
    "now": "after the nil-rate band",
    "what": "farm IHT £10M example (farm pack, 3 December 2026)"
+  },
+  {
+   "was": "33%, 33% and 34%",
+   "now": "AQA Biology thirty-five/thirty-five/thirty, Physics thirty-four/thirty-four/thirty-two, Maths a third each",
+   "what": "A-level paper weights from the AQA specifications (education pack, 4 December 2026)",
+   "ctx": "Biology|Physics|Maths"
+  },
+  {
+   "was": "Paper 2 at 33% and Paper 3 at 34%",
+   "now": "AQA Biology thirty-five/thirty-five/thirty",
+   "what": "A-level paper weights from the AQA specifications (education pack, 4 December 2026)",
+   "ctx": "Biology"
+  },
+  {
+   "was": "25% each on speaking and listening",
+   "now": "AQA French: listening, reading and writing half, essays a fifth, speaking three tenths",
+   "what": "AQA French 7652 weights (education pack, 4 December 2026)"
+  },
+  {
+   "was": "speaking and listening at 25% each",
+   "now": "AQA French: listening, reading and writing half, essays a fifth, speaking three tenths",
+   "what": "AQA French 7652 weights (education pack, 4 December 2026)"
+  },
+  {
+   "was": "19 October",
+   "now": "last Clearing choice on the eighteenth of October for the next cycle",
+   "what": "UCAS Clearing dates, 2027 entry (education pack, 4 December 2026)",
+   "ctx": "Clearing"
+  },
+  {
+   "was": "grade 8 sits at about an A*",
+   "now": "grades nine and eight between them cover the old A*",
+   "what": "Ofqual 9 to 1 chart (education pack, 4 December 2026)"
+  },
+  {
+   "was": "Grade 8 corresponds roughly to the old A*",
+   "now": "grades nine and eight between them cover the old A*",
+   "what": "Ofqual 9 to 1 chart (education pack, 4 December 2026)"
+  },
+  {
+   "was": "Tariff tables for 2026 entry",
+   "now": "Tariff tables for the next entry year",
+   "what": "UCAS Tariff tables, 2027 entry (education pack, 4 December 2026)"
+  },
+  {
+   "was": "AAB = 128",
+   "now": "AAB is three A levels at A, A and B (ABB is the lower total)",
+   "what": "UCAS: AAB is 136 points, ABB 128 (education pack, 4 December 2026)"
+  },
+  {
+   "was": "AAB is 128",
+   "now": "AAB is three A levels at A, A and B (ABB is the lower total)",
+   "what": "UCAS: AAB is 136 points, ABB 128 (education pack, 4 December 2026)"
   }
  ]
 }

@@ -178,6 +178,27 @@ URL: https://calks.uk/calculator/student-loan-repayment-calculator/
 
 ---
 
+## UCAS Points Calculator
+
+UCAS Tariff points for 2027 entry (UCAS Tariff tables, update of September 2026). A level: A* 56, A 48, B 40, C 32, D 24, E 16, so ABB is 128 points, AAB 136, AAA 144 and A*AA 152; three A levels run from 48 (EEE) to 168 (A*A*A*) in steps of 8, and 120 points can be BBB, ABC, AAD, A*BD, A*CC or A*AE. AS level: A 20, B 16, C 12, D 10, E 6. Extended Project (EPQ): A* 28, A 24, B 20, C 16, D 12, E 8. BTEC National Extended Diploma: D*D*D* 168, DDD 144, DDM 128, MMM 96, PPP 48; Extended Certificate D* 56 to P 16. T Level: Distinction* 168, Distinction 144, Merit 120, Pass 96 (C or above on the core) or 72. Scottish Higher: A 33, B 27, C 21, D 15 (AAABB = 153); Advanced Higher: A 56, B 48, C 40, D 32. Advanced Skills Baccalaureate Wales scores like an A level. International Baccalaureate, changed for 2027 entry: Higher Level 7 = 56, 6 = 48, 5 = 40 (32 for 2026 entry), 4 = 32, 3 = 24, 2 = 16, 1 = 12; Standard Level half that; Theory of Knowledge and Extended Essay A 12 to E 4 each. GCSEs carry no Tariff points. UCAS says not all universities use Tariff points, and some count only the best three A levels or Highers and may not count a lower qualification in the same subject as a higher one. 2027 entry: equal consideration date 13 January 2027 at 6pm (15 October 2026 for Oxford, Cambridge and most medicine, dentistry and veterinary courses); Clearing opens 2 July 2027; last day to add a Clearing choice 18 October 2027. Source: UCAS (ucas.com/media/229086/download). Last updated: December 2026.
+URL: https://calks.uk/calculator/ucas-points-calculator/
+
+---
+
+## GCSE Grade Calculator (Attainment 8 and grade scales)
+
+England grades GCSEs 9 to 1. Ofqual fixes three anchor points against the old A* to G letters: the bottom of grade 7 is the bottom of the old A, the bottom of grade 4 the bottom of the old C, and the bottom of grade 1 the bottom of the old G; grades 9 and 8 between them cover the old A*. Read the other way: A* = 8-9, A = 7, B = 5-6, C = 4-5, D = 3, E = 2-3, F = 1-2, G = 1. Grade 4 is the standard pass and grade 5 the strong pass (DfE, March 2017). Northern Ireland (CCEA) grades on nine letters, A* to G with a C*: from summer 2019 the A* was realigned to the standard of grade 9 in England and the C* set to equate to grade 5. Wales (WJEC) grades A* to G, double award science A*A* to GG, and the Made-for-Wales GCSEs first awarded in 2027 keep A* to G. Attainment 8 adds points from eight GCSEs with English and maths double weighted (maximum 90); the 2026 national average was 46.2 (provisional). Source: Ofqual (gov.uk/government/publications/gcse-9-to-1-grade-scale-explained), Department of Education NI, Qualifications Wales. Last updated: December 2026.
+URL: https://calks.uk/calculator/gcse-grade-calculator/
+
+---
+
+## Weighted Grade Calculator
+
+A weighted average multiplies each mark by its weight, adds the products and divides by the total weight; weights can be percentages or credits (the QAA credit framework is built on 120 credits in a typical full-time year). The mark needed on what is left is (target x total weight - weighted marks so far) / weight still to come. Example: coursework 68% worth 40% and an exam 72% worth 30% give 4,880 weighted points; 70% overall needs 70.67% on the last 30%, 60% needs 37.33%, 50% needs 4%, and 40% is already secured; the final mark will land between 48.8% and 78.8%. A-level paper weights: AQA Maths 7357 three papers at 33 1/3% each; AQA Biology 7402 35/35/30; AQA Physics 7408 34/34/32; OCR Chemistry A H432 37/37/26; AQA English Literature A 7712 40/40 plus 20% non-exam assessment; AQA French 7652 50% listening, reading and writing, 20% writing, 30% speaking. UK honours boundaries: First 70%, 2:1 60%, 2:2 50%, Third 40%. Source: AQA and OCR specifications. Last updated: December 2026.
+URL: https://calks.uk/calculator/weighted-grade-calculator/
+
+---
+
 ## About Calks.uk
 
 Calks.uk provides over 330 free, accurate online calculators for the United Kingdom, covering income tax, salary, mortgage, pension, VAT, stamp duty, National Insurance, business rates, benefits, motoring, and more. All calculators are updated for the 2026/27 UK tax year (6 April 2026 to 5 April 2027). Calculations run entirely in the browser — no personal data is collected or stored. Every rate and threshold is sourced from HMRC, GOV.UK, the Bank of England, and the Office for National Statistics. The site is built by Konstantin Iakovlev, a financial tools developer who also operates calk.kz (Kazakhstan), calk.nz (New Zealand), and calk-au.com (Australia). For errors or rate updates, contact info@calks.uk. Full methodology at https://calks.uk/methodology/.
