@@ -394,6 +394,8 @@ const calculators: Record<string, React.LazyExoticComponent<() => JSX.Element>> 
   // Farming
   'elm-payment-calculator': lazy(() => import('./calculators/ELMPaymentCalculator')),
   'farm-tenancy-calculator': lazy(() => import('./calculators/FarmTenancyCalculator')),
+  'land-rent-per-acre-calculator': lazy(() => import('./calculators/LandRentPerAcreCalculator')),
+  'farm-inheritance-tax-calculator': lazy(() => import('./calculators/FarmInheritanceTaxCalculator')),
   // Education
   // Pay
   'ev-salary-sacrifice-calculator': lazy(() => import('./calculators/EVSalarySacrificeCalculator')),

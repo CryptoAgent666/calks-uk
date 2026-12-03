@@ -7620,6 +7620,16 @@
    "was": "Payments on Account only arise where your bill exceeds",
    "now": "or more and no more than",
    "what": "payments on account tests: £1,000 or more and 80% or less deducted (Self Assessment build, 3 December 2026)"
+  },
+  {
+   "was": "faces about £1.5M",
+   "now": "after the nil-rate band",
+   "what": "farm IHT £10M example ignored the nil-rate band; now computed from farm-iht.ts, £1,370,000 single and £740,000 widowed (farm pack, 3 December 2026)"
+  },
+  {
+   "was": "20% of the £7.5M above the cap",
+   "now": "after the nil-rate band",
+   "what": "farm IHT £10M example (farm pack, 3 December 2026)"
   }
  ]
 }

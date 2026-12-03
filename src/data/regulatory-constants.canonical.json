@@ -9873,17 +9873,22 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/business-relief-inheritance-tax",
       "status": "current",
       "change_frequency": "",
-      "note": "inheritance-tax/farm-operating: from Apr 2026 first £2.5m combined BPR/APR at 100%, above £2.5m reduces to 50% (effective 20% IHT)",
+      "note": "inheritance-tax/farm-operating/farm-inheritance-tax: from 6 Apr 2026 first £2.5m of combined BPR/APR property at 100% (the 100% relief allowance, IHTA s.124D inserted by FA 2026 Sch 12), excess at 50% (effective 20% IHT)",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "freshness_note": " 2026-09-26: farm-operating-cost prose/FAQ still computed extra tax from the old £1m cap (£200k-£1.8M); fixed to £0-£1.5M (£1M with a transferred spouse allowance).",
-      "verified_date": "2026-09-26",
-      "verify_method": "calkcheck-2026-09-26-r2"
+      "freshness_note": " 2026-09-26: farm-operating-cost prose/FAQ still computed extra tax from the old £1m cap; fixed. 2026-12-03 farm pack: the £10M farm example now computed from src/data/farm-iht.ts (no other estate, after the £325k NRB): £1,370,000 single, £740,000 with a late spouse's allowance and NRB transferred in full (was \"about £1.5M / £1M\", which ignored the NRB and the transferred NRB).",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source",
+      "official_value": "2500000",
+      "confidence": "high"
     },
     {
       "key": "iht_bpr_apr_100pct_cap_from_april",
@@ -9895,7 +9900,8 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/farm-iht.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/changes-to-agricultural-property-relief-and-business-property-relief/agricultural-property-relief-and-business-property-relief-changes",
       "status": "current",
@@ -9903,11 +9909,11 @@
       "note": "From April 2026 first GBP2.5m combined BPR/APR retains 100%, above reduces to 50% (inheritance-tax-calculator)",
       "official_value": "2500000",
       "confidence": "high",
-      "freshness_note": "BPR/APR reform: from 6 April 2026 the allowance for the 100% rate of relief is £2.5m (50% relief above). Originally announced as £1m, but on 23 Dec 2025 the government increased it to £2,500,000 befor 2026-09-26: farm-operating-cost prose/FAQ still computed extra tax from the old £1m cap (£200k-£1.8M); fixed to £0-£1.5M (£1M with a transferred spouse allowance).",
+      "freshness_note": "BPR/APR reform: from 6 April 2026 the allowance for the 100% rate of relief is £2.5m (50% relief above). Originally announced as £1m, but on 23 Dec 2025 the government increased it to £2,500,000 befor 2026-12-03: re-checked at the policy paper and FA 2026 Sch 12 for the farm pack; the farm-operating-cost £10M example is now computed (£1,370,000 / £740,000).",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-09-26",
-      "verify_method": "calkcheck-2026-09-26-r2"
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_charity_reduced_rate",
@@ -9919,7 +9925,8 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/inheritance-tax-reduced-rate-calculator",
       "status": "current",
@@ -9927,7 +9934,9 @@
       "note": "inheritance-tax-calculator: rate reduced to 36% if at least 10% of net estate to charity",
       "official_value": "36",
       "confidence": "high",
-      "freshness_note": "Reduced IHT rate of 36% applies where at least 10% of the net estate is left to charity. Unchanged for 2026-27."
+      "freshness_note": "Reduced IHT rate of 36% applies where at least 10% of the net estate is left to charity. Unchanged for 2026-27.",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_couple_combined_threshold",
@@ -10028,7 +10037,9 @@
         "src/data/calculators.ts",
         "src/data/faqs.ts",
         "src/data/budget-2026.ts",
-        "src/components/calculators/Budget2026Calculator.tsx"
+        "src/components/calculators/Budget2026Calculator.tsx",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026-to-5-april-2028",
       "status": "current",
@@ -10036,7 +10047,9 @@
       "note": "InheritanceTaxCalculator: NIL_RATE_BAND constant (also a quick-amount button value)",
       "official_value": "325000",
       "confidence": "high",
-      "freshness_note": "NRB £325,000, frozen for 2026-27 and 2027-28 (frozen to 5 April 2030 by Autumn Budget 2024, extended to 5 April 2031 by Budget 2025)."
+      "freshness_note": "NRB £325,000, frozen for 2026-27 and 2027-28 (frozen to 5 April 2030 by Autumn Budget 2024, extended to 5 April 2031 by Budget 2025).",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_pension_in_estate_start_date",
@@ -10157,7 +10170,11 @@
       "used_by": [
         "src/components/calculators/InheritanceTaxCalculator.tsx",
         "src/components/calculators/InheritanceTaxPensionCalculator.tsx",
-        "src/data/calculators.ts"
+        "src/data/calculators.ts",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026-to-5-april-2028",
       "status": "current",
@@ -10165,7 +10182,9 @@
       "note": "InheritanceTaxCalculator: IHT_RATE constant (0.40); also shown as 'IHT at 40%' in results table",
       "official_value": "40",
       "confidence": "high",
-      "freshness_note": "Standard IHT rate of 40% on value above the nil-rate bands. Unchanged for 2026-27."
+      "freshness_note": "Standard IHT rate of 40% on value above the nil-rate bands. Unchanged for 2026-27.",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_reduced_charity_rate",
@@ -10185,7 +10204,9 @@
       "note": "Reduced IHT rate 36% if 10%+ of estate to charity (inheritance-tax-calculator)",
       "official_value": "36",
       "confidence": "high",
-      "freshness_note": "Duplicate of the 36% reduced charity rate (≥10% of net estate to charity). Unchanged for 2026-27."
+      "freshness_note": "Duplicate of the 36% reduced charity rate (≥10% of net estate to charity). Unchanged for 2026-27.",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_residence_nil_rate_band",
@@ -10202,7 +10223,9 @@
         "src/components/calculators/InheritanceTaxPensionCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/calculators.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026-to-5-april-2028",
       "status": "current",
@@ -10210,7 +10233,9 @@
       "note": "InheritanceTaxCalculator: RNRB constant - residence nil-rate band when property passes to direct descendants",
       "official_value": "175000",
       "confidence": "high",
-      "freshness_note": "RNRB £175,000, frozen for 2026-27 and 2027-28. Unchanged."
+      "freshness_note": "RNRB £175,000, frozen for 2026-27 and 2027-28. Unchanged.",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_rnrb_taper_estate_threshold",
@@ -10245,7 +10270,9 @@
       "used_by": [
         "src/components/calculators/InheritanceTaxCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026/inheritance-tax-nil-rate-band-and-residence-nil-rate-band-thresholds-from-6-april-2026-to-5-april-2028",
       "status": "current",
@@ -10253,7 +10280,9 @@
       "note": "InheritanceTaxCalculator: RNRB_TAPER_START - RNRB reduced by GBP1 for every GBP2 of estate above GBP2,000,000",
       "official_value": "2000000",
       "confidence": "high",
-      "freshness_note": "Duplicate of the £2,000,000 RNRB taper threshold. Confirmed frozen for 2026-27."
+      "freshness_note": "Duplicate of the £2,000,000 RNRB taper threshold. Confirmed frozen for 2026-27.",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "iht_small_gifts_exemption",
@@ -37308,7 +37337,11 @@
       "used_by": [
         "src/components/calculators/FarmTenancyCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculators.ts",
+        "public/llms-full.txt"
       ],
       "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
       "status": "current",
@@ -37316,8 +37349,8 @@
       "note": "FBT average £230/ha; 1986 Act (FAT) £174; seasonal £166; informal £253; LFA grazing £93; dairy £285 (dairy FBT £296); general cropping FBT £205; East Midlands FBT £301; London & South East £293. Updated 12 Mar 2026.",
       "official_value": "230",
       "confidence": "high",
-      "verified_date": "2026-10-20",
-      "verify_method": "calkcheck-2026-10-20-r13"
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "sfi26_grazing_livestock_units",
@@ -40341,7 +40374,10 @@
       ],
       "used_by": [
         "src/components/calculators/InheritanceTaxCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/inheritance-tax",
       "status": "current",
@@ -40350,8 +40386,8 @@
       "official_value": "unused NRB and RNRB transfer as percentages; RNRB taper applies to the combined band",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-11-17",
-      "verify_method": "calkcheck 2026-11-17 r21"
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     },
     {
       "key": "car_import_preferential_origin_partners",
@@ -43834,6 +43870,619 @@
       "confidence": "high",
       "verified_date": "2026-12-03",
       "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_apr_bpr_reduced_relief_pct",
+      "value": "50",
+      "unit": "%",
+      "law": "IHTA 1984 ss.104, 116 as amended by FA 2026 Sch 12",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/11/schedule/12",
+      "status": "current",
+      "change_frequency": "",
+      "note": "APR/BPR at 50% on qualifying property above the 100% relief allowance (and always for not-listed shares and pre-Sept-1995 let land); effective IHT 20%.",
+      "official_value": "50",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_100pct_relief_allowance_with_spouse_max",
+      "value": "5000000",
+      "unit": "GBP",
+      "law": "IHTA 1984 s.124E (FA 2026 Sch 12)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm25537",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Unused 100% relief allowance transfers to the surviving spouse/civil partner as a percentage (max 100%): IHTM25537 example £800k used -> 68% -> £4.2m. First death before 6 Apr 2026: full £2.5m treated as unused, even if relief was claimed (gov.uk/business-relief-inheritance-tax).",
+      "official_value": "5000000",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_100pct_relief_allowance_transfer_claim_deadline",
+      "value": "later of 4 years after the death or 6 months after the personal representatives start acting",
+      "unit": "rule",
+      "law": "IHTA 1984 s.124E",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/business-relief-inheritance-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Claim for the transferred 100% relief allowance.",
+      "official_value": "later of 4 years after the death or 6 months after the personal representatives start acting",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_not_listed_shares_relief_pct",
+      "value": "50",
+      "unit": "%",
+      "law": "IHTA 1984 s.104 (FA 2026 Sch 12)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm25570",
+      "status": "current",
+      "change_frequency": "",
+      "note": "AIM and other shares designated not listed on a recognised stock exchange: 50% BPR whatever their value, outside the £2.5m allowance.",
+      "official_value": "50",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_apr_bpr_instalment_years",
+      "value": "10",
+      "unit": "years",
+      "law": "IHTA 1984 s.227(2)(aa) and s.234 (FA 2026 Sch 12 para 13)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm25580",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Tax on any APR/BPR property can be paid in 10 equal yearly instalments, interest-free if paid on time, for deaths on or after 6 Apr 2026 (IHTM30214). Sale ends the option. First instalment due at the end of the sixth month after the death (gov.uk/paying-inheritance-tax/yearly-instalments).",
+      "official_value": "10",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_100pct_relief_allowance_indexation_from",
+      "value": "6 April 2031",
+      "unit": "date",
+      "law": "IHTA 1984 s.124L (FA 2026 Sch 12)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/11/schedule/12",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The £2.5m allowance is CPI-indexed, with no increase before 6 April 2031.",
+      "official_value": "6 April 2031",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_nrb_rnrb_frozen_to",
+      "value": "5 April 2031",
+      "unit": "date",
+      "law": "FA 2021 s.86 as amended by FA 2026 s.72",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "public/llms-full.txt"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/11/section/72",
+      "status": "current",
+      "change_frequency": "",
+      "note": "NRB £325,000, RNRB £175,000 and the £2m RNRB taper threshold frozen to 5 April 2031. NB the gov.uk thresholds table still shows RNRB to 5 April 2030; the statute governs.",
+      "official_value": "5 April 2031",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_rnrb_taper_measured_before_reliefs",
+      "value": "estate value before APR/BPR and exemptions",
+      "unit": "rule",
+      "law": "IHTA 1984 s.8D-8E",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/inheritance-tax-residence-nil-rate-band",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The £2m taper uses the net estate before reliefs, so a single estate of £2.35m or more loses the RNRB even if mostly relieved farmland (£2.7m with a transferred RNRB).",
+      "official_value": "estate value before APR/BPR and exemptions",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_apr_let_land_100pct_tenancy_start",
+      "value": "1 September 1995",
+      "unit": "date",
+      "law": "IHTA 1984 s.116",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/agricultural-relief-on-inheritance-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Let land gets 100% APR (within the allowance) if the tenancy began on or after 1 Sept 1995 (all FBTs) or under a short-term grazing licence; older tenancies usually 50%, outside the allowance (IHTM25570).",
+      "official_value": "1 September 1995",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_apr_ownership_periods_years",
+      "value": "2/7",
+      "unit": "years",
+      "law": "IHTA 1984 s.117",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/agricultural-relief-on-inheritance-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "APR needs 2 years of occupation for agriculture by the owner, or 7 years of ownership where someone else farms it. BPR: 2 years of ownership.",
+      "official_value": "2/7",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_relief_allowance_lifetime_gifts_from",
+      "value": "30 October 2024",
+      "unit": "date",
+      "law": "FA 2026 Sch 12 (commencement)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/agricultural-relief-on-inheritance-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Gifts of APR/BPR property made on or after 30 Oct 2024 where the donor dies within 7 years and on or after 6 Apr 2026 use the allowance first, earliest gift first.",
+      "official_value": "30 October 2024",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_trust_100pct_relief_allowance",
+      "value": "2500000",
+      "unit": "GBP",
+      "law": "IHTA 1984 Part 5 Ch 2A (FA 2026 Sch 12)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm25510",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Trusts holding qualifying property on 30 Oct 2024 get their own £2.5m for relevant property charges; later trusts take allowance from the settlor's transfers, up to £2.5m across all the settlor's trusts. Exit charges now use unrelieved values.",
+      "official_value": "2500000",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_couple_max_farm_tax_free",
+      "value": "5650000",
+      "unit": "GBP",
+      "law": "HMRC policy paper (APR/BPR changes)",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/changes-to-agricultural-property-relief-and-business-property-relief/agricultural-property-relief-and-business-property-relief-changes",
+      "status": "current",
+      "change_frequency": "",
+      "note": "HMRC: a couple can pass on up to £5.65m of qualifying assets with no IHT (2 x £2.5m allowance + 2 x £325k NRB). Farm-only estate: single nil-tax up to £3.15m, widowed with full transfers £6.3m (derived).",
+      "official_value": "5650000",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_tax_apportioned_by_value",
+      "value": "IHT attributed to each property in proportion to value",
+      "unit": "rule",
+      "law": "IHTA 1984 s.265",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1984/51/section/265",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Used to split the bill between instalment (APR/BPR) property and other assets.",
+      "official_value": "IHT attributed to each property in proportion to value",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "iht_s39a_interaction_specific_gifts",
+      "value": "specific gifts reduced by the s.39A(4) fraction when relievable property is in the residue",
+      "unit": "rule",
+      "law": "IHTA 1984 s.39A",
+      "theme": "inheritance_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm26104",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Applies to exempt gifts too (e.g. a cash legacy to charity), wasting relief. Explained in the farm IHT FAQ; not modelled.",
+      "official_value": "specific gifts reduced by the s.39A(4) fraction when relievable property is in the residue",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_fat",
+      "value": "174",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "Full Agricultural Tenancy (pre-Sept 1995, mostly AHA 1986) mean £174/ha (95% CI 148-199) = £70.42/acre.",
+      "official_value": "174",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_seasonal",
+      "value": "166",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "Seasonal (<12 months, incl. grazing licences) mean £166/ha (CI 149-183) = £67.18/acre; average seasonal term 10 months (table 6).",
+      "official_value": "166",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_all",
+      "value": "218",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "All agreements mean £218/ha (CI 199-236) = £88.22/acre. Highest region West Midlands £259, lowest North West £151; dairy £285 highest, LFA grazing £93 lowest.",
+      "official_value": "218",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_informal",
+      "value": "253",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "Informal agreements mean £253/ha (CI 225-280).",
+      "official_value": "253",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_land_only_fbt",
+      "value": "242",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "Land-only FBT mean £242/ha (CI 213-270).",
+      "official_value": "242",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_table3",
+      "value": "15 groups x 5 agreement types, mean with 95% CI",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "All 75 cells of dataset table 3 (current prices, 2017 typology) transcribed into src/data/farm-rents.ts RENT_BENCHMARKS and checked against the CSV, 0 differences. East seasonal suppressed by Defra.",
+      "official_value": "15 groups x 5 agreement types, mean with 95% CI",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rents_england_2024_25_fbt_iqr",
+      "value": "150-334",
+      "unit": "GBP/ha",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "FBT 25th-75th percentile £150-£334/ha (table 4) = £61-£135/acre.",
+      "official_value": "150-334",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_farm_rent_reviews_2024_25",
+      "value": "17",
+      "unit": "%",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "public/llms-full.txt"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "17% of agreements had a recorded rent review; mean change +8% (FAT +4%, FBT +6%, informal +13%); median +3%; 25th percentile -7% (table 5).",
+      "official_value": "17",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "defra_fbt_average_term_months_2024_25",
+      "value": "67",
+      "unit": "months",
+      "law": "Defra Farm Rents in England 2024/25 (official statistic)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual (February)",
+      "note": "Average FBT term 67 months = 5 years 7 months (table 6).",
+      "official_value": "67",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
+    },
+    {
+      "key": "acre_in_hectares",
+      "value": "0.40468564224",
+      "unit": "ha",
+      "law": "Weights and Measures Act 1985 Sch 1 (acre = 4,840 sq yd; yard = 0.9144 m)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/farm-rents.ts",
+        "src/components/calculators/LandRentPerAcreCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+      "status": "current",
+      "change_frequency": "fixed",
+      "note": "1 acre = 0.40468564224 ha; 1 ha = 2.4710538 acres.",
+      "official_value": "0.40468564224",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "farm pack build 2026-12-03, checked at source"
     }
   ],
   "status_summary": {
