@@ -5,16 +5,21 @@ function calculate(income: number) {
   let pa = 12_570
   if (income > 100_000) pa = Math.max(0, 12_570 - Math.floor((income - 100_000) / 2))
 
+  // The basic-rate band is £37,700 of TAXABLE income, so it starts where the
+  // (possibly tapered) allowance ends and moves down with it above £100,000.
+  // A fixed £50,270 ceiling would widen the 20% band and understate the tax by
+  // up to £2,514. The 45% rate starts at £125,140, where the allowance is nil.
+  const basicTop = pa + 37_700
   const bands = [
     { name: 'Personal Allowance', from: 0, to: pa, rate: 0, color: 'bg-green-500' },
-    { name: 'Basic Rate (20%)', from: pa, to: 50_270, rate: 20, color: 'bg-blue-500' },
-    { name: 'Higher Rate (40%)', from: 50_270, to: 125_140, rate: 40, color: 'bg-orange-500' },
+    { name: 'Basic Rate (20%)', from: pa, to: basicTop, rate: 20, color: 'bg-blue-500' },
+    { name: 'Higher Rate (40%)', from: basicTop, to: 125_140, rate: 40, color: 'bg-orange-500' },
     { name: 'Additional Rate (45%)', from: 125_140, to: Infinity, rate: 45, color: 'bg-red-500' },
   ]
 
-  // 60% trap
-  const in60pctTrap = income > 100_000 && income < 125_140
-  const marginalRate = income <= pa ? 0 : income <= 50_270 ? 20 : income <= 100_000 ? 40 : income <= 125_140 ? 60 : 45
+  // 60% trap. Marginal rate is income tax on the next pound (NI not included).
+  const in60pctTrap = income >= 100_000 && income < 125_140
+  const marginalRate = income < pa ? 0 : income < basicTop ? 20 : income < 100_000 ? 40 : income < 125_140 ? 60 : 45
 
   const breakdown = bands.map(b => {
     if (income <= b.from) return { ...b, taxable: 0, tax: 0 }
@@ -52,14 +57,14 @@ export default function TaxBracketVisualizerCalculator() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Total Tax</p><p className="text-xl font-bold text-destructive">{formatCurrency(result.totalTax)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Effective Rate</p><p className="text-xl font-bold">{formatPercent(result.effectiveRate)}</p></div>
-            <div className={`rounded-xl p-4 text-center ${result.marginalRate >= 60 ? 'bg-red-100 dark:bg-red-950' : 'bg-muted/50'}`}><p className="text-xs text-muted-foreground">Marginal Rate</p><p className={`text-xl font-bold ${result.marginalRate >= 60 ? 'text-red-700 dark:text-red-400' : ''}`}>{result.marginalRate}%</p></div>
+            <div className={`rounded-xl p-4 text-center ${result.marginalRate >= 60 ? 'bg-red-100 dark:bg-red-950' : 'bg-muted/50'}`}><p className="text-xs text-muted-foreground">Marginal income tax rate (excl. NI)</p><p className={`text-xl font-bold ${result.marginalRate >= 60 ? 'text-red-700 dark:text-red-400' : ''}`}>{result.marginalRate}%</p></div>
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Personal Allowance</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(result.pa)}</p></div>
           </div>
 
           {result.in60pctTrap && (
             <div className="rounded-xl bg-red-100 dark:bg-red-950 p-4 text-sm text-red-800 dark:text-red-300 text-center">
               <p className="font-bold">60% Tax Trap!</p>
-              <p>Between £100K-£125,140, you lose £1 of Personal Allowance for every £2 earned — effective marginal rate is 60%. Consider pension contributions to reduce income below £100K.</p>
+              <p>Between £100K-£125,140, you lose £1 of Personal Allowance for every £2 earned, so the marginal income tax rate is 60% (62% with National Insurance). Consider pension contributions to reduce income below £100K.</p>
             </div>
           )}
 

@@ -92,8 +92,8 @@ export default function NhsPensionCalculator() {
           <input type="number" min="0" max="45" step="0.5" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Years Already in 2015 Scheme" />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">Years Until Retirement</label>
-          <input type="number" min="0" max="50" step="0.5" value={toGo} onChange={(e) => setToGo(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Years Until Retirement" />
+          <label className="block text-sm font-medium mb-2">Years until State Pension age</label>
+          <input type="number" min="0" max="50" step="0.5" value={toGo} onChange={(e) => setToGo(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Years until State Pension age" />
         </div>
       </div>
 
@@ -125,7 +125,8 @@ export default function NhsPensionCalculator() {
             <p className="mt-1">
               *Contributions come out before tax, so the net cost is after income tax relief at rUK rates (England, Wales and NI; Scottish rates differ).
               Figures are in today's money: the estimate assumes your pay keeps pace with CPI and revaluation of CPI + 1.5% (2015 scheme only —
-              1995/2008 legacy and McCloud remedy service is on top). Check your Total Reward Statement for exact figures.
+              1995/2008 legacy and McCloud remedy service is on top). Contribution tiers are for the NHS Pension Scheme in England and Wales; NHS Scotland and HSC Northern Ireland set their own.
+              Check your Total Reward Statement for exact figures.
             </p>
           </div>
         </div>

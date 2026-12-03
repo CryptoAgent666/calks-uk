@@ -56,15 +56,29 @@ function taxOnInterest(interest: number, salary: number) {
   return { pa, band, psa, coveredByPa, startingBand, coveredByStarting, coveredByPsa, atBasic, atHigher, atAdditional, tax }
 }
 
-// Largest amount of interest that stays tax-free for this salary. Tax on
-// interest never falls as interest rises, so a bisection finds the edge.
+// Interest also counts towards the £100,000 Personal Allowance taper, which
+// raises the tax on the salary itself. This is the extra tax on the salary
+// caused by the allowance the interest takes away.
+function taperCostFor(salary: number, pa: number) {
+  return Math.max(0, ukIncomeTax(salary, pa) - ukIncomeTax(salary))
+}
+
+// All the extra tax the interest causes: tax on the interest slice plus the
+// taper cost on the salary.
+function extraTax(interest: number, salary: number) {
+  const t = taxOnInterest(interest, salary)
+  return t.tax + taperCostFor(salary, t.pa)
+}
+
+// Largest amount of interest that adds no tax at all for this salary. Extra
+// tax never falls as interest rises, so a bisection finds the edge.
 function maxTaxFreeInterest(salary: number) {
-  if (taxOnInterest(1_000_000, salary).tax === 0) return 1_000_000
+  if (extraTax(1_000_000, salary) === 0) return 1_000_000
   let lo = 0
   let hi = 1_000_000
   for (let i = 0; i < 60; i++) {
     const mid = (lo + hi) / 2
-    if (taxOnInterest(mid, salary).tax > 0) hi = mid
+    if (extraTax(mid, salary) > 0) hi = mid
     else lo = mid
   }
   return Math.round(lo * 100) / 100
@@ -74,18 +88,18 @@ function calculate(savingsBalance: number, interestRate: number, salary: number)
   const annualInterest = savingsBalance * (interestRate / 100)
   const t = taxOnInterest(annualInterest, salary)
   const taxFree = t.coveredByPa + t.coveredByStarting + t.coveredByPsa
-  const netInterest = annualInterest - t.tax
+  // The interest can also take total income over £100,000 and cost Personal
+  // Allowance, which raises the tax on the salary. That cost is part of what
+  // the interest really costs you, so it is added to the tax figure.
+  const taperCost = taperCostFor(salary, t.pa)
+  const totalTax = t.tax + taperCost
+  const netInterest = annualInterest - totalTax
   const effectiveRate = savingsBalance > 0 ? (netInterest / savingsBalance) * 100 : 0
-
-  // Interest also counts towards the £100,000 Personal Allowance taper, which
-  // raises the tax on the salary itself. Reported separately from the tax on
-  // the interest slice.
-  const taperCost = Math.max(0, ukIncomeTax(salary, t.pa) - ukIncomeTax(salary))
 
   const maxInterest = maxTaxFreeInterest(salary)
   const maxTaxFree = interestRate > 0 ? maxInterest / (interestRate / 100) : 0
 
-  return { annualInterest, ...t, taxFree, netInterest, effectiveRate, maxInterest, maxTaxFree, taperCost }
+  return { annualInterest, ...t, taxFree, totalTax, netInterest, effectiveRate, maxInterest, maxTaxFree, taperCost }
 }
 
 export default function SavingsInterestTaxCalculator() {
@@ -112,7 +126,7 @@ export default function SavingsInterestTaxCalculator() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Annual Interest</p><p className="text-lg font-bold">{formatCurrency(result.annualInterest)}</p></div>
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Tax-Free Interest</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.taxFree)}</p></div>
-            <div className={`rounded-xl p-4 text-center ${result.tax > 0 ? 'bg-destructive/10' : 'bg-muted/50'}`}><p className="text-xs text-muted-foreground">Tax on Interest</p><p className={`text-lg font-bold ${result.tax > 0 ? 'text-destructive' : ''}`}>{result.tax > 0 ? formatCurrency(result.tax) : 'None'}</p></div>
+            <div className={`rounded-xl p-4 text-center ${result.totalTax > 0 ? 'bg-destructive/10' : 'bg-muted/50'}`}><p className="text-xs text-muted-foreground">Tax on Interest</p><p className={`text-lg font-bold ${result.totalTax > 0 ? 'text-destructive' : ''}`}>{result.totalTax > 0 ? formatCurrency(result.totalTax) : 'None'}</p>{result.taperCost > 0 && <p className="text-xs text-muted-foreground mt-1">incl. {formatCurrency(result.taperCost)} from lost Personal Allowance</p>}</div>
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Net Interest</p><p className="text-lg font-bold text-primary">{formatCurrency(result.netInterest)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
@@ -123,9 +137,9 @@ export default function SavingsInterestTaxCalculator() {
             {result.atBasic > 0 && <p>Taxed at 20%: {formatCurrency(result.atBasic)} = <span className="font-medium text-foreground">{formatCurrency(result.atBasic * BASIC_RATE)}</span></p>}
             {result.atHigher > 0 && <p>Taxed at 40%: {formatCurrency(result.atHigher)} = <span className="font-medium text-foreground">{formatCurrency(result.atHigher * HIGHER_RATE)}</span></p>}
             {result.atAdditional > 0 && <p>Taxed at 45%: {formatCurrency(result.atAdditional)} = <span className="font-medium text-foreground">{formatCurrency(result.atAdditional * ADDITIONAL_RATE)}</span></p>}
-            {result.taperCost > 0 && <p>Your interest also takes total income over £100,000, which reduces your Personal Allowance and adds about {formatCurrency(result.taperCost)} of tax on your salary.</p>}
+            {result.taperCost > 0 && <p>Lost Personal Allowance: your interest takes total income over £100,000, which reduces your Personal Allowance and adds <span className="font-medium text-foreground">{formatCurrency(result.taperCost)}</span> of tax on your salary. This is included in the tax and net interest above.</p>}
             <p className="pt-1">Interest you can earn tax-free on this salary: <span className="font-medium text-foreground">{formatCurrency(result.maxInterest)}</span>{r > 0 && <> (a balance of about <span className="font-medium text-foreground">{formatCurrency(result.maxTaxFree)}</span> at {r}%)</>}</p>
-            {result.tax > 0 && <p>HMRC usually collects this through your tax code or a Simple Assessment; you need Self Assessment only if your interest is over £10,000 or you already file a return.</p>}
+            {result.totalTax > 0 && <p>HMRC usually collects this through your tax code or a Simple Assessment; you need Self Assessment only if your interest is over £10,000 or you already file a return.</p>}
           </div>
         </div>
       )}

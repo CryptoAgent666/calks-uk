@@ -1,5 +1,17 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-03 (round 25) — Tax bands above £100k, LGPS in today's money, car tax supplement
+
+Twenty-fifth `/calkcheck` pass (report: `AUDIT-2026-12-03.md`): the pages from round 7 (28 September) apart from income tax (rechecked in round 24), sole trader tax, Premium Bonds and the maintenance loan (rechecked in October and November), plus four pages rewritten outside rounds 7-8's samples (annual tax summary, LGPS pension, tax bracket visualiser, car finance). 74 defects on 20/20 pages, 3 HIGH, 16 MED, 55 LOW.
+
+**HIGH:** tax bracket visualiser kept the 20% band to £50,270 while the Personal Allowance tapered, under-taxing every income over £100,000 by up to £2,514 (£150k: £53,703, was £51,189); LGPS compounded 2% revaluation on flat pay, a mixed basis (£30k, 8+25 years: £20,204.08 in today's money, was £27,646.01), and its prose repeated the figure.
+
+**Engines:** car tax asks the first-registration month and year on the 2017-2025 path and charges the £440 supplement only in years 2-6; savings interest tax adds the cost of the Personal Allowance taper (£99k + £5k interest: £2,600, was £1,800); LGPS tax relief at the marginal rate; Universal Credit cap exemption at exactly 16 x £12.71 x 52/12 (£881.23); sick pay takes SSP weeks already paid in a linked spell; Scottish taxpayer options on dividend vs salary and the annual tax summary; minimum wage apprentice caveat (under 19 or first year only).
+
+**Prose:** Annual Tax Summary spending split 2024/25 (welfare 21.3%, health 20.9%); marginal rates with NI (62% / 47%); associated companies need commercial interdependence for relatives (CTA 2010 s18G); NI 2% above the UEL history and Class 4 after SPA; motor finance redress on hold until the Upper Tribunal hearing (16 Feb - 3 Mar 2027); NHS employer rate 15.5% proposed from April 2027; LGPS employer average about 16% after the 2025 valuation; proposed 2027/28 SMP £201.11, LEL £133, SSP £127.55; NMW overtime, accommodation offset £11.10/£77.70, Fair Work Agency, arrears limits; BADR £500k and Founders' Relief planned; crypto staking as income; CGT losses; SDLT non-resident refund; Equity Release Council standards and AER; VED untaxed penalty, exemptions and rolling historic cut-off; Child Benefit 53-week figures and claim process; drawdown 6% and sequence-risk examples.
+
+Ledger now 1,953 entries; 62 new guards.
+
 ## 2026-12-02 (round 24) — VAT return boxes, Teachers' Pension lump sum, free school meals by nation
 
 Twenty-fourth `/calkcheck` pass (report: `AUDIT-2026-12-02-c.md`): the pages from round 6 (28 September) apart from landlord tax (rechecked in round 23), plus income tax from round 7. 74 defects on 20/20 pages, 0 HIGH, 15 MED, 59 LOW. Every default answer was right; the wrong answers were in cases the defaults did not show.

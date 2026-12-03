@@ -6817,6 +6817,378 @@
    "now": "Lean Gain",
    "what": "calorie gain card (calkcheck round 24, 2 December 2026)",
    "ctx": "Gain"
+  },
+  {
+   "was": "three cuts in quick succession",
+   "now": "two cuts",
+   "what": "NI rate cuts (calkcheck round 25, 3 December 2026)",
+   "ctx": "8% headline|National Insurance"
+  },
+  {
+   "was": "already pay 40%",
+   "now": "fund the NHS",
+   "what": "NI 2% rate history (calkcheck round 25, 3 December 2026)",
+   "ctx": "2%|Upper Earnings"
+  },
+  {
+   "was": "Class 4 NI also stops at pension age",
+   "now": "the April after",
+   "what": "Class 4 after State Pension age (calkcheck round 25, 3 December 2026)",
+   "ctx": "Class 4"
+  },
+  {
+   "was": "while you receive Child Benefit up to",
+   "now": "registered for Child Benefit",
+   "what": "NI credits Child Benefit (calkcheck round 25, 3 December 2026)",
+   "ctx": "credit"
+  },
+  {
+   "was": "small profits rate under £50k",
+   "now": "marginal relief",
+   "what": "dividend vs salary CT (calkcheck round 25, 3 December 2026)",
+   "ctx": "Corporation Tax|profit"
+  },
+  {
+   "was": "earn a State Pension credit",
+   "now": "qualifying year",
+   "what": "LEL qualifying year (calkcheck round 25, 3 December 2026)",
+   "ctx": "Lower Earnings Limit|LEL|salary"
+  },
+  {
+   "was": "earns the year a State Pension credit",
+   "now": "qualifying year",
+   "what": "LEL qualifying year (calkcheck round 25, 3 December 2026)",
+   "ctx": "Lower Earnings Limit|LEL|salary"
+  },
+  {
+   "was": "National Insurance credit at all",
+   "now": "qualifying year",
+   "what": "LEL qualifying year (calkcheck round 25, 3 December 2026)",
+   "ctx": "Lower Earnings Limit|LEL|salary"
+  },
+  {
+   "was": "Association is drawn widely",
+   "now": "commercial interdependence",
+   "what": "CT associated companies (calkcheck round 25, 3 December 2026)",
+   "ctx": "associat"
+  },
+  {
+   "was": "family group or spouse are caught",
+   "now": "commercial interdependence",
+   "what": "CT associated companies (calkcheck round 25, 3 December 2026)",
+   "ctx": "associat"
+  },
+  {
+   "was": "profits of £1.5m or more",
+   "now": "more than one and a half million",
+   "what": "CT instalments (calkcheck round 25, 3 December 2026)",
+   "ctx": "instalment"
+  },
+  {
+   "was": "client gifts costing more than £50",
+   "now": "conspicuous advert",
+   "what": "business gifts (calkcheck round 25, 3 December 2026)",
+   "ctx": "gift"
+  },
+  {
+   "was": "usually arrives in January",
+   "now": "personal tax account",
+   "what": "Annual Tax Summary delivery (calkcheck round 25, 3 December 2026)",
+   "ctx": "Tax Summary|summary"
+  },
+  {
+   "was": "Health at around 20%",
+   "now": "Welfare largest",
+   "what": "tax summary spending split (calkcheck round 25, 3 December 2026)",
+   "ctx": "Tax Summary|Welfare|spending"
+  },
+  {
+   "was": "Health takes the largest share at around",
+   "now": "Welfare largest",
+   "what": "tax summary spending split (calkcheck round 25, 3 December 2026)",
+   "ctx": "Tax Summary|Welfare|spending"
+  },
+  {
+   "was": "× 20.2% = £1,616",
+   "now": "Welfare largest",
+   "what": "tax summary spending example (calkcheck round 25, 3 December 2026)",
+   "ctx": "Health"
+  },
+  {
+   "was": "For a £100k earner a £1,000",
+   "now": "someone on a hundred and ten thousand",
+   "what": "pension relief taper example (calkcheck round 25, 3 December 2026)",
+   "ctx": "contribution|pension"
+  },
+  {
+   "was": "costs £720 net and saves £280",
+   "now": "salary sacrifice only",
+   "what": "pension relief basic rate example (calkcheck round 25, 3 December 2026)",
+   "ctx": "pension|contribution"
+  },
+  {
+   "was": "six bands rather than four",
+   "now": "six rates rather than three",
+   "what": "Scottish rates count (calkcheck round 25, 3 December 2026)",
+   "ctx": "Scotland|Scottish"
+  },
+  {
+   "was": "six bands to the rest",
+   "now": "six rates rather than three",
+   "what": "Scottish rates count (calkcheck round 25, 3 December 2026)",
+   "ctx": "Scotland|Scottish"
+  },
+  {
+   "was": "to: 50_270, rate: 20",
+   "now": "basic band PA plus limit",
+   "what": "TBV band bug (calkcheck round 25, 3 December 2026)",
+   "ctx": "Basic Rate"
+  },
+  {
+   "was": "keeps the older figure for people already",
+   "now": "protected higher rate",
+   "what": "UC health element protected rate (calkcheck round 25, 3 December 2026)",
+   "ctx": "health element|protected|LCWRA|higher"
+  },
+  {
+   "was": "effective marginal tax rates of 75-85%",
+   "now": "about sixty-eight percent",
+   "what": "UC marginal rate (calkcheck round 25, 3 December 2026)",
+   "ctx": "taper|marginal"
+  },
+  {
+   "was": "assumes you earn 35 times the National Minimum Wage",
+   "now": "less notional tax",
+   "what": "UC minimum income floor (calkcheck round 25, 3 December 2026)",
+   "ctx": "minimum income floor|self-employ|Minimum Income Floor"
+  },
+  {
+   "was": "were due to close by the end of March 2026",
+   "now": "close to being complete",
+   "what": "UC managed migration (calkcheck round 25, 3 December 2026)",
+   "ctx": "managed migration|legacy|Migration"
+  },
+  {
+   "was": "a surviving partner cannot claim those years",
+   "now": "transfer the credits",
+   "what": "Child Benefit NI credits (calkcheck round 25, 3 December 2026)",
+   "ctx": "credit|State Pension"
+  },
+  {
+   "was": "Roughly 200,000 parents a year are affected",
+   "now": "unsourced figure",
+   "what": "Child Benefit NI credits (calkcheck round 25, 3 December 2026)",
+   "ctx": "Child Benefit|credit"
+  },
+  {
+   "was": "A first claim takes 6-12 weeks",
+   "now": "forty-eight hours",
+   "what": "Child Benefit claim timing (calkcheck round 25, 3 December 2026)",
+   "ctx": "Child Benefit|claim"
+  },
+  {
+   "was": "8-10 week",
+   "now": "Child Benefit Office",
+   "what": "Child Benefit switch claimant (calkcheck round 25, 3 December 2026)",
+   "ctx": "claimant|Child Benefit"
+  },
+  {
+   "was": "saves about £117 with two children",
+   "now": "fifty-three weeks",
+   "what": "HICBC 53 weeks (calkcheck round 25, 3 December 2026)",
+   "ctx": "HICBC|charge|£80,000"
+  },
+  {
+   "was": "UC child element can continue to 19",
+   "now": "September after",
+   "what": "UC child element age (calkcheck round 25, 3 December 2026)",
+   "ctx": "Child Benefit|child element"
+  },
+  {
+   "was": "higher-earning parent has income between £60,000 and £80,000",
+   "now": "you or your partner",
+   "what": "HICBC wording (calkcheck round 25, 3 December 2026)",
+   "ctx": "HICBC|charge"
+  },
+  {
+   "was": "Couple / Family",
+   "now": "Couple or lone parent",
+   "what": "benefit cap button (calkcheck round 25, 3 December 2026)",
+   "ctx": "Couple"
+  },
+  {
+   "was": "permanently cuts the State Pension by £6.89",
+   "now": "unless filled",
+   "what": "NI gap voluntary (calkcheck round 25, 3 December 2026)",
+   "ctx": "State Pension"
+  },
+  {
+   "was": "permanently reduces the State Pension by £6.89",
+   "now": "unless filled",
+   "what": "NI gap voluntary (calkcheck round 25, 3 December 2026)",
+   "ctx": "State Pension"
+  },
+  {
+   "was": "technical consultation open until 30 November",
+   "now": "closed",
+   "what": "Founders Relief consultation (calkcheck round 25, 3 December 2026)",
+   "ctx": "Founders"
+  },
+  {
+   "was": "Budget 2026 cuts its £1m lifetime limit",
+   "now": "plans to cut",
+   "what": "BADR limit planned (calkcheck round 25, 3 December 2026)",
+   "ctx": "Business Asset Disposal|BADR"
+  },
+  {
+   "was": "Budget 2026 cuts it to £500,000",
+   "now": "plans to cut",
+   "what": "BADR limit planned (calkcheck round 25, 3 December 2026)",
+   "ctx": "lifetime|Business Asset"
+  },
+  {
+   "was": "swapping ETH for BTC and earning yield",
+   "now": "taxed as income",
+   "what": "crypto staking income (calkcheck round 25, 3 December 2026)",
+   "ctx": "crypto|ETH"
+  },
+  {
+   "was": "Some plans allow voluntary payments of 5-10%",
+   "now": "penalty-free repayments",
+   "what": "equity release repayments (calkcheck round 25, 3 December 2026)",
+   "ctx": "lifetime mortgage|capital|interest"
+  },
+  {
+   "was": "Some plans let you make voluntary payments",
+   "now": "penalty-free repayments",
+   "what": "equity release repayments (calkcheck round 25, 3 December 2026)",
+   "ctx": "lifetime mortgage|capital|interest"
+  },
+  {
+   "was": "transparent fees and the right to move home",
+   "now": "home for life",
+   "what": "Equity Release Council standards (calkcheck round 25, 3 December 2026)",
+   "ctx": "Equity Release Council|guarantee|standards"
+  },
+  {
+   "was": "voluntary unpaid overtime",
+   "now": "overtime hours count",
+   "what": "NMW working time (calkcheck round 25, 3 December 2026)",
+   "ctx": "minimum wage|commut|rest break|count"
+  },
+  {
+   "was": "HMRC enforces the law and can charge",
+   "now": "Fair Work Agency",
+   "what": "NMW enforcement (calkcheck round 25, 3 December 2026)",
+   "ctx": "Minimum Wage|minimum wage|penalt"
+  },
+  {
+   "was": "laims for unpaid wages can go back 6 years",
+   "now": "notice of underpayment",
+   "what": "NMW arrears (calkcheck round 25, 3 December 2026)",
+   "ctx": "minimum wage|tribunal|victimis"
+  },
+  {
+   "was": "projection reaches roughly £27,600",
+   "now": "today's money",
+   "what": "LGPS projection (calkcheck round 25, 3 December 2026)",
+   "ctx": "LGPS|1/49|612|pension"
+  },
+  {
+   "was": "compounds to about £27,600",
+   "now": "today's money",
+   "what": "LGPS projection (calkcheck round 25, 3 December 2026)",
+   "ctx": "LGPS|1/49|612|pension"
+  },
+  {
+   "was": "a further 20% or so of payroll",
+   "now": "set per employer",
+   "what": "LGPS employer rate (calkcheck round 25, 3 December 2026)",
+   "ctx": "LGPS|employer"
+  },
+  {
+   "was": "that compounds to roughly £20,000 a year",
+   "now": "today's money",
+   "what": "LGPS FAQ projection (calkcheck round 25, 3 December 2026)",
+   "ctx": "LGPS|1/49|pension"
+  },
+  {
+   "was": "REVALUATION = 0.02",
+   "now": "today's money",
+   "what": "LGPS mixed basis (calkcheck round 25, 3 December 2026)",
+   "ctx": "REVALUATION"
+  },
+  {
+   "was": "roughly 4% to 5% for each year drawn early",
+   "now": "factsheet",
+   "what": "NHS early retirement (calkcheck round 25, 3 December 2026)",
+   "ctx": "NHS|2015|early"
+  },
+  {
+   "was": "costs around 20% to 23% for life",
+   "now": "factsheet",
+   "what": "NHS early retirement (calkcheck round 25, 3 December 2026)",
+   "ctx": "NHS|early|retire"
+  },
+  {
+   "was": "may be exhausted inside 20 years",
+   "now": "level withdrawal",
+   "what": "drawdown 6% claim (calkcheck round 25, 3 December 2026)",
+   "ctx": "withdraw|drawdown|pot"
+  },
+  {
+   "was": "the pot runs dry in year 22",
+   "now": "stated assumptions",
+   "what": "drawdown sequence risk (calkcheck round 25, 3 December 2026)",
+   "ctx": "sequence|return"
+  },
+  {
+   "was": "risks an £80 fine or clamping",
+   "now": "up to a thousand pounds",
+   "what": "untaxed vehicle penalty (calkcheck round 25, 3 December 2026)",
+   "ctx": "untaxed|tax|ANPR|SORN"
+  },
+  {
+   "was": "which brings an £80 fine or clamping",
+   "now": "up to a thousand pounds",
+   "what": "untaxed vehicle penalty (calkcheck round 25, 3 December 2026)",
+   "ctx": "untaxed|tax|ANPR|SORN"
+  },
+  {
+   "was": "disabled veterans on the war pension supplement",
+   "now": "Mobility Supplement",
+   "what": "VED exemptions (calkcheck round 25, 3 December 2026)",
+   "ctx": "nil|£0|exempt|disab"
+  },
+  {
+   "was": "historic vehicles over 40 years old",
+   "now": "before nineteen eighty-six",
+   "what": "VED historic (calkcheck round 25, 3 December 2026)",
+   "ctx": "histor|exempt|nil"
+  },
+  {
+   "was": "Lenders contact customers who may be owed",
+   "now": "payments on hold",
+   "what": "motor finance redress (calkcheck round 25, 3 December 2026)",
+   "ctx": "redress|scheme|compensation|Tribunal"
+  },
+  {
+   "was": "lenders contact people who may be owed",
+   "now": "payments on hold",
+   "what": "motor finance redress (calkcheck round 25, 3 December 2026)",
+   "ctx": "redress|scheme|compensation|Tribunal"
+  },
+  {
+   "was": "you only finance the depreciation",
+   "now": "interest on the balloon",
+   "what": "PCP interest (calkcheck round 25, 3 December 2026)",
+   "ctx": "PCP|balloon|depreciation"
+  },
+  {
+   "was": "with the car acting as collateral",
+   "now": "lender owns the car",
+   "what": "HP ownership (calkcheck round 25, 3 December 2026)",
+   "ctx": "Hire Purchase|HP"
   }
  ]
 }

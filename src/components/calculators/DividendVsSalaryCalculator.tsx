@@ -4,6 +4,28 @@ import { formatCurrency, ukCorporationTax, ukDividendTax, ukIncomeTax, ukPersona
 const EMPLOYER_NI_RATE = 0.15
 const SECONDARY_THRESHOLD = 5_000
 
+// Scottish income tax 2026/27 on salary (non-savings, non-dividend income).
+// Band tops are measured in TAXABLE income (after the Personal Allowance), so
+// they move down when the allowance tapers above £100,000: starter 19% to
+// £3,967, basic 20% to £16,956, intermediate 21% to £31,092, higher 42% to
+// £62,430, advanced 45% to £125,140, top 48% above. Dividends are not Scottish
+// income: they keep the UK rates, and their band position uses the UK basic
+// rate limit (£37,700) on total taxable income, which ukDividendTax already does.
+const SCOT_BANDS: [number, number][] = [
+  [3_967, 0.19], [16_956, 0.20], [31_092, 0.21], [62_430, 0.42], [125_140, 0.45], [Infinity, 0.48],
+]
+
+function scottishIncomeTax(gross: number, pa: number = ukPersonalAllowance(gross)) {
+  const taxable = Math.max(0, gross - pa)
+  let tax = 0
+  let from = 0
+  for (const [to, rate] of SCOT_BANDS) {
+    if (taxable > from) tax += (Math.min(taxable, to) - from) * rate
+    from = to
+  }
+  return tax
+}
+
 function employerNI(salary: number) {
   return Math.max(0, (salary - SECONDARY_THRESHOLD) * EMPLOYER_NI_RATE)
 }
@@ -21,36 +43,36 @@ function salaryFromCost(cost: number) {
 // together pass £100,000 the salary itself starts to be taxed. Salary uses the
 // allowance and the basic rate band first; dividends are the top slice and
 // ukDividendTax picks up any allowance and band room the salary left over.
-function salaryPlusDividends(profit: number, salary: number) {
+function salaryPlusDividends(profit: number, salary: number, scottish = false) {
   const corpProfit = profit - salary - employerNI(salary)
   const corpTax = ukCorporationTax(corpProfit)
   const dividends = Math.max(0, corpProfit - corpTax)
   const pa = ukPersonalAllowance(salary + dividends)
-  const salaryIT = ukIncomeTax(salary, pa)
+  const salaryIT = scottish ? scottishIncomeTax(salary, pa) : ukIncomeTax(salary, pa)
   const salaryNI = calcNI(salary)
   const divTax = ukDividendTax(dividends, salary)
   const takeHome = salary - salaryIT - salaryNI + dividends - divTax
   return { salary, dividends, corpTax, salaryIT, salaryNI, divTax, takeHome }
 }
 
-function calculate(profit: number) {
+function calculate(profit: number, scottish = false) {
   // Option 1: All salary. Profit is the total employment cost, so the gross
   // salary is what is left after employer NI on the slice above £5,000.
   const allSalaryGross = salaryFromCost(profit)
-  const salaryIT = ukIncomeTax(allSalaryGross)
+  const salaryIT = scottish ? scottishIncomeTax(allSalaryGross) : ukIncomeTax(allSalaryGross)
   const salaryNI = calcNI(allSalaryGross)
   const salaryTakeHome = allSalaryGross - salaryIT - salaryNI
 
   // Option 2: Optimal salary (£12,570) + dividends. On a very small profit the
   // salary is capped at what the profit can fund after employer NI.
   const optSalary = Math.min(12_570, salaryFromCost(profit))
-  const opt = salaryPlusDividends(profit, optSalary)
+  const opt = salaryPlusDividends(profit, optSalary, scottish)
   const availableDividends = opt.dividends
   const optTakeHome = opt.takeHome
 
   // Option 3: Higher salary (£50,270) + dividends
   const highSalary = Math.min(50_270, salaryFromCost(profit))
-  const high = salaryPlusDividends(profit, highSalary)
+  const high = salaryPlusDividends(profit, highSalary, scottish)
   const highDividends = high.dividends
   const highTakeHome = high.takeHome
 
@@ -75,9 +97,10 @@ function calcNI(income: number) {
 
 export default function DividendVsSalaryCalculator() {
   const [profit, setProfit] = useState('60000')
+  const [scottish, setScottish] = useState(false)
 
   const p = parseFloat(profit.replace(/,/g, '')) || 0
-  const result = useMemo(() => p > 0 ? calculate(p) : null, [p])
+  const result = useMemo(() => p > 0 ? calculate(p, scottish) : null, [p, scottish])
 
   return (
     <div className="space-y-6">
@@ -90,6 +113,10 @@ export default function DividendVsSalaryCalculator() {
             <button key={a} onClick={() => setProfit(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a / 1000}K</button>
           ))}
         </div>
+        <label className="flex items-center gap-3 cursor-pointer mt-4">
+          <input type="checkbox" checked={scottish} onChange={(e) => setScottish(e.target.checked)} className="h-5 w-5 rounded border-border" />
+          <span className="text-sm">Scottish taxpayer (salary taxed in Scottish bands; dividends stay at UK rates)</span>
+        </label>
       </div>
 
       {result && (
