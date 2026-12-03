@@ -52,7 +52,7 @@ export default function BenefitCapCalculator() {
         <button onClick={() => setLondon(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${london ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>London</button>
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setSingle(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${!single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Couple / Family</button>
+        <button onClick={() => setSingle(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${!single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Couple or lone parent</button>
         <button onClick={() => setSingle(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Single (no children)</button>
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={exempt} onChange={(e) => setExempt(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Exempt (earning £881+ a month after tax and NI, or someone in the household gets a disability or carer benefit such as PIP, DLA or Carer's Allowance, the UC health or carer element, or Guardian's Allowance)</span></label>
@@ -70,6 +70,7 @@ export default function BenefitCapCalculator() {
         <p>Couple or lone parent: {formatCurrency(CAPS.couple_outside / 12)}/month (outside London) / {formatCurrency(CAPS.couple_london / 12)}/month (London)</p>
         <p>Single, no children: {formatCurrency(CAPS.single_outside / 12)}/month (outside London) / {formatCurrency(CAPS.single_london / 12)}/month (London)</p>
         <p className="mt-2">For Universal Credit the whole award is reduced by the excess, less any childcare costs element.</p>
+        <p className="mt-2">The cap is only applied through Universal Credit or Housing Benefit, so the cut can never be more than your UC (or Housing Benefit) award, and a household getting neither (for example only new style ESA or JSA plus Child Benefit) is not capped.</p>
       </div>
     </div>
   )

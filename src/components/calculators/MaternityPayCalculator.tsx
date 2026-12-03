@@ -7,6 +7,12 @@ const SMP_HIGHER_WEEKS = 6
 const SMP_LOWER_WEEKS = 33
 const SMP_HIGHER_RATE = 0.90 // 90% of average weekly earnings
 const SMP_LEL = 129 // Lower Earnings Limit 2026/27: AWE below this means no SMP
+// Proposed 2027/28 figures (DWP proposed benefit and pension rates 2027 to 2028, 11 Nov 2026),
+// shown as a note only: SMP weeks starting after the April 2027 change are paid at the new
+// rate, and the £133 limit applies where the expected week of childbirth starts on or after
+// Sunday 18 July 2027 (LEL in force immediately before the 14th week before that week).
+const SMP_RATE_2027 = 201.11
+const SMP_LEL_2027 = 133
 // Maternity Allowance 2026/27 (employed or recently stopped work): lower of the standard
 // rate or 90% of AWE for up to 39 weeks. The employed test is 26 of the 66 weeks before
 // the due week, earning at least £30 a week in any 13 of them.
@@ -78,6 +84,7 @@ export default function MaternityPayCalculator() {
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>To get Maternity Allowance you must have been employed or self-employed for at least 26 of the 66 weeks before the week your baby is due, earning at least £30 a week in any 13 of those weeks. You claim it from Jobcentre Plus on form MA1.</p>
+            <p className="mt-2">From April 2027 (proposed) the Maternity Allowance and SMP standard rate rises to {formatCurrency(SMP_RATE_2027)} a week, and the SMP earnings threshold to {formatCurrency(SMP_LEL_2027)} a week for babies due in or after the week starting 18 July 2027.</p>
           </div>
         </div>
       )}
@@ -105,6 +112,7 @@ export default function MaternityPayCalculator() {
             <p>First 6 weeks: 90% of your average weekly earnings.</p>
             <p>Remaining 33 weeks: £{SMP_RATE}/week or 90% of AWE (whichever is lower).</p>
             <p>You can take up to 52 weeks maternity leave (last 13 weeks unpaid).</p>
+            <p>From April 2027 (proposed): SMP weeks starting after the change are paid at {formatCurrency(SMP_RATE_2027)}/week, and the earnings threshold rises to {formatCurrency(SMP_LEL_2027)}/week if your baby is due in or after the week starting 18 July 2027. The figures above use 2026/27 rates.</p>
           </div>
         </div>
       )}

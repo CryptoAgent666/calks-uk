@@ -2,7 +2,29 @@ import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent, ukPersonalAllowance, UK_BASIC_BAND, UK_ADDITIONAL_THRESHOLD } from '@/utils'
 import { class4WithAnnualMaximum } from '@/utils/class4'
 
-function calculate(salary: number, dividends: number, selfEmployment: number, rentalIncome: number, capitalGains: number, pensionContrib: number, giftAid: number) {
+// Scottish income tax 2026/27 on non-savings, non-dividend income (salary,
+// self-employment, rental). Band tops in TAXABLE income: starter 19% to £3,967,
+// basic 20% to £16,956, intermediate 21% to £31,092, higher 42% to £62,430,
+// advanced 45% to £125,140, top 48% above. Relief-at-source pension
+// contributions and Gift Aid extend every limit from the basic-rate limit up
+// (not the starter limit), which is how an intermediate or higher rate
+// taxpayer gets the extra relief. Dividends, savings and gains keep the UK rates
+// and are placed using the UK £37,700 basic rate band.
+const SCOT_LIMITS = [3_967, 16_956, 31_092, 62_430, 125_140]
+const SCOT_RATES = [0.19, 0.20, 0.21, 0.42, 0.45, 0.48]
+
+function scottishTax(taxable: number, extension: number) {
+  const tops = [...SCOT_LIMITS.map((l, i) => (i === 0 ? l : l + extension)), Infinity]
+  let tax = 0
+  let from = 0
+  tops.forEach((to, i) => {
+    if (taxable > from) tax += (Math.min(taxable, to) - from) * SCOT_RATES[i]
+    from = to
+  })
+  return tax
+}
+
+function calculate(salary: number, dividends: number, selfEmployment: number, rentalIncome: number, capitalGains: number, pensionContrib: number, giftAid: number, scottish = false) {
   const totalIncome = salary + dividends + selfEmployment + rentalIncome
 
   // Relief-at-source pension contributions (gross) and grossed-up Gift Aid extend the
@@ -25,7 +47,7 @@ function calculate(salary: number, dividends: number, selfEmployment: number, re
   // Income Tax on non-dividend income (uses the personal allowance first)
   const nonDivIncome = salary + selfEmployment + rentalIncome
   const nonDivTaxable = Math.max(0, nonDivIncome - pa)
-  const incomeTax = slice(0, nonDivTaxable, [0.20, 0.40, 0.45])
+  const incomeTax = scottish ? scottishTax(nonDivTaxable, extension) : slice(0, nonDivTaxable, [0.20, 0.40, 0.45])
 
   // Dividends sit on top: any unused allowance covers them first, then the £500
   // dividend allowance (taxed at 0% but still using band room)
@@ -69,20 +91,28 @@ export default function AnnualTaxSummaryCalculator() {
   const [cg, setCg] = useState('0')
   const [pension, setPension] = useState('0')
   const [giftAid, setGiftAid] = useState('0')
+  const [scottish, setScottish] = useState(false)
 
-  const result = useMemo(() => calculate(parseFloat(salary.replace(/,/g,''))||0, parseFloat(dividends.replace(/,/g,''))||0, parseFloat(selfEmp.replace(/,/g,''))||0, parseFloat(rental.replace(/,/g,''))||0, parseFloat(cg.replace(/,/g,''))||0, parseFloat(pension.replace(/,/g,''))||0, parseFloat(giftAid.replace(/,/g,''))||0), [salary, dividends, selfEmp, rental, cg, pension, giftAid])
+  const result = useMemo(() => calculate(parseFloat(salary.replace(/,/g,''))||0, parseFloat(dividends.replace(/,/g,''))||0, parseFloat(selfEmp.replace(/,/g,''))||0, parseFloat(rental.replace(/,/g,''))||0, parseFloat(cg.replace(/,/g,''))||0, parseFloat(pension.replace(/,/g,''))||0, parseFloat(giftAid.replace(/,/g,''))||0, scottish), [salary, dividends, selfEmp, rental, cg, pension, giftAid, scottish])
 
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <Input label="Employment Salary" value={salary} onChange={setSalary} />
-        <Input label="Dividends" value={dividends} onChange={setDividends} />
-        <Input label="Self-Employment Profit" value={selfEmp} onChange={setSelfEmp} />
-        <Input label="Rental Income" value={rental} onChange={setRental} />
-        <Input label="Capital Gains" value={cg} onChange={setCg} />
-        <Input label="Pension Contributions" value={pension} onChange={setPension} />
-        <Input label="Gift Aid Donations" value={giftAid} onChange={setGiftAid} />
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 items-end">
+          <Input label="Employment Salary" value={salary} onChange={setSalary} />
+          <Input label="Dividends" value={dividends} onChange={setDividends} />
+          <Input label="Self-Employment Profit" value={selfEmp} onChange={setSelfEmp} />
+          <Input label="Rental Income" value={rental} onChange={setRental} />
+          <Input label="Capital Gains" value={cg} onChange={setCg} />
+          <Input label="Pension (gross, relief at source)" value={pension} onChange={setPension} />
+          <Input label="Gift Aid Donations" value={giftAid} onChange={setGiftAid} />
+        </div>
+        <p className="text-xs text-muted-foreground">Pension: the gross amount paid into a relief-at-source pension (what you paid plus the 20% top-up). Workplace contributions taken from pay before tax (net pay or salary sacrifice) do not go here: enter your salary after them instead. Gift Aid: the amount you gave.</p>
+        <label className="flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" checked={scottish} onChange={(e) => setScottish(e.target.checked)} className="h-5 w-5 rounded border-border" />
+          <span className="text-sm">Scottish taxpayer (Scottish bands on salary, self-employment and rental income; dividends and gains stay at UK rates)</span>
+        </label>
       </div>
 
       <div className="space-y-4 animate-fade-in-up">

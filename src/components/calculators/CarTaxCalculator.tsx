@@ -52,6 +52,32 @@ const PRE_2001_RATES = { small: 230, large: 375 } // up to 1,549cc / over 1,549c
 type Registered = 'from2025' | '2017to2025' | '2001to2017' | 'pre2001'
 type Engine = keyof typeof PRE_2001_RATES
 
+// First-registration year and month for the 1 April 2017 to 31 March 2025 path.
+// The expensive car supplement runs for 5 years from the second time the car is
+// taxed (years 2-6), so a car first registered before late 2020 no longer pays it.
+const REG_YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+// Months 1-12 allowed for a given year inside 1 April 2017 to 31 March 2025
+function monthRange(year: number): [number, number] {
+  if (year === 2017) return [4, 12]
+  if (year === 2025) return [1, 3]
+  return [1, 12]
+}
+
+function clampMonth(year: number, month: number) {
+  const [lo, hi] = monthRange(year)
+  return Math.min(Math.max(month, lo), hi)
+}
+
+// Which year of its life the car is in now (year 1 = its first 12 months), and
+// when the supplement stops: 6 years after first registration
+function supplementTiming(regYear: number, regMonth: number, now: Date) {
+  const monthsSince = (now.getFullYear() - regYear) * 12 + (now.getMonth() + 1 - regMonth)
+  const carYear = Math.floor(monthsSince / 12) + 1
+  return { carYear, applies: carYear >= 2 && carYear <= 6, endMonth: MONTHS[regMonth - 1], endYear: regYear + 6 }
+}
+
 function getFirstYearRate(co2: number, fuelType: string): number {
   if (fuelType === 'electric') return 10 // 0g CO2
   const i = FIRST_YEAR_BANDS.findIndex((b) => co2 <= b.upTo)
@@ -63,13 +89,25 @@ function getBand2001(co2: number) {
   return BANDS_2001_2017.find((b) => co2 <= b.upTo)!
 }
 
-function calculate(co2: number, fuelType: string, listPrice: number, registered: Registered = 'from2025', engine: Engine = 'small') {
+function calculate(
+  co2: number,
+  fuelType: string,
+  listPrice: number,
+  registered: Registered = 'from2025',
+  engine: Engine = 'small',
+  regYear = 2021,
+  regMonth = 3,
+  now: Date | null = null,
+) {
   const electric = fuelType === 'electric'
   const emissions = electric ? 0 : co2
   let firstYear: number | null = null
   let band: { band: string; from: number; upTo: number; rate: number } | null = null
   let standard: number
   let expensiveSupplement = 0
+  // Set only for a petrol, diesel or hybrid car on the 2017-2025 path that is over the threshold
+  let supplementEnded: { endMonth: string; endYear: number } | null = null
+  let supplementEnds: { endMonth: string; endYear: number } | null = null
 
   if (registered === 'pre2001') {
     standard = PRE_2001_RATES[engine]
@@ -81,7 +119,19 @@ function calculate(co2: number, fuelType: string, listPrice: number, registered:
     // Zero-emission cars registered before 1 April 2025 never pay the supplement
     const ecsApplies = !(electric && registered === '2017to2025')
     const threshold = electric ? ECS_THRESHOLD_ELECTRIC : ECS_THRESHOLD
-    expensiveSupplement = ecsApplies && listPrice > threshold ? EXPENSIVE_CAR_SUPPLEMENT : 0
+    const overThreshold = ecsApplies && listPrice > threshold
+    if (overThreshold && registered === '2017to2025' && now) {
+      // Years 2-6 only: check where this car is in its life today
+      const timing = supplementTiming(regYear, clampMonth(regYear, regMonth), now)
+      if (timing.applies) {
+        expensiveSupplement = EXPENSIVE_CAR_SUPPLEMENT
+        supplementEnds = { endMonth: timing.endMonth, endYear: timing.endYear }
+      } else {
+        supplementEnded = { endMonth: timing.endMonth, endYear: timing.endYear }
+      }
+    } else {
+      expensiveSupplement = overThreshold ? EXPENSIVE_CAR_SUPPLEMENT : 0
+    }
     // Only a car being registered now pays the current first-year rate
     if (registered === 'from2025') firstYear = getFirstYearRate(emissions, fuelType)
   }
@@ -89,7 +139,7 @@ function calculate(co2: number, fuelType: string, listPrice: number, registered:
   const annual = standard + expensiveSupplement
   const monthlyDirectDebit = (annual * (1 + DIRECT_DEBIT_SURCHARGE)) / 12
 
-  return { firstYear, band, standard, expensiveSupplement, annual, monthlyDirectDebit }
+  return { firstYear, band, standard, expensiveSupplement, annual, monthlyDirectDebit, supplementEnds, supplementEnded }
 }
 
 export default function CarTaxCalculator() {
@@ -98,11 +148,21 @@ export default function CarTaxCalculator() {
   const [fuelType, setFuelType] = useState('petrol')
   const [listPrice, setListPrice] = useState('28000')
   const [engine, setEngine] = useState<Engine>('small')
+  const [regYear, setRegYear] = useState('2021')
+  const [regMonth, setRegMonth] = useState('3')
 
   const c = parseInt(co2) || 0
   const lp = parseFloat(listPrice.replace(/,/g, '')) || 0
-  const result = useMemo(() => calculate(c, fuelType, lp, registered, engine), [c, fuelType, lp, registered, engine])
+  const ry = parseInt(regYear) || 2021
+  const rm = clampMonth(ry, parseInt(regMonth) || 1)
+  const [monthLo, monthHi] = monthRange(ry)
+  const result = useMemo(
+    // Today's date is only read on the 2017-2025 path (never in the server render)
+    () => calculate(c, fuelType, lp, registered, engine, ry, rm, registered === '2017to2025' ? new Date() : null),
+    [c, fuelType, lp, registered, engine, ry, rm],
+  )
   const postApril2017 = registered === 'from2025' || registered === '2017to2025'
+  const showRegDate = registered === '2017to2025' && fuelType !== 'electric'
 
   return (
     <div className="space-y-6">
@@ -142,6 +202,22 @@ export default function CarTaxCalculator() {
             <input type="number" min="0" max="400" value={co2} onChange={(e) => setCo2(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="CO2 Emissions (g/km)" />
           </div>
         )}
+        {showRegDate && (
+          <div>
+            <label className="block text-sm font-medium mb-2" htmlFor="car-tax-reg-year">Year First Registered</label>
+            <select id="car-tax-reg-year" value={String(ry)} onChange={(e) => setRegYear(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Year First Registered">
+              {REG_YEARS.map((y) => <option key={y} value={String(y)}>{y}</option>)}
+            </select>
+          </div>
+        )}
+        {showRegDate && (
+          <div>
+            <label className="block text-sm font-medium mb-2" htmlFor="car-tax-reg-month">Month First Registered</label>
+            <select id="car-tax-reg-month" value={String(rm)} onChange={(e) => setRegMonth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Month First Registered">
+              {MONTHS.map((m, i) => (i + 1 >= monthLo && i + 1 <= monthHi ? <option key={m} value={String(i + 1)}>{m}</option> : null))}
+            </select>
+          </div>
+        )}
         {postApril2017 && (
           <div>
             <label className="block text-sm font-medium mb-2">List Price (new)</label>
@@ -179,9 +255,15 @@ export default function CarTaxCalculator() {
             <p className="font-medium text-orange-800 dark:text-orange-300">Expensive car supplement applies</p>
             <p className="text-orange-700 dark:text-orange-400 mt-1">
               A list price over {formatCurrency(fuelType === 'electric' ? ECS_THRESHOLD_ELECTRIC : ECS_THRESHOLD)} adds £{result.expensiveSupplement}/year for 5 years from the second time the car is taxed (years 2-6), so the annual rate is {formatCurrency(result.annual)}.
-              {registered === '2017to2025' ? ' Once the car is more than 6 years old the supplement has ended and it pays the standard £200.' : ''}
+              {result.supplementEnds ? ` For this car the supplement stops from ${result.supplementEnds.endMonth} ${result.supplementEnds.endYear}, 6 years after first registration, when it drops to the standard £${STANDARD_RATE}.` : ''}
             </p>
           </div>
+        )}
+
+        {result.supplementEnded && (
+          <p className="text-sm text-muted-foreground">
+            The list price is over £40,000, but the expensive car supplement only runs for years 2-6, so for this car it ended in {result.supplementEnded.endMonth} {result.supplementEnded.endYear} and it now pays the standard £{STANDARD_RATE} a year.
+          </p>
         )}
 
         {result.band && result.band.upTo > 225 && (

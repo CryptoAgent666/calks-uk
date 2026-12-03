@@ -69,8 +69,9 @@ export default function CapitalGainsTaxCalculator() {
           <label htmlFor="cgt-income" className="block text-sm font-medium mb-2">Annual Income (for rate band)</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input id="cgt-income" type="text" inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} placeholder="35,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Income (for rate band)" />
+            <input id="cgt-income" type="text" inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} placeholder="35,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Income (for rate band)" aria-describedby="cgt-income-hint" />
           </div>
+          <p id="cgt-income-hint" className="text-xs text-muted-foreground mt-1">Total taxable income before the Personal Allowance. Personal pension contributions and Gift Aid widen your basic rate band, so deduct their gross amount. Scottish taxpayers use these UK bands for gains.</p>
         </div>
       </div>
 

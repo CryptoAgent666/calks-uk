@@ -30,7 +30,9 @@ const BENEFIT_CAP = {
   family_london: 2_110.25,
   single_london: 1_413.92,
 }
-const CAP_EARNINGS_EXEMPTION = 881 // net monthly earnings (16 hrs × NLW £12.71 × 52 ÷ 12)
+// Net monthly earnings at or above 16 hrs × NLW £12.71 × 52 ÷ 12 = £881.2267 (UC Regs 2013
+// reg 82(1)(a); no rounding in the regulation, so in whole pence the test is £881.23 or more)
+const CAP_EARNINGS_EXEMPTION = 16 * 12.71 * 52 / 12
 // Child Benefit counts towards the cap (2026/27 weekly rates, converted to monthly)
 const CB_FIRST_WEEKLY = 27.05
 const CB_ADDITIONAL_WEEKLY = 17.90
@@ -77,7 +79,7 @@ function calculate(
   const ucBeforeCap = Math.max(0, maxUC - deduction)
 
   // Benefit cap: UC award plus Child Benefit, compared with the cap for the household.
-  // Exempt if net earnings reach £881 a month, the health (LCWRA) element is included,
+  // Exempt if net earnings reach £881.23 a month, the health (LCWRA) element is included,
   // or another exemption applies (PIP, DLA, Carer's Allowance, carer element and so on).
   // No childcare costs element is modelled here, so the reduction is the full excess.
   const isSingleNoChildren = status.startsWith('single') && children === 0
@@ -185,7 +187,7 @@ export default function UniversalCreditCalculator() {
         </table>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>{result.capExempt
-            ? 'The benefit cap does not apply: net earnings of £881 or more a month, the health element or another exemption takes the household out of it.'
+            ? 'The benefit cap does not apply: net earnings of £881.23 or more a month, the health element or another exemption takes the household out of it.'
             : result.capReduction > 0
               ? `The benefit cap applies: UC plus Child Benefit comes to ${formatCurrency(result.totalBenefits)} a month against a cap of ${formatCurrency(result.benefitCap)}.`
               : `Under the benefit cap: UC plus Child Benefit comes to ${formatCurrency(result.totalBenefits)} a month against a cap of ${formatCurrency(result.benefitCap)}.`}</p>

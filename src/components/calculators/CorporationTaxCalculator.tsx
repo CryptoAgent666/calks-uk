@@ -56,10 +56,10 @@ export default function CorporationTaxCalculator() {
   return (
     <div className="space-y-6">
       <div>
-        <label htmlFor="ct-profit" className="block text-sm font-medium mb-2">Annual Taxable Profit</label>
+        <label htmlFor="ct-profit" className="block text-sm font-medium mb-2">Taxable profit for the period</label>
         <div className="relative">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-medium">£</span>
-          <input id="ct-profit" type="text" inputMode="numeric" value={profit} onChange={(e) => setProfit(e.target.value)} placeholder="100,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Taxable Profit" />
+          <input id="ct-profit" type="text" inputMode="numeric" value={profit} onChange={(e) => setProfit(e.target.value)} placeholder="100,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Taxable profit for the period" />
         </div>
         <div className="flex flex-wrap gap-2 mt-3">
           {[30_000, 50_000, 100_000, 150_000, 250_000, 500_000].map((a) => (
@@ -72,12 +72,12 @@ export default function CorporationTaxCalculator() {
         <div>
           <label htmlFor="ct-associates" className="block text-sm font-medium mb-2">Associated Companies</label>
           <input id="ct-associates" type="number" min="0" step="1" value={associates} onChange={(e) => setAssociates(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
-          <p className="text-xs text-muted-foreground mt-1">Other companies under common control. Enter 0 if none.</p>
+          <p className="text-xs text-muted-foreground mt-1">Other companies under the same control. A spouse&apos;s or relative&apos;s company counts only if the businesses are commercially interdependent; leave out dormant companies. Enter 0 if none.</p>
         </div>
         <div>
           <label htmlFor="ct-days" className="block text-sm font-medium mb-2">Accounting Period (days)</label>
           <input id="ct-days" type="number" min="1" max="365" step="1" value={days} onChange={(e) => setDays(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
-          <p className="text-xs text-muted-foreground mt-1">365 for a full year. A shorter period reduces both limits in proportion.</p>
+          <p className="text-xs text-muted-foreground mt-1">365 for a full year. A shorter period reduces both limits in proportion; enter the profit for that period, not an annual figure.</p>
         </div>
       </div>
 

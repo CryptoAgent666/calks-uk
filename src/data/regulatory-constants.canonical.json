@@ -999,10 +999,10 @@
       "source_url": "https://www.gov.uk/business-asset-disposal-relief",
       "status": "current",
       "change_frequency": "",
-      "note": "capital-gains-tax: BADR £1m lifetime limit; rate rose 10%->14% (Apr 2025)->18% (Apr 2026)",
+      "note": "£1m; Budget 2026 PLANS £500,000 for disposals on or after 6 Apr 2027 (Finance Bill 2026-27, introduced 3 Nov 2026, not yet law).",
       "changes_next_fy": "£500,000 for disposals on or after 6 April 2027; Founders' Relief 10% on up to £10m from the same date (Budget 2026).",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31"
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
     },
     {
       "key": "basic_rate",
@@ -2672,10 +2672,10 @@
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "BADR lifetime limit GBP1m (capital-gains-tax-calculator)",
+      "note": "£1m; Budget 2026 PLANS £500,000 from 6 Apr 2027 (Finance Bill 2026-27, not yet law).",
       "changes_next_fy": "£500,000 for disposals on or after 6 April 2027; Founders' Relief 10% on up to £10m from the same date (Budget 2026).",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31"
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
     },
     {
       "key": "cgt_badr_rate",
@@ -5074,13 +5074,15 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/hmrc-internal-manuals/company-taxation-manual/ctm92520",
+      "source_url": "https://www.gov.uk/guidance/corporation-tax-paying-in-instalments",
       "status": "current",
       "change_frequency": "",
-      "note": "Large companies (profit GBP1.5m+) pay CT in quarterly instalments (corporation-tax-calculator)",
+      "note": "Large company = augmented profits MORE than £1.5m (divided by 1 + associated companies, pro-rated for short periods); first-year exemption unless profits exceed £10m.",
       "official_value": "1500000",
       "confidence": "high",
-      "freshness_note": "'Large company' profit threshold for quarterly instalment payments is £1.5m (per SI 1998/3175). Reduced by number of associated companies / short periods. Unchanged for 2026-27. (Above £20m = 'very la"
+      "freshness_note": "'Large company' profit threshold for quarterly instalment payments is £1.5m (per SI 1998/3175). Reduced by number of associated companies / short periods. Unchanged for 2026-27. (Above £20m = 'very la",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
     },
     {
       "key": "corporation_tax_small_profits_limit",
@@ -24470,10 +24472,12 @@
       "source_url": "https://www.gov.uk/statutory-sick-pay/what-youll-get",
       "status": "current",
       "change_frequency": "",
-      "note": "SSP_MAX_WEEKS constant - maximum 28 weeks of SSP payable; stated in code and prose.",
+      "note": "28 weeks per period of incapacity; spells 8 weeks or less apart link and share the 28 weeks; SSP ends after 3 years of linked spells. SickPayCalculator has a weeks-already-paid input since round 25.",
       "official_value": "28",
       "confidence": "high",
-      "freshness_note": "SSP payable for a maximum of 28 weeks. Unchanged."
+      "freshness_note": "SSP payable for a maximum of 28 weeks. Unchanged.",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
     },
     {
       "key": "ssp_qualifying_earnings_weekly",
@@ -29005,12 +29009,12 @@
       "source_url": "https://www.gov.uk/vehicle-tax-rate-tables",
       "status": "current",
       "change_frequency": "",
-      "note": "Car Tax calc: expensive car supplement charged for 5 years (years 2-6 of ownership)",
+      "note": "Supplement applies in years 2-6 (5 years from the second licence). CarTaxCalculator asks first-registration month/year on the 2017-2025 path since round 25: cars first registered before about Dec 2020 no longer pay it.",
       "official_value": "5 years",
       "confidence": "high",
       "freshness_note": "gov.uk: expensive-car supplement (list price over £40,000) is paid for 5 years from the second time the vehicle is taxed; duration unchanged for 2026-27.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
     },
     {
       "key": "ved_expensive_car_threshold",
@@ -29587,17 +29591,19 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/historic-vehicles",
       "status": "current",
       "change_frequency": "",
-      "note": "Historic vehicle VED exemption at 40+ years old (car-tax-calculator)",
+      "note": "Rolling 40-year rule: from 1 April 2026 vehicles made before 1 January 1986 (not used commercially). Prose states the date and says it moves on a year each April.",
       "official_value": "40",
       "confidence": "high",
       "freshness_note": "Historic-vehicle VED exemption operates on a 40-year rolling basis (e.g. built before 1 Jan 1986 -> exempt from 1 April 2026); 40 years is correct.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source",
+      "changes_next_fy": "1 Apr 2027: made before 1 January 1987 (car-tax prose + FAQ, import-car prose)."
     },
     {
       "key": "ved_standard_annual_rate",
@@ -32355,15 +32361,17 @@
         "src/components/calculators/TaxRefundCalculator.tsx",
         "src/components/calculators/PensionEmergencyTaxCalculator.tsx",
         "src/components/calculators/PensionTaxReliefCalculator.tsx",
-        "public/llms-full.txt"
+        "public/llms-full.txt",
+        "src/components/calculators/DividendVsSalaryCalculator.tsx",
+        "src/components/calculators/AnnualTaxSummaryCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past",
       "status": "current",
       "change_frequency": "",
       "note": "Upper limits of starter/basic/intermediate/higher/advanced on TAXABLE income (after PA). Above £100k the total-income thresholds move down as the PA tapers. Scottish, take-home and tax-year-comparison calculators used fixed total-income thresholds and under-taxed Scots over £100k (£150k: £56,366.15 -> £59,634.35); fixed 2026-09-27.",
       "official_value": "3967 / 16956 / 31092 / 62430 / 125140",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27-r4",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source",
       "confidence": "high",
       "changes_next_fy": "Scottish Budget each winter sets 2027/28 bands"
     },
@@ -33353,7 +33361,7 @@
     },
     {
       "key": "benefit_cap_uc_earnings_exemption_monthly",
-      "value": "881",
+      "value": "881.23",
       "unit": "GBP/month net",
       "law": "Benefit Cap regulations; UC Regs 2013 reg 82 (16 x NLW x 52/12)",
       "theme": "benefits",
@@ -33367,15 +33375,15 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/benefit-cap",
+      "source_url": "https://www.legislation.gov.uk/uksi/2013/376/regulation/82",
       "status": "current",
       "change_frequency": "",
-      "note": "UC households with net earnings of £881 or more a month (2026/27; £846 before 1 Apr 2026) are exempt from the benefit cap.",
-      "official_value": "881",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r7",
+      "note": "Exact threshold 16 x £12.71 x 52/12 = £881.2267 (UC Regs reg 82(1)(a), no rounding); gov.uk rounds to £881. UniversalCreditCalculator uses the exact figure, BenefitCapCalculator prose says £881 as gov.uk does. £846 before 1 Apr 2026.",
+      "official_value": "881.23",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source",
       "confidence": "high",
-      "changes_next_fy": "Rises each April with 16 hours at the National Living Wage"
+      "changes_next_fy": "From April 2027 NLW £13.21: 16 x 13.21 x 52/12 = £915.89."
     },
     {
       "key": "benefit_cap_uc_grace_period_months",
@@ -33527,15 +33535,15 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.fca.org.uk/news/statements/fca-confirms-motor-finance-redress-scheme",
+      "source_url": "https://www.fca.org.uk/consumers/car-finance-complaints",
       "status": "current",
       "change_frequency": "",
-      "note": "Agreements 6 Apr 2007 - 1 Nov 2024 with DCA, high commission or contractual tie; about 12.1m agreements, £7.5bn redress, average £829, interest at Bank Rate + 1% (min 3%). Started 30 Jun 2026 (from Apr 2014) and 31 Aug 2026 (earlier); complain by 31 Aug 2027. Parts suspended by the Upper Tribunal 2 Jul 2026 (statement updated 14 Sep 2026).",
+      "note": "Agreements 6 Apr 2007 - 1 Nov 2024 with DCA, high commission or contractual tie; about 12.1m agreements, £7.5bn, average about £830, interest Bank Rate + 1% (min 3%). Parts suspended by the Upper Tribunal on 2 Jul 2026: lenders need not calculate or pay redress until the challenge ends (hearing 16 Feb - 3 Mar 2027), settlement offers allowed; complain by 31 Aug 2027 if not contacted. FCA page updated 26 Nov 2026.",
       "official_value": "FCA PS26/3: 2007-2024 agreements, £7.5bn",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r7",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source",
       "confidence": "high",
-      "changes_next_fy": "Watch the Upper Tribunal challenge outcome"
+      "changes_next_fy": "Re-check after the Upper Tribunal judgment (expected spring 2027)."
     },
     {
       "key": "sdlt_higher_rates_minimum_price",
@@ -35877,13 +35885,13 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/national-minimum-wage-accommodation",
+      "source_url": "https://www.gov.uk/national-minimum-wage/accommodation",
       "status": "current",
       "change_frequency": "annual (1 April)",
-      "note": "NMW accommodation offset from 1 April 2026: £11.10/day (£77.70/week); 2025 was £10.66/day",
+      "note": "£11.10 a day from April 2026 (£77.70 a week); minimum-wage page prose since round 25.",
       "official_value": "11.1",
-      "verified_date": "2026-10-13",
-      "verify_method": "web-verified (gov.uk content API) while building ks2-sats-scaled-score-calculator and minimum-wage-2027-calculator",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source",
       "confidence": "high"
     },
     {
@@ -38243,10 +38251,10 @@
       "source_url": "https://www.nhsemployers.org/articles/nhs-pension-scheme-employer-contributions",
       "status": "current",
       "change_frequency": "",
-      "note": "From 1 April 2024.",
+      "note": "23.7% from 1 April 2024 (England & Wales). DHSC proposes 15.5% (plus 0.08% levy) from 1 Apr 2027, consultation 19 Nov 2026 to 14 Jan 2027; page prose notes it.",
       "official_value": "23.7",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 22 2026-12-02, checked at source",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source",
       "confidence": "high",
       "changes_next_fy": "15.5% (plus 0.08% levy) proposed from 1 Apr 2027 after the 2024 valuation; consultation 19 Nov 2026 to 14 Jan 2027 (gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027). Member rates unchanged."
     },
@@ -42514,6 +42522,420 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-02",
       "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+    },
+    {
+      "key": "annual_tax_summary_spending_split_2024_25",
+      "value": "Welfare 21.3 / Health 20.9 / State Pensions 11.9 / Debt interest 10.8 / Education 10.3 / Defence 5.5",
+      "unit": "% of public spending",
+      "law": "HMT PESA Table 5.2 via HMRC tax summary methodology",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/how-public-spending-was-calculated-in-your-tax-summary/how-public-spending-was-calculated-in-your-tax-summary",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Split used in the 2024/25 Annual Tax Summaries (page updated 4 Mar 2026). Welfare is the largest slice; no 2026/27 summary exists yet. £8,000 example: Welfare £1,704, Health £1,672, State Pensions £952.",
+      "official_value": "Welfare 21.3 / Health 20.9 / State Pensions 11.9 / Debt interest 10.8 / Education 10.3 / Defence 5.5",
+      "confidence": "high",
+      "changes_next_fy": "New split with the 2025/26 summaries (spring 2027).",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "ni_main_rate_above_uel_history",
+      "value": "1% from 6 Apr 2003; 2% from 6 Apr 2011",
+      "unit": "rate history",
+      "law": "SSCBA 1992 s8; NIM01102",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim01102",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No employee NI above the UEL before April 2003.",
+      "official_value": "1% from 6 Apr 2003; 2% from 6 Apr 2011",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "ni_class4_stops_after_spa",
+      "value": "6 April after State Pension age",
+      "unit": "rule",
+      "law": "SSCBA 1992 s17; gov.uk",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-national-insurance-after-state-pension-age/stopping-paying-national-insurance",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Class 4 stops from the start of the tax year after SPA is reached.",
+      "official_value": "6 April after State Pension age",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "ni_credits_child_benefit_registration_age",
+      "value": "12",
+      "unit": "child age (years)",
+      "law": "SS (Credits) Regs 1975 reg 9C / gov.uk",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/national-insurance-credits/eligibility",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Credits while registered for Child Benefit for a child under 12, even if payment is opted out.",
+      "official_value": "12",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "ct_associated_companies_relative_rule",
+      "value": "commercial interdependence required",
+      "unit": "rule",
+      "law": "CTA 2010 s18E-18G; SI 2022/1203",
+      "theme": "business_tax",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/CorporationTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/company-taxation-manual/ctm03950",
+      "status": "current",
+      "change_frequency": "",
+      "note": "From FY2023 a spouse's or relative's rights count only where there is substantial commercial interdependence; dormant and passive holding companies are ignored (CTM03948).",
+      "official_value": "commercial interdependence required",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "business_gift_allowable_limit",
+      "value": "50",
+      "unit": "GBP per recipient per period",
+      "law": "ITTOIA 2005 s47 / CTA 2009 s1300",
+      "theme": "business_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/business-income-manual/bim45070",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Allowable only with a conspicuous advert, at most £50 per recipient per accounting period; never food, drink, tobacco or vouchers.",
+      "official_value": "50",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "smp_standard_weekly_rate_from_apr_2027",
+      "value": "201.11",
+      "unit": "GBP/week",
+      "law": "proposed benefit and pension rates 2027-28 (11 Nov 2026)",
+      "theme": "benefits",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/MaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Proposed from April 2027 (also Maternity Allowance); shown as a caveat, 2026/27 £194.32 stays. £600 AWE leave from 4 Jan 2027 about £9,829.10.",
+      "official_value": "201.11",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "smp_earnings_threshold_from_apr_2027",
+      "value": "133",
+      "unit": "GBP/week",
+      "law": "proposed benefit and pension rates 2027-28 (11 Nov 2026)",
+      "theme": "benefits",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/MaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "",
+      "note": "LEL £133 from 6 Apr 2027; applies to babies due in or after the week starting Sunday 18 July 2027 (SSCBA s164(2)(b), derived).",
+      "official_value": "133",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "ssp_weekly_rate_from_apr_2027",
+      "value": "127.55",
+      "unit": "GBP/week",
+      "law": "proposed benefit and pension rates 2027-28 (11 Nov 2026)",
+      "theme": "benefits",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/SickPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Proposed SSP standard rate from April 2027 (NOT £133, which is the LEL).",
+      "official_value": "127.55",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "nhs_afc_occupational_maternity_pay",
+      "value": "8 weeks full pay / 18 weeks half pay plus SMP / 13 weeks SMP",
+      "unit": "scheme",
+      "law": "NHS Terms and Conditions handbook s15.21",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhsemployers.org/tchandbook/part-3-terms-and-conditions-of-service/section-15-maternity-leave-and-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Needs 12 months NHS service by the 11th week before the due week.",
+      "official_value": "8 weeks full pay / 18 weeks half pay plus SMP / 13 weeks SMP",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "founders_relief_planned",
+      "value": "10% on up to £10m lifetime gains (planned from 6 Apr 2027)",
+      "unit": "rate/limit",
+      "law": "Budget 2026; Finance Bill 2026-27",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/founders-relief-technical-consultation",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Qualifying founders and significant early investors in high-growth innovative companies; technical consultation closed 30 Nov 2026. Planned, not law.",
+      "official_value": "10% on up to £10m lifetime gains (planned from 6 Apr 2027)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "nmw_enforcement_fair_work_agency_start",
+      "value": "7 April 2026",
+      "unit": "date",
+      "law": "Employment Rights Act 2025",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/pay-and-work-rights-complaints",
+      "status": "current",
+      "change_frequency": "",
+      "note": "HMRC enforces National Minimum Wage on behalf of the Fair Work Agency.",
+      "official_value": "7 April 2026",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "nmw_tribunal_arrears_backstop_years",
+      "value": "2",
+      "unit": "years",
+      "law": "Deduction from Wages (Limitation) Regulations 2014 (SI 2014/3322)",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.acas.org.uk/national-minimum-wage-entitlement/if-an-employer-does-not-pay-minimum-wage",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Tribunal claims usually recover the last 2 years; HMRC notices of underpayment can cover up to 6 years.",
+      "official_value": "2",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "equity_release_council_standards",
+      "value": "fixed/capped rate, home for life, right to move, penalty-free partial repayments, no ERC on moving into long-term care, no-negative-equity guarantee",
+      "unit": "standards",
+      "law": "Equity Release Council Statement of Principles",
+      "theme": "mortgage",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.equityreleasecouncil.com/about/standards/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Penalty-free partial repayments in all Council plans since 28 Mar 2022, subject to lender limits (often 10% a year).",
+      "official_value": "fixed/capped rate, home for life, right to move, penalty-free partial repayments, no ERC on moving into long-term care, no-negative-equity guarantee",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "lgps_employer_rate_average_2025_valuation",
+      "value": "16.0",
+      "unit": "% of pay (average)",
+      "law": "LGPS England & Wales 2025 valuation",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.hymans.co.uk/media/ynigpzxw/2025-valuation-big-picture-report.pdf",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Average total employer rate 21.1% (2022) -> about 16% from April 2026; set per employer.",
+      "official_value": "16.0",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "lgps_projection_basis",
+      "value": "today's money (no real revaluation)",
+      "unit": "method",
+      "law": "LGPS 2014 CARE: revaluation = CPI",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/LgpsPensionCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.lgpsmember.org/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Round 25: engine compounded 2% on flat pay (mixed basis). Now banked + years x pay/49; default £30k 8+25 years = £20,204.08 (was £27,646.01).",
+      "official_value": "today's money (no real revaluation)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "nhs_2015_early_retirement_reduction_examples",
+      "value": "94.8% kept at 1 year early, 77.7% at 5 years",
+      "unit": "% of pension kept",
+      "law": "NHSBSA early retirement factsheet (Sept 2023 factors)",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhsbsa.nhs.uk/member-hub/applying-your-pension",
+      "status": "current",
+      "change_frequency": "",
+      "note": "New factors expected after SCAPE moved to CPI+2.0% on 19 May 2026.",
+      "official_value": "94.8% kept at 1 year early, 77.7% at 5 years",
+      "confidence": "medium",
+      "changes_next_fy": "Replace when NHSBSA publishes the new factors.",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "ved_untaxed_vehicle_penalty",
+      "value": "£80 automatic (no SORN); on conviction up to level 3 (£1,000) or 5x the duty",
+      "unit": "penalty",
+      "law": "VERA 1994 s29",
+      "theme": "auto",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1994/22/section/29",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Plus clamping/impounding.",
+      "official_value": "£80 automatic (no SORN); on conviction up to level 3 (£1,000) or 5x the duty",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
     }
   ],
   "status_summary": {
