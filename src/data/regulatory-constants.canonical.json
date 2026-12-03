@@ -664,7 +664,6 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
         "src/components/calculators/EmployerCostCalculator.tsx"
       ],
       "source_url": "",
@@ -705,7 +704,6 @@
       ],
       "used_by": [
         "src/components/calculators/ApprenticeshipLevyCalculator.tsx",
-        "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
         "src/components/calculators/EmployerCostCalculator.tsx",
         "src/components/calculators/UmbrellaCompanyCalculator.tsx",
         "src/data/calculator-content.ts",
@@ -747,7 +745,7 @@
         "src/data/faqs.ts",
         "src/data/calculator-content.ts",
         "src/components/calculators/PayrollCalculator.tsx",
-        "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
+        "src/components/calculators/EmployerCostCalculator.tsx",
         "src/components/calculators/WorkplacePensionCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-2027-to-2028",
@@ -908,7 +906,6 @@
         "src/data/faqs.ts",
         "src/components/calculators/PayrollCalculator.tsx",
         "src/components/calculators/ContractorVsPermCalculator.tsx",
-        "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
         "src/components/calculators/WorkplacePensionCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-2027-to-2028",
@@ -938,7 +935,6 @@
         "src/data/faqs.ts",
         "src/components/calculators/PayrollCalculator.tsx",
         "src/components/calculators/ContractorVsPermCalculator.tsx",
-        "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
         "src/components/calculators/WorkplacePensionCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-2027-to-2028",
@@ -1032,7 +1028,6 @@
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/components/calculators/UmbrellaCompanyCalculator.tsx",
         "src/data/calculator-content.ts"
       ],
@@ -1100,7 +1095,6 @@
         "src/components/calculators/LandlordTaxCalculator.tsx",
         "src/components/calculators/MarriageAllowanceCalculator.tsx",
         "src/components/calculators/PayrollCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/SavingsInterestTaxCalculator.tsx",
         "src/components/calculators/SelfAssessmentCalculator.tsx",
@@ -1127,7 +1121,6 @@
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/data/budget-2026.ts",
         "src/components/calculators/Budget2026Calculator.tsx"
       ],
@@ -4927,7 +4920,6 @@
         "src/components/calculators/IR35Calculator.tsx",
         "src/components/calculators/RDTaxCreditCalculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/calculators.ts",
         "src/data/faqs.ts",
@@ -5105,7 +5097,6 @@
         "src/components/calculators/CorporationTaxCalculator.tsx",
         "src/components/calculators/DividendVsSalaryCalculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/hmrc-internal-manuals/company-taxation-manual/ctm03910",
@@ -5134,7 +5125,6 @@
         "src/components/calculators/EmployeeVsContractorCalculator.tsx",
         "src/components/calculators/IR35Calculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/calculators.ts",
         "src/data/faqs.ts",
@@ -7173,7 +7163,6 @@
         "src/components/calculators/EmployeeVsContractorCalculator.tsx",
         "src/components/calculators/IR35Calculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/calculators.ts",
         "src/data/faqs.ts"
@@ -7208,7 +7197,6 @@
         "src/components/calculators/EmployeeVsContractorCalculator.tsx",
         "src/components/calculators/IR35Calculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/components/calculators/StocksSharesIsaCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/calculators.ts",
@@ -7462,9 +7450,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
-        "src/components/calculators/EmployeeVsContractorCalculator.tsx",
         "src/components/calculators/EmployerCostCalculator.tsx",
+        "src/components/calculators/EmployeeVsContractorCalculator.tsx",
         "src/components/calculators/EmployerNICalculator.tsx",
         "src/components/calculators/SixtyPercentTaxTrapCalculator.tsx",
         "src/data/calculator-content.ts",
@@ -7520,9 +7507,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
-        "src/components/calculators/EmployeeVsContractorCalculator.tsx",
         "src/components/calculators/EmployerCostCalculator.tsx",
+        "src/components/calculators/EmployeeVsContractorCalculator.tsx",
         "src/components/calculators/EmployerNICalculator.tsx",
         "src/data/budget-2026.ts",
         "src/components/calculators/Budget2026Calculator.tsx",
@@ -9375,7 +9361,6 @@
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/components/calculators/UmbrellaCompanyCalculator.tsx",
         "src/data/calculator-content.ts"
       ],
@@ -9398,7 +9383,6 @@
       ],
       "used_by": [
         "src/components/calculators/PayrollCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/SavingsInterestTaxCalculator.tsx",
         "src/components/calculators/SelfAssessmentCalculator.tsx"
@@ -10740,7 +10724,6 @@
         "src/components/calculators/NonDomTaxCalculator.tsx",
         "src/components/calculators/PensionVsIsaCalculator.tsx",
         "src/components/calculators/SIPPCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/SavingsInterestTaxCalculator.tsx",
         "src/components/calculators/SelfAssessmentCalculator.tsx",
@@ -10857,7 +10840,6 @@
         "src/components/calculators/NonDomTaxCalculator.tsx",
         "src/components/calculators/PensionVsIsaCalculator.tsx",
         "src/components/calculators/SIPPCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/SavingsInterestTaxCalculator.tsx",
         "src/components/calculators/SelfAssessmentCalculator.tsx",
@@ -11016,7 +10998,6 @@
         "src/components/calculators/NonDomTaxCalculator.tsx",
         "src/components/calculators/PensionVsIsaCalculator.tsx",
         "src/components/calculators/SIPPCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/SavingsInterestTaxCalculator.tsx",
         "src/components/calculators/SelfAssessmentCalculator.tsx",
@@ -12632,8 +12613,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx"
+        "src/components/calculators/SoleTraderVsLtdCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -15135,7 +15115,6 @@
         "src/components/calculators/DividendVsSalaryCalculator.tsx",
         "src/components/calculators/IR35Calculator.tsx",
         "src/components/calculators/PayrollCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/UmbrellaCompanyCalculator.tsx",
         "src/components/calculators/ZeroHoursCalculator.tsx",
@@ -15212,7 +15191,6 @@
         "src/components/calculators/DividendVsSalaryCalculator.tsx",
         "src/components/calculators/IR35Calculator.tsx",
         "src/components/calculators/PayrollCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/UmbrellaCompanyCalculator.tsx",
         "src/components/calculators/ZeroHoursCalculator.tsx",
@@ -15260,7 +15238,7 @@
       ],
       "used_by": [
         "src/components/calculators/IR35Calculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
+        "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/UmbrellaCompanyCalculator.tsx",
         "src/data/faqs.ts"
       ],
@@ -15360,7 +15338,6 @@
         "src/components/calculators/NISalarySacrificeCalculator.tsx",
         "src/components/calculators/NationalInsuranceCalculator.tsx",
         "src/components/calculators/PayrollCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/TakeHomePayCalculator.tsx",
         "src/components/calculators/TeacherPayCalculator.tsx",
@@ -15410,7 +15387,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/SalaryPensionCalculator.tsx"
+        "src/components/calculators/SalarySacrificeCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
       "status": "current",
@@ -15438,7 +15415,6 @@
         "src/components/calculators/NISalarySacrificeCalculator.tsx",
         "src/components/calculators/NationalInsuranceCalculator.tsx",
         "src/components/calculators/PayrollCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/TakeHomePayCalculator.tsx",
         "src/components/calculators/TeacherPayCalculator.tsx",
@@ -15637,8 +15613,7 @@
         "src/components/calculators/SelfAssessmentCalculator.tsx",
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx"
+        "src/components/calculators/SoleTraderVsLtdCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/self-employed-national-insurance-rates",
       "status": "current",
@@ -15663,8 +15638,7 @@
         "src/components/calculators/SelfAssessmentCalculator.tsx",
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx"
+        "src/components/calculators/SoleTraderVsLtdCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/self-employed-national-insurance-rates",
       "status": "current",
@@ -15691,7 +15665,6 @@
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
@@ -15718,8 +15691,7 @@
         "src/components/calculators/SelfAssessmentCalculator.tsx",
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx"
+        "src/components/calculators/SoleTraderVsLtdCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/self-employed-national-insurance-rates",
       "status": "current",
@@ -15787,7 +15759,6 @@
         "src/components/calculators/ContractorDayRateCalculator.tsx",
         "src/components/calculators/DividendVsSalaryCalculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2025-to-2026",
@@ -15969,7 +15940,6 @@
       ],
       "used_by": [
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/data/faqs.ts"
       ],
       "source_url": "",
@@ -17447,7 +17417,7 @@
       ],
       "used_by": [
         "src/components/calculators/SIPPCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
+        "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/WorkplacePensionCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/the-personal-allowance-and-basic-rate-limit-for-income-tax-and-certain-national-insurance-contributions-nics-thresholds-from-6-april-2026-to-5-apr/income-tax-personal-allowance-and-the-basic-rate-limit-and-certain-national-insurance-contributions-thresholds-from-6-april-2026-to-5-april-2028",
@@ -17499,13 +17469,11 @@
         "src/components/calculators/NhsPayCalculator.tsx",
         "src/components/calculators/NonDomTaxCalculator.tsx",
         "src/components/calculators/PayrollCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/SelfAssessmentCalculator.tsx",
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/components/calculators/TakeHomePayCalculator.tsx",
         "src/components/calculators/TaxBracketVisualizerCalculator.tsx",
         "src/components/calculators/TeacherPayCalculator.tsx",
@@ -17649,13 +17617,11 @@
         "src/components/calculators/FreelanceTaxCalculator.tsx",
         "src/components/calculators/LandlordTaxCalculator.tsx",
         "src/components/calculators/NonDomTaxCalculator.tsx",
-        "src/components/calculators/SalaryPensionCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/SelfAssessmentCalculator.tsx",
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdComparisonCalculator.tsx",
         "src/components/calculators/TakeHomePayCalculator.tsx",
         "src/components/calculators/TaxBracketVisualizerCalculator.tsx",
         "src/components/calculators/UmbrellaCompanyCalculator.tsx",
@@ -20631,7 +20597,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/PostgraduateLoanRepaymentCalculator.tsx"
+        "src/components/calculators/StudentLoanCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
       "status": "current",
@@ -20652,7 +20618,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/PostgraduateLoanRepaymentCalculator.tsx"
+        "src/components/calculators/StudentLoanCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
       "status": "current",
@@ -20674,7 +20640,7 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/PostgraduateLoanRepaymentCalculator.tsx"
+        "src/components/calculators/StudentLoanCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled",
       "status": "current",
@@ -38204,7 +38170,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
+        "src/components/calculators/EmployerCostCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],

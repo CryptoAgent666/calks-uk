@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { migrateSlugList } from '@/data/slug-aliases'
 
 /**
  * Star toggle on calculator pages + visit recorder. Both lists live in
@@ -9,10 +10,11 @@ const FAV_KEY = 'fav-calcs'
 const RECENT_KEY = 'recent-calcs'
 const RECENT_MAX = 8
 
+// Old slugs of merged calculators are mapped to the page that replaced them.
 function readList(key: string): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(key) || '[]')
-    return Array.isArray(v) ? v.filter((s) => typeof s === 'string') : []
+    return Array.isArray(v) ? migrateSlugList(v.filter((s) => typeof s === 'string')) : []
   } catch {
     return []
   }

@@ -1,5 +1,10 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import CalcTabs from '@/components/CalcTabs'
+import WeddingCostCalculator from './WeddingCostCalculator'
+
+// Two ways into a wedding budget since December 2026: split a total across the usual categories,
+// or add up your own quotes line by line (formerly the separate wedding-cost-calculator page).
 
 const CATEGORIES = [
   { id: 'venue', label: 'Venue Hire', defaultPct: 35 },
@@ -22,7 +27,7 @@ function calculate(budget: number) {
   }))
 }
 
-export default function WeddingBudgetCalculator() {
+function SplitBudget() {
   const [budget, setBudget] = useState('')
   const [guests, setGuests] = useState('80')
 
@@ -75,5 +80,17 @@ export default function WeddingBudgetCalculator() {
         </div>
       )}
     </div>
+  )
+}
+
+export default function WeddingBudgetCalculator() {
+  return (
+    <CalcTabs
+      label="Wedding budget calculators"
+      tabs={[
+        { id: 'split-budget', label: 'Split my budget', render: () => <SplitBudget /> },
+        { id: 'add-up-costs', label: 'Add up my costs', render: () => <WeddingCostCalculator /> },
+      ]}
+    />
   )
 }

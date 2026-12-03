@@ -1,5 +1,13 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { formatCurrency } from '@/utils'
+import CalcTabs from '@/components/CalcTabs'
+import StudentLoanTotalCostCalculator from './StudentLoanTotalCostCalculator'
+import StudentLoanEarlyRepayCalculator from './StudentLoanEarlyRepayCalculator'
+
+// One page for student loan repayments since December 2026: what comes off each payslip, what
+// the loan costs in total before write-off, and whether to pay it off early. The last two were
+// separate pages (student-loan-total-cost, student-loan-early-repay), as was Plan 4 Scotland
+// (student-loan-plan4), which now opens the monthly tab with Plan 4 selected via #plan-4.
 
 const PLANS = {
   plan1: { name: 'Plan 1 (pre-2012)', threshold: 26_900, rate: 0.09 },
@@ -53,9 +61,14 @@ function calculate(salary: number, planIds: PlanId[]) {
   return { results, totalAnnual, totalMonthly, multipleUndergrad: undergrad.length > 1, undergradThreshold }
 }
 
-export default function StudentLoanCalculator() {
+function MonthlyRepayments() {
   const [salary, setSalary] = useState('')
   const [selectedPlans, setSelectedPlans] = useState<PlanId[]>(['plan2'])
+
+  // /calculator/student-loan-plan4-calculator/ redirects here with #plan-4 (read after mount, see CalcTabs)
+  useEffect(() => {
+    if (window.location.hash === '#plan-4') setSelectedPlans(['plan4'])
+  }, [])
 
   const gross = parseFloat(salary.replace(/,/g, '')) || 0
 
@@ -141,6 +154,18 @@ export default function StudentLoanCalculator() {
             </div>
           )}
 
+          {result.results.length === 1 && (
+            <p className="text-xs text-muted-foreground">
+              Payroll rounds each deduction down to the whole pound, so a monthly payslip shows {formatCurrency(Math.floor(result.totalMonthly))}.
+            </p>
+          )}
+
+          {selectedPlans.includes('plan4') && (
+            <p className="text-xs text-muted-foreground">
+              Plan 4 covers loans from SAAS in Scotland, including SAAS postgraduate loans, so a Scottish postgraduate loan adds no separate deduction. Only a Postgraduate Loan from Student Finance England or Wales is repaid on its own, at 6% over £21,000.
+            </p>
+          )}
+
           {result.multipleUndergrad && (
             <p className="text-xs text-muted-foreground">
               With more than one undergraduate plan you pay a single 9% of income over the lowest threshold ({formatCurrency(result.undergradThreshold)}), not 9% per plan. The split shown follows the SLC rule: the lowest-threshold plan takes the slice up to the next plan&apos;s threshold and the rest goes to the other loan.
@@ -149,5 +174,18 @@ export default function StudentLoanCalculator() {
         </div>
       )}
     </div>
+  )
+}
+
+export default function StudentLoanCalculator() {
+  return (
+    <CalcTabs
+      label="Student loan calculators"
+      tabs={[
+        { id: 'monthly', label: 'Monthly repayments', render: () => <MonthlyRepayments /> },
+        { id: 'total-cost', label: 'Total cost and write-off', render: () => <StudentLoanTotalCostCalculator /> },
+        { id: 'pay-off-early', label: 'Pay off early?', render: () => <StudentLoanEarlyRepayCalculator /> },
+      ]}
+    />
   )
 }
