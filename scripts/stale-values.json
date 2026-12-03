@@ -7676,6 +7676,11 @@
    "now": "applications in February",
    "what": "Your First Home dates (calkcheck round 26, 3 December 2026)",
    "ctx": "Your First Home"
+  },
+  {
+   "was": "Payments on Account only arise where your bill exceeds",
+   "now": "or more and no more than",
+   "what": "payments on account tests: £1,000 or more and 80% or less deducted (Self Assessment build, 3 December 2026)"
   }
  ]
 }

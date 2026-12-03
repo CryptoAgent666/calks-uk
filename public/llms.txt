@@ -8,7 +8,7 @@ Calks.uk provides over 330 free UK-focused calculators across 20 categories. All
 
 ## Categories
 
-- Tax & HMRC: Income tax, NI, VAT, stamp duty, capital gains, inheritance tax, dividend tax, corporation tax, self assessment
+- Tax & HMRC: Income tax, NI, VAT, stamp duty, capital gains, inheritance tax, dividend tax, corporation tax, self assessment, late filing penalties, payments on account
 - Salary & Employment: Take-home pay, payroll, minimum wage, holiday entitlement, redundancy, maternity/paternity pay
 - Mortgage & Property: Repayment, affordability, overpayment, stamp duty, buy-to-let, shared ownership, equity release
 - Pensions: Workplace pension, SIPP, drawdown, state pension, tax relief, annual allowance

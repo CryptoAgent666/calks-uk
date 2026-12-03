@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { track, currentCalculatorSlug } from '../scripts/analytics'
 
 /**
  * Shareable-calculation helpers.
@@ -30,6 +31,24 @@ export function useUrlParam(key: string, fallback: string): [string, React.Dispa
   return [value, setValue]
 }
 
+/**
+ * Put the shareable link in the address bar without GA noticing. gtag's enhanced measurement
+ * wraps window.history.replaceState and sends a page_view for every URL change, which would
+ * ship the visitor's inputs (?salary=…) to GA4 and inflate page views. Calling the prototype
+ * method skips that wrapper. Layout.astro also strips the query from page_location.
+ */
+function replaceUrlQuietly(link: string): void {
+  try {
+    History.prototype.replaceState.call(window.history, window.history.state, '', link)
+  } catch {
+    /* ignore: the link still goes to the clipboard / share sheet */
+  }
+}
+
+function shareClick(method: string): void {
+  track('share_click', { calculator: currentCalculatorSlug(), method })
+}
+
 function buildUrl(params: Record<string, string>): string {
   const url = new URL(window.location.href)
   url.search = ''
@@ -47,8 +66,9 @@ export default function ShareRow({ params }: { params: Record<string, string> })
   useEffect(() => setMounted(true), [])
 
   const copy = async () => {
+    shareClick('copy_link')
     const link = buildUrl(params)
-    history.replaceState(null, '', link)
+    replaceUrlQuietly(link)
     try {
       await navigator.clipboard.writeText(link)
       setCopied(true)
@@ -61,8 +81,9 @@ export default function ShareRow({ params }: { params: Record<string, string> })
   }
 
   const share = async () => {
+    shareClick('native_share')
     const link = buildUrl(params)
-    history.replaceState(null, '', link)
+    replaceUrlQuietly(link)
     try {
       await navigator.share({ title: document.title, url: link })
     } catch {
@@ -74,6 +95,7 @@ export default function ShareRow({ params }: { params: Record<string, string> })
 
   const [embedCopied, setEmbedCopied] = useState(false)
   const copyEmbed = async () => {
+    shareClick('embed')
     // /calculator/<slug>/ → /embed/<slug>/ with the current inputs baked in
     const url = new URL(buildUrl(params))
     url.pathname = url.pathname.replace('/calculator/', '/embed/')
@@ -87,7 +109,7 @@ export default function ShareRow({ params }: { params: Record<string, string> })
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2 pt-1 print:hidden">
+    <div className="flex flex-wrap items-center justify-end gap-2 pt-1 print:hidden" data-ga-ignore="">
       <button
         onClick={copy}
         className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-muted px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
@@ -116,7 +138,7 @@ export default function ShareRow({ params }: { params: Record<string, string> })
         </button>
       )}
       <button
-        onClick={() => window.print()}
+        onClick={() => { shareClick('print'); window.print() }}
         className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-muted px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
         aria-label="Print or save this calculation as PDF"
       >

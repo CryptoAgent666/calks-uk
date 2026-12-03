@@ -1,0 +1,504 @@
+/**
+ * Self Assessment figures shared by the Self Assessment tax, late penalty and payments on
+ * account calculators and by their page prose, so the three pages cannot disagree.
+ * Change values here and nowhere else.
+ *
+ * Verified 3 December 2026:
+ *  - gov.uk/self-assessment-tax-returns/penalties (guide updated 2 Dec 2026): an initial £100
+ *    penalty; after 3 months £10 a day up to £900; after 6 months 5% of the tax due or £300,
+ *    whichever is greater; after 12 months another 5% or £300. Late payment: 5% of the tax
+ *    unpaid at 30 days, 6 months and 12 months, plus interest.
+ *  - Finance Act 2009 Sch 55 (legislation.gov.uk): para 1(4) penalty date is the day after the
+ *    filing date; para 4 daily penalty once the failure continues after the 3 months beginning
+ *    with the penalty date, £10 a day for up to 90 days; paras 5 and 6 the 6- and 12-month
+ *    penalties, and at 12 months 70% (deliberate) or 100% (deliberate and concealed) of the tax
+ *    where information is withheld on purpose.
+ *  - FA 2009 Sch 56: table item 1 covers the balancing payment under TMA s59B, with the penalty
+ *    incurred after "the date falling 30 days after" 31 January, the penalty date being the day
+ *    after (para 1(4)); para 3: 5%, then 5% more if unpaid after the 5 months and again after the
+ *    11 months beginning with the penalty date. Payments on account (TMA s59A) are not in the
+ *    table, so they attract interest but no late payment penalty. Para 10: penalties falling due
+ *    after a request for time to pay, while HMRC's agreement is kept, are not charged.
+ *  - HMRC interest rates (gov.uk/government/publications/rates-and-allowances-hmrc-interest-rates-
+ *    for-late-and-early-payments, updated 6 Nov 2026): late payment interest is Bank Rate plus 4%
+ *    from 6 April 2025 (plus 2.5% before); 8.00% from 24 November 2026. Table below copied from it.
+ *  - gov.uk smart answer "Estimate your penalty for late Self Assessment tax returns and payments"
+ *    (alphagov/smart-answers, self_assessment_penalties.rb): same amounts and interest table, used as
+ *    a cross-check. It counts days rather than calendar months, so in a leap year its daily
+ *    penalties start a day earlier than the statute's 3 months.
+ *  - gov.uk/understand-self-assessment-bill/payments-on-account (updated 26 Nov 2026) and HMRC manual
+ *    SALF303 (TMA s59A, SI 1996/1654 as amended): no payments on account if the relevant amount
+ *    (income tax and Class 4 NI for the year less tax deducted at source) is under £1,000, or is
+ *    under one fifth of the tax assessed, that is when more than 80% was deducted at source. Each
+ *    payment is 50% of the relevant amount, due 31 January in the tax year and 31 July after it.
+ *    Capital Gains Tax and student loan repayments are left out and paid with the balancing payment.
+ *  - gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax (updated 19 Nov 2026): the
+ *    current penalties still apply to the 2025/26 return due 31 January 2027, even for people who
+ *    joined Making Tax Digital on 6 April 2026. Points-based penalties start with the 2026/27 return
+ *    for them, and from April 2027 for everyone who files a personal return.
+ *  - HM Treasury "Timely payments in Income Tax Self Assessment" factsheet (28 Oct 2026): from April
+ *    2029 payments on account become smaller, more regular in-year payments.
+ *  - gov.uk/scottish-income-tax/2025-to-2026-tax-year; rates-and-allowances-national-insurance-
+ *    contributions (Class 2 Small Profits Threshold £6,845 / £7,105, Class 2 £3.50 / £3.65 a week,
+ *    Class 4 6% and 2% with limits £12,570 and £50,270 in both years).
+ */
+
+// ---------------------------------------------------------------------------------------------
+// Income tax and Class 4 NI (rUK bands frozen to April 2031, so 2025/26 and 2026/27 match)
+// ---------------------------------------------------------------------------------------------
+
+export const PERSONAL_ALLOWANCE = 12_570
+export const PA_TAPER_START = 100_000
+/** Basic rate band, on taxable income */
+export const BASIC_BAND = 37_700
+/** Taxable income above which the 45% additional rate (48% top rate in Scotland) applies */
+export const ADDITIONAL_THRESHOLD = 125_140
+export const CLASS4_LOWER = 12_570
+export const CLASS4_UPPER = 50_270
+export const CLASS4_MAIN_RATE = 0.06
+export const CLASS4_ADDITIONAL_RATE = 0.02
+
+const SCOTTISH_RATES = [0.19, 0.20, 0.21, 0.42, 0.45, 0.48]
+
+export type SaYearId = '2025-26' | '2026-27'
+
+export interface SaYear {
+  id: SaYearId
+  label: string
+  nextLabel: string
+  /** Online return and balancing payment deadline, which is also the first payment on account for next year */
+  deadline: string
+  deadlineIso: string
+  paperDeadline: string
+  /** Second payment on account towards next year */
+  julyPayment: string
+  /** The deadline a year later: next year's balancing payment */
+  nextDeadline: string
+  /** Scottish band widths on taxable income: starter, basic, intermediate, higher, advanced (top rate above) */
+  scottishWidths: number[]
+  smallProfitsThreshold: number
+  class2Weekly: number
+}
+
+export const SA_YEARS: Record<SaYearId, SaYear> = {
+  '2025-26': {
+    id: '2025-26',
+    label: '2025/26',
+    nextLabel: '2026/27',
+    deadline: '31 January 2027',
+    deadlineIso: '2027-01-31',
+    paperDeadline: '31 October 2026',
+    julyPayment: '31 July 2027',
+    nextDeadline: '31 January 2028',
+    // £12,571 to £15,397 starter, to £27,491 basic, to £43,662 intermediate, to £75,000 higher
+    scottishWidths: [2_827, 12_094, 16_171, 31_338, 62_710],
+    smallProfitsThreshold: 6_845,
+    class2Weekly: 3.50,
+  },
+  '2026-27': {
+    id: '2026-27',
+    label: '2026/27',
+    nextLabel: '2027/28',
+    deadline: '31 January 2028',
+    deadlineIso: '2028-01-31',
+    paperDeadline: '31 October 2027',
+    julyPayment: '31 July 2028',
+    nextDeadline: '31 January 2029',
+    // £12,571 to £16,537 starter, to £29,526 basic, to £43,662 intermediate, to £75,000 higher
+    scottishWidths: [3_967, 12_989, 14_136, 31_338, 62_710],
+    smallProfitsThreshold: 7_105,
+    class2Weekly: 3.65,
+  },
+}
+
+/** The return most people are filing this season (due 31 January 2027). */
+export const DEFAULT_SA_YEAR: SaYearId = '2025-26'
+export const SA_YEAR_IDS: SaYearId[] = ['2025-26', '2026-27']
+
+export function personalAllowance(income: number): number {
+  if (income <= PA_TAPER_START) return PERSONAL_ALLOWANCE
+  return Math.max(0, PERSONAL_ALLOWANCE - Math.floor((income - PA_TAPER_START) / 2))
+}
+
+export function incomeTaxOnTaxable(taxable: number, scottish: boolean, year: SaYearId): number {
+  const t = Math.max(0, taxable)
+  if (!scottish) {
+    return (
+      Math.min(t, BASIC_BAND) * 0.20 +
+      Math.min(Math.max(t - BASIC_BAND, 0), ADDITIONAL_THRESHOLD - BASIC_BAND) * 0.40 +
+      Math.max(t - ADDITIONAL_THRESHOLD, 0) * 0.45
+    )
+  }
+  let remaining = t
+  let tax = 0
+  const widths = SA_YEARS[year].scottishWidths
+  SCOTTISH_RATES.forEach((rate, i) => {
+    const inBand = i < widths.length ? Math.min(remaining, widths[i]) : remaining
+    tax += inBand * rate
+    remaining -= inBand
+  })
+  return tax
+}
+
+export function class4(profit: number): number {
+  const p = Math.max(0, profit)
+  return (
+    Math.min(Math.max(p - CLASS4_LOWER, 0), CLASS4_UPPER - CLASS4_LOWER) * CLASS4_MAIN_RATE +
+    Math.max(p - CLASS4_UPPER, 0) * CLASS4_ADDITIONAL_RATE
+  )
+}
+
+// ---------------------------------------------------------------------------------------------
+// Payments on account
+// ---------------------------------------------------------------------------------------------
+
+/** No payments on account if the relevant amount is below this */
+export const POA_THRESHOLD = 1_000
+/** ... or if more than this share of the tax was deducted at source */
+export const POA_DEDUCTED_SHARE = 0.8
+
+export interface PoaResult {
+  /** Income tax and Class 4 NI for the year */
+  assessed: number
+  deducted: number
+  /** assessed less tax deducted at source: what Self Assessment collects */
+  relevant: number
+  deductedShare: number
+  belowThreshold: boolean
+  mostlyDeducted: boolean
+  required: boolean
+  /** Each of the two payments */
+  each: number
+}
+
+export function paymentsOnAccount(assessed: number, deducted: number): PoaResult {
+  const a = Math.max(0, assessed)
+  const d = Math.max(0, deducted)
+  const relevant = Math.max(0, a - d)
+  // compare in pence so 80% exactly is not lost to floating point; s59A: relevant/assessed "not less than" 1/5
+  const relP = Math.round(relevant * 100)
+  const assP = Math.round(a * 100)
+  const belowThreshold = relP < POA_THRESHOLD * 100
+  const mostlyDeducted = assP > 0 && relP * 5 < assP
+  const required = assP > 0 && !belowThreshold && !mostlyDeducted
+  return {
+    assessed: a,
+    deducted: d,
+    relevant,
+    deductedShare: a > 0 ? Math.min(d / a, 1) : 0,
+    belowThreshold,
+    mostlyDeducted,
+    required,
+    each: required ? relevant / 2 : 0,
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// The whole Self Assessment bill for one year
+// ---------------------------------------------------------------------------------------------
+
+export interface SaBillInput {
+  year: SaYearId
+  /** Self-employed net profit */
+  profit: number
+  /** Salary or pension taxed through PAYE */
+  otherIncome?: number
+  /** Income tax already deducted through PAYE */
+  taxDeducted?: number
+  /** Payments on account already made towards this year */
+  poaPaid?: number
+  scottish?: boolean
+}
+
+export interface SaBill {
+  year: SaYear
+  profit: number
+  otherIncome: number
+  totalIncome: number
+  personalAllowance: number
+  taxable: number
+  incomeTax: number
+  class4: number
+  /** Income tax plus Class 4 NI */
+  totalTax: number
+  taxDeducted: number
+  /** Tax for the year collected through Self Assessment */
+  bill: number
+  poaPaid: number
+  /** What is left for 31 January (negative: overpaid) */
+  balancing: number
+  poa: PoaResult
+  dueJanuary: number
+  dueJuly: number
+  /** Profit less income tax and Class 4, only meaningful when profit is the only income */
+  takeHome: number
+  effectiveRate: number
+  class2Voluntary: boolean
+}
+
+export function saBill(input: SaBillInput): SaBill {
+  const year = SA_YEARS[input.year]
+  const profit = Math.max(0, input.profit)
+  const otherIncome = Math.max(0, input.otherIncome ?? 0)
+  const taxDeducted = Math.max(0, input.taxDeducted ?? 0)
+  const poaPaid = Math.max(0, input.poaPaid ?? 0)
+  const totalIncome = profit + otherIncome
+  const pa = personalAllowance(totalIncome)
+  const taxable = Math.max(0, totalIncome - pa)
+  const incomeTax = incomeTaxOnTaxable(taxable, !!input.scottish, input.year)
+  const c4 = class4(profit)
+  const totalTax = incomeTax + c4
+  const poa = paymentsOnAccount(totalTax, taxDeducted)
+  const bill = poa.relevant
+  const balancing = bill - poaPaid
+  return {
+    year,
+    profit,
+    otherIncome,
+    totalIncome,
+    personalAllowance: pa,
+    taxable,
+    incomeTax,
+    class4: c4,
+    totalTax,
+    taxDeducted,
+    bill,
+    poaPaid,
+    balancing,
+    poa,
+    dueJanuary: Math.max(0, balancing) + poa.each,
+    dueJuly: poa.each,
+    takeHome: profit - totalTax,
+    effectiveRate: totalIncome > 0 ? (totalTax / totalIncome) * 100 : 0,
+    class2Voluntary: profit > 0 && profit < year.smallProfitsThreshold,
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Dates (UTC, plain ISO strings, no locale: the same output on the server and in the browser)
+// ---------------------------------------------------------------------------------------------
+
+const DAY_MS = 86_400_000
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+export const isoToUtc = (iso: string): number => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return Date.UTC(y, m - 1, d)
+}
+export const utcToIso = (t: number): string => new Date(t).toISOString().slice(0, 10)
+export const addDays = (iso: string, n: number): string => utcToIso(isoToUtc(iso) + n * DAY_MS)
+/** Same day of the month n months on (only used with days 1 to 3, so it never overflows a month) */
+export const addMonths = (iso: string, n: number): string => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return utcToIso(Date.UTC(y, m - 1 + n, d))
+}
+export const daysBetween = (fromIso: string, toIso: string): number => Math.round((isoToUtc(toIso) - isoToUtc(fromIso)) / DAY_MS)
+export const isValidIso = (s: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(isoToUtc(s))
+export function fmtDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${d} ${MONTHS[m - 1]} ${y}`
+}
+
+// ---------------------------------------------------------------------------------------------
+// HMRC late payment interest
+// ---------------------------------------------------------------------------------------------
+
+/** Late payment interest on Income Tax, NICs and CGT: each rate runs from its date until the next. */
+export const HMRC_LATE_INTEREST: { from: string; rate: number }[] = [
+  { from: '2020-04-07', rate: 2.60 },
+  { from: '2022-01-07', rate: 2.75 },
+  { from: '2022-02-21', rate: 3.00 },
+  { from: '2022-04-05', rate: 3.25 },
+  { from: '2022-05-24', rate: 3.50 },
+  { from: '2022-07-05', rate: 3.75 },
+  { from: '2022-08-23', rate: 4.25 },
+  { from: '2022-10-11', rate: 4.75 },
+  { from: '2022-11-22', rate: 5.50 },
+  { from: '2023-01-06', rate: 6.00 },
+  { from: '2023-02-21', rate: 6.50 },
+  { from: '2023-04-13', rate: 6.75 },
+  { from: '2023-05-31', rate: 7.00 },
+  { from: '2023-07-11', rate: 7.50 },
+  { from: '2023-08-22', rate: 7.75 },
+  { from: '2024-08-20', rate: 7.50 },
+  { from: '2024-11-26', rate: 7.25 },
+  { from: '2025-02-25', rate: 7.00 },
+  { from: '2025-04-06', rate: 8.50 },
+  { from: '2025-05-28', rate: 8.25 },
+  { from: '2025-08-27', rate: 8.00 },
+  { from: '2026-01-09', rate: 7.75 },
+  { from: '2026-11-24', rate: 8.00 },
+]
+export const BANK_RATE = 4.0
+export const LATE_INTEREST_MARGIN = 4
+export const CURRENT_LATE_INTEREST = HMRC_LATE_INTEREST[HMRC_LATE_INTEREST.length - 1]
+
+export interface InterestSegment { from: string; to: string; days: number; rate: number; interest: number }
+
+/**
+ * Simple daily interest on `amount` for each day from the due date up to the day before payment,
+ * at the rate in force on that day (rate / 365). Dates after the last table entry use the current rate.
+ */
+export function lateInterest(amount: number, dueIso: string, paidIso: string): { total: number; days: number; segments: InterestSegment[] } {
+  const total = { total: 0, days: 0, segments: [] as InterestSegment[] }
+  if (!(amount > 0) || daysBetween(dueIso, paidIso) <= 0) return total
+  HMRC_LATE_INTEREST.forEach((r, i) => {
+    const next = HMRC_LATE_INTEREST[i + 1]?.from
+    const start = isoToUtc(r.from) > isoToUtc(dueIso) ? r.from : dueIso
+    const end = next && isoToUtc(next) < isoToUtc(paidIso) ? next : paidIso
+    const days = daysBetween(start, end)
+    if (days <= 0) return
+    const interest = (amount * r.rate) / 100 * (days / 365)
+    total.segments.push({ from: start, to: addDays(end, -1), days, rate: r.rate, interest })
+    total.total += interest
+    total.days += days
+  })
+  total.total = Math.round(total.total * 100) / 100
+  return total
+}
+
+// ---------------------------------------------------------------------------------------------
+// Late filing and late payment penalties (the regime for returns up to 2025/26)
+// ---------------------------------------------------------------------------------------------
+
+export const LATE_FILING_INITIAL = 100
+export const LATE_FILING_DAILY = 10
+export const LATE_FILING_DAILY_DAYS = 90
+export const LATE_FILING_DAILY_MAX = LATE_FILING_DAILY * LATE_FILING_DAILY_DAYS
+export const TAX_GEARED_RATE = 0.05
+export const TAX_GEARED_MIN = 300
+export const LATE_PAYMENT_RATE = 0.05
+
+export interface ReturnYear { id: string; label: string; onlineDeadline: string; paperDeadline: string }
+
+/** Returns the penalty calculator covers. All use the Finance Act 2009 penalties described above. */
+export const PENALTY_RETURN_YEARS: ReturnYear[] = [
+  { id: '2025-26', label: '2025/26', onlineDeadline: '2027-01-31', paperDeadline: '2026-10-31' },
+  { id: '2024-25', label: '2024/25', onlineDeadline: '2026-01-31', paperDeadline: '2025-10-31' },
+  { id: '2023-24', label: '2023/24', onlineDeadline: '2025-01-31', paperDeadline: '2024-10-31' },
+  { id: '2022-23', label: '2022/23', onlineDeadline: '2024-01-31', paperDeadline: '2023-10-31' },
+]
+
+export const taxGeared = (tax: number): number => Math.max(TAX_GEARED_RATE * Math.max(0, tax), TAX_GEARED_MIN)
+
+/** Dates on which each late filing penalty starts, for a return due on `deadlineIso`. */
+export function filingMilestones(deadlineIso: string) {
+  const penaltyDate = addDays(deadlineIso, 1)
+  const dailyFrom = addMonths(penaltyDate, 3)
+  return {
+    initial: penaltyDate,
+    dailyFrom,
+    dailyLast: addDays(dailyFrom, LATE_FILING_DAILY_DAYS - 1),
+    sixMonths: addMonths(penaltyDate, 6),
+    twelveMonths: addMonths(penaltyDate, 12),
+  }
+}
+
+/** Dates from which each 5% late payment penalty applies to a balancing payment due on `dueIso`. */
+export function paymentMilestones(dueIso: string) {
+  const penaltyDate = addDays(dueIso, 31)
+  return { first: penaltyDate, second: addMonths(penaltyDate, 5), third: addMonths(penaltyDate, 11) }
+}
+
+export interface PenaltyInput {
+  yearId: string
+  paper: boolean
+  /** Date the return was (or will be) sent */
+  filedIso: string
+  /** Date the tax was (or will be) paid in full */
+  paidIso: string
+  /** Tax owed for the year: the balancing payment due on 31 January */
+  taxDue: number
+}
+
+export function estimatePenalties(input: PenaltyInput) {
+  const y = PENALTY_RETURN_YEARS.find((r) => r.id === input.yearId) ?? PENALTY_RETURN_YEARS[0]
+  const tax = Math.max(0, input.taxDue)
+  const filingDeadline = input.paper ? y.paperDeadline : y.onlineDeadline
+  const paymentDue = y.onlineDeadline
+  const fm = filingMilestones(filingDeadline)
+  const pm = paymentMilestones(paymentDue)
+  const after = (date: string, milestone: string) => isoToUtc(date) >= isoToUtc(milestone)
+
+  const initial = after(input.filedIso, fm.initial) ? LATE_FILING_INITIAL : 0
+  const dailyDays = after(input.filedIso, fm.dailyFrom) ? Math.min(LATE_FILING_DAILY_DAYS, daysBetween(fm.dailyFrom, input.filedIso) + 1) : 0
+  const daily = dailyDays * LATE_FILING_DAILY
+  const sixMonths = after(input.filedIso, fm.sixMonths) ? taxGeared(tax) : 0
+  const twelveMonths = after(input.filedIso, fm.twelveMonths) ? taxGeared(tax) : 0
+  const filingTotal = initial + daily + sixMonths + twelveMonths
+
+  const owes = tax > 0
+  const pay1 = owes && after(input.paidIso, pm.first) ? tax * LATE_PAYMENT_RATE : 0
+  const pay2 = owes && after(input.paidIso, pm.second) ? tax * LATE_PAYMENT_RATE : 0
+  const pay3 = owes && after(input.paidIso, pm.third) ? tax * LATE_PAYMENT_RATE : 0
+  const paymentTotal = pay1 + pay2 + pay3
+  const interest = lateInterest(tax, paymentDue, input.paidIso)
+
+  const extra = filingTotal + paymentTotal + interest.total
+  return {
+    year: y,
+    filingDeadline,
+    paymentDue,
+    filingMilestones: fm,
+    paymentMilestones: pm,
+    filingDaysLate: Math.max(0, daysBetween(filingDeadline, input.filedIso)),
+    paymentDaysLate: Math.max(0, daysBetween(paymentDue, input.paidIso)),
+    initial, dailyDays, daily, sixMonths, twelveMonths, filingTotal,
+    pay1, pay2, pay3, paymentTotal,
+    interest,
+    extra,
+    totalToPay: tax + extra,
+  }
+}
+
+// Making Tax Digital for Income Tax penalties (from the 2026/27 return for people in MTD from 6 April 2026)
+export const MTD_POINTS_THRESHOLD = 4
+export const MTD_POINTS_THRESHOLD_OUTSIDE_MTD = 2
+export const MTD_SUBMISSION_PENALTY = 200
+export const MTD_LATE_PAYMENT = { '2026/27': 3, '2027/28': 4 }
+export const MTD_LATE_PAYMENT_ANNUAL = 10
+
+export const gbp = (n: number, dp = 2): string =>
+  `£${n.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp })}`
+export const gbp0 = (n: number): string => `£${Math.round(n).toLocaleString('en-GB')}`
+
+// ---------------------------------------------------------------------------------------------
+// Page tables, generated from the same rules as the calculators
+// ---------------------------------------------------------------------------------------------
+
+/** Penalty dates for a return and balancing payment due on 31 January (`deadlineIso`). */
+export function penaltyTimelineTableHtml(deadlineIso: string): string {
+  const fm = filingMilestones(deadlineIso)
+  const pm = paymentMilestones(deadlineIso)
+  const rows: [string, string, string][] = [
+    [fm.initial, `£${LATE_FILING_INITIAL}, even if no tax is owed`, ''],
+    [pm.first, '', '5% of the tax still unpaid'],
+    [fm.dailyFrom, `£${LATE_FILING_DAILY} a day for up to ${LATE_FILING_DAILY_DAYS} days (£${LATE_FILING_DAILY_MAX} by ${fmtDate(fm.dailyLast)})`, ''],
+    [fm.sixMonths, `5% of the tax due or £${TAX_GEARED_MIN}, whichever is more`, ''],
+    [pm.second, '', 'A further 5% of the tax still unpaid'],
+    [fm.twelveMonths, `Another 5% or £${TAX_GEARED_MIN} (70% or 100% of the tax if information is withheld deliberately)`, ''],
+    [pm.third, '', 'A further 5% of the tax still unpaid'],
+  ]
+  return `<table><thead><tr><th>From</th><th>Return not yet sent</th><th>Tax not yet paid</th></tr></thead><tbody>${rows
+    .map(([d, f, p]) => `<tr><td>${fmtDate(d)}</td><td>${f || '–'}</td><td>${p || '–'}</td></tr>`)
+    .join('')}<tr><td>${fmtDate(addDays(deadlineIso, 1))} onwards</td><td>–</td><td>Late payment interest every day, now ${CURRENT_LATE_INTEREST.rate.toFixed(2)}% a year</td></tr></tbody></table>`
+}
+
+/** HMRC late payment interest changes from `fromIso` onwards, newest first. */
+export function interestHistoryTableHtml(fromIso: string): string {
+  const rows = HMRC_LATE_INTEREST.filter((r) => isoToUtc(r.from) >= isoToUtc(fromIso)).reverse()
+  return `<table><thead><tr><th>From</th><th>Late payment interest</th></tr></thead><tbody>${rows
+    .map((r) => `<tr><td>${fmtDate(r.from)}</td><td>${r.rate.toFixed(2)}%</td></tr>`)
+    .join('')}</tbody></table>`
+}
+
+/** What falls due on each date for a Self Assessment year with payments on account. */
+export function poaDatesTableHtml(yearId: SaYearId): string {
+  const y = SA_YEARS[yearId]
+  return `<table><thead><tr><th>Date</th><th>What you pay</th></tr></thead><tbody>` +
+    `<tr><td>${y.deadline}</td><td>Balancing payment for ${y.label} (its tax less any payments on account already made), plus the first payment on account for ${y.nextLabel}</td></tr>` +
+    `<tr><td>${y.julyPayment}</td><td>Second payment on account for ${y.nextLabel}</td></tr>` +
+    `<tr><td>${y.nextDeadline}</td><td>Balancing payment for ${y.nextLabel}, plus the first payment on account for the year after</td></tr>` +
+    `<tr><td colspan="2">No payments on account if the Self Assessment tax for the year is under £${POA_THRESHOLD.toLocaleString('en-GB')}, or more than ${POA_DEDUCTED_SHARE * 100}% of the tax was deducted at source. Each one is half of the year's income tax and Class 4 NI after tax deducted at source; Capital Gains Tax and student loan repayments are left out.</td></tr>` +
+    `</tbody></table>`
+}
