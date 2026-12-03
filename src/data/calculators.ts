@@ -240,12 +240,13 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'company-car-tax-calculator',
     title: 'Company Car Tax (BiK) Calculator',
-    description: 'Calculate benefit-in-kind tax on a company car from its P11D price, CO2 and fuel type. BiK rates 4% (electric) to 37% for 2026/27, plus employer NI.',
+    description: 'Company car tax for 2026/27 to 2030/31: BiK from 4% for electric to 37%, your marginal tax, free fuel at £29,200, salary sacrifice and 15% employer Class 1A NI.',
     category: 'tax',
     icon: 'Receipt',
-    keywords: ['company car', 'BiK', 'benefit in kind', 'P11D', 'car tax'],
-    metaTitle: 'Company Car Tax Calculator UK 2026/27 — BiK Tax + Fuel',
+    keywords: ['company car', 'BiK', 'benefit in kind', 'P11D', 'car tax', 'BiK rate', 'company car fuel benefit', 'electric company car tax'],
+    metaTitle: 'Company Car Tax Calculator 2026/27: BiK From 4% EV to 37%',
     priority: 2,
+    related: ['ev-salary-sacrifice-calculator', 'benefits-in-kind-calculator', 'mileage-allowance-calculator', 'car-tax-calculator', 'employer-ni-calculator'],
     financialYear: '2026-27',
   },
   {
@@ -287,12 +288,13 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'holiday-entitlement-calculator',
     title: 'Holiday Entitlement Calculator',
-    description: 'Calculate statutory holiday entitlement for full-time, part-time and irregular hours workers. UK minimum is 5.6 weeks (28 days).',
+    description: 'Work out statutory holiday in days or hours: 5.6 weeks, 28 days on a 5-day week, 12.07% for irregular hours, plus part-year starters, leavers and rolled-up pay.',
     category: 'pay',
     icon: 'Banknote',
-    keywords: ['holiday entitlement', 'annual leave', 'holiday calculator', 'statutory leave'],
-    metaTitle: 'UK Holiday Entitlement Calculator 2026 — Statutory 28 Days',
+    keywords: ['holiday entitlement', 'annual leave', 'holiday calculator', 'statutory leave', 'holiday hours calculator', 'holiday accrual', 'irregular hours holiday', 'rolled-up holiday pay'],
+    metaTitle: 'Holiday Entitlement Calculator UK 2026: Days, Hours, 12.07%',
     priority: 2,
+    related: ['zero-hours-calculator', 'pro-rata-salary-calculator', 'notice-period-calculator', 'overtime-calculator', 'hourly-to-salary-calculator'],
   },
   {
     slug: 'redundancy-pay-calculator',
@@ -340,12 +342,13 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'bonus-tax-calculator',
     title: 'Bonus Tax Calculator',
-    description: 'Calculate how much of your bonus you will take home after income tax and National Insurance deductions, with Scottish income tax rates as an option.',
+    description: 'Bonus after tax for 2026/27: income tax, NI and student loan on your bonus month. £10,000 on £100,000 keeps £3,800; see the 60% band and pension sacrifice.',
     category: 'pay',
     icon: 'Banknote',
-    keywords: ['bonus tax', 'bonus calculator', 'bonus after tax'],
-    metaTitle: 'Bonus Tax Calculator UK 2026/27 — Take-Home from Annual Bonus',
+    keywords: ['bonus tax', 'bonus calculator', 'bonus after tax', 'tax on bonus', 'bonus tax 100k salary', 'commission tax', 'bonus sacrifice'],
+    metaTitle: 'Bonus Tax Calculator 2026/27: Take-Home and the £100k Trap',
     priority: 2,
+    related: ['sixty-percent-tax-trap-calculator', 'take-home-pay-calculator', 'salary-sacrifice-calculator', 'student-loan-repayment-calculator', 'high-income-child-benefit-calculator'],
   },
 
   // ========================================
@@ -1523,12 +1526,13 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'paternity-pay-calculator',
     title: 'Statutory Paternity Pay Calculator',
-    description: 'Work out Statutory Paternity Pay for 2026/27: 2 weeks at £194.32 a week or 90% of average weekly earnings, whichever is lower, and who qualifies.',
+    description: 'Statutory Paternity Pay 2026/27: £194.32 a week or 90% of earnings, up to £388.64. Check the £129 threshold, your qualifying-week dates and employer reclaim.',
     category: 'pay',
     icon: 'Banknote',
-    keywords: ['paternity pay', 'SPP', 'statutory paternity pay', 'paternity leave'],
-    metaTitle: 'UK Statutory Paternity Pay Calculator 2026 — £194.32/week',
+    keywords: ['paternity pay', 'SPP', 'statutory paternity pay', 'paternity leave', 'SPP calculator', 'paternity pay employer reclaim', 'qualifying week'],
+    metaTitle: 'Paternity Pay Calculator 2026/27: SPP £194.32 a Week, Dates',
     priority: 2,
+    related: ['shared-parental-pay-calculator', 'maternity-pay-calculator', 'adoption-pay-calculator', 'shared-parental-leave-calculator', 'take-home-pay-calculator'],
     financialYear: '2026-27',
   },
   {

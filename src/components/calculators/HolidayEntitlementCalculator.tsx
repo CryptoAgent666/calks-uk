@@ -1,106 +1,251 @@
-import { useState, useMemo } from 'react'
+import { formatCurrency } from '@/utils'
+import ShareRow, { useUrlParam } from '@/components/ShareRow'
+import {
+  ACCRUAL_RATE,
+  BANK_HOLIDAYS,
+  MAX_DAYS,
+  STATUTORY_WEEKS,
+  irregularAccrual,
+  leaveYearShare,
+  leaverBalance,
+  regularEntitlement,
+  rolledUpHolidayPay,
+  starterEntitlement,
+} from '@/data/holiday-entitlement'
 
-const STATUTORY_WEEKS = 5.6
-const MAX_STATUTORY_DAYS = 28
-const IRREGULAR_ACCRUAL = 0.1207 // 5.6 / 46.4 weeks worked, for leave years from 1 April 2024
-const FULL_YEAR_WEEKS_WORKED = 52 - STATUTORY_WEEKS // 46.4
+const fieldClass =
+  'w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const selectClass =
+  'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
-type WorkPattern = 'full-time' | 'part-time' | 'irregular'
+type Mode = 'regular' | 'irregular'
+type Span = 'year' | 'start' | 'leave'
+type Nation = keyof typeof BANK_HOLIDAYS
+type Frequency = 'weekly' | 'fortnightly' | 'four-weekly' | 'monthly'
+const PERIODS: Record<Frequency, { n: number; label: string }> = {
+  weekly: { n: 52, label: 'week' },
+  fortnightly: { n: 26, label: 'fortnight' },
+  'four-weekly': { n: 13, label: 'four weeks' },
+  monthly: { n: 12, label: 'month' },
+}
 
-function calculate(pattern: WorkPattern, daysPerWeek: number, hoursPerWeek: number, weeksWorked = FULL_YEAR_WEEKS_WORKED, monthsRemaining = 12) {
-  const hoursPerDay = daysPerWeek > 0 ? hoursPerWeek / daysPerWeek : 0
-  if (pattern === 'irregular') {
-    // Accrues at 12.07% of hours actually worked, capped at 28 days a leave year (WTR 1998 reg 15B(4)),
-    // converted to hours at the average working day, so the cap is 5.6 weeks for up to 5 days a week
-    const hoursWorked = hoursPerWeek * Math.min(Math.max(weeksWorked, 0), 52)
-    const capHours = Math.min(STATUTORY_WEEKS * daysPerWeek, MAX_STATUTORY_DAYS) * hoursPerDay
-    const hours = Math.min(hoursWorked * IRREGULAR_ACCRUAL, capHours)
-    const days = hoursPerDay > 0 ? hours / hoursPerDay : 0
-    return { days, hours, weeks: hoursPerWeek > 0 ? hours / hoursPerWeek : 0, fullYearDays: days, roundedDays: days, hoursWorked, accrued: hoursWorked * IRREGULAR_ACCRUAL, capHours, fraction: 1 }
-  }
-  // Full-time and part-time with a regular pattern: 5.6 weeks of the working week, capped at 28 days
-  const fullYearDays = Math.min(daysPerWeek * STATUTORY_WEEKS, MAX_STATUTORY_DAYS)
-  const fraction = Math.min(Math.max(monthsRemaining, 0), 12) / 12
-  const days = fullYearDays * fraction
-  const hours = days * hoursPerDay
-  const roundedDays = Math.ceil(days * 2 - 1e-9) / 2 // rounded up to the nearest half day
-  return { days, hours, weeks: daysPerWeek > 0 ? days / daysPerWeek : 0, fullYearDays, roundedDays, hoursWorked: 0, accrued: 0, capHours: 0, fraction }
+const num = (v: string) => parseFloat(v.replace(/[,£\s]/g, '')) || 0
+const pick = <T extends string>(v: string, allowed: readonly T[], fallback: T): T => (allowed.includes(v as T) ? (v as T) : fallback)
+const isIso = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v))
+const fmt = (n: number, dp = 1) => (Math.round(n * 10 ** dp) / 10 ** dp).toLocaleString('en-GB', { maximumFractionDigits: dp })
+const longDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+function NumberField({ id, label, value, onChange, hint, placeholder }: { id: string; label: string; value: string; onChange: (v: string) => void; hint?: string; placeholder?: string }) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium mb-2">{label}</label>
+      <input id={id} type="text" inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className={fieldClass} />
+      {hint && <p className="text-xs text-muted-foreground mt-1">{hint}</p>}
+    </div>
+  )
 }
 
 export default function HolidayEntitlementCalculator() {
-  const [pattern, setPattern] = useState<WorkPattern>('full-time')
-  const [days, setDays] = useState('5')
-  const [hours, setHours] = useState('37.5')
-  const [weeksWorked, setWeeksWorked] = useState('46.4')
-  const [months, setMonths] = useState('12')
+  const [modeRaw, setMode] = useUrlParam('mode', 'regular')
+  const [days, setDays] = useUrlParam('days', '5')
+  const [hours, setHours] = useUrlParam('hours', '37.5')
+  const [spanRaw, setSpan] = useUrlParam('span', 'year')
+  const [yearStart, setYearStart] = useUrlParam('leaveyear', '2026-01-01')
+  const [date, setDate] = useUrlParam('date', '2026-07-01')
+  const [taken, setTaken] = useUrlParam('taken', '')
+  const [dayPay, setDayPay] = useUrlParam('daypay', '')
+  const [nationRaw, setNation] = useUrlParam('nation', 'england-wales')
+  const [freqRaw, setFreq] = useUrlParam('freq', 'weekly')
+  const [periodHours, setPeriodHours] = useUrlParam('phours', '30')
+  const [periods, setPeriods] = useUrlParam('periods', '52')
+  const [dayHours, setDayHours] = useUrlParam('dayhours', '7.5')
+  const [periodPay, setPeriodPay] = useUrlParam('ppay', '')
 
-  const d = parseFloat(days) || 5
-  const h = parseFloat(hours) || 37.5
-  const ww = parseFloat(weeksWorked) || 0
-  const m = parseInt(months) || 12
-  const result = useMemo(() => calculate(pattern, d, h, ww, m), [pattern, d, h, ww, m])
-  const partYear = pattern !== 'irregular' && m < 12
+  const mode = pick<Mode>(modeRaw, ['regular', 'irregular'], 'regular')
+  const span = pick<Span>(spanRaw, ['year', 'start', 'leave'], 'year')
+  const nation = pick<Nation>(nationRaw, Object.keys(BANK_HOLIDAYS) as Nation[], 'england-wales')
+  const freq = pick<Frequency>(freqRaw, Object.keys(PERIODS) as Frequency[], 'weekly')
+  const bh = BANK_HOLIDAYS[nation]
+
+  // Regular pattern
+  const d = Math.min(7, Math.max(0, num(days)))
+  const reg = regularEntitlement(d, num(hours))
+  const datesOk = isIso(yearStart) && isIso(date)
+  const share = span !== 'year' && datesOk ? leaveYearShare(yearStart, date, span) : null
+  const starter = share && span === 'start' ? starterEntitlement(reg.days, share.share) : null
+  const leaver = share && span === 'leave' ? leaverBalance(reg.days, share.share, num(taken)) : null
+  const shownDays = starter ? starter.days : leaver ? leaver.balance : reg.days
+  const heroLabel = starter ? 'Holiday for the rest of this leave year' : leaver ? (leaver.balance >= 0 ? 'Holiday owed when you leave' : 'Holiday taken beyond what you built up') : 'Statutory holiday a year'
+
+  // Irregular hours / part-year
+  const per = PERIODS[freq]
+  const irr = irregularAccrual(num(periodHours), Math.min(per.n, Math.max(0, num(periods))), num(dayHours))
+  const rolled = rolledUpHolidayPay(num(periodPay))
+
+  const changeFreq = (v: string) => {
+    setFreq(v)
+    const f = pick<Frequency>(v, Object.keys(PERIODS) as Frequency[], 'weekly')
+    setPeriods(String(PERIODS[f].n))
+  }
 
   return (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-medium mb-2">Work Pattern</label>
-        <div className="grid grid-cols-3 gap-2">
+        <p id="hol-mode-label" className="block text-sm font-medium mb-2">How do you work?</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group" aria-labelledby="hol-mode-label">
           {([
-            { v: 'full-time' as WorkPattern, l: 'Full-Time' },
-            { v: 'part-time' as WorkPattern, l: 'Part-Time' },
-            { v: 'irregular' as WorkPattern, l: 'Irregular Hours' },
+            { v: 'regular' as Mode, l: 'Same days each week' },
+            { v: 'irregular' as Mode, l: 'Irregular hours or part of the year' },
           ]).map((o) => (
-            <button key={o.v} onClick={() => setPattern(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${pattern === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
+            <button type="button" key={o.v} aria-pressed={mode === o.v} onClick={() => setMode(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
           ))}
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="hol-days" className="block text-sm font-medium mb-2">Days Per Week</label>
-          <input id="hol-days" type="number" min="1" max="7" step="0.5" value={days} onChange={(e) => setDays(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Days Per Week" />
-        </div>
-        <div>
-          <label htmlFor="hol-hours" className="block text-sm font-medium mb-2">{pattern === 'irregular' ? 'Average Hours Per Week Worked' : 'Hours Per Week'}</label>
-          <input id="hol-hours" type="number" min="1" max="80" step="0.5" value={hours} onChange={(e) => setHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label={pattern === 'irregular' ? 'Average Hours Per Week Worked' : 'Hours Per Week'} />
-        </div>
-        {pattern === 'irregular' ? (
-          <div className="col-span-2">
-            <label htmlFor="hol-weeks" className="block text-sm font-medium mb-2">Weeks Worked in the Leave Year</label>
-            <input id="hol-weeks" type="number" min="1" max="52" step="0.1" value={weeksWorked} onChange={(e) => setWeeksWorked(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Weeks Worked in the Leave Year" />
-            <p className="text-xs text-muted-foreground mt-1">A worker who takes all 5.6 weeks of holiday works 46.4 weeks a year.</p>
-          </div>
-        ) : (
-          <div className="col-span-2">
-            <label htmlFor="hol-months" className="block text-sm font-medium mb-2">Leave Year Worked</label>
-            <select id="hol-months" value={months} onChange={(e) => setMonths(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Leave Year Worked">
-              <option value="12">Whole leave year</option>
-              {[11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>Started with {n} month{n === 1 ? '' : 's'} left</option>)}
+      {mode === 'regular' ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <NumberField id="hol-days" label="Days worked a week" value={days} onChange={setDays} placeholder="5" />
+          <NumberField id="hol-hours" label="Hours worked a week" value={hours} onChange={setHours} placeholder="37.5" hint="Optional, to see the entitlement in hours" />
+          <div>
+            <label htmlFor="hol-span" className="block text-sm font-medium mb-2">Which leave year?</label>
+            <select id="hol-span" value={span} onChange={(e) => setSpan(e.target.value)} className={selectClass}>
+              <option value="year">A full leave year</option>
+              <option value="start">I started part way through</option>
+              <option value="leave">I am leaving part way through</option>
             </select>
           </div>
-        )}
-      </div>
-
-      <div className="space-y-4 animate-fade-in-up">
-        <div className="rounded-2xl bg-primary/10 p-6 text-center">
-          <p className="text-sm text-muted-foreground">{partYear ? 'Holiday Entitlement for the Rest of the Leave Year' : 'Annual Holiday Entitlement'}</p>
-          <p className="text-3xl font-bold text-primary mt-1">{result.days.toFixed(1)} days</p>
-          <p className="text-sm text-muted-foreground mt-1">{result.hours.toFixed(1)} hours &middot; {result.weeks.toFixed(1)} weeks</p>
-        </div>
-
-        <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
-          <p className="font-medium text-foreground">UK Statutory Minimum:</p>
-          <p>All workers are entitled to {STATUTORY_WEEKS} weeks' paid holiday per year, capped at {MAX_STATUTORY_DAYS} days.</p>
-          {pattern === 'irregular' ? (
-            <p>Holiday accrues at 12.07% of hours worked: {result.hoursWorked.toFixed(1)} hours worked &times; 12.07% = {result.accrued.toFixed(1)} hours. Statutory leave is capped at 5.6 weeks and never more than 28 days a leave year ({result.capHours.toFixed(1)} hours at your average day), so your entitlement is <span className="font-medium text-foreground">{result.hours.toFixed(1)} hours</span>.</p>
-          ) : (
-            <p>For a {d}-day week, the full-year figure is <span className="font-medium text-foreground">{result.fullYearDays.toFixed(1)} days</span> (max {MAX_STATUTORY_DAYS} days).</p>
+          <div>
+            <label htmlFor="hol-nation" className="block text-sm font-medium mb-2">Where you work</label>
+            <select id="hol-nation" value={nation} onChange={(e) => setNation(e.target.value)} className={selectClass}>
+              {(Object.keys(BANK_HOLIDAYS) as Nation[]).map((k) => <option key={k} value={k}>{BANK_HOLIDAYS[k].label}</option>)}
+            </select>
+          </div>
+          {span !== 'year' && (
+            <>
+              <div>
+                <label htmlFor="hol-yearstart" className="block text-sm font-medium mb-2">Leave year starts on</label>
+                <input id="hol-yearstart" type="date" value={yearStart} onChange={(e) => setYearStart(e.target.value)} className={fieldClass} />
+                <p className="text-xs text-muted-foreground mt-1">From your contract; if it says nothing, the day you started</p>
+              </div>
+              <div>
+                <label htmlFor="hol-date" className="block text-sm font-medium mb-2">{span === 'start' ? 'Your start date' : 'Your last day of employment'}</label>
+                <input id="hol-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className={fieldClass} />
+              </div>
+            </>
           )}
-          {partYear && <p>Starting with {m} of 12 months left: {result.fullYearDays.toFixed(1)} &times; {m}/12 = {result.days.toFixed(1)} days, or {result.roundedDays.toFixed(1)} days rounded up to the nearest half day.</p>}
-          <p>This includes bank holidays. Employers can require you to use holiday for bank holidays.</p>
+          {span === 'leave' && (
+            <>
+              <NumberField id="hol-taken" label="Days already taken this leave year" value={taken} onChange={setTaken} placeholder="0" hint="Include bank holidays you were given off" />
+              <NumberField id="hol-daypay" label="Pay for one day (optional)" value={dayPay} onChange={setDayPay} placeholder="120" hint="Gross, to value the days owed" />
+            </>
+          )}
         </div>
-      </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="hol-freq" className="block text-sm font-medium mb-2">You are paid</label>
+            <select id="hol-freq" value={freq} onChange={(e) => changeFreq(e.target.value)} className={selectClass}>
+              <option value="weekly">Weekly</option>
+              <option value="fortnightly">Fortnightly</option>
+              <option value="four-weekly">Every four weeks</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <NumberField id="hol-phours" label={`Hours worked in a ${per.label}`} value={periodHours} onChange={setPeriodHours} placeholder="30" hint="If it varies, an average" />
+          <NumberField id="hol-periods" label="Pay periods you work in the leave year" value={periods} onChange={setPeriods} placeholder={String(per.n)} hint={`Up to ${per.n}; fewer for term-time or seasonal work`} />
+          <NumberField id="hol-dayhours" label="Length of a typical working day (hours)" value={dayHours} onChange={setDayHours} placeholder="7.5" hint="Turns hours into days and sets the 28-day cap" />
+          <NumberField id="hol-ppay" label={`Pay for those hours in a ${per.label} (optional)`} value={periodPay} onChange={setPeriodPay} placeholder="400" hint="Gross, to show rolled-up holiday pay" />
+          <div>
+            <label htmlFor="hol-nation2" className="block text-sm font-medium mb-2">Where you work</label>
+            <select id="hol-nation2" value={nation} onChange={(e) => setNation(e.target.value)} className={selectClass}>
+              {(Object.keys(BANK_HOLIDAYS) as Nation[]).map((k) => <option key={k} value={k}>{BANK_HOLIDAYS[k].label}</option>)}
+            </select>
+          </div>
+        </div>
+      )}
+
+      {mode === 'regular' ? (
+        <div className="space-y-4 animate-fade-in-up">
+          <div className="rounded-2xl bg-primary/10 p-6 text-center">
+            <p className="text-sm text-muted-foreground">{heroLabel}</p>
+            <p className="text-3xl font-bold text-primary mt-1">{fmt(Math.abs(shownDays), 2)} days</p>
+            {reg.hoursPerDay > 0 && <p className="text-sm text-muted-foreground mt-1">{fmt(Math.abs(shownDays) * reg.hoursPerDay)} hours at {fmt(reg.hoursPerDay, 2)} hours a day</p>}
+          </div>
+          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+            <p>
+              Full leave year: {fmt(d, 2)} days x {STATUTORY_WEEKS} weeks = {fmt(d * STATUTORY_WEEKS, 2)} days
+              {reg.capped ? <>, capped at <span className="font-medium text-foreground">{MAX_DAYS} days</span>.</> : <> (<span className="font-medium text-foreground">{fmt(reg.days, 2)} days</span>).</>}
+            </p>
+            {span !== 'year' && !datesOk && <p className="text-orange-600">Enter both dates to work out the part year.</p>}
+            {starter && share && (
+              <>
+                <p>
+                  Your leave year runs {longDate(share.from)} to {longDate(share.to)}. Starting on {longDate(new Date(Date.parse(date)))} leaves {share.counted} of its {share.yearDays} days: {fmt(reg.days, 2)} x {share.counted}/{share.yearDays} = <span className="font-medium text-foreground">{fmt(starter.days, 2)} days</span>.
+                </p>
+                <p>In your first year leave builds up at one twelfth of a year's entitlement on the first day of each month, and your employer only has to let you take what has built up so far. That rule rounds a fraction up to the next half day (28 / 12 = 2.33 becomes 2.5); rounded the same way, {fmt(starter.days, 2)} days is {fmt(starter.rounded, 1)}.</p>
+              </>
+            )}
+            {leaver && share && (
+              <>
+                <p>
+                  By {longDate(new Date(Date.parse(date)))} you have worked {share.counted} of the {share.yearDays} days in the leave year, so you have built up {fmt(reg.days, 2)} x {share.counted}/{share.yearDays} = {fmt(leaver.accrued, 2)} days. Less {fmt(num(taken), 2)} taken leaves <span className="font-medium text-foreground">{fmt(leaver.balance, 2)} days</span>.
+                </p>
+                {leaver.balance > 0 && num(dayPay) > 0 && (
+                  <p>Paid in your final pay at {formatCurrency(num(dayPay))} a day: <span className="font-medium text-foreground">{formatCurrency(leaver.balance * num(dayPay))}</span> before tax and NI.</p>
+                )}
+                {leaver.balance < 0 && (
+                  <p className="text-orange-600">You have taken more than you built up. Your employer can only take the difference back out of your final pay if your contract or a written agreement allows it.</p>
+                )}
+              </>
+            )}
+            <p>
+              The statutory minimum can include bank holidays. {bh.label} has {bh.y2026} in 2026 and {bh.y2027} in 2027{nation === 'scotland' ? ' (2026 includes the extra 15 June holiday)' : ''}. If your employer gives them on top, your contract says so.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-4 animate-fade-in-up">
+          {nation === 'northern-ireland' && (
+            <p className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm">The 12.07% accrual and rolled-up holiday pay rules are in the Great Britain regulations only. In Northern Ireland irregular-hours workers still get 5.6 weeks, worked out under the NI rules.</p>
+          )}
+          <div className="rounded-2xl bg-primary/10 p-6 text-center">
+            <p className="text-sm text-muted-foreground">Holiday you build up each {per.label}</p>
+            <p className="text-3xl font-bold text-primary mt-1">{irr.perPeriod} hour{irr.perPeriod === 1 ? '' : 's'}</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              {fmt(num(periodHours), 2)} x 12.07% = {fmt(irr.perPeriodExact, 3)}, rounded to the nearest hour
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-xl bg-muted/50 p-4 text-center">
+              <p className="text-xs text-muted-foreground">Over the leave year</p>
+              <p className="text-lg font-bold">{fmt(irr.year)} hours</p>
+              {irr.days > 0 && <p className="text-xs text-muted-foreground">{fmt(irr.days)} days of {fmt(num(dayHours), 2)} hours</p>}
+            </div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center">
+              <p className="text-xs text-muted-foreground">Rolled-up holiday pay</p>
+              <p className="text-lg font-bold">{num(periodPay) > 0 ? formatCurrency(rolled) : 'n/a'}</p>
+              <p className="text-xs text-muted-foreground">{num(periodPay) > 0 ? `a ${per.label}, if your employer uses it` : 'enter your pay to see it'}</p>
+            </div>
+          </div>
+          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+            <p>
+              {irr.perPeriod} hours x {Math.round(Math.min(per.n, Math.max(0, num(periods))))} pay periods = {fmt(irr.roundedYear)} hours.
+              {irr.capped && <> That is over the cap of {MAX_DAYS} days ({fmt(irr.capHours)} hours at your day length), so the year stops at <span className="font-medium text-foreground">{fmt(irr.year)} hours</span>.</>}
+              {' '}Without the rounding, 12.07% of the {fmt(irr.hoursWorked)} hours you work would be {fmt(irr.exactYear)} hours; when your hours change from one pay period to the next, the real total lands between the two.
+            </p>
+            <p>
+              Leave builds up on the last day of each pay period and can be taken from the next one. Rolled-up holiday pay, if used, is {(ACCRUAL_RATE * 100).toFixed(2)}% of your pay for the period, paid at the same time and shown as a separate line on the payslip; you then take the time off unpaid.
+            </p>
+          </div>
+        </div>
+      )}
+      <ShareRow
+        params={
+          mode === 'regular'
+            ? { mode, days, hours, span, leaveyear: yearStart, date, taken, daypay: dayPay, nation }
+            : { mode, freq, phours: periodHours, periods, dayhours: dayHours, ppay: periodPay, nation }
+        }
+      />
     </div>
   )
 }

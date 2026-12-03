@@ -7773,6 +7773,27 @@
    "now": "latest ONS range",
    "what": "2026 CPI range before the October figure (money pages rewrite, 4 December 2026)",
    "ctx": "CPI|inflation"
+  },
+  {
+   "was": "capped at 5.6 weeks and never more than 28 days",
+   "now": "irregular-hours accrual is capped by the day limit alone",
+   "what": "holiday entitlement: reg 15B(4) caps irregular-hours accrual at 28 days only, not 5.6 weeks of the average day (employment rewrite, 4 December 2026)",
+   "ctx": "irregular|accru|capHours"
+  },
+  {
+   "was": "the paid date rather than the earned date decides",
+   "now": "earlier of payment and entitlement",
+   "what": "bonus tax year: ITEPA s.18, earnings are received at the earlier of payment and entitlement (employment rewrite, 4 December 2026)"
+  },
+  {
+   "was": "it is the date you are paid, not the date the bonus was earned, that counts",
+   "now": "earlier of payment and entitlement",
+   "what": "bonus tax year: ITEPA s.18, earnings are received at the earlier of payment and entitlement (employment rewrite, 4 December 2026)"
+  },
+  {
+   "was": "Bonus payments are taxed as one-off lump sums",
+   "now": "taxed through PAYE at marginal rates",
+   "what": "bonus tax: no lump-sum basis, a bonus is pay for the period it is paid in (employment rewrite, 4 December 2026)"
   }
  ]
 }

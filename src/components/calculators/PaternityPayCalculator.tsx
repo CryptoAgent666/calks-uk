@@ -1,58 +1,137 @@
-import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import ShareRow, { useUrlParam } from '@/components/ShareRow'
+import {
+  AWE_SHARE,
+  MAX_WEEKS,
+  averageWeeklyEarnings,
+  paternityDates,
+  paternityPay,
+  ratesForDue,
+  SPP_RATE,
+  LOWER_EARNINGS_LIMIT,
+  type PayBasis,
+} from '@/data/paternity-pay'
 
-// SPP 2026/27
-const SPP_RATE = 194.32 // per week or 90% of AWE, whichever is lower
-const SPP_WEEKS = 2
-const LEL_WEEKLY = 129 // lower earnings limit 2026/27: AWE below this = no SPP
-const NI_PT_WEEKLY = 242 // employee NI primary threshold 2026/27, weekly
+const inputClass =
+  'w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const fieldClass =
+  'w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const selectClass =
+  'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
-function calculate(weeklyPay: number) {
-  const eligible = weeklyPay >= LEL_WEEKLY
-  const rate = eligible ? Math.min(weeklyPay * 0.90, SPP_RATE) : 0
-  const total = rate * SPP_WEEKS
-  const weeklyDrop = Math.max(0, weeklyPay - rate)
-
-  return { rate, total, weeks: SPP_WEEKS, eligible, is90pct: eligible && weeklyPay * 0.90 < SPP_RATE, weeklyDrop, totalDrop: weeklyDrop * SPP_WEEKS }
-}
+const num = (v: string) => parseFloat(v.replace(/[,£\s]/g, '')) || 0
+const pick = <T extends string>(v: string, allowed: readonly T[], fallback: T): T => (allowed.includes(v as T) ? (v as T) : fallback)
+const isIso = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v))
+const longDate = (iso: string) =>
+  new Date(Date.parse(iso)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 export default function PaternityPayCalculator() {
-  const [pay, setPay] = useState('')
-  const w = parseFloat(pay.replace(/,/g, '')) || 0
-  const result = useMemo(() => calculate(w), [w])
+  const [pay, setPay] = useUrlParam('pay', '2500')
+  const [basisRaw, setBasis] = useUrlParam('per', 'month')
+  const [weeksRaw, setWeeks] = useUrlParam('weeks', '2')
+  const [due, setDue] = useUrlParam('due', '')
+
+  const basis = pick<PayBasis>(basisRaw, ['week', 'month', 'year'], 'month')
+  const weeks = weeksRaw === '1' ? 1 : MAX_WEEKS
+  const dueOk = isIso(due)
+  const rates = dueOk ? ratesForDue(due) : { rate: SPP_RATE, lel: LOWER_EARNINGS_LIMIT, proposedRate: false, proposedLel: false }
+  const dates = dueOk ? paternityDates(due) : null
+
+  const amount = num(pay)
+  const awe = averageWeeklyEarnings(amount, basis)
+  const r = paternityPay(awe, weeks, rates.rate, rates.lel)
 
   return (
     <div className="space-y-6">
-      <div>
-        <label className="block text-sm font-medium mb-2">Average Weekly Earnings (gross)</label>
-        <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-          <input type="text" inputMode="numeric" value={pay} onChange={(e) => setPay(e.target.value)} placeholder="600" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Average Weekly Earnings (gross)" /></div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="spp-pay" className="block text-sm font-medium mb-2">Your usual gross pay</label>
+          <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
+            <input id="spp-pay" type="text" inputMode="decimal" value={pay} onChange={(e) => setPay(e.target.value)} placeholder="2,500" className={inputClass} />
+          </div>
+          <p className="text-xs text-muted-foreground mt-1">Before tax, after any salary sacrifice; an average if it varies</p>
+        </div>
+        <div>
+          <label htmlFor="spp-per" className="block text-sm font-medium mb-2">Paid per</label>
+          <select id="spp-per" value={basis} onChange={(e) => setBasis(e.target.value)} className={selectClass}>
+            <option value="week">Week</option>
+            <option value="month">Month</option>
+            <option value="year">Year</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="spp-due" className="block text-sm font-medium mb-2">Baby's due date (optional)</label>
+          <input id="spp-due" type="date" value={due} onChange={(e) => setDue(e.target.value)} className={fieldClass} />
+          <p className="text-xs text-muted-foreground mt-1">For your deadlines and the right year's rate</p>
+        </div>
+        <div>
+          <label htmlFor="spp-weeks" className="block text-sm font-medium mb-2">Weeks of paternity leave</label>
+          <select id="spp-weeks" value={String(weeks)} onChange={(e) => setWeeks(e.target.value)} className={selectClass}>
+            <option value="2">2 weeks</option>
+            <option value="1">1 week</option>
+          </select>
+        </div>
       </div>
 
-      {w > 0 && (
+      {amount > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Statutory Paternity Pay ({SPP_WEEKS} weeks)</p>
-            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.total)}</p>
-            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.rate)}/week</p>
+            <p className="text-sm text-muted-foreground">Statutory Paternity Pay for {r.weeks} week{r.weeks === 1 ? '' : 's'}</p>
+            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.total)}</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              {r.eligible ? <>{formatCurrency(r.weekly)} a week before tax and NI{rates.proposedRate && ' (proposed 2027/28 rate)'}</> : 'No statutory pay: earnings under the threshold'}
+            </p>
           </div>
-          {result.eligible && (
-            <table className="w-full text-sm">
-              <tbody>
-                <tr className="border-b border-border/50"><td className="py-2">Normal weekly pay (gross)</td><td className="text-right tabular-nums">{formatCurrency(w)}</td></tr>
-                <tr className="border-b border-border/50"><td className="py-2">SPP per week (gross)</td><td className="text-right tabular-nums">{formatCurrency(result.rate)}</td></tr>
-                <tr className="font-semibold"><td className="py-2 text-destructive">Drop in gross pay over {SPP_WEEKS} weeks</td><td className="text-right tabular-nums text-destructive">{formatCurrency(result.totalDrop)}</td></tr>
-              </tbody>
-            </table>
+          <table className="w-full text-sm">
+            <tbody>
+              <tr className="border-b border-border/50"><td className="py-2">Average weekly earnings{basis === 'month' ? ' (monthly pay x 12 / 52)' : basis === 'year' ? ' (yearly pay / 52)' : ''}</td><td className="text-right tabular-nums">{formatCurrency(awe)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2">90% of average weekly earnings</td><td className="text-right tabular-nums">{formatCurrency(awe * AWE_SHARE)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2">Statutory weekly rate{rates.proposedRate && ' (proposed)'}</td><td className="text-right tabular-nums">{formatCurrency(rates.rate)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2">Paternity Pay a week (the lower of the two)</td><td className="text-right tabular-nums font-medium">{formatCurrency(r.weekly)}</td></tr>
+              {r.eligible && <tr><td className="py-2 text-destructive">Drop in gross pay over {r.weeks} week{r.weeks === 1 ? '' : 's'}</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.totalDrop)}</td></tr>}
+            </tbody>
+          </table>
+
+          {!r.eligible && (
+            <p className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm">
+              Average weekly earnings below {formatCurrency(rates.lel)}{rates.proposedLel && ' (the proposed threshold for your due date)'} do not qualify for Statutory Paternity Pay. You can still take the leave, unpaid unless your employer pays more. Your employer must tell you why on form SPP1 within 28 days.
+            </p>
           )}
+          {r.ninetyPercentApplies && (
+            <p className="text-sm text-muted-foreground">90% of your earnings ({formatCurrency(awe * AWE_SHARE)}) is below {formatCurrency(rates.rate)}, so you get the 90% figure.</p>
+          )}
+
+          {dates && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <caption className="text-left text-xs text-muted-foreground mb-2">Your dates (weeks run Sunday to Saturday)</caption>
+                <tbody>
+                  <tr className="border-b border-border/50"><td className="py-2">Qualifying week (15th week before the week the baby is due)</td><td className="text-right">{longDate(dates.qualifyingWeekStart)} to {longDate(dates.qualifyingWeekEnd)}</td></tr>
+                  <tr className="border-b border-border/50"><td className="py-2">To get pay, you must have started with this employer by</td><td className="text-right">{longDate(dates.latestStartForPay)}</td></tr>
+                  <tr className="border-b border-border/50"><td className="py-2">Tell your employer the due date by</td><td className="text-right">{longDate(dates.noticeBy)}</td></tr>
+                  <tr className="border-b border-border/50"><td className="py-2">Week the baby is due starts</td><td className="text-right">{longDate(dates.ewcStart)}</td></tr>
+                  <tr><td className="py-2">Leave must end by (if born on the due date)</td><td className="text-right">{longDate(dates.leaveEndsBy)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {r.eligible && (
+            <p className="rounded-xl border border-border p-4 text-sm">
+              Your employer pays it through payroll and claims back {formatCurrency(r.employerReclaim)} (92%) from HMRC, or {formatCurrency(r.employerReclaimSmall)} (109%) if it qualifies for Small Employers' Relief.
+            </p>
+          )}
+
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
-            {!result.eligible && <p className="text-orange-600">Average weekly earnings below £{LEL_WEEKLY} do not qualify for SPP. You can still take the 2 weeks of paternity leave, unpaid unless your employer pays more.</p>}
-            <p>SPP is paid for <span className="font-medium text-foreground">{SPP_WEEKS} weeks</span>, taken as one block of 2 weeks or two separate 1-week blocks, at any time within 52 weeks of the birth.</p>
-            <p>Rate: <span className="font-medium text-foreground">£{SPP_RATE}/week or 90% of AWE</span> (whichever is lower) for 2026/27. Weeks paid from 4 April 2027 are due at the proposed £201.11, with the earnings threshold rising to £133 a week.</p>
-            <p>For the pay you must earn at least £{LEL_WEEKLY}/week, have 26 weeks' continuous employment by the 15th week before the due week, and still be employed by the same employer up to the birth. The leave itself is a day-one right for babies born on or after 6 April 2026 or due in or after the week beginning 5 April 2026. Tell your employer at least 15 weeks before the due date.</p>
-            <p>SPP is taxed like salary. Paid monthly alongside salary, it loses tax and NI at your marginal rate; paid weekly, £{SPP_RATE} is under the £{NI_PT_WEEKLY} weekly NI threshold and usually under weekly tax-free pay, so deductions are often nil.</p>
-            {result.is90pct && <p className="text-orange-600">Your 90% of AWE ({formatCurrency(w * 0.90)}/week) is lower than the statutory rate, so this applies.</p>}
+            <p>Paternity leave is 1 or 2 weeks, taken together or as two separate weeks, any time from the birth until 52 weeks after it. The leave is a day-one right; the pay needs 26 weeks with your employer by the end of the qualifying week.</p>
+            {rates.proposedRate || rates.proposedLel ? (
+              <p>Rates for your due date use the government's proposals for 2027/28: {formatCurrency(rates.rate)} a week{rates.proposedLel ? ` and a ${formatCurrency(rates.lel)} earnings threshold` : ''}. They are proposals until the uprating order is made.</p>
+            ) : (
+              <p>2026/27 rates: {formatCurrency(SPP_RATE)} a week or 90% of earnings if lower, with a {formatCurrency(LOWER_EARNINGS_LIMIT)} weekly earnings threshold.</p>
+            )}
           </div>
+          <ShareRow params={{ pay, per: basis, weeks: String(weeks), due }} />
         </div>
       )}
     </div>

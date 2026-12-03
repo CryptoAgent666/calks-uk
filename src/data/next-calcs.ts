@@ -121,6 +121,26 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
     { slug: 'currency-converter', why: 'Convert the purchase price to pounds' },
     { slug: 'car-insurance-estimate-calculator', why: 'Estimate the insurance premium' },
   ],
+  'holiday-entitlement-calculator': [
+    { slug: 'zero-hours-calculator', why: 'Holiday pay on varying hours by the 52-week average' },
+    { slug: 'notice-period-calculator', why: 'Notice you owe or are owed when you leave' },
+    { slug: 'pro-rata-salary-calculator', why: 'Pay for a part-time or part-year job' },
+  ],
+  'bonus-tax-calculator': [
+    { slug: 'sixty-percent-tax-trap-calculator', why: 'What the Personal Allowance taper costs you' },
+    { slug: 'salary-sacrifice-calculator', why: 'Compare sacrifice with paying in from net pay' },
+    { slug: 'take-home-pay-calculator', why: 'Take-home pay in an ordinary month' },
+  ],
+  'company-car-tax-calculator': [
+    { slug: 'ev-salary-sacrifice-calculator', why: 'An electric car through salary sacrifice' },
+    { slug: 'benefits-in-kind-calculator', why: 'Tax on other perks from your employer' },
+    { slug: 'mileage-allowance-calculator', why: 'Tax-free mileage in your own car instead' },
+  ],
+  'paternity-pay-calculator': [
+    { slug: 'shared-parental-pay-calculator', why: 'Share leave and pay with your partner' },
+    { slug: 'maternity-pay-calculator', why: 'Statutory Maternity Pay week by week' },
+    { slug: 'take-home-pay-calculator', why: 'Net pay for the month with paternity pay in it' },
+  ],
   'first-homes-scheme-calculator': [
     { slug: 'stamp-duty-first-time-buyer-calculator', why: 'First-time buyer Stamp Duty relief' },
     { slug: 'mortgage-affordability-calculator', why: 'How much you could borrow' },
