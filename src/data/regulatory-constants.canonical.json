@@ -8071,17 +8071,18 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/calculator-content.ts"
       ],
-      "source_url": "https://handbook.fca.org.uk/handbook/CONC/3/5.html",
+      "source_url": "https://handbook.fca.org.uk/glossary/G3354",
       "status": "current",
       "change_frequency": "",
-      "note": "Lenders must offer advertised representative APR to >=51% of accepted applicants (personal-loan, apr)",
+      "note": "Representative APR: the rate at or below which the firm reasonably expects at least 51% of agreements from the promotion to be provided (FCA glossary). CONC 3.5.5R lists the representative example contents (https://handbook.fca.org.uk/handbook/CONC/3/5.html).",
       "official_value": "51",
       "confidence": "high",
       "freshness_note": "CONC 3.5: representative APR is the rate at or below which the firm reasonably expects credit to be provided under at least 51% of agreements from the promotion.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source"
     },
     {
       "key": "first_homes_income_cap",
@@ -32280,7 +32281,7 @@
     },
     {
       "key": "abi_average_motor_premium_paid",
-      "value": "566",
+      "value": "562",
       "unit": "GBP/year",
       "law": "ABI Motor Insurance Premium Tracker (market)",
       "theme": "insurance",
@@ -32294,16 +32295,16 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.abi.org.uk/news/news-articles/2026/7/record3.2-billion-paid-out-to-support-motor-insurance-customers-in-q2-2026/",
+      "source_url": "https://www.insurancetimes.co.uk/news/motor-insurance-payouts-remain-at-record-32bn/1460222.article",
       "status": "current",
       "change_frequency": "",
-      "note": "Average comprehensive price paid Q2 2026 (£560 Q1). Calculator default profile calibrated to ~£560.",
-      "official_value": "566",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27",
-      "confidence": "medium",
+      "note": "Average comprehensive price paid Q3 2026 (Q2 £566, Q3 2025 £551). ABI tracker published 9-10 Nov 2026, read via Insurance Times and Which? because abi.org.uk returns a Cloudflare challenge. Calculator default profile calibrated to about £560.",
+      "official_value": "562",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "confidence": "high",
       "volatile": true,
-      "changes_next_fy": "Quarterly: ABI publishes each quarter (Q3 2026 due ~Oct 2026)"
+      "changes_next_fy": "Quarterly: Q4 2026 tracker due around February 2027. Roll ABI_AVERAGE_PAID in car-insurance-model.ts."
     },
     {
       "key": "mortgage_avg_two_year_fix_moneyfacts",
@@ -33203,15 +33204,16 @@
       "used_by": [
         "src/components/calculators/PayRiseCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/uk-inflation-index.ts"
       ],
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
       "status": "current",
       "change_frequency": "",
       "note": "CPI 3.6% in the 12 months to October 2026 (September 3.5%), released 18 Nov 2026. PayRiseCalculator default inflation 3.6 (was 3.1).",
       "official_value": "3.6",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 24 2026-12-02, checked at source",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Monthly ONS release (November figure due 16 Dec 2026)"
@@ -34278,15 +34280,16 @@
         "src/components/calculators/DebtFreeCalculator.tsx",
         "src/components/calculators/CarFinanceCalculator.tsx",
         "src/components/calculators/DebtConsolidationCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/personal-loan.ts"
       ],
       "source_url": "https://handbook.fca.org.uk/handbook/concapp1/concapp1s2",
       "status": "current",
       "change_frequency": "",
       "note": "UK APR is an annual effective rate: the monthly rate is (1+APR)^(1/12)-1, not APR/12. Five calculators used APR/12 (and the APR calculator showed monthly rate x12) until 2026-09-28.",
       "official_value": "(1+APR)^(1/12)-1 monthly",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
       "confidence": "high"
     },
     {
@@ -34300,15 +34303,17 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/personal-loan.ts",
+        "src/components/calculators/PersonalLoanCalculator.tsx"
       ],
       "source_url": "https://www.legislation.gov.uk/ukpga/1974/39/section/95A",
       "status": "current",
       "change_frequency": "",
-      "note": "Compensation only if early repayments exceed £8,000 in any 12 months; never more than the interest that would have been paid. Settlement statement within 7 working days.",
+      "note": "Compensation only if early repayments exceed £8,000 in any 12 months, on a fixed-rate agreement; never more than the interest that would have been paid. Settlement statement within 7 working days. personal-loan.ts S95A_THRESHOLD and earlySettlement().",
       "official_value": "1% (0.5% if a year or less remains), only above £8,000 in 12 months",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
       "confidence": "high"
     },
     {
@@ -36632,12 +36637,15 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/components/calculators/EmployersLiabilityCalculator.tsx"
+        "src/components/calculators/EmployersLiabilityCalculator.tsx",
+        "src/components/calculators/CarInsuranceEstimateCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/insurance-premium-tax",
       "confidence": "high",
       "status": "current",
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source"
     },
     {
       "key": "est_double_glazing_saving_semi",
@@ -39441,15 +39449,16 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/uk-inflation-index.ts"
       ],
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
       "status": "current",
       "change_frequency": "",
       "note": "",
       "official_value": "1988 49.6; 2000 72.7; 2024 133.9",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r19",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -39754,9 +39763,9 @@
     },
     {
       "key": "ons_cpi_rpi_annual_index",
-      "value": "annual D7BT from 1988, CHAW from 1987; September 2026 CPI 144.1, RPI 422.1",
+      "value": "annual D7BT and L522 from 1988, CHAW from 1987; October 2026 CPI 144.9, CPIH 144.6, RPI 424.5",
       "unit": "index",
-      "law": "ONS MM23, release of 21 October 2026",
+      "law": "ONS MM23, release of 18 November 2026",
       "theme": "other",
       "surfaces": [
         "computed"
@@ -39770,12 +39779,12 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
       "status": "current",
       "change_frequency": "",
-      "note": "RPI: series CHAW. Compared with the ONS CSV on 3 November 2026.",
-      "official_value": "annual D7BT from 1988, CHAW from 1987; September 2026 CPI 144.1, RPI 422.1",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r20",
+      "note": "CPIH: series L522 (added 2026-12-04). RPI: series CHAW. Annual values and October 2026 compared with the ONS CSV downloads (release date 18-11-2026). CPI before 1996 and CPIH before 2005 are ONS modelled estimates.",
+      "official_value": "annual D7BT and L522 from 1988, CHAW from 1987; October 2026 CPI 144.9, CPIH 144.6, RPI 424.5",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
       "confidence": "high",
-      "changes_next_fy": "Roll LATEST_INDEX_MONTH at each ONS release; next 18 November 2026."
+      "changes_next_fy": "Roll LATEST_INDEX_MONTH at each ONS release; next 16 December 2026 (November figures)."
     },
     {
       "key": "council_tax_premiums_england",
@@ -40204,17 +40213,18 @@
       "used_by": [
         "src/data/car-insurance-model.ts",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/CarInsuranceEstimateCalculator.tsx"
       ],
       "source_url": "https://www.insurancetimes.co.uk/news/motor-insurance-payouts-remain-at-record-32bn/1460222.article",
       "status": "current",
       "change_frequency": "",
-      "note": "Read via trade press; abi.org.uk returns 403. Q2 £566.",
+      "note": "Read via trade press (Insurance Times 10 Nov 2026, Which? 9 Nov 2026); abi.org.uk returns 403. Q2 £566. Same figure as the rolling key abi_average_motor_premium_paid.",
       "official_value": 562,
       "confidence": "high",
       "changes_next_fy": "Quarterly.",
-      "verified_date": "2026-11-17",
-      "verify_method": "calkcheck 2026-11-17 r21"
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source"
     },
     {
       "key": "conc_persistent_debt_trigger",
@@ -43834,10 +43844,280 @@
       "confidence": "high",
       "verified_date": "2026-12-03",
       "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "Age bands compared with Sep 2025 (17-20 £2,031 a year earlier). 17 regions drive REGIONS in car-insurance-model.ts; regionFactor = region average / £713. Landing page https://www.confused.com/car-insurance/price-index.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "confused_car_insurance_price_index_q3_2026",
+      "value": "UK average quote £713; by age 17-20 £1,860, 20-29 £1,254, 30-39 £843, 40-49 £689, 50-59 £545, 60-69 £457, 70+ £480; age 17 £1,755, 18 £2,083, 19 £1,853; regions Inner London £1,079 ... Central and North Wales £517",
+      "unit": "GBP/year (average of five cheapest quotes, comprehensive)",
+      "law": "Confused.com Car Insurance Price Index with WTW, Q3 2026 (market)",
+      "theme": "insurance",
+      "used_by": [
+        "src/data/car-insurance-model.ts",
+        "src/components/calculators/CarInsuranceEstimateCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.confused.com/-/media/confused/price-index/historic-price-index/price-index-q3-2026/q3-2026-car-price-index-report.pdf",
+      "volatile": true,
+      "changes_next_fy": "Quarterly: Q4 2026 index due around January 2027.",
+      "official_value": "UK average quote £713; by age 17-20 £1,860, 20-29 £1,254, 30-39 £843, 40-49 £689, 50-59 £545, 60-69 £457, 70+ £480; age 17 £1,755, 18 £2,083, 19 £1,853; regions Inner London £1,079 ... Central and North Wales £517"
+    },
+    {
+      "surfaces": [
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Explains why third party only usually costs more than comprehensive; the model keeps its own cover factors (TPO 1.05, TPFT 0.95).",
+      "confidence": "medium",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "uswitch_car_insurance_by_cover_2026",
+      "value": "comprehensive £566; third party, fire and theft £949; third party only £1,252 (January to November 2026)",
+      "unit": "GBP/year (average quote)",
+      "law": "Uswitch car insurance data (market)",
+      "theme": "insurance",
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.uswitch.com/car-insurance/",
+      "volatile": true,
+      "official_value": "comprehensive £566; third party, fire and theft £949; third party only £1,252 (January to November 2026)"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Group band medians from https://www.moneysupermarket.com/car-insurance/groups/ (October 2026). Timing medians August to October 2026. Each figure labelled with its period on the page.",
+      "confidence": "medium",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "msm_car_insurance_stats_oct_2026",
+      "value": "group band medians 1-10 £418.16, 11-20 £483.32, 21-30 £537.81, 31-40 £644.34, 41-50 £789.61; NCB 0 yrs £1,165.71, 5 yrs £593.83, 9+ yrs £419.52; paid annually £515.65 vs monthly £543.80; bought on the day £692 vs 28 days ahead £411; voluntary excess £448/£500/£749; mileage £520.45/£509.21",
+      "unit": "GBP/year (median quotes)",
+      "law": "MoneySuperMarket car insurance statistics and group pages (market)",
+      "theme": "insurance",
+      "used_by": [
+        "src/data/car-insurance-model.ts",
+        "src/components/calculators/CarInsuranceEstimateCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.moneysupermarket.com/car-insurance/car-insurance-statistics/",
+      "volatile": true,
+      "official_value": "group band medians 1-10 £418.16, 11-20 £483.32, 21-30 £537.81, 31-40 £644.34, 41-50 £789.61; NCB 0 yrs £1,165.71, 5 yrs £593.83, 9+ yrs £419.52; paid annually £515.65 vs monthly £543.80; bought on the day £692 vs 28 days ahead £411; voluntary excess £448/£500/£749; mileage £520.45/£509.21"
+    },
+    {
+      "surfaces": [
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "12 months to October 2026, released 18 Nov 2026 (September 6.8%, October 2025 -2.0%).",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "ons_cpi_motor_insurance_12m_oct_2026",
+      "value": "7.4",
+      "unit": "%",
+      "law": "ONS MM23 L7U3 (CPI 12.5.4.1 motor vehicle insurance, annual rate)",
+      "theme": "insurance",
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l7u3/mm23",
+      "volatile": true,
+      "changes_next_fy": "Monthly ONS release (November figure due 16 Dec 2026).",
+      "official_value": "7.4"
+    },
+    {
+      "surfaces": [
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "",
+      "note": "ENBP is worked out for the channel the customer first used; the rule does not stop renewal prices rising year on year.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "fca_gipp_renewal_price_rule",
+      "value": "renewal price no higher than the equivalent new business price, from 1 January 2022 (home and motor)",
+      "unit": "rule",
+      "law": "FCA PS21/5 general insurance pricing practices (ICOBS 6B)",
+      "theme": "insurance",
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.fca.org.uk/publication/policy/ps21-5.pdf",
+      "official_value": "renewal price no higher than the equivalent new business price, from 1 January 2022 (home and motor)"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "",
+      "note": "personal-loan.ts NOTICE_DAYS 28, DEFERRAL_DAYS 30. Reg 5 sets the date 28 days after the notice. The 1983 Rebate Regulations deferment (2 months up to 5 years, 1 month longer) only survived for older agreements until 31 May 2007 / 31 May 2010.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "cca_early_settlement_date_deferral",
+      "value": "settlement date 28 days after notice; lender may defer by one month or 30 days on agreements over one year (up to about 58 days of interest)",
+      "unit": "rule",
+      "law": "Consumer Credit (Early Settlement) Regulations 2004 regs 5 and 6; CCA 1974 s94",
+      "theme": "loans",
+      "used_by": [
+        "src/data/personal-loan.ts",
+        "src/components/calculators/PersonalLoanCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2004/1483/regulation/6",
+      "official_value": "settlement date 28 days after notice; lender may defer by one month or 30 days on agreements over one year (up to about 58 days of interest)"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "October 2026 values. DEFAULT_APR 7.1 = the £10k figure to one decimal place; the page table and examples use 7.1%.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "boe_quoted_personal_loan_rates_oct_2026",
+      "value": "£10,000 7.11%; £5,000 11.2%",
+      "unit": "% (monthly average quoted rate, not seasonally adjusted)",
+      "law": "Bank of England Bankstats IUMHPTL and IUMBX67 (market)",
+      "theme": "loans",
+      "used_by": [
+        "src/data/personal-loan.ts",
+        "src/components/calculators/PersonalLoanCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2025&Dateto=now&SeriesCodes=IUMBX67,IUMHPTL,IUMBX68&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
+      "volatile": true,
+      "changes_next_fy": "Monthly Bankstats release; refresh with the page, not on every release.",
+      "official_value": "£10,000 7.11%; £5,000 11.2%"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "12 months to October 2026 (September: CPIH 3.6, RPI 3.9). LATEST_INDEX_MONTH.rate in uk-inflation-index.ts.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "ons_cpih_rpi_12_month_rate_oct_2026",
+      "value": "CPIH 3.7; RPI 4.2",
+      "unit": "%",
+      "law": "ONS MM23 L55O and CZBH (12-month rates)",
+      "theme": "other",
+      "used_by": [
+        "src/data/uk-inflation-index.ts",
+        "src/components/calculators/InflationCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
+      "volatile": true,
+      "changes_next_fy": "Monthly ONS release (November figure due 16 Dec 2026).",
+      "official_value": "CPIH 3.7; RPI 4.2"
+    },
+    {
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "",
+      "note": "Generated from the ONS CSV downloads, release 18-11-2026. CPI monthly peak 11.1% October 2022; 2026 CPI range 2.6% (June) to 3.6% (October).",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "ons_inflation_annual_average_rates",
+      "value": "CPI (D7G7), CPIH (L55O), RPI (CZBH) annual average rates 2000-2025; 2025: CPI 3.4, CPIH 3.9, RPI 4.1",
+      "unit": "%",
+      "law": "ONS MM23 annual average rates",
+      "theme": "other",
+      "used_by": [
+        "src/data/uk-inflation-index.ts",
+        "src/components/calculators/InflationCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
+      "changes_next_fy": "Add 2026 annual averages with the January 2027 figures (published February 2027).",
+      "official_value": "CPI (D7G7), CPIH (L55O), RPI (CZBH) annual average rates 2000-2025; 2025: CPI 3.4, CPIH 3.9, RPI 4.1"
+    },
+    {
+      "surfaces": [
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "",
+      "note": "December 2003 switch: https://www.bankofengland.co.uk/-/media/boe/files/letter/2003/chancellor-letter-annex-101203.pdf",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "boe_inflation_target",
+      "value": "2% CPI; open letter to the Chancellor if more than 1 percentage point either side; CPI target since December 2003 (replaced 2.5% RPIX)",
+      "unit": "rule",
+      "law": "Bank of England remit (set by HM Treasury)",
+      "theme": "other",
+      "used_by": [
+        "src/components/calculators/InflationCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.bankofengland.co.uk/monetary-policy/inflation",
+      "official_value": "2% CPI; open letter to the Chancellor if more than 1 percentage point either side; CPI target since December 2003 (replaced 2.5% RPIX)"
+    },
+    {
+      "surfaces": [
+        "prose"
+      ],
+      "status": "current",
+      "change_frequency": "",
+      "note": "Judicial review dismissed 1 September 2022. RPI no longer an accredited official statistic (ONS October 2026 bulletin).",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "key": "uksa_rpi_reform_2030",
+      "value": "CPIH methods and data sources brought into RPI from February 2030",
+      "unit": "rule",
+      "law": "UK Statistics Authority and HM Treasury response, 25 November 2020",
+      "theme": "other",
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://uksa.statisticsauthority.gov.uk/news/response-to-the-joint-consultation-on-reforming-the-methodology-of-the-retail-prices-index",
+      "official_value": "CPIH methods and data sources brought into RPI from February 2030"
     }
   ],
   "status_summary": {
-    "current": 1771,
+    "current": 1782,
     "retired": 24,
     "historical": 24,
     "superseded_by_component": 4,

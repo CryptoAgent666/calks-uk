@@ -4699,7 +4699,8 @@
   {
    "was": "£692",
    "now": "latest ASHE figure",
-   "what": "median weekly pay (calkcheck round seventeen)"
+   "what": "median weekly pay (calkcheck round seventeen)",
+   "ctx": "week|ASHE|earn|salar|wage"
   },
   {
    "was": "£17.43",
@@ -7620,6 +7621,95 @@
    "was": "Payments on Account only arise where your bill exceeds",
    "now": "or more and no more than",
    "what": "payments on account tests: £1,000 or more and 80% or less deducted (Self Assessment build, 3 December 2026)"
+  },
+  {
+   "was": "£631 against £1,610",
+   "now": "Uswitch January to November averages",
+   "what": "car insurance cover-type averages, old Feb-Apr Uswitch period (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "40-60% above the national average",
+   "now": "Confused.com regional averages",
+   "what": "car insurance postcode claim without a source (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "20-40%",
+   "now": "conditional telematics discount",
+   "what": "black box discount range without a source (money pages rewrite, 4 December 2026)",
+   "ctx": "black box|telematics"
+  },
+  {
+   "was": "£370 to £745",
+   "now": "conditional telematics discount",
+   "what": "black box saving derived from an unsourced range (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "saves 10-15%",
+   "now": "MoneySuperMarket monthly and annual medians",
+   "what": "pay-annually saving without a source (money pages rewrite, 4 December 2026)",
+   "ctx": "insur|monthly|annual"
+  },
+  {
+   "was": "takes off 5-15%",
+   "now": "MoneySuperMarket excess medians",
+   "what": "voluntary excess saving without a source (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "under 6k usually earns 5-10% off",
+   "now": "MoneySuperMarket mileage medians",
+   "what": "low-mileage discount without a source (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "£196.56",
+   "now": "BoE-based default rate example",
+   "what": "personal loan example at the old default rate (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "£11,793.43",
+   "now": "BoE-based default rate example",
+   "what": "personal loan example total at the old default rate (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "£201.43",
+   "now": "three, five and seven year comparison",
+   "what": "personal loan term example at the old rate (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "£4,382.90",
+   "now": "three, five and seven year comparison",
+   "what": "personal loan ten-year example (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "£119.86",
+   "now": "three, five and seven year comparison",
+   "what": "personal loan ten-year monthly example (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "CPI stood at 144.1",
+   "now": "latest ONS month in the index module",
+   "what": "CPI index level for September 2026 (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "£198.21",
+   "now": "latest ONS month in the index module",
+   "what": "£100 from 2000 at the September 2026 index (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "next are due on 18 November",
+   "now": "next ONS release date",
+   "what": "ONS release date already passed (money pages rewrite, 4 December 2026)"
+  },
+  {
+   "was": "came out on 21 October",
+   "now": "latest ONS release date",
+   "what": "previous ONS release date (money pages rewrite, 4 December 2026)",
+   "ctx": "CPI|inflation|ONS"
+  },
+  {
+   "was": "between 2.6% and 3.5%",
+   "now": "latest ONS range",
+   "what": "2026 CPI range before the October figure (money pages rewrite, 4 December 2026)",
+   "ctx": "CPI|inflation"
   }
  ]
 }

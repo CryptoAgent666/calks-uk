@@ -462,12 +462,13 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'personal-loan-calculator',
     title: 'Personal Loan Calculator',
-    description: 'See exact monthly repayment, total interest and APR cost on any UK personal loan. Compare 1-7 year terms. Updated for 2026 lending rates.',
+    description: 'Monthly repayment, total payable and total interest on a UK personal loan from its APR, compared over 1 to 7 years, plus what it costs to settle early under the Consumer Credit Act.',
     category: 'loans',
     icon: 'CreditCard',
-    keywords: ['personal loan', 'loan calculator', 'loan repayment'],
-    metaTitle: 'Personal Loan Calculator UK 2026',
+    keywords: ['personal loan', 'loan calculator', 'loan repayment', 'personal loan repayments', '10000 loan monthly payment', 'representative APR', 'pay off loan early', 'early settlement'],
+    metaTitle: 'Personal Loan Calculator UK: Repayments and Total Cost',
     priority: 2,
+    related: ['apr-calculator', 'debt-consolidation-calculator', 'credit-card-repayment-calculator', 'overdraft-cost-calculator', 'car-finance-calculator'],
   },
   {
     slug: 'credit-card-repayment-calculator',
@@ -860,12 +861,13 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'inflation-calculator',
     title: 'Inflation Calculator',
-    description: 'See what money was worth in any year since 1988 using ONS CPI or RPI, or project its future value at a rate you choose.',
+    description: 'What money from past years is worth today on ONS CPI, CPIH and RPI data from 1987 to October 2026, the UK inflation rate by year, and a projection at a rate you choose.',
     category: 'tools',
     icon: 'Wrench',
-    keywords: ['inflation', 'purchasing power', 'CPI', 'cost of living', 'money worth'],
-    metaTitle: 'UK Inflation Calculator 2026 — CPI/RPI',
+    keywords: ['inflation', 'purchasing power', 'CPI', 'CPIH', 'RPI', 'money worth', 'value of money', 'UK inflation rate by year', '£100 in 2000 worth today', 'inflation adjusted'],
+    metaTitle: 'UK Inflation Calculator: Value of Money Since 1987',
     priority: 2,
+    related: ['pay-rise-calculator', 'real-return-calculator', 'compound-interest-calculator', 'state-pension-calculator', 'pension-calculator', 'cost-of-living-calculator'],
   },
   {
     slug: 'wedding-budget-calculator',
@@ -1798,7 +1800,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'birthday-calculator', noindex: true, title: 'Birthday Calculator', description: 'Find your day of birth, star sign, Chinese zodiac, days alive and upcoming milestone birthdays.', category: 'tools', icon: 'Wrench', keywords: ['birthday', 'star sign', 'zodiac', 'born on', 'days alive'], priority: 2 , metaTitle: 'Birthday Calculator — Next Birthday Countdown' },
   // INSURANCE
   { slug: 'employers-liability-calculator', title: "Employers' Liability Insurance Calculator", description: "Estimate employers' liability insurance premiums by industry and annual wages. A legal requirement for employers in Great Britain, with an equivalent law in Northern Ireland.", category: 'insurance', icon: 'ShieldCheck', keywords: ['employers liability', 'EL insurance', 'business insurance', 'employee insurance'], priority: 2 , metaTitle: 'Employers\' Liability Insurance Calculator UK 2026' },
-  { slug: 'car-insurance-estimate-calculator', title: 'Car Insurance Estimate Calculator', description: 'How much will my car insurance be? A free UK estimate by age, no-claims years, insurance group 1-50, cover and mileage, with no personal details needed.', category: 'insurance', icon: 'ShieldCheck', keywords: ['car insurance', 'motor insurance', 'NCB', 'insurance group', 'insurance quote'], priority: 1 , metaTitle: 'Car Insurance Calculator UK: How Much Will Mine Cost?' },
+  { slug: 'car-insurance-estimate-calculator', title: 'Car Insurance Estimate Calculator', description: 'How much will my car insurance be? A free UK estimate by age, area, no-claims years, insurance group 1-50, cover and mileage, with no personal details needed.', category: 'insurance', icon: 'ShieldCheck', keywords: ['car insurance', 'motor insurance', 'NCB', 'insurance group', 'insurance quote', 'average car insurance', 'young driver insurance'], priority: 1 , metaTitle: 'Car Insurance Calculator UK: How Much Will Mine Cost?', related: ['driving-test-cost-calculator', 'car-tax-calculator', 'car-finance-calculator', 'fuel-cost-calculator'] },
   { slug: 'home-insurance-calculator', title: 'Home Insurance Estimate Calculator', description: 'Estimate UK home insurance premiums for buildings, contents or combined cover by property type, rebuild cost and contents value, based on ABI averages.', category: 'insurance', icon: 'ShieldCheck', keywords: ['home insurance', 'buildings insurance', 'contents insurance', 'house insurance'], priority: 2 , metaTitle: 'Home Insurance Calculator UK 2026' },
   { slug: 'critical-illness-calculator', title: 'Critical Illness Cover Calculator', description: 'Estimate critical illness insurance premiums by age, cover amount, term and smoker status.', category: 'insurance', icon: 'ShieldCheck', keywords: ['critical illness', 'CI cover', 'serious illness', 'cancer cover'], priority: 2 , metaTitle: 'Critical Illness Cover Calculator UK 2026' },
   // AUTO
