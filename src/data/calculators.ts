@@ -1857,7 +1857,18 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'student-allowance-calculator', title: 'Bursary & Scholarship Impact Calculator', description: 'Calculate total student support from maintenance loan plus NHS, teacher training, DSA and other bursaries.', category: 'education', icon: 'GraduationCap', keywords: ['bursary', 'scholarship', 'student allowance', 'NHS bursary', 'DSA'], priority: 2 , metaTitle: 'Student Allowance Calculator UK 2026' },
   // PAY
   { slug: 'night-shift-calculator', title: 'Night Shift Allowance Calculator', description: 'Calculate your night shift premium at any percentage rate and contract hours. See annual extra earnings from night work.', category: 'pay', icon: 'Banknote', keywords: ['night shift', 'night premium', 'unsocial hours', 'shift pay'], priority: 2 , metaTitle: 'Night Shift Allowance Calculator UK 2026' },
-  { slug: 'benefits-in-kind-calculator', title: 'Benefits in Kind (P11D) Calculator', description: 'Calculate tax on company benefits — car, medical insurance, gym, phone and more. See monthly tax impact.', category: 'pay', icon: 'Banknote', keywords: ['benefits in kind', 'P11D', 'BiK tax', 'company benefits', 'perks tax'], priority: 2 , metaTitle: 'Benefits in Kind Tax Calculator 2026/27' },
+  {
+    slug: 'benefits-in-kind-calculator',
+    title: 'Benefits in Kind (P11D) Calculator',
+    description: 'Tax on company benefits for 2026/27 at your own marginal rate, including the £100k taper and Scotland: car, van, fuel, medical cover, loans at 3.75%, accommodation.',
+    category: 'pay',
+    icon: 'Banknote',
+    keywords: ['benefits in kind', 'benefit in kind tax calculator', 'P11D', 'BiK tax', 'company benefits', 'perks tax', 'beneficial loan', 'van benefit', 'private medical insurance tax', 'Class 1A'],
+    priority: 2,
+    metaTitle: 'Benefits in Kind Tax Calculator 2026/27: Car, Van, Loans',
+    related: ['company-car-tax-calculator', 'sixty-percent-tax-trap-calculator', 'ev-salary-sacrifice-calculator', 'employer-ni-calculator', 'take-home-pay-calculator'],
+    financialYear: '2026-27',
+  },
   // INVESTMENT
   { slug: 'regular-savings-calculator', title: 'Regular Savings Calculator', description: 'Calculate returns on a regular saver account with monthly deposits, and see the interest as a share of what you pay in vs the headline AER.', category: 'investment', icon: 'TrendingUp', keywords: ['regular saver', 'monthly savings', 'savings account', 'AER'], priority: 2 , metaTitle: 'Regular Savings Calculator UK 2026' },
   // PAY

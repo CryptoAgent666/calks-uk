@@ -7794,6 +7794,27 @@
    "was": "Bonus payments are taxed as one-off lump sums",
    "now": "taxed through PAYE at marginal rates",
    "what": "bonus tax: no lump-sum basis, a bonus is pay for the period it is paid in (employment rewrite, 4 December 2026)"
+  },
+  {
+   "was": "currently 2.25%",
+   "now": "the official rate for the year, from benefits-in-kind.ts",
+   "ctx": "official rate",
+   "what": "beneficial loans / accommodation: HMRC official rate of interest is 3.75% from 6 April 2025 and for 2026/27, not 2.25% (benefits in kind rewrite, 4 December 2026)"
+  },
+  {
+   "was": "per year of service up to £1,000",
+   "now": "fifty pounds for each year of service, no overall cap",
+   "what": "long service awards: £50 per year of service after 20 years with no overall cap; £1,000 is only the 20-year figure (ITEPA s.323; benefits in kind rewrite, 4 December 2026)"
+  },
+  {
+   "was": "£11,700 x 20%",
+   "now": "marginal tax on salary plus benefits",
+   "what": "benefits in kind: tax is income tax on salary plus benefits less tax on salary, not a flat band rate (benefits in kind rewrite, 4 December 2026)"
+  },
+  {
+   "was": "salary > 50_270 ? 0.40",
+   "now": "income tax on salary plus benefits less income tax on salary",
+   "what": "benefits in kind calculator: flat band rate picked from salary; use incomeTax(salary + benefits) - incomeTax(salary) (benefits in kind rewrite, 4 December 2026)"
   }
  ]
 }
