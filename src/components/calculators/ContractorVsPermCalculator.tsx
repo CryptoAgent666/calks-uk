@@ -115,7 +115,7 @@ export default function ContractorVsPermCalculator() {
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>The perm package is salary plus the minimum employer pension of 3% of qualifying earnings ({formatCurrency(result.permPension)}). Paid holiday and sick pay are already part of the salary, so they show up in the per-day figure rather than being added on top. Contract figures assume outside IR35 through a limited company paying a £12,570 salary and dividends; inside IR35 the take-home is lower.</p>
+            <p>The perm package is salary plus the minimum employer pension of 3% of qualifying earnings ({formatCurrency(result.permPension)}). Paid holiday and sick pay are already part of the salary, so they show up in the per-day figure rather than being added on top. Contract figures assume outside IR35 through a limited company paying a £12,570 salary and dividends; inside IR35 the take-home is lower. The perm take-home uses the rates for England, Wales and Northern Ireland: a Scottish taxpayer on £55,000 takes home £40,807.35, which is £1,650.05 less, and the break-even day rate outside IR35 falls from £270 to £260.</p>
           </div>
         </div>
       )}

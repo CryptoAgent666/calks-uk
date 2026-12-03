@@ -745,15 +745,21 @@
       ],
       "used_by": [
         "src/data/faqs.ts",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/PayrollCalculator.tsx",
+        "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
+        "src/components/calculators/WorkplacePensionCalculator.tsx"
       ],
-      "source_url": "https://questions-statements.parliament.uk/written-statements/detail/2025-12-18/hcws1206",
+      "source_url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-2027-to-2028",
       "status": "current",
       "change_frequency": "",
       "note": "Auto-enrolment eligibility earnings trigger GBP10,000/year (payroll-calculator)",
       "official_value": "10000",
       "confidence": "high",
-      "freshness_note": "DWP written statement HCWS1206 (18 Dec 2025): all AE thresholds for 2026/27 maintained at 2025/26 levels; earnings trigger remains GBP 10,000."
+      "freshness_note": "DWP written statement HCWS1206 (18 Dec 2025): all AE thresholds for 2026/27 maintained at 2025/26 levels; earnings trigger remains GBP 10,000.",
+      "changes_next_fy": "Unchanged for 2027/28 (£10,000 / £6,240 / £50,270): DWP review published 3 Nov 2026.",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
     },
     {
       "key": "auto_enrolment_employee_min_contribution",
@@ -905,15 +911,16 @@
         "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
         "src/components/calculators/WorkplacePensionCalculator.tsx"
       ],
-      "source_url": "https://questions-statements.parliament.uk/written-statements/detail/2025-12-18/hcws1206",
+      "source_url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-2027-to-2028",
       "status": "current",
       "change_frequency": "",
       "note": "EmployerPensionCalculator: const QUALIFYING_LOWER = 6_240 (lower limit of qualifying earnings band); prose '(£6,240 – £50,270)'",
       "official_value": "6240",
       "confidence": "high",
       "freshness_note": "DWP HCWS1206: qualifying earnings lower limit held at GBP 6,240 for 2026/27 (aligned to NI LEL).",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8"
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
+      "changes_next_fy": "Unchanged for 2027/28 (£10,000 / £6,240 / £50,270): DWP review published 3 Nov 2026."
     },
     {
       "key": "auto_enrolment_qualifying_earnings_upper",
@@ -934,15 +941,16 @@
         "src/components/calculators/EmployeeCostBreakdownCalculator.tsx",
         "src/components/calculators/WorkplacePensionCalculator.tsx"
       ],
-      "source_url": "https://questions-statements.parliament.uk/written-statements/detail/2025-12-18/hcws1206",
+      "source_url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-2027-to-2028",
       "status": "current",
       "change_frequency": "",
       "note": "EmployerPensionCalculator: const QUALIFYING_UPPER = 50_270 (upper limit of qualifying earnings band); prose '(£6,240 – £50,270)'",
       "official_value": "50270",
       "confidence": "high",
       "freshness_note": "DWP HCWS1206: qualifying earnings upper limit held at GBP 50,270 for 2026/27 (aligned to UEL/higher-rate threshold, which is frozen).",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8"
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
+      "changes_next_fy": "Unchanged for 2027/28 (£10,000 / £6,240 / £50,270): DWP review published 3 Nov 2026."
     },
     {
       "key": "auto_enrolment_total_min_contribution",
@@ -8042,12 +8050,12 @@
       "source_url": "https://www.fca.org.uk/publications/policy-statements/ps19-16-high-credit-review-overdrafts",
       "status": "current",
       "change_frequency": "",
-      "note": "FCA single representative APR rule for overdrafts from April 2020 (overdraft-cost, personal-loan)",
+      "note": "Since April 2020 (PS19/16) overdrafts carry a single simple annual interest rate with no fixed fees, advertised with an APR. Pages said \"single APR\" until round 26.",
       "official_value": "April 2020",
       "confidence": "high",
       "freshness_note": "FCA PS19/16 overdraft pricing rules (single simple annual interest rate, APR advertising) came into force 6 April 2020.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
     },
     {
       "key": "fca_overdraft_single_rate_reform_year",
@@ -16349,12 +16357,12 @@
       "used_by": [
         "src/components/calculators/GroundRentCalculator.tsx"
       ],
-      "source_url": "",
-      "status": "current",
+      "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/31",
+      "status": "historical",
       "change_frequency": "",
-      "note": "Housing Act 1988: ground rent above £250 a year (£1,000 in Greater London) can make a lease an assured tenancy. GroundRentCalculator applies £1,000 with a London toggle from 2026-09-28.",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8"
+      "note": "Housing Act 1988: ground rent above £250 a year (£1,000 in Greater London) could make a long lease an assured tenancy. Ended 27 Dec 2025 for fixed terms over 21 years (Renters' Rights Act 2025 s31, HA 1988 Sch 1 para 3D). GroundRentCalculator shows it as history since round 26.",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
     },
     {
       "key": "p11d_filing_deadline",
@@ -30214,9 +30222,9 @@
       "source_url": "https://www.gov.uk/tax-relief-for-employees/working-at-home",
       "status": "current",
       "change_frequency": "",
-      "note": "Employee deduction for homeworking costs abolished from 6 Apr 2026 (FA 2026 s.21 inserting s.360B ITEPA); £6/wk still applies to look-back claims for 2022/23–2025/26 (2022/23 closes 5 Apr 2027) and to the employer s.316A payment, which continues. Verified gov.uk/tax-relief-for-employees/working-at-home 2026-10-19",
-      "verified_date": "2026-10-19",
-      "verify_method": "phase4 apply (tier2 2026-09-13 verdicts)",
+      "note": "Employee deduction for homeworking costs abolished from 6 Apr 2026 (FA 2026 s.21 inserting s.360B ITEPA); £6/wk still applies to look-back claims for 2022/23–2025/26 (2022/23 closes 5 Apr 2027) and to the employer s.316A payment, which continues. Verified gov.uk/tax-relief-for-employees/working-at-home 2026-10-19 Employers can still pay £6 a week tax-free (ITEPA s316A); contractor-day-rate FAQ says so since round 26.",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
       "official_value": "6",
       "freshness_note": "Applied 2026-09-13: £6/week now applies only to backdated employee claims (2022/23-2025/26) and the employer s316A payment; employee relief is £0 from 6 Apr 2026 (s360B ITEPA).",
       "fixed": true,
@@ -32036,8 +32044,8 @@
       "change_frequency": "",
       "note": "Minimum / moderate / comfortable annual spending, after tax, excluding housing. 2026 update published 3 June 2026 (replaced 2024 figures £14,400/£31,300/£43,100 single, £22,400/£43,100/£59,000 couple). Used on pension-pot and wealth-growth.",
       "official_value": "single 13900/32700/45400; couple 22500/45400/62700",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Next update expected mid-2027 - check retirementlivingstandards.org.uk"
@@ -34313,8 +34321,8 @@
       "change_frequency": "",
       "note": "Fee abolished 6 Apr 2024; debt limit £30k→£50k and vehicle £2k→£4k from 28 Jun 2024. Page said \"debts under £30k ... fee £90\" until 2026-09-28.",
       "official_value": "£50,000 debt; £75 surplus; £2,000 assets; £4,000 vehicle; free",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
       "confidence": "high"
     },
     {
@@ -34332,10 +34340,10 @@
       "source_url": "https://www.gov.uk/government/publications/debt-respite-scheme-breathing-space-guidance",
       "status": "current",
       "change_frequency": "",
-      "note": "Standard breathing space 60 days; mental health crisis breathing space lasts for the crisis treatment plus 30 days.",
+      "note": "Standard breathing space 60 days; mental health crisis breathing space lasts for the crisis treatment plus 30 days. England and Wales only.",
       "official_value": "60",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
       "confidence": "high"
     },
     {
@@ -34351,13 +34359,13 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/publications/simplifying-and-improving-construction-industry-scheme-administration/simplification-and-administrative-improvements-to-the-construction-industry-scheme",
+      "source_url": "https://www.gov.uk/government/publications/construction-industry-scheme-tackling-fraud/tackling-construction-industry-scheme-fraud",
       "status": "current",
       "change_frequency": "",
-      "note": "From 6 Apr 2026: nil returns required unless inactivity notified; immediate GPS removal for fraud with 5-year reapplication bar and 30% penalty; payments to public bodies acting as subcontractors out of scope. Travel and subsistence ARE subject to CIS deduction (CIS 340 2.17).",
+      "note": "From 6 Apr 2026: nil returns required unless inactivity notified; immediate GPS removal for fraud with a 5-year reapplication bar (ordinary cancellation: 1 year, CISR85210) and a penalty that can fall on officers; payments to certain public bodies (reg 24ZA, SI 2026/289) exempt.",
       "official_value": "nil returns required; GPS removal for fraud, 5-year bar, 30% penalty",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
       "confidence": "high"
     },
     {
@@ -34418,13 +34426,13 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/consultations/leasehold-enfranchisement-valuation-rates/leasehold-enfranchisement-valuation-rates",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/1128/made",
       "status": "current",
       "change_frequency": "",
-      "note": "In force: removal of the 2-year ownership rule (31 Jan 2025), right-to-manage changes (3 Mar 2025). Not in force: new valuation method (no marriage value, prescribed rates, 0.1% ground-rent cap) and 990-year extensions; rates consultation closes 21 Oct 2026; JR (ARC Time) lost by freeholders, under appeal. £250 ground-rent cap is a Jan 2026 proposal for a future Commonhold and Leasehold Reform Bill.",
+      "note": "In force: 2-year ownership rule removed (31 Jan 2025), RTM changes (3 Mar 2025), building-safety protections (24 Jul and 31 Oct 2024); SI 2026/1128 (made 25 Oct 2026): service-charge information and litigation-cost limits 1 Apr 2027, demand form/annual report/insurance commission 1 Nov 2027 (social landlords 1 Nov 2028). Not in force: new valuation method (no marriage value, prescribed rates): needs the Commonhold and Leasehold Reform Bill (introduced 19 Nov 2026); rates consultation closed 21 Oct 2026 with no response; A1P1 challenge dismissed [2025] EWHC 2751 (Admin), Court of Appeal permission granted.",
       "official_value": "valuation reform not in force",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
       "confidence": "high",
       "changes_next_fy": "Watch the Commonhold and Leasehold Reform Bill and the rates consultation response"
     },
@@ -34464,13 +34472,13 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.legislation.gov.uk/uksi/2026/485/made",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/642/made",
       "status": "current",
       "change_frequency": "",
-      "note": "First-tier Tribunal (Property Chamber) leasehold application £114, hearing £227 (pages said £100).",
+      "note": "Service-charge (LTA 1985 s27A) applications £114 + £227 hearing, unchanged under SI 2026/642 (13 Jul 2026); other leasehold cases £200/£300.",
       "official_value": "£114 application + £227 hearing",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r8",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
       "confidence": "high"
     },
     {
@@ -34570,7 +34578,7 @@
       "key": "property_income_tax_rates_2027",
       "value": "24% / 44% / 49%",
       "unit": "percent",
-      "law": "Budget 2025 (from 6 April 2027)",
+      "law": "Finance Act 2026 s7 sets 22/42/47 for 2027-28; Budget 2026 plans 24/44/49 (Finance Bill 2026-27, not yet law)",
       "theme": "property",
       "surfaces": [
         "computed",
@@ -34585,10 +34593,10 @@
       "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
       "status": "current",
       "change_frequency": "",
-      "note": "Budget 2026 replaced 22/42/47 (FA 2026 s.7). England, Wales, NI. Finance cost credit follows the property basic rate, so 24% (FA 2026 Sch 1 para 40). Planned: Finance Bill 2026-27 still before Parliament at 1 December 2026 (bills.parliament.uk/bills/4316).",
+      "note": "FA 2026 (Royal Assent 18 Mar 2026) s6-7 property rates 22/42/47 for 2027-28 in England, Wales and NI (HMRC technical note 26 Nov 2025); s8/Sch 2 lets the Scottish Parliament and Senedd set their own from an appointed year. Budget 2026 plans 24/44/49 instead; finance cost credit follows the property basic rate (FA 2026 Sch 1 para 40), so 24% if enacted. Pages describe 24/44/49 as planned.",
       "official_value": "24% / 44% / 49%",
-      "verified_date": "2026-12-01",
-      "verify_method": "reader report 2026-12-01, checked at source",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
       "confidence": "high",
       "changes_next_fy": "Apply 6 April 2027: LandlordTaxCalculator and BuyToLetYieldCalculator have no year switch yet and stay on 2026/27 until then."
     },
@@ -36186,7 +36194,7 @@
     {
       "key": "ni_class1_primary_threshold_monthly",
       "status": "current",
-      "verified_date": "2026-10-19",
+      "verified_date": "2026-12-03",
       "confidence": "high",
       "value": 1048,
       "unit": "GBP/month",
@@ -36197,9 +36205,11 @@
         "component"
       ],
       "used_by": [
-        "src/components/calculators/SettlementAgreementCalculator.tsx"
+        "src/components/calculators/SettlementAgreementCalculator.tsx",
+        "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
+      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
     },
     {
       "key": "ni_class1_upper_earnings_limit_monthly",
@@ -37879,10 +37889,10 @@
       "change_frequency": "",
       "note": "Rate = base rate on the 30 June or 31 December before interest starts, plus 8%. It is fixed for that debt.",
       "official_value": "3.75 (31 Dec 2025, 30 Jun 2026); 4.25 (30 Jun 2025); 4.75 (31 Dec 2024); 5.25 (30 Jun 2024)",
-      "verified_date": "2026-11-01",
-      "verify_method": "calkcheck 2026-11-01 r15",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
       "confidence": "high",
-      "changes_next_fy": "After 31 Dec 2026 add a REFERENCE_PERIODS row with that day's Bank Rate; next MPC decision 5 Nov 2026."
+      "changes_next_fy": "Bank Rate on 31 Dec 2026 sets the rate for 1 Jan-30 Jun 2027 (12% if Bank Rate stays 4.00% after the 17 Dec MPC). Add the row after 17 Dec."
     },
     {
       "key": "rd_claim_notification_removed_from",
@@ -42936,6 +42946,441 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-03",
       "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+    },
+    {
+      "key": "paye_free_pay_1257l_monthly",
+      "value": "1048.25",
+      "unit": "GBP/month",
+      "law": "PAYE tax tables (code x 10 + 9, divided by 12)",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+      "status": "current",
+      "change_frequency": "",
+      "note": "1257L: (1257 x 10 + 9) / 12 = £1,048.25 tax-free pay a month; payroll worked example uses it (tax £455.20, NI £182.16 on £3,325, net £2,687.64). The widget annualises (÷12).",
+      "official_value": "1048.25",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "rti_late_filing_penalty_monthly",
+      "value": "£100 / £200 / £300 / £400 a month by employee count (1-9 / 10-49 / 50-249 / 250+); first failure in a tax year free",
+      "unit": "penalty",
+      "law": "FA 2009 Sch 55; gov.uk",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/what-happens-if-you-dont-report-payroll-information-on-time",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Per month, not per occurrence (payroll FAQ said \"£100 to £400 per occurrence\" until round 26).",
+      "official_value": "£100 / £200 / £300 / £400 a month by employee count (1-9 / 10-49 / 50-249 / 250+); first failure in a tax year free",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "payslip_legal_minimum",
+      "value": "earnings before and after deductions; variable deductions; fixed deductions or a statement; hours where pay varies",
+      "unit": "rule",
+      "law": "Employment Rights Act 1996 s8",
+      "theme": "pay",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/payslips",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Tax code and year-to-date totals are usual but not legally required.",
+      "official_value": "earnings before and after deductions; variable deductions; fixed deductions or a statement; hours where pay varies",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "late_payment_act_extent",
+      "value": "UK-wide",
+      "unit": "scope",
+      "law": "Late Payment of Commercial Debts (Interest) Act 1998 s17(5)",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1998/20/section/17",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The Act covers the UK; Money Claim Online and the judgment-interest rules (Judgments Act 1838, County Courts (Interest on Judgment Debts) Order 1991) are England and Wales only.",
+      "official_value": "UK-wide",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "commercial_payments_bill_status",
+      "value": "Bill, not law (Commons 2nd reading not held)",
+      "unit": "status",
+      "law": "Commercial Payments Bill [HL] (bill 4128)",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://bills-api.parliament.uk/api/v1/Bills/4128/Stages",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Lords 3R 20 Oct 2026; Commons 1R 21 Oct 2026. 60-day cap and mandatory 8% interest proposed.",
+      "official_value": "Bill, not law (Commons 2nd reading not held)",
+      "confidence": "high",
+      "changes_next_fy": "Watch Commons stages.",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "bankruptcy_application_fee_ew",
+      "value": "680",
+      "unit": "GBP",
+      "law": "Insolvency Proceedings (Fees) Order; gov.uk",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/bankruptcy",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England and Wales; Scotland (sequestration) and NI differ.",
+      "official_value": "680",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "iva_territorial_scope",
+      "value": "England, Wales and Northern Ireland (Scotland: Protected Trust Deed)",
+      "unit": "scope",
+      "law": "Insolvency Act 1986 Part VIII; Insolvency (NI) Order 1989",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/options-for-paying-off-your-debts/individual-voluntary-arrangements",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Set up by an insolvency practitioner whose fees come out of the payments; debt charities advise free and set up DMPs, not IVAs.",
+      "official_value": "England, Wales and Northern Ireland (Scotland: Protected Trust Deed)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "personal_loan_typical_apr_range",
+      "value": "about 6-15%",
+      "unit": "% APR (indicative market)",
+      "law": "market",
+      "theme": "loans",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.retailgazette.co.uk/blog/2026/09/sainsburys-money-launches-nectar-linked-loans-in-natwest-partnership/",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Indicative; e.g. 6.3% representative APR on a mainstream loan, Sep 2026.",
+      "official_value": "about 6-15%",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "savings_income_tax_rates_2027_enacted",
+      "value": "22% / 42% / 47%",
+      "unit": "rates",
+      "law": "Finance Act 2026 s5",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/11/section/5",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Enacted savings rates for 2027-28 (UK-wide). Budget 2026 plans 24/44/49 instead (Finance Bill 2026-27, not yet law).",
+      "official_value": "22% / 42% / 47%",
+      "confidence": "high",
+      "changes_next_fy": "Applies 6 Apr 2027 unless the Finance Bill raises them.",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "low_earners_pension_payment",
+      "value": "from 2024/25",
+      "unit": "scheme start",
+      "law": "FA 2023 (net pay arrangements top-up)",
+      "theme": "pension",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/WorkplacePensionCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/low-earners-pension-payment-tax-relief-for-net-pay-arrangements",
+      "status": "current",
+      "change_frequency": "",
+      "note": "HMRC pays the 20% top-up to net-pay members with income below the Personal Allowance; HMRC contacts eligible people.",
+      "official_value": "from 2024/25",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "professional_career_development_loans_status",
+      "value": "closed to new applicants",
+      "unit": "status",
+      "law": "DfE",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/career-development-loans",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Postgraduate pages suggested a career development loan until round 26.",
+      "official_value": "closed to new applicants",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "lisa_replacement_planned",
+      "value": "First Time Buyer ISA from April 2029 (planned)",
+      "unit": "scheme",
+      "law": "Budget 2026 (announced)",
+      "theme": "investment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.moneysavingexpert.com/news/2026/10/budget-lifetime-isa/",
+      "status": "uncertain",
+      "change_frequency": "",
+      "note": "Secondary source; gov.uk document not checked. Existing LISAs carry on.",
+      "official_value": "First Time Buyer ISA from April 2029 (planned)",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "hmlr_registration_fee_scope",
+      "value": "England and Wales only",
+      "unit": "scope",
+      "law": "Land Registration Fee Order",
+      "theme": "property",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/MovingCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/hm-land-registry-registration-services-fees",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Scotland (Registers of Scotland) and NI (LPS) have their own fees.",
+      "official_value": "England and Wales only",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "long_lease_assured_tenancy_exclusion",
+      "value": "27 December 2025",
+      "unit": "date",
+      "law": "Renters' Rights Act 2025 s31 (HA 1988 Sch 1 para 3D)",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/GroundRentCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2025/26/section/31",
+      "status": "current",
+      "change_frequency": "",
+      "note": "A fixed-term tenancy of more than 21 years cannot be an assured tenancy (E+W).",
+      "official_value": "27 December 2025",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "ground_rent_cap_proposed",
+      "value": "£250 a year; zero after 40 years",
+      "unit": "cap (proposed)",
+      "law": "Commonhold and Leasehold Reform Bill (introduced 19 Nov 2026)",
+      "theme": "property",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/GroundRentCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/news/historic-move-to-dismantle-leasehold-and-transform-homeownership",
+      "status": "uncertain",
+      "change_frequency": "",
+      "note": "Cap in force six months after Royal Assent, expected 2028. Not law.",
+      "official_value": "£250 a year; zero after 40 years",
+      "confidence": "high",
+      "changes_next_fy": "Watch the Bill.",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "lfra2024_service_charge_commencement",
+      "value": "1 Apr 2027 / 1 Nov 2027 / 1 Nov 2028 (social landlords)",
+      "unit": "dates",
+      "law": "SI 2026/1128",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/1128/made",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England only; detailed regulations still in draft.",
+      "official_value": "1 Apr 2027 / 1 Nov 2027 / 1 Nov 2028 (social landlords)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "first_homes_nppf_status",
+      "value": "no First Homes policy in the NPPF from 17 Aug 2026",
+      "unit": "policy",
+      "law": "NPPF 2026 Annex A para 10",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FirstHomesSchemeCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/national-planning-policy-framework-annex-a-implementation",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The Affordable Homes Update (24 May 2021) that created First Homes is listed as incorporated or superseded; new First Homes come from existing planning agreements or local policy; resales continue.",
+      "official_value": "no First Homes policy in the NPPF from 17 Aug 2026",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "your_first_home_scheme",
+      "value": "applications Feb 2027; first sales Apr 2027; deposit 2.5%; equity loan 20% (0% years 1-5, 1.5% year 6, 3% from year 7); income £110k / £140k London",
+      "unit": "scheme",
+      "law": "MHCLG Your First Home (gov.uk, updated 3 Nov 2026)",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FirstHomesSchemeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/your-first-home/your-first-home",
+      "status": "current",
+      "change_frequency": "",
+      "note": "New-build homes in England within local price caps.",
+      "official_value": "applications Feb 2027; first sales Apr 2027; deposit 2.5%; equity loan 20% (0% years 1-5, 1.5% year 6, 3% from year 7); income £110k / £140k London",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "first_homes_default_mortgage_rate",
+      "value": "6.0",
+      "unit": "% (indicative)",
+      "law": "market",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FirstHomesSchemeCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://moneyfactsgroup.co.uk/",
+      "status": "current",
+      "change_frequency": "market",
+      "note": "Indicative 90% LTV rate; Moneyfacts Nov 2026 average 2-year fix 5.97%. Default example £1,133.15/month.",
+      "official_value": "6.0",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-03",
+      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
     }
   ],
   "status_summary": {

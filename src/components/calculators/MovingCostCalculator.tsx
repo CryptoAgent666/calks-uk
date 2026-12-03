@@ -30,7 +30,7 @@ const ADDITIONAL_SURCHARGE = 0.05 // additional property, 5% since 31 October 20
 const NON_RESIDENT_SURCHARGE = 0.02 // non-UK resident, since 1 April 2021
 const SURCHARGE_MIN_PRICE = 40_000 // neither surcharge applies below £40,000
 
-// HM Land Registry Scale 1 fees for a transfer of the whole title, applying through the portal
+// HM Land Registry (England and Wales) Scale 1 fees for a transfer of the whole title, applying through the portal
 const LAND_REGISTRY_FEES = [
   { upTo: 80_000, fee: 20 },
   { upTo: 100_000, fee: 40 },
@@ -158,7 +158,7 @@ export default function MovingCostCalculator() {
               <tr className="font-semibold"><td className="py-2.5">Total</td><td className="text-right tabular-nums text-destructive pr-2">{formatCurrency(result.total)}</td></tr>
             </tbody>
           </table>
-          <p className="text-xs text-muted-foreground">Stamp Duty uses the England and Northern Ireland rates; Scotland (LBTT) and Wales (LTT) differ. The surcharges do not apply below £40,000. The Land Registry fee is the HM Land Registry portal fee for buying a whole registered title. Redirection is the Royal Mail price for one person from April 2026.{selling && !ftb && ' Selling adds the agent\'s fee only: enter your sale-side solicitor and any EPC under Other costs.'}</p>
+          <p className="text-xs text-muted-foreground">Stamp Duty uses the England and Northern Ireland rates; Scotland (LBTT) and Wales (LTT) differ. The surcharges do not apply below £40,000. The Land Registry fee is the HM Land Registry portal fee for buying a whole registered title in England and Wales; Scotland and Northern Ireland have their own registration fees. Redirection is the Royal Mail price for one person from April 2026.{selling && !ftb && ' Selling adds the agent\'s fee only: enter your sale-side solicitor and any EPC under Other costs.'}</p>
         </div>
       )}
     </div>

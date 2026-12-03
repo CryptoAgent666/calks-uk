@@ -5,6 +5,15 @@ const LTD_SALARY = 12_570
 const NI_SECONDARY_THRESHOLD = 5_000
 const EMPLOYER_NI_RATE = 0.15
 const APPRENTICESHIP_LEVY_RATE = 0.005
+// Auto-enrolment qualifying earnings band 2026/27 and the minimum employer rate
+const QE_LOWER = 6_240
+const QE_UPPER = 50_270
+const EMPLOYER_MIN_PENSION = 0.03
+
+// Minimum employer pension an umbrella owes on the salary it pays (not deducted in the model)
+function umbrellaEmployerPension(salary: number) {
+  return Math.max(0, Math.min(salary, QE_UPPER) - QE_LOWER) * EMPLOYER_MIN_PENSION
+}
 
 function employeeNI(income: number) {
   if (income <= 12_570) return 0
@@ -149,9 +158,9 @@ export default function ContractorDayRateCalculator() {
             </tbody>
           </table>
           <p className="text-xs text-muted-foreground">
-            {ir35
-              ? 'Assumes an umbrella company taking its weekly margin for each week worked, employer NI and (if ticked) the Apprenticeship Levy from the assignment rate before paying your salary. Pension contributions and expenses are not included.'
-              : 'Assumes a limited company paying a £12,570 salary and the rest of its profit as dividends after Corporation Tax. Pension contributions are not included, and business costs only as entered above.'}
+            {ir35 && result.inside
+              ? `Assumes an umbrella company taking its weekly margin for each week worked, employer NI and (if ticked) the Apprenticeship Levy from the assignment rate before paying your salary. Pension contributions and expenses are not included: the umbrella must also auto-enrol you, and its minimum employer pension of 3% of qualifying earnings, ${formatCurrency(umbrellaEmployerPension(result.inside.salary))} a year on this salary, usually comes out of the assignment rate as well, and an employee contribution would reduce the take-home shown unless you opt out.`
+              :'Assumes a limited company paying a £12,570 salary and the rest of its profit as dividends after Corporation Tax. Pension contributions are not included, and business costs only as entered above.'}
           </p>
         </div>
       )}

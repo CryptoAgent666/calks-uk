@@ -71,7 +71,9 @@ function simulate(debts: Debt[], budget: number, strategy: Strategy) {
 
   const repaid = balances.every((b) => b <= 0)
   const totalBalance = debts.reduce((s, d) => s + d.balance, 0)
-  return { strategy, months, totalInterest, totalPaid: totalBalance + totalInterest, payoff, repaid }
+  // Not cleared within MAX_MONTHS: interest and total paid have no end point, so they are not shown
+  const growing = !repaid && balances.reduce((s, b) => s + Math.max(0, b), 0) > totalBalance
+  return { strategy, months, totalInterest, totalPaid: totalBalance + totalInterest, payoff, repaid, growing }
 }
 
 function calculate(debts: Debt[], budget: number) {
@@ -176,14 +178,17 @@ export default function DebtFreeCalculator() {
                 <table className="w-full text-sm mt-2">
                   <tbody>
                     <tr className="border-b border-border/50"><td className="py-2">Debt-free in</td><td className="text-right tabular-nums font-medium">{s.repaid ? `${s.months} months` : `Not within ${MAX_MONTHS} months`}</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2">Total interest</td><td className="text-right tabular-nums font-medium">{formatCurrency(s.totalInterest)}</td></tr>
-                    <tr><td className="py-2">Total paid</td><td className="text-right tabular-nums font-medium">{formatCurrency(s.totalPaid)}</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2">Total interest</td><td className="text-right tabular-nums font-medium">{s.repaid ? formatCurrency(s.totalInterest) : '—'}</td></tr>
+                    <tr><td className="py-2">Total paid</td><td className="text-right tabular-nums font-medium">{s.repaid ? formatCurrency(s.totalPaid) : '—'}</td></tr>
                   </tbody>
                 </table>
+                {!s.repaid && <p className="text-xs text-destructive mt-2">{s.growing ? 'This strategy does not clear the debts on this budget: the total owed keeps growing, because a debt whose payment does not cover its interest grows while the others are paid off first.' : `This strategy does not clear the debts within ${MAX_MONTHS / 12} years on this budget.`}</p>}
+                {s.payoff.length > 0 && <>
                 <p className="text-xs text-muted-foreground mt-2 mb-1">Payoff order</p>
                 <ol className="text-sm space-y-0.5 list-decimal list-inside">
                   {s.payoff.map((p, i) => <li key={i}>{p.name} <span className="text-muted-foreground">(month {p.month})</span></li>)}
                 </ol>
+                </>}
               </div>
             ))}
           </div>

@@ -7250,6 +7250,432 @@
    "now": "lender owns the car",
    "what": "HP ownership (calkcheck round 25, 3 December 2026)",
    "ctx": "Hire Purchase|HP"
+  },
+  {
+   "was": "Around 70% of UK employers pay monthly",
+   "now": "no unsourced split",
+   "what": "payroll frequency claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "monthly|weekly"
+  },
+  {
+   "was": "£100 to £400 per occurrence",
+   "now": "a month by employee count",
+   "what": "RTI late filing penalty (calkcheck round 26, 3 December 2026)",
+   "ctx": "RTI|penalt|late"
+  },
+  {
+   "was": "£1,047.50 primary threshold",
+   "now": "rounded monthly threshold",
+   "what": "payroll example PT (calkcheck round 26, 3 December 2026)",
+   "ctx": "3,325"
+  },
+  {
+   "was": "£42k or more of revenue",
+   "now": "no unsourced figure",
+   "what": "EA self-employed claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "self-employed|Employment Allowance"
+  },
+  {
+   "was": "reduces employer NI for eligible small businesses",
+   "now": "eligible employers",
+   "what": "Employment Allowance scope (calkcheck round 26, 3 December 2026)",
+   "ctx": "Employment Allowance"
+  },
+  {
+   "was": "Payslips must show gross pay, the tax code",
+   "now": "legal minimum",
+   "what": "payslip contents (calkcheck round 26, 3 December 2026)",
+   "ctx": "payslip|Payslip"
+  },
+  {
+   "was": "tax code matches your P60",
+   "now": "coding notice",
+   "what": "tax code check (calkcheck round 26, 3 December 2026)",
+   "ctx": "tax code"
+  },
+  {
+   "was": "NEST is the government-backed default",
+   "now": "set up by the government",
+   "what": "NEST wording (calkcheck round 26, 3 December 2026)",
+   "ctx": "NEST"
+  },
+  {
+   "was": "asks whether this is a genuine independent business",
+   "now": "bank account test",
+   "what": "CIS business test (calkcheck round 26, 3 December 2026)",
+   "ctx": "business test"
+  },
+  {
+   "was": "asks whether you are genuinely independent",
+   "now": "bank account test",
+   "what": "CIS business test (calkcheck round 26, 3 December 2026)",
+   "ctx": "business test"
+  },
+  {
+   "was": "or for serious non-compliance, cannot reapply",
+   "now": "fraud only",
+   "what": "CIS reapply bar (calkcheck round 26, 3 December 2026)",
+   "ctx": "5 years|five years"
+  },
+  {
+   "was": "local authorities and public bodies that do construction",
+   "now": "certain other public bodies",
+   "what": "CIS public body exemption (calkcheck round 26, 3 December 2026)",
+   "ctx": "2026"
+  },
+  {
+   "was": "provided there is evidence such as supplier invoices",
+   "now": "fair estimate",
+   "what": "CIS materials evidence (calkcheck round 26, 3 December 2026)",
+   "ctx": "materials"
+  },
+  {
+   "was": "Day rates fell 10 to 20%",
+   "now": "no unsourced fall",
+   "what": "contractor day rate fall (calkcheck round 26, 3 December 2026)",
+   "ctx": "rate"
+  },
+  {
+   "was": "fell 10 to 20% between 2022 and 2025",
+   "now": "no unsourced fall",
+   "what": "contractor day rate fall (calkcheck round 26, 3 December 2026)",
+   "ctx": "rate"
+  },
+  {
+   "was": "There is also a flat rate of £6 a week",
+   "now": "employer may pay",
+   "what": "WFH relief (calkcheck round 26, 3 December 2026)",
+   "ctx": "home"
+  },
+  {
+   "was": "£75k fully loaded comes to about £94k",
+   "now": "stated inputs",
+   "what": "employee cost comparison (calkcheck round 26, 3 December 2026)",
+   "ctx": "contractor|£450"
+  },
+  {
+   "was": "about £94k for a permanent hire",
+   "now": "stated inputs",
+   "what": "employee cost comparison (calkcheck round 26, 3 December 2026)",
+   "ctx": "contractor|£450"
+  },
+  {
+   "was": "costs 5-10 points each time",
+   "now": "footprint on your credit file",
+   "what": "hard search score claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "search"
+  },
+  {
+   "was": "can cut payoff timelines by 20-30%",
+   "now": "add the average to your budget",
+   "what": "snowflake claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "snowflake"
+  },
+  {
+   "was": "pull 20-30% off a payoff timeline",
+   "now": "add the average to your budget",
+   "what": "snowflake claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "snowflake"
+  },
+  {
+   "was": "Around 3M UK households have multiple debts",
+   "now": "no unsourced count",
+   "what": "debt households claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "debt"
+  },
+  {
+   "was": "Bank often competitive",
+   "now": "soft search eligibility check",
+   "what": "consolidation lender brands (calkcheck round 26, 3 December 2026)",
+   "ctx": "Sainsbury"
+  },
+  {
+   "was": "arrange an IVA or advise on bankruptcy",
+   "now": "insolvency practitioner sets up an IVA",
+   "what": "IVA cost claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "IVA"
+  },
+  {
+   "was": "including setting up Debt Management Plans, IVAs",
+   "now": "insolvency practitioner sets up an IVA",
+   "what": "IVA cost claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "IVA"
+  },
+  {
+   "was": "charge 15-30% of your",
+   "now": "fees out of your payments",
+   "what": "DMC fee claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "debt management|Debt Management"
+  },
+  {
+   "was": "personal loans typically win at 8-15% APR",
+   "now": "about six to fifteen percent",
+   "what": "personal loan range (calkcheck round 26, 3 December 2026)",
+   "ctx": "personal loan"
+  },
+  {
+   "was": "a personal loan at 8-15% APR",
+   "now": "about six to fifteen percent",
+   "what": "personal loan range (calkcheck round 26, 3 December 2026)",
+   "ctx": "personal loan"
+  },
+  {
+   "was": "With good credit you can expect 7-15% APR",
+   "now": "about six to fifteen percent",
+   "what": "personal loan range (calkcheck round 26, 3 December 2026)",
+   "ctx": "good credit"
+  },
+  {
+   "was": "required to charge a single APR",
+   "now": "single interest rate",
+   "what": "overdraft pricing rule (calkcheck round 26, 3 December 2026)",
+   "ctx": "overdraft"
+  },
+  {
+   "was": "have charged a single APR since April 2020",
+   "now": "single interest rate",
+   "what": "overdraft pricing rule (calkcheck round 26, 3 December 2026)",
+   "ctx": "overdraft"
+  },
+  {
+   "was": "where interest compounds daily",
+   "now": "worked out on the daily balance",
+   "what": "card interest wording (calkcheck round 26, 3 December 2026)",
+   "ctx": "credit card"
+  },
+  {
+   "was": "UK law requires APR or APRC on consumer credit advertising",
+   "now": "once an advert quotes a cost",
+   "what": "APR advertising rule (calkcheck round 26, 3 December 2026)",
+   "ctx": "APR"
+  },
+  {
+   "was": "will use 12% unless the rate changes again",
+   "now": "Bank Rate on the last day of December",
+   "what": "late payment January rate (calkcheck round 26, 3 December 2026)",
+   "ctx": "January"
+  },
+  {
+   "was": "Consolidation APR (%)",
+   "now": "interest rate before fees",
+   "what": "consolidation rate label (calkcheck round 26, 3 December 2026)",
+   "ctx": "APR"
+  },
+  {
+   "was": "commercial debt</a> management",
+   "now": "no late-payment link",
+   "what": "consolidation wrong link (calkcheck round 26, 3 December 2026)",
+   "ctx": "late-payment-interest-calculator"
+  },
+  {
+   "was": "£23,300 a year for a moderate",
+   "now": "Pensions UK June figures",
+   "what": "retirement living standards (calkcheck round 26, 3 December 2026)",
+   "ctx": "moderate|comfortable"
+  },
+  {
+   "was": "used by most workplace schemes",
+   "now": "used by many employers",
+   "what": "salary sacrifice prevalence (calkcheck round 26, 3 December 2026)",
+   "ctx": "sacrifice"
+  },
+  {
+   "was": "Pensions Policy Institute suggests",
+   "now": "no unsourced figure",
+   "what": "pension saving rule of thumb (calkcheck round 26, 3 December 2026)",
+   "ctx": "pension"
+  },
+  {
+   "was": "The Pensions Advisory Service",
+   "now": "MoneyHelper",
+   "what": "TPAS merged (calkcheck round 26, 3 December 2026)",
+   "ctx": "Source"
+  },
+  {
+   "was": "the FCA points to a sustainable",
+   "now": "rule of thumb",
+   "what": "withdrawal rate attribution (calkcheck round 26, 3 December 2026)",
+   "ctx": "withdraw"
+  },
+  {
+   "was": "See your projected pot at 65",
+   "now": "pot at retirement",
+   "what": "workplace pension description (calkcheck round 26, 3 December 2026)",
+   "ctx": "pension"
+  },
+  {
+   "was": "Tax Relief (basic, included)",
+   "now": "relief at your rate",
+   "what": "workplace pension relief label (calkcheck round 26, 3 December 2026)",
+   "ctx": "Relief"
+  },
+  {
+   "was": "a career development loan",
+   "now": "closed to new applicants",
+   "what": "PCDL closed (calkcheck round 26, 3 December 2026)",
+   "ctx": "loan|Master"
+  },
+  {
+   "was": "a net £207 a month",
+   "now": "off your take-home pay",
+   "what": "PG loan repayment wording (calkcheck round 26, 3 December 2026)",
+   "ctx": "Plan 5|ostgraduate"
+  },
+  {
+   "was": "Strike lists for free",
+   "now": "Purplebricks",
+   "what": "Strike estate agent (calkcheck round 26, 3 December 2026)",
+   "ctx": "agent|Purplebricks"
+  },
+  {
+   "was": "around £8,200 in all",
+   "now": "itemised total",
+   "what": "moving cost FAQ total (calkcheck round 26, 3 December 2026)",
+   "ctx": "move|tamp"
+  },
+  {
+   "was": "account for £2,000-£4,000",
+   "now": "three to five thousand",
+   "what": "estate agent fee range (calkcheck round 26, 3 December 2026)",
+   "ctx": "agent"
+  },
+  {
+   "was": "roughly £5,300-£10,400",
+   "now": "recomputed range",
+   "what": "moving cost range (calkcheck round 26, 3 December 2026)",
+   "ctx": "in all|total"
+  },
+  {
+   "was": "Budget 2026 plans that are not yet law",
+   "now": "Finance Act already sets",
+   "what": "property rates framing (calkcheck round 26, 3 December 2026)",
+   "ctx": "property income"
+  },
+  {
+   "was": "landlords outside Scotland would pay",
+   "now": "Finance Act already sets",
+   "what": "property rates framing (calkcheck round 26, 3 December 2026)",
+   "ctx": "24%, 44% and 49%"
+  },
+  {
+   "was": "never was your income",
+   "now": "Flat Rate Scheme exception",
+   "what": "invoice VAT claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "VAT"
+  },
+  {
+   "was": "can count as an assured tenancy under the Housing Act 1988",
+   "now": "ended for long leases",
+   "what": "ground rent assured tenancy (calkcheck round 26, 3 December 2026)",
+   "ctx": "ground rent|£250"
+  },
+  {
+   "was": "£1,000 assured tenancy limit instead of £250",
+   "now": "ended for long leases",
+   "what": "ground rent assured tenancy London (calkcheck round 26, 3 December 2026)",
+   "ctx": "London"
+  },
+  {
+   "was": "£250 Housing Act 1988 limit outside Greater London",
+   "now": "proposed cap",
+   "what": "ground rent assured tenancy (calkcheck round 26, 3 December 2026)",
+   "ctx": "ground rent|£300"
+  },
+  {
+   "was": "to be included in a future Commonhold and Leasehold Reform Bill",
+   "now": "Bill introduced",
+   "what": "leasehold Bill status (calkcheck round 26, 3 December 2026)",
+   "ctx": "ground rent|£250"
+  },
+  {
+   "was": "as part of a future Commonhold and Leasehold Reform Bill",
+   "now": "Bill introduced",
+   "what": "leasehold Bill status (calkcheck round 26, 3 December 2026)",
+   "ctx": "ground rent|£250"
+  },
+  {
+   "was": "consultation on those rates closes on 21 October 2026",
+   "now": "consultation closed",
+   "what": "valuation rates consultation (calkcheck round 26, 3 December 2026)",
+   "ctx": "rates"
+  },
+  {
+   "was": "the consultation on them closes on 21 October",
+   "now": "consultation closed",
+   "what": "valuation rates consultation (calkcheck round 26, 3 December 2026)",
+   "ctx": "marriage value|rates"
+  },
+  {
+   "was": "New build flats have had ground rents capped",
+   "now": "peppercorn on new long leases",
+   "what": "peppercorn wording (calkcheck round 26, 3 December 2026)",
+   "ctx": "peppercorn"
+  },
+  {
+   "was": "the government expects them from 2027",
+   "now": "commencement regulations",
+   "what": "LFRA service charge dates (calkcheck round 26, 3 December 2026)",
+   "ctx": "service charge|demand form|annual report"
+  },
+  {
+   "was": "Yes, though 70% is the ceiling",
+   "now": "in practice almost never",
+   "what": "RtB 70% claim (calkcheck round 26, 3 December 2026)",
+   "ctx": "Right to Buy|70%"
+  },
+  {
+   "was": "Monthly repayment at 5.5% over 30 years",
+   "now": "six percent default",
+   "what": "First Homes example rate (calkcheck round 26, 3 December 2026)",
+   "ctx": "£189,000"
+  },
+  {
+   "was": "mortgage still owed £174,751",
+   "now": "recomputed at six percent",
+   "what": "First Homes example balance (calkcheck round 26, 3 December 2026)",
+   "ctx": "still owed"
+  },
+  {
+   "was": "so councils now decide whether to ask for them",
+   "now": "NPPF no longer provides",
+   "what": "First Homes NPPF (calkcheck round 26, 3 December 2026)",
+   "ctx": "First Homes"
+  },
+  {
+   "was": "so supply now depends on councils",
+   "now": "NPPF no longer provides",
+   "what": "First Homes NPPF (calkcheck round 26, 3 December 2026)",
+   "ctx": "First Homes"
+  },
+  {
+   "was": "starts in April 2027: a government equity loan",
+   "now": "applications in February",
+   "what": "Your First Home dates (calkcheck round 26, 3 December 2026)",
+   "ctx": "Your First Home"
+  },
+  {
+   "was": "From April 2027 a separate scheme in England, Your First Home",
+   "now": "applications in February",
+   "what": "Your First Home dates (calkcheck round 26, 3 December 2026)",
+   "ctx": "Your First Home"
+  },
+  {
+   "was": "from April 2027 Your First Home in England takes 2.5%",
+   "now": "applications in February",
+   "what": "Your First Home dates (calkcheck round 26, 3 December 2026)",
+   "ctx": "deposit"
+  },
+  {
+   "was": "From April 2027 Your First Home adds a government equity loan of up to 20%",
+   "now": "applications in February",
+   "what": "Your First Home dates (calkcheck round 26, 3 December 2026)",
+   "ctx": "new-build"
+  },
+  {
+   "was": "alongside a government equity loan from April 2027",
+   "now": "applications in February",
+   "what": "Your First Home dates (calkcheck round 26, 3 December 2026)",
+   "ctx": "Your First Home"
   }
  ]
 }

@@ -90,7 +90,7 @@ export default function ServiceChargeCalculator() {
         ))}
       </div>
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-        <p>Section 20 consultation (Landlord and Tenant Act 1985) is required before major works that would cost any one leaseholder more than £250, and before a long-term agreement (over 12 months) that would cost any one leaseholder more than £100 a year. At your share, your own contribution passes these limits when works cost the building more than {formatCurrency(Math.round(result.worksTrigger))}, or an agreement costs it more than {formatCurrency(Math.round(result.ltaTrigger))} a year (consultation starts sooner if another flat pays a bigger share).</p>
+        <p>Section 20 consultation (Landlord and Tenant Act 1985) is required before major works that would cost any one leaseholder more than £250, and before a long-term agreement (over 12 months) that would cost any one leaseholder more than £100 a year.{share > 0 && <> At your share, your own contribution passes these limits when works cost the building more than {formatCurrency(Math.round(result.worksTrigger))}, or an agreement costs it more than {formatCurrency(Math.round(result.ltaTrigger))} a year (consultation starts sooner if another flat pays a bigger share).</>}</p>
         <p>Projections assume every cost rises by the same percentage each year and leave out one-off major works charges.</p>
       </div>
     </div>

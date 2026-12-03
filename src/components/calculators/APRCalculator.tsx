@@ -63,7 +63,7 @@ export default function APRCalculator() {
         <div><label className="block text-sm font-medium mb-2">Term (months)</label><input type="number" min="1" max="360" value={months} onChange={(e) => setMonths(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Term (months)" /></div>
         <div><label className="block text-sm font-medium mb-2">Upfront Fees (optional)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={fee} onChange={(e) => setFee(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Upfront Fees (optional)" /></div></div>
       </div>
-      <p className="text-xs text-muted-foreground">Repayments are assumed to be equal monthly instalments. An upfront fee is one you pay at the start or that is deducted from the money you receive, so it reduces the amount you actually get.</p>
+      <p className="text-xs text-muted-foreground">Repayments are assumed to be equal monthly instalments, the first one month after you receive the money. An upfront fee is one you pay at the start or that is deducted from the money you receive, so it reduces the amount you actually get. If the fee is added to the loan instead, enter the cash you actually received as the amount borrowed and leave the fee at £0, because it is already in your repayments.</p>
 
       {result && result.error === 'repaid' && (
         <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">
