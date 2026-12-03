@@ -1137,18 +1137,26 @@
       "key": "beneficial_loan_threshold",
       "value": "10000",
       "unit": "GBP",
-      "law": "HMRC benefits in kind",
+      "law": "ITEPA 2003 s.180",
       "theme": "benefits",
       "surfaces": [
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/BenefitsInKindCalculator.tsx"
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/benefits-in-kind.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "",
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/1/section/180",
       "status": "current",
       "change_frequency": "",
-      "note": "Beneficial loans become a taxable BiK when interest-free/low-interest loans exceed £10K. BenefitsInKindCalculator BIKS 'loans' description"
+      "note": "No benefit while all cheap or interest-free employment loans together stay at £10,000 or less throughout the tax year; above it the whole balance is taxed, not just the excess. benefits-in-kind.ts LOAN_THRESHOLD.",
+      "official_value": "10000",
+      "freshness_note": "legislation.gov.uk s.180 (up to date to 1 Dec 2026): section 175 does not apply if the normal £10,000 threshold is not exceeded; gov.uk loans \"what's exempt\" says combined outstanding value under £10,000 throughout the whole tax year.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "benefit_cap_couple_london",
@@ -1410,18 +1418,25 @@
       "key": "bik_accommodation_cost_threshold",
       "value": "75000",
       "unit": "GBP",
-      "law": "HMRC benefits in kind",
+      "law": "ITEPA 2003 s.106",
       "theme": "benefits",
       "surfaces": [
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/benefits-in-kind.ts",
+        "src/components/calculators/BenefitsInKindCalculator.tsx"
       ],
-      "source_url": "https://www.gov.uk/tax-company-benefits",
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/1/section/106",
       "status": "current",
       "change_frequency": "",
-      "note": "benefits-in-kind-calculator: accommodation benefit supplementary charge if property cost >£75,000 at Official Rate of Interest 2.25%; loans >£10,000 taxable; capital contribution cap £5,000"
+      "note": "benefits-in-kind: living accommodation that cost the employer more than £75,000 adds (cost - £75,000) x the official rate on 6 April (3.75% for 2026/27), less rent paid above the rental value (ITEPA s.106). Was quoted with the stale 2.25% rate until the 4 Dec 2026 rewrite.",
+      "official_value": "75000",
+      "freshness_note": "legislation.gov.uk s.106 (up to date to 1 Dec 2026): additional charge if the cost of providing exceeds £75,000, at the official rate in force on 6 April; gov.uk accommodation \"work out the value\" agrees.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "bik_diesel_surcharge",
@@ -4421,7 +4436,8 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/company-car-tax.ts"
+        "src/data/company-car-tax.ts",
+        "src/data/benefits-in-kind.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/company-car-benefit-the-appropriate-percentage-480-appendix-2",
       "status": "current",
@@ -4826,7 +4842,8 @@
       "used_by": [
         "src/data/calculator-content.ts",
         "src/data/company-car-tax.ts",
-        "src/data/employment-examples.ts"
+        "src/data/employment-examples.ts",
+        "src/data/benefits-in-kind.ts"
       ],
       "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim25580",
       "status": "current",
@@ -4835,9 +4852,10 @@
       "fixed": true,
       "fixed_date": "2026-06-16",
       "official_value": 29200,
-      "verified_date": "2026-12-03",
-      "verify_method": "employment page rewrite 2026-12-04, checked at source",
-      "confidence": "high"
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source",
+      "confidence": "high",
+      "freshness_note": "SI 2025/1254 (legislation.gov.uk/uksi/2025/1254/made): s.150(1) £28,200 -> £29,200 for 2026-27 onwards."
     },
     {
       "key": "compulsory_maternity_leave_weeks",
@@ -10804,7 +10822,6 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/BenefitsInKindCalculator.tsx",
         "src/components/calculators/BonusTaxCalculator.tsx",
         "src/components/calculators/CompanyCarTaxCalculator.tsx",
         "src/components/calculators/ContractorDayRateCalculator.tsx",
@@ -10827,7 +10844,8 @@
         "src/data/tax-trap.ts",
         "src/data/second-job.ts",
         "src/data/calculator-content.ts",
-        "src/data/self-assessment.ts"
+        "src/data/self-assessment.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -10835,7 +10853,9 @@
       "note": "Additional rate 0.45 applied to BiK for income > £125,140. BenefitsInKindCalculator calculate()",
       "official_value": "45%",
       "confidence": "high",
-      "freshness_note": "Additional rate 45% for 2026-27. Restatement."
+      "freshness_note": "Additional rate 45% for 2026-27. Restatement.",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "income_tax_additional_rate_marginal_threshold",
@@ -10868,7 +10888,6 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/BenefitsInKindCalculator.tsx",
         "src/components/calculators/BonusTaxCalculator.tsx",
         "src/components/calculators/ContractorDayRateCalculator.tsx",
         "src/components/calculators/NISalarySacrificeCalculator.tsx",
@@ -10876,7 +10895,8 @@
         "src/data/faqs.ts",
         "src/data/tax-trap.ts",
         "src/data/second-job.ts",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -10884,7 +10904,9 @@
       "note": "BiK marginal tax: income above £125,140 taxed at 45%. BenefitsInKindCalculator calculate()",
       "official_value": "125140",
       "confidence": "high",
-      "freshness_note": "Additional rate threshold 125140 for 2026-27. Frozen. Restatement."
+      "freshness_note": "Additional rate threshold 125140 for 2026-27. Frozen. Restatement.",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "income_tax_additional_threshold",
@@ -10917,7 +10939,6 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/BenefitsInKindCalculator.tsx",
         "src/components/calculators/BlindPersonsAllowanceCalculator.tsx",
         "src/components/calculators/BonusTaxCalculator.tsx",
         "src/components/calculators/CompanyCarTaxCalculator.tsx",
@@ -10947,7 +10968,8 @@
         "src/data/tax-trap.ts",
         "src/data/second-job.ts",
         "src/data/calculator-content.ts",
-        "src/data/self-assessment.ts"
+        "src/data/self-assessment.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -10955,7 +10977,9 @@
       "note": "Basic rate 0.20 applied to BiK for income <= £50,270. BenefitsInKindCalculator calculate()",
       "official_value": "20%",
       "confidence": "high",
-      "freshness_note": "Basic rate 20% for 2026-27. Restatement."
+      "freshness_note": "Basic rate 20% for 2026-27. Restatement.",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "income_tax_basic_rate_band",
@@ -11077,7 +11101,6 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/BenefitsInKindCalculator.tsx",
         "src/components/calculators/BlindPersonsAllowanceCalculator.tsx",
         "src/components/calculators/BonusTaxCalculator.tsx",
         "src/components/calculators/CompanyCarTaxCalculator.tsx",
@@ -11106,7 +11129,8 @@
         "src/data/tax-trap.ts",
         "src/data/second-job.ts",
         "src/data/calculator-content.ts",
-        "src/data/self-assessment.ts"
+        "src/data/self-assessment.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -11114,7 +11138,9 @@
       "note": "Higher rate 0.40 applied to BiK for income > £50,270. BenefitsInKindCalculator calculate()",
       "official_value": "40%",
       "confidence": "high",
-      "freshness_note": "Higher rate 40% for 2026-27. Restatement."
+      "freshness_note": "Higher rate 40% for 2026-27. Restatement.",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "income_tax_higher_rate_limit",
@@ -11167,7 +11193,6 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/BenefitsInKindCalculator.tsx",
         "src/components/calculators/BlindPersonsAllowanceCalculator.tsx",
         "src/components/calculators/ContractorDayRateCalculator.tsx",
         "src/components/calculators/CostOfLivingCalculator.tsx",
@@ -11181,7 +11206,8 @@
         "src/data/second-job.ts",
         "src/components/calculators/SecondJobTaxCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/uk-paye.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -11194,7 +11220,9 @@
       ],
       "official_value": "50270",
       "confidence": "high",
-      "freshness_note": "Conflict [50270,125140]: higher-rate threshold (where 40% begins) = 50270; 125140 is the additional-rate threshold. Our 50270 is correct for this key."
+      "freshness_note": "Conflict [50270,125140]: higher-rate threshold (where 40% begins) = 50270; 125140 is the additional-rate threshold. Our 50270 is correct for this key.",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "income_tax_higher_threshold",
@@ -15838,7 +15866,9 @@
         "src/components/calculators/BenefitsInKindCalculator.tsx",
         "src/data/company-car-tax.ts",
         "src/components/calculators/CompanyCarTaxCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/benefits-in-kind.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
       "status": "current",
@@ -15848,7 +15878,7 @@
       "confidence": "high",
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
       "verified_date": "2026-12-04",
-      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "ni_employer_secondary_rate",
@@ -16444,17 +16474,19 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/BenefitsInKindCalculator.tsx"
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/publications/employer-bulletin-june-2026/june-2026-issue-of-the-employer-bulletin",
+      "source_url": "https://www.gov.uk/employer-reporting-expenses-benefits/deadlines",
       "status": "current",
       "change_frequency": "",
       "note": "Employer reports benefits on form P11D by 6 July after the tax year. BenefitsInKindCalculator results note",
       "official_value": "6 July after the tax year",
       "confidence": "high",
-      "freshness_note": "Confirmed: P11D / P11D(b) deadline is 6 July following the tax year (e.g. 6 July 2026 for 2025/26).",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31",
+      "freshness_note": "gov.uk deadlines page: report expenses and benefits and give employees a copy by 6 July; pay Class 1A by 22 July (19 July by cheque).",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source",
       "changes_next_fy": "Mandatory payrolling: cars, vans, fuel, medical from 6 April 2027; most others from 6 April 2028 (OOTLAR 1.24)."
     },
     {
@@ -24734,18 +24766,26 @@
       "key": "staff_annual_events_exemption",
       "value": "150",
       "unit": "GBP/head/year",
-      "law": "HMRC benefits in kind",
+      "law": "ITEPA 2003 s.264",
       "theme": "benefits",
       "surfaces": [
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/benefits-in-kind.ts",
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/expenses-and-benefits-social-functions-parties",
+      "source_url": "https://www.gov.uk/expenses-benefits-social-functions-parties/whats-exempt",
       "status": "current",
       "change_frequency": "",
-      "note": "benefits-in-kind-calculator: annual staff events tax-free up to £150/head/year; long service awards £50/year over 20 years"
+      "note": "benefits-in-kind: annual staff events tax-free up to £150 a head a year in total. (Long service awards: see long_service_award_per_year.)",
+      "official_value": "150",
+      "freshness_note": "gov.uk: annual, open to all employees, £150 or less per person; several events stay exempt if their combined cost is no more than £150 a head.",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "staff_entertaining_annual_event_per_head",
@@ -36303,39 +36343,50 @@
     {
       "key": "van_benefit_charge",
       "status": "current",
-      "verified_date": "2026-10-19",
+      "verified_date": "2026-12-04",
       "confidence": "high",
       "value": 4170,
       "unit": "GBP/year",
       "official_value": 4170,
-      "law": "ITEPA 2003 s.155",
+      "law": "ITEPA 2003 s.155(1B)(b)",
       "theme": "company_car",
       "surfaces": [
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/benefits-in-kind.ts",
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/expenses-and-benefits-company-vans/work-out-the-value",
-      "note": "Zero-emission vans nil; van fuel benefit £798"
+      "source_url": "https://www.legislation.gov.uk/uksi/2025/1254/made",
+      "note": "Flat van benefit for 2026-27 (nil for a zero-emission van from 2021-22, nil if the restricted private use condition is met)",
+      "freshness_note": "The Van Benefit and Car and Van Fuel Benefit Order 2025 (SI 2025/1254, made 1 Dec 2025, in force 6 Apr 2026): van £4,020 -> £4,170, van fuel £769 -> £798 for 2026-27 onwards; gov.uk company vans \"work out the value\" shows £4,170 / £798.",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "van_fuel_benefit_charge",
       "status": "current",
-      "verified_date": "2026-10-19",
+      "verified_date": "2026-12-04",
       "confidence": "high",
       "value": 798,
       "unit": "GBP/year",
       "official_value": 798,
-      "law": "ITEPA 2003 s.161",
+      "law": "ITEPA 2003 s.161(b)",
       "theme": "company_car",
       "surfaces": [
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/benefits-in-kind.ts",
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/expenses-and-benefits-company-vans/work-out-the-value"
+      "source_url": "https://www.legislation.gov.uk/uksi/2025/1254/made",
+      "note": "Flat van fuel benefit for 2026-27; only where the van benefit is the flat charge, so none for a zero-emission van (s.160(1)(c))",
+      "freshness_note": "The Van Benefit and Car and Van Fuel Benefit Order 2025 (SI 2025/1254, made 1 Dec 2025, in force 6 Apr 2026): van £4,020 -> £4,170, van fuel £769 -> £798 for 2026-27 onwards; gov.uk company vans \"work out the value\" shows £4,170 / £798.",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "hmrc_aer_home_charging",
@@ -45854,16 +45905,18 @@
       ],
       "used_by": [
         "src/components/calculators/CompanyCarTaxCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
+      "source_url": "https://www.gov.uk/government/publications/changes-to-reporting-of-benefits-in-kind-from-april-2027",
       "status": "current",
       "change_frequency": "once",
-      "note": "Cars, vans, fuel and medical benefits from 6 April 2027; legislation in Finance Bill 2026-27, so the pages say \"due to\".",
+      "note": "Cars, car fuel, vans, van fuel and medical benefits from 6 April 2027; most other benefits from 6 April 2028, loans and accommodation to be confirmed later. gov.uk \"Changes to reporting of benefits in kind from April 2027\" (updated 28 Oct 2026) still links draft PAYE regulations (14 July 2026), so the pages say \"due to\".",
       "official_value": "6 April 2027",
       "confidence": "high",
       "verified_date": "2026-12-04",
-      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     },
     {
       "key": "company_car_bik_table_2027_28_to_2030_31",
@@ -46290,6 +46343,177 @@
       "confidence": "high",
       "verified_date": "2026-12-04",
       "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
+    },
+    {
+      "key": "beneficial_loan_official_rate",
+      "value": "3.75",
+      "unit": "%",
+      "law": "ITEPA 2003 s.175 and s.181 (official rate of interest)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/benefits-in-kind.ts",
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/calculators.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/rates-and-allowances-beneficial-loan-arrangements-hmrc-official-rates/beneficial-loan-arrangements-hmrc-official-rates",
+      "status": "current",
+      "change_frequency": "annual (HMRC can change it in-year)",
+      "note": "Official rate from 6 April 2026 (no end date shown); 3.75% in 2025-26, 2.25% in 2023-24 and 2024-25. Used for cheap loans (interest at this rate less interest paid) and the living-accommodation additional charge (rate on 6 April). benefits-in-kind.ts OFFICIAL_RATE_PCT.",
+      "official_value": "3.75",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source",
+      "freshness_note": "gov.uk \"Beneficial loan arrangements: HMRC official rates\" (updated 6 March 2026): actual official rates table 6 April 2026 -> 3.75; the BiK page said \"currently 2.25%\" until 4 Dec 2026."
+    },
+    {
+      "key": "class_1a_payment_deadline",
+      "value": "22 July (19 July by cheque)",
+      "unit": "date",
+      "law": "Social Security (Contributions) Regulations 2001",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/employer-reporting-expenses-benefits/deadlines",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Class 1A on P11D benefits for the year just ended.",
+      "official_value": "22 July (19 July by cheque)",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "trivial_benefit_limit",
+      "value": "50",
+      "unit": "GBP per benefit",
+      "law": "ITEPA 2003 s.323A",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/benefits-in-kind.ts",
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/expenses-and-benefits-trivial-benefits",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Tax free if it cost £50 or less, is not cash or a cash voucher, not a reward for work or performance and not in the contract.",
+      "official_value": "50",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "trivial_benefit_director_cap",
+      "value": "300",
+      "unit": "GBP/tax year",
+      "law": "ITEPA 2003 s.323A-323C",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/benefits-in-kind.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/expenses-and-benefits-trivial-benefits",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Directors of close companies cannot receive trivial benefits worth more than £300 in a tax year.",
+      "official_value": "300",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "long_service_award_per_year",
+      "value": "50",
+      "unit": "GBP per year of service",
+      "law": "ITEPA 2003 s.323",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/benefits-in-kind.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/expenses-and-benefits-long-service-awards/whats-exempt",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Non-cash award, at least 20 years of service, worth less than £50 per year of service, none in the previous 10 years. No separate overall cap: the old \"up to £1,000\" wording was only the 20-year figure.",
+      "official_value": "50",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "van_benefit_zero_emission",
+      "value": "0",
+      "unit": "GBP/year",
+      "law": "ITEPA 2003 s.155(1B)(aa); s.160(1)(c)",
+      "theme": "company_car",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/benefits-in-kind.ts",
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/1/section/155",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Zero-emission van: cash equivalent nil from 2021-22, and no van fuel charge because the van benefit is not the s.155(1B)(b) flat charge.",
+      "official_value": "0",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source",
+      "freshness_note": "legislation.gov.uk s.155 (up to date to 1 Dec 2026): (1B)(aa) 2021-22 or later, nil; gov.uk company vans page reports a zero-emission van at 0% of £4,170."
+    },
+    {
+      "key": "bik_payrolling_most_other_benefits_from",
+      "value": "6 April 2028",
+      "unit": "date",
+      "law": "Draft PAYE (benefits in kind) regulations, 14 July 2026",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/changes-to-reporting-of-benefits-in-kind-from-april-2027",
+      "status": "current",
+      "change_frequency": "once",
+      "note": "Mandatory payrolling extends to most remaining benefits from April 2028; loans and accommodation to be confirmed later. Regulations still in draft, so the pages say \"due to\".",
+      "official_value": "6 April 2028",
+      "confidence": "high",
+      "verified_date": "2026-12-04",
+      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
     }
   ],
   "status_summary": {
