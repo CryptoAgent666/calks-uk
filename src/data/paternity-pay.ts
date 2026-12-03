@@ -1,6 +1,8 @@
 /**
  * Statutory Paternity Pay maths and dates, shared by PaternityPayCalculator.tsx and the
- * paternity-pay page copy.
+ * paternity-pay page copy. SMP, SAP and Statutory Shared Parental Pay use the same weekly rate and
+ * earnings threshold, so SharedParentalPayCalculator.tsx and SharedParentalLeaveCalculator.tsx take
+ * their rate-by-date rules from here too.
  *
  * Sources checked 3 December 2026:
  * - gov.uk rates and thresholds for employers 2026 to 2027: SPP £194.32 or 90% of average weekly
@@ -16,6 +18,12 @@
  *   threshold £133. The threshold that counts is the one in force at the end of the qualifying week
  *   (Social Security Contributions and Benefits Act 1992 s.171ZA(2)(c)), so £133 would apply where
  *   the week the baby is due starts on or after Sunday 18 July 2027.
+ * - Checked 4 December 2026: the uprating statement of 28 October 2026 (HCWS427) says the 2027-28
+ *   rates "will mainly come into effect from 12 April 2027"; the Social Security Benefits Up-rating
+ *   Order 2027, which fixes the day for each statutory payment, has not been laid. In 2026 the order
+ *   (SI 2026/148 art. 1(3)(c) and (e)) moved SMP on Sunday 5 April and SPP, SAP and ShPP on Monday
+ *   6 April, so no single April 2027 date can be assumed. ShPP uses the same threshold rule as SPP:
+ *   the earnings limit in force at the end of the relevant week (SI 2014/3051 reg. 30(1)(b)).
  * - HMRC "Statutory Paternity Pay: manually calculate": AWE for a monthly-paid employee is the
  *   relevant period's earnings / 2 x 12 / 52; weeks run Sunday to Saturday; the week baby due starts
  *   on the Sunday on or before the due date.
@@ -106,4 +114,19 @@ export function ratesForDue(dueIso: string) {
     proposedRate: lateRate,
     proposedLel: lateLel,
   }
+}
+
+/** The date `weeks` whole weeks after `startIso` (ISO yyyy-mm-dd). */
+export function addWeeksIso(startIso: string, weeks: number): string {
+  return iso(parse(startIso) + weeks * 7 * DAY_MS)
+}
+
+/**
+ * Weekly statutory rate for a pay week that starts on `weekStartIso`: the 2026/27 rate, or the
+ * proposed 2027/28 rate for weeks starting on or after RATE_YEAR_2027_FROM, the same rule
+ * ratesForDue applies to paternity leave around the due date.
+ */
+export function statutoryRateForWeek(weekStartIso: string) {
+  const proposed = weekStartIso >= RATE_YEAR_2027_FROM
+  return { rate: proposed ? SPP_RATE_2027 : SPP_RATE, proposed }
 }
