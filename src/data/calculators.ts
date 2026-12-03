@@ -1,5 +1,6 @@
 import type { CalculatorMeta } from './types'
 import { ODDS as PB_ODDS, ELIGIBLE_BONDS as PB_ELIGIBLE, JACKPOTS as PB_JACKPOTS } from './premium-bonds'
+import { RENT_BENCHMARKS, RENTS_YEAR, toPerAcre } from './farm-rents'
 
 // Premium Bonds meta description: the same odds the page uses (1 in ODDS per £1 bond each month), so a
 // change of odds in premium-bonds.ts moves the search snippet too. Cheap maths only: HeaderSearch ships this file.
@@ -7,6 +8,12 @@ const pbChanceMonth = (holding: number) => 1 - Math.pow(1 - 1 / PB_ODDS, holding
 const pbJackpotYearOneIn = (holding: number) => 1 / (1 - Math.pow(1 - PB_JACKPOTS / PB_ELIGIBLE, holding * 12))
 const pbPct = (x: number) => `${Math.round(x * 100)}%`
 const PB_META_DESCRIPTION = `With £50,000 in Premium Bonds: ${pbPct(pbChanceMonth(50_000))} chance of a prize each month, about ${(50_000 / PB_ODDS).toFixed(1)} prizes a month, 1 in ${Math.round(pbJackpotYearOneIn(50_000) / 1000).toLocaleString('en-GB')},000 odds of £1 million a year. With £10,000: ${pbPct(pbChanceMonth(10_000))} a month.`
+
+// Land rent per acre meta description: England-wide Defra averages from farm-rents.ts, per acre and per hectare,
+// so the snippet moves with the data when the next Farm Rents release is rolled in.
+const RENT_ENGLAND = RENT_BENCHMARKS[0].perHa
+const rentPair = (v: [number, number, number] | null) => (v ? `£${Math.round(toPerAcre(v[0]))} an acre (£${v[0]}/ha)` : '')
+const LAND_RENT_META_DESCRIPTION = `Farm rent per acre or per hectare, the total for your holding and rent as a share of output. Defra ${RENTS_YEAR}, England: FBT ${rentPair(RENT_ENGLAND.fbt)}, 1986 Act ${rentPair(RENT_ENGLAND.fat)}.`
 
 export const CALCULATORS: CalculatorMeta[] = [
   // ========================================
@@ -185,6 +192,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     metaTitle: 'Inheritance Tax Calculator UK 2026',
     priority: 2,
     financialYear: '2026-27',
+    related: ['farm-inheritance-tax-calculator', 'inheritance-tax-pension-calculator', 'probate-fee-calculator'],
   },
   {
     slug: 'corporation-tax-calculator',
@@ -1750,7 +1758,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // IMMIGRATION
   { slug: 'spouse-visa-calculator', title: 'UK Spouse Visa Income Calculator', description: 'Check if you meet the £29,000 minimum income for a UK Spouse visa. Includes savings calculation and total visa costs.', category: 'immigration', icon: 'Globe', keywords: ['spouse visa', 'partner visa', 'minimum income', 'family visa'], priority: 1 , metaTitle: 'UK Spouse Visa Income Calculator 2026 (£29,000)' },
   // FARMING
-  { slug: 'farm-operating-cost-calculator', title: 'Farm Operating Cost Calculator', description: 'Calculate per-hectare costs and profitability for arable farming. See your full cost and break-even price per tonne.', category: 'farming', icon: 'Wheat', keywords: ['farm costs', 'arable', 'farming profit', 'cost per hectare', 'break even'], priority: 1 , metaTitle: 'Farm Operating Cost Calculator UK 2026' },
+  { slug: 'farm-operating-cost-calculator', title: 'Farm Operating Cost Calculator', description: 'Calculate per-hectare costs and profitability for arable farming. See your full cost and break-even price per tonne.', category: 'farming', icon: 'Wheat', keywords: ['farm costs', 'arable', 'farming profit', 'cost per hectare', 'break even'], priority: 1 , metaTitle: 'Farm Operating Cost Calculator UK 2026', related: ['farm-tenancy-calculator', 'land-rent-per-acre-calculator', 'farm-inheritance-tax-calculator'] },
   // LEGAL
   { slug: 'personal-injury-calculator', title: 'Personal Injury Compensation Calculator', description: 'Estimate personal injury compensation from the Judicial College Guidelines, 18th edition, and the £275 to £4,830 whiplash tariff, plus lost earnings.', category: 'legal', icon: 'Scale', keywords: ['personal injury', 'compensation', 'whiplash claim', 'accident claim'], priority: 2 , metaTitle: 'Personal Injury Compensation Calculator UK 2026 (JCG)' },
   // INVESTMENT
@@ -1885,7 +1893,32 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'pension-lump-sum-calculator', title: 'Pension Lump Sum Calculator (PCLS)', description: 'Compare taking 0-100% as lump sum. See tax-free portion, tax on excess and remaining pot for drawdown.', category: 'pension', icon: 'PiggyBank', keywords: ['pension lump sum', 'PCLS', 'tax free cash', '25% pension', 'pension withdrawal'], priority: 2 , metaTitle: 'Pension Lump Sum Calculator UK 2026/27 (25% Tax-Free)' },
   // FARMING
   { slug: 'elm-payment-calculator', title: 'ELM Payment Calculator', description: 'Calculate Sustainable Farming Incentive (SFI26) payments for common environmental actions. England, 2026 rates; £100,000 agreement cap.', category: 'farming', icon: 'Wheat', keywords: ['ELM', 'SFI', 'environmental land management', 'farming payments', 'BPS'], priority: 1 , metaTitle: 'ELM Payment Calculator UK 2026 — DEFRA' },
-  { slug: 'farm-tenancy-calculator', title: 'Farm Tenancy Rent Review Calculator', description: 'Compare your farm rent per hectare with Defra 2024/25 averages for England by tenancy, farm type and region, and see rent as a share of crop revenue.', category: 'farming', icon: 'Wheat', keywords: ['farm tenancy', 'rent review', 'agricultural rent', 'farm rent'], priority: 2 , metaTitle: 'Farm Tenancy Calculator UK 2026' },
+  { slug: 'farm-tenancy-calculator', title: 'Farm Tenancy Rent Review Calculator', description: 'Compare your farm rent per hectare with Defra 2024/25 averages for England by tenancy, farm type and region, and see rent as a share of crop revenue.', category: 'farming', icon: 'Wheat', keywords: ['farm tenancy', 'rent review', 'agricultural rent', 'farm rent'], priority: 2 , metaTitle: 'Farm Tenancy Calculator UK 2026', related: ['land-rent-per-acre-calculator', 'farm-inheritance-tax-calculator', 'farm-operating-cost-calculator'] },
+  {
+    slug: 'land-rent-per-acre-calculator',
+    title: 'Land Rent per Acre Calculator',
+    description: LAND_RENT_META_DESCRIPTION,
+    category: 'farming',
+    icon: 'Wheat',
+    keywords: ['agricultural land rent per acre', 'farm land rent per acre', 'grazing land rent per acre', 'rent per hectare', 'farmland rental rates', 'pasture rent', 'acres to hectares'],
+    metaTitle: 'Farm Land Rent per Acre Calculator: Defra Averages 2024/25',
+    priority: 2,
+    isNew: true,
+    related: ['farm-tenancy-calculator', 'farm-operating-cost-calculator', 'farm-inheritance-tax-calculator', 'stock-unit-calculator'],
+  },
+  {
+    slug: 'farm-inheritance-tax-calculator',
+    title: 'Farm Inheritance Tax Calculator (APR & BPR)',
+    description: "Inheritance tax on a farm or family business since April 2026: 100% relief on the first £2.5m (£5m with a late spouse's allowance), 50% above, and 10 interest-free yearly instalments.",
+    category: 'farming',
+    icon: 'Wheat',
+    keywords: ['farm inheritance tax', 'agricultural property relief', 'business property relief', 'APR', 'BPR', '£2.5 million allowance', 'family farm tax', 'inheritance tax instalments', 'AIM shares inheritance tax'],
+    metaTitle: 'Farm Inheritance Tax Calculator: £2.5m APR & BPR Allowance',
+    priority: 1,
+    financialYear: '2026-27',
+    isNew: true,
+    related: ['inheritance-tax-calculator', 'farm-tenancy-calculator', 'land-rent-per-acre-calculator', 'inheritance-tax-pension-calculator'],
+  },
   // EDUCATION
   // PAY
   { slug: 'ev-salary-sacrifice-calculator', title: 'EV Salary Sacrifice Calculator', description: 'Calculate savings from EV salary sacrifice. See tax/NI savings, BiK at 4% and effective monthly cost.', category: 'pay', icon: 'Banknote', keywords: ['EV salary sacrifice', 'electric car scheme', 'BiK EV', 'salary sacrifice car'], priority: 1, isTrending: true, metaTitle: 'EV Salary Sacrifice Calculator UK 2026/27 — 4% BiK Rate' },

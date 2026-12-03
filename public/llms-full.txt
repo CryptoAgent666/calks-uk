@@ -108,6 +108,20 @@ URL: https://calks.uk/calculator/inheritance-tax-calculator/
 
 ---
 
+## Farm Inheritance Tax Calculator
+
+Inheritance tax on farm and business property from 6 April 2026 (Finance Act 2026, Schedule 12). Agricultural Property Relief and Business Property Relief share a 100% relief allowance of £2.5m: qualifying property up to that value gets 100% relief and the excess gets 50% relief, an effective 20% inheritance tax rate. The allowance is reduced by any used on gifts of such property in the 7 years before death (gifts from 30 October 2024 count). Unused allowance passes to a surviving spouse or civil partner as a percentage, so a survivor can have up to £5m; if the first death was before 6 April 2026, the full £2.5m is treated as unused. AIM and other not-listed shares, and land let on most tenancies that began before 1 September 1995, get 50% relief and do not use the allowance. The allowance cannot rise before 6 April 2031 and then follows CPI; the £325,000 nil-rate band, £175,000 residence nil-rate band and £2m taper threshold are frozen to 5 April 2031. The residence band taper is measured on the estate before reliefs, so one person with an estate of £2.35m or more loses it all. Tax on property that gets either relief can be paid in 10 equal yearly instalments, interest-free for deaths on or after 6 April 2026, the first due at the end of the sixth month after the death. Examples for an estate that is only qualifying property: £3m, no tax; £4m, £170,000 (or £17,000 a year); £10m, £1,370,000, or £740,000 with a late spouse's unused allowance and nil-rate band in full. HMRC puts the most a couple can pass on with no inheritance tax at £5.65m. Not modelled: lifetime gifts, charity legacies, trusts. Source: legislation.gov.uk (Finance Act 2026 Sch 12), HMRC Inheritance Tax Manual, GOV.UK. Last updated: December 2026.
+URL: https://calks.uk/calculator/farm-inheritance-tax-calculator/
+
+---
+
+## Land Rent per Acre Calculator
+
+Converts farm rent between per acre and per hectare (1 acre = 0.4047 hectares and 1 hectare = 2.471 acres, from the Weights and Measures Act 1985), totals it for a holding and shows rent as a share of farm output. Benchmarks are Defra's Farm Rents in England 2024/25 (Farm Business Survey, rents paid March 2024 to February 2025, published 19 February 2026): all agreements £218 a hectare (£88 an acre); Farm Business Tenancy £230 (£93 an acre); Full Agricultural Tenancy, agreed before September 1995 and mostly under the 1986 Act, £174 (£70 an acre); seasonal lets including grazing licences £166 (£67 an acre); informal agreements £253 (£102 an acre); land-only Farm Business Tenancies £242. By farm type, dairy was highest at £285 a hectare and LFA grazing livestock lowest at £93; by region, the West Midlands was highest at £259 and the North West lowest at £151 (all agreements). 17% of agreements had a recorded rent review, with an average change of +8% and a median of about +3%. England only. These are survey averages, not regulated figures, and some small samples have wide confidence intervals. Last updated: December 2026.
+URL: https://calks.uk/calculator/land-rent-per-acre-calculator/
+
+---
+
 ## Employer NI Calculator
 
 For 2026/27, UK Employer National Insurance is charged at 15% (increased from 13.8% in April 2025) on employee earnings above the Secondary Threshold of £5,000 per year (£96/week). There is no upper earnings limit for employers. The Employment Allowance is £10,500, and from April 2025 the rule that barred employers with an employer NI bill above £100,000 from claiming was removed. A company whose only employee is a single director earning above the Secondary Threshold still cannot claim. Eligible employers can offset the allowance against their employer NI bill. For a single employee on a £30,000 salary, the employer NI is 15% × (£30,000 − £5,000) = £3,750. With the Employment Allowance, the net cost falls to zero for employers with a bill below £10,500. Employer NI on salaries above £100,000 is charged on the full excess with no relief. Source: HMRC. Last updated: September 2026.

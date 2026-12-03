@@ -24,7 +24,7 @@ Calks.uk provides over 330 free UK-focused calculators across 20 categories. All
 - Insurance: Life, home, car, pet, travel, income protection
 - Immigration: Visa fees, ILR, citizenship, spouse visa, points calculator
 - Legal: Court fees, probate, divorce settlement, personal injury
-- Farming: Crop yield, fertiliser, farm costs, ELM payments
+- Farming: Crop yield, fertiliser, farm costs, ELM payments, farm rent per acre, farm inheritance tax (APR/BPR)
 - Maths: Percentage, fractions, standard deviation, probability
 - Gardening: Lawn seed, mulch, topsoil, raised beds, fencing
 - Everyday Tools: Currency converter, tip calculator, date calculator, unit converters

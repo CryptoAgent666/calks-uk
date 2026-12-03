@@ -66,9 +66,19 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
     { slug: 'percentage-calculator', why: 'Percentages and percentage change' },
   ],
   'farm-tenancy-calculator': [
+    { slug: 'land-rent-per-acre-calculator', why: 'Rent per acre and per hectare for the whole holding' },
     { slug: 'farm-operating-cost-calculator', why: 'Cost per hectare and break-even price' },
     { slug: 'elm-payment-calculator', why: 'Sustainable Farming Incentive payments' },
-    { slug: 'agricultural-worker-wage-calculator', why: 'Minimum pay for farm workers' },
+  ],
+  'land-rent-per-acre-calculator': [
+    { slug: 'farm-tenancy-calculator', why: 'Tenancy types, rent reviews and compensation' },
+    { slug: 'farm-operating-cost-calculator', why: 'Cost per hectare and break-even price' },
+    { slug: 'farm-inheritance-tax-calculator', why: 'Inheritance tax relief on farmed and let land' },
+  ],
+  'farm-inheritance-tax-calculator': [
+    { slug: 'inheritance-tax-calculator', why: 'The whole estate, with gifts and the residence band' },
+    { slug: 'inheritance-tax-pension-calculator', why: 'Pensions that will count towards the estate' },
+    { slug: 'land-rent-per-acre-calculator', why: 'What the land would let for instead' },
   ],
   'business-rates-calculator': [
     { slug: 'corporation-tax-calculator', why: 'Corporation Tax with marginal relief' },
