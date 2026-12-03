@@ -7855,6 +7855,103 @@
    "was": "Bonus payments are taxed as one-off lump sums",
    "now": "taxed through PAYE at marginal rates",
    "what": "bonus tax: no lump-sum basis, a bonus is pay for the period it is paid in (employment rewrite, 4 December 2026)"
+  },
+  {
+   "was": "typical Russell Group range",
+   "now": "no group-wide Russell Group offer; each university sets offers course by course (UCAS)",
+   "what": "Russell Group publishes no typical offer band: A-level offers and results day checked at source (a-level page, 4 December 2026)"
+  },
+  {
+   "was": "Russell Group offers usually run from",
+   "now": "no group-wide Russell Group offer; each university sets offers course by course (UCAS)",
+   "what": "Russell Group publishes no typical offer band: A-level offers and results day checked at source (a-level page, 4 December 2026)"
+  },
+  {
+   "was": "Russell Group courses typically ask for",
+   "now": "no group-wide Russell Group offer; each university sets offers course by course (UCAS)",
+   "what": "Russell Group publishes no typical offer band: A-level offers and results day checked at source (a-level page, 4 December 2026)"
+  },
+  {
+   "was": "152 to 168 points",
+   "now": "Oxford offers A-star A-star A to triple A; Cambridge minimum offers per course",
+   "what": "unverified Oxford/Cambridge/LSE/UCL/Imperial band: A-level offers and results day checked at source (a-level page, 4 December 2026)"
+  },
+  {
+   "was": "Bath Spa and Manchester Met",
+   "now": "no group-wide Russell Group offer; each university sets offers course by course (UCAS)",
+   "what": "unverified university offer bands: A-level offers and results day checked at source (a-level page, 4 December 2026)"
+  },
+  {
+   "was": "most places taken inside 24 to 72 hours",
+   "now": "Clearing is an established part of the admissions cycle (Russell Group)",
+   "what": "unsourced Clearing statistic: A-level offers and results day checked at source (a-level page, 4 December 2026)"
+  },
+  {
+   "was": "Results day is a Thursday in mid-August",
+   "now": "A-level results day as set in the JCQ key dates for the June series",
+   "what": "JCQ has published 12 August 2027: A-level offers and results day checked at source (a-level page, 4 December 2026)"
+  },
+  {
+   "was": "4 April 2027",
+   "now": "after the April uprating, day not yet set",
+   "what": "proposed 2027/28 SMP/ShPP rate: the Up-rating Order 2027 is not laid and HCWS427 says rates mainly start 12 April 2027, so no exact April day for statutory pay; drop this entry if the made Order sets 4 April (parental pages and bank holidays, 4 December 2026)",
+   "ctx": "^(?!.*<strong class=\"text-foreground\">).*(201\\.11|ShPP|SMP|SPP|shared parental|maternity|paternity|adoption|first Sunday)"
+  },
+  {
+   "was": "leave starting on Monday 4 January 2027",
+   "now": "a Wednesday start that holds whatever day in early April the rate changes",
+   "what": "maternity worked example assumed the rate changed by Monday 5 April 2027 (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "the bank holidays of whichever nation you select",
+   "now": "weekdays only, bank holidays taken off by hand",
+   "what": "date calculator has no nation setting and counts Monday to Friday only (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "accounts for these automatically based on the nation you select",
+   "now": "weekdays only, bank holidays taken off by hand",
+   "what": "date calculator has no nation setting and counts Monday to Friday only (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "include or exclude weekends and UK bank holidays",
+   "now": "weekdays only, bank holidays taken off by hand",
+   "what": "date calculator has no bank holiday option (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "Working days (excluding weekends and bank holidays)",
+   "now": "bank holidays taken off by hand",
+   "what": "date calculator example: the tool does not remove bank holidays (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "61 once bank holidays go",
+   "now": "England and Wales keeps one more working day than Scotland or Northern Ireland",
+   "what": "1 Jan to 31 Mar 2026 has one bank holiday in England and Wales (62 working days) and two in Scotland or Northern Ireland (61) (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "8 UK bank holidays",
+   "now": "usually eight in England and Wales, nine in Scotland, ten in Northern Ireland",
+   "what": "bank holiday count differs by nation, and Scotland has ten in 2026 (parental pages and bank holidays, 4 December 2026)"
+  },
+  {
+   "was": "currently 2.25%",
+   "now": "the official rate for the year, from benefits-in-kind.ts",
+   "ctx": "official rate",
+   "what": "beneficial loans / accommodation: HMRC official rate of interest is 3.75% from 6 April 2025 and for 2026/27, not 2.25% (benefits in kind rewrite, 4 December 2026)"
+  },
+  {
+   "was": "per year of service up to £1,000",
+   "now": "fifty pounds for each year of service, no overall cap",
+   "what": "long service awards: £50 per year of service after 20 years with no overall cap; £1,000 is only the 20-year figure (ITEPA s.323; benefits in kind rewrite, 4 December 2026)"
+  },
+  {
+   "was": "£11,700 x 20%",
+   "now": "marginal tax on salary plus benefits",
+   "what": "benefits in kind: tax is income tax on salary plus benefits less tax on salary, not a flat band rate (benefits in kind rewrite, 4 December 2026)"
+  },
+  {
+   "was": "salary > 50_270 ? 0.40",
+   "now": "income tax on salary plus benefits less income tax on salary",
+   "what": "benefits in kind calculator: flat band rate picked from salary; use incomeTax(salary + benefits) - incomeTax(salary) (benefits in kind rewrite, 4 December 2026)"
   }
  ]
 }

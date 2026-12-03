@@ -1755,8 +1755,6 @@ export const CALCULATORS: CalculatorMeta[] = [
   // CONSTRUCTION
   { slug: 'plaster-calculator', title: 'Plaster Calculator — Bags & Coverage', description: 'Calculate plaster needed in 25kg bags for skim coat, bonding coat, hardwall or one-coat plaster.', category: 'building', icon: 'Hammer', keywords: ['plaster', 'plastering', 'skim coat', 'bonding', 'hardwall'], priority: 2 , metaTitle: 'Plaster Calculator UK — Bags Needed' },
   { slug: 'staircase-calculator', title: 'Staircase Calculator', description: 'Calculate risers, treads, pitch and going for a staircase. Checks Building Regulations Part K compliance.', category: 'building', icon: 'Hammer', keywords: ['staircase', 'stairs', 'risers', 'treads', 'building regs'], priority: 2 , metaTitle: 'Staircase Calculator UK — Building Regs' },
-  // EDUCATION
-  { slug: 'exam-score-calculator', title: 'Exam Score Calculator', description: 'Calculate exam percentage and grade. Find out what score you need on remaining papers to hit your target.', category: 'education', icon: 'GraduationCap', keywords: ['exam score', 'grade calculator', 'marks needed', 'pass mark'], priority: 2 , metaTitle: 'Exam Score Calculator UK' },
   // MATH
   { slug: 'roman-numeral-converter', title: 'Roman Numeral Converter', description: 'Convert between decimal numbers and Roman numerals (I, V, X, L, C, D, M). Both directions.', category: 'math', icon: 'Calculator', keywords: ['roman numerals', 'roman numbers', 'numeral converter', 'MMXXV'], priority: 2 , metaTitle: 'Roman Numeral Converter — Free Online' },
   // BUSINESS
@@ -1822,7 +1820,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'blind-persons-allowance-calculator', title: "Blind Person's Allowance Calculator", description: "Work out the tax saved by Blind Person's Allowance in 2026/27: £3,250 added to your Personal Allowance, for England, Wales, NI and Scottish taxpayers.", category: 'tax', icon: 'Receipt', keywords: ['blind person', 'BPA', 'sight impaired', 'disability allowance'], priority: 2 , metaTitle: 'Blind Person\'s Allowance Calculator UK 2026/27' },
   { slug: 'property-cgt-calculator', title: 'Capital Gains Tax on Property Calculator', description: 'Calculate CGT on residential property sales with PPR relief, costs and improvements deductions.', category: 'tax', icon: 'Receipt', keywords: ['property CGT', 'house sale tax', 'PPR relief', 'residential CGT'], priority: 1 , metaTitle: 'Property CGT Calculator UK 2026/27 (24% Higher Rate)' },
   // EDUCATION
-  { slug: 'weighted-grade-calculator', title: 'Weighted Grade Calculator: Average and Mark Needed', description: 'Weighted average from coursework, exams or module credits, plus the mark you need on what is left for a First, 2:1, 2:2 or a target of your own.', category: 'education', icon: 'GraduationCap', keywords: ['weighted grade', 'weighted average', 'what mark do I need', 'final exam mark', 'module grades', 'assessment weighting'], related: ['degree-classification-calculator', 'exam-score-calculator', 'a-level-grade-calculator', 'ucas-points-calculator'], priority: 2 , metaTitle: 'Weighted Grade Calculator UK: What Mark Do I Need?' },
+  { slug: 'weighted-grade-calculator', title: 'Weighted Grade Calculator: Average and Mark Needed', description: 'Weighted average from coursework, exams or module credits, plus the mark you need on what is left for a First, 2:1, 2:2 or a target of your own, in percentages or raw exam marks.', category: 'education', icon: 'GraduationCap', keywords: ['weighted grade', 'weighted average', 'what mark do I need', 'final exam mark', 'module grades', 'assessment weighting', 'exam score', 'raw marks', 'marks needed'], related: ['degree-classification-calculator', 'a-level-grade-calculator', 'ucas-points-calculator', 'gcse-grade-calculator'], priority: 2 , metaTitle: 'Weighted Grade Calculator UK: What Mark Do I Need?' },
   // IMMIGRATION
   { slug: 'cost-of-living-comparison-calculator', title: 'UK Cost of Living Comparison', description: 'Compare cost of living between UK cities. See rent, food, transport differences and equivalent salary.', category: 'tools', icon: 'Globe', keywords: ['cost of living', 'city comparison', 'relocation', 'UK cities'], priority: 2 , metaTitle: 'UK Cost of Living Comparison Calculator 2026' },
   // PENSION
@@ -1857,7 +1855,18 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'student-allowance-calculator', title: 'Bursary & Scholarship Impact Calculator', description: 'Calculate total student support from maintenance loan plus NHS, teacher training, DSA and other bursaries.', category: 'education', icon: 'GraduationCap', keywords: ['bursary', 'scholarship', 'student allowance', 'NHS bursary', 'DSA'], priority: 2 , metaTitle: 'Student Allowance Calculator UK 2026' },
   // PAY
   { slug: 'night-shift-calculator', title: 'Night Shift Allowance Calculator', description: 'Calculate your night shift premium at any percentage rate and contract hours. See annual extra earnings from night work.', category: 'pay', icon: 'Banknote', keywords: ['night shift', 'night premium', 'unsocial hours', 'shift pay'], priority: 2 , metaTitle: 'Night Shift Allowance Calculator UK 2026' },
-  { slug: 'benefits-in-kind-calculator', title: 'Benefits in Kind (P11D) Calculator', description: 'Calculate tax on company benefits — car, medical insurance, gym, phone and more. See monthly tax impact.', category: 'pay', icon: 'Banknote', keywords: ['benefits in kind', 'P11D', 'BiK tax', 'company benefits', 'perks tax'], priority: 2 , metaTitle: 'Benefits in Kind Tax Calculator 2026/27' },
+  {
+    slug: 'benefits-in-kind-calculator',
+    title: 'Benefits in Kind (P11D) Calculator',
+    description: 'Tax on company benefits for 2026/27 at your own marginal rate, including the £100k taper and Scotland: car, van, fuel, medical cover, loans at 3.75%, accommodation.',
+    category: 'pay',
+    icon: 'Banknote',
+    keywords: ['benefits in kind', 'benefit in kind tax calculator', 'P11D', 'BiK tax', 'company benefits', 'perks tax', 'beneficial loan', 'van benefit', 'private medical insurance tax', 'Class 1A'],
+    priority: 2,
+    metaTitle: 'Benefits in Kind Tax Calculator 2026/27: Car, Van, Loans',
+    related: ['company-car-tax-calculator', 'sixty-percent-tax-trap-calculator', 'ev-salary-sacrifice-calculator', 'employer-ni-calculator', 'take-home-pay-calculator'],
+    financialYear: '2026-27',
+  },
   // INVESTMENT
   { slug: 'regular-savings-calculator', title: 'Regular Savings Calculator', description: 'Calculate returns on a regular saver account with monthly deposits, and see the interest as a share of what you pay in vs the headline AER.', category: 'investment', icon: 'TrendingUp', keywords: ['regular saver', 'monthly savings', 'savings account', 'AER'], priority: 2 , metaTitle: 'Regular Savings Calculator UK 2026' },
   // PAY
@@ -1949,7 +1958,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // AUTO
   { slug: 'congestion-charge-calculator', title: 'London Congestion Charge Calculator', description: 'Work out your annual London Congestion Charge at £18 a day, with the 25% electric-car Auto Pay discount, the 90% residents\' rate and Blue Badge exemption.', category: 'auto', icon: 'Car', keywords: ['congestion charge', 'London driving', 'C-charge', 'central London'], priority: 2 , metaTitle: 'London Congestion Charge Calculator 2026 (£18/day)' },
   // EDUCATION
-  { slug: 'a-level-grade-calculator', title: 'A-Level Grade Calculator', description: 'Turn your A-level grades into a grade profile such as ABB, see the points total and which typical university offers it meets.', category: 'education', icon: 'GraduationCap', keywords: ['A-Level', 'A-Level grades', 'grade profile', 'university offers'], related: ['ucas-points-calculator', 'gcse-grade-calculator', 'weighted-grade-calculator', 'degree-classification-calculator'], priority: 1 , metaTitle: 'A-Level Grade Calculator 2026: Grade Profile & Offers' },
+  { slug: 'a-level-grade-calculator', title: 'A-Level Grade Calculator', description: 'Turn your A-level grades into a grade profile such as ABB, see the UCAS points total and which grade offers, from A*A*A down, it meets.', category: 'education', icon: 'GraduationCap', keywords: ['A-Level', 'A-Level grades', 'grade profile', 'university offers'], related: ['ucas-points-calculator', 'gcse-grade-calculator', 'weighted-grade-calculator', 'degree-classification-calculator'], priority: 1 , metaTitle: 'A-Level Grade Calculator 2026: Grade Profile & Offers' },
   // LOANS
   // TAX (trending)
   { slug: 'crypto-carf-calculator', title: 'Crypto Tax CARF Calculator', description: 'Track crypto disposals, calculate CGT and understand CARF automatic reporting from 2026.', category: 'tax', icon: 'Receipt', keywords: ['crypto CARF', 'crypto reporting', 'crypto CGT', 'bitcoin tax'], priority: 2, isTrending: true , metaTitle: 'Crypto CARF Calculator UK 2026 — OECD Reporting' },

@@ -1,8 +1,12 @@
 import { useState, useMemo } from 'react'
-import { summarise, markNeeded, classify, CLASS_TARGETS, pct, type Component } from '@/data/weighted-grade'
+import CalcTabs from '@/components/CalcTabs'
+import { summarise, markNeeded, classify, CLASS_TARGETS, pct, rawSummary, rawMarksNeeded, targetMarksFromPct, type Component, type Paper } from '@/data/weighted-grade'
 
-// The weighted average and the mark-needed maths live in src/data/weighted-grade.ts,
-// shared with the page's worked example.
+// The weighted average, the mark-needed and the raw-marks maths live in src/data/weighted-grade.ts,
+// shared with the page's worked examples.
+//
+// Two tabs since December 2026: weights and percentages (the page's own tool), and raw marks
+// (formerly exam-score-calculator; /calculator/exam-score-calculator/ redirects to #raw-marks).
 
 interface Row { name: string; weight: string; mark: string }
 
@@ -20,7 +24,7 @@ const toComponent = (r: Row): Component => {
 
 const inputCls = 'rounded-lg border border-input bg-background px-2 py-2 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
-export default function WeightedGradeCalculator() {
+function ByWeight() {
   const [rows, setRows] = useState<Row[]>(DEFAULT_ROWS)
   const [target, setTarget] = useState('70')
 
@@ -151,9 +155,166 @@ export default function WeightedGradeCalculator() {
         )}
 
         <p className="text-xs text-muted-foreground">
-          Boundaries shown are the usual UK honours classes: First 70%, 2:1 60%, 2:2 50%, Third 40%. For a whole degree with year weightings, use the <a href="/calculator/degree-classification-calculator/" className="text-primary underline">degree classification calculator</a>; for A-level papers, set your own target, and the <a href="/calculator/a-level-grade-calculator/" className="text-primary underline">A-level grade calculator</a> turns grades into a profile and <a href="/calculator/ucas-points-calculator/" className="text-primary underline">UCAS points</a>.
+          Boundaries shown are the usual UK honours classes: First 70%, 2:1 60%, 2:2 50%, Third 40%. For a whole degree with year weightings, use the <a href="/calculator/degree-classification-calculator/" className="text-primary underline">degree classification calculator</a>; for A-level papers, set your own target, and the <a href="/calculator/a-level-grade-calculator/" className="text-primary underline">A-level grade calculator</a> turns grades into a profile and <a href="/calculator/ucas-points-calculator/" className="text-primary underline">UCAS points</a>. Marks out of a paper&apos;s maximum rather than percentages? Use the raw marks tab.
         </p>
       </div>
     </div>
+  )
+}
+
+interface PaperRow { name: string; scored: string; outOf: string }
+
+// Paper maxima of AQA A-level Chemistry (7405): 105, 105 and 90, added unscaled to a total of 300.
+const DEFAULT_PAPERS: PaperRow[] = [
+  { name: 'Paper 1', scored: '78', outOf: '105' },
+  { name: 'Paper 2', scored: '81', outOf: '105' },
+  { name: 'Paper 3', scored: '', outOf: '90' },
+]
+
+const toPaper = (r: PaperRow): Paper => {
+  const o = parseFloat(r.outOf)
+  const m = parseFloat(r.scored)
+  const outOf = Number.isFinite(o) && o > 0 ? o : 0
+  return { name: r.name, outOf, scored: r.scored.trim() === '' || !Number.isFinite(m) ? null : Math.min(outOf, Math.max(0, m)) }
+}
+
+function RawMarks() {
+  const [rows, setRows] = useState<PaperRow[]>(DEFAULT_PAPERS)
+  const [unit, setUnit] = useState<'pct' | 'marks'>('pct')
+  const [target, setTarget] = useState('70')
+
+  const addRow = () => setRows([...rows, { name: `Paper ${rows.length + 1}`, scored: '', outOf: '' }])
+  const removeRow = (i: number) => setRows(rows.filter((_, idx) => idx !== i))
+  const update = (i: number, patch: Partial<PaperRow>) => setRows(rows.map((r, idx) => (idx === i ? { ...r, ...patch } : r)))
+
+  const papers = useMemo(() => rows.map(toPaper), [rows])
+  const s = useMemo(() => rawSummary(papers), [papers])
+  const tv = parseFloat(target)
+  const targetMarks = Number.isFinite(tv) ? (unit === 'pct' ? targetMarksFromPct(tv, s.totalOutOf) : tv) : null
+  const need = targetMarks !== null ? rawMarksNeeded(papers, targetMarks) : null
+  const pending = papers.filter((p) => p.outOf > 0 && p.scored === null)
+  const over = rows.some((r) => {
+    const m = parseFloat(r.scored)
+    const o = parseFloat(r.outOf)
+    return Number.isFinite(m) && Number.isFinite(o) && m > o
+  })
+  const targetLabel = targetMarks === null ? '' : unit === 'pct' ? `${pct(tv)}% (${pct(targetMarks)} of ${pct(s.totalOutOf)})` : `${pct(targetMarks)} of ${pct(s.totalOutOf)}`
+
+  const switchUnit = (next: 'pct' | 'marks') => {
+    if (next === unit) return
+    // Keep the same target when switching: 70% of 300 becomes 210 marks, and back.
+    if (Number.isFinite(tv) && s.totalOutOf > 0) setTarget(pct(next === 'marks' ? targetMarksFromPct(tv, s.totalOutOf) : (tv / s.totalOutOf) * 100))
+    setUnit(next)
+  }
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-sm font-semibold">Papers</h3>
+          <button onClick={addRow} className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90">+ Add</button>
+        </div>
+        <div className="grid grid-cols-[1fr_4.5rem_4.5rem_auto] gap-2 text-xs text-muted-foreground mb-1 px-0.5">
+          <span>Paper</span><span className="text-center">Marks</span><span className="text-center">Out of</span><span className="w-8" />
+        </div>
+        <div className="space-y-2">
+          {rows.map((r, i) => (
+            <div key={i} className="grid grid-cols-[1fr_4.5rem_4.5rem_auto] items-center gap-2">
+              <input type="text" value={r.name} onChange={(e) => update(i, { name: e.target.value })} aria-label={`Paper ${i + 1} name`} className="min-w-0 rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+              <input type="number" inputMode="decimal" min="0" value={r.scored} placeholder="to sit" onChange={(e) => update(i, { scored: e.target.value })} aria-label={`${r.name || `Paper ${i + 1}`} marks scored, blank if not yet sat`} className={`${inputCls} placeholder:text-xs`} />
+              <input type="number" inputMode="decimal" min="1" value={r.outOf} onChange={(e) => update(i, { outOf: e.target.value })} aria-label={`${r.name || `Paper ${i + 1}`} maximum marks`} className={inputCls} />
+              <button onClick={() => removeRow(i)} aria-label={`Remove ${r.name || `paper ${i + 1}`}`} className="w-8 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">Leave the marks blank for a paper you have not sat yet. Marks are added up as they stand, so where your board scales a component, enter the scaled mark.</p>
+      </div>
+
+      {over && (
+        <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-sm text-orange-800 dark:text-orange-300 text-center">
+          A paper has more marks than its maximum, so it is counted at full marks. Check the figures.
+        </div>
+      )}
+
+      <div>
+        <p className="text-sm font-medium mb-2">Target overall</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <div role="group" aria-label="Target given as" className="flex gap-1">
+            <button onClick={() => switchUnit('pct')} aria-pressed={unit === 'pct'} className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${unit === 'pct' ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent'}`}>Per cent</button>
+            <button onClick={() => switchUnit('marks')} aria-pressed={unit === 'marks'} className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${unit === 'marks' ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent'}`}>Marks</button>
+          </div>
+          <label className="flex items-center gap-1 text-sm">
+            <span className="sr-only">{unit === 'pct' ? 'Target in per cent of the total' : 'Target in marks out of the total'}</span>
+            <input type="number" inputMode="decimal" min="0" value={target} onChange={(e) => setTarget(e.target.value)} className={`w-24 ${inputCls}`} />
+            <span className="text-muted-foreground">{unit === 'pct' ? '% of the total' : `out of ${pct(s.totalOutOf)}`}</span>
+          </label>
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">A-level grade boundaries are published as a mark out of the total, so a past boundary can go in as a target in marks.</p>
+      </div>
+
+      <div className="space-y-4 animate-fade-in-up" aria-live="polite">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="rounded-2xl bg-primary/10 p-5 text-center">
+            <p className="text-sm text-muted-foreground">{s.finalPct !== null ? 'Total' : `Marks so far (${pct(s.doneOutOf)} of ${pct(s.totalOutOf)} marked)`}</p>
+            <p className="text-4xl font-bold text-primary mt-1">{s.doneOutOf > 0 ? `${pct(s.scoredSoFar)} / ${pct(s.finalPct !== null ? s.totalOutOf : s.doneOutOf)}` : '–'}</p>
+            {s.finalPct !== null && <p className="text-base font-semibold mt-1">{pct(s.finalPct)}%</p>}
+            {s.finalPct === null && s.pctSoFar !== null && <p className="text-base font-semibold mt-1">{pct(s.pctSoFar)}% so far</p>}
+            {s.finalPct === null && s.totalOutOf > 0 && <p className="text-xs text-muted-foreground mt-1">Final total will be between {pct(s.scoredSoFar)} and {pct(s.scoredSoFar + s.remainingOutOf)} out of {pct(s.totalOutOf)} ({pct((s.scoredSoFar / s.totalOutOf) * 100)}% to {pct(((s.scoredSoFar + s.remainingOutOf) / s.totalOutOf) * 100)}%)</p>}
+          </div>
+          <div className={`rounded-2xl p-5 text-center ${!need || need.status === 'complete' ? 'bg-muted/50' : need.status === 'unreachable' ? 'bg-destructive/10' : 'bg-green-100 dark:bg-green-950'}`}>
+            {s.totalOutOf <= 0 ? (
+              <p className="text-sm text-muted-foreground">Give each paper its maximum mark.</p>
+            ) : !need ? (
+              <p className="text-sm text-muted-foreground">Enter a target.</p>
+            ) : need.status === 'complete' ? (
+              <>
+                <p className="text-sm text-muted-foreground">Target {targetLabel}</p>
+                <p className="text-2xl font-bold mt-1">{s.scoredSoFar >= need.targetMarks - 1e-9 ? 'Reached' : 'Missed'}</p>
+                <p className="text-xs text-muted-foreground mt-1">Every paper has a mark. Blank one to see what you need on it.</p>
+              </>
+            ) : (
+              <>
+                <p className="text-sm text-muted-foreground">Needed on {pending.length === 1 ? pending[0].name || 'the last paper' : `the remaining ${pct(s.remainingOutOf)} marks`} for {targetLabel}</p>
+                <p className={`text-4xl font-bold mt-1 ${need.status === 'unreachable' ? 'text-destructive' : 'text-green-700 dark:text-green-400'}`}>
+                  {need.status === 'secured' ? 'Secured' : need.status === 'unreachable' ? 'Out of reach' : `${need.marks} / ${pct(s.remainingOutOf)}`}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {need.status === 'secured' ? `You have ${pct(s.scoredSoFar)} already, enough even with 0 on what is left.`
+                    : need.status === 'unreachable' ? `It would take ${need.marks} marks, and only ${pct(s.remainingOutOf)} are left.`
+                    : `${pct(need.pctOfRemaining as number)}% of the marks left, rounded up to a whole mark${pending.length > 1 ? ', in total across the papers still to sit' : ''}.`}
+                </p>
+              </>
+            )}
+          </div>
+        </div>
+
+        {s.totalOutOf > 0 && (
+          <div className="space-y-1">
+            {papers.map((p, i) => p.outOf > 0 && (
+              <div key={i} className="flex items-center justify-between gap-3 text-sm">
+                <span className="text-muted-foreground">{p.name || `Paper ${i + 1}`} (out of {pct(p.outOf)}, {pct((p.outOf / s.totalOutOf) * 100)}% of the total)</span>
+                <span className="font-medium tabular-nums">{p.scored === null ? 'not yet' : `${pct(p.scored)} = ${pct((p.scored / p.outOf) * 100)}%`}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <p className="text-xs text-muted-foreground">
+          A percentage is not a grade: exam boards set grade boundaries after each summer&apos;s marking, and they move from year to year. If papers count for more or less than their share of the marks, use the weights tab.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+export default function WeightedGradeCalculator() {
+  return (
+    <CalcTabs
+      label="Weighted grade calculators"
+      tabs={[
+        { id: 'by-weight', label: 'Weights and percentages', render: () => <ByWeight /> },
+        { id: 'raw-marks', label: 'Raw marks', render: () => <RawMarks /> },
+      ]}
+    />
   )
 }

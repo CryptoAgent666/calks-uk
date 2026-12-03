@@ -23,6 +23,7 @@ export const SLUG_ALIASES: Record<string, { to: string; hash?: string }> = {
   'rental-yield-calculator': { to: 'buy-to-let-yield-calculator' },
   'mortgage-overpayment-calculator': { to: 'mortgage-early-repayment-calculator' },
   'contractor-vs-perm-calculator': { to: 'employee-vs-contractor-calculator' },
+  'exam-score-calculator': { to: 'weighted-grade-calculator', hash: 'raw-marks' },
 }
 
 /** The slug a stored favourite or recent should point at today. */
