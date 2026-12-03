@@ -6,6 +6,7 @@ import FavoriteButton from '@/components/FavoriteButton'
 import AuthorByline from '@/components/AuthorByline.astro'
 import QuickAnswer from '@/components/QuickAnswer.astro'
 import { CALCULATORS, getCalculatorBySlug, getRelatedCalculators } from '@/data/calculators'
+import { getNextCalculations } from '@/data/next-calcs'
 import { CATEGORIES } from '@/data/categories'
 import { CALCULATOR_FAQS } from '@/data/faqs'
 import { CALCULATOR_CONTENT } from '@/data/calculator-content'
@@ -21,7 +22,13 @@ export const getStaticPaths: GetStaticPaths = () => {
 const { slug } = Astro.params
 const calc = getCalculatorBySlug(slug as string)!
 const category = CATEGORIES[calc.category]
-const related = getRelatedCalculators(slug as string)
+// "Next calculation" (under the result) and the sidebar never repeat each other: the sidebar
+// keeps its six links, drawn from the related list minus whatever the block above already shows.
+const next = getNextCalculations(slug as string)
+const nextSlugs = new Set(next.map((n) => n.calc.slug))
+const related = getRelatedCalculators(slug as string, 6 + nextSlugs.size)
+  .filter((r) => !nextSlugs.has(r.slug))
+  .slice(0, 6)
 const faqs = CALCULATOR_FAQS[slug as string] || []
 const content = CALCULATOR_CONTENT[slug as string]
 
@@ -101,9 +108,37 @@ const schemas = [
         {content?.quickAnswer && <div class="print:hidden"><QuickAnswer answer={content.quickAnswer} /></div>}
 
         <!-- Calculator Component -->
-        <div class="rounded-2xl border border-border bg-card p-6 shadow-sm">
+        {/* data-calc-root: the calculator_use event listens here (src/scripts/analytics.ts) */}
+        <div class="rounded-2xl border border-border bg-card p-6 shadow-sm" data-calc-root={calc.slug}>
           <CalculatorRenderer client:visible slug={slug as string} />
         </div>
+
+        {/* Next calculation: 2-3 follow-on calculators straight under the result (src/data/next-calcs.ts).
+            Card text is <span>, not <p>: AdSense auto ads insert in-page units between consecutive <p>s. */}
+        {next.length > 0 && (
+          <nav aria-labelledby="next-calc-heading" class="print:hidden">
+            <h2 id="next-calc-heading" class="text-sm font-semibold text-muted-foreground mb-2">Next calculation</h2>
+            <ul class={`grid grid-cols-1 gap-2 ${next.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+              {next.map((n, i) => (
+                <li>
+                  <a
+                    href={`/calculator/${n.calc.slug}/`}
+                    data-next-calc={n.calc.slug}
+                    data-placement="below_result"
+                    data-position={i + 1}
+                    class="group flex h-full items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 hover:border-primary/50 hover:bg-accent transition-colors"
+                  >
+                    <span class="min-w-0 flex-1">
+                      <span class="block text-sm font-medium leading-snug group-hover:text-primary transition-colors">{n.calc.title}</span>
+                      {n.why && <span class="mt-0.5 block text-xs leading-snug text-muted-foreground">{n.why}</span>}
+                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-muted-foreground group-hover:text-primary transition-colors" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <!-- Disclaimer -->
         <Disclaimer category={calc.category} slug={calc.slug} />
@@ -180,10 +215,13 @@ const schemas = [
           <div class="rounded-2xl border border-border bg-card p-5">
             <h2 class="text-lg font-semibold mb-4">Related Calculators</h2>
             <ul class="space-y-3">
-              {related.map((r) => (
+              {related.map((r, i) => (
                 <li>
                   <a
                     href={`/calculator/${r.slug}/`}
+                    data-next-calc={r.slug}
+                    data-placement="sidebar"
+                    data-position={i + 1}
                     class="flex items-center gap-3 p-2 -mx-2 rounded-lg hover:bg-accent transition-colors group"
                   >
                     <div class={`flex h-8 w-8 items-center justify-center rounded-lg ${category.color} shrink-0`}>
@@ -204,4 +242,8 @@ const schemas = [
       </aside>
     </div>
   </div>
+  <script>
+    import { initCalculatorPageEvents } from '../../scripts/analytics'
+    initCalculatorPageEvents()
+  </script>
 </Layout>

@@ -128,7 +128,7 @@ export default function HeaderSearch() {
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setActive(0) }}
                 onKeyDown={onInputKey}
-                placeholder="Search 339 calculators… (e.g. take-home pay, stamp duty)"
+                placeholder="Search 341 calculators… (e.g. take-home pay, stamp duty)"
                 aria-label="Search calculators"
                 className="w-full bg-transparent pl-11 pr-4 py-3.5 text-base focus:outline-none border-b border-border"
               />

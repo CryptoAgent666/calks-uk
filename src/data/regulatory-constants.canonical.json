@@ -1098,7 +1098,8 @@
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/SavingsInterestTaxCalculator.tsx",
         "src/components/calculators/SelfAssessmentCalculator.tsx",
-        "src/components/calculators/SettlementAgreementCalculator.tsx"
+        "src/components/calculators/SettlementAgreementCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -9385,7 +9386,8 @@
         "src/components/calculators/PayrollCalculator.tsx",
         "src/components/calculators/SalarySacrificeCalculator.tsx",
         "src/components/calculators/SavingsInterestTaxCalculator.tsx",
-        "src/components/calculators/SelfAssessmentCalculator.tsx"
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -9442,7 +9444,9 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/self-assessment.ts",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/rates-and-allowances-hmrc-interest-rates-for-late-and-early-payments/rates-and-allowances-hmrc-interest-rates",
       "status": "current",
@@ -10735,7 +10739,8 @@
         "src/data/faqs.ts",
         "src/data/tax-trap.ts",
         "src/data/second-job.ts",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -10854,7 +10859,8 @@
         "src/data/faqs.ts",
         "src/data/tax-trap.ts",
         "src/data/second-job.ts",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -11012,7 +11018,8 @@
         "src/data/faqs.ts",
         "src/data/tax-trap.ts",
         "src/data/second-job.ts",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -15511,7 +15518,8 @@
       "used_by": [
         "src/components/calculators/SelfAssessmentCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/self-employed-national-insurance-rates",
       "status": "current",
@@ -15559,7 +15567,8 @@
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/voluntary-ni.ts",
-        "src/components/calculators/VoluntaryNiCalculator.tsx"
+        "src/components/calculators/VoluntaryNiCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/self-employed-national-insurance-rates",
       "status": "current",
@@ -15613,7 +15622,8 @@
         "src/components/calculators/SelfAssessmentCalculator.tsx",
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdCalculator.tsx"
+        "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/self-employed-national-insurance-rates",
       "status": "current",
@@ -15638,7 +15648,8 @@
         "src/components/calculators/SelfAssessmentCalculator.tsx",
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdCalculator.tsx"
+        "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/self-employed-national-insurance-rates",
       "status": "current",
@@ -15666,7 +15677,8 @@
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
         "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/self-employed-national-insurance-rates",
       "status": "current",
@@ -15691,7 +15703,8 @@
         "src/components/calculators/SelfAssessmentCalculator.tsx",
         "src/components/calculators/SideHustleTaxCalculator.tsx",
         "src/components/calculators/SoleTraderTaxCalculator.tsx",
-        "src/components/calculators/SoleTraderVsLtdCalculator.tsx"
+        "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/self-employed-national-insurance-rates",
       "status": "current",
@@ -16377,21 +16390,30 @@
     },
     {
       "key": "payments_on_account_threshold",
-      "value": "1000",
+      "value": 1000,
       "unit": "GBP",
       "law": "HMRC Payments on Account",
-      "theme": "other",
+      "theme": "self_assessment",
       "surfaces": [
+        "computed",
         "prose"
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/calculators.ts"
+        "src/data/calculators.ts",
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/components/calculators/PaymentsOnAccountCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/understand-self-assessment-bill/payments-on-account",
       "status": "current",
       "change_frequency": "",
-      "note": "self-assessment/freelance: POA apply if tax bill over £1,000 and <80% collected at source; 2 advance payments of 50%"
+      "note": "No payments on account if the relevant amount (tax after deductions at source) is less than GBP1,000, or if more than 80% was deducted at source; exactly GBP1,000 or exactly 80% means they are due (TMA 1970 s59A, SI 1996/1654 reg 3). Corrects the older wording over GBP1,000 / under 80%.",
+      "official_value": 1000,
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source",
+      "confidence": "high"
     },
     {
       "key": "payments_on_account_trigger",
@@ -17485,7 +17507,8 @@
         "src/components/calculators/SixtyPercentTaxTrapCalculator.tsx",
         "src/components/calculators/SecondJobTaxCalculator.tsx",
         "src/data/budget-2026.ts",
-        "src/components/calculators/Budget2026Calculator.tsx"
+        "src/components/calculators/Budget2026Calculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -17629,7 +17652,8 @@
         "src/data/faqs.ts",
         "src/data/tax-trap.ts",
         "src/components/calculators/SixtyPercentTaxTrapCalculator.tsx",
-        "src/data/calculators.ts"
+        "src/data/calculators.ts",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/income-tax-rates",
       "status": "current",
@@ -20706,7 +20730,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/ScottishIncomeTaxCalculator.tsx"
+        "src/components/calculators/ScottishIncomeTaxCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.scot/publications/scottish-income-tax-technical-factsheet/",
       "status": "current",
@@ -20791,7 +20816,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/ScottishIncomeTaxCalculator.tsx"
+        "src/components/calculators/ScottishIncomeTaxCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.scot/publications/scottish-income-tax-technical-factsheet/",
       "status": "current",
@@ -20900,7 +20926,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/ScottishIncomeTaxCalculator.tsx"
+        "src/components/calculators/ScottishIncomeTaxCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.scot/publications/scottish-income-tax-technical-factsheet/",
       "status": "current",
@@ -20983,7 +21010,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/ScottishIncomeTaxCalculator.tsx"
+        "src/components/calculators/ScottishIncomeTaxCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.scot/publications/scottish-income-tax-technical-factsheet/",
       "status": "current",
@@ -21128,7 +21156,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/ScottishIncomeTaxCalculator.tsx"
+        "src/components/calculators/ScottishIncomeTaxCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.scot/publications/scottish-income-tax-technical-factsheet/",
       "status": "current",
@@ -22337,7 +22366,10 @@
         "computed"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/self-assessment-tax-returns/penalties",
       "status": "current",
@@ -22359,12 +22391,19 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/self-assessment-tax-returns/penalties",
       "status": "current",
       "change_frequency": "",
-      "note": "5% late payment surcharge at 30 days (self-assessment-tax-calculator)"
+      "note": "5% late payment surcharge at 30 days (self-assessment-tax-calculator); same 5% again on tax unpaid at 6 and 12 months (FA 2009 Sch 56 para 3)",
+      "official_value": "5",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source",
+      "confidence": "high"
     },
     {
       "key": "self_assessment_online_deadline",
@@ -22376,7 +22415,9 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/self-assessment.ts",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/self-assessment-tax-returns/deadlines",
       "status": "current",
@@ -22398,7 +22439,9 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/self-assessment.ts",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/self-assessment-tax-returns/deadlines",
       "status": "current",
@@ -22420,7 +22463,8 @@
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/self-assessment-tax-returns/deadlines",
       "status": "current",
@@ -32355,7 +32399,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/TaxYearComparisonCalculator.tsx"
+        "src/components/calculators/TaxYearComparisonCalculator.tsx",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past",
       "status": "current",
@@ -36215,24 +36260,28 @@
     {
       "key": "hmrc_late_payment_interest_rate",
       "status": "current",
-      "verified_date": "2026-11-09",
+      "verified_date": "2026-12-03",
       "confidence": "high",
-      "value": 7.75,
+      "value": 8.0,
       "unit": "percent",
-      "official_value": 7.75,
+      "official_value": 8.0,
       "law": "HMRC late payment interest = Bank Rate + 4% (from 6 Apr 2025)",
       "theme": "self_assessment",
       "surfaces": [
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/components/calculators/PaymentsOnAccountCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/rates-and-allowances-hmrc-interest-rates-for-late-and-early-payments/rates-and-allowances-hmrc-interest-rates",
-      "note": "7.75% until 23 November 2026; 8.00% from 24 November 2026 (base 4% + 4%).",
+      "note": "8.00% from 24 November 2026 (Bank Rate 4% + 4%); 7.75% from 9 January 2026 to 23 November 2026. Full history since 7 April 2020 in src/data/self-assessment.ts HMRC_LATE_INTEREST.",
       "change_frequency": "with Bank Rate",
-      "changes_next_fy": "8.00 from 24 November 2026; repayment interest 3.00.",
-      "verify_method": "monitor alert 2026-11-09"
+      "changes_next_fy": "moves with every Bank Rate change",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
     },
     {
       "key": "rd_claim_notification_deadline_months",
@@ -37913,7 +37962,8 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/self-assessment.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax",
       "status": "current",
@@ -39959,7 +40009,7 @@
     },
     {
       "key": "hmrc_repayment_interest_rate",
-      "value": 2.75,
+      "value": 3.0,
       "unit": "percent",
       "law": "HMRC interest rates",
       "theme": "tax",
@@ -39972,12 +40022,12 @@
       "source_url": "https://www.gov.uk/government/publications/rates-and-allowances-hmrc-interest-rates-for-late-and-early-payments/rates-and-allowances-hmrc-interest-rates",
       "status": "current",
       "change_frequency": "",
-      "note": "Base minus 1%, minimum 0.5%.",
-      "official_value": 2.75,
+      "note": "Bank Rate minus 1%, minimum 0.5%. 3.00% from 24 November 2026; 2.75% before. Not currently quoted in prose.",
+      "official_value": 3.0,
       "confidence": "high",
-      "changes_next_fy": "3.00 from 24 November 2026.",
-      "verified_date": "2026-11-09",
-      "verify_method": "monitor alert 2026-11-09"
+      "changes_next_fy": "moves with every Bank Rate change",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
     },
     {
       "key": "premium_bonds_prize_allocation_nov_2026",
@@ -41405,7 +41455,10 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/self-assessment-tax-returns/penalties",
       "status": "current",
@@ -43343,6 +43396,444 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-03",
       "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+    },
+    {
+      "key": "sa_late_filing_daily_penalty",
+      "value": 10,
+      "unit": "GBP/day",
+      "law": "FA 2009 Sch 55 para 4",
+      "theme": "self_assessment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/self-assessment-tax-returns/penalties",
+      "status": "current",
+      "change_frequency": "",
+      "note": "From 3 months after the filing date (1 May for an online return due 31 January), for up to 90 days.",
+      "official_value": 10,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "sa_late_filing_daily_penalty_days",
+      "value": 90,
+      "unit": "days",
+      "law": "FA 2009 Sch 55 para 4",
+      "theme": "self_assessment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/self-assessment-tax-returns/penalties",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": 90,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "sa_late_filing_tax_geared_rate",
+      "value": 5,
+      "unit": "percent",
+      "law": "FA 2009 Sch 55 paras 5-6",
+      "theme": "self_assessment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/self-assessment-tax-returns/penalties",
+      "status": "current",
+      "change_frequency": "",
+      "note": "At 6 and again at 12 months after the filing date: 5% of the tax due or GBP300, whichever is greater.",
+      "official_value": 5,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "sa_late_filing_tax_geared_minimum",
+      "value": 300,
+      "unit": "GBP",
+      "law": "FA 2009 Sch 55 paras 5-6",
+      "theme": "self_assessment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/self-assessment-tax-returns/penalties",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": 300,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "sa_late_filing_12_month_withheld_rates",
+      "value": "70% deliberate; 100% deliberate and concealed (higher for offshore matters)",
+      "unit": "text",
+      "law": "FA 2009 Sch 55 para 6",
+      "theme": "self_assessment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2009/10/schedule/55/paragraph/6",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "70% deliberate; 100% deliberate and concealed (higher for offshore matters)",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "sa_late_payment_penalty_dates",
+      "value": "5% of tax unpaid after 30 days, 5 months later and 11 months later (6 and 12 months after the due date)",
+      "unit": "text",
+      "law": "FA 2009 Sch 56 para 3",
+      "theme": "self_assessment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/self-assessment-tax-returns/penalties",
+      "status": "current",
+      "change_frequency": "",
+      "note": "For a 31 January due date: 3 March, 3 August and 3 February in non-leap years.",
+      "official_value": "5% of tax unpaid after 30 days, 5 months later and 11 months later (6 and 12 months after the due date)",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "payments_on_account_deducted_share",
+      "value": 80,
+      "unit": "percent",
+      "law": "TMA 1970 s59A; SI 1996/1654 reg 3",
+      "theme": "self_assessment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/components/calculators/PaymentsOnAccountCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/understand-self-assessment-bill/payments-on-account",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No payments on account if more than 80% of the income tax and Class 4 was deducted at source; exactly 80% means they are due.",
+      "official_value": 80,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "payments_on_account_share",
+      "value": 50,
+      "unit": "percent",
+      "law": "TMA 1970 s59A",
+      "theme": "self_assessment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/components/calculators/PaymentsOnAccountCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/understand-self-assessment-bill/payments-on-account",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Each payment is half of the relevant amount; due 31 January and 31 July.",
+      "official_value": 50,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "payments_on_account_excludes",
+      "value": "Capital Gains Tax and student loan repayments",
+      "unit": "text",
+      "law": "TMA 1970 s59A",
+      "theme": "self_assessment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PaymentsOnAccountCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/understand-self-assessment-bill/payments-on-account",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "Capital Gains Tax and student loan repayments",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "payments_on_account_reform_2029",
+      "value": "From April 2029 smaller, more regular in-year payments (Direct Debit or PAYE), 2029/30 transition year; 31 January filing deadline kept",
+      "unit": "text",
+      "law": "Budget 2026",
+      "theme": "self_assessment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "From April 2029 smaller, more regular in-year payments (Direct Debit or PAYE), 2029/30 transition year; 31 January filing deadline kept",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "mtd_itsa_late_payment_penalty_2026_27",
+      "value": 3,
+      "unit": "percent",
+      "law": "FA 2021 Sch 26",
+      "theme": "self_assessment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/penalties-for-income-tax-self-assessment-volunteers",
+      "status": "current",
+      "change_frequency": "",
+      "note": "3% of tax unpaid at day 15 and again at day 30, then 10% a year from day 31; no penalty in 2026/27 for paying within 30 days. 4% from 2027/28.",
+      "official_value": 3,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "mtd_itsa_late_payment_annual_rate",
+      "value": 10,
+      "unit": "percent a year",
+      "law": "FA 2021 Sch 26",
+      "theme": "self_assessment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/penalties-for-income-tax-self-assessment-volunteers",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": 10,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "mtd_itsa_points_threshold",
+      "value": 4,
+      "unit": "points",
+      "law": "FA 2021 Sch 24",
+      "theme": "self_assessment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/penalties-for-income-tax-self-assessment-volunteers",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Annual return filers outside MTD from April 2027: 2 points.",
+      "official_value": 4,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "mtd_itsa_points_threshold_annual_filers",
+      "value": 2,
+      "unit": "points",
+      "law": "FA 2021 Sch 24",
+      "theme": "self_assessment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/penalties-for-income-tax-self-assessment-volunteers",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": 2,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "mtd_itsa_points_penalty",
+      "value": 200,
+      "unit": "GBP",
+      "law": "FA 2021 Sch 24",
+      "theme": "self_assessment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/penalties-for-income-tax-self-assessment-volunteers",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Not for the 2025/26 return: the current FA 2009 Sch 55 penalties still apply to returns due 31 January 2027.",
+      "official_value": 200,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "ni_class2_small_profits_threshold_2025_26",
+      "value": 6845,
+      "unit": "GBP",
+      "law": "NI Class 2 self-employed",
+      "theme": "self_assessment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/rates-and-allowances-national-insurance-contributions/rates-and-allowances-national-insurance-contributions",
+      "status": "current",
+      "change_frequency": "",
+      "note": "2025/26 return; 7,105 for 2026/27.",
+      "official_value": 6845,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "ni_class2_weekly_rate_2025_26",
+      "value": 3.5,
+      "unit": "GBP/week",
+      "law": "NI Class 2 self-employed",
+      "theme": "self_assessment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/rates-and-allowances-national-insurance-contributions/rates-and-allowances-national-insurance-contributions",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Voluntary only since 6 April 2024; 3.65 for 2026/27.",
+      "official_value": 3.5,
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+    },
+    {
+      "key": "sa_deadlines_2025_26",
+      "value": "Online return and tax 31 January 2027; paper return 31 October 2026; second payment on account 31 July 2027; register by 5 October 2026",
+      "unit": "text",
+      "law": "TMA 1970 ss8, 59A, 59B",
+      "theme": "self_assessment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/components/calculators/PaymentsOnAccountCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/self-assessment-tax-returns/deadlines",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "Online return and tax 31 January 2027; paper return 31 October 2026; second payment on account 31 July 2027; register by 5 October 2026",
+      "confidence": "high",
+      "verified_date": "2026-12-03",
+      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
     }
   ],
   "status_summary": {
