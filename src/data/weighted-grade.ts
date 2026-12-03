@@ -56,6 +56,70 @@ export function markNeeded(items: Component[], target: number): Need {
   return { target, mark, status }
 }
 
+/**
+ * Raw marks, for the "Raw marks" tab (formerly exam-score-calculator, merged December 2026).
+ *
+ * Each paper has the marks scored, or null while it is still to sit, and its maximum. Marks
+ * are added straight up, which is how a board totals papers that are not scaled (AQA Chemistry
+ * 7405: 105 + 105 + 90 = 300, every paper x1, grade boundaries set on that total). Where a board
+ * scales components first, the reader enters scaled marks or uses the weights tab.
+ */
+export interface Paper { name: string; scored: number | null; outOf: number }
+
+export interface RawSummary {
+  totalOutOf: number
+  doneOutOf: number
+  remainingOutOf: number
+  scoredSoFar: number
+  /** Percentage on the papers marked so far (null before any mark) */
+  pctSoFar: number | null
+  /** Overall percentage once every paper has a mark (null while any is still to sit) */
+  finalPct: number | null
+}
+
+export function rawSummary(papers: Paper[]): RawSummary {
+  const valid = papers.filter((p) => p.outOf > 0)
+  const totalOutOf = valid.reduce((s, p) => s + p.outOf, 0)
+  const done = valid.filter((p) => p.scored !== null)
+  const doneOutOf = done.reduce((s, p) => s + p.outOf, 0)
+  const scoredSoFar = done.reduce((s, p) => s + Math.min(p.outOf, Math.max(0, p.scored as number)), 0)
+  const remainingOutOf = totalOutOf - doneOutOf
+  return {
+    totalOutOf,
+    doneOutOf,
+    remainingOutOf,
+    scoredSoFar,
+    pctSoFar: doneOutOf > 0 ? (scoredSoFar / doneOutOf) * 100 : null,
+    finalPct: totalOutOf > 0 && remainingOutOf === 0 ? (scoredSoFar / totalOutOf) * 100 : null,
+  }
+}
+
+export interface RawNeed {
+  /** Target as a mark out of the total (may be fractional when set as a percentage) */
+  targetMarks: number
+  /** Whole marks still needed across the papers to come, rounded up */
+  marks: number | null
+  /** Those marks as a percentage of the marks still available */
+  pctOfRemaining: number | null
+  status: NeedStatus
+}
+
+/**
+ * Whole marks needed on the papers still to sit to reach `targetMarks` out of the total.
+ * Rounded up, because a fraction of a mark short is still short: 70% of 255 is 178.5, so 179.
+ * The small allowance stops float noise (0.7 x 300 = 210.00000000000003) adding a mark.
+ */
+export function rawMarksNeeded(papers: Paper[], targetMarks: number): RawNeed {
+  const s = rawSummary(papers)
+  if (s.totalOutOf <= 0 || s.remainingOutOf <= 0) return { targetMarks, marks: null, pctOfRemaining: null, status: 'complete' }
+  const marks = Math.ceil(targetMarks - s.scoredSoFar - 1e-9)
+  const status: NeedStatus = marks <= 0 ? 'secured' : marks > s.remainingOutOf ? 'unreachable' : 'possible'
+  return { targetMarks, marks, pctOfRemaining: (marks / s.remainingOutOf) * 100, status }
+}
+
+/** A target given as a percentage of the total, in marks: 70% of 300 = 210. */
+export const targetMarksFromPct = (targetPct: number, totalOutOf: number) => (targetPct / 100) * totalOutOf
+
 /** The four honours boundaries as targets: First 70, 2:1 60, 2:2 50, Third 40. */
 export const CLASS_TARGETS = HONOURS_BANDS.map((b) => ({ label: b.short, mark: b.min }))
 

@@ -1,15 +1,25 @@
 import { useState } from 'react'
 
 const UCAS_POINTS: Record<string, number> = { 'A*': 56, 'A': 48, 'B': 40, 'C': 32, 'D': 24, 'E': 16 }
+const GRADES = Object.keys(UCAS_POINTS)
+const rank = (g: string) => GRADES.indexOf(g)
 
-// Bands are read from the best three grades, the usual basis for offers.
-// 128 to 143 (ABB to AAB) is the lower part of the typical Russell Group range of AAA to ABB.
-function offerBand(best3Points: number) {
-  if (best3Points >= 144) return 'Russell Group / top universities (AAA or above)'
-  if (best3Points >= 128) return 'Strong: within the typical Russell Group range (ABB to AAB)'
-  if (best3Points >= 96) return 'Many universities available (CCC to BBB)'
-  if (best3Points >= 64) return 'Some university places available'
-  return 'Foundation year or alternative routes'
+// Three-grade offers from the top of the scale down. These are grade profiles only, not a claim
+// about which universities ask for them: offers are set course by course (UCAS), and the page
+// copy cites the few that were checked at source (Oxford, Cambridge, December 2026).
+const GRADE_OFFERS = ['A*A*A', 'A*AA', 'AAA', 'AAB', 'ABB', 'BBB', 'BBC', 'BCC', 'CCC', 'CCD', 'CDD', 'DDD']
+
+const split = (profile: string) => profile.match(/A\*|[A-E]/g) ?? []
+
+/**
+ * A grade offer is met grade by grade, not on points: A*BC is 128 points like ABB but misses an
+ * ABB offer because the C is below a B. With both lists sorted best first, the offer is met when
+ * each of the best three grades is at least the offer grade in the same position.
+ */
+export function meetsOffer(best3: string[], offer: string): boolean {
+  const want = split(offer)
+  if (best3.length < want.length) return false
+  return want.every((g, i) => rank(best3[i]) <= rank(g))
 }
 
 export default function ALevelGradeCalculator() {
@@ -26,7 +36,11 @@ export default function ALevelGradeCalculator() {
   // Every grade entered, for offers made in tariff points
   const totalPoints = grades.reduce((s, g) => s + points(g), 0)
   const hasThree = grades.length >= 3
-  const uniLevel = hasThree ? offerBand(best3Points) : 'Add at least three A-levels to compare with typical offers'
+  const highestMet = hasThree ? GRADE_OFFERS.find((o) => meetsOffer(best3, o)) : undefined
+  const sameUcasNotMet = hasThree ? GRADE_OFFERS.find((o) => !meetsOffer(best3, o) && split(o).reduce((s, g) => s + points(g), 0) <= best3Points) : undefined
+  const offerLine = !hasThree
+    ? 'Add at least three A-levels to compare with grade offers'
+    : highestMet ? `Meets a grade offer of ${highestMet} or lower` : `Below a grade offer of ${GRADE_OFFERS[GRADE_OFFERS.length - 1]}`
 
   return (
     <div className="space-y-6">
@@ -47,8 +61,13 @@ export default function ALevelGradeCalculator() {
           <p className="text-sm text-muted-foreground">{hasThree ? 'Best three grades' : 'Grades entered'}</p>
           {best3.length > 0 && <p className="text-4xl font-bold text-primary mt-1">{best3.join('')}</p>}
           <p className="text-lg font-semibold mt-1">{best3Points} UCAS points</p>
-          <p className="text-sm text-muted-foreground mt-1">{uniLevel}</p>
+          <p className="text-sm text-muted-foreground mt-1">{offerLine}</p>
         </div>
+        {sameUcasNotMet && (
+          <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">
+            {best3.join('')} has at least as many UCAS points as {sameUcasNotMet} ({split(sameUcasNotMet).reduce((s, g) => s + points(g), 0)}) but does not meet an offer of {sameUcasNotMet}, because grade offers are read grade by grade, unless the university says it accepts that mix. An offer of the same number of UCAS points would be met.
+          </div>
+        )}
         {grades.length > 3 && (
           <div className="rounded-xl bg-muted/50 p-4 text-center text-sm">
             <p className="text-muted-foreground">All {grades.length} A-levels together</p>
@@ -57,9 +76,20 @@ export default function ALevelGradeCalculator() {
           </div>
         )}
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p className="font-medium text-foreground">UCAS points: </p>
+          <p className="font-medium text-foreground">Grade offers</p>
+          <div className="flex flex-wrap gap-2 mt-2">
+            {GRADE_OFFERS.map((o) => {
+              const met = hasThree && meetsOffer(best3, o)
+              return (
+                <span key={o} className={`px-2 py-1 rounded text-xs ${met ? 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300' : 'bg-muted'}`}>
+                  {o} {met ? 'met' : 'not met'}
+                </span>
+              )
+            })}
+          </div>
+          <p className="mt-3 font-medium text-foreground">UCAS points</p>
           <div className="flex flex-wrap gap-3 mt-1">{Object.entries(UCAS_POINTS).map(([g, p]) => <span key={g} className="px-2 py-1 rounded bg-muted text-xs">{g} = {p}</span>)}</div>
-          <p className="mt-2">Russell Group courses typically ask for AAA to ABB (144 to 128 points from three A-levels). Check individual course requirements.</p>
+          <p className="mt-2">Each university sets its own offer for each course, in grades or in UCAS points, often with a grade in a named subject. Check the course page or the UCAS course search.</p>
         </div>
       </div>
     </div>
