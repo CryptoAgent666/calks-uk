@@ -1,13 +1,22 @@
-// UK price index values from the ONS MM23 dataset, release of 21 October 2026
-// (next release 18 November 2026). Generated from the ONS CSV downloads, do not hand-edit values:
-//   CPI: series D7BT, CPI INDEX 00: ALL ITEMS, 2015=100
-//        https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23
-//   RPI: series CHAW, RPI All Items Index, Jan 1987=100
-//        https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chaw/mm23
+// UK price index values from the ONS MM23 dataset, release of 18 November 2026
+// (October 2026 figures; next release 16 December 2026). Generated from the ONS CSV downloads,
+// do not hand-edit values:
+//   CPI:  series D7BT, CPI INDEX 00: ALL ITEMS, 2015=100 (annual rate D7G7)
+//         https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23
+//   CPIH: series L522, CPIH INDEX 00: ALL ITEMS, 2015=100 (annual rate L55O)
+//         https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l522/mm23
+//   RPI:  series CHAW, RPI All Items Index, Jan 1987=100 (annual rate CZBH)
+//         https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chaw/mm23
 // Annual figures are the ONS annual averages. The current year has no annual average yet, so
 // LATEST_INDEX_MONTH holds the latest published month and stands in for that year.
+// CPI was launched in 1996 and CPIH in 2013 with figures from 2005; the ONS publishes modelled
+// estimates for the earlier years (CPI from 1988, CPIH 1988 to 2004), which are used here as published.
 
-export type InflationSeries = 'cpi' | 'rpi'
+export type InflationSeries = 'cpi' | 'cpih' | 'rpi'
+
+export const SERIES_LABEL: Record<InflationSeries, string> = { cpi: 'CPI', cpih: 'CPIH', rpi: 'RPI' }
+
+export const ONS_RELEASE = { published: '18 November 2026', next: '16 December 2026' }
 
 export const CPI_ANNUAL_INDEX: Record<number, number> = {
   1988: 49.6, 1989: 52.2, 1990: 55.9, 1991: 60.1, 1992: 62.6, 1993: 64.2,
@@ -17,6 +26,16 @@ export const CPI_ANNUAL_INDEX: Record<number, number> = {
   2012: 96.1, 2013: 98.5, 2014: 100.0, 2015: 100.0, 2016: 100.7, 2017: 103.4,
   2018: 105.9, 2019: 107.8, 2020: 108.7, 2021: 111.6, 2022: 121.7, 2023: 130.5,
   2024: 133.9, 2025: 138.4,
+}
+
+export const CPIH_ANNUAL_INDEX: Record<number, number> = {
+  1988: 48.2, 1989: 51.0, 1990: 55.1, 1991: 59.2, 1992: 61.9, 1993: 63.5,
+  1994: 64.9, 1995: 66.6, 1996: 68.5, 1997: 70.0, 1998: 71.3, 1999: 72.6,
+  2000: 73.4, 2001: 74.6, 2002: 75.7, 2003: 76.7, 2004: 77.8, 2005: 79.4,
+  2006: 81.4, 2007: 83.3, 2008: 86.2, 2009: 87.9, 2010: 90.1, 2011: 93.6,
+  2012: 96.0, 2013: 98.2, 2014: 99.6, 2015: 100.0, 2016: 101.0, 2017: 103.6,
+  2018: 106.0, 2019: 107.8, 2020: 108.9, 2021: 111.6, 2022: 120.5, 2023: 128.6,
+  2024: 132.9, 2025: 138.0,
 }
 
 export const RPI_ANNUAL_INDEX: Record<number, number> = {
@@ -29,20 +48,83 @@ export const RPI_ANNUAL_INDEX: Record<number, number> = {
   2023: 373.3, 2024: 386.7, 2025: 402.7,
 }
 
+// ONS annual average inflation rates (%), as published
+export const CPI_ANNUAL_RATE: Record<number, number> = {
+  2000: 0.8, 2001: 1.2, 2002: 1.3, 2003: 1.4, 2004: 1.3, 2005: 2.1, 2006: 2.3, 2007: 2.3,
+  2008: 3.6, 2009: 2.2, 2010: 3.3, 2011: 4.5, 2012: 2.8, 2013: 2.6, 2014: 1.5, 2015: 0.0,
+  2016: 0.7, 2017: 2.7, 2018: 2.5, 2019: 1.8, 2020: 0.9, 2021: 2.6, 2022: 9.1, 2023: 7.3,
+  2024: 2.5, 2025: 3.4,
+}
+
+export const CPIH_ANNUAL_RATE: Record<number, number> = {
+  2000: 1.2, 2001: 1.6, 2002: 1.5, 2003: 1.4, 2004: 1.4, 2005: 2.1, 2006: 2.5, 2007: 2.4,
+  2008: 3.5, 2009: 2.0, 2010: 2.5, 2011: 3.8, 2012: 2.6, 2013: 2.3, 2014: 1.5, 2015: 0.4,
+  2016: 1.0, 2017: 2.6, 2018: 2.3, 2019: 1.7, 2020: 1.0, 2021: 2.5, 2022: 7.9, 2023: 6.8,
+  2024: 3.3, 2025: 3.9,
+}
+
+export const RPI_ANNUAL_RATE: Record<number, number> = {
+  2000: 3.0, 2001: 1.8, 2002: 1.7, 2003: 2.9, 2004: 3.0, 2005: 2.8, 2006: 3.2, 2007: 4.3,
+  2008: 4.0, 2009: -0.5, 2010: 4.6, 2011: 5.2, 2012: 3.2, 2013: 3.0, 2014: 2.4, 2015: 1.0,
+  2016: 1.8, 2017: 3.6, 2018: 3.3, 2019: 2.6, 2020: 1.5, 2021: 4.1, 2022: 11.6, 2023: 9.7,
+  2024: 3.6, 2025: 4.1,
+}
+
+/** Latest published month: index levels and 12-month rates (%). */
 export const LATEST_INDEX_MONTH = {
-  label: 'September 2026',
+  label: 'October 2026',
   year: 2026,
-  cpi: 144.1,
-  rpi: 422.1,
+  cpi: 144.9,
+  cpih: 144.6,
+  rpi: 424.5,
+  rate: { cpi: 3.6, cpih: 3.7, rpi: 4.2 } as Record<InflationSeries, number>,
+}
+
+const ANNUAL_INDEX: Record<InflationSeries, Record<number, number>> = {
+  cpi: CPI_ANNUAL_INDEX, cpih: CPIH_ANNUAL_INDEX, rpi: RPI_ANNUAL_INDEX,
+}
+const ANNUAL_RATE: Record<InflationSeries, Record<number, number>> = {
+  cpi: CPI_ANNUAL_RATE, cpih: CPIH_ANNUAL_RATE, rpi: RPI_ANNUAL_RATE,
 }
 
 /** The index value for a year, or null when the series does not cover it. */
 export function indexForYear(series: InflationSeries, year: number): number | null {
   if (year === LATEST_INDEX_MONTH.year) return LATEST_INDEX_MONTH[series]
-  const table = series === 'cpi' ? CPI_ANNUAL_INDEX : RPI_ANNUAL_INDEX
-  return table[year] ?? null
+  return ANNUAL_INDEX[series][year] ?? null
 }
 
 export function firstIndexYear(series: InflationSeries): number {
-  return Math.min(...Object.keys(series === 'cpi' ? CPI_ANNUAL_INDEX : RPI_ANNUAL_INDEX).map(Number))
+  return Math.min(...Object.keys(ANNUAL_INDEX[series]).map(Number))
+}
+
+/** What an amount from `year` is worth at the latest published month, on one index. */
+export function worthNow(amount: number, series: InflationSeries, year: number): number | null {
+  const from = indexForYear(series, year)
+  return from === null ? null : (amount * LATEST_INDEX_MONTH[series]) / from
+}
+
+const SERIES_ORDER: InflationSeries[] = ['cpi', 'cpih', 'rpi']
+const gbp2 = (n: number) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const pct1 = (n: number) => n.toFixed(1) + '%'
+
+export const WORTH_NOW_YEARS = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2021, 2022, 2023, 2024, 2025]
+
+/** Static table for the page: £100 from each year in latest-month money, on all three indices. */
+export function inflationWorthNowTableHtml() {
+  const rows = WORTH_NOW_YEARS.map((y) => {
+    const cells = SERIES_ORDER.map((s) => `<td>${gbp2(worthNow(100, s, y)!)}</td>`).join('')
+    return `<tr><td><strong>£100 in ${y}</strong></td>${cells}</tr>`
+  }).join('')
+  return `<table><thead><tr><th>Amount and year</th><th>CPI</th><th>CPIH</th><th>RPI</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">Value in ${LATEST_INDEX_MONTH.label} prices: the ONS index for ${LATEST_INDEX_MONTH.label} (CPI ${LATEST_INDEX_MONTH.cpi}, CPIH ${LATEST_INDEX_MONTH.cpih}, RPI ${LATEST_INDEX_MONTH.rpi}) divided by the annual average for the year, times £100. Source: ONS series D7BT, L522 and CHAW, published ${ONS_RELEASE.published}.</p>`
+}
+
+export const RATE_TABLE_YEARS = [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+
+/** Static table for the page: ONS annual average inflation rates, newest first, plus the latest month. */
+export function inflationRateByYearTableHtml() {
+  const latest = `<tr><td><strong>12 months to ${LATEST_INDEX_MONTH.label}</strong></td>${SERIES_ORDER.map((s) => `<td><strong>${pct1(LATEST_INDEX_MONTH.rate[s])}</strong></td>`).join('')}</tr>`
+  const rows = [...RATE_TABLE_YEARS].reverse().map((y) =>
+    `<tr><td>${y}</td>${SERIES_ORDER.map((s) => `<td>${pct1(ANNUAL_RATE[s][y])}</td>`).join('')}</tr>`,
+  ).join('')
+  return `<table><thead><tr><th>Year</th><th>CPI</th><th>CPIH</th><th>RPI</th></tr></thead><tbody>${latest}${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">Annual average rates published by the ONS (series D7G7, L55O and CZBH); the top row is the 12-month rate for the latest month.</p>`
 }
