@@ -36,17 +36,19 @@ export default function SelfAssessmentPenaltyCalculator() {
   const [yearId, setYearId] = useUrlParam('year', '2025-26')
   const [route, setRoute] = useUrlParam('return', 'online')
   const [taxStr, setTaxStr] = useUrlParam('tax', '2,400')
+  const [poaStr, setPoaStr] = useUrlParam('poa', '0')
   const [filed, setFiled] = useUrlParam('filed', '2027-03-15')
   const [paid, setPaid] = useUrlParam('paid', '2027-03-15')
 
   const year = PENALTY_RETURN_YEARS.find((y) => y.id === yearId) ?? PENALTY_RETURN_YEARS[0]
   const paper = route === 'paper'
   const tax = Math.max(0, num(taxStr))
+  const poaPaid = Math.max(0, num(poaStr))
   const datesOk = isValidIso(filed) && isValidIso(paid)
 
   const r = useMemo(
-    () => (datesOk ? estimatePenalties({ yearId: year.id, paper, filedIso: filed, paidIso: paid, taxDue: tax }) : null),
-    [year.id, paper, filed, paid, tax, datesOk],
+    () => (datesOk ? estimatePenalties({ yearId: year.id, paper, filedIso: filed, paidIso: paid, taxDue: tax, poaPaid }) : null),
+    [year.id, paper, filed, paid, tax, poaPaid, datesOk],
   )
 
   // Keep the same lateness when the tax year changes
@@ -85,8 +87,9 @@ export default function SelfAssessmentPenaltyCalculator() {
 
   const tips: string[] = []
   if (r && pm && fm) {
-    if (r.pay1 > 0) tips.push(`Paying by ${fmtDate(addDays(pm.first, -1))} would have avoided the first 5% late payment penalty (${formatCurrency(tax * 0.05)}). Agreeing a payment plan with HMRC before a penalty date stops that penalty too, though interest still runs.`)
-    else if (tax > 0 && r.paymentDaysLate > 0) tips.push(`Paid before ${fmtDate(pm.first)}, so no late payment penalty, only ${formatCurrency(r.interest.total)} of interest.`)
+    if (r.pay1 > 0) tips.push(`Paying by ${fmtDate(addDays(pm.first, -1))} would have avoided the first 5% late payment penalty (${formatCurrency(r.pay1)}). Agreeing a payment plan with HMRC before a penalty date stops that penalty too, though interest still runs.`)
+    else if (r.balancing > 0 && r.paymentDaysLate > 0) tips.push(`Paid before ${fmtDate(pm.first)}, so no late payment penalty, only ${formatCurrency(r.interest.total)} of interest.`)
+    if (r.poaPaid > 0 && (r.sixMonths > 0 || r.twelveMonths > 0)) tips.push(`The 5% filing penalties at 6 and 12 months are worked out on the year's tax of ${formatCurrency(r.tax)}, not on the ${formatCurrency(r.balancing)} left after payments on account, because HMRC does not reduce them for amounts already paid.`)
     if (r.daily > 0 && r.dailyDays < 90) tips.push(`Daily penalties are still running: each extra day before sending the return adds £${LATE_FILING_DAILY}, up to ${fmtDate(fm.dailyLast)}.`)
     if (r.initial > 0 && r.daily === 0 && r.filingDaysLate > 0) tips.push(`Sending the return before ${fmtDate(fm.dailyFrom)} keeps the late filing penalty at £${LATE_FILING_INITIAL}.`)
     if (r.twelveMonths > 0) tips.push('At 12 months HMRC can charge 70% of the tax, or 100% if the information was deliberately withheld and concealed, instead of 5%. This estimate assumes neither.')
@@ -120,13 +123,21 @@ export default function SelfAssessmentPenaltyCalculator() {
             ))}
           </div>
         </div>
-        <div className="sm:col-span-2">
-          <label htmlFor="sap-tax" className="block text-sm font-medium mb-2">Tax owed for the year</label>
+        <div>
+          <label htmlFor="sap-tax" className="block text-sm font-medium mb-2">Tax for the year</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-medium">£</span>
-            <input id="sap-tax" type="text" inputMode="decimal" value={taxStr} onChange={(e) => setTaxStr(e.target.value)} placeholder="2,400" className={`${inputCls} pl-8`} aria-label="Tax owed for the year" />
+            <input id="sap-tax" type="text" inputMode="decimal" value={taxStr} onChange={(e) => setTaxStr(e.target.value)} placeholder="2,400" className={`${inputCls} pl-8`} aria-label="Tax for the year" />
           </div>
-          <p className="text-xs text-muted-foreground mt-1">The balancing payment due on {fmtDate(year.onlineDeadline)}, after any payments on account. Enter 0 if you owe nothing.</p>
+          <p className="text-xs text-muted-foreground mt-1">Income tax, Class 4 NI and Capital Gains Tax on the return, less tax already deducted through PAYE. Enter 0 if you owe nothing.</p>
+        </div>
+        <div>
+          <label htmlFor="sap-poa" className="block text-sm font-medium mb-2">Payments on account already made</label>
+          <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-medium">£</span>
+            <input id="sap-poa" type="text" inputMode="decimal" value={poaStr} onChange={(e) => setPoaStr(e.target.value)} placeholder="0" className={`${inputCls} pl-8`} aria-label="Payments on account already made" />
+          </div>
+          <p className="text-xs text-muted-foreground mt-1">Your January and July payments towards {year.label}; 0 for a first return. They reduce the balancing payment due on {fmtDate(year.onlineDeadline)}, not the 6- and 12-month filing penalties.</p>
         </div>
         <div>
           <label htmlFor="sap-filed" className="block text-sm font-medium mb-2">Return sent on</label>
@@ -155,7 +166,7 @@ export default function SelfAssessmentPenaltyCalculator() {
             <p className="text-sm text-muted-foreground">Penalties and interest</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.extra)}</p>
             <p className="text-sm text-muted-foreground mt-1">
-              Total to pay HMRC: {formatCurrency(r.totalToPay)} ({formatCurrency(tax)} tax + {formatCurrency(r.extra)})
+              Total to pay HMRC: {formatCurrency(r.totalToPay)} ({formatCurrency(r.balancing)} {r.poaPaid > 0 ? 'balancing payment' : 'tax'} + {formatCurrency(r.extra)})
             </p>
           </div>
 
@@ -218,7 +229,7 @@ export default function SelfAssessmentPenaltyCalculator() {
             Interest is HMRC late payment interest, Bank Rate plus 4%: {CURRENT_LATE_INTEREST.rate.toFixed(2)}% from {fmtDate(CURRENT_LATE_INTEREST.from)}, worked out day by day on the unpaid tax. Future dates assume that rate continues. It also runs on unpaid payments on account, which carry no late payment penalty, and on penalties not paid within 30 days. For the {year.label} return these are the penalties that apply even if you joined Making Tax Digital on 6 April 2026; HMRC's points-based penalties start with the 2026/27 return. A reasonable excuse can cancel a penalty on appeal.
           </p>
 
-          <ShareRow params={{ year: year.id, return: route, tax: String(tax), filed, paid }} />
+          <ShareRow params={{ year: year.id, return: route, tax: String(tax), poa: String(poaPaid), filed, paid }} />
         </div>
       )}
     </div>

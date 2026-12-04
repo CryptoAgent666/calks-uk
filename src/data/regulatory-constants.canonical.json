@@ -508,7 +508,9 @@
       "note": "MileageAllowanceCalculator: AMAP additional passenger allowance per mile per passenger (PASSENGER = 0.05 = 5p/mile)",
       "official_value": "0.05",
       "confidence": "high",
-      "freshness_note": "Passenger payment rate (carrying fellow employees) is 5p per passenger per business mile (GBP 0.05), unchanged for 2026-27. Not part of the AMAP table that was uprated."
+      "freshness_note": "Passenger payment rate (carrying fellow employees) is 5p per passenger per business mile (GBP 0.05), unchanged for 2026-27. Not part of the AMAP table that was uprated.",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "annual_investment_allowance",
@@ -7839,12 +7841,12 @@
       "source_url": "https://www.gov.uk/employment-tribunals/make-a-claim",
       "status": "current",
       "change_frequency": "",
-      "note": "6 months for matters arising on or after 1 Oct 2026 (ERA 2025 s.152 + Sch 12, SI 2026/954); 3 months for earlier events. Round 10 2026-10-19: fixed on employment-tribunal, redundancy-pay, notice-period, date-calculator, time-duration pages",
+      "note": "6 months for matters arising on or after 1 Oct 2026 (ERA 2025 s.152 + Sch 12, SI 2026/954); 3 months for earlier events. Round 10 2026-10-19: fixed on employment-tribunal, redundancy-pay, notice-period, date-calculator, time-duration pages Counted from the effective date of termination for unfair dismissal; Acas early conciliation pauses the clock.",
       "official_value": 6,
       "confidence": "high",
       "freshness_note": "Standard ET time limit remains 3 months (minus 1 day) from dismissal; ACAS early conciliation can extend; unchanged.",
-      "verified_date": "2026-10-19",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "employment_tribunal_compensatory_award_cap",
@@ -7858,12 +7860,13 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/EmploymentTribunalCalculator.tsx"
       ],
-      "source_url": "https://www.legislation.gov.uk/uksi/2026/310/made",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/559/made",
       "status": "current",
       "change_frequency": "",
-      "note": "SI 2026/310 Schedule, in force 6 Apr 2026 (was £118,223). NB a memory note once said £123,785: wrong.",
+      "note": "SI 2026/310 Schedule, in force 6 Apr 2026 (was £118,223). NB a memory note once said £123,785: wrong. Repealed for dismissals with an effective date of termination on or after 1 Jan 2027: ERA 2025 s.25 omits ERA 1996 s.124(1ZA)/(1)-(1ZB) limits, commenced by SI 2026/559. Still applies to EDTs before 1 Jan 2027. Employment tribunal calculator has an EDT select since round 28 (default: on/after 1 Jan 2027, no cap).",
       "conflict": true,
       "conflict_values": [
         115115,
@@ -7874,7 +7877,9 @@
       "freshness_note": "Employment Rights (Increase of Limits) Order 2026 raised the max compensatory award for unfair dismissal to GBP 123,543 from GBP 118,223, effective for terminations on/after 6 April 2026. Our value 11",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-04",
+      "changes_next_fy": "No statutory cap for EDT on or after 1 Jan 2027; the April 2027 uprating order will still set the figure for earlier EDTs.",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "employment_tribunal_unfair_dismissal_cap",
@@ -7886,38 +7891,45 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculators.ts"
+        "src/data/calculators.ts",
+        "src/components/calculators/EmploymentTribunalCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.legislation.gov.uk/uksi/2026/310/made",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/559/made",
       "status": "current",
       "change_frequency": "",
-      "note": "SI 2026/310 Schedule, in force 6 Apr 2026 (was £118,223). NB a memory note once said £123,785: wrong.",
+      "note": "SI 2026/310 Schedule, in force 6 Apr 2026 (was £118,223). NB a memory note once said £123,785: wrong. Repealed for dismissals with an effective date of termination on or after 1 Jan 2027: ERA 2025 s.25 omits ERA 1996 s.124(1ZA)/(1)-(1ZB) limits, commenced by SI 2026/559. Still applies to EDTs before 1 Jan 2027. Employment tribunal calculator has an EDT select since round 28 (default: on/after 1 Jan 2027, no cap).",
       "fixed": true,
       "fixed_date": "2026-06-16",
       "official_value": 123543,
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-04",
+      "changes_next_fy": "No statutory cap for EDT on or after 1 Jan 2027; the April 2027 uprating order will still set the figure for earlier EDTs.",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "employment_tribunal_unfair_dismissal_qualifying_service",
-      "value": "2",
-      "unit": "years",
+      "value": "6 months (EDT on or after 1 Jan 2027); 2 years before",
+      "unit": "rule",
       "law": "Employment tribunal (unfair dismissal)",
       "theme": "other",
       "surfaces": [
         "prose"
       ],
       "used_by": [
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/EmploymentTribunalCalculator.tsx",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.legislation.gov.uk/uksi/2026/559/made",
       "status": "current",
       "change_frequency": "",
-      "note": "2 years' service for ordinary unfair dismissal claim (employment-tribunal-calculator)",
-      "official_value": "2 years",
+      "note": "ERA 2025 s.25 amends ERA 1996 s.108(1): six months continuous employment, commenced 1 Jan 2027 by SI 2026/559 for dismissals with EDT on or after that date. Site said two years until round 28 (tribunal, settlement, notice pages).",
+      "official_value": "6 months (EDT on or after 1 Jan 2027); 2 years before",
       "confidence": "high",
       "freshness_note": "2 years' continuous service still in force as of June 2026; Employment Rights Act 2025 cuts it to 6 months but only from 1 Jan 2027 (not yet live).",
-      "verified_date": "2026-10-19",
-      "verify_method": "tier2-tail",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source",
       "changes_next_fy": "6 months from 1 January 2027 (ERA 2025 s.25/Sch 3, SI 2026/559); page prose dated"
     },
     {
@@ -8425,17 +8437,19 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/ChildcareEntitlementCalculator.tsx"
+        "src/components/calculators/ChildcareEntitlementCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://educationhub.blog.gov.uk/2025/09/how-to-apply-for-30-hours-free-childcare-and-find-out-if-youre-eligible/",
       "status": "current",
       "change_frequency": "",
-      "note": "Childcare Entitlement calc: 30 free hours/week for age-2 working parents from Sept 2025; 15 hours if on qualifying benefits",
+      "note": "Childcare Entitlement calc: 30 free hours/week for age-2 working parents from Sept 2025; 15 hours if on qualifying benefits England only; Scotland, Wales and NI have their own schemes. Childcare calculator relabelled England-only in round 28.",
       "official_value": "30",
       "confidence": "high",
       "freshness_note": "From 1 Sept 2025 funded hours for eligible working parents of under-2s doubled from 15 to 30; age-2 working parents now get 30 hours, confirming stored value.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "free_childcare_hours_age3_4",
@@ -9115,7 +9129,9 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/HelpToSaveCalculator.tsx"
+        "src/components/calculators/HelpToSaveCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/get-help-savings-low-income/what-youll-get",
       "status": "current",
@@ -9123,7 +9139,9 @@
       "note": "Help to Save calculator FAQ text: 'Max bonus: £1,200' over the 4-year term",
       "official_value": "1200",
       "confidence": "high",
-      "freshness_note": "Maximum total bonus over 4 years is GBP 1,200 (on GBP 2,400 max saved). Unchanged."
+      "freshness_note": "Maximum total bonus over 4 years is GBP 1,200 (on GBP 2,400 max saved). Unchanged.",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "help_to_save_max_monthly_deposit",
@@ -18127,17 +18145,19 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/PersonalInjuryCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.legislation.gov.uk/uksi/2025/615/made",
       "status": "current",
       "change_frequency": "",
-      "note": "personal-injury-calculator: whiplash fixed tariff (since May 2021) £240 (3mo) to £4,215 (18-24mo); CFA success fee capped 25% of general damages; Limitation Act 3 years (CICA 2 years)",
+      "note": "Whiplash tariff (Whiplash Injury Regulations 2021 as amended by SI 2025/615): accidents on or after 31 May 2025 £275 (up to 3 months) to £4,830 (18-24 months), £300 to £4,975 with a minor psychological injury; accidents before 31 May 2025 use the original 2021 table £240 to £4,215 (£260 to £4,345). Calculator has an accident-date select since round 28. CFA success fee capped 25% of general damages; Limitation Act 3 years (CICA 2 years).",
       "official_value": "275",
       "confidence": "high",
       "freshness_note": "APPLIED 2026-06/07 (phase4-reconcile 2026-07-03; code fixed in commit 9023ed9 + residual prose 2026-07-03). Stored 240 is the original 2021 Table 1 figure (whiplash only, not more than 3 months); the Whiplash Injury (Amendment) Regulations 2025 (SI 2025/615) inserted Table 2 raising it to GBP 275 for accidents on or after 31 May 2025 (full new range 275 to 4,830 whiplash-only / up to 4,975 with minor psychological); 240 to 275.",
-      "verified_date": "2026-10-19",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "personal_savings_allowance_additional",
@@ -24271,12 +24291,12 @@
       "source_url": "https://www.gov.uk/uk-family-visa/proof-income-partner",
       "status": "historical",
       "change_frequency": "",
-      "note": "+GBP3,800 income for first child, +GBP2,400 each additional (spouse-visa-calculator)",
+      "note": "Child additions apply only on the transitional route (E-LTRP.3.5-3.8) for partners first granted before 11 April 2024; see spouse_visa_transitional_income.",
       "official_value": "3800",
       "confidence": "medium",
       "freshness_note": "Historical from 2026-09-13 review: £3,800 first-child addition belongs to the £18,600 rules, applying only to partners first granted before 11 Apr 2024. Applications on/after that date: £29,000 regardless of children (gov.uk proof-income-partner). Spouse visa prose corrected.",
-      "verified_date": "2026-09-13",
-      "verify_method": "phase4 apply (tier2 2026-09-13 verdicts)"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "spouse_visa_income_requirement",
@@ -26757,16 +26777,20 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/EmploymentTribunalCalculator.tsx"
+        "src/components/calculators/EmploymentTribunalCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.legislation.gov.uk/uksi/2026/310/made",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/559/made",
       "status": "current",
       "change_frequency": "",
-      "note": "SI 2026/310 Schedule, in force 6 Apr 2026 (was £118,223). NB a memory note once said £123,785: wrong.",
+      "note": "SI 2026/310 Schedule, in force 6 Apr 2026 (was £118,223). NB a memory note once said £123,785: wrong. Repealed for dismissals with an effective date of termination on or after 1 Jan 2027: ERA 2025 s.25 omits ERA 1996 s.124(1ZA)/(1)-(1ZB) limits, commenced by SI 2026/559. Still applies to EDTs before 1 Jan 2027. Employment tribunal calculator has an EDT select since round 28 (default: on/after 1 Jan 2027, no cap).",
       "fixed": true,
       "fixed_date": "2026-06-16",
       "official_value": 123543,
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-04",
+      "changes_next_fy": "No statutory cap for EDT on or after 1 Jan 2027; the April 2027 uprating order will still set the figure for earlier EDTs.",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "tribunal_compensatory_award_weeks_pay_cap",
@@ -26778,14 +26802,18 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/EmploymentTribunalCalculator.tsx"
+        "src/components/calculators/EmploymentTribunalCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
-      "source_url": "https://www.legislation.gov.uk/uksi/2026/310/made",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/559/made",
       "status": "current",
       "change_frequency": "",
-      "note": "Lower of £123,543 and 52 weeks gross pay; enforced in EmploymentTribunalCalculator.tsx from round 10",
+      "note": "Lower of £123,543 and 52 weeks gross pay; enforced in EmploymentTribunalCalculator.tsx from round 10 Repealed for dismissals with an effective date of termination on or after 1 Jan 2027: ERA 2025 s.25 omits ERA 1996 s.124(1ZA)/(1)-(1ZB) limits, commenced by SI 2026/559. Still applies to EDTs before 1 Jan 2027. Employment tribunal calculator has an EDT select since round 28 (default: on/after 1 Jan 2027, no cap).",
       "official_value": 52,
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-04",
+      "changes_next_fy": "No statutory cap for EDT on or after 1 Jan 2027; the April 2027 uprating order will still set the figure for earlier EDTs.",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "tribunal_weekly_pay_cap",
@@ -27823,25 +27851,27 @@
     },
     {
       "key": "unfair_dismissal_qualifying_service",
-      "value": "2",
-      "unit": "years",
+      "value": "6 months (EDT on or after 1 Jan 2027); 2 years before",
+      "unit": "rule",
       "law": "Employment Rights Act 1996",
       "theme": "other",
       "surfaces": [
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/EmploymentTribunalCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.legislation.gov.uk/uksi/2026/559/made",
       "status": "current",
       "change_frequency": "",
-      "note": "employment-tribunal-calculator: 2 years continuous service for ordinary unfair dismissal; 3-month claim limit; ACAS Early Conciliation; tribunal fees abolished Jul 2017",
-      "official_value": "2 years",
+      "note": "ERA 2025 s.25 amends ERA 1996 s.108(1): six months continuous employment, commenced 1 Jan 2027 by SI 2026/559 for dismissals with EDT on or after that date. Site said two years until round 28 (tribunal, settlement, notice pages).",
+      "official_value": "6 months (EDT on or after 1 Jan 2027); 2 years before",
       "confidence": "high",
       "freshness_note": "2 years' continuous service for ordinary unfair dismissal still in force June 2026; Employment Rights Act 2025 reduction to 6 months takes effect 1 Jan 2027 (not yet live).",
-      "verified_date": "2026-10-19",
-      "verify_method": "tier2-tail",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source",
       "changes_next_fy": "6 months from 1 January 2027 (ERA 2025 s.25/Sch 3, SI 2026/559); page prose dated"
     },
     {
@@ -28375,12 +28405,14 @@
       "used_by": [
         "src/components/calculators/VatFlatRateCalculator.tsx"
       ],
-      "source_url": "",
-      "status": "current",
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "retired",
       "change_frequency": "",
-      "note": "HMRC Flat Rate Scheme percentage for Freight transport (FLAT_RATES)",
+      "note": "\"Freight transport\" is not a sector on the gov.uk flat-rate list; removed from the VAT flat rate calculator in round 28 (freight sits under transport or storage 10%, PR under business services not listed elsewhere 12%, computer work under computer and IT consultancy 14.5%).",
       "fixed": true,
-      "fixed_date": "2026-06-16"
+      "fixed_date": "2026-06-16",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "vat_frs_rate_general_building",
@@ -28669,10 +28701,12 @@
       "used_by": [
         "src/components/calculators/VatFlatRateCalculator.tsx"
       ],
-      "source_url": "",
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
       "status": "current",
       "change_frequency": "",
-      "note": "HMRC Flat Rate Scheme percentage for Property management services (FLAT_RATES)"
+      "note": "gov.uk lists \"estate agency or property management services\" 12% as one sector; the calculator merged the two entries in round 28.",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "vat_frs_rate_public_relations",
@@ -28686,10 +28720,12 @@
       "used_by": [
         "src/components/calculators/VatFlatRateCalculator.tsx"
       ],
-      "source_url": "",
-      "status": "current",
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "retired",
       "change_frequency": "",
-      "note": "HMRC Flat Rate Scheme percentage for Public relations (FLAT_RATES)"
+      "note": "\"Public relations\" is not a sector on the gov.uk flat-rate list; removed from the VAT flat rate calculator in round 28 (freight sits under transport or storage 10%, PR under business services not listed elsewhere 12%, computer work under computer and IT consultancy 14.5%).",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "vat_frs_rate_publishing",
@@ -28842,10 +28878,12 @@
       "used_by": [
         "src/components/calculators/VatFlatRateCalculator.tsx"
       ],
-      "source_url": "",
-      "status": "current",
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "retired",
       "change_frequency": "",
-      "note": "HMRC Flat Rate Scheme percentage for Computer/software/games (FLAT_RATES key 'Software/games')"
+      "note": "\"Software/games\" is not a sector on the gov.uk flat-rate list; removed from the VAT flat rate calculator in round 28 (freight sits under transport or storage 10%, PR under business services not listed elsewhere 12%, computer work under computer and IT consultancy 14.5%).",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "vat_frs_rate_sport_recreation",
@@ -35019,7 +35057,8 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/TaxRefundCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/tax-overpayments-and-underpayments",
       "official_value": "June to the end of November",
@@ -35028,7 +35067,7 @@
       "theme": "tax",
       "status": "current",
       "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 27 2026-12-04, checked at source",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source",
       "confidence": "high",
       "change_frequency": ""
     },
@@ -36258,7 +36297,7 @@
     {
       "key": "help_to_save_scheme_end",
       "status": "current",
-      "verified_date": "2026-10-31",
+      "verified_date": "2026-12-04",
       "confidence": "high",
       "value": "permanent",
       "unit": "text",
@@ -36275,9 +36314,9 @@
         "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/government/news/more-than-300-million-paid-out-through-help-to-save-with-thousands-more-savers-set-to-benefit",
-      "note": "Site said \"until April 2027\" until round 10",
+      "note": "Site said \"until April 2027\" until round 10 Opens to Universal Credit households with children or caring responsibilities from April 2028 (HM Treasury 23 Jun 2026).",
       "changes_next_fy": "Reformed multi-provider scheme in spring 2028 (Budget 2026).",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31"
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "cms_shared_care_reduction_175plus_nights",
@@ -36395,7 +36434,7 @@
     {
       "key": "hmrc_aer_home_charging",
       "status": "current",
-      "verified_date": "2026-10-19",
+      "verified_date": "2026-12-04",
       "confidence": "high",
       "value": 7,
       "unit": "pence/mile",
@@ -36407,15 +36446,18 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/MileageAllowanceCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/guidance/advisory-fuel-rates",
-      "change_frequency": "quarterly"
+      "change_frequency": "quarterly",
+      "note": "From 1 Dec 2026 (HMRC advisory fuel rates).",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "hmrc_aer_public_charging",
       "status": "current",
-      "verified_date": "2026-10-19",
+      "verified_date": "2026-12-04",
       "confidence": "high",
       "value": 15,
       "unit": "pence/mile",
@@ -36427,10 +36469,13 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/MileageAllowanceCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/guidance/advisory-fuel-rates",
-      "change_frequency": "quarterly"
+      "change_frequency": "quarterly",
+      "note": "From 1 Dec 2026 (HMRC advisory fuel rates).",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "ni_class1_primary_threshold_monthly",
@@ -36477,7 +36522,7 @@
     {
       "key": "redundancy_weekly_pay_cap_northern_ireland",
       "status": "current",
-      "verified_date": "2026-10-19",
+      "verified_date": "2026-12-04",
       "confidence": "medium",
       "value": 783,
       "unit": "GBP/week",
@@ -36490,10 +36535,12 @@
       ],
       "used_by": [
         "src/components/calculators/RedundancyPayCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.nidirect.gov.uk/articles/redundancy-pay",
-      "note": "Maximum £23,490 (30 × £783); nidirect page shows no effective date"
+      "note": "Maximum £23,490 (30 × £783); nidirect page shows no effective date",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "hmrc_late_payment_interest_rate",
@@ -36582,11 +36629,11 @@
     {
       "key": "paye_flat_rate_expenses_max",
       "status": "current",
-      "verified_date": "2026-12-01",
+      "verified_date": "2026-12-04",
       "confidence": "high",
-      "value": 185,
+      "value": 1022,
       "unit": "GBP/year",
-      "official_value": 185,
+      "official_value": 1022,
       "law": "EIM32712 flat rate expenses (ambulance staff highest)",
       "theme": "income_tax",
       "surfaces": [
@@ -36599,9 +36646,9 @@
         "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim32712",
-      "note": "Most trades £60–£140",
+      "note": "EIM32712 amounts run from £60 (unlisted jobs) to £1,022 (airline pilots); cabin crew £720; most listed trades £60-£140. Site said £60-£185 until round 28 (tax-refund page).",
       "verify_note": "EIM32712 30 Oct 2026 (updated 21 Oct 2026): ambulance staff on active service still £185, the highest listed. Unchanged.",
-      "verify_method": "monitor alert 2026-12-01"
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "self_assessment_simplified_expenses_wfh_monthly",
@@ -38527,10 +38574,10 @@
       "source_url": "https://www.nhsemployers.org/articles/nhs-pension-scheme-employer-contributions",
       "status": "current",
       "change_frequency": "",
-      "note": "23.7% from 1 April 2024 (England & Wales). DHSC proposes 15.5% (plus 0.08% levy) from 1 Apr 2027, consultation 19 Nov 2026 to 14 Jan 2027; page prose notes it.",
+      "note": "23.7% from 1 April 2024 (England & Wales). DHSC proposes 15.5% (plus 0.08% levy) from 1 Apr 2027, consultation 19 Nov 2026 to 14 Jan 2027; page prose notes it. Employer pension page prose names the proposal since round 28.",
       "official_value": "23.7",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 25 2026-12-03, checked at source",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source",
       "confidence": "high",
       "changes_next_fy": "15.5% (plus 0.08% levy) proposed from 1 Apr 2027 after the 2024 valuation; consultation 19 Nov 2026 to 14 Jan 2027 (gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027). Member rates unchanged."
     },
@@ -43237,17 +43284,20 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/PensionEmergencyTaxCalculator.tsx",
+        "src/components/calculators/TaxCodeCheckerCalculator.tsx",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
       "status": "current",
       "change_frequency": "",
-      "note": "1257L: (1257 x 10 + 9) / 12 = £1,048.25 tax-free pay a month; payroll worked example uses it (tax £455.20, NI £182.16 on £3,325, net £2,687.64). The widget annualises (÷12).",
+      "note": "1257L: (1257 x 10 + 9) / 12 = £1,048.25 tax-free pay a month; payroll worked example uses it (tax £455.20, NI £182.16 on £3,325, net £2,687.64). The widget annualises (÷12). Pension emergency tax (month 1 basis) uses MONTH1_FREE_PAY = 1,048.25 since round 28 (was 1,047.50). Weekly £241.90.",
       "official_value": "1048.25",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "rti_late_filing_penalty_monthly",
@@ -43806,8 +43856,8 @@
       "note": "For a 31 January due date: 3 March, 3 August and 3 February in non-leap years.",
       "official_value": "5% of tax unpaid after 30 days, 5 months later and 11 months later (6 and 12 months after the due date)",
       "confidence": "high",
-      "verified_date": "2026-12-03",
-      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "payments_on_account_deducted_share",
@@ -45795,11 +45845,11 @@
       "source_url": "https://www.gov.uk/bank-holidays.json",
       "status": "current",
       "change_frequency": "annual",
-      "note": "Scotland 2026 includes the 15 June 2026 World Cup holiday. Roll each January for the next calendar year. date-calculator and time-duration prose use 'usually 8 / 9 / 10' with the Scotland 2026 exception; the date calculator counts Monday to Friday only, so its copy tells users to remove bank holidays themselves (1 Jan to 31 Mar 2026: 63 working days, 62 E&W, 61 Scotland or NI).",
+      "note": "Scotland 2026 includes the 15 June 2026 World Cup holiday. Roll each January for the next calendar year. Date calculator counts bank holidays from src/data/bank-holidays.ts (gov.uk/bank-holidays.json, 2021-2029, fetched 4 Dec 2026) since round 28.",
       "official_value": "England and Wales 8 and 8; Scotland 10 and 9; Northern Ireland 10 and 10",
       "confidence": "high",
       "verified_date": "2026-12-04",
-      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "ni_class1_weekly_pt_uel_2026_27",
@@ -45971,11 +46021,11 @@
       "source_url": "https://www.gov.uk/tax-company-benefits/tax-on-company-cars",
       "status": "current",
       "change_frequency": "rare",
-      "note": "",
+      "note": "Transitional easement for cars ordered or contracted before the rule runs to 5 Apr 2031 (EIM24710); company car page says so since round 28.",
       "official_value": "registered 1 Jan 2025 to 5 Apr 2028, 51 g/km or more on V5C, electric range at least 1 mile, Euro status not 6d-ISC-FCM or 6e: taxed as 1 g/km",
       "confidence": "high",
       "verified_date": "2026-12-04",
-      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     },
     {
       "key": "company_car_unavailable_period_min_days",
@@ -46950,6 +47000,766 @@
       "changes_next_fy": "Watch for the government response.",
       "verified_date": "2026-12-04",
       "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "ni_unfair_dismissal_compensatory_cap",
+      "value": 123785,
+      "unit": "GBP",
+      "law": "Employment Rights (Increase of Limits) Order (Northern Ireland) 2026",
+      "theme": "employment",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/EmploymentTribunalCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/compensation-unfair-dismissal",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Northern Ireland keeps a cap (or 52 weeks pay); the ERA 2025 repeal is Great Britain only.",
+      "official_value": 123785,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "ni_unfair_dismissal_qualifying_period",
+      "value": "1 year",
+      "unit": "period",
+      "law": "Employment Rights (Northern Ireland) Order 1996 art 140",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/dismissal-and-unfair-dismissal",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "1 year",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "ni_statutory_redundancy_max",
+      "value": 23490,
+      "unit": "GBP",
+      "law": "30 x £783 (NI weekly pay cap)",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RedundancyPayCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/redundancy-pay",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Redundancy calculator has a nation select (URL nation) since round 28.",
+      "official_value": 23490,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "collective_redundancy_protective_award_max",
+      "value": "180 days",
+      "unit": "period",
+      "law": "TULRCA 1992 s.189(4) as amended by ERA 2025 s.30",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2025/36/section/30",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Raised from 90 days; commenced by SI 2026/323. Settlement and redundancy prose updated round 28.",
+      "official_value": "180 days",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "employment_tribunal_net_loss_rule",
+      "value": "compensatory award = net loss (pay after tax and NI, pension and benefits) less mitigation; basic award uses gross weekly pay",
+      "unit": "method",
+      "law": "ERA 1996 s.123",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EmploymentTribunalCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1996/18/section/123",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Calculator used gross pay for lost earnings until round 28; it now estimates net weekly pay with uk-paye incomeTax/employeeNI and lets the user overwrite it.",
+      "official_value": "compensatory award = net loss (pay after tax and NI, pension and benefits) less mitigation; basic award uses gross weekly pay",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "notice_employee_resignation_minimum",
+      "value": "1 week after one month of service, whatever the length of service",
+      "unit": "rule",
+      "law": "ERA 1996 s.86(2)",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NoticePeriodCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1996/18/section/86",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Notice calculator has a \"Who is giving notice?\" select since round 28; it showed the employer scale for resignations before.",
+      "official_value": "1 week after one month of service, whatever the length of service",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "sa_tax_geared_penalty_base",
+      "value": "tax due on the return after PAYE and deductions at source, before payments on account; late payment penalties use the unpaid balancing amount",
+      "unit": "method",
+      "law": "FA 2009 Sch 55; HMRC CH62140",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentPenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/compliance-handbook/ch62140",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Penalty calculator has a \"Payments on account already made\" input since round 28; it used the full liability as the base before.",
+      "official_value": "tax due on the return after PAYE and deductions at source, before payments on account; late payment penalties use the unpaid balancing amount",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "amap_nic_disregard_car",
+      "value": "55p for every business mile (no 25p band)",
+      "unit": "GBP/mile",
+      "law": "SS(C)R 2001 Sch 3 Part VIII para 7A; HMRC CWG2",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MileageAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/expenses-and-benefits-business-travel-mileage",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Class 1 NI disregard uses the first-band AMAP rate for all business miles; mileage calculator shows taxable excess and NIC-able amount since round 28.",
+      "official_value": "55p for every business mile (no 25p band)",
+      "confidence": "high",
+      "changes_next_fy": "Follows the first-band rate if Budget 2026 changes apply from 6 Apr 2027.",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "company_car_opra_relevant_amount",
+      "value": "higher of the cash benefit and the salary given up, where the sacrifice is reduced by capital contributions (x appropriate % x availability) and private-use payments are deducted",
+      "unit": "method",
+      "law": "ITEPA 2003 s.69B, s.132A, s.144",
+      "theme": "employment",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/data/company-car-tax.ts",
+        "src/components/calculators/CompanyCarTaxCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim44030",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Round 28: OpRA comparison now applies the capital contribution and private-use payment deductions.",
+      "official_value": "higher of the cash benefit and the salary given up, where the sacrifice is reduced by capital contributions (x appropriate % x availability) and private-use payments are deducted",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_agricultural_services",
+      "value": 11,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Agricultural services. Added to the calculator in round 28.",
+      "official_value": 11,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_forestry_fishing",
+      "value": 10.5,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Forestry or fishing. Added to the calculator in round 28.",
+      "official_value": 10.5,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_library_museum_cultural",
+      "value": 9.5,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Library, archive, museum or other cultural activity. Added to the calculator in round 28.",
+      "official_value": 9.5,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_manufacturing_fabricated_metal",
+      "value": 10.5,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Manufacturing fabricated metal products. Added to the calculator in round 28.",
+      "official_value": 10.5,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_manufacturing_food",
+      "value": 9,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Manufacturing food. Added to the calculator in round 28.",
+      "official_value": 9,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_manufacturing_yarn_textiles_clothing",
+      "value": 9,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Manufacturing yarn, textiles or clothing. Added to the calculator in round 28.",
+      "official_value": 9,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_packaging",
+      "value": 9,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Packaging. Added to the calculator in round 28.",
+      "official_value": 9,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_pubs",
+      "value": 6.5,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Pubs. Added to the calculator in round 28.",
+      "official_value": 6.5,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_retailing_pharma_medical_cosmetic",
+      "value": 8,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Retailing pharmaceuticals, medical goods, cosmetics or toiletries. Added to the calculator in round 28.",
+      "official_value": 8,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_retailing_vehicles_fuel",
+      "value": 6.5,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Retailing vehicles or fuel. Added to the calculator in round 28.",
+      "official_value": 6.5,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_wholesaling_agricultural",
+      "value": 8,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Wholesaling agricultural products. Added to the calculator in round 28.",
+      "official_value": 8,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_wholesaling_food",
+      "value": 7.5,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Wholesaling food. Added to the calculator in round 28.",
+      "official_value": 7.5,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "vat_frs_rate_wholesaling_other",
+      "value": 8.5,
+      "unit": "%",
+      "law": "VAT Regulations 1995 reg 55K; VAT Notice 733",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VatFlatRateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Wholesaling that is not listed elsewhere. Added to the calculator in round 28.",
+      "official_value": 8.5,
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "whiplash_tariff_2025_table",
+      "value": "275 / 565 / 965 / 1,510 / 2,335 / 3,445 / 4,830 (up to 3, 3-6, 6-9, 9-12, 12-15, 15-18, 18-24 months); with minor psychological injury 300 / 595 / 1,025 / 1,595 / 2,435 / 3,550 / 4,975",
+      "unit": "GBP",
+      "law": "Whiplash Injury (Amendment) Regulations 2025 (SI 2025/615)",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2025/615/made",
+      "status": "current",
+      "change_frequency": "3-yearly review",
+      "note": "For accidents on or after 31 May 2025.",
+      "official_value": "275 / 565 / 965 / 1,510 / 2,335 / 3,445 / 4,830 (up to 3, 3-6, 6-9, 9-12, 12-15, 15-18, 18-24 months); with minor psychological injury 300 / 595 / 1,025 / 1,595 / 2,435 / 3,550 / 4,975",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "whiplash_tariff_2021_table",
+      "value": "240 / 495 / 840 / 1,320 / 2,040 / 3,005 / 4,215; with minor psychological injury 260 / 520 / 895 / 1,390 / 2,125 / 3,100 / 4,345",
+      "unit": "GBP",
+      "law": "Whiplash Injury Regulations 2021 (SI 2021/642) Table 1",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2021/642/regulation/2/made",
+      "status": "historical",
+      "change_frequency": "",
+      "note": "For accidents from 31 May 2021 to 30 May 2025; calculator offers it via the accident-date select since round 28.",
+      "official_value": "240 / 495 / 840 / 1,320 / 2,040 / 3,005 / 4,215; with minor psychological injury 260 / 520 / 895 / 1,390 / 2,125 / 3,100 / 4,345",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "cms_planned_review_trigger_2026",
+      "value": "planned cut of the income-change review trigger from 25% to 15%, and unearned income in the standard calculation; not in force",
+      "unit": "status",
+      "law": "Hansard HL 8 Jun 2026 (Child Maintenance Service reform)",
+      "theme": "family",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://hansard.parliament.uk/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Site states the current 25% trigger and the £2,500 unearned-income variation, and names the plan only.",
+      "official_value": "planned cut of the income-change review trigger from 25% to 15%, and unearned income in the standard calculation; not in force",
+      "confidence": "medium",
+      "changes_next_fy": "Watch for the amending regulations.",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "help_to_save_final_bonus_rule",
+      "value": "50% of (highest balance in years 3-4 minus highest balance in years 1-2), not less than 0; bonuses are paid to the bank account, not into Help to Save",
+      "unit": "rule",
+      "law": "Help to Save Accounts Regulations 2017; gov.uk Help to Save",
+      "theme": "savings",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HelpToSaveCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/get-help-savings-low-income/what-youll-get",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Calculator added an optional years 3-4 amount in round 28; £50 a month gives £3,600 saved, £1,200 bonuses.",
+      "official_value": "50% of (highest balance in years 3-4 minus highest balance in years 1-2), not less than 0; bonuses are paid to the bank account, not into Help to Save",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "spouse_visa_transitional_income",
+      "value": "£18,600 plus £3,800 first child plus £2,400 each further child, capped at £29,000, for partners first granted under the pre-11 April 2024 rules",
+      "unit": "rule",
+      "law": "Immigration Rules Appendix FM E-LTRP.3.5-3.8",
+      "theme": "immigration",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SpouseVisaCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-fm-family-members",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Calculator has a transitional checkbox since round 28.",
+      "official_value": "£18,600 plus £3,800 first child plus £2,400 each further child, capped at £29,000, for partners first granted under the pre-11 April 2024 rules",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "spouse_visa_ilr_savings_rule",
+      "value": "ILR: savings above £16,000 count in full (divided by 1); pure savings route £45,000 (16,000 + 29,000)",
+      "unit": "rule",
+      "law": "Immigration Rules Appendix FM E-ILRP.1.3(1A)",
+      "theme": "immigration",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-fm-family-members",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Entry and extension use divisor 2.5 (£88,500); ILR divides by 1.",
+      "official_value": "ILR: savings above £16,000 count in full (divided by 1); pure savings route £45,000 (16,000 + 29,000)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "spouse_visa_adequate_maintenance_exemption",
+      "value": "partner receiving specified disability or carer benefits: adequate maintenance test instead of the £29,000 threshold",
+      "unit": "rule",
+      "law": "Immigration Rules Appendix FM E-ECP.3.3",
+      "theme": "immigration",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-fm-family-members",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "partner receiving specified disability or carer benefits: adequate maintenance test instead of the £29,000 threshold",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "selt_approved_providers",
+      "value": "gov.uk list of approved English language tests (updated 2 Dec 2026)",
+      "unit": "list",
+      "law": "Immigration Rules Appendix English Language",
+      "theme": "immigration",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
+      "status": "current",
+      "change_frequency": "irregular",
+      "note": "Spouse visa prose points to the list; providers not hard-coded.",
+      "official_value": "gov.uk list of approved English language tests (updated 2 Dec 2026)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "earned_settlement_proposal",
+      "value": "proposed 10-year baseline route to settlement with earned reductions (CP 1707); income thresholds £12,571 / £25,142 discussed; not in force",
+      "unit": "status",
+      "law": "Home Office consultation CP 1707",
+      "theme": "immigration",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/earned-settlement",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Policy only; spouse visa page notes the 5-year partner route continues until rules change.",
+      "official_value": "proposed 10-year baseline route to settlement with earned reductions (CP 1707); income thresholds £12,571 / £25,142 discussed; not in force",
+      "confidence": "medium",
+      "changes_next_fy": "Watch for statement of changes.",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "bank_holidays_dataset",
+      "value": "gov.uk bank holidays 2021-2029 by nation (England and Wales, Scotland, Northern Ireland)",
+      "unit": "dataset",
+      "law": "Banking and Financial Dealings Act 1971; royal proclamations",
+      "theme": "dates",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/data/bank-holidays.ts",
+        "src/components/calculators/DateCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/bank-holidays.json",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Regenerate when gov.uk adds years or a one-off holiday (Scotland 15 Jun 2026 World Cup holiday included).",
+      "official_value": "gov.uk bank holidays 2021-2029 by nation (England and Wales, Scotland, Northern Ireland)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "renters_rights_section21_end_england",
+      "value": "1 May 2026",
+      "unit": "date",
+      "law": "Renters' Rights Act 2025",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/guide-to-the-renters-rights-act",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No section 21 notices in England from 1 May 2026; landlord section 8 notice usually 4 months for sale or move-in, tenant notice 2 months. Date calculator FAQ updated round 28.",
+      "official_value": "1 May 2026",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
     }
   ],
   "status_summary": {

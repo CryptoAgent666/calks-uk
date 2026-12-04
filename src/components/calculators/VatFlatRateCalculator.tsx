@@ -1,23 +1,27 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
-// Flat rate percentages by sector, gov.uk/vat-flat-rate-scheme/how-much-you-pay.
+// Flat rate percentages by sector, gov.uk/vat-flat-rate-scheme/how-much-you-pay (current rates;
+// the 2020-22 temporary catering, hotel and pub rates are left out). Checked 4 December 2026.
 const FLAT_RATES: Record<string, number> = {
-  'Accountancy/bookkeeping': 14.5, 'Advertising': 11, 'Architecture/surveying': 14.5,
-  'Boarding/care of animals': 12, 'Business services': 12, 'Catering/takeaway': 12.5,
-  'Computer/IT consultancy': 14.5, 'Computer repair': 10.5, 'Entertainment/journalism': 12.5,
-  'Estate agency': 12, 'Farming/agriculture': 6.5, 'Film/TV/radio': 13,
-  'Financial services': 13.5, 'Freight transport': 10, 'General building': 9.5,
-  'Hairdressing/beauty': 13, 'Hiring goods': 9.5, 'Hotels/accommodation': 10.5,
-  'Investigation/security': 12, 'Labour-only building': 14.5, 'Laundry/dry cleaning': 12,
-  'Legal services': 14.5, 'Management consultancy': 14, 'Manufacturing': 9.5,
-  'Membership organisations': 8, 'Mining/quarrying': 10, 'Photography': 11,
-  'Post offices': 5, 'Printing': 8.5, 'Property management': 12,
-  'Public relations': 12, 'Publishing': 11, 'Real estate': 14,
-  'Repairing personal goods': 10, 'Repairing vehicles': 8.5, 'Retailing (food)': 4,
-  'Retailing (non-food)': 7.5, 'Secretarial services': 13, 'Social work': 11,
-  'Software/games': 14.5, 'Sport/recreation': 8.5, 'Transport/storage': 10,
-  'Travel agency': 10.5, 'Veterinary': 11,
+  'Accountancy/bookkeeping': 14.5, 'Advertising': 11, 'Agricultural services': 11,
+  'Architect/engineer/surveyor': 14.5, 'Boarding/care of animals': 12, 'Business services': 12,
+  'Catering/takeaway': 12.5, 'Computer/IT consultancy or data processing': 14.5, 'Computer repair': 10.5,
+  'Entertainment/journalism': 12.5, 'Estate agency/property management': 12, 'Farming/agriculture': 6.5,
+  'Film/TV/radio/video production': 13, 'Financial services': 13.5, 'Forestry/fishing': 10.5,
+  'General building': 9.5, 'Hairdressing/beauty': 13, 'Hiring goods': 9.5,
+  'Hotels/accommodation': 10.5, 'Investigation/security': 12, 'Labour-only building': 14.5,
+  'Laundry/dry cleaning': 12, 'Legal services': 14.5, 'Library/museum/cultural activity': 9.5,
+  'Management consultancy': 14, 'Manufacturing (fabricated metal)': 10.5, 'Manufacturing (food)': 9,
+  'Manufacturing (yarn/textiles/clothing)': 9, 'Manufacturing (other)': 9.5, 'Membership organisations': 8,
+  'Mining/quarrying': 10, 'Packaging': 9, 'Photography': 11,
+  'Post offices': 5, 'Printing': 8.5, 'Publishing': 11,
+  'Pubs': 6.5, 'Real estate': 14, 'Repairing personal goods': 10,
+  'Repairing vehicles': 8.5, "Retailing (food, tobacco, newspapers, children's clothing)": 4, 'Retailing (pharmaceuticals/cosmetics)': 8,
+  'Retailing (vehicles/fuel)': 6.5, 'Retailing (other)': 7.5, 'Secretarial services': 13,
+  'Social work': 11, 'Sport/recreation': 8.5, 'Transport/storage/freight/taxis': 10,
+  'Travel agency': 10.5, 'Veterinary': 11, 'Wholesaling (agricultural products)': 8,
+  'Wholesaling (food)': 7.5, 'Wholesaling (other)': 8.5,
   'Other (not listed)': 12,
 }
 
@@ -43,9 +47,9 @@ function calculate(turnover: number, sectorRate: number, limitedCost: boolean, f
 }
 
 export default function VatFlatRateCalculator() {
-  const [turnover, setTurnover] = useState('')
+  const [turnover, setTurnover] = useState('60,000')
   const [sector, setSector] = useState('Business services')
-  const [inputVat, setInputVat] = useState('')
+  const [inputVat, setInputVat] = useState('600')
   const [limitedCost, setLimitedCost] = useState(false)
   const [firstYear, setFirstYear] = useState(false)
 
@@ -80,7 +84,7 @@ export default function VatFlatRateCalculator() {
         <div className="space-y-3 sm:pt-7">
           <label className="flex items-start gap-2 text-sm cursor-pointer">
             <input type="checkbox" checked={limitedCost} onChange={(e) => setLimitedCost(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-input" />
-            <span>Limited cost business (goods under 2% of turnover or under £1,000 a year): 16.5% rate</span>
+            <span>Limited cost business (goods under 2% of VAT-inclusive turnover, or under £1,000 a year, £250 a quarter): 16.5% rate</span>
           </label>
           <label className="flex items-start gap-2 text-sm cursor-pointer">
             <input type="checkbox" checked={firstYear} onChange={(e) => setFirstYear(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-input" />
@@ -96,7 +100,7 @@ export default function VatFlatRateCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Standard VAT Bill (after input VAT)</p><p className="text-lg font-bold">{formatCurrency(result.standardLiability)}</p></div>
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Flat Rate Payment ({result.appliedRate}%)</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.vatToPay)}</p></div>
             <div className={`rounded-xl p-4 text-center ${saves ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>
-              <p className="text-xs text-muted-foreground">{saves ? 'You Keep' : 'Extra Cost'}</p>
+              <p className="text-xs text-muted-foreground">{saves ? 'You Keep (before tax)' : 'Extra Cost'}</p>
               <p className={`text-lg font-bold ${saves ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(Math.abs(result.vatSaving))}</p>
             </div>
           </div>
@@ -108,7 +112,7 @@ export default function VatFlatRateCalculator() {
               {firstYear ? ' Less the 1% discount for the first year of VAT registration.' : ''}
             </p>
             <p>Standard VAT accounting: {formatCurrency(result.vatCollected)} charged less {formatCurrency(iv)} input VAT reclaimed = {formatCurrency(result.standardLiability)}.</p>
-            <p>You {saves ? 'keep' : 'lose'} {formatCurrency(Math.abs(result.vatSaving))} a year on the Flat Rate Scheme compared with standard VAT. On the flat rate you cannot reclaim input VAT, except on a single capital asset costing £2,000 or more including VAT on one invoice.</p>
+            <p>You {saves ? 'keep' : 'lose'} {formatCurrency(Math.abs(result.vatSaving))} a year on the Flat Rate Scheme compared with standard VAT, before income tax or Corporation Tax: a flat-rate surplus counts as taxable business income. On the flat rate you cannot reclaim input VAT, except on a single capital asset costing £2,000 or more including VAT on one invoice.</p>
             <p>You can join if VAT-taxable turnover is £150,000 or less (excluding VAT), and must leave once total income including VAT passes £230,000.</p>
             {t > JOIN_LIMIT && (
               <p className="rounded-lg bg-orange-100 dark:bg-orange-950 px-3 py-2 text-orange-800 dark:text-orange-300">

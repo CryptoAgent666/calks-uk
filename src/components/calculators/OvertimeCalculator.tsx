@@ -1,13 +1,15 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { incomeTax, employeeNI, type TaxRegion } from '@/data/uk-paye'
 
-// Deductions are shown for a basic-rate taxpayer whose weekly pay, overtime included, stays below
-// the £967 upper earnings limit (2026/27): income tax 20%, employee Class 1 NI 8%.
-const BASIC_RATE = 0.20
-const NI_MAIN_RATE = 0.08
-const WEEKLY_UEL = 967
+// Deductions on the overtime are the EXTRA tax and NI it causes, 2026/27: income tax worked on the
+// year (salary plus a year of this overtime, against salary alone, rUK or Scottish bands, allowance
+// taper included) and employee Class 1 NI worked on the week (£242 primary threshold, £967 upper
+// earnings limit). So a part-timer below the allowance or the threshold pays less than 20% + 8%,
+// and a higher-rate taxpayer pays more.
+const NLW_21_PLUS = 12.71 // National Living Wage from 1 April 2026
 
-function calculate(annualSalary: number, hoursPerWeek: number, overtimeHours: number, overtimeRate: number) {
+function calculate(annualSalary: number, hoursPerWeek: number, overtimeHours: number, overtimeRate: number, region: TaxRegion) {
   const hourlyRate = annualSalary / (hoursPerWeek * 52)
   const overtimeHourlyRate = hourlyRate * overtimeRate
   const weeklyOvertime = overtimeHours * overtimeHourlyRate
@@ -15,16 +17,20 @@ function calculate(annualSalary: number, hoursPerWeek: number, overtimeHours: nu
   const annualOvertime = weeklyOvertime * 52
   const totalAnnual = annualSalary + annualOvertime
 
-  const taxOnOvertime = weeklyOvertime * BASIC_RATE
-  const niOnOvertime = weeklyOvertime * NI_MAIN_RATE
+  const taxOnOvertime = (incomeTax(totalAnnual, region) - incomeTax(annualSalary, region)) / 52
+  const weeklyBase = annualSalary / 52
+  const niOnOvertime = employeeNI(weeklyBase + weeklyOvertime, 'weekly') - employeeNI(weeklyBase, 'weekly')
   const netWeeklyOvertime = weeklyOvertime - taxOnOvertime - niOnOvertime
-  const weeklyPayWithOvertime = annualSalary / 52 + weeklyOvertime
 
   return {
     hourlyRate, overtimeHourlyRate, weeklyOvertime, monthlyOvertime, annualOvertime, totalAnnual,
     taxOnOvertime, niOnOvertime, netWeeklyOvertime,
-    aboveUel: weeklyPayWithOvertime > WEEKLY_UEL,
+    belowNlw: hourlyRate > 0 && hourlyRate < NLW_21_PLUS,
   }
+}
+
+function pct(part: number, whole: number) {
+  return whole > 0 ? `${Math.round((part / whole) * 1000) / 10}%` : '0%'
 }
 
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
@@ -35,12 +41,14 @@ export default function OvertimeCalculator() {
   const [otHours, setOtHours] = useState('5')
   const [otRate, setOtRate] = useState('1.5')
   const [customRate, setCustomRate] = useState('1.5')
+  const [regionRaw, setRegion] = useState('ruk')
 
+  const region: TaxRegion = regionRaw === 'scotland' ? 'scotland' : 'ruk'
   const s = parseFloat(salary.replace(/,/g,'')) || 0
   const h = parseFloat(hours) || 37.5
   const oh = parseFloat(otHours) || 0
   const or_ = otRate === 'custom' ? (parseFloat(customRate) || 1) : (parseFloat(otRate) || 1)
-  const result = useMemo(() => calculate(s, h, oh, or_), [s, h, oh, or_])
+  const result = useMemo(() => calculate(s, h, oh, or_, region), [s, h, oh, or_, region])
 
   return (
     <div className="space-y-6">
@@ -52,7 +60,15 @@ export default function OvertimeCalculator() {
         {otRate === 'custom' && (
           <div><label htmlFor="ot-custom" className="block text-sm font-medium mb-2">Custom Multiplier (× hourly rate)</label><input id="ot-custom" type="number" min="1" max="5" step="0.05" value={customRate} onChange={(e) => setCustomRate(e.target.value)} className={inputClass} aria-label="Custom Multiplier" /></div>
         )}
+        <div className="col-span-2"><label htmlFor="ot-region" className="block text-sm font-medium mb-2">Income tax rates</label><select id="ot-region" value={region} onChange={(e) => setRegion(e.target.value)} className={inputClass}><option value="ruk">England, Wales or Northern Ireland</option><option value="scotland">Scotland</option></select></div>
       </div>
+
+      {s > 0 && result.belowNlw && (
+        <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm" role="status">
+          <p className="font-medium">Your standard rate of {formatCurrency(result.hourlyRate)} an hour is below the £{NLW_21_PLUS} National Living Wage</p>
+          <p className="mt-1 text-muted-foreground">£{NLW_21_PLUS} applies from age 21 (£10.85 at 18 to 20, £8.00 under 18 or for apprentices in their first year or under 19). The minimum wage check averages your pay over each pay reference period, and only the basic-rate part of overtime counts towards it, not the premium.</p>
+        </div>
+      )}
 
       {s > 0 && oh > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -69,13 +85,13 @@ export default function OvertimeCalculator() {
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Weekly overtime (gross)</td><td className="text-right tabular-nums">{formatCurrency(result.weeklyOvertime)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income tax at 20%</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.taxOnOvertime)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2 text-destructive">Employee NI at 8%</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.niOnOvertime)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income tax ({pct(result.taxOnOvertime, result.weeklyOvertime)} of the overtime)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.taxOnOvertime)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2 text-destructive">Employee NI ({pct(result.niOnOvertime, result.weeklyOvertime)} of the overtime)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.niOnOvertime)}</td></tr>
               <tr className="font-semibold"><td className="py-2 text-primary">Net overtime per week</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.netWeeklyOvertime)}</td></tr>
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Deductions assume a basic-rate taxpayer whose weekly pay, overtime included, stays below the £{WEEKLY_UEL} upper earnings limit, with no student loan or pension. {result.aboveUel ? 'Your weekly pay with overtime is above £967, so part of it would be taxed at 40% with NI at 2%; use the take-home pay calculator for the exact figure.' : 'Because PAYE is cumulative, a heavy month can be deducted at a higher rate on the payslip and settle back later in the tax year.'}</p>
+            <p>Deductions are the extra tax and NI the overtime causes in 2026/27: income tax on the year at {region === 'scotland' ? 'Scottish' : 'England, Wales and Northern Ireland'} rates (salary plus a year of this overtime against salary alone, personal allowance taper included) and employee NI on the week (8% from £242 to £967, 2% above). No student loan or pension is assumed. Because PAYE is cumulative, a heavy month can be deducted at a higher rate on the payslip and settle back later in the tax year.</p>
           </div>
         </div>
       )}

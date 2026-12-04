@@ -32,7 +32,7 @@ function Pounds({ id, label, value, onChange, placeholder, help, big }: { id: st
 
 export default function SelfAssessmentCalculator() {
   const [yearId, setYearId] = useState<SaYearId>(DEFAULT_SA_YEAR)
-  const [profit, setProfit] = useState('')
+  const [profit, setProfit] = useState('55,000')
   const [other, setOther] = useState('')
   const [paye, setPaye] = useState('')
   const [poaPaid, setPoaPaid] = useState('')
@@ -92,6 +92,7 @@ export default function SelfAssessmentCalculator() {
               Due by {year.deadline}: <span className="font-semibold text-foreground">{formatCurrency(r.dueJanuary)}</span>
               {r.poa.required ? ' including the first payment on account' : ''}
             </p>
+            {r.balancing < 0 && <p className="text-sm text-muted-foreground mt-1">Overpaid through PAYE or payments on account: {formatCurrency(-r.balancing)} refunded or credited</p>}
           </div>
 
           <table className="w-full text-sm">
@@ -101,7 +102,7 @@ export default function SelfAssessmentCalculator() {
               <tr className="border-b border-border/50"><td className="py-2.5 text-muted-foreground">Personal Allowance{r.personalAllowance < 12_570 ? ' (tapered above £100,000)' : ''}</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(r.personalAllowance)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">Income tax{scotland ? ' (Scottish rates)' : ''}{r.otherIncome > 0 ? ' on all income' : ''}</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.incomeTax)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">Class 4 NI (6% / 2%)</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.class4)}</td></tr>
-              {r.taxDeducted > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Less tax paid through PAYE</td><td className="text-right tabular-nums">−{formatCurrency(Math.min(r.taxDeducted, r.totalTax))}</td></tr>}
+              {r.taxDeducted > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Less tax paid through PAYE</td><td className="text-right tabular-nums">−{formatCurrency(r.taxDeducted)}</td></tr>}
               <tr className="border-b border-border font-semibold"><td className="py-2.5">Tax for the year through Self Assessment</td><td className="text-right tabular-nums">{formatCurrency(r.bill)}</td></tr>
               {r.poaPaid > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Less payments on account already made</td><td className="text-right tabular-nums">−{formatCurrency(r.poaPaid)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2.5">{r.balancing >= 0 ? `Balancing payment, ${year.deadline}` : 'Overpaid: refunded or credited'}</td><td className="text-right tabular-nums">{formatCurrency(Math.abs(r.balancing))}</td></tr>
@@ -135,10 +136,14 @@ export default function SelfAssessmentCalculator() {
 
           <p className="text-sm text-muted-foreground">
             Miss {year.deadline} and HMRC charges £100 straight away, then interest on unpaid tax and a 5% penalty after 30 days. The <a href="/calculator/self-assessment-penalty-calculator/" className="text-primary underline">late penalty calculator</a> works out the cost for your dates.
+            {yearId === '2026-27' && ' If you have used Making Tax Digital for Income Tax since 6 April 2026, the 2026/27 return falls under its points-based penalties instead: a point for a late return (£200 once you reach 4 points) and late payment penalties of 3% of the unpaid tax at day 15 and again at day 30, then 10% a year, although in your first year nothing is charged if you pay within 30 days.'}
           </p>
 
           {r.class2Voluntary && (
             <p className="text-xs text-muted-foreground">Profit under the {year.label} Small Profits Threshold of {formatCurrency(year.smallProfitsThreshold)}: no Class 2 is due, but you can pay it voluntarily at {formatCurrency(year.class2Weekly)} a week to protect your State Pension record.</p>
+          )}
+          {r.otherIncome > 0 && r.class4 > 0 && (
+            <p className="text-xs text-muted-foreground">If you also paid Class 1 NI on a salary, an annual maximum (regulation 100 of the Social Security (Contributions) Regulations 2001) can reduce Class 4, in some cases to 2% on all profit above £12,570. The full Class 4 shown here is due in the first instance, and HMRC refunds any excess afterwards.</p>
           )}
           <p className="text-xs text-muted-foreground">Covers self-employed profit plus a salary or pension. Savings interest, dividends, rent, capital gains, student loan repayments and pension or Gift Aid relief are not included, so a return with those will differ.</p>
         </div>

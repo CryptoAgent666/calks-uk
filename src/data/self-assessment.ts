@@ -250,7 +250,8 @@ export function saBill(input: SaBillInput): SaBill {
   const totalTax = incomeTax + c4
   const poa = paymentsOnAccount(totalTax, taxDeducted)
   const bill = poa.relevant
-  const balancing = bill - poaPaid
+  // PAYE above the year's tax is repaid through the return too, so it is not floored at zero here
+  const balancing = totalTax - taxDeducted - poaPaid
   return {
     year,
     profit,
@@ -407,13 +408,21 @@ export interface PenaltyInput {
   filedIso: string
   /** Date the tax was (or will be) paid in full */
   paidIso: string
-  /** Tax owed for the year: the balancing payment due on 31 January */
+  /** Tax for the year after tax deducted at source (PAYE), before payments on account */
   taxDue: number
+  /** Payments on account already made towards the year */
+  poaPaid?: number
 }
 
 export function estimatePenalties(input: PenaltyInput) {
   const y = PENALTY_RETURN_YEARS.find((r) => r.id === input.yearId) ?? PENALTY_RETURN_YEARS[0]
+  // CH62140: the 6- and 12-month filing penalties are 5% of the net liability for the year after tax
+  // deducted at source, "not reduced by any amount that has been paid towards that liability", so
+  // payments on account do not reduce them. Late payment penalties and interest fall on the balancing
+  // payment, which is what is left after payments on account.
   const tax = Math.max(0, input.taxDue)
+  const poaPaid = Math.max(0, input.poaPaid ?? 0)
+  const balancing = Math.max(0, tax - poaPaid)
   const filingDeadline = input.paper ? y.paperDeadline : y.onlineDeadline
   const paymentDue = y.onlineDeadline
   const fm = filingMilestones(filingDeadline)
@@ -427,12 +436,12 @@ export function estimatePenalties(input: PenaltyInput) {
   const twelveMonths = after(input.filedIso, fm.twelveMonths) ? taxGeared(tax) : 0
   const filingTotal = initial + daily + sixMonths + twelveMonths
 
-  const owes = tax > 0
-  const pay1 = owes && after(input.paidIso, pm.first) ? tax * LATE_PAYMENT_RATE : 0
-  const pay2 = owes && after(input.paidIso, pm.second) ? tax * LATE_PAYMENT_RATE : 0
-  const pay3 = owes && after(input.paidIso, pm.third) ? tax * LATE_PAYMENT_RATE : 0
+  const owes = balancing > 0
+  const pay1 = owes && after(input.paidIso, pm.first) ? balancing * LATE_PAYMENT_RATE : 0
+  const pay2 = owes && after(input.paidIso, pm.second) ? balancing * LATE_PAYMENT_RATE : 0
+  const pay3 = owes && after(input.paidIso, pm.third) ? balancing * LATE_PAYMENT_RATE : 0
   const paymentTotal = pay1 + pay2 + pay3
-  const interest = lateInterest(tax, paymentDue, input.paidIso)
+  const interest = lateInterest(balancing, paymentDue, input.paidIso)
 
   const extra = filingTotal + paymentTotal + interest.total
   return {
@@ -443,11 +452,12 @@ export function estimatePenalties(input: PenaltyInput) {
     paymentMilestones: pm,
     filingDaysLate: Math.max(0, daysBetween(filingDeadline, input.filedIso)),
     paymentDaysLate: Math.max(0, daysBetween(paymentDue, input.paidIso)),
+    tax, poaPaid, balancing,
     initial, dailyDays, daily, sixMonths, twelveMonths, filingTotal,
     pay1, pay2, pay3, paymentTotal,
     interest,
     extra,
-    totalToPay: tax + extra,
+    totalToPay: balancing + extra,
   }
 }
 

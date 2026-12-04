@@ -1,13 +1,16 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
-// Statutory minimum notice from the employer (Employment Rights Act 1996 s.86): none under
-// 1 month's service, 1 week from 1 month to 2 years, then 1 week per complete year of
-// service from 2 years, capped at 12 weeks. The longer of statutory and contractual notice applies.
+// Statutory minimum notice (Employment Rights Act 1996 s.86). From the employer, s.86(1): none under
+// 1 month's service, 1 week from 1 month to 2 years, then 1 week per complete year of service from
+// 2 years, capped at 12 weeks. From the employee, s.86(2): at least 1 week once employed for a month,
+// however long the service. Either way the longer of statutory and contractual notice applies.
 const MAX_STATUTORY_WEEKS = 12
 
-function calculate(yearsService: number, contractWeeks: number, annualSalary: number) {
-  const statutory = yearsService < 2 ? 1 : Math.min(yearsService, MAX_STATUTORY_WEEKS)
+type Giver = 'employer' | 'employee'
+
+function calculate(yearsService: number, contractWeeks: number, annualSalary: number, giver: Giver) {
+  const statutory = giver === 'employee' ? 1 : yearsService < 2 ? 1 : Math.min(yearsService, MAX_STATUTORY_WEEKS)
   const contractual = contractWeeks
   const actual = Math.max(statutory, contractual)
   // Notice pay: salary ÷ 52 × weeks of notice (taxed as earnings, as is any payment in lieu)
@@ -32,20 +35,29 @@ function addWeeks(dateStr: string, weeks: number): string {
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
 export default function NoticeCalculator() {
+  const [giverRaw, setGiver] = useState('employer')
   const [years, setYears] = useState('5')
   const [contract, setContract] = useState('4')
   const [salary, setSalary] = useState('35000')
   const [noticeDate, setNoticeDate] = useState('')
 
+  const giver: Giver = giverRaw === 'employee' ? 'employee' : 'employer'
   const y = parseInt(years) || 0
   const c = parseInt(contract) || 0
   const s = parseFloat(salary.replace(/,/g, '')) || 0
-  const result = useMemo(() => calculate(y, c, s), [y, c, s])
+  const result = useMemo(() => calculate(y, c, s, giver), [y, c, s, giver])
   const endDate = noticeDate ? addWeeks(noticeDate, result.actual) : ''
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="col-span-2 sm:col-span-4">
+          <label htmlFor="notice-giver" className="block text-sm font-medium mb-2">Who is giving notice?</label>
+          <select id="notice-giver" value={giver} onChange={(e) => setGiver(e.target.value)} className={inputClass}>
+            <option value="employer">My employer is dismissing me</option>
+            <option value="employee">I am resigning</option>
+          </select>
+        </div>
         <div>
           <label htmlFor="notice-years" className="block text-sm font-medium mb-2">Years of Service</label>
           <input id="notice-years" type="number" min="0" max="50" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Years of Service" />
@@ -69,15 +81,17 @@ export default function NoticeCalculator() {
 
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
-          <p className="text-sm text-muted-foreground">Your Notice Period</p>
+          <p className="text-sm text-muted-foreground">{giver === 'employee' ? 'Notice you must give' : 'Notice your employer must give you'}</p>
           <p className="text-3xl font-bold text-primary mt-1">{result.actual} week{result.actual !== 1 ? 's' : ''}</p>
           <p className="text-sm text-muted-foreground mt-1">{result.actual === result.contractual ? 'Based on your contract' : 'Based on statutory minimum'}</p>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="rounded-xl border border-border p-4 text-center">
             <p className="text-xs text-muted-foreground">Statutory Minimum</p>
             <p className="text-lg font-bold">{result.statutory} week{result.statutory !== 1 ? 's' : ''}</p>
-            {y === 0 && <p className="text-xs text-muted-foreground mt-1">from 1 month's service; no statutory notice under one month's service</p>}
+            {giver === 'employee'
+              ? <p className="text-xs text-muted-foreground mt-1">1 week from an employee once employed for a month, however long the service</p>
+              : y === 0 && <p className="text-xs text-muted-foreground mt-1">from 1 month's service; no statutory notice under one month's service</p>}
           </div>
           <div className="rounded-xl border border-border p-4 text-center">
             <p className="text-xs text-muted-foreground">Contractual</p>
@@ -103,7 +117,7 @@ export default function NoticeCalculator() {
           </div>
         )}
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>Statutory minimum: 1 week after 1 month's service (none before that); from 2 years, 1 week per complete year, up to 12 weeks. The longer of statutory or contractual notice applies. If your contract allows payment in lieu of notice (PILON), the notice pay figure is what you would receive instead of working the notice, taxed as earnings like normal pay.</p>
+          <p>Statutory minimum from an employer: 1 week after 1 month's service (none before that); from 2 years, 1 week per complete year, up to 12 weeks. From an employee who resigns: 1 week once employed for a month, whatever the length of service. Either way the longer of statutory or contractual notice applies, so a contract that says one month binds you when you resign. If your employer pays in lieu of notice (PILON), which needs a contract term or your agreement, the notice pay figure is what you would receive instead of working the notice, taxed as earnings like normal pay.</p>
         </div>
       </div>
     </div>

@@ -10,8 +10,9 @@
  * announced for 2027-28 (Budget 2026 OOTLAR 2.6); nil if all private fuel is repaid by 6 July
  * (s.151); reduced for unavailable days (s.152). Employer Class 1A NI 15% (gov.uk rates and
  * thresholds for employers 2026 to 2027). Salary sacrifice: the taxable value is the higher of the
- * salary given up and the normal benefit, except for cars at 75 g/km or less (gov.uk salary sacrifice
- * for employers).
+ * normal benefit and the relevant amount (salary given up, less s.132A capital contributions x the
+ * percentage x the available share, less s.144 private-use payments: s.121A), except for cars at
+ * 75 g/km or less (gov.uk salary sacrifice for employers).
  */
 import { incomeTax, employeeNI, type TaxRegion } from './uk-paye'
 
@@ -108,10 +109,14 @@ export function companyCarTax(i: CarInputs) {
   const fuelAvailable = i.freeFuel && multiplier !== undefined && i.fuel !== 'electric' && i.co2 > 0
   const fuelBenefit = fuelAvailable ? multiplier! * (percent / 100) * availableShare : 0
 
-  // Salary sacrifice (optional remuneration): higher of salary given up and the benefit, unless <= 75 g/km
+  // Salary sacrifice (optional remuneration, ITEPA s.120A): higher of the normal benefit and the
+  // relevant amount, unless <= 75 g/km. Relevant amount (s.121A): salary given up, less capital
+  // contributions (s.132A: the capped contribution x the percentage x the available share) and less
+  // payments for private use (s.144).
   const sacrifice = Math.max(0, i.sacrifice ?? 0)
   const opra = sacrifice > 0 && Math.floor(i.co2) > OPRA_EXEMPT_MAX_CO2 && i.fuel !== 'electric'
-  const taxableCar = opra ? Math.max(carBenefit, sacrifice) : carBenefit
+  const relevantAmount = Math.max(0, sacrifice - capital * (percent / 100) * availableShare - Math.max(0, i.privateUsePayment ?? 0))
+  const taxableCar = opra ? Math.max(carBenefit, relevantAmount) : carBenefit
   const taxable = taxableCar + fuelBenefit
 
   const salary = Math.max(0, i.salary ?? 0)
@@ -142,6 +147,7 @@ export function companyCarTax(i: CarInputs) {
     fuelBenefit,
     fuelMultiplier: multiplier,
     opra,
+    relevantAmount,
     taxableCar,
     taxable,
     taxOnCar,

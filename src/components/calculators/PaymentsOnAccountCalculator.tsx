@@ -62,8 +62,10 @@ export default function PaymentsOnAccountCalculator() {
     const dueJan = Math.max(0, balancing) + poa.each
     let reduce: null | { each: number; cut: number; cancel: boolean; interest: number } = null
     if (poa.required && expected !== null && expected < poa.relevant) {
-      const cancel = expected < POA_THRESHOLD
-      const each = cancel ? 0 : expected / 2
+      // TMA s59A(3): nil only if you expect no tax beyond what is deducted at source;
+      // s59A(4): otherwise each payment becomes half of the amount you expect, however small
+      const cancel = expected === 0
+      const each = expected / 2
       const cut = poa.each - each
       const dates = ISO[yearId]
       // if the bill comes out as high as this year's, interest runs on each shortfall to the next 31 January
@@ -184,10 +186,13 @@ export default function PaymentsOnAccountCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm space-y-1">
             <p className="font-medium">
               {r.reduce.cancel
-                ? `Claim to cancel both payments: ${y.nextLabel} tax after deductions is expected under ${formatCurrency(POA_THRESHOLD)}.`
-                : `Reduced payments on account: 2 × ${formatCurrency(r.reduce.each)} instead of 2 × ${formatCurrency(poa.each)}.`}
+                ? `Claim to reduce both payments to nil: you expect no ${y.nextLabel} tax beyond what is deducted at source.`
+                : `Reduced payments on account: 2 × ${formatCurrency(r.reduce.each)} instead of 2 × ${formatCurrency(poa.each)}, half of the ${formatCurrency(expected ?? 0)} you expect.`}
             </p>
             <p className="text-muted-foreground">That keeps {formatCurrency(r.reduce.cut * 2)} in your account until {y.nextDeadline}. Claim online or with form SA303.</p>
+            {!r.reduce.cancel && expected !== null && expected < POA_THRESHOLD && (
+              <p className="text-muted-foreground">The {formatCurrency(POA_THRESHOLD)} test only decides whether payments on account are set from last year&apos;s bill. A claim to reduce them makes each one half of what you expect, even below {formatCurrency(POA_THRESHOLD)}; only a claim that no tax will be due beyond tax deducted at source takes them to nil.</p>
+            )}
             <p className="text-muted-foreground">If the {y.nextLabel} bill turns out as high as {y.label}&apos;s, HMRC charges interest on each shortfall from its original due date: about {formatCurrency(r.reduce.interest)} at {CURRENT_LATE_INTEREST.rate.toFixed(2)}%. A claim made negligently or fraudulently can also bring a penalty of up to the amount underpaid.</p>
           </div>
         )}

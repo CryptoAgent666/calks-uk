@@ -8,6 +8,8 @@ import { formatCurrency } from '@/utils'
 // cumulative code faster, but the FIRST payment still stings — reclaim with
 // P50Z / P53Z / P55, or wait for the automatic P800 after the tax year ends.
 const PERSONAL_ALLOWANCE = 12_570
+// Payroll frees code × 10 + 9 a year (HMRC Tables A), so 1257L M1 gives £12,579 / 12 = £1,048.25 for month 1.
+const MONTH1_FREE_PAY = (1257 * 10 + 9) / 12
 const PA_TAPER = 100_000
 
 // Widths are slices of TAXABLE income, so each gross threshold has the £12,570
@@ -46,17 +48,19 @@ function annualTax(income: number, region: Region): number {
   return tax
 }
 
-// Month-1 emergency code: 1/12 of PA and of every band applied to one payment
+// Month-1 emergency code: 1/12 of PA and of every band applied to one payment.
+// Worked in pence: each monthly band and the tax on each slice are rounded to the penny,
+// so the slices shown in the worked example add up to the payment.
 function month1Tax(taxablePayment: number, region: Region): number {
-  let remaining = Math.max(0, taxablePayment - PERSONAL_ALLOWANCE / 12)
-  let tax = 0
+  let remaining = Math.max(0, Math.round((taxablePayment - MONTH1_FREE_PAY) * 100))
+  let pence = 0
   for (const b of region === 'scotland' ? SCOT_BANDS : RUK_BANDS) {
-    const slice = Math.min(remaining, b.width / 12)
-    tax += slice * b.rate
+    const slice = Math.min(remaining, Math.round((b.width / 12) * 100))
+    pence += Math.round(slice * b.rate)
     remaining -= slice
     if (remaining <= 0) break
   }
-  return tax
+  return pence / 100
 }
 
 function calculate(withdrawal: number, taxFreeIncluded: boolean, otherIncome: number, potEmptied: boolean, region: Region) {

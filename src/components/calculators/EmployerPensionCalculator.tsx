@@ -71,7 +71,7 @@ export default function EmployerPensionCalculator() {
             {basis === 'all' && <p className="mt-1">A scheme using all pay can be certified at a lower minimum: at least 7% in total, with at least {MIN_EMPLOYER}% from your employer.</p>}
             {s < AUTO_ENROL_TRIGGER && <p className="mt-1 font-medium text-foreground">Below £{AUTO_ENROL_TRIGGER.toLocaleString()} a year you are not automatically enrolled, though you can still choose to join. {s > QUALIFYING_LOWER ? `Your employer must then contribute, because you earn more than £${QUALIFYING_LOWER.toLocaleString()}.` : `Your employer does not have to contribute at £${QUALIFYING_LOWER.toLocaleString()} or less.`}</p>}
             <p className="mt-1">Automatic enrolment applies from age 22 to State Pension age.</p>
-            <p className="mt-1">Shows basic-rate relief at source; higher-rate taxpayers reclaim more through Self Assessment (or get it automatically in a net-pay scheme).</p>
+            <p className="mt-1">Shows basic-rate relief at source. Higher-rate taxpayers claim the extra 20% (25% at the additional rate) on their Self Assessment return or through HMRC&apos;s online claim service; in a net-pay scheme they get it automatically. Scottish taxpayers can claim an extra 1% at the 21% rate, 22% at 42%, 25% at 45% and 28% at 48%; starter-rate (19%) payers keep the full 20%.</p>
           </div>
         </div>
       )}

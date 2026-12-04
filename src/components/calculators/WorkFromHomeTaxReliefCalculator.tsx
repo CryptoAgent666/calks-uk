@@ -41,7 +41,7 @@ export default function WorkFromHomeTaxReliefCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">Tax Band</label>
           <select value={band} onChange={(e) => setBand(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Tax Band"><option value="basic">Basic (20%)</option><option value="higher">Higher (40%)</option><option value="additional">Additional (45%)</option></select>
-          <p className="text-xs text-muted-foreground mt-1">Scottish taxpayers get relief at their own rates (19% to 48%), so the figures differ slightly.</p>
+          <p className="text-xs text-muted-foreground mt-1">Scottish taxpayers get relief at their own rates (19% up to the top rate for that year), so the figures differ slightly.</p>
         </div>
         <div><label className="block text-sm font-medium mb-2">Weeks Working from Home</label><input type="number" min="0" max={MAX_WEEKS} value={weeks} onChange={(e) => setWeeks(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Weeks Working from Home" /></div>
       </div>

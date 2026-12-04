@@ -37,7 +37,12 @@ const FLAT_CODES: Record<string, { rate: number | null; meaning: string }> = {
   'CD1': { rate: 45, meaning: 'All of this income is taxed at the Welsh additional rate of 45% with no Personal Allowance.' },
   'NT': { rate: 0, meaning: 'No tax is deducted from this income. Used for some non-residents, diplomats and certain pension or insolvency cases.' },
   '0T': { rate: null, meaning: 'No Personal Allowance. HMRC does not have the details to issue a full code (no P45 or starter checklist), or your allowance has been used up. Tax starts from the first pound, at 20%, 40% and 45% as pay rises through the bands.' },
+  'S0T': { rate: null, meaning: 'No Personal Allowance. HMRC does not have the details to issue a full code (no P45 or starter checklist), or your allowance has been used up. Tax starts from the first pound at the Scottish rates, 19%, 20%, 21%, 42%, 45% and 48%, as pay rises through the bands.' },
 }
+
+// Payroll (HMRC Tables A) frees the code number x 10 plus 9 a year, and adds the same for a K code:
+// 1257L gives £12,579 a year, £1,048.25 a month, £241.90 a week.
+const PAYROLL_EXTRA = 9
 
 // Letter-code explanations; `amount` is the formatted yearly allowance (or the K addition).
 const MEANINGS: Record<Exclude<CodeKind, 'FLAT'>, (amount: string) => string> = {
@@ -75,7 +80,7 @@ function parseTaxCode(input: string): TaxCodeInfo | null {
   if (flat) {
     const prefix = flat[1] ?? ''
     const base = flat[2]
-    // S0T / C0T / SNT / CNT share the unprefixed meaning; D2 and D3 exist only as Scottish SD2 / SD3.
+    // S0T has its own Scottish text; C0T / SNT / CNT share the unprefixed meaning; D2 and D3 exist only as Scottish SD2 / SD3.
     const info = FLAT_CODES[prefix + base] ?? ((base === '0T' || base === 'NT') ? FLAT_CODES[base] : undefined)
     if (!info) return null
     return { code: display, kind: 'FLAT', allowance: 0, isK: false, flatRate: info.rate, meaning: info.meaning, isEmergency, ...region(flat[1]) }
@@ -96,6 +101,7 @@ export default function TaxCodeCheckerCalculator() {
   const [code, setCode] = useState('1257L')
   const result = useMemo(() => parseTaxCode(code), [code])
   const yearly = result ? formatCurrency(Math.abs(result.allowance)) : ''
+  const payrollYear = result && result.kind !== 'FLAT' && result.allowance !== 0 ? Math.abs(result.allowance) + PAYROLL_EXTRA : 0
   const meaning = result ? (result.kind === 'FLAT' ? result.meaning : MEANINGS[result.kind](yearly)) : ''
 
   return (
@@ -124,9 +130,14 @@ export default function TaxCodeCheckerCalculator() {
               <span className="text-lg font-bold">{yearly}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">{result.isK ? 'Added each month' : 'Monthly tax-free pay'}</span>
-              <span className="text-lg font-bold">{formatCurrency(Math.abs(result.allowance) / 12)}</span>
+              <span className="text-sm text-muted-foreground">{result.isK ? 'Added each month in payroll' : 'Monthly tax-free pay in payroll'}</span>
+              <span className="text-lg font-bold">{formatCurrency(payrollYear / 12)}</span>
             </div>
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-muted-foreground">{result.isK ? 'Added each week in payroll' : 'Weekly tax-free pay in payroll'}</span>
+              <span className="text-lg font-bold">{formatCurrency(payrollYear / 52)}</span>
+            </div>
+            {payrollYear > 0 && <p className="text-xs text-muted-foreground">Payroll works from the code number × 10 plus £{PAYROLL_EXTRA}, so it {result.isK ? 'adds' : 'frees'} {formatCurrency(payrollYear)} a year rather than exactly {yearly}.</p>}
             {result.flatRate !== null && (
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">Rate on all of this income</span>
