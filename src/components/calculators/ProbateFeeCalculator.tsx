@@ -27,7 +27,7 @@ function calculate(estateValue: number, copies: number, solicitorFeePct = 2) {
 }
 
 export default function ProbateFeeCalculator() {
-  const [estate, setEstate] = useState('')
+  const [estate, setEstate] = useState('350,000') // matches the worked example on the page
   const [copies, setCopies] = useState('3')
   const [solicitorPct, setSolicitorPct] = useState('2')
   const val = parseFloat(estate.replace(/,/g, '')) || 0

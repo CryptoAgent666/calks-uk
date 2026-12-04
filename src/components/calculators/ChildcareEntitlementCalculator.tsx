@@ -4,7 +4,8 @@ import { formatCurrency } from '@/utils'
 type ChildAge = 'under2' | '2' | '3_4' | 'school'
 type Household = 'working' | 'not_working' | 'benefits'
 
-// Funded hours a week in term time (38 weeks) by household route and the child's age.
+// England only: funded hours a week in term time (38 weeks) by household route and the child's age.
+// Scotland, Wales and Northern Ireland have their own schemes; Tax-Free Childcare is UK-wide.
 // Working-parent route: each parent expects to earn at least £2,643.68 over the next 3 months (16 hours
 // a week at the £12.71 National Living Wage, about £10,575 a year) and has adjusted net income under
 // £100,000; 30 hours from 9 months old. Lower floors: £2,256.80 aged 18-20, £1,664 under 18 or apprentice
@@ -29,9 +30,9 @@ const EARNINGS_TEST = 'each expecting to earn at least £2,643.68 over the next 
 function eligibilityNote(household: Household, age: ChildAge): string {
   if (age === 'school') return 'No free childcare entitlement at school age. Tax-Free Childcare (or the Universal Credit childcare element) can still help with wraparound care.'
   if (household === 'working') {
-    if (age === 'under2') return `30 hours a week from the age of 9 months, and nothing before that, for working parents (or a working single parent), ${EARNINGS_TEST}.`
-    if (age === '2') return `30 hours a week for working parents (or a working single parent), ${EARNINGS_TEST}.`
-    return `30 hours a week for working parents (or a working single parent), ${EARNINGS_TEST}. Every 3 and 4-year-old gets 15 of those hours whatever the parents do.`
+    if (age === 'under2') return `In England, 30 hours a week from the age of 9 months, and nothing before that, for working parents (or a working single parent), ${EARNINGS_TEST}.`
+    if (age === '2') return `In England, 30 hours a week for working parents (or a working single parent), ${EARNINGS_TEST}.`
+    return `In England, 30 hours a week for working parents (or a working single parent), ${EARNINGS_TEST}. Every 3 and 4-year-old gets 15 of those hours whatever the parents do.`
   }
   if (household === 'not_working') {
     if (age === '3_4') return 'The universal 15 hours a week for every 3 and 4-year-old, whatever the parents earn or do. The extra 15 hours needs each parent to pass the earnings test: at least £2,643.68 a quarter and under £100,000.'
@@ -56,8 +57,8 @@ function calculate(household: Household, childAge: ChildAge, weeklyChildcareCost
   const annualCost = weeklyChildcareCost * weeksPerYear
   const afterFreeHours = Math.max(0, annualCost - freeValue)
 
-  // Tax-Free Childcare: government adds £2 per £8 (20% of the bill), max £2,000 a year per child. Needs the
-  // same earnings test as the 30 hours and cannot be held alongside Universal Credit or tax credits.
+  // Tax-Free Childcare (UK-wide): government adds £2 per £8 (20% of the bill), max £2,000 a year per child.
+  // Needs the same earnings test as the 30 hours and cannot be held alongside Universal Credit.
   const tfcEligible = household === 'working'
   const tfcTopUp = tfcEligible ? Math.min(afterFreeHours * TFC_TOP_UP, TFC_MAX_PER_YEAR) : 0
   const finalCost = afterFreeHours - tfcTopUp
@@ -120,7 +121,7 @@ export default function ChildcareEntitlementCalculator() {
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
           <p className="font-medium text-foreground">Eligibility:</p>
           <p>{result.eligible}</p>
-          <p>Funded hours: 1,140 a year for 30 hours, 570 for 15 hours, taken in term time (38 weeks) or stretched over more weeks at fewer hours. Tax-Free Childcare needs the same earnings test and cannot be held alongside Universal Credit or tax credits.</p>
+          <p>Funded hours (England): 1,140 a year for 30 hours, 570 for 15 hours, taken in term time (38 weeks) or stretched over more weeks at fewer hours. Scotland, Wales and Northern Ireland run different schemes, which this calculator does not model. Tax-Free Childcare works the same way across the UK; it needs the same earnings test and cannot be held alongside Universal Credit.</p>
         </div>
       </div>
     </div>

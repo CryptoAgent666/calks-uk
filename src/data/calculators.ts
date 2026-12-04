@@ -299,7 +299,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'redundancy-pay-calculator',
     title: 'Redundancy Pay Calculator',
-    description: 'Calculate your statutory redundancy pay for 2026/27. Weekly cap £751, max 20 years service, tax-free up to £30,000. Updated for 6 April 2026 rates.',
+    description: 'Calculate your statutory redundancy pay for 2026/27. Weekly cap £751 (£783 in Northern Ireland), max 20 years service, tax-free up to £30,000.',
     category: 'pay',
     icon: 'Banknote',
     keywords: ['redundancy', 'redundancy pay', 'statutory redundancy', 'redundancy calculator'],
@@ -822,10 +822,10 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'date-calculator',
     title: 'Date Calculator — Days Between Dates',
-    description: 'Calculate the number of days, weeks and working days between two dates. Add or subtract days from a date.',
+    description: 'Days and working days between two dates, less UK bank holidays by nation. Add or subtract days, weeks, months or working days.',
     category: 'tools',
     icon: 'Wrench',
-    keywords: ['date calculator', 'days between dates', 'working days', 'date difference'],
+    keywords: ['date calculator', 'days between dates', 'working days', 'working days calculator', 'add working days', 'date difference'],
     metaTitle: 'Date Calculator UK — Days Between Dates',
     priority: 2,
   },
@@ -1032,7 +1032,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'mileage-allowance-calculator',
     title: 'Mileage Allowance Calculator (HMRC)',
-    description: 'HMRC mileage allowance for car, motorcycle or bicycle: 55p a mile for the first 10,000 miles, then 25p (35p from 6 April 2027), 24p motorcycle, 20p bicycle.',
+    description: 'HMRC mileage allowance for car, motorcycle or bicycle: 55p a mile for the first 10,000 miles, then 25p (35p planned from 6 April 2027), 24p motorcycle, 20p bicycle.',
     category: 'pay',
     icon: 'Banknote',
     keywords: ['mileage allowance', 'AMAP', 'HMRC mileage', '55p per mile', '45p per mile', 'business mileage'],
@@ -1538,7 +1538,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'notice-period-calculator',
     title: 'Notice Period Calculator',
-    description: 'Work out your statutory notice (1 week after a month\'s service, 1 week per year from 2 to 12 years), compare it with your contract and see notice pay.',
+    description: 'Work out notice from your employer (1 week after a month, then 1 week a year from 2 to 12 years) or when you resign, against your contract, with notice pay.',
     category: 'pay',
     icon: 'Banknote',
     keywords: ['notice period', 'resignation', 'notice', 'leaving job'],
@@ -1601,7 +1601,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'overtime-calculator',
     title: 'Overtime Pay Calculator',
-    description: 'Overtime pay at time-and-a-half, double time or a custom multiplier from your salary and hours, with the 20% tax and 8% NI a basic-rate taxpayer pays.',
+    description: 'Overtime pay at time-and-a-half, double time or a custom multiplier from your salary and hours, with the extra tax and NI it costs, Scottish rates included.',
     category: 'pay',
     icon: 'Banknote',
     keywords: ['overtime', 'overtime pay', 'time and a half', 'double time', 'extra hours'],
@@ -1696,7 +1696,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // TAX (additional)
   { slug: 'side-hustle-tax-calculator', title: 'Side Hustle / Trading Allowance Calculator', description: 'Work out the tax on side hustle income on top of your salary, using the £1,000 trading allowance (£3,000 planned from 6 April 2027) or actual expenses, with Class 4 NI where it applies.', category: 'tax', icon: 'Receipt', keywords: ['side hustle', 'trading allowance', 'extra income', 'freelance tax'], priority: 2 , metaTitle: 'Side Hustle Tax Calculator UK 2026 (£1,000 Allowance)' },
   // LEGAL (additional)
-  { slug: 'employment-tribunal-calculator', title: 'Employment Tribunal Award Calculator', description: 'Estimate an unfair dismissal award for 2026/27: basic award on pay capped at £751 a week, compensatory award capped at £123,543 or 52 weeks\' pay.', category: 'legal', icon: 'Scale', keywords: ['employment tribunal', 'unfair dismissal', 'tribunal award', 'compensation'], priority: 2 , metaTitle: 'Employment Tribunal Calculator UK 2026/27 (£123,543 Cap)' },
+  { slug: 'employment-tribunal-calculator', title: 'Employment Tribunal Award Calculator', description: 'Estimate an unfair dismissal award: basic award on pay capped at £751 a week, net lost earnings, and no compensatory cap where employment ends from 1 Jan 2027.', category: 'legal', icon: 'Scale', keywords: ['employment tribunal', 'unfair dismissal', 'tribunal award', 'compensation'], priority: 2 , metaTitle: 'Employment Tribunal Award Calculator UK 2026/27' },
   // CONSTRUCTION (additional)
   { slug: 'roof-tiles-calculator', title: 'Roof Tiles Calculator', description: 'Calculate roof tiles, ridge tiles, batten and felt needed based on roof dimensions and pitch.', category: 'building', icon: 'Hammer', keywords: ['roof tiles', 'roofing', 'slate', 'ridge tiles', 'roof area'], priority: 2 , metaTitle: 'Roof Tiles Calculator UK' },
   // ENERGY (additional)
@@ -1794,7 +1794,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'free-school-meals-calculator', title: 'Free School Meals Eligibility Calculator', description: 'Check if your children qualify for free school meals. See annual savings and qualifying benefits.', category: 'benefits', icon: 'Shield', keywords: ['free school meals', 'FSM', 'school dinners', 'pupil premium'], priority: 2 , metaTitle: 'Free School Meals Eligibility Calculator UK 2026' },
   { slug: 'loft-conversion-calculator', title: 'Loft Conversion Cost Calculator', description: 'Estimate loft conversion costs by type (Velux, dormer, hip-to-gable, mansard). See ROI and value added.', category: 'building', icon: 'Hammer', keywords: ['loft conversion', 'attic conversion', 'dormer', 'loft extension'], priority: 2 , metaTitle: 'Loft Conversion Cost Calculator UK 2026' },
   { slug: 'extension-cost-calculator', title: 'Extension Cost Calculator', description: 'Estimate home extension costs per m² for single/double storey, side return and wrap-around extensions.', category: 'building', icon: 'Hammer', keywords: ['extension cost', 'house extension', 'rear extension', 'building costs'], priority: 2 , metaTitle: 'House Extension Cost Calculator UK 2026' },
-  { slug: 'childcare-entitlement-calculator', title: '30 Hours Free Childcare Calculator', description: 'Check funded childcare hours by child age and household: 30 hours for working parents from 9 months, 15 universal or on benefits, plus Tax-Free Childcare.', category: 'benefits', icon: 'Shield', keywords: ['30 hours', 'free childcare', 'childcare entitlement', '15 hours', 'working parents'], priority: 1 , metaTitle: 'Childcare Entitlement Calculator UK 2026 (30 Hrs)' },
+  { slug: 'childcare-entitlement-calculator', title: '30 Hours Free Childcare Calculator', description: 'Funded childcare hours in England by child age and household: 30 hours for working parents from 9 months, 15 universal or on benefits, plus Tax-Free Childcare.', category: 'benefits', icon: 'Shield', keywords: ['30 hours', 'free childcare', 'childcare entitlement', '15 hours', 'working parents'], priority: 1 , metaTitle: 'Childcare Entitlement Calculator England 2026 (30 Hrs)' },
   { slug: 'stock-unit-calculator', title: 'Livestock Unit (GLU) Calculator', description: 'Count grazing livestock units (GLU) for cattle, sheep, goats and horses with the GOV.UK SFI26 values, and work out your stocking rate per hectare.', category: 'farming', icon: 'Wheat', keywords: ['stock units', 'livestock units', 'grazing livestock units', 'GLU', 'stocking rate', 'cattle sheep'], priority: 2 , metaTitle: 'Livestock Unit Calculator UK — GLU and Stocking Rate' },
   { slug: 'agricultural-worker-wage-calculator', title: 'Agricultural Worker Minimum Wage Calculator', description: 'Calculate 2026/27 farm worker pay in England (minimum wage), Wales (grades A-E), Scotland and Northern Ireland, with overtime and holiday entitlement.', category: 'farming', icon: 'Wheat', keywords: ['agricultural wages', 'AWO', 'farm worker pay', 'agricultural minimum wage'], priority: 2 , metaTitle: 'Agricultural Worker Wage Calculator UK 2026' },
   // MATH

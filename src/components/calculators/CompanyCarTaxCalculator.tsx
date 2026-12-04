@@ -161,7 +161,7 @@ export default function CompanyCarTaxCalculator() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">BiK rate</p><p className="text-lg font-bold">{r.percent}%</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Taxable value of the car</p><p className="text-lg font-bold">{formatCurrency(r.taxableCar)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Your tax rate on it</p><p className="text-lg font-bold">{(r.marginalOnCar * 100).toFixed(1).replace(/\.0$/, '')}%</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Average tax rate on the benefit</p><p className="text-lg font-bold">{(r.marginalOnCar * 100).toFixed(1).replace(/\.0$/, '')}%</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Employer Class 1A NI (15%)</p><p className="text-lg font-bold">{formatCurrency(r.employerNI)}</p></div>
           </div>
           {r.fuelBenefit > 0 && (
@@ -172,7 +172,7 @@ export default function CompanyCarTaxCalculator() {
           {fuelUnknown && <p className="text-xs text-orange-600">The fuel benefit charge for {yearLabel} has not been set yet, so free fuel is left out of this year.</p>}
           {r.opra && r.taxableCar > r.carBenefit && (
             <p className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm">
-              Under salary sacrifice you are taxed on the higher of the salary given up ({formatCurrency(num(sacrifice))}) and the normal benefit ({formatCurrency(r.carBenefit)}), because the car emits more than 75 g/km.
+              Under salary sacrifice you are taxed on the higher of the normal benefit ({formatCurrency(r.carBenefit)}) and the salary given up ({formatCurrency(num(sacrifice))}){r.relevantAmount < num(sacrifice) ? <> less your capital contribution share and private-use payments ({formatCurrency(r.relevantAmount)})</> : null}, because the car emits more than 75 g/km.
             </p>
           )}
           {num(sacrifice) > 0 && (

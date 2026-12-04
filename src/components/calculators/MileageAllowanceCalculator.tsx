@@ -4,14 +4,30 @@ import { formatCurrency } from '@/utils'
 // HMRC Approved Mileage Allowance Payments (AMAP) 2026/27
 const CAR_FIRST_10K = 0.55 // 55p/mile — raised from 45p, announced 21 May 2026, backdated to 6 Apr 2026 (first change since 2011); made permanent at Budget 2026
 const CAR_OVER_10K = 0.25 // 25p/mile for all of 2026/27 (unchanged since 2001)
-const CAR_OVER_10K_2027 = 0.35 // from 6 April 2027 (Budget 2026, OOTLAR 2.7). Only used for the dated note; 2026/27 results stay at 25p
+const CAR_OVER_10K_2027 = 0.35 // planned from 6 April 2027 (Budget 2026, OOTLAR 2.7). Only used for the dated note; 2026/27 results stay at 25p
 const MOTORCYCLE = 0.24 // 24p/mile
 const BICYCLE = 0.20 // 20p/mile
-const PASSENGER = 0.05 // 5p/mile per passenger
+const PASSENGER = 0.05 // 5p per passenger mile (each fellow employee carried, car or van only)
 
 type Vehicle = 'car' | 'motorcycle' | 'bicycle'
 
-function calculate(miles: number, vehicle: Vehicle, passengers: number) {
+// Class 1 NI disregard: the first-band rate for every business mile (55p for cars and vans, no 25p band),
+// so NI is due only on payments above it (gov.uk increasing mileage rates policy paper, 17 June 2026).
+const NI_FREE_RATE: Record<Vehicle, number> = { car: CAR_FIRST_10K, motorcycle: MOTORCYCLE, bicycle: BICYCLE }
+
+/**
+ * What the employer pays against the approved amount. Below it, the shortfall is Mileage Allowance
+ * Relief (ITEPA s.231), a deduction from taxable pay; above it, the excess is taxable pay (s.229).
+ */
+function compareEmployer(miles: number, vehicle: Vehicle, approved: number, pencePerMile: number) {
+  const paid = miles * (pencePerMile / 100)
+  const relief = Math.max(0, approved - paid)
+  const taxableExcess = Math.max(0, paid - approved)
+  const niable = Math.max(0, paid - miles * NI_FREE_RATE[vehicle])
+  return { paid, relief, taxableExcess, niable }
+}
+
+function calculate(miles: number, vehicle: Vehicle, passengerMiles: number) {
   let mileagePayment: number
 
   if (vehicle === 'car') {
@@ -26,7 +42,7 @@ function calculate(miles: number, vehicle: Vehicle, passengers: number) {
     mileagePayment = miles * BICYCLE
   }
 
-  const passengerPayment = vehicle === 'car' ? miles * PASSENGER * passengers : 0
+  const passengerPayment = vehicle === 'car' ? passengerMiles * PASSENGER : 0
   const total = mileagePayment + passengerPayment
   const total2027 = vehicle === 'car' && miles > 10_000
     ? 10_000 * CAR_FIRST_10K + (miles - 10_000) * CAR_OVER_10K_2027 + passengerPayment
@@ -38,11 +54,16 @@ function calculate(miles: number, vehicle: Vehicle, passengers: number) {
 export default function MileageAllowanceCalculator() {
   const [miles, setMiles] = useState('')
   const [vehicle, setVehicle] = useState<Vehicle>('car')
-  const [passengers, setPassengers] = useState('0')
+  const [passengerMiles, setPassengerMiles] = useState('')
+  const [employerPence, setEmployerPence] = useState('')
 
-  const m = parseFloat(miles.replace(/,/g, '')) || 0
-  const p = parseInt(passengers) || 0
-  const result = useMemo(() => calculate(m, vehicle, p), [m, vehicle, p])
+  const m = Math.max(0, parseFloat(miles.replace(/,/g, '')) || 0)
+  const pm = Math.max(0, parseFloat(passengerMiles.replace(/,/g, '')) || 0)
+  // Blank means "not entered": no comparison is shown. 0 means the employer pays nothing.
+  const ep = employerPence.trim() === '' ? null : Math.max(0, parseFloat(employerPence.replace(/[,p\s]/g, '')) || 0)
+  const result = useMemo(() => calculate(m, vehicle, pm), [m, vehicle, pm])
+  const cmp = ep === null ? null : compareEmployer(m, vehicle, result.mileagePayment, ep)
+  const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
   return (
     <div className="space-y-6">
@@ -57,15 +78,21 @@ export default function MileageAllowanceCalculator() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-2">Annual Business Miles</label>
-          <input type="text" inputMode="numeric" value={miles} onChange={(e) => setMiles(e.target.value)} placeholder="8,000" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Business Miles" />
+          <label htmlFor="mileage-miles" className="block text-sm font-medium mb-2">Annual Business Miles</label>
+          <input id="mileage-miles" type="text" inputMode="numeric" value={miles} onChange={(e) => setMiles(e.target.value)} placeholder="8,000" className={inputClass} />
         </div>
         {vehicle === 'car' && (
           <div>
-            <label className="block text-sm font-medium mb-2">Passengers Carried</label>
-            <input type="number" min="0" max="4" value={passengers} onChange={(e) => setPassengers(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Passengers Carried" />
+            <label htmlFor="mileage-passenger-miles" className="block text-sm font-medium mb-2">Passenger miles (colleagues carried)</label>
+            <input id="mileage-passenger-miles" type="text" inputMode="numeric" value={passengerMiles} onChange={(e) => setPassengerMiles(e.target.value)} placeholder="0" className={inputClass} />
+            <p className="text-xs text-muted-foreground mt-1">Business miles with a fellow employee on board, counted per colleague: 100 miles with two colleagues is 200</p>
           </div>
         )}
+        <div>
+          <label htmlFor="mileage-employer-rate" className="block text-sm font-medium mb-2">Your employer pays (pence per mile, optional)</label>
+          <input id="mileage-employer-rate" type="text" inputMode="decimal" value={employerPence} onChange={(e) => setEmployerPence(e.target.value)} placeholder="Leave blank to skip" className={inputClass} />
+          <p className="text-xs text-muted-foreground mt-1">Enter 0 if your employer pays nothing for business miles</p>
+        </div>
       </div>
 
       {m > 0 && (
@@ -86,7 +113,20 @@ export default function MileageAllowanceCalculator() {
                   <p>Remaining {(m - 10_000).toLocaleString()} miles x 25p = {formatCurrency((m - 10_000) * CAR_OVER_10K)}</p>
                 </>
               )}
-              {result.passengerPayment > 0 && <p>Passenger allowance: {m.toLocaleString()} miles x {p} passengers x 5p = {formatCurrency(result.passengerPayment)} (only if your employer pays it; no tax relief otherwise)</p>}
+              {result.passengerPayment > 0 && <p>Passenger allowance: {pm.toLocaleString()} passenger miles x 5p = {formatCurrency(result.passengerPayment)} (only if your employer pays it; no tax relief otherwise)</p>}
+            </div>
+          )}
+
+          {cmp && (
+            <div className="rounded-xl border border-border p-4 text-sm space-y-1" role="status">
+              <p>Your employer pays {formatCurrency(cmp.paid)} ({m.toLocaleString()} miles x {ep}p) against the approved amount of {formatCurrency(result.mileagePayment)}.</p>
+              {cmp.relief > 0 && (
+                <p>You can claim <strong>{formatCurrency(cmp.relief)}</strong> of Mileage Allowance Relief. It comes off your taxable pay, so it saves {formatCurrency(cmp.relief * 0.2)} at the 20% basic rate or {formatCurrency(cmp.relief * 0.4)} at 40%. Claim through HMRC&apos;s online service, or on your Self Assessment return if you file one. Passenger miles do not count towards it.</p>
+              )}
+              {cmp.taxableExcess > 0 && (
+                <p>The <strong>{formatCurrency(cmp.taxableExcess)}</strong> above the approved amount is taxable pay: your employer either adds it to your pay through payroll or reports it on a P11D. Class 1 National Insurance is due on {formatCurrency(cmp.niable)}, the part above {Math.round(NI_FREE_RATE[vehicle] * 100)}p for every business mile.</p>
+              )}
+              {cmp.relief === 0 && cmp.taxableExcess === 0 && <p>That matches the approved amount: nothing to claim and nothing taxable.</p>}
             </div>
           )}
         </div>
@@ -94,7 +134,7 @@ export default function MileageAllowanceCalculator() {
 
       {vehicle === 'car' && (
         <p className="text-xs text-muted-foreground">
-          Rates shown are for 2026/27. The 55p rate is now permanent, and Budget 2026 raises the rate above 10,000 miles from 25p to 35p from 6 April 2027.
+          Rates shown are for 2026/27. The 55p rate is now permanent, and Budget 2026 plans to raise the rate above 10,000 miles from 25p to 35p from 6 April 2027.
           {m > 10_000 && ` The same ${m.toLocaleString()} miles in 2027/28 would come to ${formatCurrency(result.total2027)}.`}
         </p>
       )}

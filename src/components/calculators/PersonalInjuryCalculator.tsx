@@ -5,22 +5,24 @@ import { formatCurrency } from '@/utils'
 // Figures already include the 10% Simmons v Castle uplift. "Up to" brackets have min 0.
 // Soft-tissue neck, back or shoulder injury lasting up to 2 years is not valued by the Guidelines
 // where the claimant was using or carried in a motor vehicle other than a motorcycle and another
-// road user's negligence caused it (Civil Liability Act 2018 ss.1, 3; England and Wales). It uses
-// the fixed tariff in the Whiplash Injury Regulations 2021 as amended by SI 2025/615 (causes of
-// action on or after 31 May 2025). Cyclists, motorcyclists and pedestrians stay on the Guidelines.
+// driver's negligence caused it ("driver negligence", Civil Liability Act 2018 ss.1, 3; England and
+// Wales). It uses the fixed tariff in reg 2 of the Whiplash Injury Regulations 2021 as amended by
+// SI 2025/615: Table 2 where the cause of action accrues on or after 31 May 2025, Table 1 (the
+// original 2021 amounts) before that. Cyclists, motorcyclists and pedestrians stay on the Guidelines.
 // softTissue marks the minor brackets the tariff replaces for vehicle users.
-type Range = { severity: string; min: number; max: number; withPsych?: number; softTissue?: boolean }
+type Range = { severity: string; min: number; max: number; withPsych?: number; table1?: number; table1Psych?: number; softTissue?: boolean }
 type HowInjured = 'vehicle' | 'other'
+type AccidentDate = 'from2025' | 'before2025'
 
 const INJURY_TYPES: Record<string, { name: string; tariff?: boolean; ranges: Range[] }> = {
   whiplash: { name: 'Whiplash: soft-tissue neck, back or shoulder (up to 2 years)', tariff: true, ranges: [
-    { severity: 'Up to 3 months', min: 275, max: 275, withPsych: 300 },
-    { severity: '3 to 6 months', min: 565, max: 565, withPsych: 595 },
-    { severity: '6 to 9 months', min: 965, max: 965, withPsych: 1_025 },
-    { severity: '9 to 12 months', min: 1_510, max: 1_510, withPsych: 1_595 },
-    { severity: '12 to 15 months', min: 2_335, max: 2_335, withPsych: 2_435 },
-    { severity: '15 to 18 months', min: 3_445, max: 3_445, withPsych: 3_550 },
-    { severity: '18 to 24 months', min: 4_830, max: 4_830, withPsych: 4_975 },
+    { severity: 'Up to 3 months', min: 275, max: 275, withPsych: 300, table1: 240, table1Psych: 260 },
+    { severity: '3 to 6 months', min: 565, max: 565, withPsych: 595, table1: 495, table1Psych: 520 },
+    { severity: '6 to 9 months', min: 965, max: 965, withPsych: 1_025, table1: 840, table1Psych: 895 },
+    { severity: '9 to 12 months', min: 1_510, max: 1_510, withPsych: 1_595, table1: 1_320, table1Psych: 1_390 },
+    { severity: '12 to 15 months', min: 2_335, max: 2_335, withPsych: 2_435, table1: 2_040, table1Psych: 2_125 },
+    { severity: '15 to 18 months', min: 3_445, max: 3_445, withPsych: 3_550, table1: 3_005, table1Psych: 3_100 },
+    { severity: '18 to 24 months', min: 4_830, max: 4_830, withPsych: 4_975, table1: 4_215, table1Psych: 4_345 },
   ]},
   neck: { name: 'Neck Injury', ranges: [
     { severity: 'Minor, recovery within 3 months', min: 0, max: 3_240, softTissue: true },
@@ -101,11 +103,18 @@ function rangesFor(injuryType: string, howInjured: HowInjured) {
   return injury.tariff ? GUIDELINES_SOFT_TISSUE : injury.ranges
 }
 
+// Fixed tariff for one recovery band: Table 2 (accidents on or after 31 May 2025) or Table 1 (before)
+function tariffFor(range: Range, withPsych: boolean, accidentDate: AccidentDate) {
+  if (accidentDate === 'before2025') return (withPsych ? range.table1Psych : range.table1) ?? range.max
+  return (withPsych ? range.withPsych : range.max) ?? range.max
+}
+
 export default function PersonalInjuryCalculator() {
   const [howInjured, setHowInjured] = useState<HowInjured>('vehicle')
   const [injuryType, setInjuryType] = useState('whiplash')
   const [severity, setSeverity] = useState(0)
   const [withPsych, setWithPsych] = useState(false)
+  const [accidentDate, setAccidentDate] = useState<AccidentDate>('from2025')
   const [lostEarnings, setLostEarnings] = useState('0')
   const [medicalCosts, setMedicalCosts] = useState('0')
   const [travelCosts, setTravelCosts] = useState('0')
@@ -115,7 +124,7 @@ export default function PersonalInjuryCalculator() {
   const softTissuePicker = !!injury.tariff
   const ranges = rangesFor(injuryType, howInjured)
   const range = ranges[severity] || ranges[0]
-  const tariffAmount = isTariff && withPsych && range.withPsych ? range.withPsych : null
+  const tariffAmount = isTariff ? tariffFor(range, withPsych, accidentDate) : null
   const gdMin = tariffAmount ?? range.min
   const gdMax = tariffAmount ?? range.max
   // Losses cannot be negative; a minus sign would otherwise pull the total below the tariff
@@ -134,7 +143,10 @@ export default function PersonalInjuryCalculator() {
         <div><label className="block text-sm font-medium mb-2">{softTissuePicker ? 'Recovery Time' : 'Severity'}</label><select value={severity} onChange={(e) => setSeverity(parseInt(e.target.value))} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Severity">{ranges.map((r, i) => <option key={i} value={i}>{r.severity}</option>)}</select></div>
       </div>
       {isTariff && (
-        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={withPsych} onChange={(e) => setWithPsych(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">With minor psychological injury</span></label>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+          <div><label className="block text-sm font-medium mb-2">Date of the Accident</label><select value={accidentDate} onChange={(e) => setAccidentDate(e.target.value as AccidentDate)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Date of the Accident"><option value="from2025">On or after 31 May 2025</option><option value="before2025">Before 31 May 2025 (2021 tariff)</option></select></div>
+          <label className="flex items-center gap-3 cursor-pointer py-3"><input type="checkbox" checked={withPsych} onChange={(e) => setWithPsych(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">With minor psychological injury</span></label>
+        </div>
       )}
       <h3 className="text-sm font-semibold">Special Damages (financial losses)</h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -154,7 +166,7 @@ export default function PersonalInjuryCalculator() {
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>{isTariff
-            ? 'A soft-tissue neck, back or shoulder injury lasting up to 2 years, suffered in a motor vehicle other than a motorcycle through another driver\'s negligence, is paid on the fixed tariff in the Whiplash Injury Regulations 2021, as uprated for accidents from 31 May 2025. A court can add up to 20% only in exceptional circumstances.'
+            ? `A soft-tissue neck, back or shoulder injury lasting up to 2 years, suffered in a motor vehicle other than a motorcycle through another driver's negligence, is paid on the fixed tariff in the Whiplash Injury Regulations 2021: ${accidentDate === 'before2025' ? 'the original 2021 amounts (£240 to £4,215, or £260 to £4,345 with a minor psychological injury) for accidents before 31 May 2025' : 'the uprated amounts (£275 to £4,830, or £300 to £4,975 with a minor psychological injury) for accidents on or after 31 May 2025'}. A court can add up to 20% only in exceptional circumstances.`
             : `Brackets from the Judicial College Guidelines, 18th edition (April 2026), including the 10% Simmons v Castle uplift. They are where a valuation starts, not a guaranteed award.${howInjured === 'vehicle' ? ' Soft-tissue neck, back or shoulder injuries lasting up to 2 years are on the whiplash tariff, so pick Whiplash above for those.' : ' Cyclists, motorcyclists and pedestrians are outside the whiplash tariff.'}`} Most claims settle out of court, and a no win no fee solicitor can take a success fee of up to 25% of your general damages and past financial losses. These figures are for England and Wales; claims in Scotland and Northern Ireland follow their own rules.</p>
         </div>
       </div>

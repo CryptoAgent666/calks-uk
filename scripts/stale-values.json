@@ -8386,6 +8386,344 @@
    "now": "latest ONS HPI month",
    "what": "ONS HPI month (calkcheck round 27, 4 December 2026)",
    "ctx": "273,000|ONS"
+  },
+  {
+   "was": "roughly 12 February 2027",
+   "now": "about mid January in England and Wales",
+   "what": "date calculator: 30 working days from 1 Dec 2026 (calkcheck round 28, 4 December 2026)",
+   "ctx": "working days"
+  },
+  {
+   "was": "or 938 days in total",
+   "now": "nine hundred and thirty-seven days",
+   "what": "date calculator: 12 Mar 2024 to 5 Oct 2026 (calkcheck round 28, 4 December 2026)",
+   "ctx": "March 2024"
+  },
+  {
+   "was": "The calculator does not take off bank holidays",
+   "now": "takes off the chosen nation's bank holidays",
+   "what": "date calculator now handles bank holidays (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "leaves bank holidays to you",
+   "now": "takes off the chosen nation's bank holidays",
+   "what": "date calculator FAQ (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "awaits implementation",
+   "now": "section twenty-one ended in England on the first of May",
+   "what": "Renters' Rights Act in force from 1 May 2026 (gov.uk) (calkcheck round 28, 4 December 2026)",
+   "ctx": "section 21|tenancy|Renters"
+  },
+  {
+   "was": "open to all Universal Credit claimants from",
+   "now": "households with children or caring responsibilities",
+   "what": "Help to Save 2028 scope (HMT response 23 Jun 2026) (calkcheck round 28, 4 December 2026)",
+   "ctx": "Help to Save"
+  },
+  {
+   "was": "£5,128.88",
+   "now": "withheld on the payroll free pay of code times ten plus nine",
+   "what": "pension emergency tax: month-1 free pay £1,048.25 (Tables A) (calkcheck round 28, 4 December 2026)",
+   "ctx": "withheld|Month|Overpaid"
+  },
+  {
+   "was": "£3,524.17",
+   "now": "withheld on the payroll free pay of code times ten plus nine",
+   "what": "pension emergency tax: month-1 slice (calkcheck round 28, 4 December 2026)",
+   "ctx": "Month|45%"
+  },
+  {
+   "was": "PERSONAL_ALLOWANCE / 12",
+   "now": "the month-one free pay constant",
+   "what": "pension emergency tax engine month-1 free pay (calkcheck round 28, 4 December 2026)",
+   "ctx": "remaining"
+  },
+  {
+   "was": "(35p above 10,000 miles from 6 April 2027)",
+   "now": "planned",
+   "what": "35p above 10,000 miles is planned (Budget 2026), not law (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "the 25p rate rises to 35p",
+   "now": "plans to raise",
+   "what": "35p planned (Budget 2026) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "rising to 35p from 6 April 2027",
+   "now": "planned",
+   "what": "35p planned (Budget 2026) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "with the higher-mileage rate rising to 35p",
+   "now": "planned",
+   "what": "35p planned (Budget 2026) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "55p a mile for the first 10k miles",
+   "now": "forty-five pence in the earlier year",
+   "what": "SA page: simplified mileage by year (calkcheck round 28, 4 December 2026)",
+   "ctx": "mileage|Simplified"
+  },
+  {
+   "was": "writing-down rate of 14% (12% from 6 April 2027)",
+   "now": "eighteen percent in the earlier year",
+   "what": "SA page: WDA by year (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "If you registered after 5 October 2026, HMRC gives you",
+   "now": "notice to file dated after the end of October",
+   "what": "SA penalty: notice-to-file rule (TMA s8(1G)) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "Claim to cancel both payments",
+   "now": "reduce to half, or nil only when nothing is expected",
+   "what": "POA reduction (TMA s59A(3)-(4)) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "£1,047.50",
+   "now": "payroll frees code times ten plus nine",
+   "what": "1257L monthly free pay is £1,048.25 (Tables A) (calkcheck round 28, 4 December 2026)",
+   "ctx": "1257L|Month|tax-free|untaxed|free pay"
+  },
+  {
+   "was": "England/Wales/NI tax rates",
+   "now": "England and Northern Ireland, C for Wales",
+   "what": "tax code L meaning (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "between June and the following March",
+   "now": "between June and the end of November",
+   "what": "P800 timing (gov.uk) (calkcheck round 28, 4 December 2026)",
+   "ctx": "P800"
+  },
+  {
+   "was": "£60 to £185",
+   "now": "sixty pounds up to over a thousand",
+   "what": "flat-rate expenses range (gov.uk table) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "income-related ESA, the benefit office",
+   "now": "taxable benefits only",
+   "what": "tax refund: income-related ESA is not taxable (calkcheck round 28, 4 December 2026)",
+   "ctx": "P50|refund"
+  },
+  {
+   "was": "35p replacing 25p from 6 April 2027",
+   "now": "planned",
+   "what": "35p planned (Budget 2026) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "where your employer requires it",
+   "now": "required it, earlier years only",
+   "what": "WFH employee relief ended from 2026/27 (calkcheck round 28, 4 December 2026)",
+   "ctx": "home|WFH"
+  },
+  {
+   "was": "announced on 27 October",
+   "now": "announced on the twenty-sixth of October",
+   "what": "AMAP announcement date (gov.uk news) (calkcheck round 28, 4 December 2026)",
+   "ctx": "55p|permanent"
+  },
+  {
+   "was": "(from 1 September 2026) is 7p",
+   "now": "from the first of December",
+   "what": "advisory electricity rate date (calkcheck round 28, 4 December 2026)",
+   "ctx": "lectric"
+  },
+  {
+   "was": "taxable as a benefit in kind through the P11D",
+   "now": "taxable pay through payroll or the benefits form",
+   "what": "AMAP excess wording (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "Budget 2026 raises the rate above",
+   "now": "plans to raise",
+   "what": "AMAP 35p planned (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "Software/games",
+   "now": "not an HMRC flat-rate sector",
+   "what": "VAT FRS sector list (gov.uk) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "'Freight transport'",
+   "now": "not an HMRC flat-rate sector",
+   "what": "VAT FRS duplicate sector (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "2-3% of turnover",
+   "now": "break-even input VAT",
+   "what": "VAT FRS break-even claim (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "5% from each side comes to",
+   "now": "five percent from you and three from the employer",
+   "what": "employer pension example (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "worth about £40k",
+   "now": "about forty-one thousand",
+   "what": "LGPS 1/49 of 50k (calkcheck round 28, 4 December 2026)",
+   "ctx": "1/49|local government"
+  },
+  {
+   "was": "Only UK limited companies can claim",
+   "now": "companies within the charge to Corporation Tax",
+   "what": "R&D claimant wording (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "Budget 2026 removes the claim notification",
+   "now": "plans to remove",
+   "what": "R&D claim notification change planned (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "Your tax rate on it",
+   "now": "Average tax rate on the benefit",
+   "what": "company car tile label (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "Math.max(carBenefit, sacrifice)",
+   "now": "relevant amount less deductions",
+   "what": "company car OpRA s.132A/s.144 deductions (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "(£123,543 Cap)",
+   "now": "cap removed for terminations in the new year",
+   "what": "tribunal meta title (ERA 2025 s.25(3)) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "26 × £600 = £15,600",
+   "now": "net weekly pay",
+   "what": "tribunal example uses net loss (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "£19,700",
+   "now": "about seventeen thousand on net pay",
+   "what": "tribunal example total (calkcheck round 28, 4 December 2026)",
+   "ctx": "tribunal|award|Total|altogether|example"
+  },
+  {
+   "was": "compensatory award capped at £123,543 or 52 weeks",
+   "now": "uncapped where the EDT is in the new year",
+   "what": "tribunal description (SI 2026/559) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "unfair dismissal claim, and without it the claim usually fails",
+   "now": "six months where the EDT is in the new year",
+   "what": "unfair dismissal qualifying period (SI 2026/559) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "For an ordinary unfair dismissal claim, yes, two years",
+   "now": "six months where the EDT is in the new year",
+   "what": "unfair dismissal qualifying period FAQ (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "Notice running the other way is shorter",
+   "now": "the contract binds both sides",
+   "what": "notice: employee resigning (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "within 6 months of resignation",
+   "now": "from the effective date of termination",
+   "what": "constructive dismissal time limit by EDT (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "with the 20% tax and 8% NI",
+   "now": "marginal tax and NI",
+   "what": "overtime flat-rate wording (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "responsible for PAYE being operated correctly",
+   "now": "jointly and severally liable",
+   "what": "umbrella PAYE rule wording (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "restrictive covenant is taxed separately",
+   "now": "taxed in full as earnings",
+   "what": "restrictive covenant tax (ITEPA s.225) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "Only the genuine ex-gratia compensation element qualifies",
+   "now": "statutory redundancy also qualifies",
+   "what": "termination payment exemption (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "3 months if the dismissal was before 1 October 2026",
+   "now": "by effective date of termination",
+   "what": "tribunal time limit by EDT (SI 2026/954) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "made permanent in September 2026",
+   "now": "confirmed as permanent at Autumn Budget",
+   "what": "Help to Save permanence (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "opens to all Universal Credit claimants",
+   "now": "households with children or caring responsibilities",
+   "what": "Help to Save 2028 scope (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "leaving the account worth up to £3,600",
+   "now": "bonuses go to your bank account",
+   "what": "Help to Save bonus destination (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "up to £3,600 in it made up of",
+   "now": "bonuses go to your bank account",
+   "what": "Help to Save bonus destination (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "The UK government provides free childcare hours",
+   "now": "In England",
+   "what": "childcare: England-only scheme (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "Universal Credit or tax credits",
+   "now": "tax credits ended",
+   "what": "tax credits ended 5 Apr 2025 (calkcheck round 28, 4 December 2026)",
+   "ctx": "childcare|Tax-Free|TFC"
+  },
+  {
+   "was": "Childcare Entitlement Calculator UK 2026",
+   "now": "England",
+   "what": "childcare meta title (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "another road user",
+   "now": "a driver's negligence",
+   "what": "whiplash test is driver negligence (CLA 2018 s.3) (calkcheck round 28, 4 December 2026)",
+   "ctx": "negligence"
+  },
+  {
+   "was": "off work at £2,500/month)",
+   "now": "net",
+   "what": "PI lost earnings are net (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "only if the receiving parent tells the CMS",
+   "now": "a parent applies for a variation",
+   "what": "CMS unearned income (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "is beyond the CMS altogether",
+   "now": "cannot usually act abroad",
+   "what": "CMS abroad (gov.uk eligibility) (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "Approved tests include IELTS Life Skills",
+   "now": "providers listed by gov.uk",
+   "what": "SELT providers (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "£490 in total at Trinity",
+   "now": "approx.",
+   "what": "SELT costs (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "and the £29,000 income are all in place",
+   "now": "the income requirement",
+   "what": "spouse FAQ wording (calkcheck round 28, 4 December 2026)"
   }
  ]
 }
