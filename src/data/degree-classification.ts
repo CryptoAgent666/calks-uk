@@ -9,21 +9,30 @@
  *  - University of Exeter, TQA Manual 2026/27 chapter 9 and SID "How your award is
  *    calculated": Stage 1 does not normally count; Stage 2 is one third and Stage 3 two
  *    thirds of the final mark; a First is a weighted average of 69.50% or more, or 68.00%
- *    or more where at least 50% of weighted credits are at 69.50% or more.
+ *    or more with modules worth at least 50% of weighted credits marked 70% or more (same
+ *    pattern at 59.50/58.00 for a 2:1 and 49.50/48.00 for a 2:2); a Third needs 40.00%.
+ *    Re-checked 4 December 2026 against APA Handbook chapter 9 (updated August 2026).
  *  - Sheffield Hallam University, Standard Assessment Regulations, Regulation 10: Method 1
  *    is 25% of the Level 5 weighted average plus 75% of the Level 6 weighted average,
  *    Method 2 is 100% of Level 6. Each level's average uses the 100 highest-marked credits
  *    of 120 for results confirmed before 2 November 2026 and all 120 credits from then on;
  *    this module models all credits. Borderline 68.01% to 69.99% with 70% or more in at
  *    least 60 Level 6 credits is a First.
- *  - Manchester Metropolitan University student hub: Level 5 25%, Level 6 75%, or final
- *    year marks only, whichever is better; "Rounding is never used".
- *  - UWE Bristol: Level 6 marks weighted three times Level 5; automatic uplift when the
- *    overall mark is no more than 0.5% below the higher class.
+ *  - Manchester Metropolitan University, Undergraduate Assessment Regulations 9.3-9.8 and
+ *    student hub: main method Level 5 25%, Level 6 75%. Students on Level 6 in 2026/27 also
+ *    get a profiling method on Level 6 marks only (First: at least 60 credits at 70%+ and a
+ *    Level 6 mean of 68%+; 2:1 60 credits at 60%+ and 58%; 2:2 60 at 50%+ and 48%), better
+ *    result awarded; Level 5 from 2026/27 onwards: main method only. "Rounding is never used
+ *    to determine the classification of an award". The profiling method is not modelled.
+ *  - UWE Bristol, Academic Regulations 2026/27 s.12: all Level 6 credits and the best 100
+ *    Level 5 credits, Level 6 weighted three times Level 5 (the 1:3 preset uses whatever
+ *    Level 5 credits are entered); student page: automatic uplift when the overall mark is
+ *    no more than 0.5% below the higher class (regulation s.25: the board "may" award it).
  *  - Durham University, Core Regulations for undergraduate programmes: "performance on
  *    modules studied in the second and third years shall be differentially weighted 2:3".
- *  - University of Glasgow, Guide to the Assessment Regulations: Junior and Senior Honours
- *    session GPAs combined with "equal weighting for most Honours programmes".
+ *  - University of Glasgow, Guide to the Code of Assessment 2025-26 ch.2 §16.37: third and
+ *    fourth years weighted by course credits (normally equal); classification on a 22-point
+ *    grade point average (First 17.5 to 22.0, 2:1 14.5 to 17.0), not on percentages.
  * Every university publishes its own rules, so a result from this module is indicative.
  */
 
@@ -85,11 +94,11 @@ export interface Preset {
 }
 
 export const PRESETS: Preset[] = [
-  { id: 'final', label: 'Final year only (Level 6 = 100%)', weights: [0, 0, 1], examples: 'Sheffield Hallam Method 2, Manchester Metropolitan Method 2' },
+  { id: 'final', label: 'Final year only (Level 6 = 100%)', weights: [0, 0, 1], examples: 'Sheffield Hallam Method 2' },
   { id: '1-2', label: 'Level 5 : Level 6 = 1 : 2 (33 / 67)', weights: [0, 1, 2], examples: 'University of Nottingham, University of Exeter' },
-  { id: '1-3', label: 'Level 5 : Level 6 = 1 : 3 (25 / 75)', weights: [0, 1, 3], examples: 'Sheffield Hallam Method 1, Manchester Metropolitan Method 1, UWE Bristol' },
+  { id: '1-3', label: 'Level 5 : Level 6 = 1 : 3 (25 / 75)', weights: [0, 1, 3], examples: 'Sheffield Hallam Method 1, Manchester Metropolitan, UWE Bristol (best 100 Level 5 credits)' },
   { id: '40-60', label: 'Level 5 : Level 6 = 40 : 60 (2 : 3)', weights: [0, 2, 3], examples: 'Durham University' },
-  { id: '50-50', label: 'Level 5 : Level 6 = 50 : 50', weights: [0, 1, 1], examples: 'Scottish four-year degrees such as Glasgow, where the two Honours years count equally' },
+  { id: '50-50', label: 'Level 5 : Level 6 = 50 : 50', weights: [0, 1, 1], examples: 'Scottish four-year degrees, where the two Honours years usually count equally (Glasgow grades on a 22-point scale, not percentages)' },
   { id: 'custom', label: 'Custom split', weights: [0, 1, 2], examples: '' },
 ]
 

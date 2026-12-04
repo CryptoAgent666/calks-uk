@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
-// Probate fees, England & Wales (HMCTS), from 6 July 2026 (S.I. 2026/642).
+// Probate fees, England & Wales (HMCTS), from 13 July 2026 (S.I. 2026/642, start date moved from 6 July by S.I. 2026/665).
 // Application fee £526 for estates over £5,000 (same for personal and solicitor
 // applications). Copies of the grant: £2 each when ordered with the application,
 // £16 each if ordered later, whatever the size of the estate: only the application
@@ -90,7 +90,7 @@ export default function ProbateFeeCalculator() {
               )}
             </>
           )}
-          <p className="text-xs text-muted-foreground">Fees for England and Wales from 6 July 2026. Solicitor fees vary widely, so replace the percentage with the one in your quote. Scotland (confirmation) and Northern Ireland have separate rules and fees.</p>
+          <p className="text-xs text-muted-foreground">Fees for England and Wales from 13 July 2026. Solicitor fees vary widely, so replace the percentage with the one in your quote. Scotland (confirmation) and Northern Ireland have separate rules and fees.</p>
         </div>
       )}
     </div>

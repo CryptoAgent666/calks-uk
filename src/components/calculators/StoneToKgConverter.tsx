@@ -22,7 +22,7 @@ export default function StoneToKgConverter() {
   }, [stones, pounds])
 
   // Echo whole-pound input as typed ("10 st 5 lb"); 14 lb or more is shown carried into the stones
-  const shown = pounds < LB_PER_ST ? `${stones} st ${fmtNum(pounds)} lb` : fmtStLb(r.carried)
+  const shown = pounds < LB_PER_ST ? `${fmtNum(stones)} st ${fmtNum(pounds)} lb` : fmtStLb(r.carried)
   const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 pr-12 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
   return (
@@ -60,7 +60,7 @@ export default function StoneToKgConverter() {
               <p className="text-xs text-muted-foreground mt-2">14 lb makes a stone, so the extra pounds have been carried into the stone figure.</p>
             )}
             {fractionLb > 0 && (
-              <p className="text-xs text-muted-foreground mt-2">{`${fmtNum(stRaw)} st is read as ${stones} st ${fmtNum(fractionLb)} lb, because a decimal stone is a fraction of 14 lb.`}</p>
+              <p className="text-xs text-muted-foreground mt-2">{`${fmtNum(stRaw)} st is read as ${fmtNum(stones)} st ${fmtNum(fractionLb)} lb, because a decimal stone is a fraction of 14 lb.`}</p>
             )}
           </div>
 

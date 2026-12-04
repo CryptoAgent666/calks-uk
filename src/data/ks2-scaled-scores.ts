@@ -75,7 +75,7 @@ export const KS2_SUBJECTS: Ks2SubjectInfo[] = [
     papers: 'paper 1 questions 50 marks, paper 2 spelling 20 marks',
     nationalAverage: 105,
     expectedPct: 74,
-    higherPct: null,
+    higherPct: 30,
     scaled: [null, null, null, 80, 81, 82, 83, 84, 85, 86, 87, 87, 88, 89, 90, 90, 91, 91, 92, 92, 93, 94, 94, 95, 95, 95, 96, 96, 97, 97, 98, 98, 99, 99, 100, 100, 100, 101, 101, 102, 102, 103, 103, 104, 104, 105, 105, 106, 106, 107, 107, 108, 108, 109, 109, 110, 111, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 120, 120, 120, 120],
   },
 ]
@@ -117,6 +117,7 @@ export const KS2_NATIONAL_2026 = {
   readingHigher: 31,
   mathsExpected: 75,
   mathsHigher: 27,
+  gpsHigher: 30,
   writingExpected: 73,
   writingGreaterDepth: 13,
   gpsExpected: 74,

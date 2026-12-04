@@ -112,9 +112,9 @@ export default function MinimumWage2027Calculator() {
   return (
     <div className="space-y-6">
       <div className="rounded-xl border-l-4 border-primary bg-primary/5 px-4 py-3 text-sm" role="status">
-        <p className="font-semibold">Status: rates confirmed at the Budget on {BUDGET_2026.date}</p>
+        <p className="font-semibold">Status: confirmed by the government at the Budget on {BUDGET_2026.date}; regulations to follow</p>
         <p className="mt-1 text-muted-foreground">
-          The government accepted the Low Pay Commission's recommendations in full. From {NMW_2027_EFFECTIVE_FROM} every rate rises by {nmwRisePct('21plus').toFixed(1)}%: £{NMW_RATES_2027['21plus'].toFixed(2)} for workers aged 21 and over, £{NMW_RATES_2027['18to20'].toFixed(2)} for 18 to 20 year olds and £{NMW_RATES_2027['under18'].toFixed(2)} for 16 to 17 year olds and eligible apprentices, with an accommodation offset of £{ACCOMMODATION_OFFSET_2027.daily.toFixed(2)} a day. The current rates stay the legal minimum until 31 March 2027. <a href={BUDGET_2026.sourceUrl} target="_blank" rel="noopener" className="text-primary underline">Source: Budget 2026</a>.
+          The government accepted the Low Pay Commission's recommendations in full. From {NMW_2027_EFFECTIVE_FROM} every rate rises by {nmwRisePct('21plus').toFixed(1)}%: £{NMW_RATES_2027['21plus'].toFixed(2)} for workers aged 21 and over, £{NMW_RATES_2027['18to20'].toFixed(2)} for 18 to 20 year olds and £{NMW_RATES_2027['under18'].toFixed(2)} for 16 to 17 year olds and eligible apprentices, with an accommodation offset of £{ACCOMMODATION_OFFSET_2027.daily.toFixed(2)} a day. The amending regulations that make the new rates law have not yet been laid, and the current rates stay the legal minimum until 31 March 2027. Sources: <a href="https://www.gov.uk/government/publications/minimum-wage-rates-for-2027" target="_blank" rel="noopener" className="text-primary underline">GOV.UK, Minimum wage rates for 2027</a> and <a href={BUDGET_2026.sourceUrl} target="_blank" rel="noopener" className="text-primary underline">Budget 2026</a>, both {BUDGET_2026.date}.
         </p>
       </div>
 

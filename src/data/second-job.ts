@@ -40,10 +40,14 @@ export const FLAT_CODES = { BR: BASIC_RATE, D0: HIGHER_RATE, D1: ADDITIONAL_RATE
 export type FlatCode = keyof typeof FLAT_CODES
 export type SecondJobCode = FlatCode | 'SPLIT'
 
-/** The code HMRC would normally issue for the second job, from the main job's pay. */
+/**
+ * The code HMRC would normally issue for the second job, from the main job's gross pay (before
+ * any pension deduction). At exactly £50,270 the basic band is used up, so D0; at exactly
+ * £125,140 the allowance has gone and the higher band is used up, so D1.
+ */
 export function suggestCode(job1Pay: number): FlatCode {
-  if (job1Pay <= PERSONAL_ALLOWANCE + BASIC_RATE_BAND) return 'BR' // basic band not used up
-  if (job1Pay <= HIGHER_RATE_LIMIT) return 'D0' // basic band used, higher band not
+  if (job1Pay < PERSONAL_ALLOWANCE + BASIC_RATE_BAND) return 'BR' // basic band not used up
+  if (job1Pay < HIGHER_RATE_LIMIT) return 'D0' // basic band used, higher band not
   return 'D1'
 }
 

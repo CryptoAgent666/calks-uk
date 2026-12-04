@@ -102,8 +102,9 @@ export function taxTrap(i: TrapInputs) {
   const taperTax = allowanceLost * HIGHER_RATE // the extra 20p per £1 on top of 40%
   const bandTax = inBand * HIGHER_RATE + taperTax // 60% of the slice
 
-  // Marginal rates on the next £100 of pay (pension fixed in £)
-  const step = 100
+  // Marginal rates on the next £1 of pay (pension fixed in £), measured over £2 so the
+  // £1-per-£2 taper is not lost to rounding and no step straddles a band edge by more than £2
+  const step = 2
   const next = position({ ...i, salary: i.salary + step })
   const marginalTax = (next.tax - now.tax) / step
   const marginalNI = (next.ni - now.ni) / step
@@ -151,9 +152,9 @@ export const TRAP_BAND_INCOMES = [100_000, 105_000, 110_000, 115_000, 120_000, 1
 export function trapBandRows() {
   return TRAP_BAND_INCOMES.map((income) => {
     const r = taxTrap({ salary: income, bonus: 0, pensionGross: 0, sacrifice: false, giftAidNet: 0 })
-    // Marginal rate ON the row's income: the £1 after £125,140 is taxed at 45%, so
-    // the top row reports the band it has just left (60%) to describe the band itself.
-    const marginalTax = income >= PA_TAPER_END ? HIGHER_RATE + BASIC_RATE : r.marginalTax
+    // Marginal rate on the next £1 at the row's income, as in the calculator: at £125,140
+    // the allowance has gone, so that row shows 45% (47% with NI).
+    const marginalTax = r.marginalTax
     return {
       income,
       allowance: r.allowance,

@@ -2,7 +2,8 @@
  * Attainment 8 averages by KS2 prior attainment group, the "Progress 8 estimates" that a
  * pupil's Attainment 8 is compared against, plus the DfE minimum (capped) pupil scores.
  *
- * Source: DfE, Secondary accountability measures: 2025 guidance, Annex A, Table 7
+ * Source: DfE, Secondary accountability measures: 2025 guidance (retitled 2026 guidance on
+ * 20 October 2026, same URL and same 2024 tables), Annex A, Table 7
  * ("Attainment 8 averages and English, maths, EBacc and open averages for each KS2 prior
  * attainment group") and Table 6 ("Minimum scores in 2024"). Fetched 13 October 2026 from
  * https://www.gov.uk/government/publications/progress-8-school-performance-measure/secondary-accountability-measures-2025-guidance-for-maintained-secondary-schools-academies-and-free-schools
@@ -103,7 +104,9 @@ export type P8Band = 'well above average' | 'above average' | 'average' | 'below
  * DfE performance-table banding thresholds (2024): well above average at 0.5 or more, above
  * average between 0 and 0.5, below average between 0 and -0.5, well below average under -0.5.
  * Schools also need the 95% confidence interval entirely on one side of zero; a single pupil
- * has no interval, so this is the plain threshold comparison.
+ * has no interval, so this is the plain threshold comparison. Indicative only: from 2026/27
+ * KS4 results (published October 2027) the DfE bands by standard deviations from the mean
+ * (average within ±0.5 SD, well above/below beyond ±1 SD; consultation response 30 Nov 2026).
  */
 export function progress8Band(score: number): P8Band {
   const s = Math.round(score * 100) / 100

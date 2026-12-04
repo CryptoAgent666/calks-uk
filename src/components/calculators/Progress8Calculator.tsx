@@ -142,7 +142,7 @@ export default function Progress8Calculator() {
                 <input id="p8-maths" type="number" inputMode="numeric" min={KS2_SCALED_MIN} max={KS2_SCALED_MAX} value={maths} onChange={(e) => setMaths(e.target.value)} placeholder="106" className={inputCls} />
               </div>
             </div>
-            <p className="text-xs text-muted-foreground">Scaled scores run from {KS2_SCALED_MIN} to {KS2_SCALED_MAX} (100 is the expected standard). The DfE averages the two to one decimal place and places the result in one of 34 prior attainment groups.</p>
+            <p className="text-xs text-muted-foreground">Scaled scores run from {KS2_SCALED_MIN} to {KS2_SCALED_MAX} (100 is the expected standard). The DfE averages the two to one decimal place and places the result in one of 34 prior attainment groups. A pupil with only one of the two results is placed on that score alone, so type it in both boxes.</p>
             {ks2Valid && group && (
               <p className="text-sm">Average scaled score <strong>{average.toFixed(1)}</strong>: prior attainment group {group.group} ({group.low} to {group.high}), {priorAttainmentBand(average)} prior attainment. DfE Attainment 8 average for this group: <strong>{group.a8.toFixed(2)}</strong>.</p>
             )}
@@ -171,7 +171,7 @@ export default function Progress8Calculator() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Indicative Progress 8</p><p className="text-2xl font-bold text-primary">{signed(p8)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Band (DfE thresholds)</p><p className={`text-lg font-bold capitalize ${p8 > 0 ? 'text-green-700 dark:text-green-400' : ''}`}>{band}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Indicative band ({P8_ESTIMATES_RESULTS_YEAR} thresholds)</p><p className={`text-lg font-bold capitalize ${p8 > 0 ? 'text-green-700 dark:text-green-400' : ''}`}>{band}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Attainment 8 estimate</p><p className="text-lg font-bold">{estimate.toFixed(2)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Actual minus estimate</p><p className="text-lg font-bold">{signed(a8 - estimate, 2)} <span className="text-sm font-normal text-muted-foreground">pts</span></p></div>
           </div>
@@ -207,7 +207,8 @@ export default function Progress8Calculator() {
                 ? 'The pupil finished exactly in line with pupils nationally who had the same key stage 2 result.'
                 : `Progress 8 is measured in grades per slot, so ${signed(p8)} means about ${gradesPerSlot.toFixed(1)} of a grade ${p8 > 0 ? 'higher' : 'lower'} in every one of the ten weighted Attainment 8 slots than pupils nationally who left primary school with the same result. A score of +1.0 would be one grade higher in every subject.`}
             </p>
-            <p className="text-muted-foreground">On the DfE performance-table thresholds this reads as <strong className="text-foreground">{band}</strong>: well above average is 0.5 or more, above average between 0 and 0.5, below average between 0 and -0.5 and well below average under -0.5. For a school the whole 95% confidence interval also has to sit on one side of zero; a single pupil has no interval, so this is the plain comparison.</p>
+            <p className="text-muted-foreground">On the DfE performance-table thresholds used for {P8_ESTIMATES_RESULTS_YEAR} results this reads as <strong className="text-foreground">{band}</strong>: well above average is 0.5 or more, above average between 0 and 0.5, below average between 0 and -0.5 and well below average under -0.5. A school also needed its whole 95% confidence interval on one side of zero; a single pupil has no interval, so this is the plain comparison.</p>
+            <p className="text-muted-foreground">The band is indicative. From 2026/27 results, published in October 2027, the DfE will band schools by standard deviations from the national mean instead: average within 0.5 of a standard deviation either side (about 40% of schools), above or below average between 0.5 and 1, and well above or well below average beyond 1, with the confidence interval shown only as a guide to reliability. The size of a standard deviation will not be known until the 2027 school scores are published.</p>
             {capped && group?.minP8 != null && (
               <p className="text-muted-foreground">This raw score is below the DfE minimum of <strong className="text-foreground">{group.minP8.toFixed(2)}</strong> for prior attainment group {group.group} in {P8_ESTIMATES_RESULTS_YEAR}. In official school figures a pupil score this low is raised to that minimum before the school average is taken, so it would count as {group.minP8.toFixed(2)} rather than {signed(p8)}.</p>
             )}

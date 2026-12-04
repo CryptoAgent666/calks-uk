@@ -131,11 +131,11 @@ export default function LandRentPerAcreCalculator() {
               </p>
               <p className="text-muted-foreground">
                 Defra&apos;s 95% confidence interval for this average is {gbp0(benchValue[1])} to {gbp0(benchValue[2])} a hectare ({formatCurrency(toPerAcre(benchValue[1]))} to {formatCurrency(toPerAcre(benchValue[2]))} an acre).
-                {isWideInterval(benchValue) ? ' That is a small sample, so treat the average as a rough guide.' : ''}
+                {isWideInterval(benchValue) ? ' That is a wide confidence interval, so treat the average as a rough guide.' : ''}
               </p>
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">Defra has no {RENTS_YEAR} figure for this letting type in this group. Pick another comparison.</p>
+            <p className="text-sm text-muted-foreground">Defra withholds the {RENTS_YEAR} figure for this letting type in this group. Pick another comparison.</p>
           )}
 
           {r.shareOfOutput !== null && (

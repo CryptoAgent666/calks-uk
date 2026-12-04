@@ -85,25 +85,21 @@ interface Inputs {
   pensionPot: number
 }
 
-export function calculate(i: Inputs) {
-  // (a) 2026/27 position. Pension is a workplace (net pay) contribution: it reduces
-  // taxable pay but not National Insurance, as in the take-home pay calculator.
-  const gross = i.salary + i.bonus
-  const pension = gross * (i.pensionPct / 100)
-  const earnings = Math.max(0, gross - pension)
-  const totalIncome = earnings + i.rent + i.interest + i.dividends
+// Income tax on pay (after the pension deduction), rent, savings interest and dividends.
+// Income stacks as pay, then rent, then interest, then dividends, and unused allowance passes
+// up the stack in that order.
+function taxStack(earnings: number, rent: number, interest: number, dividends: number) {
+  const totalIncome = earnings + rent + interest + dividends
   const allowance = taperedAllowance(totalIncome)
   const taxableEarnings = Math.max(0, earnings - allowance)
   const incomeTax = sliceTax(0, taxableEarnings, SALARY_RATES)
 
-  // Income stacks as pay, then rent, then interest, then dividends. Unused allowance
-  // passes up the stack in that order.
   let allowanceLeft = Math.max(0, allowance - earnings)
-  const rentTaxable = Math.max(0, i.rent - allowanceLeft)
-  allowanceLeft = Math.max(0, allowanceLeft - i.rent)
-  const interestTaxable = Math.max(0, i.interest - allowanceLeft)
-  allowanceLeft = Math.max(0, allowanceLeft - i.interest)
-  const dividendsAfterPA = Math.max(0, i.dividends - allowanceLeft)
+  const rentTaxable = Math.max(0, rent - allowanceLeft)
+  allowanceLeft = Math.max(0, allowanceLeft - rent)
+  const interestTaxable = Math.max(0, interest - allowanceLeft)
+  allowanceLeft = Math.max(0, allowanceLeft - interest)
+  const dividendsAfterPA = Math.max(0, dividends - allowanceLeft)
   const nonSavingsTaxable = taxableEarnings + rentTaxable
   const dividendAllowanceUsed = Math.min(dividendsAfterPA, DIVIDEND_ALLOWANCE)
   const taxableDividends = dividendsAfterPA - dividendAllowanceUsed
@@ -116,7 +112,8 @@ export function calculate(i: Inputs) {
 
   // Interest: the £5,000 starting rate (reduced £1 for £1 by non-savings taxable income),
   // then the Personal Savings Allowance, then the savings rates. Both 0% slices use band space.
-  const sBand = savingsBand(nonSavingsTaxable + interestTaxable + dividendsAfterPA)
+  const totalTaxable = nonSavingsTaxable + interestTaxable + dividendsAfterPA
+  const sBand = savingsBand(totalTaxable)
   const psa = PERSONAL_SAVINGS_ALLOWANCE[sBand]
   const startingUsed = Math.min(interestTaxable, Math.max(0, SAVINGS_STARTING_RATE_BAND - nonSavingsTaxable))
   const psaUsed = Math.min(interestTaxable - startingUsed, psa)
@@ -126,54 +123,69 @@ export function calculate(i: Inputs) {
   const savingsTax2027 = sliceTax(interestStart, interestStart + interestCharged, SAVINGS_RATES_FROM_2027)
   const savingsRate2027 = SAVINGS_RATES_FROM_2027[sBand]
 
+  const totalTaxNow = incomeTax + rentTaxNow + savingsTaxNow + dividendTax
+  return {
+    totalIncome, allowance, taxableEarnings, incomeTax, totalTaxable, dividendTax,
+    rentTaxNow, rentTax2027, sBand, psa, interestCharged, savingsTaxNow, savingsTax2027, savingsRate2027,
+    totalTaxNow,
+  }
+}
+
+export function calculate(i: Inputs) {
+  // (a) 2026/27 position. Pension is a workplace (net pay) contribution: it reduces
+  // taxable pay but not National Insurance, as in the take-home pay calculator.
+  const gross = i.salary + i.bonus
+  const pension = gross * (i.pensionPct / 100)
+  const earnings = Math.max(0, gross - pension)
+  const {
+    totalIncome, allowance, taxableEarnings, incomeTax, totalTaxable, dividendTax,
+    rentTaxNow, rentTax2027, sBand, psa, interestCharged, savingsTaxNow, savingsTax2027, savingsRate2027,
+    totalTaxNow,
+  } = taxStack(earnings, i.rent, i.interest, i.dividends)
+
   const ni = employeeNI(gross)
   const takeHomePay = gross - pension - incomeTax - ni
   const dividendsNet = i.dividends - dividendTax
   const totalNet = takeHomePay + dividendsNet + (i.rent - rentTaxNow) + (i.interest - savingsTaxNow)
   const deductionRate = gross > 0 ? ((incomeTax + ni) / gross) * 100 : 0
 
-  // Band position on taxable earnings (frozen thresholds: the headroom does not move).
+  // Band position on total taxable income (frozen thresholds: the headroom does not move).
+  // Pay sits at the bottom of the stack, so a pay rise pushes rent, interest and dividends up
+  // the bands: the band that matters is the one the top of total taxable income is in.
   let band: string
-  let marginalTaxNI: number
   let headroom: number | null
   let next: string | null
-  if (earnings <= allowance) {
+  if (totalIncome < allowance) {
     band = 'Personal Allowance (0% tax)'
-    marginalTaxNI = gross > NI_PRIMARY_THRESHOLD ? NI_MAIN_RATE * 100 : 0
-    headroom = allowance - earnings
+    headroom = allowance - totalIncome
     next = 'the 20% basic rate'
-  } else if (earnings <= allowance + BASIC_RATE_BAND) {
+  } else if (totalTaxable < BASIC_RATE_BAND) {
     band = 'Basic rate (20%)'
-    marginalTaxNI = 28
-    headroom = allowance + BASIC_RATE_BAND - earnings
+    headroom = BASIC_RATE_BAND - totalTaxable
     next = 'the 40% higher rate'
-  } else if (totalIncome <= PA_TAPER_START) {
+  } else if (totalIncome < PA_TAPER_START) {
     band = 'Higher rate (40%)'
-    marginalTaxNI = 42
     headroom = PA_TAPER_START - totalIncome
     next = 'the allowance taper (60% effective)'
   } else if (totalIncome < PA_TAPER_END) {
     // Adjusted net income between £100,000 and £125,140: the allowance is still being withdrawn,
-    // so each £1 of pay adds £1.50 of taxable income (the £1 plus 50p of lost allowance). The pay
-    // that reaches the 45% band is the rest of the taper plus any taxable earnings still short of
-    // £125,140 once the allowance is nil (that second part is only non-zero with dividends).
+    // so each £1 of pay adds £1.50 of taxable income. Total taxable income reaches £125,140 at the
+    // same moment the allowance runs out, so the 45% band starts where the taper ends.
     band = 'Higher rate inside the allowance taper (60% effective)'
-    marginalTaxNI = 62
-    const taperLeft = PA_TAPER_END - totalIncome
-    headroom = taperLeft + Math.max(0, HIGHER_RATE_LIMIT - (earnings + taperLeft))
-    next = 'the 45% additional rate'
-  } else if (taxableEarnings < HIGHER_RATE_LIMIT) {
-    // Allowance nil, but taxable pay is still below £125,140 because dividends carried income past the taper.
-    band = 'Higher rate (40%)'
-    marginalTaxNI = 42
-    headroom = HIGHER_RATE_LIMIT - taxableEarnings
+    headroom = PA_TAPER_END - totalIncome
     next = 'the 45% additional rate'
   } else {
+    // Allowance nil and total taxable income at or above £125,140: even if pay itself is below
+    // that line, each extra £1 of pay pushes £1 of rent, interest or dividends into the top band.
     band = 'Additional rate (45%)'
-    marginalTaxNI = 47
     headroom = null
     next = null
   }
+  // Tax on the next £1 of pay, measured over £2 so the £1-per-£2 taper is not lost to rounding,
+  // plus employee NI on the next £1 of gross pay.
+  const marginalTax = ((taxStack(earnings + 2, i.rent, i.interest, i.dividends).totalTaxNow - totalTaxNow) / 2) * 100
+  const marginalNI = gross >= NI_UPPER_EARNINGS_LIMIT ? NI_ADDITIONAL_RATE * 100 : gross >= NI_PRIMARY_THRESHOLD ? NI_MAIN_RATE * 100 : 0
+  const marginalTaxNI = Math.round((marginalTax + marginalNI) * 10) / 10
   // A pay rise of R raises taxable earnings by R x (1 - pension %).
   const payRiseToNext = headroom !== null ? headroom / Math.max(0.01, 1 - i.pensionPct / 100) : null
   const payRisePct = payRiseToNext !== null && i.salary > 0 ? (payRiseToNext / i.salary) * 100 : null
@@ -207,7 +219,8 @@ export function calculate(i: Inputs) {
   return {
     gross, pension, earnings, allowance, taxableEarnings, incomeTax, dividendTax, ni,
     takeHomePay, dividendsNet, totalNet, deductionRate,
-    band, marginalTaxNI, headroom, next, payRiseToNext, payRisePct,
+    band, marginalTaxNI, headroom, next, payRiseToNext, payRisePct, totalTaxable,
+    otherIncome: i.rent + i.interest + i.dividends,
     litresPerYear, fuelNow, fuelJul, fuel2027, pumpRise, fuelCancelledSaving,
     rentTaxNow, rentTax2027, savingsTaxNow, savingsTax2027, interestCharged,
     mtd, cashExcessOverall, psa, savingsRate2027, sBand,
@@ -360,16 +373,16 @@ export default function Budget2026Calculator() {
           <div className="rounded-xl border border-border p-4 text-sm space-y-2">
             <h4 className="font-semibold">Where you sit in the frozen bands</h4>
             <p className="text-muted-foreground">
-              Your taxable pay of {formatCurrency(r.earnings)} (after the pension deduction) uses a Personal Allowance of {formatCurrency(r.allowance)} and sits in the <strong className="text-foreground">{r.band}</strong> band. Counting National Insurance, the next £1 of pay costs you {r.marginalTaxNI}p.
+              Your pay after the pension deduction is {formatCurrency(r.earnings)}{r.otherIncome > 0 ? `, and rent, interest and dividends add ${formatCurrency(r.otherIncome)} on top` : ''}. After a Personal Allowance of {formatCurrency(r.allowance)}, your taxable income of {formatCurrency(r.totalTaxable)} reaches the <strong className="text-foreground">{r.band}</strong> band. Counting National Insurance, the next £1 of pay costs you {r.marginalTaxNI}p{r.otherIncome > 0 ? ', including the tax on any other income it pushes into a higher band' : ''}.
             </p>
             {r.headroom !== null && r.payRiseToNext !== null && (
               <p className="text-muted-foreground">
-                You are {formatCurrency(r.headroom)} of taxable pay below {r.next}. A pay rise of about {formatCurrency(r.payRiseToNext)}{r.payRisePct !== null ? ` (${r.payRisePct.toFixed(1)}% of salary)` : ''} would reach it. The thresholds are fixed in law until 5 April 2031, so that gap does not widen with inflation: each pay rise moves you closer to the next band.
+                You are {formatCurrency(r.headroom)} of income below {r.next}. A pay rise of about {formatCurrency(r.payRiseToNext)}{r.payRisePct !== null ? ` (${r.payRisePct.toFixed(1)}% of salary)` : ''} would reach it. The thresholds are fixed in law until 5 April 2031, so that gap does not widen with inflation: each pay rise moves you closer to the next band.
               </p>
             )}
             {r.headroom === null && (
               <p className="text-muted-foreground">
-                You are already in the top band. The 45% threshold of £125,140 is also fixed, so every future pay rise is taxed at 47% including National Insurance.
+                Your taxable income is already past the 45% threshold of £125,140, which is also fixed, so each further £1 of pay costs you {r.marginalTaxNI}p including National Insurance.
               </p>
             )}
             <SourceLine id="personal-allowance" />
@@ -487,7 +500,7 @@ export default function Budget2026Calculator() {
         <div className={`rounded-xl border p-4 text-sm space-y-2 ${r.cashExcessOverall > 0 ? 'border-amber-400/60 bg-amber-50/60 dark:bg-amber-950/30' : 'border-border'}`}>
           <h4 className="font-semibold">Cash ISA limit: stays {formatCurrency(CASH_ISA_LIMIT)} for all savers</h4>
           <p className="text-muted-foreground">
-            Budget 2026 cancelled the £12,000 cap planned for under-65s from 6 April 2027, so you can keep paying up to {formatCurrency(CASH_ISA_LIMIT)} a year into cash ISAs at any age from 18.
+            Budget 2026 cancelled the £12,000 cap planned for under-65s from 6 April 2027, and SI 2026/1218 has revoked it in law, so you can keep paying up to {formatCurrency(CASH_ISA_LIMIT)} a year into cash ISAs at any age from 18.
           </p>
           {inputs.cashSavings <= 0 ? (
             <p className="text-muted-foreground">Enter how much cash you save each year to check it against the limit.</p>

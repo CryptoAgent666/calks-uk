@@ -19,6 +19,9 @@ const num = (s: string) => {
   return Number.isFinite(n) ? n : 0
 }
 
+/** £2.5m, £4.2m, £5m: the allowance in the short form the page copy uses. */
+const millions = (n: number) => `£${(n / 1_000_000).toLocaleString('en-GB', { maximumFractionDigits: 2 })}m`
+
 function Money({ id, label, value, onChange, help }: { id: string; label: string; value: string; onChange: (v: string) => void; help: string }) {
   return (
     <div>
@@ -80,9 +83,9 @@ export default function FarmInheritanceTaxCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
-          <Money id="fiht-full" label="Farm and business property getting 100% relief" value={fullStr} onChange={setFull} help="Land you farm, or let on a tenancy that began on or after 1 September 1995; farm buildings and the farmhouse at agricultural value; the farming business with its machinery and livestock; unlisted trading company shares. Market value less any loan secured on it." />
+          <Money id="fiht-full" label="Farm and business property getting 100% relief" value={fullStr} onChange={setFull} help="Land you farm, or let on a tenancy that began on or after 1 September 1995; farm buildings and the farmhouse at agricultural value; the farming business with its machinery and livestock; shares in an unlisted trading company that are not traded on any exchange. Market value less any loan secured on it." />
         </div>
-        <Money id="fiht-half" label="Property that only gets 50% relief" value={halfStr} onChange={setHalf} help="AIM shares, and land let on a tenancy that began before 1 September 1995 (most 1986 Act tenancies). It never uses the £2.5m allowance." />
+        <Money id="fiht-half" label="Property that only gets 50% relief" value={halfStr} onChange={setHalf} help="AIM shares; land let on a tenancy that began before 1 September 1995 (most 1986 Act tenancies); a controlling holding in a listed company; machinery or business buildings you own yourself that your company or partnership uses. None of it uses the £2.5m allowance." />
         <Money id="fiht-other" label="Everything else, less debts" value={otherStr} onChange={setOther} help="Your home, savings, investments and any value above agricultural value, such as hope value on development land." />
       </div>
 
@@ -128,7 +131,7 @@ export default function FarmInheritanceTaxCalculator() {
               <tr className="border-b border-border/50"><td className="py-2.5">Whole estate, before reliefs</td><td className="text-right tabular-nums font-medium">{formatCurrency(r.grossEstate)}</td></tr>
               {full > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-700 dark:text-green-400">100% relief on the first {formatCurrency(r.relief100)}</td><td className="text-right tabular-nums text-green-700 dark:text-green-400">-{formatCurrency(r.relief100)}</td></tr>}
               {r.excessOverAllowance > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-700 dark:text-green-400">50% relief on {formatCurrency(r.excessOverAllowance)} above the {formatCurrency(r.allowance)} allowance</td><td className="text-right tabular-nums text-green-700 dark:text-green-400">-{formatCurrency(r.excessOverAllowance / 2)}</td></tr>}
-              {half > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-700 dark:text-green-400">50% relief on AIM shares and older tenancies</td><td className="text-right tabular-nums text-green-700 dark:text-green-400">-{formatCurrency(half / 2)}</td></tr>}
+              {half > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-700 dark:text-green-400">50% relief on property outside the allowance</td><td className="text-right tabular-nums text-green-700 dark:text-green-400">-{formatCurrency(half / 2)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2.5">Estate left in charge</td><td className="text-right tabular-nums font-medium">{formatCurrency(r.chargeableEstate)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2.5">Nil-rate band{widowed && r.nrb > NIL_RATE_BAND ? ` (incl. ${formatCurrency(r.nrb - NIL_RATE_BAND)} transferred)` : ''}</td><td className="text-right tabular-nums">-{formatCurrency(r.nrb)}</td></tr>
               {homeToKids && <tr className="border-b border-border/50"><td className="py-2.5">Residence nil-rate band{r.rnrbTaper > 0 ? ` (${formatCurrency(r.rnrbDefault)} less ${formatCurrency(r.rnrbTaper)} taper)` : r.rnrbLimitedByHome ? ' (limited to the home)' : ''}</td><td className="text-right tabular-nums">-{formatCurrency(r.rnrb)}</td></tr>}
@@ -159,7 +162,7 @@ export default function FarmInheritanceTaxCalculator() {
                 {r.allowanceUnused > 0 && !widowed ? `. The unused ${formatCurrency(r.allowanceUnused)} (${Math.round((r.allowanceUnused / RELIEF_ALLOWANCE) * 100)}%) can pass to a surviving spouse or civil partner.` : '.'}
               </p>
             )}
-            {r.capCost > 0 && <p>The £2.5m cap on 100% relief adds {formatCurrency(r.capCost)} to this bill. Without it the estate would pay {formatCurrency(r.ihtWithoutCap)}.</p>}
+            {r.capCost > 0 && <p>The {millions(r.allowance)} cap on 100% relief adds {formatCurrency(r.capCost)} to this bill. Without it the estate would pay {formatCurrency(r.ihtWithoutCap)}.</p>}
             {homeToKids && r.rnrbTaper > 0 && (
               <p className="text-muted-foreground">The residence band shrinks by £1 for every £2 the whole estate is worth over {formatCurrency(RNRB_TAPER_THRESHOLD)}, counted before Agricultural and Business Relief. A single person loses all of it at {formatCurrency(RNRB_TAPER_THRESHOLD + RESIDENCE_NIL_RATE_BAND * 2)}{r.rnrbDefault > RESIDENCE_NIL_RATE_BAND ? `, and with a transferred band at ${formatCurrency(RNRB_TAPER_THRESHOLD + r.rnrbDefault * 2)}` : ''}.</p>
             )}

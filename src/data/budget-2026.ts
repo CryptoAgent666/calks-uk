@@ -16,7 +16,7 @@ export const BUDGET_2026_DATE = 'Wednesday 28 October 2026'
 export const BUDGET_2026_DATE_SHORT = '28 October 2026'
 export const BUDGET_2026_DATE_ISO = '2026-10-28'
 /** Date shown in the component status line; bump on every revision of this page. */
-export const PAGE_UPDATED = '31 October 2026'
+export const PAGE_UPDATED = '4 December 2026'
 
 /** HM Treasury: Budget 2026 document. */
 export const BUDGET_2026_SOURCE_URL =
@@ -154,13 +154,15 @@ export const APRIL_2027_SCHEDULE: ScheduleItem[] = [
   {
     id: 'cash-isa',
     label: 'Cash ISA limit',
-    status: 'announced',
+    status: 'legislated',
     effective: 'From 6 April 2027',
     from: '£20,000',
     to: '£20,000 for all savers',
     detail:
-      'The Budget cancelled the £12,000 cap planned for under-65s from 6 April 2027, which SI 2026/1018 had enacted, and the government said it will keep the limit at £20,000 for all savers over 18; the overall ISA allowance also stays at £20,000.',
-    ...OOTLAR,
+      'The Budget cancelled the £12,000 cap planned for under-65s from 6 April 2027, which SI 2026/1018 had enacted. The Individual Savings Account (Amendment and Revocation) Regulations 2026 (SI 2026/1218), made on 18 November 2026, revoke SI 2026/1018 from 6 April 2027, so the limit stays at £20,000 for all savers over 18; the overall ISA allowance also stays at £20,000.',
+    sourceUrl: 'https://www.legislation.gov.uk/uksi/2026/1218',
+    sourceName: 'SI 2026/1218',
+    sourceDate: 'made 18 November 2026',
   },
   {
     id: 'fuel-duty',
@@ -192,10 +194,10 @@ export const APRIL_2027_SCHEDULE: ScheduleItem[] = [
     from: '£241.30 a week (full new State Pension)',
     to: '£250.70 a week (+3.9%)',
     detail:
-      'The full annual value of the new State Pension rises to £13,036.40 from the tax year beginning 6 April 2027, which is £250.70 a week and 3.9% more than now.',
-    sourceUrl: 'https://www.gov.uk/government/publications/pension-tax-allowance-explainer/pension-tax-allowance-explainer',
-    sourceName: 'HM Treasury, Pension Tax Allowance explainer',
-    sourceDate: '28 October 2026',
+      'The full annual value of the new State Pension rises to £13,036.40 from the tax year beginning 6 April 2027, which is £250.70 a week and 3.9% more than now. The Department for Work and Pensions lists £250.70 in its proposed benefit and pension rates for 2027 to 2028; the uprating order that makes it law is still to come.',
+    sourceUrl: 'https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028',
+    sourceName: 'DWP, Proposed benefit and pension rates 2027 to 2028',
+    sourceDate: '11 November 2026',
   },
   {
     id: 'triple-lock-2030',
@@ -395,8 +397,8 @@ export const APRIL_2027_SCHEDULE: ScheduleItem[] = [
     from: 'Qualifying income over £50,000',
     to: 'Qualifying income over £30,000',
     detail:
-      'The thresholds did not change, with the £20,000 tier following on 6 April 2028; Budget 2026 added that April 2027 joiners get no penalty points for late submission of their first four quarterly updates in 2027/28, and deferred the rollout for several taxpayer groups until further notice.',
-    ...BUDGET_DOC,
+      'The thresholds did not change, with the £20,000 tier following on 6 April 2028; Budget 2026 added that April 2027 joiners get no penalty points for late submission of their first four quarterly updates in 2027/28, and said it will exempt people eligible for qualifying care relief, non-UK resident entertainers and sportspeople, and expected non-resident customers until further notice.',
+    ...OOTLAR,
   },
   {
     id: 'corporation-tax',
@@ -419,10 +421,10 @@ export const APRIL_2027_SCHEDULE: ScheduleItem[] = [
     from: '£29,385',
     to: '£29,385',
     detail:
-      'Budget 2025 said the threshold would stay at its 2026/27 level for three years from April 2027; the figure is set each year by regulations, so the 2027/28 regulations are still to be made.',
-    sourceUrl: 'https://www.gov.uk/government/publications/budget-2025-document/budget-2025-html',
-    sourceName: 'HM Treasury, Budget 2025',
-    sourceDate: '26 November 2025',
+      'Budget 2025 said the threshold would stay at its 2026/27 level for three years from April 2027, and on 12 November 2026 the government confirmed £29,385 for 6 April 2027 to 5 April 2028; the higher interest threshold also stays at £52,885.',
+    sourceUrl: 'https://www.gov.uk/government/news/student-loans-repayment-threshold-announcement',
+    sourceName: 'GOV.UK, student loans repayment threshold announcement',
+    sourceDate: '12 November 2026',
   },
 ]
 
