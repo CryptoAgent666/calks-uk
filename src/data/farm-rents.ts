@@ -98,7 +98,7 @@ const gbp0 = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
 
 /** Page table: every benchmark in £/ha and £/acre for FBT, FAT and all agreements. */
 export function rentBenchmarkTableHtml(): string {
-  const cell = (v: [number, number, number] | null) => (v ? `${gbp0(v[0])} / ${gbp0(toPerAcre(v[0]))}${isWideInterval(v) ? '*' : ''}` : 'no data')
+  const cell = (v: [number, number, number] | null) => (v ? `${gbp0(v[0])} / ${gbp0(toPerAcre(v[0]))}${isWideInterval(v) ? '*' : ''}` : 'withheld')
   const rows = RENT_BENCHMARKS.map((b) => `<tr><td>${b.label}</td><td>${cell(b.perHa.fbt)}</td><td>${cell(b.perHa.fat)}</td><td>${cell(b.perHa.seasonal)}</td><td>${cell(b.perHa.all)}</td></tr>`).join('')
-  return `<table><thead><tr><th>England ${RENTS_YEAR}, per hectare / per acre</th><th>Farm Business Tenancy</th><th>1986 Act (FAT)</th><th>Seasonal</th><th>All agreements</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">* Small sample: Defra's 95% confidence interval for this average is wider than 40% either side of it. Source: Defra, Farm Rents in England ${RENTS_YEAR}, dataset table 3, current prices.</p>`
+  return `<table><thead><tr><th>England ${RENTS_YEAR}, per hectare / per acre</th><th>Farm Business Tenancy</th><th>1986 Act (FAT)</th><th>Seasonal</th><th>All agreements</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">* Wide confidence interval: Defra's 95% interval for this average spans more than 80% of the average itself. Source: Defra, Farm Rents in England ${RENTS_YEAR}, dataset table 3, current prices.</p>`
 }

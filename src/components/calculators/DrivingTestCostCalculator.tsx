@@ -28,8 +28,9 @@ export default function DrivingTestCostCalculator() {
   const [hasProv, setHasProv] = useState(true)
   const [passedTheory, setPassedTheory] = useState(false)
 
-  const l = parseInt(lessons) || 0
-  const r = parseFloat(rate) || 0
+  // Negative entries count as zero, so a stray minus sign cannot take money off the fixed fees.
+  const l = Math.max(0, parseInt(lessons) || 0)
+  const r = Math.max(0, parseFloat(rate) || 0)
   const result = useMemo(() => calculate(l, r, weekend, hasProv, passedTheory), [l, r, weekend, hasProv, passedTheory])
 
   return (

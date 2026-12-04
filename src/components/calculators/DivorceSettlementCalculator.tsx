@@ -5,15 +5,20 @@ function calculate(property: number, mortgage: number, pensions1: number, pensio
   const equity = property - mortgage
   const totalAssets = equity + pensions1 + pensions2 + savings - debts
   const halfShare = totalAssets / 2
+  // With no net assets there is nothing to divide, and the carer adjustment must not hand the carer more debt
+  const hasNetAssets = totalAssets > 0
 
-  // Needs-based adjustment (simplified)
-  const childAdjustment = hasChildren ? totalAssets * 0.05 : 0 // primary carer gets slightly more
+  // Needs-based adjustment (simplified): 5% of the total moves to the primary carer, a 55/45 split
+  const childAdjustment = hasChildren && hasNetAssets ? totalAssets * 0.05 : 0
 
   const share1 = halfShare + childAdjustment
   const share2 = halfShare - childAdjustment
 
-  return { totalAssets, equity, halfShare, share1, share2, childAdjustment }
+  return { totalAssets, equity, halfShare, share1, share2, childAdjustment, hasNetAssets }
 }
+
+// Marriage length (years) from which courts more often share everything, pre-marriage assets included
+const LONG_MARRIAGE_YEARS = 15
 
 // Defined at module level: a component declared inside render is remounted on every
 // keystroke, which drops focus after each digit.
@@ -54,10 +59,16 @@ export default function DivorceSettlementCalculator() {
           <p className="text-sm text-muted-foreground">Total Matrimonial Assets</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.totalAssets)}</p>
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="rounded-xl bg-muted/50 p-5 text-center"><p className="text-sm font-medium">{children ? 'Person 1 (primary carer)' : 'Person 1'}</p><p className="text-2xl font-bold mt-1">{formatCurrency(result.share1)}</p></div>
-          <div className="rounded-xl bg-muted/50 p-5 text-center"><p className="text-sm font-medium">Person 2</p><p className="text-2xl font-bold mt-1">{formatCurrency(result.share2)}</p></div>
-        </div>
+        {result.hasNetAssets ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="rounded-xl bg-muted/50 p-5 text-center"><p className="text-sm font-medium">{children ? 'Person 1 (primary carer)' : 'Person 1'}</p><p className="text-2xl font-bold mt-1">{formatCurrency(result.share1)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-5 text-center"><p className="text-sm font-medium">Person 2</p><p className="text-2xl font-bold mt-1">{formatCurrency(result.share2)}</p></div>
+          </div>
+        ) : (
+          <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">
+            There are no net assets to divide: the mortgage and debts are at least as large as everything else. The calculator does not split a net debt. Who pays which debt is for the two of you to agree or for the court to decide, and a lender can still pursue either of you for a joint debt.
+          </div>
+        )}
         <table className="w-full text-sm">
           <tbody>
             <tr className="border-b border-border/50"><td className="py-2">Property Equity</td><td className="text-right tabular-nums">{formatCurrency(result.equity)}</td></tr>
@@ -68,11 +79,13 @@ export default function DivorceSettlementCalculator() {
         </table>
         <div className="rounded-xl bg-muted/30 p-4 text-sm text-muted-foreground space-y-1">
           {yearsNum < 5 && <p>Under 5 years of marriage the courts more often depart from equal sharing and give weight to what each party brought in, especially where there are no children.</p>}
-          {yearsNum >= 20 && <p>After 20 years or more of marriage, equal sharing of everything, including assets that predate the marriage, is more likely.</p>}
-          <p>The illustrative split above does not change with the number of years entered; the only adjustment it applies is the 5% primary-carer uplift when dependent children are ticked.</p>
+          {yearsNum >= LONG_MARRIAGE_YEARS && <p>After {LONG_MARRIAGE_YEARS} years or more of marriage, equal sharing of everything, including assets that predate the marriage, is more likely.</p>}
+          <p>The illustrative split above does not change with the number of years entered. Its only adjustment moves 5% of the total to the primary carer, a 55/45 split, when dependent children are ticked and there are net assets to divide.</p>
         </div>
-        <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>England & Wales: the starting point is 50/50, but courts consider needs, contributions, earning capacity and welfare of children. This is a simplified guide — seek legal advice for your specific circumstances.</p>
+        <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+          <p>England and Wales: the starting point is 50/50, but courts consider needs, contributions, earning capacity and the welfare of children. Pensions are entered at their transfer value, but a pound of pension is not worth a pound of cash, because it is taxed when drawn and cannot be reached until pension age.</p>
+          <p>Scotland: only matrimonial property is shared, meaning what either of you acquired during the marriage up to the date you separated, plus a home bought before the marriage for the family. Gifts and inheritances are left out, and so is any part of a pension built up before the marriage or after separation. This calculator adds up everything you enter, so leave those out for a Scottish divorce.</p>
+          <p>This is a simplified guide. Take legal advice on your own circumstances.</p>
         </div>
       </div>
     </div>

@@ -6632,12 +6632,14 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/court-fees-what-they-are",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/665/made",
       "status": "current",
       "change_frequency": "",
-      "note": "Divorce/nullity/dissolution application fee, uprated £612 -> £628 on 13 July 2026 (HMCTS +2.6% uprating of 170 fees).",
+      "note": "Divorce/nullity/dissolution application fee, uprated £612 -> £628 on 13 July 2026 (HMCTS +2.6% uprating of 170 fees). £612 -> £628 from 13 July 2026: S.I. 2026/642 art 1(2) said 6 July, S.I. 2026/665 (made 18 Jun 2026) substituted 13 July.",
       "fixed": true,
-      "fixed_date": "2026-07-28"
+      "fixed_date": "2026-07-28",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "court_fee_financial_orders",
@@ -7318,12 +7320,14 @@
       "used_by": [
         "src/components/calculators/SolicitorFeeCalculator.tsx"
       ],
-      "source_url": "",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/665/made",
       "status": "current",
       "change_frequency": "",
-      "note": "SolicitorFeeCalculator disbursements for uncontested divorce; £612 -> £628 (13 July 2026 uprating).",
+      "note": "SolicitorFeeCalculator disbursements for uncontested divorce; £612 -> £628 (13 July 2026 uprating). £612 -> £628 from 13 July 2026: S.I. 2026/642 art 1(2) said 6 July, S.I. 2026/665 (made 18 Jun 2026) substituted 13 July.",
       "fixed": true,
-      "fixed_date": "2026-07-28"
+      "fixed_date": "2026-07-28",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "driving_practical_test_fee_weekday",
@@ -19673,7 +19677,7 @@
       "confidence": "high",
       "fixed": true,
       "fixed_date": "2026-07-14",
-      "freshness_note": "£526 for estates over £5,000 (personal and solicitor applications), in force 6 July 2026 (S.I. 2026/642). The £5,000 test uses the net estate (Non-Contentious Probate Fees Order 2004 art. 1).",
+      "freshness_note": "£526 for estates over £5,000 (personal and solicitor applications), in force 13 July 2026 (S.I. 2026/642 as amended by S.I. 2026/665, which moved the start from 6 July). The £5,000 test uses the net estate (Non-Contentious Probate Fees Order 2004 art. 1).",
       "verified_date": "2026-09-27",
       "verify_method": "calkcheck-2026-09-27"
     },
@@ -19699,7 +19703,7 @@
       "fixed": true,
       "fixed_date": "2026-07-14",
       "official_value": "526",
-      "freshness_note": "£526 for estates over £5,000 (personal and solicitor applications), in force 6 July 2026 (S.I. 2026/642). The £5,000 test uses the net estate (Non-Contentious Probate Fees Order 2004 art. 1).",
+      "freshness_note": "£526 for estates over £5,000 (personal and solicitor applications), in force 13 July 2026 (S.I. 2026/642 as amended by S.I. 2026/665, which moved the start from 6 July). The £5,000 test uses the net estate (Non-Contentious Probate Fees Order 2004 art. 1).",
       "verified_date": "2026-09-27",
       "verify_method": "calkcheck-2026-09-27"
     },
@@ -19774,7 +19778,7 @@
       "note": "Copies of the grant ordered AFTER the application: £16 each. Copies ordered with the application are £2 (see probate_copy_fee_with_application). ProbateFeeCalculator shows the £16 later-copy cost as a note.",
       "official_value": "16",
       "confidence": "high",
-      "freshness_note": "Court and Tribunal Fees (Miscellaneous Amendments) Order 2026 (S.I. 2026/642), in force 6 July 2026: application fee £300 -> £526, copies £2 with the application, £16 otherwise. The calculator had charged 5 x £16 on every application (DIY total £606 instead of £532 with 3 copies); fixed 2026-09-27.",
+      "freshness_note": "Court and Tribunal Fees (Miscellaneous Amendments) Order 2026 (S.I. 2026/642), in force 13 July 2026 (start moved from 6 July by S.I. 2026/665): application fee £300 -> £526, copies £2 with the application, £16 otherwise. The calculator had charged 5 x £16 on every application (DIY total £606 instead of £532 with 3 copies); fixed 2026-09-27.",
       "verified_date": "2026-09-27",
       "verify_method": "calkcheck-2026-09-27"
     },
@@ -31917,15 +31921,15 @@
         "src/components/calculators/Budget2026Calculator.tsx",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/1218/made",
       "status": "historical",
       "change_frequency": "",
-      "note": "The £12,000 cap (SI 2026/1018) was cancelled at Budget 2026 (OOTLAR 2.5): £20,000 stays for all savers.",
+      "note": "The £12,000 cash ISA limit for under-65s (SI 2026/1018) was cancelled at Budget 2026 and revoked in law by SI 2026/1218 (made 18 Nov 2026, in force 6 Apr 2027, reg 12): £20,000 for all savers.",
       "official_value": "20000",
       "confidence": "high",
       "freshness_note": "Added 2026-09-26 (browser-qa batch): verified against the primary source. 2026-10-13: now law. The Individual Savings Account (Amendment) (No. 2) Regulations 2026, SI 2026/1018, made 10 Sep 2026, laid 14 Sep 2026, in force 6 Apr 2027: GBP12,000 cash limit where the individual is 64 or under at the end of the year (reg 6, new para 1ZA). https://www.legislation.gov.uk/uksi/2026/1018/made",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source",
       "changes_next_fy": ""
     },
     {
@@ -32036,7 +32040,7 @@
       "source_url": "https://www.gov.uk/applying-for-probate/fees",
       "status": "current",
       "change_frequency": "",
-      "note": "Copies of the grant ordered with the application: £2 each (in force 6 July 2026); later copies £16.",
+      "note": "Copies of the grant ordered with the application: £2 each (in force 13 July 2026, S.I. 2026/665); later copies £16.",
       "official_value": "2",
       "verified_date": "2026-09-27",
       "verify_method": "calkcheck-2026-09-27",
@@ -34464,13 +34468,13 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/publications/progress-8-school-performance-measure",
+      "source_url": "https://assets.publishing.service.gov.uk/media/6b0c6953dd1c746a6c9dc0ba/Key_stage_4_performance_measures_and_targeted_RISE_extension_government_consultation_response.pdf",
       "status": "current",
       "change_frequency": "",
-      "note": "No KS2 prior attainment (tests cancelled 2020 and 2021); no replacement; due back for 2027 GCSEs. Reformed Attainment 8/Progress 8 (2 science slots, breadth slots) proposed Nov 2025, consultation closed 4 May 2026, first applies to GCSEs sat in 2029.",
+      "note": "No KS2 prior attainment (tests cancelled 2020 and 2021); no replacement; due back for 2027 GCSEs (2026/27 KS4, published Oct 2027). Revised A8/P8 (English and maths double weighted, two science slots, four breadth slots from at least two of four categories, up to three technical awards) proposed for pupils starting KS4 from September 2028 (first GCSEs summer 2030, derived), subject to the national curriculum consultation (DfE response 30 Nov 2026); 2027-2029 cohorts on the current model.",
       "official_value": "2025 and 2026 GCSEs",
-      "verified_date": "2026-10-30",
-      "verify_method": "DfE secondary accountability guidance 2026 (20 Oct 2026)",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source",
       "confidence": "high",
       "changes_next_fy": "Check for the DfE consultation response on the reformed measure",
       "freshness_note": "2026-10-27: guidance confirms no Progress 8 for 2024/25 or 2025/26 and that it can be produced again in 2026/27; P8 reform policy still to be confirmed.",
@@ -35007,7 +35011,7 @@
     },
     {
       "key": "p800_tax_calculation_window",
-      "value": "June to March of the following tax year",
+      "value": "June to the end of November",
       "unit": "rule",
       "law": "PAYE end-of-year reconciliation",
       "surfaces": [
@@ -35018,13 +35022,13 @@
         "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/tax-overpayments-and-underpayments",
-      "official_value": "June to March of the following tax year",
-      "note": "P800 tax calculation letters (or Simple Assessment) issued after the tax year ends.",
+      "official_value": "June to the end of November",
+      "note": "gov.uk: \"The letters are sent out between June and the end of November.\" Site said June to March until round 27 (second-job and tax-refund pages).",
       "freshness_note": "Read 2026-10-13.",
       "theme": "tax",
       "status": "current",
-      "verified_date": "2026-10-13",
-      "verify_method": "gov.uk read 2026-10-13 (new calculators sixty-percent-tax-trap / second-job)",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source",
       "confidence": "high",
       "change_frequency": ""
     },
@@ -36166,15 +36170,15 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/voluntary-national-insurance-contributions/deadlines",
+      "source_url": "https://www.gov.uk/new-state-pension/what-youll-get",
       "status": "current",
       "change_frequency": "",
-      "note": "voluntary-ni-calculator: gaps can be filled for the past 6 tax years; deadline 5 April each year",
+      "note": "voluntary-ni-calculator: gaps can be filled for the past 6 tax years; deadline 5 April each year In 2026/27 the earliest buyable year is 2020/21; with the current year that is at most 7 gap years (calculator clamps to 7 since round 27). Contracted-out (COPE) records: each post-2016 year adds 1/35 of the full rate until the full rate is reached, so more than 35 years can count; the calculator has a COPE/forecast mode since round 27.",
       "official_value": "6",
       "confidence": "high",
       "freshness_note": "gov.uk deadlines page (updated 30 Sep 2026): 'You can only pay voluntary contributions for the past 6 years. The deadline is 5 April each year. For example, you have until 5 April 2032 to make up gaps for the tax year 2025 to 2026.'",
-      "verified_date": "2026-10-13",
-      "verify_method": "voluntary-ni-calculator build 2026-10-13"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "voluntary_ni_extended_window_closed",
@@ -37015,13 +37019,13 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/1218/made",
       "confidence": "high",
       "changes_next_fy": "Re-check when the amending ISA regulations appear.",
-      "status": "uncertain",
-      "verified_date": "2026-10-31",
-      "note": "SI 2026/1018 includes this charge; Budget 2026 documents do not say what happens to it after cancelling the cap. Site says it is unconfirmed.",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31"
+      "status": "historical",
+      "verified_date": "2026-12-04",
+      "note": "The 22% charge on interest on cash in stocks and shares / IF ISAs was in SI 2026/1018 with the cash cap; SI 2026/1218 revoked the whole of SI 2026/1018 before it took effect. stocks-shares-isa page says so since round 27.",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "plan5_forecast_full_repayment_share",
@@ -37728,8 +37732,8 @@
       "note": "South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background: overweight 23-27.4, obesity 27.5+ (classes 2/3 at 32.5/37.5). Waist-to-height ratio 0.5 (0.6 high).",
       "official_value": "23/27.5",
       "confidence": "high",
-      "verified_date": "2026-10-20",
-      "verify_method": "calkcheck-2026-10-20-r13"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "drink_drive_limit_england_wales_ni",
@@ -37840,10 +37844,10 @@
       "source_url": "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
       "status": "current",
       "change_frequency": "",
-      "note": "LPC recommendation accepted, +3.9%.",
+      "note": "LPC recommendation accepted, +3.9%. gov.uk \"Minimum wage rates for 2027\" (28 Oct 2026); amendment regulations not yet on legislation.gov.uk at 4 Dec 2026 (latest NMW SI 2026/357), page says \"regulations to follow\".",
       "official_value": "13.21",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source",
       "confidence": "high",
       "changes_next_fy": "Apply 1 April 2027 across pay calculators."
     },
@@ -38054,13 +38058,13 @@
         "src/data/calculator-content.ts",
         "src/components/calculators/CommuteCostCalculator.tsx"
       ],
-      "source_url": "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
+      "source_url": "https://www.gov.uk/government/speeches/2-bus-fares-from-january-2027",
       "status": "current",
       "change_frequency": "",
-      "note": "Single fare, England outside London, one year from 1 January 2027.",
+      "note": "£2 single fare on participating services, England outside London, 1 Jan-31 Dec 2027, replacing the £3 cap. Announced by DfT written statement 22 Jul 2026 (not a Budget 2026 measure).",
       "official_value": "2",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source",
       "confidence": "high",
       "changes_next_fy": "Review 1 January 2028."
     },
@@ -40249,12 +40253,12 @@
         "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/october2026",
-      "status": "current",
+      "status": "historical",
       "change_frequency": "",
-      "note": "",
+      "note": "Superseded by ons_rents_oct_2026 (ONS 18 Nov 2026).",
       "official_value": "UK £1,406; England £1,466; Wales £848; Scotland £1,011; London £2,338",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r20",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source",
       "confidence": "high",
       "changes_next_fy": "Monthly."
     },
@@ -41528,7 +41532,8 @@
       ],
       "used_by": [
         "src/components/calculators/StudentLoanTotalCostCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/budget-2026.ts"
       ],
       "source_url": "https://www.gov.uk/government/news/student-loans-repayment-threshold-announcement",
       "status": "current",
@@ -41537,8 +41542,8 @@
       "official_value": 29385,
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "student_loan_plan5_earliest_repayment",
@@ -42954,7 +42959,8 @@
       ],
       "used_by": [
         "src/components/calculators/MaternityPayCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/AdoptionPayCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
       "status": "current",
@@ -42964,7 +42970,7 @@
       "confidence": "high",
       "changes_next_fy": "",
       "verified_date": "2026-12-04",
-      "verify_method": "parental pages and bank holidays 2026-12-04, checked at source"
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "smp_earnings_threshold_from_apr_2027",
@@ -42978,7 +42984,8 @@
       ],
       "used_by": [
         "src/components/calculators/MaternityPayCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/AdoptionPayCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
       "status": "current",
@@ -42987,8 +42994,8 @@
       "official_value": "133",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "ssp_weekly_rate_from_apr_2027",
@@ -44145,7 +44152,7 @@
     },
     {
       "key": "iht_100pct_relief_allowance_transfer_claim_deadline",
-      "value": "later of 4 years after the death or 6 months after the personal representatives start acting",
+      "value": "later of 4 years from the end of the month in which the survivor dies or 6 months after the personal representatives first act",
       "unit": "rule",
       "law": "IHTA 1984 s.124E",
       "theme": "inheritance_tax",
@@ -44158,14 +44165,14 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/business-relief-inheritance-tax",
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/11/schedule/12",
       "status": "current",
       "change_frequency": "",
-      "note": "Claim for the transferred 100% relief allowance.",
-      "official_value": "later of 4 years after the death or 6 months after the personal representatives start acting",
+      "note": "IHTA 1984 s.124F(3) as inserted by Finance Act 2026 Sch 12.",
+      "official_value": "later of 4 years from the end of the month in which the survivor dies or 6 months after the personal representatives first act",
       "confidence": "high",
-      "verified_date": "2026-12-03",
-      "verify_method": "farm pack build 2026-12-03, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "iht_not_listed_shares_relief_pct",
@@ -44407,11 +44414,11 @@
       "source_url": "https://www.gov.uk/government/publications/changes-to-agricultural-property-relief-and-business-property-relief/agricultural-property-relief-and-business-property-relief-changes",
       "status": "current",
       "change_frequency": "",
-      "note": "HMRC: a couple can pass on up to £5.65m of qualifying assets with no IHT (2 x £2.5m allowance + 2 x £325k NRB). Farm-only estate: single nil-tax up to £3.15m, widowed with full transfers £6.3m (derived).",
+      "note": "gov.uk news 23 Dec 2025: two £2.5m allowances + two £325,000 nil-rate bands = £5.65m. With the 50% relief above the allowance an all-farm couple pays nothing up to £6.3m (2 x £2.5m + 4 x £325,000); the farm IHT page reconciles both since round 27.",
       "official_value": "5650000",
       "confidence": "high",
-      "verified_date": "2026-12-03",
-      "verify_method": "farm pack build 2026-12-03, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "iht_tax_apportioned_by_value",
@@ -44606,11 +44613,11 @@
       "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
       "status": "current",
       "change_frequency": "annual (February)",
-      "note": "All 75 cells of dataset table 3 (current prices, 2017 typology) transcribed into src/data/farm-rents.ts RENT_BENCHMARKS and checked against the CSV, 0 differences. East seasonal suppressed by Defra.",
+      "note": "All 75 cells of dataset table 3 (current prices, 2017 typology) transcribed into src/data/farm-rents.ts RENT_BENCHMARKS and checked against the CSV, 0 differences. East seasonal suppressed by Defra. East of England seasonal is withheld (\"w\") in the CSV; the page says \"withheld\". Asterisk = 95% CI wider than 80% of the mean (not a published sample size).",
       "official_value": "15 groups x 5 agreement types, mean with 95% CI",
       "confidence": "high",
-      "verified_date": "2026-12-03",
-      "verify_method": "farm pack build 2026-12-03, checked at source"
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
       "key": "defra_farm_rents_england_2024_25_fbt_iqr",
@@ -46514,6 +46521,435 @@
       "confidence": "high",
       "verified_date": "2026-12-04",
       "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
+    },
+    {
+      "key": "scottish_flat_tax_codes",
+      "value": "SBR 20% / SD0 21% / SD1 42% / SD2 45% / SD3 48%",
+      "unit": "codes",
+      "law": "Scottish rate resolution 2026-27; HMRC tax codes",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/SecondJobTaxCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/tax-codes/what-your-tax-code-means",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Second-job page has a Scotland caveat since round 27.",
+      "official_value": "SBR 20% / SD0 21% / SD1 42% / SD2 45% / SD3 48%",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "p8_banding_from_2026_27",
+      "value": "Average = within ±0.5 SD of the mean (about 40% of schools); well above/below = beyond ±1 SD",
+      "unit": "method",
+      "law": "DfE KS4 performance measures consultation response (30 Nov 2026) pp.17-18",
+      "theme": "education",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/Progress8Calculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/progress8-estimates.ts"
+      ],
+      "source_url": "https://assets.publishing.service.gov.uk/media/6b0c6953dd1c746a6c9dc0ba/Key_stage_4_performance_measures_and_targeted_RISE_extension_government_consultation_response.pdf",
+      "status": "current",
+      "change_frequency": "",
+      "note": "First used for 2025/26 KS2 progress (Dec 2026), 16-19 VA (Feb 2027) and 2026/27 KS4 P8 (Oct 2027); confidence intervals show reliability only. Calculator keeps the 2024 thresholds, labelled indicative.",
+      "official_value": "Average = within ±0.5 SD of the mean (about 40% of schools); well above/below = beyond ±1 SD",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "ks2_2026_gps_higher_pct",
+      "value": "30",
+      "unit": "%",
+      "law": "DfE KS2 attainment 2025/26 provisional",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ks2-scaled-scores.ts",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://explore-education-statistics.service.gov.uk/find-statistics/key-stage-2-attainment/2025-26-provisional",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Unchanged from 2025.",
+      "official_value": "30",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "exeter_classification_rule",
+      "value": "First: 69.50%, or 68.00% with modules worth at least half the weighted credits marked 70%+; same pattern 59.50/58.00 and 49.50/48.00; Third 40.00%",
+      "unit": "rule",
+      "law": "University of Exeter TQA Manual 2026/27 ch.9",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/degree-classification.ts"
+      ],
+      "source_url": "https://exeter.ac.uk/v8media/specificsites/tqa/apa/APA_Handbook_Chapter_9.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Site said 69.50% module marks until round 27.",
+      "official_value": "First: 69.50%, or 68.00% with modules worth at least half the weighted credits marked 70%+; same pattern 59.50/58.00 and 49.50/48.00; Third 40.00%",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "mmu_classification_rule",
+      "value": "25/75 for all; students on Level 6 in 2026/27 also get a profile rule (60+ Level 6 credits at 70%+ and Level 6 mean 68%+ for a First); 25/75 only for those on Level 5 from 2026/27",
+      "unit": "rule",
+      "law": "Manchester Metropolitan University UG assessment regulations",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/degree-classification.ts"
+      ],
+      "source_url": "https://studenthub.mmu.ac.uk/knowledgebase/article/KA-02612/en-us",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Profile rule described, not modelled.",
+      "official_value": "25/75 for all; students on Level 6 in 2026/27 also get a profile rule (60+ Level 6 credits at 70%+ and Level 6 mean 68%+ for a First); 25/75 only for those on Level 5 from 2026/27",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "uwe_classification_level5_credits",
+      "value": "best 100 Level 5 credits, all Level 6 credits (1:3)",
+      "unit": "rule",
+      "law": "UWE Bristol academic regulations 2026/27 s.12(iii)",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/degree-classification.ts"
+      ],
+      "source_url": "https://www.uwe.ac.uk/-/media/uwe/documents/study/academic-regulations-2026-27.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "best 100 Level 5 credits, all Level 6 credits (1:3)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "glasgow_first_gpa",
+      "value": "17.5 on the 22-point scale",
+      "unit": "threshold",
+      "law": "University of Glasgow Guide to the Code of Assessment 2025-26 §16.37",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/degree-classification.ts"
+      ],
+      "source_url": "https://www.gla.ac.uk/media/Media_124293_smxx.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Glasgow does not classify on 70/60/50/40 percentages.",
+      "official_value": "17.5 on the 22-point scale",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "ons_rents_oct_2026",
+      "value": "UK £1,411; England £1,472; Wales £849; Scotland £1,015; London £2,350; North East £793; NI £876 (Aug 2026)",
+      "unit": "GBP/month",
+      "law": "ONS Price Index of Private Rents",
+      "theme": "housing",
+      "surfaces": [
+        "prose",
+        "computed"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/CostOfLivingCalculator.tsx"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "Published 18 Nov 2026; next release mid-December.",
+      "official_value": "UK £1,411; England £1,472; Wales £849; Scotland £1,015; London £2,350; North East £793; NI £876 (Aug 2026)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "ons_one_bed_rents_oct_2026",
+      "value": "London 1774; Manchester 1010; Birmingham 838; Lothian 1038; Bristol 1239; Leeds 784; Greater Glasgow 846; Cardiff 909; Newcastle 819; Liverpool 689; Sheffield 694; Nottingham 736; Hull 501; Sunderland 527",
+      "unit": "GBP/month",
+      "law": "ONS Price Index of Private Rents (local)",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CostOfLivingComparisonCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "One-bedroom averages, October 2026.",
+      "official_value": "London 1774; Manchester 1010; Birmingham 838; Lothian 1038; Bristol 1239; Leeds 784; Greater Glasgow 846; Cardiff 909; Newcastle 819; Liverpool 689; Sheffield 694; Nottingham 736; Hull 501; Sunderland 527",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "ons_cpi_food_annual_oct_2026",
+      "value": "0.9",
+      "unit": "%",
+      "law": "ONS CPI (food and non-alcoholic beverages)",
+      "theme": "prices",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "12 months to October 2026.",
+      "official_value": "0.9",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "ons_business_five_year_survival",
+      "value": "37.6",
+      "unit": "%",
+      "law": "ONS Business demography 2025 (19 Nov 2026)",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2025",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Businesses born in 2020 still active in 2025.",
+      "official_value": "37.6",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "dvsa_car_test_stats_2026",
+      "value": "pass rate 50.0% (2025-26), 51.6% (Apr-Sep 2026); availability 19.2 weeks and median wait 10.3 weeks (Oct 2026); target 7 weeks by autumn 2027",
+      "unit": "stats",
+      "law": "DVSA car driving test data (DRT121A, DRT121G)",
+      "theme": "auto",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistical-data-sets/driving-test-and-theory-test-data-cars",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "Updated 3 Dec 2026 (to Sep 2026) and 11 Nov 2026 (waits to Oct 2026).",
+      "official_value": "pass rate 50.0% (2025-26), 51.6% (Apr-Sep 2026); availability 19.2 weeks and median wait 10.3 weeks (Oct 2026); target 7 weeks by autumn 2027",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "dvsa_booking_rules_2026",
+      "value": "max 2 changes (31 Mar 2026); learner-only booking, third-party booking unlawful (12 May 2026); moves to 3 nearest centres (9 Jun 2026)",
+      "unit": "rules",
+      "law": "DVSA booking rules",
+      "theme": "auto",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/news/end-of-the-road-for-unofficial-driving-test-booking-services",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Driving-test page advised cancellation-finder services until round 27.",
+      "official_value": "max 2 changes (31 Mar 2026); learner-only booking, third-party booking unlawful (12 May 2026); moves to 3 nearest centres (9 Jun 2026)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "court_fees_2026_commencement",
+      "value": "13 July 2026",
+      "unit": "date",
+      "law": "S.I. 2026/642 as amended by S.I. 2026/665 art 2",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/ProbateFeeCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/665/made",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The July 2026 fees order (divorce £628, probate £526, copies £2) started on 13 July, not 6 July as the made text of SI 2026/642 says. Probate and court-fee pages said 6 July until round 27; divorce page was right.",
+      "official_value": "13 July 2026",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "sap_standard_weekly_rate_from_apr_2027",
+      "value": "201.11",
+      "unit": "GBP/week",
+      "law": "Proposed benefit and pension rates 2027 to 2028 (DWP, 11 Nov 2026)",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AdoptionPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Paid per week by the date each week starts via paternity-pay.ts statutoryRateForWeek(); switch date assumed 6 Apr 2027 until the 2027 Up-rating Order is laid (HCWS427: \"mainly from 12 April\"). Earnings threshold £133 applies if the matching week ends on or after the switch (SSCBA s.171ZL(2)(d)).",
+      "official_value": "201.11",
+      "confidence": "high",
+      "changes_next_fy": "Set the switch date when the Up-rating Order 2027 is laid.",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "iht_reduced_relief_share_scope",
+      "value": "AIM and other unquoted shares traded on a recognised exchange, or on an overseas exchange that is not recognised: 50% only; unlisted trading-company shares not traded anywhere: 100% within the allowance",
+      "unit": "scope",
+      "law": "IHTA 1984 s.105(1)(aa)-(ad), (bb) as amended by FA 2026 Sch 12",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/11/schedule/12",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Controlling holdings in quoted companies (s.105(1)(cc)) and assets used by a controlled company or partnership (s.105(1)(d)) also get 50% only.",
+      "official_value": "AIM and other unquoted shares traded on a recognised exchange, or on an overseas exchange that is not recognised: 50% only; unlisted trading-company shares not traded anywhere: 100% within the allowance",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "scotland_divorce_matrimonial_property",
+      "value": "matrimonial property only (acquired during the marriage up to the relevant date, plus a family home bought before marriage for that use; excludes third-party gifts and inheritances); pension accrued during the marriage",
+      "unit": "rule",
+      "law": "Family Law (Scotland) Act 1985 s.10",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/components/calculators/DivorceSettlementCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1985/37/section/10",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Divorce page had no Scotland section until round 27.",
+      "official_value": "matrimonial property only (acquired during the marriage up to the relevant date, plus a family home bought before marriage for that use; excludes third-party gifts and inheritances); pension accrued during the marriage",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+    },
+    {
+      "key": "moj_fairer_end_to_relationships_consultation",
+      "value": "consultation 5 Jun - 14 Aug 2026; no government response",
+      "unit": "status",
+      "law": "MoJ consultation (codification-plus, qualifying nuptial agreements)",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/a-fairer-end-to-relationships",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Not law.",
+      "official_value": "consultation 5 Jun - 14 Aug 2026; no government response",
+      "confidence": "high",
+      "changes_next_fy": "Watch for the government response.",
+      "verified_date": "2026-12-04",
+      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     }
   ],
   "status_summary": {

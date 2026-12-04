@@ -36,6 +36,9 @@ export const FULL_NEW_STATE_PENSION_WEEKLY = 241.30
 export const QUALIFYING_YEARS_FULL = 35
 export const QUALIFYING_YEARS_MIN = 10
 export const BACKDATE_YEARS = 6
+/** During 2026/27: 2020/21 to 2025/26 (the past 6 years) plus the current year can be paid for. */
+export const EARLIEST_BUYABLE_YEAR = '2020/21'
+export const MAX_GAP_YEARS = BACKDATE_YEARS + 1
 export const EXTENDED_WINDOW_CLOSED = '5 April 2025'
 export const WEEKS_PER_YEAR = 52
 
@@ -80,9 +83,25 @@ export interface TopUpInputs {
   pensionAge: number
   /** Age to which the lifetime figures are counted */
   horizonAge: number
+  /**
+   * The forecast shows a contracted-out deduction (COPE), or the person was contracted out before
+   * April 2016. gov.uk: such a person "will usually need more than 35 qualifying years to get the
+   * full rate", so the 35-year cap is not applied.
+   */
+  contractedOut?: boolean
+  /** Weekly State Pension from the person's forecast at gov.uk/check-state-pension (0 = not entered). */
+  forecastWeekly?: number
 }
 
+/**
+ * years: pension estimated as years / 35 of the full rate, capped at 35 years (records that started
+ * after April 2016). forecast: the forecast is the starting point and the gain is capped at the full
+ * rate. contractedOut: no forecast, so each bought year is counted at 1/35 with no 35-year cap.
+ */
+export type TopUpMode = 'years' | 'forecast' | 'contractedOut'
+
 export interface TopUpResult {
+  mode: TopUpMode
   costPerYear: number
   totalCost: number
   baseYears: number
@@ -120,15 +139,35 @@ export function evaluateTopUp(i: TopUpInputs): TopUpResult {
 
   const baseYears = currentYears + futureYears
   const withYears = baseYears + gapYears
-  const pensionWithoutWeekly = statePensionWeekly(baseYears)
-  const pensionWithWeekly = statePensionWeekly(withYears)
-  const extraWeekly = Math.max(0, pensionWithWeekly - pensionWithoutWeekly)
+  const forecast = Math.max(0, i.forecastWeekly ?? 0)
+  // Every year that can still be bought (2020/21 onwards) falls after 5 April 2016, and each such
+  // year adds 1/35 of the full rate until the pension reaches the full rate (gov.uk, "Your State
+  // Pension explained"). With a forecast, the full rate is the cap. A contracted-out record without
+  // a forecast usually needs more than 35 years, so the 35-year cap is not applied to it.
+  const mode: TopUpMode =
+    forecast > 0 ? 'forecast' : i.contractedOut && baseYears >= QUALIFYING_YEARS_MIN ? 'contractedOut' : 'years'
+  let pensionWithoutWeekly: number
+  let pensionWithWeekly: number
+  let extraWeekly: number
+  let effectiveYears: number
+  if (mode === 'years') {
+    pensionWithoutWeekly = statePensionWeekly(baseYears)
+    pensionWithWeekly = statePensionWeekly(withYears)
+    extraWeekly = Math.max(0, pensionWithWeekly - pensionWithoutWeekly)
+    effectiveYears = Math.max(0, Math.min(gapYears, QUALIFYING_YEARS_FULL - baseYears))
+  } else {
+    const headroom = mode === 'forecast' ? Math.max(0, FULL_NEW_STATE_PENSION_WEEKLY - forecast) : FULL_NEW_STATE_PENSION_WEEKLY
+    extraWeekly = Math.min(gapYears * PER_YEAR_WEEKLY, headroom)
+    effectiveYears = Math.min(gapYears, Math.ceil(headroom / PER_YEAR_WEEKLY - 1e-9))
+    // Without a forecast the contracted-out pension itself is unknown (NaN = not shown).
+    pensionWithoutWeekly = mode === 'forecast' ? forecast : NaN
+    pensionWithWeekly = mode === 'forecast' ? forecast + extraWeekly : NaN
+  }
   const extraAnnualGross = extraWeekly * WEEKS_PER_YEAR
   const extraAnnualNet = extraAnnualGross * (1 - taxRate)
 
   const costPerYear = annualCost(i.niClass)
   const totalCost = costPerYear * gapYears
-  const effectiveYears = Math.max(0, Math.min(gapYears, QUALIFYING_YEARS_FULL - baseYears))
   const wastedYears = gapYears - effectiveYears
 
   const payback = extraAnnualNet > 0 ? totalCost / extraAnnualNet : Infinity
@@ -141,6 +180,7 @@ export function evaluateTopUp(i: TopUpInputs): TopUpResult {
   const lifetimeGain = lifetimeNet - totalCost
 
   return {
+    mode,
     costPerYear,
     totalCost,
     baseYears,
@@ -160,9 +200,11 @@ export function evaluateTopUp(i: TopUpInputs): TopUpResult {
     lifetimeNet,
     lifetimeGain,
     returnMultiple: totalCost > 0 ? lifetimeNet / totalCost : 0,
-    onTrackWithoutPaying: baseYears >= QUALIFYING_YEARS_FULL,
-    belowMinimumEvenAfter: withYears < QUALIFYING_YEARS_MIN,
-    unlocksMinimum: baseYears < QUALIFYING_YEARS_MIN && withYears >= QUALIFYING_YEARS_MIN,
+    // A contracted-out record without a forecast is never judged "on track" from the 35-year cap.
+    onTrackWithoutPaying:
+      mode === 'years' ? baseYears >= QUALIFYING_YEARS_FULL : mode === 'forecast' ? forecast >= FULL_NEW_STATE_PENSION_WEEKLY : false,
+    belowMinimumEvenAfter: mode === 'years' && withYears < QUALIFYING_YEARS_MIN,
+    unlocksMinimum: mode === 'years' && baseYears < QUALIFYING_YEARS_MIN && withYears >= QUALIFYING_YEARS_MIN,
     beyondHorizon: Number.isFinite(payback) ? breakEvenAge > i.horizonAge : true,
     pastPensionAge,
   }
@@ -179,13 +221,13 @@ export function voluntaryNiRateTableHtml(): string {
     ['Class 3 voluntary contribution', `${gbp(CLASS3_WEEKLY)} a week, ${gbp(annualCost(3))} for a full year`],
     ['Class 2 voluntary contribution (self-employed with low profits)', `${gbp(CLASS2_WEEKLY)} a week, ${gbp(annualCost(2))} for a full year`],
     ['Full new State Pension', `${gbp(FULL_NEW_STATE_PENSION_WEEKLY)} a week, ${gbp(FULL_NEW_STATE_PENSION_ANNUAL)} a year, after ${QUALIFYING_YEARS_FULL} qualifying years`],
-    ['Extra State Pension per qualifying year bought', `${gbp(PER_YEAR_WEEKLY)} a week, ${gbp(PER_YEAR_ANNUAL)} a year (1/${QUALIFYING_YEARS_FULL} of the full rate)`],
+    ['Extra State Pension per qualifying year bought', `${gbp(PER_YEAR_WEEKLY)} a week, ${gbp(PER_YEAR_ANNUAL)} a year (1/${QUALIFYING_YEARS_FULL} of the full rate), until the full rate is reached`],
     ['Minimum record for any State Pension', `${QUALIFYING_YEARS_MIN} qualifying years`],
     ['Payback on a Class 3 year, no tax in retirement', `${paybackYears(3, 0).toFixed(1)} years`],
     ['Payback on a Class 3 year, 20% taxpayer', `${paybackYears(3, 0.2).toFixed(1)} years`],
     ['Payback on a Class 3 year, 40% taxpayer', `${paybackYears(3, 0.4).toFixed(1)} years`],
     ['Payback on a Class 2 year, 20% taxpayer', `${paybackYears(2, 0.2).toFixed(1)} years`],
-    ['How far back you can pay', `${BACKDATE_YEARS} tax years, deadline 5 April each year`],
+    ['How far back you can pay', `${BACKDATE_YEARS} tax years (${EARLIEST_BUYABLE_YEAR} onwards during ${TAX_YEAR}), deadline 5 April each year`],
   ]
   return `<table><thead><tr><th>Item (${TAX_YEAR})</th><th>Figure</th></tr></thead><tbody>${rows
     .map(([a, b]) => `<tr><td>${a}</td><td><strong>${b}</strong></td></tr>`)

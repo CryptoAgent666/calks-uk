@@ -7891,6 +7891,440 @@
    "was": "salary > 50_270 ? 0.40",
    "now": "income tax on salary plus benefits less income tax on salary",
    "what": "benefits in kind calculator: flat band rate picked from salary; use incomeTax(salary + benefits) - incomeTax(salary) (benefits in kind rewrite, 4 December 2026)"
+  },
+  {
+   "was": "buying back years before 2016",
+   "now": "only years from the last six tax years can be bought",
+   "what": "voluntary NI: pre-2016 years can no longer be bought (calkcheck round 27, 4 December 2026)",
+   "ctx": "voluntary|contracted out|State Pension"
+  },
+  {
+   "was": "a pre-2016 gap may add less",
+   "now": "years bought add one thirty-fifth until the full rate",
+   "what": "voluntary NI pre-2016 wording (calkcheck round 27, 4 December 2026)",
+   "ctx": "State Pension|COPE"
+  },
+  {
+   "was": "pre-2016 year for someone who was contracted out",
+   "now": "contracted-out records can need more than thirty-five years",
+   "what": "voluntary NI COPE wording (calkcheck round 27, 4 December 2026)",
+   "ctx": "qualifying year"
+  },
+  {
+   "was": "would count in full",
+   "now": "worth paying only while below the full rate",
+   "what": "voluntary NI quick answer (calkcheck round 27, 4 December 2026)",
+   "ctx": "State Pension forecast"
+  },
+  {
+   "was": "deferred the rollout for several taxpayer groups",
+   "now": "exempts three groups until further notice",
+   "what": "MTD exemptions (OOTLAR para 2.37) (calkcheck round 27, 4 December 2026)",
+   "ctx": "penalty points|tier|Making Tax Digital"
+  },
+  {
+   "was": "deferred the Making Tax Digital rollout",
+   "now": "exempts three groups until further notice",
+   "what": "MTD exemptions (OOTLAR para 2.37) (calkcheck round 27, 4 December 2026)",
+   "ctx": "penalty|Making Tax Digital"
+  },
+  {
+   "was": "regulations are still to be made",
+   "now": "threshold confirmed by DfE in November",
+   "what": "Plan 2 threshold 2027/28 confirmed 12 Nov 2026 (calkcheck round 27, 4 December 2026)",
+   "ctx": "threshold|Plan 2"
+  },
+  {
+   "was": "only non-zero with dividends",
+   "now": "measured on total taxable income",
+   "what": "Budget 2026 band panel comment (calkcheck round 27, 4 December 2026)",
+   "ctx": "125,140|taper"
+  },
+  {
+   "was": "Bonus and other taxable income",
+   "now": "Bonus or other pay",
+   "what": "sixty percent trap: field charged NI on non-pay income (calkcheck round 27, 4 December 2026)"
+  },
+  {
+   "was": "do not get relief unless unused allowance",
+   "now": "relief capped at earnings, excess clawed back by the charge",
+   "what": "carry-forward wording (calkcheck round 27, 4 December 2026)",
+   "ctx": "60,000|annual allowance"
+  },
+  {
+   "was": "between June and March",
+   "now": "between June and the end of November",
+   "what": "P800 letters timing (gov.uk) (calkcheck round 27, 4 December 2026)",
+   "ctx": "P800|letter|batches"
+  },
+  {
+   "was": "£50,271 to £125,140",
+   "now": "from the higher-rate limit up to the additional-rate limit",
+   "what": "second job D0 boundary (calkcheck round 27, 4 December 2026)",
+   "ctx": "D0"
+  },
+  {
+   "was": "£7,520 below the £50,270",
+   "now": "measured on total taxable income",
+   "what": "Budget 2026 worked example band step (calkcheck round 27, 4 December 2026)",
+   "ctx": "Band position|below"
+  },
+  {
+   "was": "proposed to start with GCSEs sat in 2029",
+   "now": "pupils starting GCSE courses from September of the reform year",
+   "what": "P8 reform timing (DfE response 30 Nov 2026) (calkcheck round 27, 4 December 2026)",
+   "ctx": "Progress 8|science slots|cohort"
+  },
+  {
+   "was": "is proposed from 2029",
+   "now": "pupils starting GCSE courses from September of the reform year",
+   "what": "P8 reform timing (DfE response 30 Nov 2026) (calkcheck round 27, 4 December 2026)",
+   "ctx": "Progress 8|science slots"
+  },
+  {
+   "was": "would first apply to GCSEs sat in 2029",
+   "now": "pupils starting GCSE courses from September of the reform year",
+   "what": "A8 reform timing (DfE response 30 Nov 2026) (calkcheck round 27, 4 December 2026)",
+   "ctx": "Attainment 8|Progress 8"
+  },
+  {
+   "was": "Band (DfE thresholds)",
+   "now": "Indicative band",
+   "what": "P8 band label (calkcheck round 27, 4 December 2026)",
+   "ctx": "band|Band"
+  },
+  {
+   "was": "DfE's 2025 accountability guidance",
+   "now": "secondary accountability guidance",
+   "what": "P8 guidance year (calkcheck round 27, 4 December 2026)",
+   "ctx": "Progress 8"
+  },
+  {
+   "was": "weighted credits are at 69.50% or more",
+   "now": "module marks of seventy percent or more",
+   "what": "Exeter First rule (TQA ch.9) (calkcheck round 27, 4 December 2026)",
+   "ctx": "Exeter"
+  },
+  {
+   "was": "Manchester Metropolitan Method 2",
+   "now": "profile rule, not modelled",
+   "what": "MMU Method 2 is a profiling rule (calkcheck round 27, 4 December 2026)",
+   "ctx": "final|Final"
+  },
+  {
+   "was": "alongside a final-year-only method",
+   "now": "profile rule",
+   "what": "MMU Method 2 is a profiling rule (calkcheck round 27, 4 December 2026)",
+   "ctx": "Manchester Metropolitan"
+  },
+  {
+   "was": "by contrast, states that rounding is never used",
+   "now": "profile rule can still give a First",
+   "what": "MMU rounding wording (calkcheck round 27, 4 December 2026)",
+   "ctx": "Manchester Metropolitan"
+  },
+  {
+   "was": "which is 0.41 kg",
+   "now": "which is about two fifths of a kilogram",
+   "what": "stone truncation figure (calkcheck round 27, 4 December 2026)",
+   "ctx": "stone|12 st"
+  },
+  {
+   "was": "hides 0.41 kg",
+   "now": "hides about two fifths of a kilogram",
+   "what": "stone truncation figure (calkcheck round 27, 4 December 2026)",
+   "ctx": "stone|12 st"
+  },
+  {
+   "was": "adds 0.1 lb, or 45 g",
+   "now": "about fifty-seven grams",
+   "what": "stone rounding figure (calkcheck round 27, 4 December 2026)",
+   "ctx": "12 st"
+  },
+  {
+   "was": "about 60 g heavier",
+   "now": "about fifty-seven grams",
+   "what": "stone rounding figure (calkcheck round 27, 4 December 2026)",
+   "ctx": "kg"
+  },
+  {
+   "was": "add modules with blank marks",
+   "now": "clear a mark or raise the year credits",
+   "what": "degree hint did nothing (calkcheck round 27, 4 December 2026)",
+   "ctx": "credits"
+  },
+  {
+   "was": "London is 95% more expensive",
+   "now": "widget basket totals",
+   "what": "cost comparison invented index (calkcheck round 27, 4 December 2026)",
+   "ctx": "Sunderland|London"
+  },
+  {
+   "was": "puts London at 145",
+   "now": "widget basket totals",
+   "what": "cost comparison invented index (calkcheck round 27, 4 December 2026)",
+   "ctx": "index"
+  },
+  {
+   "was": "London living costs of about £40k",
+   "now": "widget basket totals",
+   "what": "cost comparison example (calkcheck round 27, 4 December 2026)",
+   "ctx": "shortfall|spare|London"
+  },
+  {
+   "was": "Moving out typically saves £20k to £40k",
+   "now": "basket difference",
+   "what": "cost comparison savings claim (calkcheck round 27, 4 December 2026)",
+   "ctx": "lifestyle|Moving"
+  },
+  {
+   "was": "To maintain the same lifestyle in",
+   "now": "same take-home after these costs",
+   "what": "cost comparison salary method (calkcheck round 27, 4 December 2026)"
+  },
+  {
+   "was": "London borough average £2,068",
+   "now": "London average including the GLA precept",
+   "what": "council tax label (calkcheck round 27, 4 December 2026)",
+   "ctx": "Band D|council"
+  },
+  {
+   "was": "A one-bedroom flat rents for £1,800 to £2,500",
+   "now": "ONS one-bedroom average",
+   "what": "London one-bed range (calkcheck round 27, 4 December 2026)",
+   "ctx": "London"
+  },
+  {
+   "was": "energy bills barely differ because",
+   "now": "widget utility ranges",
+   "what": "cost comparison energy claim (calkcheck round 27, 4 December 2026)",
+   "ctx": "energy|Ofgem"
+  },
+  {
+   "was": "ONS average private rent in September 2026",
+   "now": "latest ONS month",
+   "what": "ONS rents month (calkcheck round 27, 4 December 2026)",
+   "ctx": "London|North East|rent"
+  },
+  {
+   "was": "£1,406 a month across the UK",
+   "now": "latest ONS UK average",
+   "what": "ONS UK rent (calkcheck round 27, 4 December 2026)",
+   "ctx": "ONS|rent"
+  },
+  {
+   "was": "£2,338 in London in September 2026",
+   "now": "latest ONS London average",
+   "what": "ONS London rent (calkcheck round 27, 4 December 2026)",
+   "ctx": "rent|London"
+  },
+  {
+   "was": "Northern Ireland was £879 in July 2026",
+   "now": "latest NI figure",
+   "what": "ONS NI rent (calkcheck round 27, 4 December 2026)",
+   "ctx": "rent"
+  },
+  {
+   "was": "1.3% in September 2026 on the ONS CPIH",
+   "now": "latest ONS food inflation",
+   "what": "food inflation (calkcheck round 27, 4 December 2026)",
+   "ctx": "food"
+  },
+  {
+   "was": "Budget 2026 caps single bus fares",
+   "now": "DfT announcement of July",
+   "what": "bus cap attribution (calkcheck round 27, 4 December 2026)",
+   "ctx": "£2|bus"
+  },
+  {
+   "was": "Council tax (Band B): approx. £130/month",
+   "now": "Band B less single person discount",
+   "what": "Manchester Band B example (calkcheck round 27, 4 December 2026)",
+   "ctx": "Manchester|Band B"
+  },
+  {
+   "was": "born in 2019, 38.4% were still trading",
+   "now": "latest ONS business demography",
+   "what": "business survival (calkcheck round 27, 4 December 2026)",
+   "ctx": "Business demography|trading"
+  },
+  {
+   "was": "Average annual premiums run from £200-£400",
+   "now": "lifetime cover range from the page's monthly figures",
+   "what": "pet premium range (calkcheck round 27, 4 December 2026)",
+   "ctx": "dogs|cats"
+  },
+  {
+   "was": "which no insurer will cover",
+   "now": "most policies exclude them",
+   "what": "pet pre-existing conditions (calkcheck round 27, 4 December 2026)",
+   "ctx": "pre-existing"
+  },
+  {
+   "was": "and that exclusion does not expire",
+   "now": "a few insurers cover after a symptom-free period",
+   "what": "pet pre-existing conditions (calkcheck round 27, 4 December 2026)",
+   "ctx": "pre-existing"
+  },
+  {
+   "was": "About 48 to 49% of practical tests",
+   "now": "latest DVSA pass rate",
+   "what": "driving test pass rate (calkcheck round 27, 4 December 2026)",
+   "ctx": "pass"
+  },
+  {
+   "was": "21.9 weeks in March 2025",
+   "now": "latest DVSA availability measure",
+   "what": "driving test wait (calkcheck round 27, 4 December 2026)",
+   "ctx": "DVSA|wait"
+  },
+  {
+   "was": "Cancellation-watching services charge £15 to £40",
+   "now": "third-party booking banned",
+   "what": "DVSA booking rules 12 May 2026 (calkcheck round 27, 4 December 2026)",
+   "ctx": "booking|cancel"
+  },
+  {
+   "was": "Cancellation-monitoring services charge £15 to £40",
+   "now": "third-party booking banned",
+   "what": "DVSA booking rules 12 May 2026 (calkcheck round 27, 4 December 2026)",
+   "ctx": "booking|cancel"
+  },
+  {
+   "was": "of £180 to £300",
+   "now": "from the low older-car bands to the standard rate",
+   "what": "first car road tax (calkcheck round 27, 4 December 2026)",
+   "ctx": "road tax|vehicle tax"
+  },
+  {
+   "was": "between £6,200 and £15,000 in year one",
+   "now": "itemised total",
+   "what": "first-year driving cost (calkcheck round 27, 4 December 2026)",
+   "ctx": "driver|year one"
+  },
+  {
+   "was": "First-year insurance (estimate): £1,800",
+   "now": "market average for the learner's age",
+   "what": "driving example insurance (calkcheck round 27, 4 December 2026)",
+   "ctx": "insurance"
+  },
+  {
+   "was": "£30 to £40 an hour outside London",
+   "now": "rough guide range",
+   "what": "driving lesson price (calkcheck round 27, 4 December 2026)",
+   "ctx": "lesson|tuition"
+  },
+  {
+   "was": "The court filing fee in 2026 is",
+   "now": "court fee to apply for a divorce in England and Wales",
+   "what": "divorce fee wording (calkcheck round 27, 4 December 2026)",
+   "ctx": "divorce|£628"
+  },
+  {
+   "was": "transfer value at the date of divorce",
+   "now": "a date the court sets",
+   "what": "CETV valuation date (calkcheck round 27, 4 December 2026)",
+   "ctx": "CETV|transfer value|pension"
+  },
+  {
+   "was": "Beyond 15 years the court",
+   "now": "from fifteen years",
+   "what": "marriage length threshold (calkcheck round 27, 4 December 2026)",
+   "ctx": "marriage|equal"
+  },
+  {
+   "was": "Between 5 and 15 years",
+   "now": "from five to fourteen years",
+   "what": "marriage length threshold (calkcheck round 27, 4 December 2026)",
+   "ctx": "marriage"
+  },
+  {
+   "was": "The divorce itself has been no-fault",
+   "now": "In England and Wales divorce has been no-fault",
+   "what": "no-fault scope (calkcheck round 27, 4 December 2026)",
+   "ctx": "April 2022"
+  },
+  {
+   "was": "use the same adoption leave framework, so the figures",
+   "now": "service counted to the fifteenth week before the due date",
+   "what": "surrogacy wording (calkcheck round 27, 4 December 2026)",
+   "ctx": "surrogacy|surrogate"
+  },
+  {
+   "was": "other shares that are not listed on a recognised",
+   "now": "traded on a recognised stock exchange",
+   "what": "farm IHT AIM wording (FA 2026 Sch 12) (calkcheck round 27, 4 December 2026)",
+   "ctx": "AIM"
+  },
+  {
+   "was": "On HMRC's figures a married couple",
+   "now": "gov.uk news figure, reconciled",
+   "what": "farm IHT couple figure (calkcheck round 27, 4 December 2026)",
+   "ctx": "allowance|nil-rate|farm"
+  },
+  {
+   "was": "4 years of the survivor's death",
+   "now": "four years from the end of the month",
+   "what": "farm IHT claim deadline (s.124F(3)) (calkcheck round 27, 4 December 2026)",
+   "ctx": "allowance|executors"
+  },
+  {
+   "was": "50% relief on AIM shares and older tenancies",
+   "now": "property outside the allowance",
+   "what": "farm IHT row label (calkcheck round 27, 4 December 2026)",
+   "ctx": "relief"
+  },
+  {
+   "was": "That is a small sample",
+   "now": "wide confidence interval",
+   "what": "land rent wording (calkcheck round 27, 4 December 2026)",
+   "ctx": "rough guide"
+  },
+  {
+   "was": "Several averages rest on small samples",
+   "now": "averages are uncertain",
+   "what": "land rent wording (calkcheck round 27, 4 December 2026)",
+   "ctx": "Defra|confidence"
+  },
+  {
+   "was": "Small sample: Defra",
+   "now": "Wide confidence interval",
+   "what": "land rent footnote (calkcheck round 27, 4 December 2026)",
+   "ctx": "Defra"
+  },
+  {
+   "was": "took effect on 6 July 2026",
+   "now": "took effect in mid July, as moved by SI six-six-five",
+   "what": "court fees start date (SI 2026/665 moved 6 to 13 July) (calkcheck round 27, 4 December 2026)",
+   "ctx": "fee"
+  },
+  {
+   "was": "fees in force from 6 July 2026",
+   "now": "fees in force from mid July",
+   "what": "probate copy fees start date (SI 2026/665) (calkcheck round 27, 4 December 2026)",
+   "ctx": "copies|grant"
+  },
+  {
+   "was": "from 6 July 2026 (S.I. 2026/642)",
+   "now": "start moved by SI six-six-five",
+   "what": "probate fee start date (SI 2026/665) (calkcheck round 27, 4 December 2026)"
+  },
+  {
+   "was": "Fees for England and Wales from 6 July 2026",
+   "now": "fees from mid July",
+   "what": "probate fee start date (SI 2026/665) (calkcheck round 27, 4 December 2026)"
+  },
+  {
+   "was": "government has not yet confirmed what happens to it",
+   "now": "revoked with the cash ISA cap",
+   "what": "S&S ISA cash interest charge revoked by SI 2026/1218 (calkcheck round 27, 4 December 2026)",
+   "ctx": "uninvested cash|ISA"
+  },
+  {
+   "was": "UK home in August 2026 (provisional)",
+   "now": "latest ONS HPI month",
+   "what": "ONS HPI month (calkcheck round 27, 4 December 2026)",
+   "ctx": "273,000|ONS"
   }
  ]
 }

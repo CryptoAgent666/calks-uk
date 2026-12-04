@@ -106,7 +106,11 @@ export default function SecondJobTaxCalculator() {
             ))}
           </select>
           <p className="text-xs text-muted-foreground mt-1">
-            HMRC puts the allowance on the job that pays most and gives the other job BR while job 1 stays under £50,270, D0 up to £125,140, D1 above.
+            HMRC puts the allowance on the job that pays most and gives the other job BR while job 1 pays under £50,270, D0 from £50,270 and D1 from £125,140. The suggestion uses job 1's pay before any pension deduction.
+          </p>
+          <p className="text-xs text-muted-foreground mt-1">
+            Scottish taxpayers get S-prefixed codes instead (SBR 20%, SD0 21%, SD1 42%, SD2 45%, SD3 48%), which this calculator does not model: use the{' '}
+            <a href="/calculator/scottish-income-tax-calculator/" className="text-primary underline">Scottish income tax calculator</a>.
           </p>
         </div>
 

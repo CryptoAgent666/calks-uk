@@ -1,19 +1,70 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
-const CITIES: Record<string, { rent: number; food: number; transport: number; utilities: number; index: number }> = {
-  'London': { rent: 1800, food: 400, transport: 170, utilities: 200, index: 130 },
-  'Manchester': { rent: 1000, food: 320, transport: 80, utilities: 160, index: 90 },
-  'Birmingham': { rent: 950, food: 310, transport: 75, utilities: 155, index: 87 },
-  'Edinburgh': { rent: 1100, food: 330, transport: 70, utilities: 170, index: 95 },
-  'Bristol': { rent: 1200, food: 340, transport: 80, utilities: 165, index: 100 },
-  'Leeds': { rent: 900, food: 300, transport: 75, utilities: 150, index: 85 },
-  'Glasgow': { rent: 850, food: 310, transport: 70, utilities: 155, index: 82 },
-  'Cardiff': { rent: 900, food: 300, transport: 65, utilities: 150, index: 83 },
-  'Newcastle': { rent: 800, food: 290, transport: 70, utilities: 145, index: 80 },
-  'Liverpool': { rent: 800, food: 290, transport: 65, utilities: 145, index: 78 },
-  'Sheffield': { rent: 800, food: 290, transport: 65, utilities: 145, index: 79 },
-  'Nottingham': { rent: 850, food: 300, transport: 70, utilities: 150, index: 82 },
+// Monthly costs. Rent is the average rent for a one-bedroom home in the ONS Price Index of Private Rents,
+// October 2026 (published 18 November 2026): London region, the local authority for the English and Welsh
+// cities, and the Lothian and Greater Glasgow rental areas for Edinburgh and Glasgow. Food, transport and
+// utilities are this site's own estimates. `scotland` switches the take-home sums to Scottish income tax.
+const CITIES: Record<string, { rent: number; food: number; transport: number; utilities: number; scotland?: boolean }> = {
+  'London': { rent: 1774, food: 400, transport: 170, utilities: 200 },
+  'Manchester': { rent: 1010, food: 320, transport: 80, utilities: 160 },
+  'Birmingham': { rent: 838, food: 310, transport: 75, utilities: 155 },
+  'Edinburgh': { rent: 1038, food: 330, transport: 70, utilities: 170, scotland: true },
+  'Bristol': { rent: 1239, food: 340, transport: 80, utilities: 165 },
+  'Leeds': { rent: 784, food: 300, transport: 75, utilities: 150 },
+  'Glasgow': { rent: 846, food: 310, transport: 70, utilities: 155, scotland: true },
+  'Cardiff': { rent: 909, food: 300, transport: 65, utilities: 150 },
+  'Newcastle': { rent: 819, food: 290, transport: 70, utilities: 145 },
+  'Liverpool': { rent: 689, food: 290, transport: 65, utilities: 145 },
+  'Sheffield': { rent: 694, food: 290, transport: 65, utilities: 145 },
+  'Nottingham': { rent: 736, food: 300, transport: 70, utilities: 150 },
+}
+
+// 2026/27 income tax on taxable income (after the Personal Allowance, so the bands move down when the
+// allowance tapers above £100,000). Each entry is [top of band in taxable income, rate].
+// England, Wales and NI: basic £37,700, higher to £125,140, then additional.
+// Scotland: starter to £3,967, basic to £16,956, intermediate to £31,092, higher to £62,430, advanced to
+// £125,140, then top (gross limits £16,537, £29,526, £43,662, £75,000 and £125,140 with the full allowance).
+const RUK_BANDS: [number, number][] = [[37_700, 0.20], [125_140, 0.40], [Infinity, 0.45]]
+const SCOTTISH_BANDS: [number, number][] = [[3_967, 0.19], [16_956, 0.20], [31_092, 0.21], [62_430, 0.42], [125_140, 0.45], [Infinity, 0.48]]
+
+function personalAllowance(gross: number): number {
+  return gross <= 100_000 ? 12_570 : Math.max(0, 12_570 - Math.floor((gross - 100_000) / 2))
+}
+
+function incomeTax(gross: number, scotland: boolean): number {
+  const taxable = Math.max(0, gross - personalAllowance(gross))
+  let tax = 0
+  let from = 0
+  for (const [to, rate] of scotland ? SCOTTISH_BANDS : RUK_BANDS) {
+    if (taxable > from) tax += (Math.min(taxable, to) - from) * rate
+    from = to
+  }
+  return tax
+}
+
+// Employee Class 1 NI is UK-wide: 8% from £12,570 to £50,270, 2% above.
+function employeeNI(gross: number): number {
+  if (gross <= 12_570) return 0
+  return (Math.min(gross, 50_270) - 12_570) * 0.08 + Math.max(0, gross - 50_270) * 0.02
+}
+
+function takeHome(gross: number, scotland: boolean): number {
+  return gross - incomeTax(gross, scotland) - employeeNI(gross)
+}
+
+// Gross salary whose take-home equals the target. Take-home rises with gross and income tax plus NI never
+// takes 50% or more of the whole salary, so twice the target plus £200,000 is always enough to bracket it.
+function grossForTakeHome(target: number, scotland: boolean): number {
+  if (target <= 0) return 0
+  let lo = 0
+  let hi = target * 2 + 200_000
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2
+    if (takeHome(mid, scotland) < target) lo = mid
+    else hi = mid
+  }
+  return Math.round(hi * 100) / 100
 }
 
 function calculate(city1: string, city2: string, salary: number) {
@@ -25,11 +76,17 @@ function calculate(city1: string, city2: string, salary: number) {
   const monthly2 = c2.rent + c2.food + c2.transport + c2.utilities
   const difference = monthly2 - monthly1
   const pctDiff = monthly1 > 0 ? ((monthly2 - monthly1) / monthly1) * 100 : 0
+  const annual1 = monthly1 * 12
+  const annual2 = monthly2 * 12
 
-  // Use the same itemised-cost basis as the headline "% cheaper" figure so the two agree
-  const equivalentSalary = salary > 0 && monthly1 > 0 ? salary * (monthly2 / monthly1) : 0
+  // Equivalent salary: the gross pay in the second city that leaves the same take-home pay after this
+  // basket as the current salary does in the first city, with each city's income tax.
+  const netNow = takeHome(salary, !!c1.scotland)
+  const leftAfterCosts = netNow - annual1
+  const targetNet = leftAfterCosts + annual2
+  const equivalentSalary = city1 === city2 ? salary : grossForTakeHome(targetNet, !!c2.scotland)
 
-  return { c1, c2, monthly1, monthly2, difference, pctDiff, equivalentSalary, annual1: monthly1 * 12, annual2: monthly2 * 12 }
+  return { c1, c2, monthly1, monthly2, difference, pctDiff, equivalentSalary, annual1, annual2, netNow, leftAfterCosts, targetNet }
 }
 
 export default function CostOfLivingComparisonCalculator() {
@@ -81,10 +138,17 @@ export default function CostOfLivingComparisonCalculator() {
             </div>
           </div>
 
-          {s > 0 && (
+          <p className="text-xs text-muted-foreground">Rent: average one-bedroom rent, ONS Price Index of Private Rents, October 2026. Food, transport and utilities are this site&apos;s estimates.</p>
+
+          {s > 0 && city1 !== city2 && (
             <div className="rounded-xl bg-primary/10 p-4 text-center">
-              <p className="text-sm text-muted-foreground">To maintain the same lifestyle in {city2}, you'd need</p>
+              <p className="text-sm text-muted-foreground">Salary in {city2} that leaves the same take-home pay after these costs (this page&apos;s estimate)</p>
               <p className="text-2xl font-bold text-primary">{formatCurrency(result.equivalentSalary)}/year</p>
+              {result.targetNet > 0 ? (
+                <p className="text-xs text-muted-foreground mt-2">Take-home of {formatCurrency(result.netNow)} in {city1} less {formatCurrency(result.annual1)} of these costs leaves {formatCurrency(result.leftAfterCosts)} a year; {city2} needs take-home of {formatCurrency(result.targetNet)} to leave the same after {formatCurrency(result.annual2)}. 2026/27 income tax (Scottish rates in Edinburgh and Glasgow) and employee National Insurance.</p>
+              ) : (
+                <p className="text-xs text-muted-foreground mt-2">Take-home of {formatCurrency(result.netNow)} in {city1} falls {formatCurrency(-result.leftAfterCosts)} short of {formatCurrency(result.annual1)} of these costs, more than the {formatCurrency(result.annual2)} they come to in {city2}, so any salary there leaves you no worse off on this basket.</p>
+              )}
             </div>
           )}
         </div>

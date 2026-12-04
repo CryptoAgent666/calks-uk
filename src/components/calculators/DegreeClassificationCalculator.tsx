@@ -305,7 +305,7 @@ export default function DegreeClassificationCalculator() {
               ))}
             </tbody>
           </table>
-          {remaining === 0 && <p className="text-xs text-muted-foreground">Lower a year's "credits that average covers" or add modules with blank marks to model work still to come.</p>}
+          {remaining === 0 && <p className="text-xs text-muted-foreground">To model work still to come, clear a module mark, lower a year's "credits that average covers" or raise its "credits in this year" above the credits already marked. Modules left blank are not counted.</p>}
         </div>
 
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">

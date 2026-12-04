@@ -48,8 +48,8 @@ export const kgToStLb = (kg: number) => lbToStLb(kgToLb(kg))
 /** Kilograms to 1 decimal place, or 2 below 10 kg where a tenth is too coarse. */
 export const fmtKg = (kg: number) => (kg < 10 ? kg.toFixed(2) : kg.toFixed(1))
 
-/** "12 st 0.9 lb" */
-export const fmtStLb = ({ st, lb }: StoneLb) => `${st} st ${lb.toFixed(1)} lb`
+/** "12 st 0.9 lb"; thousands separators on very large inputs ("157,473 st 0.6 lb") */
+export const fmtStLb = ({ st, lb }: StoneLb) => `${st.toLocaleString('en-GB')} st ${lb.toFixed(1)} lb`
 
 /** Decimal input as the user typed it, with thousands separators on large values. */
 export const fmtNum = (n: number) => n.toLocaleString('en-GB', { maximumFractionDigits: 3 })

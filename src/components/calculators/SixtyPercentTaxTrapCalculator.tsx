@@ -83,7 +83,7 @@ export default function SixtyPercentTaxTrapCalculator() {
 
         <div>
           <label htmlFor="trap-bonus" className="block text-sm font-medium mb-2">
-            Bonus and other taxable income (optional)
+            Bonus or other pay (optional)
           </label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-medium">£</span>
@@ -95,9 +95,10 @@ export default function SixtyPercentTaxTrapCalculator() {
               onChange={(e) => setBonus(e.target.value)}
               placeholder="0"
               className={inputClass}
-              aria-label="Bonus and other taxable income"
+              aria-label="Bonus or other pay"
             />
           </div>
+          <p className="text-xs text-muted-foreground mt-1">Bonus, overtime or commission paid through payroll. Rent, interest, dividends and benefits in kind are not pay: they count towards the £100,000 test but carry no employee NI, so they are not modelled here.</p>
         </div>
 
         <div>
@@ -324,7 +325,7 @@ export default function SixtyPercentTaxTrapCalculator() {
               </table>
             </div>
             <p className="text-xs text-muted-foreground mt-2">
-              Marginal column: income tax / income tax plus 2% employee NI. Above £125,140 the allowance has gone and the marginal rate settles at 45% (47% with NI). The highlighted row is the step at or below your adjusted net income.
+              Marginal column: income tax / income tax plus 2% employee NI on the next £1 of salary at that income. At £125,140 the allowance has gone, so from that row up the next £1 is taxed at 45% (47% with NI). The highlighted row is the step at or below your adjusted net income.
             </p>
           </div>
 

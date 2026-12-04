@@ -97,7 +97,7 @@ export default function KS2SatsScaledScoreCalculator() {
   const [readingRaw, setReadingRaw] = useUrlParam('r', '32')
   const [mathsRaw, setMathsRaw] = useUrlParam('m', '70')
   const [gpsRaw, setGpsRaw] = useUrlParam('g', '45')
-  const [readingScaled, setReadingScaled] = useUrlParam('rs', '104')
+  const [readingScaled, setReadingScaled] = useUrlParam('rs', '105')
   const [mathsScaled, setMathsScaled] = useUrlParam('ms', '103')
   const [gpsScaled, setGpsScaled] = useUrlParam('gs', '105')
   const [writingParam, setWriting] = useUrlParam('w', 'exs')
@@ -120,18 +120,24 @@ export default function KS2SatsScaledScoreCalculator() {
 
   // The DfE headline measure: the expected standard in all of reading, writing and maths.
   // Reading and maths are the tests (100 or more); writing is the teacher assessment (EXS or GDS).
+  // A raw mark below the lowest scaled score (N) is a result, not a blank: the standard is not met.
+  const readingN = mode === 'raw' && reading.raw !== null && reading.scaled === null
+  const mathsN = mode === 'raw' && maths.raw !== null && maths.scaled === null
+  const testsEntered = (reading.scaled !== null || readingN) && (maths.scaled !== null || mathsN)
   const combined = useMemo(() => {
-    if (writing === 'none' || reading.scaled === null || maths.scaled === null) return null
+    if (writing === 'none' || !testsEntered) return null
+    const r = reading.scaled ?? 0
+    const m = maths.scaled ?? 0
     const writingExpected = writing === 'exs' || writing === 'gds'
-    const expected = reading.scaled >= EXPECTED_STANDARD && maths.scaled >= EXPECTED_STANDARD && writingExpected
-    const higher = reading.scaled >= HIGHER_STANDARD && maths.scaled >= HIGHER_STANDARD && writing === 'gds'
+    const expected = r >= EXPECTED_STANDARD && m >= EXPECTED_STANDARD && writingExpected
+    const higher = r >= HIGHER_STANDARD && m >= HIGHER_STANDARD && writing === 'gds'
     const missing = [
-      reading.scaled < EXPECTED_STANDARD ? 'reading' : null,
-      maths.scaled < EXPECTED_STANDARD ? 'maths' : null,
+      r < EXPECTED_STANDARD ? 'reading' : null,
+      m < EXPECTED_STANDARD ? 'maths' : null,
       writingExpected ? null : 'writing',
     ].filter(Boolean) as string[]
     return { expected, higher, missing }
-  }, [writing, reading.scaled, maths.scaled])
+  }, [writing, testsEntered, reading.scaled, maths.scaled])
 
   const shareParams: Record<string, string> = mode === 'raw'
     ? { mode, r: readingRaw, m: mathsRaw, g: gpsRaw, w: writing }
@@ -232,7 +238,11 @@ export default function KS2SatsScaledScoreCalculator() {
           </p>
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">Add the writing teacher assessment to see whether the pupil meets the combined reading, writing and maths standard that schools and the DfE report.</p>
+        <p className="text-sm text-muted-foreground">
+          {writing === 'none'
+            ? 'Add the writing teacher assessment to see whether the pupil meets the combined reading, writing and maths standard that schools and the DfE report.'
+            : 'Enter both the reading and the maths result to see whether the pupil meets the combined reading, writing and maths standard that schools and the DfE report.'}
+        </p>
       )}
 
       <ShareRow params={shareParams} />

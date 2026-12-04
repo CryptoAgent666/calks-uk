@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 import ShareRow, { useUrlParam } from '@/components/ShareRow'
 import {
@@ -7,6 +7,8 @@ import {
   QUALIFYING_YEARS_FULL,
   QUALIFYING_YEARS_MIN,
   BACKDATE_YEARS,
+  EARLIEST_BUYABLE_YEAR,
+  MAX_GAP_YEARS,
   EXTENDED_WINDOW_CLOSED,
   PER_YEAR_WEEKLY,
   PRIOR_YEAR_RATES,
@@ -37,30 +39,33 @@ export default function VoluntaryNiCalculator() {
   const [currentAge, setCurrentAge] = useUrlParam('age', '58')
   const [pensionAge, setPensionAge] = useUrlParam('spa', '67')
   const [horizonAge, setHorizonAge] = useUrlParam('to', '85')
-  const [contractedOut, setContractedOut] = useState(false)
+  const [copeParam, setCopeParam] = useUrlParam('cope', '0')
+  const [forecastInput, setForecastInput] = useUrlParam('forecast', '')
+  const contractedOut = copeParam === '1'
 
   const cls: NiClass = niClass === '2' ? 2 : 3
-  const gap = clamp(Math.round(num(gapYears, 0)), 0, 10)
+  const gap = clamp(Math.round(num(gapYears, 0)), 0, MAX_GAP_YEARS)
   const have = clamp(Math.round(num(currentYears, 0)), 0, 50)
   const work = clamp(Math.round(num(futureYears, 0)), 0, 50)
   const tax = clamp(num(taxRate, 20), 0, 45) / 100
   const age = clamp(Math.round(num(currentAge, 58)), 16, 100)
   const spa = clamp(Math.round(num(pensionAge, 67)), 60, 75)
   const horizon = clamp(Math.round(num(horizonAge, 85)), 60, 110)
+  const forecast = clamp(num(forecastInput.replace(/£/g, ''), 0), 0, 1000)
 
   const r = useMemo(
-    () => evaluateTopUp({ gapYears: gap, niClass: cls, currentYears: have, futureYears: work, taxRate: tax, currentAge: age, pensionAge: spa, horizonAge: horizon }),
-    [gap, cls, have, work, tax, age, spa, horizon],
+    () => evaluateTopUp({ gapYears: gap, niClass: cls, currentYears: have, futureYears: work, taxRate: tax, currentAge: age, pensionAge: spa, horizonAge: horizon, contractedOut, forecastWeekly: forecast }),
+    [gap, cls, have, work, tax, age, spa, horizon, contractedOut, forecast],
   )
 
   const perYearRows = useMemo(
     () =>
       Array.from({ length: gap }, (_, k) => {
         const n = k + 1
-        const res = evaluateTopUp({ gapYears: n, niClass: cls, currentYears: have, futureYears: work, taxRate: tax, currentAge: age, pensionAge: spa, horizonAge: horizon })
+        const res = evaluateTopUp({ gapYears: n, niClass: cls, currentYears: have, futureYears: work, taxRate: tax, currentAge: age, pensionAge: spa, horizonAge: horizon, contractedOut, forecastWeekly: forecast })
         return { n, cost: res.totalCost, weekly: res.extraWeekly, annual: res.extraAnnualGross, net: res.extraAnnualNet, payback: res.paybackYears }
       }),
-    [gap, cls, have, work, tax, age, spa, horizon],
+    [gap, cls, have, work, tax, age, spa, horizon, contractedOut, forecast],
   )
 
   const preApril2016 = age - 16 > new Date().getFullYear() - 2016
@@ -75,7 +80,11 @@ export default function VoluntaryNiCalculator() {
   } else if (r.onTrackWithoutPaying) {
     verdictTitle = 'Probably not worth it'
     verdictTone = 'border-amber-500/40 bg-amber-500/10'
-    reasons.push(`With ${have} qualifying years already and ${work} more expected before State Pension age you reach ${QUALIFYING_YEARS_FULL} years without paying anything. Bought years above the cap add nothing.`)
+    reasons.push(
+      r.mode === 'forecast'
+        ? `Your forecast of ${formatCurrency(forecast)} a week already reaches the full ${formatCurrency(FULL_NEW_STATE_PENSION_WEEKLY)}, so bought years add nothing.`
+        : `With ${have} qualifying years already and ${work} more expected before State Pension age you reach ${QUALIFYING_YEARS_FULL} years without paying anything. Bought years above the cap add nothing, unless you were contracted out before 2016: tick the box below or enter your forecast if so.`,
+    )
   } else if (r.belowMinimumEvenAfter) {
     verdictTitle = 'Not worth it on its own'
     verdictTone = 'border-amber-500/40 bg-amber-500/10'
@@ -85,15 +94,23 @@ export default function VoluntaryNiCalculator() {
     verdictTone = 'border-amber-500/40 bg-amber-500/10'
     reasons.push(`The after-tax extra pension would not repay the ${formatCurrency(r.totalCost)} until age ${r.breakEvenAge.toFixed(1)}, beyond the ${horizon} horizon you chose.`)
   } else {
+    if (r.mode === 'contractedOut') verdictTitle = 'Likely worth it if your forecast is below the full rate'
     reasons.push(`The ${formatCurrency(r.totalCost)} is repaid ${years(r.paybackYears)} after the pension starts at ${r.startAge}, and the extra ${formatCurrency(r.extraAnnualNet)} a year after tax then continues for life.`)
   }
+  if (gap > 0 && r.mode === 'contractedOut') {
+    reasons.push(`Contracted out before 2016, you will usually need more than ${QUALIFYING_YEARS_FULL} qualifying years for the full rate, so the ${QUALIFYING_YEARS_FULL}-year cap is not applied here. Each year you can buy adds ${formatCurrency(PER_YEAR_WEEKLY)} a week only while your pension is below ${formatCurrency(FULL_NEW_STATE_PENSION_WEEKLY)}: enter your forecast to cap the gain at what you are short of the full rate.`)
+  }
   if (gap > 0 && r.wastedYears > 0 && !r.onTrackWithoutPaying) {
-    reasons.push(`Only ${r.effectiveYears} of the ${gap} years would count: the rest would take you past the ${QUALIFYING_YEARS_FULL}-year cap. Buy ${r.effectiveYears} and keep ${formatCurrency(r.costPerYear * r.wastedYears)}.`)
+    reasons.push(
+      r.mode === 'forecast'
+        ? `Only ${r.effectiveYears} of the ${gap} years would count: the rest would take your forecast past the full ${formatCurrency(FULL_NEW_STATE_PENSION_WEEKLY)}. Buy ${r.effectiveYears} and keep ${formatCurrency(r.costPerYear * r.wastedYears)}.`
+        : `Only ${r.effectiveYears} of the ${gap} years would count: the rest would take you past the ${QUALIFYING_YEARS_FULL}-year cap. Buy ${r.effectiveYears} and keep ${formatCurrency(r.costPerYear * r.wastedYears)}.`,
+    )
   }
   if (gap > 0 && r.unlocksMinimum) {
     reasons.push(`These years lift the record from ${r.baseYears} to ${r.withYears} qualifying years, crossing the ${QUALIFYING_YEARS_MIN}-year floor, so the gain is the whole pension rather than 1/${QUALIFYING_YEARS_FULL} per year.`)
   }
-  if (gap > 0 && work > 0 && !r.onTrackWithoutPaying && have + work + gap > QUALIFYING_YEARS_FULL) {
+  if (gap > 0 && work > 0 && r.mode === 'years' && !r.onTrackWithoutPaying && have + work + gap > QUALIFYING_YEARS_FULL) {
     reasons.push('Future working years and bought years both count towards the same cap, so check whether more years of work could fill the gap at no cost before you pay.')
   }
 
@@ -102,8 +119,8 @@ export default function VoluntaryNiCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="vni-years" className="block text-sm font-medium mb-2">Gap years to buy</label>
-          <input id="vni-years" type="number" inputMode="numeric" min="0" max="10" value={gapYears} onChange={(e) => setGapYears(e.target.value)} className={inputCls} aria-label="Gap years to buy" />
-          <p className="text-xs text-muted-foreground mt-1">You can normally pay for the past {BACKDATE_YEARS} tax years (deadline 5 April each year)</p>
+          <input id="vni-years" type="number" inputMode="numeric" min="0" max={MAX_GAP_YEARS} value={gapYears} onChange={(e) => setGapYears(e.target.value)} className={inputCls} aria-label="Gap years to buy" />
+          <p className="text-xs text-muted-foreground mt-1">You can pay for the past {BACKDATE_YEARS} tax years ({EARLIEST_BUYABLE_YEAR} onwards, deadline 5 April each year) and the current one, so {MAX_GAP_YEARS} at most</p>
         </div>
         <div>
           <label htmlFor="vni-class" className="block text-sm font-medium mb-2">Contribution class</label>
@@ -151,10 +168,15 @@ export default function VoluntaryNiCalculator() {
           <input id="vni-to" type="number" inputMode="numeric" min="60" max="110" value={horizonAge} onChange={(e) => setHorizonAge(e.target.value)} className={inputCls} aria-label="Count the gain up to age" />
           <p className="text-xs text-muted-foreground mt-1">A life expectancy horizon; 85 is a reasonable planning figure</p>
         </div>
+        <div>
+          <label htmlFor="vni-forecast" className="block text-sm font-medium mb-2">State Pension forecast (£ a week, optional)</label>
+          <input id="vni-forecast" type="text" inputMode="decimal" placeholder="e.g. 215.00" value={forecastInput} onChange={(e) => setForecastInput(e.target.value)} className={inputCls} aria-label="State Pension forecast in pounds a week" />
+          <p className="text-xs text-muted-foreground mt-1">The weekly forecast from gov.uk/check-state-pension. When entered it replaces the estimate from years, and the gain stops at the full {formatCurrency(FULL_NEW_STATE_PENSION_WEEKLY)}.</p>
+        </div>
       </div>
 
       <label className="flex items-start gap-3 rounded-xl border border-border p-3 text-sm cursor-pointer">
-        <input type="checkbox" checked={contractedOut} onChange={(e) => setContractedOut(e.target.checked)} className="mt-0.5 h-4 w-4" aria-label="My forecast shows a contracted-out deduction (COPE)" />
+        <input type="checkbox" checked={contractedOut} onChange={(e) => setCopeParam(e.target.checked ? '1' : '0')} className="mt-0.5 h-4 w-4" aria-label="My forecast shows a contracted-out deduction (COPE)" />
         <span>My State Pension forecast shows a contracted-out pension equivalent (COPE), or my employer scheme was contracted out before 2016</span>
       </label>
 
@@ -175,8 +197,8 @@ export default function VoluntaryNiCalculator() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pension without paying</p><p className="text-lg font-bold">{formatCurrency(r.pensionWithoutWeekly)}/wk</p><p className="text-xs text-muted-foreground">{r.baseYears} qualifying years</p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pension after paying</p><p className="text-lg font-bold">{formatCurrency(r.pensionWithWeekly)}/wk</p><p className="text-xs text-muted-foreground">{Math.min(r.withYears, QUALIFYING_YEARS_FULL)} of {QUALIFYING_YEARS_FULL} years</p></div>
+          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pension without paying</p><p className="text-lg font-bold">{Number.isFinite(r.pensionWithoutWeekly) ? `${formatCurrency(r.pensionWithoutWeekly)}/wk` : 'n/a'}</p><p className="text-xs text-muted-foreground">{r.mode === 'forecast' ? 'your forecast' : r.mode === 'contractedOut' ? 'enter your forecast' : `${r.baseYears} qualifying years`}</p></div>
+          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pension after paying</p><p className="text-lg font-bold">{Number.isFinite(r.pensionWithWeekly) ? `${formatCurrency(r.pensionWithWeekly)}/wk` : `+${formatCurrency(r.extraWeekly)}/wk`}</p><p className="text-xs text-muted-foreground">{r.mode === 'years' ? `${Math.min(r.withYears, QUALIFYING_YEARS_FULL)} of ${QUALIFYING_YEARS_FULL} years` : r.mode === 'forecast' ? (r.pensionWithWeekly >= FULL_NEW_STATE_PENSION_WEEKLY - 0.005 ? 'the full rate' : 'below the full rate') : 'on top of your forecast'}</p></div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Gain to age {horizon} (after tax)</p><p className={`text-lg font-bold ${r.lifetimeGain < 0 ? 'text-destructive' : ''}`}>{formatCurrency(r.lifetimeGain)}</p><p className="text-xs text-muted-foreground">{r.yearsInPayment} years in payment</p></div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Return on outlay</p><p className="text-lg font-bold">{r.totalCost > 0 ? `${r.returnMultiple.toFixed(1)}x` : 'n/a'}</p><p className="text-xs text-muted-foreground">after-tax pension received / cost</p></div>
         </div>
@@ -225,29 +247,29 @@ export default function VoluntaryNiCalculator() {
             <li>
               Get a State Pension forecast at gov.uk/check-state-pension first. GOV.UK says voluntary contributions "do not always increase your State Pension", and if you are under State Pension age it tells you to check the forecast or contact the Future Pension Centre before paying. Over State Pension age, ask the Pension Service.
             </li>
-            {(contractedOut || preApril2016) && (
+            {(contractedOut || preApril2016) && r.mode !== 'forecast' && (
               <li className={contractedOut ? 'text-foreground font-medium' : ''}>
                 {contractedOut
-                  ? 'You were contracted out, so your starting amount in April 2016 carried a COPE deduction. Years before 2016 bought back may add less than 1/35 of the full rate or nothing at all. Only the forecast can tell you which years would help.'
-                  : 'Your record includes years before April 2016. If you were ever in a contracted-out workplace scheme, buying pre-2016 years may add less than shown, so compare the forecast figures with and without the payment before deciding.'}
+                  ? `You were contracted out, so your starting amount in April 2016 carried a COPE deduction and you will usually need more than ${QUALIFYING_YEARS_FULL} qualifying years for the full rate. Every year you can still buy is after April 2016 and adds ${formatCurrency(PER_YEAR_WEEKLY)} a week until your pension reaches ${formatCurrency(FULL_NEW_STATE_PENSION_WEEKLY)}, so enter your forecast to see how much of that you can use.`
+                  : `Your record started before April 2016, so your pension was set from a starting amount rather than years / ${QUALIFYING_YEARS_FULL}. Every year you can still buy is after April 2016 and adds ${formatCurrency(PER_YEAR_WEEKLY)} a week until your pension reaches ${formatCurrency(FULL_NEW_STATE_PENSION_WEEKLY)}; if your forecast is already at the full rate it adds nothing. Enter your forecast above for an exact figure.`}
               </li>
             )}
             <li>
               Gaps for 2024/25 and 2025/26 are charged at the rates that applied then (Class 3 {formatCurrency(PRIOR_YEAR_RATES[0].class3)} and {formatCurrency(PRIOR_YEAR_RATES[1].class3)} a week; Class 2 {formatCurrency(PRIOR_YEAR_RATES[1].class2)} a week for 2025/26), so those years cost a little less than the {TAX_YEAR} figure used here. Older gaps are charged at {formatCurrency(weeklyRate(cls))} a week.
             </li>
             <li>
-              The extended window for filling gaps back to April 2006 closed on {EXTENDED_WINDOW_CLOSED}. Only the past {BACKDATE_YEARS} tax years are now open.
+              The extended window for filling gaps back to April 2006 closed on {EXTENDED_WINDOW_CLOSED}. Only the past {BACKDATE_YEARS} tax years are now open, so in {TAX_YEAR} the earliest year you can buy is {EARLIEST_BUYABLE_YEAR}.
             </li>
             {r.pastPensionAge && (
               <li>You are at or past State Pension age, so any increase starts as soon as the payment is processed. The figures above assume it starts now.</li>
             )}
           </ul>
           <p>
-            Full new State Pension {TAX_YEAR}: <span className="font-medium text-foreground">{formatCurrency(FULL_NEW_STATE_PENSION_WEEKLY)} a week</span> after {QUALIFYING_YEARS_FULL} qualifying years; each year below the cap is worth {formatCurrency(PER_YEAR_WEEKLY)} a week. A Class 3 year costs {formatCurrency(annualCost(3))}, a Class 2 year {formatCurrency(annualCost(2))}. Related tools: <a href="/calculator/state-pension-calculator/" className="text-primary underline">State Pension calculator</a>, <a href="/calculator/national-insurance-calculator/" className="text-primary underline">National Insurance calculator</a>, <a href="/calculator/pension-calculator/" className="text-primary underline">workplace pension calculator</a>.
+            Full new State Pension {TAX_YEAR}: <span className="font-medium text-foreground">{formatCurrency(FULL_NEW_STATE_PENSION_WEEKLY)} a week</span> after {QUALIFYING_YEARS_FULL} qualifying years (usually more if you were contracted out before 2016); each year bought while you are below the full rate is worth {formatCurrency(PER_YEAR_WEEKLY)} a week. A Class 3 year costs {formatCurrency(annualCost(3))}, a Class 2 year {formatCurrency(annualCost(2))}. Related tools: <a href="/calculator/state-pension-calculator/" className="text-primary underline">State Pension calculator</a>, <a href="/calculator/national-insurance-calculator/" className="text-primary underline">National Insurance calculator</a>, <a href="/calculator/pension-calculator/" className="text-primary underline">workplace pension calculator</a>.
           </p>
         </div>
 
-        <ShareRow params={{ years: gapYears, class: niClass, have: currentYears, work: futureYears, tax: taxRate, age: currentAge, spa: pensionAge, to: horizonAge }} />
+        <ShareRow params={{ years: gapYears, class: niClass, have: currentYears, work: futureYears, tax: taxRate, age: currentAge, spa: pensionAge, to: horizonAge, ...(contractedOut ? { cope: '1' } : {}), ...(forecastInput ? { forecast: forecastInput } : {}) }} />
       </div>
     </div>
   )
