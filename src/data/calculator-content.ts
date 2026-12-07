@@ -2635,7 +2635,7 @@ export const CALCULATOR_CONTENT: Record<string, CalculatorContent> = {
   },
   'number-to-words-calculator': {
     howItWorks: [
-      'This calculator converts numerical digits into their written English form, following UK conventions. It uses and before the tens, giving one hundred and twenty-three, and supports values up to 999 trillion, negatives and decimals, with digits after the point read one at a time. American English drops that and, writing one hundred twenty-five where British English writes one hundred and twenty-five. The tool is most commonly used when writing cheques or legal documents where the amount must be spelled out in full.',
+      'This calculator converts numerical digits into their written English form, following UK conventions. It uses and before the tens, giving one hundred and twenty-three, and supports values up to 999 trillion, negatives and decimals, with digits after the point read one at a time. American English drops that and, writing one hundred twenty-five where British English writes one hundred and twenty-five. The tool is most commonly used when writing cheques or legal documents where the amount must be spelled out in full. Switch to Words to number to go the other way: type or paste two hundred and seven thousand and seventy-two, even inside a sentence from a maths question, and it gives 207,072, with pounds and pence read as money and shorthand such as 1.5 million or 250k understood.',
       'UK English uses billion to mean one thousand million (1,000,000,000), the same as US English. The older British long scale, where a billion meant a million million, was abandoned in 1974 and is no longer in standard use. On the modern short scale a billion is 10^9, a trillion is 10^12 and a quadrillion is 10^15. The calculator follows modern UK usage throughout, so a converted figure reads the way a British reader expects it to.',
       'Legal documents write the figure twice, in numerals and in words, because the duplication makes alteration much harder. Two thousand, five hundred pounds (£2,500.00) is the standard form. On a cheque, write the amount in full followed by the word only, so £127.50 becomes one hundred and twenty-seven pounds and fifty pence only. Draw a line through any unused space to stop something being added later. The words and the numerals must match, and if they ever differ the Bills of Exchange Act 1882 makes the amount in words the sum payable.',
       'Cheques stay valid for 6 months from the date of issue, which is UK banking practice rather than law. A target to close the cheque clearing system by 2018 was cancelled in 2011, so cheques continue for as long as customers need them, which is why the written format still matters. Take £2,547.83 as an example. The pounds read two thousand, five hundred and forty-seven, the pence read eighty-three, and joining the two gives the full cheque line.',
@@ -2653,7 +2653,7 @@ export const CALCULATOR_CONTENT: Record<string, CalculatorContent> = {
     },
     sourceUrl: 'https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#numbers',
     sourceName: 'GOV.UK, Style guide: Numbers',
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
   'random-number-generator': {
     howItWorks: [

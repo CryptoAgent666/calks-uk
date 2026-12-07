@@ -1,13 +1,19 @@
 import type { CalculatorMeta } from './types'
-import { ODDS as PB_ODDS, ELIGIBLE_BONDS as PB_ELIGIBLE, JACKPOTS as PB_JACKPOTS } from './premium-bonds'
+import { ODDS as PB_ODDS, ELIGIBLE_BONDS as PB_ELIGIBLE, JACKPOTS as PB_JACKPOTS, PRIZE_RATE as PB_RATE, AS_OF as PB_AS_OF, premiumBondOdds } from './premium-bonds'
 import { RENT_BENCHMARKS, RENTS_YEAR, toPerAcre } from './farm-rents'
 
-// Premium Bonds meta description: the same odds the page uses (1 in ODDS per £1 bond each month), so a
-// change of odds in premium-bonds.ts moves the search snippet too. Cheap maths only: HeaderSearch ships this file.
+// Premium Bonds title and meta description: the same odds and median the page shows, so a change of
+// odds or prizes in premium-bonds.ts moves the search snippet too. The title carries the headline answer
+// for "odds of winning premium bonds with 50,000"; the description adds what a search result cannot,
+// the typical (median) year against the prize rate. HeaderSearch ships this file, and premiumBondOdds
+// runs once at load (a few thousand operations for the median).
 const pbChanceMonth = (holding: number) => 1 - Math.pow(1 - 1 / PB_ODDS, holding)
 const pbJackpotYearOneIn = (holding: number) => 1 / (1 - Math.pow(1 - PB_JACKPOTS / PB_ELIGIBLE, holding * 12))
 const pbPct = (x: number) => `${Math.round(x * 100)}%`
-const PB_META_DESCRIPTION = `With £50,000 in Premium Bonds: ${pbPct(pbChanceMonth(50_000))} chance of a prize each month, about ${(50_000 / PB_ODDS).toFixed(1)} prizes a month, 1 in ${Math.round(pbJackpotYearOneIn(50_000) / 1000).toLocaleString('en-GB')},000 odds of £1 million a year. With £10,000: ${pbPct(pbChanceMonth(10_000))} a month.`
+const pb50k = premiumBondOdds(50_000)
+// A count of prizes, not a percentage, so the title cannot be read as a 91% return.
+const PB_META_TITLE = `Odds of Winning Premium Bonds With £50,000: ${Math.round(pb50k.expectedPrizesPerYear)} Prizes a Year`
+const PB_META_DESCRIPTION = `With £50,000 you win a prize in ${pbPct(pbChanceMonth(50_000))} of months and typically £${pb50k.medianAnnual.toLocaleString('en-GB')} a year (${(pb50k.medianRate * 100).toFixed(1)}%, against the ${(PB_RATE * 100).toFixed(2)}% prize rate). £1 million odds: 1 in ${Math.round(pbJackpotYearOneIn(50_000) / 1000).toLocaleString('en-GB')},000 a year. Odds for any amount, ${PB_AS_OF}.`
 
 // Land rent per acre meta description: England-wide Defra averages from farm-rents.ts, per acre and per hectare,
 // so the snippet moves with the data when the next Farm Rents release is rolled in.
@@ -136,11 +142,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'self-assessment-tax-calculator',
     title: 'Self-Assessment Tax Calculator',
-    description: 'Self Assessment bill for 2025/26 (due 31 January 2027) or 2026/27: income tax with Scottish bands, Class 4 NI at 6%/2%, PAYE already paid and payments on account.',
+    description: 'Your 2025/26 tax return bill, due 31 January 2027 (or 2026/27): income tax with Scottish bands, Class 4 NI at 6%/2%, PAYE already paid and payments on account.',
     category: 'tax',
     icon: 'Receipt',
-    keywords: ['self assessment', 'self employed tax', 'tax return', 'freelancer tax', 'self assessment calculator', 'tax bill 31 january'],
-    metaTitle: 'Self Assessment Tax Calculator 2025/26 (Due 31 Jan 2027)',
+    keywords: ['self assessment', 'self employed tax', 'tax return', 'freelancer tax', 'self assessment calculator', 'tax bill 31 january', 'self assessment tax return calculator', 'how much tax do i owe'],
+    metaTitle: 'Self Assessment Tax Return Calculator 2025/26 (Due 31 Jan)',
     priority: 1,
     financialYear: '2025-26',
     related: ['self-assessment-penalty-calculator', 'payments-on-account-calculator', 'sole-trader-tax-calculator', 'making-tax-digital-calculator'],
@@ -151,8 +157,8 @@ export const CALCULATORS: CalculatorMeta[] = [
     description: 'HMRC penalties and interest on a late tax return or payment: £100, then £10 a day after 3 months, 5% or £300 at 6 and 12 months, 5% late payment and daily interest.',
     category: 'tax',
     icon: 'Receipt',
-    keywords: ['self assessment penalty', 'late tax return penalty', 'HMRC late filing penalty', 'Self Assessment late payment penalty', 'HMRC late payment interest', 'missed tax return deadline', '31 January deadline'],
-    metaTitle: 'Self Assessment Late Penalty Calculator: £100, £10 a Day',
+    keywords: ['self assessment penalty', 'late tax return penalty', 'HMRC late filing penalty', 'late filing penalty calculator', 'Self Assessment late payment penalty', 'HMRC late payment interest', 'missed tax return deadline', '31 January deadline'],
+    metaTitle: 'Self Assessment Late Filing Penalty Calculator (£100, £10/Day)',
     priority: 1,
     financialYear: '2025-26',
     isNew: true,
@@ -165,7 +171,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'tax',
     icon: 'Receipt',
     keywords: ['payments on account', 'payment on account', 'self assessment 31 july', 'balancing payment', 'SA303', 'reduce payments on account', 'first year self employed tax'],
-    metaTitle: 'Payments on Account Calculator 2027: Jan & July Bills',
+    metaTitle: 'Payments on Account Calculator: 31 Jan & 31 July 2027',
     priority: 1,
     financialYear: '2025-26',
     isNew: true,
@@ -1145,11 +1151,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'number-to-words-calculator',
     title: 'Number to Words Converter',
-    description: 'Convert any number to words in English. Includes cheque format for GBP amounts.',
+    description: 'Any number in words, British style (50,705 is fifty thousand, seven hundred and five), plus the pounds and pence line for a cheque. Or type the words to get the number.',
     category: 'tools',
     icon: 'Wrench',
-    keywords: ['number to words', 'number in words', 'cheque format', 'spell number'],
-    metaTitle: 'Number to Words Converter UK',
+    keywords: ['number to words', 'number in words', 'cheque format', 'spell number', 'amount in words', 'cheque amount in words', 'words to numbers', 'number in figures'],
+    metaTitle: 'Number to Words Converter: Cheque Amounts & Words to Numbers',
     priority: 2,
   },
   {
@@ -1487,7 +1493,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'investment',
     icon: 'TrendingUp',
     keywords: ['premium bonds', 'NS&I', 'prize draw', 'tax free savings'],
-    metaTitle: 'Odds of Winning Premium Bonds With £50,000 or £10,000',
+    metaTitle: PB_META_TITLE,
     priority: 2,
   },
   // BENEFITS (additional)

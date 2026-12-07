@@ -43,6 +43,18 @@ GA4 сам отбрасывает известных ботов из списк�
   Country ≠ Singapore и ≠ China, или Session default channel group = Organic Search. В Explore
   сохраните сегмент «без ботов»: исключить сессии, где Country in (Singapore, China) и Session default
   channel group = Direct. Данные не удаляются, просто не мешают.
+- **Свои события ботам не отправляются (с 7 декабря 2026).** С конца ноября клиент из Китая (Windows 10
+  Chrome, экран 1440x900 или 1280x900, английский, каждый визит — новый пользователь, ~3 с на странице,
+  почти всегда visa-points) давал больше `calculator_use`, чем все посетители из UK: 140 против 104 за
+  30 ноя – 6 дек. `looksAutomated()` в `src/scripts/analytics.ts` глушит `calculator_use`,
+  `next_calc_click` и `share_click`, если `navigator.webdriver`, HeadlessChrome в UA, часовой пояс
+  материкового Китая без китайского языка в браузере или Windows с экраном 1440x900 / 1280x900 вне
+  европейского часового пояса (у настоящих UK-посетителей с таким экраном часовой пояс Europe/London).
+  Просмотры и сессии этих клиентов в GA4 по-прежнему приходят. Проверка: через пару дней после деплоя
+  `calculator_use` из China в GA4 должен упасть почти до нуля; если нет — бот подделывает часовой пояс,
+  и нужен другой признак.
+- **Недельный отчёт DATA_HUB** (`collectors/server/calks_uk_weekly_report.py`) считает сессии и события
+  GA4 без China и Singapore.
 - **Чтобы боты не доходили до GA4 вовсе** — правило в Cloudflare, ниже.
 
 ## Сингапурский скрейпер: стоит ли резать на Cloudflare
