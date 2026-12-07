@@ -14,6 +14,9 @@
  *
  * Privacy: never put user input (numbers, text) into an event. page_location and
  * page_referrer are stripped of the calculator's query string in Layout.astro.
+ *
+ * Automated visitors (looksAutomated) send no custom events, so they cannot inflate the key
+ * events. Their page views still reach GA4 through the gtag config.
  */
 
 type EventParams = Record<string, string | number>
@@ -23,10 +26,43 @@ interface GtagWindow {
   __IS_CAPACITOR__?: boolean
 }
 
+// Mainland China time zones as browsers report them (IANA names and aliases).
+const CHINA_TIME_ZONE = /^(?:Asia\/(?:Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar)|PRC)$/
+
+let automated: boolean | undefined
+
+/**
+ * True for browsers driven by a script. From late November 2026 a client in China sent more
+ * calculator_use events than every UK visitor together: Windows 10 Chrome with a 1440x900 or
+ * 1280x900 screen, English, a new user on each visit, about three seconds on the page, nearly
+ * always the visa points calculator. GA4 shows 1440x900 on Windows for only a handful of real
+ * visitors, all on UK time, so that screen counts only outside a European time zone.
+ */
+export function looksAutomated(): boolean {
+  if (automated !== undefined) return automated
+  automated = false
+  try {
+    const nav = navigator
+    const ua = nav.userAgent || ''
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+    const chinese = (nav.languages?.length ? nav.languages : [nav.language]).some((l) => /^zh\b/i.test(l || ''))
+    const { width, height } = window.screen
+    automated =
+      nav.webdriver === true ||
+      /HeadlessChrome|PhantomJS/i.test(ua) ||
+      (CHINA_TIME_ZONE.test(zone) && !chinese) ||
+      (/Windows/.test(ua) && height === 900 && (width === 1440 || width === 1280) && !zone.startsWith('Europe/'))
+  } catch {
+    /* keep false: a real visitor's events matter more than a stray bot's */
+  }
+  return automated
+}
+
 export function track(event: string, params: EventParams = {}): void {
   try {
     const w = window as unknown as GtagWindow
     if (typeof w.gtag !== 'function') return
+    if (looksAutomated()) return
     if (w.__IS_CAPACITOR__ && !document.querySelector('script[src*="googletagmanager.com/gtag"]')) return
     w.gtag('event', event, params)
   } catch {

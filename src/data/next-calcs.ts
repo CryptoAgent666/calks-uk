@@ -141,6 +141,63 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
     { slug: 'maternity-pay-calculator', why: 'Statutory Maternity Pay week by week' },
     { slug: 'take-home-pay-calculator', why: 'Net pay for the month with paternity pay in it' },
   ],
+  // Self Assessment season (returns and the balancing payment due 31 January): tax pages whose
+  // visitors file a return lead to the Self Assessment trio, which also link to each other.
+  'self-assessment-tax-calculator': [
+    { slug: 'payments-on-account-calculator', why: 'Whether you also owe payments towards next year' },
+    { slug: 'self-assessment-penalty-calculator', why: 'What a late return or late payment costs' },
+    { slug: 'sole-trader-tax-calculator', why: 'Profit, income tax and Class 4 NI for the self-employed' },
+  ],
+  'payments-on-account-calculator': [
+    { slug: 'self-assessment-tax-calculator', why: 'The whole bill on your tax return' },
+    { slug: 'self-assessment-penalty-calculator', why: 'Penalties and interest if a payment is late' },
+    { slug: 'sole-trader-tax-calculator', why: 'Tax on this year’s profit, before the return' },
+  ],
+  'self-assessment-penalty-calculator': [
+    { slug: 'self-assessment-tax-calculator', why: 'The tax due on the return itself' },
+    { slug: 'payments-on-account-calculator', why: 'Payments on account that fall due at the same time' },
+    { slug: 'tax-code-checker', why: 'Check the tax code on your payslip' },
+  ],
+  'tax-refund-calculator': [
+    { slug: 'self-assessment-tax-calculator', why: 'Claim it back through a Self Assessment return' },
+    { slug: 'second-job-tax-calculator', why: 'Tax taken from a second job' },
+    { slug: 'annual-tax-summary-calculator', why: 'Where the tax you paid went' },
+  ],
+  'landlord-tax-calculator': [
+    { slug: 'self-assessment-tax-calculator', why: 'Rental profit goes on a Self Assessment return' },
+    { slug: 'payments-on-account-calculator', why: 'When you have to pay part of next year’s tax in advance' },
+    { slug: 'buy-to-let-mortgage-calculator', why: 'Mortgage costs and rental cover' },
+  ],
+  'side-hustle-tax-calculator': [
+    { slug: 'self-assessment-tax-calculator', why: 'The bill once side income goes on a tax return' },
+    { slug: 'self-assessment-penalty-calculator', why: 'What missing the return deadline costs' },
+    { slug: 'income-tax-calculator', why: 'Income tax on your main job' },
+  ],
+  'dividend-tax-calculator': [
+    { slug: 'self-assessment-tax-calculator', why: 'Larger dividends are reported on a tax return' },
+    { slug: 'dividend-vs-salary-calculator', why: 'The best mix of salary and dividends from your company' },
+    { slug: 'income-tax-calculator', why: 'Income tax on your salary' },
+  ],
+  'high-income-child-benefit-calculator': [
+    { slug: 'self-assessment-tax-calculator', why: 'Pay the charge through a Self Assessment return' },
+    { slug: 'child-benefit-calculator', why: 'Child Benefit for each child' },
+    { slug: 'salary-sacrifice-calculator', why: 'Pension sacrifice can bring income below the charge' },
+  ],
+  'cis-calculator': [
+    { slug: 'self-assessment-tax-calculator', why: 'Claim back CIS deductions on your tax return' },
+    { slug: 'sole-trader-tax-calculator', why: 'Income tax and Class 4 NI on your profit' },
+    { slug: 'payments-on-account-calculator', why: 'Whether you owe payments on account' },
+  ],
+  'making-tax-digital-calculator': [
+    { slug: 'self-assessment-tax-calculator', why: 'The tax bill your quarterly updates lead to' },
+    { slug: 'mtd-readiness-calculator', why: 'Check whether you are ready for MTD' },
+    { slug: 'self-assessment-penalty-calculator', why: 'What late filing and late payment cost' },
+  ],
+  'capital-gains-tax-calculator': [
+    { slug: 'cgt-on-shares-calculator', why: 'Gains on shares with pooling and the same-day rules' },
+    { slug: 'property-cgt-calculator', why: 'Gains on a second home or let property' },
+    { slug: 'self-assessment-tax-calculator', why: 'Report gains on a Self Assessment return' },
+  ],
   'first-homes-scheme-calculator': [
     { slug: 'stamp-duty-first-time-buyer-calculator', why: 'First-time buyer Stamp Duty relief' },
     { slug: 'mortgage-affordability-calculator', why: 'How much you could borrow' },
