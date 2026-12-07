@@ -66,10 +66,11 @@ function calculate(rentalIncome: number, mortgageInterest: number, expenses: num
 }
 
 export default function LandlordTaxCalculator() {
-  const [rental, setRental] = useState('')
-  const [mortgage, setMortgage] = useState('6000')
-  const [expenses, setExpenses] = useState('2000')
-  const [other, setOther] = useState('35000')
+  // Defaults are the worked example on the page (£4,160 tax, £2,640 left), so the result shows at once.
+  const [rental, setRental] = useState('18,000')
+  const [mortgage, setMortgage] = useState('7,200')
+  const [expenses, setExpenses] = useState('4,000')
+  const [other, setOther] = useState('60,000')
   const [region, setRegion] = useState<Region>('ruk')
 
   const ri = parseFloat(rental.replace(/,/g,'')) || 0
