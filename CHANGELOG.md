@@ -1,5 +1,9 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-15 — Pump prices w/c 7 December, DVSA November waits
+
+Monitor alert of 15 December (13 sources), checked by hand. Pump prices moved to the DESNZ week of 7 December (153.62p petrol / 187.44p diesel, from 161.96p / 193.29p): defaults 154p / 187p in six calculators, worked examples, EV comparisons and the tax share recomputed (duty and VAT now 78.55p, just over half of a litre of petrol). Driving test waits use the DVSA November 2026 row of DRT121G (median 10.0 weeks, availability 19.0 weeks); the 51.6% April to September pass rate stays until the quarterly table updates. No change to the figures the site uses: NHS sleep hours, childcare entitlements, whiplash tariff scope, GPDO Class F, lottery age, unfair dismissal qualifying period and tribunal time limit, flat-rate expenses, continuous residence, incorporation relief claims and the SELT list. Ledger 2,141 entries; 18 new guards (1,648).
+
 ## 2026-12-03 (round 26) — Payroll above £100k, workplace pension relief, leasehold law
 
 Twenty-sixth `/calkcheck` pass (report: `AUDIT-2026-12-03-b.md`): the pages from round 8 (28 September, `AUDIT-2026-09-28-c.md`), with the workplace pension calculator (rewritten outside round 8's sample) in place of car finance (rechecked in round 25). 76 defects on 20/20 pages, 1 HIGH, 14 MED, 61 LOW. Every default output was right; the defects were in legal status, prose and non-default cases.

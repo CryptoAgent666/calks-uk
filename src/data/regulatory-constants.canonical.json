@@ -3300,7 +3300,9 @@
       "source_url": "https://www.gov.uk/get-childcare",
       "status": "current",
       "change_frequency": "",
-      "note": "childcare-entitlement/childcare-cost: each parent must earn under £100,000 for Tax-Free Childcare and 15/30 free hours"
+      "note": "childcare-entitlement/childcare-cost: each parent must earn under £100,000 for Tax-Free Childcare and 15/30 free hours",
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (gov.uk free-childcare-if-working: £100,000 cap, 9 months to 4 years)"
     },
     {
       "key": "cis_contractor_registration_threshold",
@@ -7845,8 +7847,8 @@
       "official_value": 6,
       "confidence": "high",
       "freshness_note": "Standard ET time limit remains 3 months (minus 1 day) from dismissal; ACAS early conciliation can extend; unchanged.",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (gov.uk dismissal: 6 months; 3 months if dismissed before 1 Oct 2026)"
     },
     {
       "key": "employment_tribunal_compensatory_award_cap",
@@ -7928,8 +7930,8 @@
       "official_value": "6 months (EDT on or after 1 Jan 2027); 2 years before",
       "confidence": "high",
       "freshness_note": "2 years' continuous service still in force as of June 2026; Employment Rights Act 2025 cuts it to 6 months but only from 1 Jan 2027 (not yet live).",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 28 2026-12-04, checked at source",
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (gov.uk dismissal still shows 2 years (6 months applies from 1 Jan 2027))",
       "changes_next_fy": "6 months from 1 January 2027 (ERA 2025 s.25/Sch 3, SI 2026/559); page prose dated"
     },
     {
@@ -8558,8 +8560,8 @@
       "official_value": "15",
       "confidence": "high",
       "freshness_note": "All 3-4 year olds get a universal 15 funded hours/week (38 weeks) regardless of working status; matches stored value.",
-      "verified_date": "2026-10-19",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (gov.uk get-childcare: 15 hours for 3 to 4 year olds)"
     },
     {
       "key": "free_childcare_hours_working",
@@ -8580,8 +8582,8 @@
       "official_value": "30",
       "confidence": "high",
       "freshness_note": "Working families get 30 funded hours/week (term-time); matches stored value.",
-      "verified_date": "2026-10-19",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (gov.uk free-childcare-if-working: 30 hours, 38 weeks)"
     },
     {
       "key": "free_childcare_max_earnings_per_parent",
@@ -27870,8 +27872,8 @@
       "official_value": "6 months (EDT on or after 1 Jan 2027); 2 years before",
       "confidence": "high",
       "freshness_note": "2 years' continuous service for ordinary unfair dismissal still in force June 2026; Employment Rights Act 2025 reduction to 6 months takes effect 1 Jan 2027 (not yet live).",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 28 2026-12-04, checked at source",
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (gov.uk dismissal still shows 2 years (6 months applies from 1 Jan 2027))",
       "changes_next_fy": "6 months from 1 January 2027 (ERA 2025 s.25/Sch 3, SI 2026/559); page prose dated"
     },
     {
@@ -33013,7 +33015,7 @@
     },
     {
       "key": "pump_price_petrol_ppl",
-      "value": 161.96,
+      "value": 153.62,
       "unit": "pence/litre",
       "law": "DESNZ weekly road fuel prices (market)",
       "theme": "transport",
@@ -33034,18 +33036,18 @@
       "source_url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
       "status": "current",
       "change_frequency": "",
-      "note": "DESNZ week commencing 23 November 2026; defaults round to 162p.",
-      "official_value": 161.96,
-      "verified_date": "2026-12-01",
-      "verify_method": "monitor alert 2026-12-01",
+      "note": "DESNZ week commencing 7 December 2026; defaults round to 154p.",
+      "official_value": 153.62,
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Market figure: refresh defaults and dated prose each calkcheck cycle (DESNZ CSV weekly)",
-      "verify_note": "DESNZ CSV 24 Nov 2026: 172.78p w/c 2 Nov, 170.71p w/c 9 Nov, 167.07p w/c 16 Nov, 161.96p w/c 23 Nov (end of August 161.61p). Rolled site-wide with derived sums."
+      "verify_note": "DESNZ CSV 8 Dec 2026: 161.96p w/c 23 Nov, 157.47p w/c 30 Nov, 153.62p w/c 7 Dec (end of August 161.61p). Rolled site-wide with derived sums; tax share now just over half (78.55p, 51%)."
     },
     {
       "key": "pump_price_diesel_ppl",
-      "value": 193.29,
+      "value": 187.44,
       "unit": "pence/litre",
       "law": "DESNZ weekly road fuel prices (market)",
       "theme": "transport",
@@ -33062,14 +33064,14 @@
       "source_url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
       "status": "current",
       "change_frequency": "",
-      "note": "DESNZ week commencing 23 November 2026; defaults round to 193p.",
-      "official_value": 193.29,
-      "verified_date": "2026-12-01",
-      "verify_method": "monitor alert 2026-12-01",
+      "note": "DESNZ week commencing 7 December 2026; defaults round to 187p.",
+      "official_value": 187.44,
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Market figure: refresh each calkcheck cycle",
-      "verify_note": "DESNZ CSV 30 Oct 2026: 199.33p w/c 19 Oct, 199.22p w/c 26 Oct. Within 1p of the dated 200.04p (w/c 12 Oct) and the 200p default, so no site change."
+      "verify_note": "DESNZ CSV 8 Dec 2026: 193.29p w/c 23 Nov, 190.02p w/c 30 Nov, 187.44p w/c 7 Dec (end of August 183.49p). Rolled site-wide."
     },
     {
       "key": "heating_oil_kerosene_ppkwh",
@@ -36629,7 +36631,7 @@
     {
       "key": "paye_flat_rate_expenses_max",
       "status": "current",
-      "verified_date": "2026-12-04",
+      "verified_date": "2026-12-15",
       "confidence": "high",
       "value": 1022,
       "unit": "GBP/year",
@@ -36648,7 +36650,7 @@
       "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim32712",
       "note": "EIM32712 amounts run from £60 (unlisted jobs) to £1,022 (airline pilots); cabin crew £720; most listed trades £60-£140. Site said £60-£185 until round 28 (tax-refund page).",
       "verify_note": "EIM32712 30 Oct 2026 (updated 21 Oct 2026): ambulance staff on active service still £185, the highest listed. Unchanged.",
-      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (EIM32712 table unchanged (pilots via EIM50050))"
     },
     {
       "key": "self_assessment_simplified_expenses_wfh_monthly",
@@ -38342,8 +38344,8 @@
       "change_frequency": "",
       "note": "Cyclists, motorcyclists and pedestrians stay on the Judicial College Guidelines.",
       "official_value": "soft-tissue neck, back or shoulder; users of a motor vehicle other than a motorcycle; England and Wales",
-      "verified_date": "2026-12-01",
-      "verify_method": "monitor alert 2026-12-01",
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (legislation.gov.uk CRA 2018 s.1 unchanged (no unapplied effects))",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -38694,8 +38696,8 @@
       "change_frequency": "",
       "note": "Children 9 to 13; toddlers and babies 12 to 17.",
       "official_value": "7 to 9",
-      "verified_date": "2026-11-01",
-      "verify_method": "calkcheck 2026-11-01 r16",
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (NHS insomnia page: adults 7 to 9 hours (reviewed 19 Mar 2024))",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -38903,8 +38905,8 @@
       "change_frequency": "",
       "note": "",
       "official_value": "5 m² permeable rule between principal elevation and highway; no 50% limit",
-      "verified_date": "2026-12-01",
-      "verify_method": "monitor alert 2026-12-01",
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (GPDO Class F: 5 square metres porous/run-off condition unchanged)",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -39019,8 +39021,8 @@
       "change_frequency": "",
       "note": "From 1 October 2021.",
       "official_value": "18",
-      "verified_date": "2026-12-01",
-      "verify_method": "monitor alert 2026-12-01",
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (SI 2020/1475 unchanged)",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -39911,8 +39913,8 @@
       "change_frequency": "",
       "note": "",
       "official_value": "count back from up to 28 days after application, CR routes only",
-      "verified_date": "2026-12-01",
-      "verify_method": "monitor alert 2026-12-01",
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (Appendix Continuous Residence: up to 28 days after application, unchanged)",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -41025,8 +41027,8 @@
       "official_value": "transfers on or after 6 April 2026",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (CG65735: claim required for transfers on or after 6 April 2026)"
     },
     {
       "key": "pension_taa_reduction_rounding",
@@ -46838,7 +46840,7 @@
     },
     {
       "key": "dvsa_car_test_stats_2026",
-      "value": "pass rate 50.0% (2025-26), 51.6% (Apr-Sep 2026); availability 19.2 weeks and median wait 10.3 weeks (Oct 2026); target 7 weeks by autumn 2027",
+      "value": "pass rate 50.0% (2025-26), 51.6% (Apr-Sep 2026); availability 19.0 weeks and median wait 10.0 weeks (Nov 2026); target 7 weeks by autumn 2027",
       "unit": "stats",
       "law": "DVSA car driving test data (DRT121A, DRT121G)",
       "theme": "auto",
@@ -46852,12 +46854,12 @@
       "source_url": "https://www.gov.uk/government/statistical-data-sets/driving-test-and-theory-test-data-cars",
       "status": "current",
       "change_frequency": "monthly",
-      "note": "Updated 3 Dec 2026 (to Sep 2026) and 11 Nov 2026 (waits to Oct 2026).",
-      "official_value": "pass rate 50.0% (2025-26), 51.6% (Apr-Sep 2026); availability 19.2 weeks and median wait 10.3 weeks (Oct 2026); target 7 weeks by autumn 2027",
+      "note": "Updated 15 Dec 2026 (waits to Nov 2026, DRT121G), 3 Dec 2026 (pass rate to Sep 2026, DRT121A quarterly) and 11 Nov 2026.",
+      "official_value": "pass rate 50.0% (2025-26), 51.6% (Apr-Sep 2026); availability 19.0 weeks and median wait 10.0 weeks (Nov 2026); target 7 weeks by autumn 2027",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15, DRT121G November 2026 row"
     },
     {
       "key": "dvsa_booking_rules_2026",
@@ -47690,8 +47692,8 @@
       "official_value": "gov.uk list of approved English language tests (updated 2 Dec 2026)",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+      "verified_date": "2026-12-15",
+      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (SELT page: test-centre list update only)"
     },
     {
       "key": "earned_settlement_proposal",
