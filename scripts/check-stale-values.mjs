@@ -47,22 +47,37 @@ function patternFor(was) {
   return new RegExp(`(?<![\\d])${esc(raw)}(?![\\d])`)
 }
 
+// Compile every entry once. `needle` is a plain substring that any match must contain (the literal itself, or the
+// last three digits of a ≥4-digit number, which no thousands separator can split), so files and lines without it
+// are skipped with a cheap includes() before any regex runs. Building the regexes per line took ~60 s.
+const COMPILED = CFG.entries.map((e) => {
+  const raw = String(e.was)
+  return {
+    e,
+    re: patternFor(raw),
+    ctxRe: e.ctx ? new RegExp(e.ctx, 'i') : null,
+    needle: /^\d{4,}$/.test(raw) ? raw.slice(-3) : raw,
+    // the "now" token must be one the stale text does not already contain — otherwise
+    // ("$26.44/hour ($1,004.70" → "$26.44/hour ($1,004.90") the shared 26.44 exempted every hit
+    nowTok: (String(e.now).match(/\d[\d.,_ ]*/g) || []).map((t) => t.trim()).find((t) => t && !raw.includes(t)),
+  }
+})
+
 let errors = 0, warns = 0
 for (const root of CFG.roots) {
   for (const file of walk(root)) {
-    let lines
-    try { lines = readFileSync(file, 'utf8').split('\n') } catch { continue }
-    lines.forEach((line, i) => {
-      for (const e of CFG.entries) {
-        if (!patternFor(e.was).test(line)) continue
-        if (e.ctx && !new RegExp(e.ctx, 'i').test(line)) continue
+    let text
+    try { text = readFileSync(file, 'utf8') } catch { continue }
+    const cands = COMPILED.filter((c) => text.includes(c.needle))
+    if (!cands.length) continue
+    text.split('\n').forEach((line, i) => {
+      for (const c of cands) {
+        if (!line.includes(c.needle) || !c.re.test(line)) continue
+        if (c.ctxRe && !c.ctxRe.test(line)) continue
         // старое И новое значение в одной строке («808.70 … was $795.20») —
         // это починенное место с историей в комменте, не хвост
-        // the "now" token must be one the stale text does not already contain — otherwise
-        // ("$26.44/hour ($1,004.70" → "$26.44/hour ($1,004.90") the shared 26.44 exempted every hit
-        const nowTok = (String(e.now).match(/\d[\d.,_ ]*/g) || []).map((t) => t.trim())
-          .find((t) => t && !String(e.was).includes(t))
-        if (nowTok && line.includes(nowTok)) continue
+        if (c.nowTok && line.includes(c.nowTok)) continue
+        const e = c.e
         const tag = e.pending_fix ? '⚠ известный хвост (apply-план)' : '✗ УСТАРЕВШЕЕ'
         e.pending_fix ? warns++ : errors++
         console.log(`${tag} ${file}:${i + 1}  «${e.was}» → ${e.now}  [${e.what}]`)

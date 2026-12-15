@@ -35,7 +35,7 @@ function calculate(annualMiles: number, fuelPriceP: number, mpg: number, employe
 
 export default function MileageCalculator() {
   const [miles, setMiles] = useState('8000')
-  const [fuel, setFuel] = useState('162') // UK average petrol, DESNZ w/c 23 Nov 2026 (161.96p)
+  const [fuel, setFuel] = useState('154') // UK average petrol, DESNZ w/c 7 Dec 2026 (153.62p)
   const [mpg, setMpg] = useState('40')
   const [employer, setEmployer] = useState('0')
   const [other, setOther] = useState('10')

@@ -8724,6 +8724,101 @@
    "was": "and the £29,000 income are all in place",
    "now": "the income requirement",
    "what": "spouse FAQ wording (calkcheck round 28, 4 December 2026)"
+  },
+  {
+   "was": "£1.62 a litre",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "£1.62/litre",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "£1.62/L",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "£1.62,",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 15 December 2026)",
+   "ctx": "litre|petrol"
+  },
+  {
+   "was": "£1.93",
+   "now": "dated DESNZ price",
+   "what": "pump price diesel (monitor alert 15 December 2026)",
+   "ctx": "diesel"
+  },
+  {
+   "was": "161.96p",
+   "now": "week of seventh December",
+   "what": "pump price petrol (monitor alert 15 December 2026)",
+   "ctx": "w/c|ULSP|week commencing"
+  },
+  {
+   "was": "193.29p",
+   "now": "week of seventh December",
+   "what": "pump price diesel (monitor alert 15 December 2026)",
+   "ctx": "w/c|ULSD|week commencing|diesel at"
+  },
+  {
+   "was": "week commencing 23 November 2026",
+   "now": "latest DESNZ week",
+   "what": "pump price week label (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "w/c 23 Nov 2026",
+   "now": "latest DESNZ week",
+   "what": "pump price week label (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "useState('162')",
+   "now": "current pump price default",
+   "what": "pump price petrol default (monitor alert 15 December 2026)",
+   "ctx": "petrol|fuel"
+  },
+  {
+   "was": "PETROL_P = 162",
+   "now": "dated DESNZ default",
+   "what": "petrol default (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "DIESEL_P = 193",
+   "now": "dated DESNZ default",
+   "what": "diesel default (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "79.94p",
+   "now": "recomputed tax share",
+   "what": "fuel tax share (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "82.02p",
+   "now": "recomputed remainder",
+   "what": "fuel tax share (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "Just under half. Fuel Duty",
+   "now": "just over half at current prices",
+   "what": "fuel tax share (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "costs £2,210 in fuel",
+   "now": "EV savings petrol side at current price",
+   "what": "EV savings example (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "waited 10.3 weeks or less",
+   "now": "latest DRT monthly median",
+   "what": "dvsa_car_test_stats_2026 waits (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "stood at 19.2 weeks",
+   "now": "latest DRT monthly availability",
+   "what": "dvsa_car_test_stats_2026 availability (monitor alert 15 December 2026)"
   }
  ]
 }

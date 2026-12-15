@@ -20,14 +20,14 @@ function calculate(distanceMiles: number, mpg: number, fuelPriceP: number, passe
 export default function RoadTripCostCalculator() {
   const [distance, setDistance] = useState('300')
   const [mpg, setMpg] = useState('40')
-  const [fuel, setFuel] = useState('162') // UK average petrol, DESNZ w/c 23 Nov 2026 (161.96p)
+  const [fuel, setFuel] = useState('154') // UK average petrol, DESNZ w/c 7 Dec 2026 (153.62p)
   const [passengers, setPassengers] = useState('2')
   const [tolls, setTolls] = useState('0')
   const [parking, setParking] = useState('10')
 
   const d = parseFloat(distance) || 0
   const m = parseFloat(mpg) || 40
-  const f = parseFloat(fuel) || 162
+  const f = parseFloat(fuel) || 154
   const p = parseInt(passengers) || 1
   const t = parseFloat(tolls) || 0
   const pk = parseFloat(parking) || 0
