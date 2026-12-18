@@ -38187,7 +38187,7 @@
     },
     {
       "key": "late_payment_reference_rates",
-      "value": "3.75 (31 Dec 2025, 30 Jun 2026); 4.25 (30 Jun 2025); 4.75 (31 Dec 2024); 5.25 (30 Jun 2024)",
+      "value": "4.00 (31 Dec 2026); 3.75 (31 Dec 2025, 30 Jun 2026); 4.25 (30 Jun 2025); 4.75 (31 Dec 2024); 5.25 (30 Jun 2024)",
       "unit": "percent",
       "law": "Late Payment of Commercial Debts (Rate of Interest) (No. 3) Order 2002 art.4",
       "theme": "business",
@@ -38202,11 +38202,11 @@
       "status": "current",
       "change_frequency": "",
       "note": "Rate = base rate on the 30 June or 31 December before interest starts, plus 8%. It is fixed for that debt.",
-      "official_value": "3.75 (31 Dec 2025, 30 Jun 2026); 4.25 (30 Jun 2025); 4.75 (31 Dec 2024); 5.25 (30 Jun 2024)",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 26 2026-12-03, checked at source",
+      "official_value": "4.00 (31 Dec 2026); 3.75 (31 Dec 2025, 30 Jun 2026); 4.25 (30 Jun 2025); 4.75 (31 Dec 2024); 5.25 (30 Jun 2024)",
+      "verified_date": "2026-12-18",
+      "verify_method": "BoE MPC 17 Dec 2026, checked at source",
       "confidence": "high",
-      "changes_next_fy": "Bank Rate on 31 Dec 2026 sets the rate for 1 Jan-30 Jun 2027 (12% if Bank Rate stays 4.00% after the 17 Dec MPC). Add the row after 17 Dec."
+      "changes_next_fy": "Bank Rate on 30 Jun 2027 sets the rate for 1 Jul-31 Dec 2027. Add the row after the June 2027 MPC."
     },
     {
       "key": "rd_claim_notification_removed_from",

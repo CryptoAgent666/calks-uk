@@ -1,5 +1,9 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-18 — Late payment interest from 1 January 2027
+
+The MPC held Bank Rate at 4% on 17 December 2026 (next decision 4 February 2027), so the late payment reference rate on 31 December 2026 is 4% and statutory interest starting 1 January to 30 June 2027 is 12% (SI 2002/1675 art. 4). The late payment calculator gets the 2027 H1 row and picks the current period on the client after mount (SSR default stays 1 Jul to 31 Dec 2026, £149.67); conditional "if Bank Rate stays at 4%" prose made firm on the late payment, invoice profit and FAQ pages, and three "next decision 17 December" mentions moved on to 4 February 2027. Ledger `late_payment_reference_rates` updated; 6 new guards.
+
 ## 2026-12-15 — Pump prices w/c 7 December, DVSA November waits
 
 Monitor alert of 15 December (13 sources), checked by hand. Pump prices moved to the DESNZ week of 7 December (153.62p petrol / 187.44p diesel, from 161.96p / 193.29p): defaults 154p / 187p in six calculators, worked examples, EV comparisons and the tax share recomputed (duty and VAT now 78.55p, just over half of a litre of petrol). Driving test waits use the DVSA November 2026 row of DRT121G (median 10.0 weeks, availability 19.0 weeks); the 51.6% April to September pass rate stays until the quarterly table updates. No change to the figures the site uses: NHS sleep hours, childcare entitlements, whiplash tariff scope, GPDO Class F, lottery age, unfair dismissal qualifying period and tribunal time limit, flat-rate expenses, continuous residence, incorporation relief claims and the SELT list. Ledger 2,141 entries; 18 new guards (1,648).
