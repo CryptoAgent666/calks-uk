@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { formatCurrency } from '@/utils'
 
 // Late payment interest (commercial debts) - Late Payment of Commercial Debts Act
@@ -6,11 +6,12 @@ import { formatCurrency } from '@/utils'
 // starts to run 1 July to 31 December) or 31 December (interest that starts 1 January to 30 June)
 // immediately before interest starts: SI 2002/1675 art. 4. Add a row each half-year.
 const REFERENCE_PERIODS = [
-  { start: '1 Jul to 31 Dec 2026', refDate: '30 June 2026', baseRate: 3.75 },
-  { start: '1 Jan to 30 Jun 2026', refDate: '31 December 2025', baseRate: 3.75 },
-  { start: '1 Jul to 31 Dec 2025', refDate: '30 June 2025', baseRate: 4.25 },
-  { start: '1 Jan to 30 Jun 2025', refDate: '31 December 2024', baseRate: 4.75 },
-  { start: '1 Jul to 31 Dec 2024', refDate: '30 June 2024', baseRate: 5.25 },
+  { start: '1 Jan to 30 Jun 2027', refDate: '31 December 2026', baseRate: 4.0, from: '2027-01-01' },
+  { start: '1 Jul to 31 Dec 2026', refDate: '30 June 2026', baseRate: 3.75, from: '2026-07-01' },
+  { start: '1 Jan to 30 Jun 2026', refDate: '31 December 2025', baseRate: 3.75, from: '2026-01-01' },
+  { start: '1 Jul to 31 Dec 2025', refDate: '30 June 2025', baseRate: 4.25, from: '2025-07-01' },
+  { start: '1 Jan to 30 Jun 2025', refDate: '31 December 2024', baseRate: 4.75, from: '2025-01-01' },
+  { start: '1 Jul to 31 Dec 2024', refDate: '30 June 2024', baseRate: 5.25, from: '2024-07-01' },
 ]
 const STATUTORY_UPLIFT = 8 // base rate + 8%
 // Statutory fixed compensation bands: £40 for debt under £1,000;
@@ -38,7 +39,14 @@ function calculate(invoiceAmount: number, daysLate: number, baseRate: number) {
 export default function LatePenaltyCalculator() {
   const [amount, setAmount] = useState('5500')
   const [days, setDays] = useState('45')
-  const [period, setPeriod] = useState('0')
+  // Deterministic default for the SSR prerender (the 1 Jul-31 Dec 2026 row); after mount the
+  // client switches to the period that contains today, so no hydration mismatch (React #418).
+  const [period, setPeriod] = useState('1')
+  useEffect(() => {
+    const today = new Date().toISOString().slice(0, 10)
+    const idx = REFERENCE_PERIODS.findIndex((p) => p.from <= today)
+    if (idx >= 0) setPeriod(String(idx))
+  }, [])
 
   const a = parseFloat(amount.replace(/,/g,'')) || 0
   const d = parseInt(days) || 0

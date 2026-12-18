@@ -8819,6 +8819,38 @@
    "was": "stood at 19.2 weeks",
    "now": "latest DRT monthly availability",
    "what": "dvsa_car_test_stats_2026 availability (monitor alert 15 December 2026)"
+  },
+  {
+   "was": "if Bank Rate stays at its current",
+   "now": "from the Bank Rate set on the December MPC date and in force on December",
+   "what": "Late payment reference rate 1 Jan-30 Jun 2027 (BoE MPC 17 December 2026)",
+   "ctx": "Late Payment"
+  },
+  {
+   "was": "unless it changes by 31 December",
+   "now": "the Bank Rate set on the December MPC date and in force on December",
+   "what": "Late payment reference rate 1 Jan-30 Jun 2027 (BoE MPC 17 December 2026)",
+   "ctx": "Late Payment"
+  },
+  {
+   "was": "if Bank Rate is still 4% on that date",
+   "now": "the Bank Rate held on the December MPC date and in force on December",
+   "what": "Late payment reference rate 1 Jan-30 Jun 2027 (BoE MPC 17 December 2026)"
+  },
+  {
+   "was": "next decision is due on 17 December",
+   "now": "held on the December MPC date, next decision in February",
+   "what": "Bank Rate decision of 17 December 2026 (held; next decision 4 February 2027)"
+  },
+  {
+   "was": "next decision due on 17 December",
+   "now": "held on the December MPC date, next decision in February",
+   "what": "Bank Rate decision of 17 December 2026 (held; next decision 4 February 2027)"
+  },
+  {
+   "was": "(next decision 17 December)",
+   "now": "held on the December MPC date; next decision in February",
+   "what": "Bank Rate decision of 17 December 2026 (held; next decision 4 February 2027)"
   }
  ]
 }
