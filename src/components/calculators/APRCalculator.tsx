@@ -36,30 +36,65 @@ function calculate(loanAmount: number, totalRepaid: number, termMonths: number, 
   const totalInterest = totalRepaid - loanAmount
   const totalCost = totalInterest + upfrontFee
 
-  return { error: null, apr, monthlyPayment, totalInterest, totalCost, monthlyRate: rate * 100, nominalAnnual: rate * 12 * 100 }
+  return { error: null, apr, monthlyPayment, totalRepaid, received, totalInterest, totalCost, monthlyRate: rate * 100, nominalAnnual: rate * 12 * 100 }
 }
+
+// The spreadsheet version of the same calculation, so the figure can be checked in Excel or Google Sheets
+function spreadsheetFormula(termMonths: number, payment: number, received: number) {
+  const num = (v: number) => (Math.round(v * 100) / 100).toString()
+  return `=(1+RATE(${termMonths},-${num(payment)},${num(received)}))^12-1`
+}
+
+type Known = 'total' | 'monthly'
 
 function formatRate(value: number, decimals = 2) {
   return `${new Intl.NumberFormat('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value)}%`
 }
 
 export default function APRCalculator() {
+  const [known, setKnown] = useState<Known>('total')
   const [amount, setAmount] = useState('5000')
   const [total, setTotal] = useState('5750')
+  const [monthly, setMonthly] = useState('159.72')
   const [months, setMonths] = useState('36')
   const [fee, setFee] = useState('0')
 
   const a = parseFloat(amount.replace(/,/g, '')) || 0
   const t = parseFloat(total.replace(/,/g, '')) || 0
+  const p = parseFloat(monthly.replace(/,/g, '')) || 0
   const m = parseInt(months) || 0
   const f = parseFloat(fee.replace(/,/g, '')) || 0
-  const result = useMemo(() => calculate(a, t, m, f), [a, t, m, f])
+  const byMonthly = known === 'monthly'
+  const repaid = byMonthly ? p * m : t
+  const result = useMemo(() => calculate(a, repaid, m, f), [a, repaid, m, f])
+
+  const knownButton = (k: Known, label: string) => (
+    <button
+      type="button"
+      onClick={() => setKnown(k)}
+      aria-pressed={known === k}
+      className={`px-3 py-3 rounded-xl text-sm font-medium border ${known === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}
+    >
+      {label}
+    </button>
+  )
 
   return (
     <div className="space-y-6">
+      <div>
+        <p className="block text-sm font-medium mb-2">What do you know about the repayments?</p>
+        <div className="grid grid-cols-2 gap-2">
+          {knownButton('total', 'Total repaid')}
+          {knownButton('monthly', 'Monthly payment')}
+        </div>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label className="block text-sm font-medium mb-2">Amount Borrowed</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Amount Borrowed" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Total of All Repayments</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={total} onChange={(e) => setTotal(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total of All Repayments" /></div></div>
+        {byMonthly ? (
+          <div><label className="block text-sm font-medium mb-2">Monthly Payment</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="decimal" value={monthly} onChange={(e) => setMonthly(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Payment" /></div></div>
+        ) : (
+          <div><label className="block text-sm font-medium mb-2">Total of All Repayments</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={total} onChange={(e) => setTotal(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total of All Repayments" /></div></div>
+        )}
         <div><label className="block text-sm font-medium mb-2">Term (months)</label><input type="number" min="1" max="360" value={months} onChange={(e) => setMonths(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Term (months)" /></div>
         <div><label className="block text-sm font-medium mb-2">Upfront Fees (optional)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={fee} onChange={(e) => setFee(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Upfront Fees (optional)" /></div></div>
       </div>
@@ -67,7 +102,9 @@ export default function APRCalculator() {
 
       {result && result.error === 'repaid' && (
         <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">
-          The total repaid is less than the amount borrowed. Enter the sum of all your repayments, which should be at least the amount borrowed.
+          {byMonthly
+            ? `${m} payments of ${formatCurrency(p)} add up to ${formatCurrency(repaid)}, less than the amount borrowed. Check the monthly payment and the term.`
+            : 'The total repaid is less than the amount borrowed. Enter the sum of all your repayments, which should be at least the amount borrowed.'}
         </div>
       )}
       {result && result.error === 'fee' && (
@@ -82,12 +119,15 @@ export default function APRCalculator() {
             <p className="text-4xl font-bold text-primary mt-1">{formatRate(result.apr)}</p>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Monthly Payment</p><p className="text-lg font-bold">{formatCurrency(result.monthlyPayment)}</p></div>
+            {byMonthly
+              ? <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Total Repaid</p><p className="text-lg font-bold">{formatCurrency(result.totalRepaid)}</p></div>
+              : <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Monthly Payment</p><p className="text-lg font-bold">{formatCurrency(result.monthlyPayment)}</p></div>}
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Interest and Fees</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.totalCost)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Monthly Rate</p><p className="text-lg font-bold">{formatRate(result.monthlyRate, 3)}</p></div>
           </div>
-          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>The APR compounds the monthly rate over a year: (1 + {formatRate(result.monthlyRate, 3)})¹² − 1 = {formatRate(result.apr)}. Twelve times the monthly rate, the nominal annual rate, would be {formatRate(result.nominalAnnual)}, which understates the true cost.</p>
+          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+            <p>{formatRate(result.monthlyRate, 3)} a month is the rate at which {m} payments of {formatCurrency(result.monthlyPayment)} exactly repay the {formatCurrency(result.received)} you receive. The APR compounds it over a year: (1 + {formatRate(result.monthlyRate, 3)})¹² − 1 = {formatRate(result.apr)}. Twelve times the monthly rate, the nominal annual rate, would be {formatRate(result.nominalAnnual)}, which understates the true cost.</p>
+            <p>To check it in Excel or Google Sheets: <code className="rounded bg-muted px-1.5 py-0.5 text-foreground break-all">{spreadsheetFormula(m, result.monthlyPayment, result.received)}</code>, formatted as a percentage.</p>
           </div>
         </div>
       )}
