@@ -31,12 +31,12 @@ export default function CommuteCostCalculator() {
   const [days, setDays] = useState('5')
   const [weeks, setWeeks] = useState('48')
   const [mode, setMode] = useState('car')
-  const [fuel, setFuel] = useState('154') // UK average petrol, DESNZ w/c 7 Dec 2026 (153.62p)
+  const [fuel, setFuel] = useState('151') // UK average petrol, DESNZ w/c 14 Dec 2026 (150.60p)
   const [mpg, setMpg] = useState('40')
   const [train, setTrain] = useState('200')
   const [bus, setBus] = useState('70')
 
-  const result = useMemo(() => calculate(parseFloat(distance)||0, parseInt(days)||5, parseInt(weeks)||48, mode, parseFloat(fuel)||154, parseFloat(mpg)||40, parseFloat(train)||0, parseFloat(bus)||0), [distance, days, weeks, mode, fuel, mpg, train, bus])
+  const result = useMemo(() => calculate(parseFloat(distance)||0, parseInt(days)||5, parseInt(weeks)||48, mode, parseFloat(fuel)||151, parseFloat(mpg)||40, parseFloat(train)||0, parseFloat(bus)||0), [distance, days, weeks, mode, fuel, mpg, train, bus])
 
   return (
     <div className="space-y-6">

@@ -6582,7 +6582,9 @@
       "source_url": "https://www.gov.uk/council-tax/discounts-for-single-people",
       "status": "current",
       "change_frequency": "",
-      "note": "CouncilTaxCalculator: single person discount 0.25 (25% off); also in checkbox label and prose"
+      "note": "CouncilTaxCalculator: single person discount 0.25 (25% off); also in checkbox label and prose",
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (gov.uk council-tax minor edit 16 Dec 2026 (public_updated_at Feb 2025): 25% off for one adult, unchanged)"
     },
     {
       "key": "council_tax_student_exemption",
@@ -19615,8 +19617,8 @@
       "official_value": "1 in 21,000",
       "confidence": "high",
       "freshness_note": "Shortened from 22,000 to 1 for the September 2026 draw. The ledger row said 22,000 while its own note quoted 1/21000 — the row contradicted itself.",
-      "verified_date": "2026-12-01",
-      "verify_method": "monitor alert 2026-12-01"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (nsandi.com Premium Bonds: 21,000 to 1 from the September 2026 draw, unchanged)"
     },
     {
       "key": "premium_bonds_prize_fund_rate",
@@ -19644,8 +19646,8 @@
       "resolve_note": "variable/market value - applied current figure; refresh manually (not annual monitor)",
       "official_value": "4.35",
       "confidence": "high",
-      "verified_date": "2026-12-02",
-      "verify_method": "monitor alert 2026-12-01",
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (nsandi.com Premium Bonds: 4.35% from the September 2026 draw, unchanged)",
       "freshness_note": "Corrected 2026-08-29..31: NS&I raised the prize fund rate to 4.35% and shortened the odds to 21,000 to 1 for the SEPTEMBER 2026 draw (PR260818, 18 Aug 2026), up from 3.80% / 22,000 in July. Found by diffing duplicate ledger rows against each other and then against the live component — the technique calk-uz-2c described. Before the fix four surfaces disagreed: code 3.80%, ledger 4.0, a duplicate ledger row 4.15, and prose 4.00%."
     },
     {
@@ -33015,7 +33017,7 @@
     },
     {
       "key": "pump_price_petrol_ppl",
-      "value": 153.62,
+      "value": 150.6,
       "unit": "pence/litre",
       "law": "DESNZ weekly road fuel prices (market)",
       "theme": "transport",
@@ -33036,18 +33038,18 @@
       "source_url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
       "status": "current",
       "change_frequency": "",
-      "note": "DESNZ week commencing 7 December 2026; defaults round to 154p.",
-      "official_value": 153.62,
-      "verified_date": "2026-12-15",
-      "verify_method": "monitor alert 2026-12-15",
+      "note": "DESNZ week commencing 14 December 2026; defaults round to 151p.",
+      "official_value": 150.6,
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Market figure: refresh defaults and dated prose each calkcheck cycle (DESNZ CSV weekly)",
-      "verify_note": "DESNZ CSV 8 Dec 2026: 161.96p w/c 23 Nov, 157.47p w/c 30 Nov, 153.62p w/c 7 Dec (end of August 161.61p). Rolled site-wide with derived sums; tax share now just over half (78.55p, 51%)."
+      "verify_note": "DESNZ CSV 15 Dec 2026: 157.47p w/c 30 Nov, 153.62p w/c 7 Dec, 150.60p w/c 14 Dec (end of August 161.61p). Rolled site-wide with derived sums; tax share 78.05p, about 52%."
     },
     {
       "key": "pump_price_diesel_ppl",
-      "value": 187.44,
+      "value": 184.74,
       "unit": "pence/litre",
       "law": "DESNZ weekly road fuel prices (market)",
       "theme": "transport",
@@ -33064,14 +33066,14 @@
       "source_url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
       "status": "current",
       "change_frequency": "",
-      "note": "DESNZ week commencing 7 December 2026; defaults round to 187p.",
-      "official_value": 187.44,
-      "verified_date": "2026-12-15",
-      "verify_method": "monitor alert 2026-12-15",
+      "note": "DESNZ week commencing 14 December 2026; defaults round to 185p.",
+      "official_value": 184.74,
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Market figure: refresh each calkcheck cycle",
-      "verify_note": "DESNZ CSV 8 Dec 2026: 193.29p w/c 23 Nov, 190.02p w/c 30 Nov, 187.44p w/c 7 Dec (end of August 183.49p). Rolled site-wide."
+      "verify_note": "DESNZ CSV 15 Dec 2026: 190.02p w/c 30 Nov, 187.44p w/c 7 Dec, 184.74p w/c 14 Dec. Diesel tax share about 45%."
     },
     {
       "key": "heating_oil_kerosene_ppkwh",
@@ -37491,14 +37493,40 @@
         "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-september-2026",
-      "status": "current",
+      "status": "superseded",
       "change_frequency": "monthly",
       "note": "UK average £273,000 September 2026, +1.2% a year (England £292,998, London £545,579, NW £220,477, NE £166,649; Kensington and Chelsea £1,170,938, Blackpool £137,330, Bristol £350,229, Manchester £254,604, Newcastle upon Tyne £211,451, Liverpool £189,281, Sunderland £150,440). House-price-per-sq-ft benchmarks = HPI / ~96 m² (1,033 sq ft, English Housing Survey average); rounded constants 265/530/215/160 unchanged. October data due 16 Dec 2026.",
       "official_value": "273000",
       "confidence": "high",
       "verified_date": "2026-12-01",
       "verify_method": "monitor alert 2026-12-01",
-      "next_change_date": "2026-12-16"
+      "next_change_date": "2026-12-16",
+      "superseded_by": "uk_hpi_average_price_oct_2026"
+    },
+    {
+      "key": "uk_hpi_average_price_oct_2026",
+      "value": "273000",
+      "unit": "GBP",
+      "law": "UK House Price Index (official statistic)",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HousePriceSqFtCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-october-2026",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "UK average £273,000 October 2026 (provisional, £272,566 unrounded), +1.1% a year (England £292,415, London £536,220, NW £221,120, NE £168,230; Kensington and Chelsea £1,141,355, Blackpool £137,879, Bristol £351,436, Manchester £251,900, Newcastle upon Tyne £213,968, Liverpool £188,655, Sunderland £148,990). House-price-per-sq-ft benchmarks = HPI / ~96 m² (1,033 sq ft, English Housing Survey average); rounded constants now 265/520/215/165 (London 530→520, North East 160→165). November data due 20 Jan 2027.",
+      "official_value": "273000",
+      "confidence": "high",
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21 (HPI October release 16 Dec 2026, Average-prices-2026-10.csv)",
+      "next_change_date": "2027-01-20"
     },
     {
       "key": "ons_sickness_absence_days_2025",
@@ -38344,8 +38372,8 @@
       "change_frequency": "",
       "note": "Cyclists, motorcyclists and pedestrians stay on the Judicial College Guidelines.",
       "official_value": "soft-tissue neck, back or shoulder; users of a motor vehicle other than a motorcycle; England and Wales",
-      "verified_date": "2026-12-15",
-      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (legislation.gov.uk CRA 2018 s.1 unchanged (no unapplied effects))",
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (legislation.gov.uk Civil Liability Act 2018 s.1: dc:modified 2021-07-06, no unapplied effects (page furniture))",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -39021,8 +39049,8 @@
       "change_frequency": "",
       "note": "From 1 October 2021.",
       "official_value": "18",
-      "verified_date": "2026-12-15",
-      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (SI 2020/1475 unchanged)",
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (SI 2020/1475: dc:modified 2024-05-20, no unapplied effects (page furniture))",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -40099,8 +40127,8 @@
       "change_frequency": "",
       "note": "",
       "official_value": "empty from one year, up to 4x at 10 years; second homes up to 2x",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r20",
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (gov.uk council-tax minor edit 16 Dec 2026: second homes up to 2x, empty-home premium rules unchanged)",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -40797,8 +40825,8 @@
       "official_value": "Direct Saver 4.00%; Direct ISA 4.05%; Junior ISA 3.90%; Income Bonds 3.93% gross / 4.00% AER",
       "confidence": "high",
       "changes_next_fy": "Check after each Bank Rate change.",
-      "verified_date": "2026-11-23",
-      "verify_method": "monitor alert 2026-11-23"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (nsandi.com historical rates: only Fixed Interest Savings Certificate renewal issues changed on 17 Dec 2026 (2-year 68R 4.70%, 5-year 117R 4.80%), not quoted on the site; variable rates unchanged)"
     },
     {
       "key": "advisory_fuel_rates_dec_2026",
@@ -41027,8 +41055,8 @@
       "official_value": "transfers on or after 6 April 2026",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-15",
-      "verify_method": "monitor alert 2026-12-15: source changed, value unchanged (CG65735: claim required for transfers on or after 6 April 2026)"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (CG65735 last updated 10 Nov 2026: claim needed for transfers on or after 6 April 2026, unchanged)"
     },
     {
       "key": "pension_taa_reduction_rounding",
@@ -43273,8 +43301,8 @@
       "official_value": "£80 automatic (no SORN); on conviction up to level 3 (£1,000) or 5x the duty",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (VERA 1994 s.29: dc:modified 2026-08-06, only the long-standing Road Safety Act 2006 effects unapplied)"
     },
     {
       "key": "paye_free_pay_1257l_monthly",
@@ -43592,8 +43620,8 @@
       "official_value": "27 December 2025",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (Renters' Rights Act 2025 s.31: editorial update 21 Dec 2026, still in force 27.12.2025 (s.145(5)(a)))"
     },
     {
       "key": "ground_rent_cap_proposed",
@@ -43640,8 +43668,8 @@
       "official_value": "1 Apr 2027 / 1 Nov 2027 / 1 Nov 2028 (social landlords)",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (SI 2026/1128 made: dc:modified 2026-10-29, text unchanged)"
     },
     {
       "key": "first_homes_nppf_status",
@@ -44494,8 +44522,8 @@
       "note": "Used to split the bill between instalment (APR/BPR) property and other assets.",
       "official_value": "IHT attributed to each property in proportion to value",
       "confidence": "high",
-      "verified_date": "2026-12-03",
-      "verify_method": "farm pack build 2026-12-03, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (IHTA 1984 s.265: dc:modified 2026-10-07, the one unapplied effect (2026 c.11) already known)"
     },
     {
       "key": "iht_s39a_interaction_specific_gifts",
@@ -45527,8 +45555,8 @@
       "change_frequency": "",
       "note": "personal-loan.ts NOTICE_DAYS 28, DEFERRAL_DAYS 30. Reg 5 sets the date 28 days after the notice. The 1983 Rebate Regulations deferment (2 months up to 5 years, 1 month longer) only survived for older agreements until 31 May 2007 / 31 May 2010.",
       "confidence": "high",
-      "verified_date": "2026-12-04",
-      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (SI 2004/1483 reg 6: dc:modified 2024-07-11, no unapplied effects)",
       "key": "cca_early_settlement_date_deferral",
       "value": "settlement date 28 days after notice; lender may defer by one month or 30 days on agreements over one year (up to about 58 days of interest)",
       "unit": "rule",
@@ -45782,8 +45810,8 @@
       "note": "Carried-over sickness leave must be taken within 18 months of the end of the leave year it arose in.",
       "official_value": 18,
       "confidence": "high",
-      "verified_date": "2026-12-04",
-      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (SI 1998/1833 reg 13: dc:modified 2026-09-29, no unapplied effects)"
     },
     {
       "key": "holiday_records_retention_years",
@@ -45923,8 +45951,8 @@
       "note": "Bonus page: decides which tax year a bonus falls in.",
       "official_value": "earlier of payment and becoming entitled to payment",
       "confidence": "high",
-      "verified_date": "2026-12-04",
-      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (ITEPA 2003 s.18: dc:modified 2026-09-22, unapplied effects (2013 c.29, 2026 c.11) already known)"
     },
     {
       "key": "company_car_fuel_benefit_multiplier_2027_28",
@@ -46052,8 +46080,8 @@
       "note": "",
       "official_value": 30,
       "confidence": "high",
-      "verified_date": "2026-12-04",
-      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (ITEPA 2003 s.143: dc:modified 2026-09-22, unapplied effects (2013 c.29, 2026 c.11) already known)"
     },
     {
       "key": "company_car_opra_exempt_max_co2",
@@ -46905,8 +46933,8 @@
       "official_value": "13 July 2026",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (SI 2026/665 made: dc:modified 2026-06-19, text unchanged)"
     },
     {
       "key": "sap_standard_weekly_rate_from_apr_2027",
@@ -46978,8 +47006,8 @@
       "official_value": "matrimonial property only (acquired during the marriage up to the relevant date, plus a family home bought before marriage for that use; excludes third-party gifts and inheritances); pension accrued during the marriage",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (Family Law (Scotland) Act 1985 s.10: dc:modified 2024-05-17, no unapplied effects)"
     },
     {
       "key": "moj_fairer_end_to_relationships_consultation",
@@ -47094,8 +47122,8 @@
       "official_value": "180 days",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (ERA 2025 s.30: editorial update 17 Dec 2026; 180 days in force 6 Apr 2026 (SI 2026/323), unchanged)"
     },
     {
       "key": "employment_tribunal_net_loss_rule",
@@ -47144,8 +47172,8 @@
       "official_value": "1 week after one month of service, whatever the length of service",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+      "verified_date": "2026-12-21",
+      "verify_method": "monitor alert 2026-12-21: source changed, value unchanged (ERA 1996 s.86: dc:modified 2026-11-02; unapplied ERA 2025 effects do not touch the employee's one-week notice)"
     },
     {
       "key": "sa_tax_geared_penalty_base",

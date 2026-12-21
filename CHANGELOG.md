@@ -1,5 +1,9 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-21 — Pump prices w/c 14 December, UK HPI October
+
+Monitor alert of 21 December (19 sources), checked by hand. Pump prices moved to the DESNZ week of 14 December (150.60p petrol / 184.74p diesel, from 153.62p / 187.44p): defaults 151p / 185p in six calculators; cost per mile (17.2p at 40 mpg), gallon £6.86, tax share (78.05p, about 52%), EV comparisons (fuel saving about £715 a year at calculator defaults), commute, road trip and cost-per-mile examples recomputed. Price per square foot rolled to UK HPI October 2026 (London £536,220 → about £520/sq ft, North East £168,230 → about £165; UK £273,000 unchanged) plus the local-authority figures. False positives: 13 legislation.gov.uk pages (old dc:modified or editorial notes; RRA 2025 s.31 and ERA 2025 s.30 unchanged), gov.uk council tax (minor edit), NS&I history (only certificate renewal rates moved, 17 Dec), CG65735, Premium Bonds 4.35% unchanged. Ledger 2,142 entries; 18 new guards; RATES_VERIFIED 21 December 2026.
+
 ## 2026-12-18 — Late payment interest from 1 January 2027
 
 The MPC held Bank Rate at 4% on 17 December 2026 (next decision 4 February 2027), so the late payment reference rate on 31 December 2026 is 4% and statutory interest starting 1 January to 30 June 2027 is 12% (SI 2002/1675 art. 4). The late payment calculator gets the 2027 H1 row and picks the current period on the client after mount (SSR default stays 1 Jul to 31 Dec 2026, £149.67); conditional "if Bank Rate stays at 4%" prose made firm on the late payment, invoice profit and FAQ pages, and three "next decision 17 December" mentions moved on to 4 February 2027. Ledger `late_payment_reference_rates` updated; 6 new guards.

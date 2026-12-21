@@ -1,9 +1,9 @@
 import { useState, useMemo } from 'react'
 
-// UK average pump prices, DESNZ weekly road fuel prices, week commencing 7 December 2026
-// (ULSP 153.62p, ULSD 187.44p per litre). Volatile: users should enter what they paid.
-const PETROL_P = 154
-const DIESEL_P = 187
+// UK average pump prices, DESNZ weekly road fuel prices, week commencing 14 December 2026
+// (ULSP 150.60p, ULSD 184.74p per litre). Volatile: users should enter what they paid.
+const PETROL_P = 151
+const DIESEL_P = 185
 
 function calculate(miles: number, litres: number, pencePerLitre: number) {
   if (miles <= 0 || litres <= 0) return null
@@ -55,7 +55,7 @@ export default function MilesPerGallonCalculator() {
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
         <p className="font-medium text-foreground">Typical real-world MPG by vehicle type (petrol cars):</p>
         <p>Small car: 45-55 MPG | Family car: 40-50 MPG | SUV: 35-45 MPG | Van: 25-35 MPG</p>
-        <p className="mt-2">Petrol and diesel buttons use the UK average pump prices for the week commencing 7 December 2026 (DESNZ weekly road fuel prices: 153.62p and 187.44p a litre). Prices change weekly, so enter what you paid for the most accurate cost per mile.</p>
+        <p className="mt-2">Petrol and diesel buttons use the UK average pump prices for the week commencing 14 December 2026 (DESNZ weekly road fuel prices: 150.60p and 184.74p a litre). Prices change weekly, so enter what you paid for the most accurate cost per mile.</p>
       </div>
     </div>
   )

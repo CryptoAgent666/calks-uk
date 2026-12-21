@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getWebPageSchema, getBreadcrumbSchema } from '@/utils/seo'
 
 const schemas = [
-  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-18'),
+  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-21'),
   getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Updates', url: '/updates/' },
@@ -24,6 +24,27 @@ const schemas = [
     <p class="text-sm text-muted-foreground mb-8">Rate changes, new calculators and site improvements</p>
 
     <div class="space-y-8">
+      <!-- 21 December 2026 — monitor alert: pump prices w/c 14 December, house prices for October -->
+      <article class="relative pl-8 border-l-2 border-primary/20">
+        <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+        <div class="mb-2">
+          <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+            December 2026
+          </span>
+        </div>
+        <h2 class="text-lg font-semibold mb-2">Pump prices keep falling, and house prices for October</h2>
+        <ul class="text-sm text-muted-foreground space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Fuel.</strong> The <a href="/calculator/fuel-cost-calculator/" class="text-primary hover:underline">fuel cost</a>, MPG, mileage, commute, road trip, EV charging and EV savings pages now use the DESNZ average for the week of 14 December 2026: 150.60p a litre for petrol and 184.74p for diesel, about 3p lower than a week earlier. A 40 mpg petrol car now burns 17.2p of fuel a mile, and duty and VAT take 78.05p of a litre, about 52%.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">House prices.</strong> The <a href="/calculator/house-price-sqft-calculator/" class="text-primary hover:underline">price per square foot</a> page uses the UK House Price Index for October 2026. The UK average is still £273,000, while London fell to £536,220, so its rough benchmark is now about £520 per sq ft (North East about £165).</span>
+          </li>
+        </ul>
+      </article>
+
       <!-- 18 December 2026 — late payment interest from 1 January 2027 -->
       <article class="relative pl-8 border-l-2 border-primary/20">
         <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>

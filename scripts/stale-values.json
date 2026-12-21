@@ -8790,6 +8790,101 @@
    "was": "(next decision 17 December)",
    "now": "held on the December MPC date; next decision in February",
    "what": "Bank Rate decision of 17 December 2026 (held; next decision 4 February 2027)"
+  },
+  {
+   "was": "£1.54 a litre",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "£1.54/litre",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "£1.54/L",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "£1.54,",
+   "now": "dated DESNZ price",
+   "what": "pump price petrol (monitor alert 21 December 2026)",
+   "ctx": "litre|petrol"
+  },
+  {
+   "was": "£1.87 a litre",
+   "now": "dated DESNZ price",
+   "what": "pump price diesel (monitor alert 21 December 2026)",
+   "ctx": "diesel"
+  },
+  {
+   "was": "153.62p",
+   "now": "week of fourteenth December",
+   "what": "pump price petrol (monitor alert 21 December 2026)",
+   "ctx": "w/c|ULSP|week commencing"
+  },
+  {
+   "was": "187.44p",
+   "now": "week of fourteenth December",
+   "what": "pump price diesel (monitor alert 21 December 2026)",
+   "ctx": "w/c|ULSD|week commencing|diesel at"
+  },
+  {
+   "was": "week commencing 7 December 2026",
+   "now": "latest DESNZ week",
+   "what": "pump price week label (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "w/c 7 Dec 2026",
+   "now": "latest DESNZ week",
+   "what": "pump price week label (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "useState('154')",
+   "now": "current pump price default",
+   "what": "pump price petrol default (monitor alert 21 December 2026)",
+   "ctx": "petrol|fuel"
+  },
+  {
+   "was": "PETROL_P = 154",
+   "now": "dated DESNZ default",
+   "what": "petrol default (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "DIESEL_P = 187",
+   "now": "dated DESNZ default",
+   "what": "diesel default (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "78.55p",
+   "now": "recomputed tax share",
+   "what": "fuel tax share (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "75.07p",
+   "now": "recomputed remainder",
+   "what": "fuel tax share (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "costs £2,100 in fuel",
+   "now": "EV savings petrol side at current price",
+   "what": "EV savings example (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "£545,579",
+   "now": "October HPI London average",
+   "what": "uk_hpi_average_price_oct_2026 (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "£1,170,938",
+   "now": "October HPI Kensington and Chelsea",
+   "what": "uk_hpi_average_price_oct_2026 (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "Dividing the September 2026 UK House Price Index",
+   "now": "latest monthly HPI",
+   "what": "uk_hpi_average_price_oct_2026 (monitor alert 21 December 2026)"
   }
  ]
 }
