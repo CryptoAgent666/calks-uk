@@ -147,7 +147,7 @@ export default function CouncilTaxCalculator() {
           <p>Property value ({VALUATION_YEAR[nation]}): <span className="font-medium text-foreground">{BAND_VALUES[nation][band]}</span></p>
           {!usingOwnFigure && <p className="text-xs">An average, not your bill: Band D varies widely by council. Enter the figure from your bill or your council's website for your own estimate.</p>}
           {nation === 'Scotland' && <p className="text-xs">Excludes water and sewerage charges, which are billed with Council Tax in Scotland.</p>}
-          {nation === 'England' && ['A', 'B', 'C', 'D'].includes(band) && <p className="text-xs">Not deducted here: the £100 Household Energy Payment for households in Bands A to D in England from January 2027 (Budget 2026).</p>}
+          {['A', 'B', 'C', 'D'].includes(band) && <p className="text-xs">Not deducted here: the one-off £100 energy payment for homes in Bands A to D in early 2027{nation === 'Scotland' ? ', which Scotland credits to your council tax account' : ''}.</p>}
         </div>
       </div>
     </div>

@@ -1,56 +1,44 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
+import { SCOTTISH_BANDS, type ScottishYear } from '@/data/scottish-income-tax'
 
-// Scottish Income Tax 2026/27
 const PERSONAL_ALLOWANCE = 12_570
 const PA_TAPER_START = 100_000
 
-// Bands are widths of TAXABLE income (after the Personal Allowance), as HMRC
-// sets them: starter up to £3,967, basic to £16,956, intermediate to £31,092,
-// higher to £62,430, advanced to £125,140, top above. With the full allowance
-// these match £16,537 / £29,526 / £43,662 / £75,000 of gross pay, but when the
-// allowance tapers above £100,000 every threshold moves down with it.
-const SCOTTISH_BANDS = [
-  { name: 'Starter Rate (19%)', rate: 0.19, width: 3_967 },
-  { name: 'Basic Rate (20%)', rate: 0.20, width: 12_989 },
-  { name: 'Intermediate Rate (21%)', rate: 0.21, width: 14_136 },
-  { name: 'Higher Rate (42%)', rate: 0.42, width: 31_338 },
-  { name: 'Advanced Rate (45%)', rate: 0.45, width: 62_710 },
-  { name: 'Top Rate (48%)', rate: 0.48, width: Infinity },
-]
-
-function calculate(gross: number) {
+function calculate(gross: number, year: ScottishYear) {
   let pa = PERSONAL_ALLOWANCE
   if (gross > PA_TAPER_START) {
     pa = Math.max(0, PERSONAL_ALLOWANCE - Math.floor((gross - PA_TAPER_START) / 2))
   }
 
   let totalTax = 0
-  const breakdown: { name: string; taxable: number; tax: number; rate: number }[] = []
+  const breakdown: { name: string; taxable: number; tax: number }[] = []
+  breakdown.push({ name: 'Personal Allowance (0%)', taxable: Math.min(gross, pa), tax: 0 })
 
-  // Personal Allowance band
-  breakdown.push({ name: 'Personal Allowance (0%)', taxable: Math.min(gross, pa), tax: 0, rate: 0 })
-
-  let remaining = Math.max(0, gross - pa)
-  for (const band of SCOTTISH_BANDS) {
-    const taxable = Math.min(remaining, band.width)
-    remaining -= taxable
+  const taxableIncome = Math.max(0, gross - pa)
+  let from = 0
+  for (const band of SCOTTISH_BANDS[year]) {
+    const taxable = Math.max(0, Math.min(taxableIncome, band.to) - from)
     const tax = taxable * band.rate
     totalTax += tax
-    breakdown.push({ name: band.name, taxable, tax, rate: band.rate })
+    breakdown.push({ name: `${band.name} Rate (${Math.round(band.rate * 100)}%)`, taxable, tax })
+    from = band.to
   }
 
   return {
-    gross, totalTax, netIncome: gross - totalTax,
+    totalTax, netIncome: gross - totalTax,
     effectiveRate: gross > 0 ? (totalTax / gross) * 100 : 0,
-    personalAllowance: pa, breakdown,
+    breakdown,
   }
 }
 
 export default function ScottishIncomeTaxCalculator() {
-  const [income, setIncome] = useState('')
+  // Opens on the worked example (£50,000), so a result shows at once.
+  const [income, setIncome] = useState('50,000')
+  const [year, setYear] = useState<ScottishYear>('2026/27')
   const gross = parseFloat(income.replace(/,/g, '')) || 0
-  const result = useMemo(() => calculate(gross), [gross])
+  const result = useMemo(() => calculate(gross, year), [gross, year])
+  const saving2027 = useMemo(() => calculate(gross, '2026/27').totalTax - calculate(gross, '2027/28').totalTax, [gross])
 
   return (
     <div className="space-y-6">
@@ -63,6 +51,15 @@ export default function ScottishIncomeTaxCalculator() {
         <div className="flex flex-wrap gap-2 mt-3">
           {[25_000, 35_000, 50_000, 75_000, 100_000, 150_000].map((a) => (
             <button key={a} onClick={() => setIncome(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a / 1000}K</button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p className="block text-sm font-medium mb-2">Tax year</p>
+        <div className="grid grid-cols-2 gap-2">
+          {(['2026/27', '2027/28'] as const).map((y) => (
+            <button key={y} onClick={() => setYear(y)} aria-pressed={year === y} className={`px-3 py-3 rounded-xl text-sm font-medium border ${year === y ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>{y}{y === '2027/28' ? ' (proposed)' : ''}</button>
           ))}
         </div>
       </div>
@@ -103,6 +100,12 @@ export default function ScottishIncomeTaxCalculator() {
               </tbody>
             </table>
           </div>
+          <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
+            {saving2027 >= 0.005
+              ? `Under the bands proposed for 2027/28 the tax on this income is ${formatCurrency(saving2027)} lower than in 2026/27. `
+              : 'The bands proposed for 2027/28 make no difference to the tax on this income. '}
+            They come from the Scottish Budget of 3 December 2026 and still need a vote in the Scottish Parliament. The figures here are for pay, pensions and self-employment; from 6 April 2027 rental income is due to have its own rates, which the <a href="/calculator/landlord-tax-calculator/" className="text-primary underline">landlord tax calculator</a> covers.
+          </p>
         </div>
       )}
     </div>

@@ -36,7 +36,8 @@ export default function IncomeProtectionCalculator() {
         <div><label className="block text-sm font-medium mb-2">Cover Until Age</label><input type="number" min="55" max="70" value={retire} onChange={(e) => setRetire(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Cover Until Age" /></div>
       </div>
 
-      {s > 0 && (
+      {s > 0 && result.yearsOfCover === 0 && <p className="text-sm text-muted-foreground">Cover Until Age must be higher than your age.</p>}
+      {s > 0 && result.yearsOfCover > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Monthly Benefit (if you can't work)</p>
@@ -50,7 +51,7 @@ export default function IncomeProtectionCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Total Premiums</p><p className="text-lg font-bold">{formatCurrency(result.totalPremiums)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Premiums are indicative only. Actual costs depend on health, occupation, smoker status and provider. A longer deferred period reduces premiums significantly.</p>
+            <p>Premiums are indicative only. The estimate uses four age bands (under 30, 30s, 40s, 50 and over) and does not change with the Cover Until Age, though real quotes do. Actual costs depend on health, occupation, smoker status and provider. A longer deferred period reduces premiums significantly.</p>
           </div>
         </div>
       )}

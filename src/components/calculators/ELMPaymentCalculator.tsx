@@ -32,13 +32,11 @@ function annualTotal(selected: Record<string, number>) {
 }
 
 export default function ELMPaymentCalculator() {
-  const [selected, setSelected] = useState<Record<string, number>>({})
-
-  const updateAction = (id: string, quantity: number) => setSelected(prev => {
-    const next = { ...prev }
-    if (quantity > 0) next[id] = quantity; else delete next[id]
-    return next
-  })
+  // Keep the typed text: parsing on every keystroke would turn "0.05" into "5"
+  const [typed, setTyped] = useState<Record<string, string>>({})
+  const selected: Record<string, number> = Object.fromEntries(
+    Object.entries(typed).map(([id, v]) => [id, Math.max(0, parseFloat(v) || 0)]),
+  )
 
   const totalAnnual = annualTotal(selected)
 
@@ -48,7 +46,7 @@ export default function ELMPaymentCalculator() {
         {ACTIONS.map(a => (
           <div key={a.id} className="flex items-center gap-3 rounded-xl border border-border p-3">
             <div className="flex-1"><p className="text-sm font-medium">{a.name}</p><p className="text-xs text-muted-foreground">{formatCurrency(a.rate)} {a.unit}</p></div>
-            <input type="number" min="0" value={selected[a.id] || ''} onChange={(e) => updateAction(a.id, parseFloat(e.target.value) || 0)} placeholder="0" className="w-20 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`${a.name}, ${a.input === 'm' ? 'metres' : 'hectares'}`} />
+            <input type="number" min="0" value={typed[a.id] ?? ''} onChange={(e) => setTyped((prev) => ({ ...prev, [a.id]: e.target.value }))} placeholder="0" className="w-20 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`${a.name}, ${a.input === 'm' ? 'metres' : 'hectares'}`} />
             <span className="text-xs text-muted-foreground w-5">{a.input}</span>
             {selected[a.id] > 0 && <span className="text-sm font-medium text-primary w-20 text-right">{formatCurrency(lineAmount(a, selected[a.id] || 0))}</span>}
           </div>
@@ -58,8 +56,8 @@ export default function ELMPaymentCalculator() {
         <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center animate-fade-in-up">
           <p className="text-sm text-muted-foreground">Total Annual ELM/SFI Payment</p>
           <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(totalAnnual)}</p>
-          <p className="text-sm text-muted-foreground mt-1">{formatCurrency(totalAnnual / 4)} a quarter (SFI26 pays in quarterly instalments)</p>
-          {totalAnnual > AGREEMENT_CAP && <p className="text-sm text-muted-foreground mt-1">Above the £100,000 agreement cap: SFI26 pays no more than {formatCurrency(AGREEMENT_CAP)} a year.</p>}
+          <p className="text-sm text-muted-foreground mt-1">{formatCurrency(Math.min(totalAnnual, AGREEMENT_CAP) / 4)} a quarter (SFI26 pays in quarterly instalments)</p>
+          {totalAnnual > AGREEMENT_CAP && <p className="text-sm text-muted-foreground mt-1">Above the {formatCurrency(AGREEMENT_CAP)} agreement cap. The Rural Payments service will not accept an application over it, so reduce the area.</p>}
         </div>
       )}
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">

@@ -7,20 +7,22 @@ function calculate(initial: number, monthly: number, years: number, returnRate: 
 
   let nominal = initial
   let totalContributions = initial
+  let realContributions = initial
 
   for (let m = 1; m <= months; m++) {
     nominal = nominal * (1 + monthlyReturn) + monthly
     totalContributions += monthly
+    realContributions += monthly / Math.pow(1 + inflationRate / 100, m / 12)
   }
 
   // Real value = purchasing power of the final nominal pot in today's money: nominal / (1 + i)^years.
-  // Contributions are taken at face value (not inflation-linked), so the real gain is real value - contributions.
+  // Each monthly payment is converted the same way, from the month it is made, so the real gain compares like with like.
   const real = nominal / Math.pow(1 + inflationRate / 100, years)
   const nominalGain = nominal - totalContributions
-  const realGain = real - totalContributions
+  const realGain = real - realContributions
   const totalReturn = totalContributions > 0 ? ((nominal - totalContributions) / totalContributions) * 100 : 0
-  // Inflation-adjusted (real) rate of return a year: (1 + r) / (1 + i) - 1, e.g. 7% and 3% give 3.88%
-  const realReturnRate = ((1 + returnRate / 100) / (1 + inflationRate / 100) - 1) * 100
+  // Inflation-adjusted (real) return a year. The pot compounds monthly, so 7% grows 7.23% over a year and gives 4.11% after 3% inflation
+  const realReturnRate = (Math.pow(1 + monthlyReturn, 12) / (1 + inflationRate / 100) - 1) * 100
 
   return { nominal, real, totalContributions, nominalGain, realGain, totalReturn, realReturnRate }
 }
@@ -34,9 +36,9 @@ export default function InvestmentReturnCalculator() {
 
   const i = parseFloat(initial.replace(/,/g,'')) || 0
   const m = parseFloat(monthly.replace(/,/g,'')) || 0
-  const y = parseInt(years) || 0
-  const r = parseFloat(returnRate) || 0
-  const inf = parseFloat(inflation) || 0
+  const y = Math.max(0, Math.min(70, parseInt(years) || 0))
+  const r = Math.max(-50, Math.min(50, parseFloat(returnRate) || 0))
+  const inf = Math.max(-50, Math.min(50, parseFloat(inflation) || 0))
   const result = useMemo(() => calculate(i, m, y, r, inf), [i, m, y, r, inf])
 
   return (
@@ -53,7 +55,7 @@ export default function InvestmentReturnCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-primary/10 p-5 text-center"><p className="text-sm text-muted-foreground">Nominal Value</p><p className="text-2xl font-bold text-primary mt-1">{formatCurrency(result.nominal)}</p><p className="text-xs text-muted-foreground">Growth: {formatCurrency(result.nominalGain)}</p></div>
-            <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-5 text-center"><p className="text-sm text-muted-foreground">Real Value (after inflation)</p><p className="text-2xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.real)}</p><p className="text-xs text-muted-foreground">Real growth: {formatCurrency(result.realGain)}</p><p className="text-xs text-muted-foreground mt-1">Nominal pot deflated to today's money; contributions are not inflation-linked.</p></div>
+            <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-5 text-center"><p className="text-sm text-muted-foreground">Real Value (after inflation)</p><p className="text-2xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.real)}</p><p className="text-xs text-muted-foreground">Real growth: {formatCurrency(result.realGain)}</p><p className="text-xs text-muted-foreground mt-1">Pot and contributions are both in today's money. The monthly payment stays the same and does not rise with inflation.</p></div>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Total Invested</p><p className="text-lg font-bold">{formatCurrency(result.totalContributions)}</p></div>

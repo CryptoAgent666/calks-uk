@@ -75,11 +75,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'scottish-income-tax-calculator',
     title: 'Scottish Income Tax Calculator',
-    description: 'Calculate Scottish income tax with all 6 bands: Starter, Basic, Intermediate, Higher, Advanced and Top rate for 2026/27.',
+    description: 'Work out Scottish income tax on all six bands, 19% to 48%, for 2026/27 and the bands proposed for 2027/28 in the Scottish Budget.',
     category: 'tax',
     icon: 'Receipt',
     keywords: ['scottish tax', 'scotland income tax', 'scottish tax bands', 'scottish rates'],
-    metaTitle: 'Scottish Income Tax Calculator 2026/27 — 6 Bands',
+    metaTitle: 'Scottish Income Tax Calculator 2026/27 and 2027/28',
     priority: 1,
     financialYear: '2026-27',
   },
@@ -878,7 +878,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'inflation-calculator',
     title: 'Inflation Calculator',
-    description: 'What money from past years is worth today on ONS CPI, CPIH and RPI data from 1987 to October 2026, the UK inflation rate by year, and a projection at a rate you choose.',
+    description: 'What money from past years is worth today on ONS CPI, CPIH and RPI data from 1987 to November 2026, the UK inflation rate by year, and a projection at a rate you choose.',
     category: 'tools',
     icon: 'Wrench',
     keywords: ['inflation', 'purchasing power', 'CPI', 'CPIH', 'RPI', 'money worth', 'value of money', 'UK inflation rate by year', '£100 in 2000 worth today', 'inflation adjusted'],
@@ -1394,11 +1394,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'landlord-tax-calculator',
     title: 'Landlord Tax Calculator (Section 24)',
-    description: 'Calculate tax on rental income including Section 24 mortgage interest relief for buy-to-let landlords.',
+    description: 'Work out tax on rental income with Section 24 mortgage interest relief, for 2026/27 and at the rates planned from April 2027, in Scotland or the rest of the UK.',
     category: 'tax',
     icon: 'Receipt',
     keywords: ['landlord tax', 'rental income tax', 'section 24', 'buy to let tax'],
-    metaTitle: 'UK Landlord Tax Calculator 2026 (Section 24)',
+    metaTitle: 'Landlord Tax Calculator 2026/27 and 2027/28',
     priority: 2,
   },
   {
@@ -1914,7 +1914,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // PENSION
   { slug: 'pension-lump-sum-calculator', title: 'Pension Lump Sum Calculator (PCLS)', description: 'Compare taking 0-100% as lump sum. See tax-free portion, tax on excess and remaining pot for drawdown.', category: 'pension', icon: 'PiggyBank', keywords: ['pension lump sum', 'PCLS', 'tax free cash', '25% pension', 'pension withdrawal'], priority: 2 , metaTitle: 'Pension Lump Sum Calculator UK 2026/27 (25% Tax-Free)' },
   // FARMING
-  { slug: 'elm-payment-calculator', title: 'ELM Payment Calculator', description: 'Calculate Sustainable Farming Incentive (SFI26) payments for common environmental actions. England, 2026 rates; £100,000 agreement cap.', category: 'farming', icon: 'Wheat', keywords: ['ELM', 'SFI', 'environmental land management', 'farming payments', 'BPS'], priority: 1 , metaTitle: 'ELM Payment Calculator UK 2026 — DEFRA' },
+  { slug: 'elm-payment-calculator', title: 'ELM Payment Calculator', description: 'Calculate Sustainable Farming Incentive (SFI26) payments for common environmental actions. England, 2026 rates; £100,000 agreement cap.', category: 'farming', icon: 'Wheat', keywords: ['ELM', 'SFI', 'environmental land management', 'farming payments', 'BPS'], priority: 1 , metaTitle: 'ELM Payment Calculator 2026: SFI26 Rates, England' },
   { slug: 'farm-tenancy-calculator', title: 'Farm Tenancy Rent Review Calculator', description: 'Compare your farm rent per hectare with Defra 2024/25 averages for England by tenancy, farm type and region, and see rent as a share of crop revenue.', category: 'farming', icon: 'Wheat', keywords: ['farm tenancy', 'rent review', 'agricultural rent', 'farm rent'], priority: 2 , metaTitle: 'Farm Tenancy Calculator UK 2026', related: ['land-rent-per-acre-calculator', 'farm-inheritance-tax-calculator', 'farm-operating-cost-calculator'] },
   {
     slug: 'land-rent-per-acre-calculator',

@@ -1,6 +1,7 @@
-// UK price index values from the ONS MM23 dataset, release of 18 November 2026
-// (October 2026 figures; next release 16 December 2026). Generated from the ONS CSV downloads,
-// do not hand-edit values:
+// UK price index values from the ONS MM23 dataset, release of 16 December 2026
+// (November 2026 figures; next release 20 January 2027). Generated from the ONS CSV downloads,
+// do not hand-edit values. EACH MONTH: change ONS_RELEASE and LATEST_INDEX_MONTH; the inflation page,
+// its FAQs, the pay rise page and their examples are worked out from them:
 //   CPI:  series D7BT, CPI INDEX 00: ALL ITEMS, 2015=100 (annual rate D7G7)
 //         https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23
 //   CPIH: series L522, CPIH INDEX 00: ALL ITEMS, 2015=100 (annual rate L55O)
@@ -16,7 +17,7 @@ export type InflationSeries = 'cpi' | 'cpih' | 'rpi'
 
 export const SERIES_LABEL: Record<InflationSeries, string> = { cpi: 'CPI', cpih: 'CPIH', rpi: 'RPI' }
 
-export const ONS_RELEASE = { published: '18 November 2026', next: '16 December 2026' }
+export const ONS_RELEASE = { published: '16 December 2026', next: '20 January 2027', bulletin: 'november2026' }
 
 export const CPI_ANNUAL_INDEX: Record<number, number> = {
   1988: 49.6, 1989: 52.2, 1990: 55.9, 1991: 60.1, 1992: 62.6, 1993: 64.2,
@@ -72,12 +73,18 @@ export const RPI_ANNUAL_RATE: Record<number, number> = {
 
 /** Latest published month: index levels and 12-month rates (%). */
 export const LATEST_INDEX_MONTH = {
-  label: 'October 2026',
+  label: 'November 2026',
+  /** The month before, and the month the next release covers. */
+  previousMonth: 'October',
+  nextMonth: 'December',
   year: 2026,
-  cpi: 144.9,
-  cpih: 144.6,
-  rpi: 424.5,
-  rate: { cpi: 3.6, cpih: 3.7, rpi: 4.2 } as Record<InflationSeries, number>,
+  cpi: 144.5,
+  cpih: 144.4,
+  rpi: 423.8,
+  rate: { cpi: 3.6, cpih: 3.6, rpi: 4.5 } as Record<InflationSeries, number>,
+  previousCpiRate: 3.6,
+  /** Lowest and highest 12-month CPI rate so far this year. */
+  yearRange: '2.6% in June to 3.6% in October and November',
 }
 
 const ANNUAL_INDEX: Record<InflationSeries, Record<number, number>> = {
@@ -127,4 +134,32 @@ export function inflationRateByYearTableHtml() {
     `<tr><td>${y}</td>${SERIES_ORDER.map((s) => `<td>${pct1(ANNUAL_RATE[s][y])}</td>`).join('')}</tr>`,
   ).join('')
   return `<table><thead><tr><th>Year</th><th>CPI</th><th>CPIH</th><th>RPI</th></tr></thead><tbody>${latest}${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">Annual average rates published by the ONS (series D7G7, L55O and CZBH); the top row is the 12-month rate for the latest month.</p>`
+}
+
+const L = LATEST_INDEX_MONTH
+const cpi2000 = CPI_ANNUAL_INDEX[2000]
+const multiplier = L.cpi / cpi2000
+/** Figures for the prose, example and FAQs of the pages that quote the latest month. */
+export const INFLATION = {
+  worth2000: gbp2(worthNow(100, 'cpi', 2000)!),
+  worth2000Cpih: gbp2(worthNow(100, 'cpih', 2000)!),
+  worth2000Rpi: gbp2(worthNow(100, 'rpi', 2000)!),
+  multiplier: multiplier.toFixed(4),
+  risePct: pct1((multiplier - 1) * 100),
+  buyingPower2000: gbp2((100 * cpi2000) / L.cpi),
+  cashSince2020: gbp2((100 * CPI_ANNUAL_INDEX[2020]) / L.cpi),
+  salary2020: gbp2(worthNow(30_000, 'cpi', 2020)!),
+  cpi: pct1(L.rate.cpi),
+  cpih: pct1(L.rate.cpih),
+  rpi: pct1(L.rate.rpi),
+  /** Real return on savings paying 4.5% at the latest CPI rate, and the subtraction shortcut. */
+  realOn45: `${((1.045 / (1 + L.rate.cpi / 100) - 1) * 100).toFixed(2)}%`,
+  realOn45Shortcut: pct1(4.5 - L.rate.cpi),
+  cpiFactor: (1 + L.rate.cpi / 100).toFixed(3),
+  /** What a 3% pay rise is worth in real terms. */
+  payRise3Real: pct1(Math.abs((1.03 / (1 + L.rate.cpi / 100) - 1) * 100)),
+  change:
+    L.rate.cpi === L.previousCpiRate
+      ? `unchanged from ${L.previousMonth}`
+      : `${L.rate.cpi > L.previousCpiRate ? 'up' : 'down'} from ${pct1(L.previousCpiRate)} in ${L.previousMonth}`,
 }

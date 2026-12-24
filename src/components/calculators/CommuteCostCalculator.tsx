@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { PETROL_P } from '@/data/fuel-prices'
 
 function calculate(distanceMiles: number, daysPerWeek: number, weeksPerYear: number, mode: string, fuelPriceP: number, mpg: number, trainMonthly: number, busMonthly: number) {
   const annualMiles = distanceMiles * 2 * daysPerWeek * weeksPerYear
@@ -31,12 +32,12 @@ export default function CommuteCostCalculator() {
   const [days, setDays] = useState('5')
   const [weeks, setWeeks] = useState('48')
   const [mode, setMode] = useState('car')
-  const [fuel, setFuel] = useState('151') // UK average petrol, DESNZ w/c 14 Dec 2026 (150.60p)
+  const [fuel, setFuel] = useState(String(PETROL_P)) // UK average petrol
   const [mpg, setMpg] = useState('40')
   const [train, setTrain] = useState('200')
   const [bus, setBus] = useState('70')
 
-  const result = useMemo(() => calculate(parseFloat(distance)||0, parseInt(days)||5, parseInt(weeks)||48, mode, parseFloat(fuel)||151, parseFloat(mpg)||40, parseFloat(train)||0, parseFloat(bus)||0), [distance, days, weeks, mode, fuel, mpg, train, bus])
+  const result = useMemo(() => calculate(parseFloat(distance)||0, parseInt(days)||5, parseInt(weeks)||48, mode, parseFloat(fuel)||PETROL_P, parseFloat(mpg)||40, parseFloat(train)||0, parseFloat(bus)||0), [distance, days, weeks, mode, fuel, mpg, train, bus])
 
   return (
     <div className="space-y-6">

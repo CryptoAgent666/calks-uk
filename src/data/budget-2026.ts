@@ -16,7 +16,7 @@ export const BUDGET_2026_DATE = 'Wednesday 28 October 2026'
 export const BUDGET_2026_DATE_SHORT = '28 October 2026'
 export const BUDGET_2026_DATE_ISO = '2026-10-28'
 /** Date shown in the component status line; bump on every revision of this page. */
-export const PAGE_UPDATED = '4 December 2026'
+export const PAGE_UPDATED = '24 December 2026'
 
 /** HM Treasury: Budget 2026 document. */
 export const BUDGET_2026_SOURCE_URL =
@@ -148,7 +148,7 @@ export const APRIL_2027_SCHEDULE: ScheduleItem[] = [
     from: '20% / 40% / 45%',
     to: '24% / 44% / 49%',
     detail:
-      'Budget 2026 plans property rates of 24%, 44% and 49% for England, Wales and Northern Ireland in place of the 22%, 42% and 47% in Finance Act 2026, through Finance Bill 2026-27, which is not yet law; the devolved governments of Scotland and Wales can set property income rates under their income tax powers.',
+      'Budget 2026 plans property rates of 24%, 44% and 49% for England, Wales and Northern Ireland in place of the 22%, 42% and 47% in Finance Act 2026, through Finance Bill 2026-27, which is not yet law. Scotland sets its own: the Scottish Budget of 3 December 2026 proposes 25% to 54%, 6 points above each Scottish rate.',
     ...OOTLAR,
   },
   {
@@ -253,7 +253,7 @@ export const APRIL_2027_SCHEDULE: ScheduleItem[] = [
     from: 'None',
     to: '£100 for council tax bands A to D in England',
     detail:
-      'A £100 payment made through the council tax system to up to 20 million households in England; the devolved governments receive their share through the Barnett formula.',
+      'A £100 payment made through the council tax system to up to 20 million households in England; Wales and Scotland have since announced their own £100 schemes.',
     ...BUDGET_DOC,
   },
   {

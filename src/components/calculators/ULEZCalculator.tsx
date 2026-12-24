@@ -30,9 +30,11 @@ export default function ULEZCalculator() {
   const [ccDays, setCcDays] = useState('3')
   const [autopay, setAutopay] = useState(true)
 
-  const d = parseInt(days) || 0
-  const cd = parseInt(ccDays) || 0
-  const result = useMemo(() => calculate(euro, fuel, d, cc, cd, autopay), [euro, fuel, d, cc, cd, autopay])
+  const d = Math.min(7, Math.max(0, parseInt(days) || 0))
+  const cd = Math.min(7, Math.max(0, parseInt(ccDays) || 0))
+  // The Congestion Charge zone is inside the ULEZ, so every day in it is a ULEZ day too
+  const ulezDays = cc ? Math.max(d, cd) : d
+  const result = useMemo(() => calculate(euro, fuel, ulezDays, cc, cd, autopay), [euro, fuel, ulezDays, cc, cd, autopay])
 
   return (
     <div className="space-y-6">

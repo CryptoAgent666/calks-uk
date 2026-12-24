@@ -1,5 +1,19 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-24 (round 29) — December releases, £100 energy payment, 2027/28 rates
+
+December releases sweep plus the twenty-ninth `/calkcheck` pass (report: `AUDIT-2026-12-24.md`): the 20 pages from round 11 (19 October, `AUDIT-2026-10-19-c.md`). 108 defects, 8 HIGH, 52 MED, 48 LOW.
+
+**HIGH:** investment return showed the wrong real growth when paying in monthly (contributions were not discounted); university cost charged a full fee for a placement year (£39,160 of tuition, now £31,900); energy payment described as England only; EPC pages gave the band E letting minimum as UK law and promised 2 to 3 bands from a heat pump; season ticket FAQ on railcards, Congestion Charge residents' benefits exception, rolling 40-year MOT exemption.
+
+**Data modules:** `fuel-prices.ts`, `ons-rents.ts` and `scottish-income-tax.ts` are new, and `uk-inflation-index.ts` now also feeds prose. `npm run update:fuel` reads the DESNZ weekly CSV and rewrites the pump prices and their ledger entries.
+
+**December releases:** pump prices w/c 21 December (148.3p / 181.7p), ONS November CPI 3.6%, CPIH 3.6%, RPI 4.5%, November rents, UK HPI October in rent vs buy, Scottish Budget 2027/28 (income tax, property rates, business rates), council tax referendum limits for 2027/28 (3% plus 2%, proposed), Scottish council tax bands I and J from April 2028.
+
+**Engines and UI:** landlord tax compares 2026/27 with planned 2027/28 rates in both tax systems; energy bill accepts the rates on your own bill; university cost has five course types and the £10,050 cap; maintenance loan no longer reads "40k" or a blank as £0 income; ELM accepts 0.05 ha; ULEZ, season ticket, LED, electricity and double glazing inputs are clamped; ISA calculators work with no monthly payment.
+
+Ledger now 2,161 entries; 1,709 guards.
+
 ## 2026-12-21 — Pump prices w/c 14 December, UK HPI October
 
 Monitor alert of 21 December (19 sources), checked by hand. Pump prices moved to the DESNZ week of 14 December (150.60p petrol / 184.74p diesel, from 153.62p / 187.44p): defaults 151p / 185p in six calculators; cost per mile (17.2p at 40 mpg), gallon £6.86, tax share (78.05p, about 52%), EV comparisons (fuel saving about £715 a year at calculator defaults), commute, road trip and cost-per-mile examples recomputed. Price per square foot rolled to UK HPI October 2026 (London £536,220 → about £520/sq ft, North East £168,230 → about £165; UK £273,000 unchanged) plus the local-authority figures. False positives: 13 legislation.gov.uk pages (old dc:modified or editorial notes; RRA 2025 s.31 and ERA 2025 s.30 unchanged), gov.uk council tax (minor edit), NS&I history (only certificate renewal rates moved, 17 Dec), CG65735, Premium Bonds 4.35% unchanged. Ledger 2,142 entries; 18 new guards; RATES_VERIFIED 21 December 2026.

@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getWebPageSchema, getBreadcrumbSchema } from '@/utils/seo'
 
 const schemas = [
-  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-21'),
+  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-24'),
   getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Updates', url: '/updates/' },
@@ -24,6 +24,47 @@ const schemas = [
     <p class="text-sm text-muted-foreground mb-8">Rate changes, new calculators and site improvements</p>
 
     <div class="space-y-8">
+      <!-- 24 December 2026 — December releases and calkcheck round 29 -->
+      <article class="relative pl-8 border-l-2 border-primary/20">
+        <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+        <div class="mb-2">
+          <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+            December 2026
+          </span>
+        </div>
+        <h2 class="text-lg font-semibold mb-2">£100 energy payment, 2027/28 rates and December figures</h2>
+        <ul class="text-sm text-muted-foreground space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">£100 energy payment.</strong> The <a href="/calculator/energy-bill-calculator/" class="text-primary hover:underline">energy bill</a> and <a href="/calculator/council-tax-calculator/" class="text-primary hover:underline">council tax</a> pages now explain how the £100 works in England, Wales and Scotland. In England it goes to homes in council tax bands A to D that are your main home on 4 January 2027. If you do not pay council tax by Direct Debit, give your council your bank details by 1 March 2027. The energy bill calculator can also use the rates from your own bill.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Scotland 2027/28.</strong> The <a href="/calculator/scottish-income-tax-calculator/" class="text-primary hover:underline">Scottish income tax</a> calculator has the bands proposed in the Scottish Budget of 3 December, and the <a href="/calculator/landlord-tax-calculator/" class="text-primary hover:underline">landlord tax</a> calculator compares 2026/27 with the planned property rates for 2027/28 in every UK nation.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Inflation, rents and pump prices.</strong> The <a href="/calculator/inflation-calculator/" class="text-primary hover:underline">inflation</a> calculator runs to November 2026 (CPI 3.6%, RPI 4.5%), the <a href="/calculator/cost-of-living-comparison-calculator/" class="text-primary hover:underline">city comparison</a> uses November rents, and fuel pages use the week of 21 December 2026: 148.3p a litre for petrol and 181.7p for diesel.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">University costs.</strong> The <a href="/calculator/university-cost-calculator/" class="text-primary hover:underline">university cost</a> calculator applies the £10,050 fee cap from 2027/28 and has a separate option for a placement year, which costs up to 20% of the full fee. It used to charge a full fee for that year, about £7,800 too much.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Investments and ISAs.</strong> The <a href="/calculator/investment-return-calculator/" class="text-primary hover:underline">investment return</a> calculator could show negative real growth for people paying in monthly, because it did not adjust the contributions for inflation. That is corrected. The ISA calculators now also work for a lump sum with no monthly payment.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Motoring and travel.</strong> The <a href="/calculator/ulez-calculator/" class="text-primary hover:underline">ULEZ</a> calculator counts Congestion Charge days correctly when they exceed ULEZ days, and the <a href="/calculator/train-season-ticket-calculator/" class="text-primary hover:underline">season ticket</a>, <a href="/calculator/mot-date-calculator/" class="text-primary hover:underline">MOT</a> and <a href="/calculator/congestion-charge-calculator/" class="text-primary hover:underline">Congestion Charge</a> pages have corrected rules on railcards, vehicles over 40 years old and residents on benefits.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Home energy.</strong> The <a href="/calculator/epc-rating-comparison-calculator/" class="text-primary hover:underline">EPC comparison</a>, <a href="/calculator/double-glazing-calculator/" class="text-primary hover:underline">double glazing</a>, <a href="/calculator/led-savings-calculator/" class="text-primary hover:underline">LED</a>, <a href="/calculator/ev-charging-calculator/" class="text-primary hover:underline">EV charging</a> and <a href="/calculator/solar-panel-calculator/" class="text-primary hover:underline">solar</a> pages now use Energy Saving Trust, English Housing Survey and December 2026 supplier figures.</span>
+          </li>
+        </ul>
+      </article>
+
       <!-- 21 December 2026 — monitor alert: pump prices w/c 14 December, house prices for October -->
       <article class="relative pl-8 border-l-2 border-primary/20">
         <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
