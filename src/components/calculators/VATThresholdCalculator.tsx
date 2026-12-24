@@ -42,7 +42,7 @@ export default function VATThresholdCalculator() {
   const [simpleMonthly, setSimpleMonthly] = useState('6000')
   const [monthsTrading, setMonthsTrading] = useState('12')
 
-  const parse = (s: string) => parseFloat(s.replace(/,/g, '')) || 0
+  const parse = (s: string) => parseFloat(s.replace(/[£,\s]/g, '')) || 0
   const sm = parse(simpleMonthly)
   const mt = parseInt(monthsTrading) || 0
   const monthly = revenues.map(parse)

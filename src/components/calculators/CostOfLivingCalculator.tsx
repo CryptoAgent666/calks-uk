@@ -59,7 +59,7 @@ export default function CostOfLivingCalculator() {
   const totalMonthly = Object.values(costs).reduce((s, v) => s + Math.max(0, parseFloat(v) || 0), 0)
   const totalAnnual = totalMonthly * 12
 
-  const s = Math.max(0, parseFloat(salary.replace(/,/g, '')) || 0)
+  const s = Math.max(0, parseFloat(salary.replace(/[£,\s]/g, '')) || 0)
   // Take-home after income tax and employee NI only (no pension, student loan or other deductions)
   const monthlyTakeHome = annualTakeHome(s, scotland) / 12
   const surplus = monthlyTakeHome - totalMonthly

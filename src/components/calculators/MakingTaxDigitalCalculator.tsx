@@ -23,7 +23,7 @@ function calculate(years: YearIncome[]) {
   return { rows, phase, businesses, updatesPerYear: businesses * 4 }
 }
 
-const money = (value: string) => Math.max(0, parseFloat(value.replace(/,/g, '')) || 0)
+const money = (value: string) => Math.max(0, parseFloat(value.replace(/[£,\s]/g, '')) || 0)
 
 export default function MakingTaxDigitalCalculator() {
   const [income, setIncome] = useState(PHASES.map(() => ({ selfEmployment: '55000', rent: '0' })))

@@ -55,7 +55,7 @@ function calculate(weeklyPay: number) {
 export default function MaternityPayCalculator() {
   const [weeklyPay, setWeeklyPay] = useState('600')
 
-  const w = parseFloat(weeklyPay.replace(/,/g, '')) || 0
+  const w = parseFloat(weeklyPay.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(w), [w])
 
   return (

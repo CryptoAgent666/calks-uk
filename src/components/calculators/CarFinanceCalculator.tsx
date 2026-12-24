@@ -57,11 +57,11 @@ export default function CarFinanceCalculator() {
   const [term, setTerm] = useState('48')
   const [balloon, setBalloon] = useState('40')
 
-  const p = parseFloat(price.replace(/,/g,'')) || 0
-  const d = parseFloat(deposit.replace(/,/g,'')) || 0
-  const a = parseFloat(apr) || 0
-  const la = parseFloat(loanApr) || 0
-  const t = parseInt(term) || 0
+  const p = parseFloat(price.replace(/[£,\s]/g, '')) || 0
+  const d = parseFloat(deposit.replace(/[£,\s]/g, '')) || 0
+  const a = Math.min(100, parseFloat(apr) || 0)
+  const la = Math.min(100, parseFloat(loanApr) || 0)
+  const t = Math.min(120, parseInt(term) || 0)
   const b = parseFloat(balloon) || 0
   const selectedApr = type === 'loan' ? la : a
   const result = useMemo(() => calculate(p, d, type, selectedApr, t, b), [p, d, type, selectedApr, t, b])

@@ -108,8 +108,8 @@ export default function UniversalCreditCalculator() {
   const [london, setLondon] = useState(false)
   const [otherExempt, setOtherExempt] = useState(false)
 
-  const e = parseFloat(earnings.replace(/,/g, '')) || 0
-  const r = parseFloat(rent.replace(/,/g, '')) || 0
+  const e = parseFloat(earnings.replace(/[£,\s]/g, '')) || 0
+  const r = parseFloat(rent.replace(/[£,\s]/g, '')) || 0
   const c = parseInt(children) || 0
   const result = useMemo(
     () => calculate(status, c, e, r, housing, health, eldestPre2017, london, otherExempt),

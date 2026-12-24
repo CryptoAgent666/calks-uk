@@ -13,7 +13,7 @@ import {
 } from '@/data/second-job'
 import { NI_PRIMARY_THRESHOLD, NI_UPPER_EARNINGS_LIMIT, PERSONAL_ALLOWANCE } from '@/data/tax-trap'
 
-const num = (s: string) => parseFloat(s.replace(/,/g, '')) || 0
+const num = (s: string) => parseFloat(s.replace(/[£,\s]/g, '')) || 0
 const inputClass =
   'w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 const selectClass =

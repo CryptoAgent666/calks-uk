@@ -47,8 +47,8 @@ export default function PostgraduateLoanCalculator() {
   const [salary, setSalary] = useState('35000')
   const [ugPlan, setUgPlan] = useState<UgPlan>('none')
 
-  const b = parseFloat(balance.replace(/,/g,'')) || 0
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(b, s, ugPlan), [b, s, ugPlan])
   const ug = ugPlan === 'none' ? null : UG_PLANS[ugPlan]
 

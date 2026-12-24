@@ -145,8 +145,8 @@ export default function CarImportDutyCalculator() {
   const [lhd, setLhd] = useState(true)
   const [outOfHours, setOutOfHours] = useState(false)
 
-  const v = parseFloat(value.replace(/,/g,'')) || 0
-  const s = parseFloat(shipping.replace(/,/g,'')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(shipping.replace(/[£,\s]/g, '')) || 0
   const c = parseInt(co2) || 0
   const originInfo = ORIGINS[origin] ?? ORIGINS.other
   const result = useMemo(() => calculate({

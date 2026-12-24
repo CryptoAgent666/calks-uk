@@ -108,7 +108,7 @@ export default function RentVsBuyCalculator() {
   const [sell, setSell] = useState('1.8')
   const [invest, setInvest] = useState('4')
 
-  const num = (v: string) => parseFloat(v.replace(/,/g, '')) || 0
+  const num = (v: string) => parseFloat(v.replace(/[£,\s]/g, '')) || 0
   const inputs: Inputs = {
     price: num(price), deposit: num(deposit), rate: num(rate), term: parseInt(term) || 0, rent: num(rent),
     houseGrowth: num(hGrowth), rentGrowth: num(rGrowth), years: parseInt(years) || 0, firstTimeBuyer: ftb,

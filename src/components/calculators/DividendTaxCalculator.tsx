@@ -50,8 +50,8 @@ export default function DividendTaxCalculator() {
   const [dividends, setDividends] = useState('')
   const [otherIncome, setOtherIncome] = useState('12570')
 
-  const d = parseFloat(dividends.replace(/,/g, '')) || 0
-  const o = parseFloat(otherIncome.replace(/,/g, '')) || 0
+  const d = parseFloat(dividends.replace(/[£,\s]/g, '')) || 0
+  const o = parseFloat(otherIncome.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(d, o), [d, o])
 
   return (

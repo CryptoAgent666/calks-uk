@@ -62,7 +62,7 @@ function calculate(salary: number, planIds: PlanId[]) {
 }
 
 function MonthlyRepayments() {
-  const [salary, setSalary] = useState('')
+  const [salary, setSalary] = useState('32,000')
   const [selectedPlans, setSelectedPlans] = useState<PlanId[]>(['plan2'])
 
   // /calculator/student-loan-plan4-calculator/ redirects here with #plan-4 (read after mount, see CalcTabs)
@@ -70,7 +70,7 @@ function MonthlyRepayments() {
     if (window.location.hash === '#plan-4') setSelectedPlans(['plan4'])
   }, [])
 
-  const gross = parseFloat(salary.replace(/,/g, '')) || 0
+  const gross = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
 
   const togglePlan = (planId: PlanId) => {
     setSelectedPlans((prev) =>

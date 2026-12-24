@@ -34,7 +34,7 @@ export default function DebtToIncomeCalculator() {
   const [sl, setSl] = useState('0')
   const [other, setOther] = useState('0')
 
-  const i = parseFloat(income.replace(/,/g,'')) || 0
+  const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(i, parseFloat(mortgage)||0, parseFloat(car)||0, parseFloat(cards)||0, parseFloat(loans)||0, parseFloat(sl)||0, parseFloat(other)||0), [income, mortgage, car, cards, loans, sl, other])
 
 

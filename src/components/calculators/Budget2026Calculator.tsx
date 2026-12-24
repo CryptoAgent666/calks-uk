@@ -39,7 +39,7 @@ import {
 
 type Rates = { basic: number; higher: number; additional: number }
 
-const num = (s: string) => parseFloat(s.replace(/,/g, '')) || 0
+const num = (s: string) => parseFloat(s.replace(/[£,\s]/g, '')) || 0
 const pence = (p: number) => `${p.toFixed(2)}p`
 // Adjusted net income at which the allowance is fully withdrawn (£100,000 + 2 x £12,570 = £125,140).
 const PA_TAPER_END = PA_TAPER_START + 2 * PERSONAL_ALLOWANCE

@@ -93,7 +93,7 @@ export default function AnnualTaxSummaryCalculator() {
   const [giftAid, setGiftAid] = useState('0')
   const [scottish, setScottish] = useState(false)
 
-  const result = useMemo(() => calculate(parseFloat(salary.replace(/,/g,''))||0, parseFloat(dividends.replace(/,/g,''))||0, parseFloat(selfEmp.replace(/,/g,''))||0, parseFloat(rental.replace(/,/g,''))||0, parseFloat(cg.replace(/,/g,''))||0, parseFloat(pension.replace(/,/g,''))||0, parseFloat(giftAid.replace(/,/g,''))||0, scottish), [salary, dividends, selfEmp, rental, cg, pension, giftAid, scottish])
+  const result = useMemo(() => calculate(parseFloat(salary.replace(/[£,\s]/g, ''))||0, parseFloat(dividends.replace(/[£,\s]/g, ''))||0, parseFloat(selfEmp.replace(/[£,\s]/g, ''))||0, parseFloat(rental.replace(/[£,\s]/g, ''))||0, parseFloat(cg.replace(/[£,\s]/g, ''))||0, parseFloat(pension.replace(/[£,\s]/g, ''))||0, parseFloat(giftAid.replace(/[£,\s]/g, ''))||0, scottish), [salary, dividends, selfEmp, rental, cg, pension, giftAid, scottish])
 
 
   return (

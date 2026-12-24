@@ -79,7 +79,7 @@ export default function AnnualInvestmentAllowanceCalculator() {
     setTaxRate(TAX_RATES[type][0].value)
   }
 
-  const s = parseFloat(spending.replace(/,/g,'')) || 0
+  const s = parseFloat(spending.replace(/[£,\s]/g, '')) || 0
   const t = TAX_RATES[businessType].find((r) => r.value === taxRate)?.rate ?? 0
   const result = useMemo(() => calculate(s, t, businessType, assetType, isNew), [s, t, businessType, assetType, isNew])
   const selectClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'

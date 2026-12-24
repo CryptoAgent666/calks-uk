@@ -74,7 +74,7 @@ function calculate(annualCost: number) {
 
 function SameBudget() {
   const [cost, setCost] = useState('60000')
-  const c = parseFloat(cost.replace(/,/g,'')) || 0
+  const c = parseFloat(cost.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(c), [c])
 
   return (

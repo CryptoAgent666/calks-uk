@@ -5,10 +5,10 @@ function fmt(n: number) {
 }
 
 export default function DiscountCalculator() {
-  const [price, setPrice] = useState('')
-  const [discount, setDiscount] = useState('')
-  const [finalPrice, setFinalPrice] = useState('')
-  const [originalForFinal, setOriginalForFinal] = useState('')
+  const [price, setPrice] = useState('80')
+  const [discount, setDiscount] = useState('25')
+  const [finalPrice, setFinalPrice] = useState('60')
+  const [originalForFinal, setOriginalForFinal] = useState('80')
 
   const p = parseFloat(price) || 0
   const d = parseFloat(discount) || 0

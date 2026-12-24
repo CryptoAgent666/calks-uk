@@ -39,6 +39,7 @@ function scottishTax(gross: number): number {
 
 // National Minimum Wage rates from 1 April 2026 (gov.uk/national-minimum-wage-rates)
 const NLW_21_PLUS = 12.71
+const NLW_21_PLUS_APRIL_2027 = 13.21
 const NMW_18_20 = 10.85
 const NMW_UNDER_18_APPRENTICE = 8.0
 
@@ -81,7 +82,7 @@ export default function HourlyToSalaryCalculator() {
   const [weeks, setWeeks] = useState('52')
 
   const h = parseFloat(hourly) || 0
-  const a = parseFloat(annual.replace(/,/g, '')) || 0
+  const a = parseFloat(annual.replace(/[£,\s]/g, '')) || 0
   const hw = parseFloat(hours) || 0
   const dw = parseFloat(days) || 0
   const wk = parseFloat(weeks) || 0
@@ -125,8 +126,9 @@ export default function HourlyToSalaryCalculator() {
           </div>
         )}
         <div>
-          <label className="block text-sm font-medium mb-2">Hours per Week</label>
-          <input type="number" min="1" max={MAX_HOURS} step="0.5" value={hours} onChange={(e) => setHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Hours per Week" />
+          <label className="block text-sm font-medium mb-2">Paid Hours per Week</label>
+          <input type="number" min="1" max={MAX_HOURS} step="0.5" value={hours} onChange={(e) => setHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Paid Hours per Week" />
+          <p className="text-xs text-muted-foreground mt-1">Leave out unpaid breaks</p>
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Days per Week</label>
@@ -166,6 +168,9 @@ export default function HourlyToSalaryCalculator() {
                 ? <>£{result.hourlyRate.toFixed(2)} an hour is below every National Minimum Wage rate, including the £{NMW_UNDER_18_APPRENTICE.toFixed(2)} apprentice and under-18 rate.</>
                 : <>£{result.hourlyRate.toFixed(2)} an hour is below the National Living Wage of £{NLW_21_PLUS.toFixed(2)} for workers aged 21 and over (from 1 April 2026). Lower minimums apply at 18 to 20 (£{NMW_18_20.toFixed(2)}) and for under-18s and apprentices (£{NMW_UNDER_18_APPRENTICE.toFixed(2)}).</>}
             </div>
+          )}
+          {!result.belowNLW && Math.round(result.hourlyRate * 100) < Math.round(NLW_21_PLUS_APRIL_2027 * 100) && (
+            <p className="col-span-2 sm:col-span-4 text-xs text-muted-foreground">The National Living Wage rises to £{NLW_21_PLUS_APRIL_2027.toFixed(2)} on 1 April 2027, so this rate will be too low for anyone aged 21 or over from that date.</p>
           )}
           <p className="col-span-2 sm:col-span-4 text-xs text-muted-foreground">Take-home uses 2026/27 income tax ({region === 'scotland' ? 'Scottish rates' : 'England, Wales and Northern Ireland'}) and employee National Insurance, with no pension or student loan deductions. Reduce the weeks per year for any unpaid weeks off.</p>
         </div>

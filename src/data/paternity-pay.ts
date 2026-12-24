@@ -97,6 +97,7 @@ export function paternityDates(dueIso: string) {
     noticeBy: iso(qwEnd),
     latestStartForPay: iso(latestStart),
     leaveEndsBy: iso(leaveEnd),
+    leaveEndsByNI: iso(due + 56 * DAY_MS - DAY_MS), // Northern Ireland: within 56 days of the birth (nidirect)
   }
 }
 

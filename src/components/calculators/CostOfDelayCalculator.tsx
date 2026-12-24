@@ -39,7 +39,7 @@ export default function CostOfDelayCalculator() {
   const [delay, setDelay] = useState('5')
   const [total, setTotal] = useState('30')
 
-  const m = parseFloat(monthly.replace(/,/g,'')) || 0
+  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(returnRate) || 0
   const d = parseInt(delay) || 0
   const t = parseInt(total) || 0

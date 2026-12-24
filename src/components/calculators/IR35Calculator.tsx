@@ -94,7 +94,7 @@ export default function IR35Calculator() {
 
   const dr = parseFloat(dayRate) || 0
   const d = parseInt(days) || 0
-  const ex = parseFloat(expenses.replace(/,/g, '')) || 0
+  const ex = parseFloat(expenses.replace(/[£,\s]/g, '')) || 0
 
   const outside = useMemo(() => calculateOutside(dr, d, ex, region), [dr, d, ex, region])
   const inside = useMemo(() => calculateInside(dr, d, region), [dr, d, region])

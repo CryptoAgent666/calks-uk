@@ -36,7 +36,7 @@ export default function ScottishIncomeTaxCalculator() {
   // Opens on the worked example (£50,000), so a result shows at once.
   const [income, setIncome] = useState('50,000')
   const [year, setYear] = useState<ScottishYear>('2026/27')
-  const gross = parseFloat(income.replace(/,/g, '')) || 0
+  const gross = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(gross, year), [gross, year])
   const saving2027 = useMemo(() => calculate(gross, '2026/27').totalTax - calculate(gross, '2027/28').totalTax, [gross])
 

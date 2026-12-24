@@ -53,7 +53,7 @@ export default function EmployerCostCalculator() {
   const [pensionBasis, setPensionBasis] = useState<PensionBasis>('qualifying')
   const [levy, setLevy] = useState(false)
 
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(s, Math.max(0, parseFloat(pension) || 0), parseFloat(training)||0, parseFloat(equipment)||0, parseFloat(recruitment)||0, parseFloat(benefits)||0, claimAllowance, pensionBasis, levy), [s, pension, training, equipment, recruitment, benefits, claimAllowance, pensionBasis, levy])
 
   return (

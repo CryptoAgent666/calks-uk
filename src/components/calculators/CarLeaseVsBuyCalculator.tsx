@@ -60,8 +60,8 @@ export default function CarLeaseVsBuyCalculator() {
   const [dep, setDep] = useState('15')
   const [electric, setElectric] = useState(false)
 
-  const p = parseFloat(price.replace(/,/g,'')) || 0
-  const result = useMemo(() => calculate(p, parseFloat(leaseM)||0, parseInt(leaseT)||36, parseFloat(leaseDep.replace(/,/g,''))||0, parseFloat(buyDep.replace(/,/g,''))||0, parseFloat(rate)||0, parseInt(finTerm)||36, parseFloat(dep)||15, electric), [p, leaseM, leaseT, leaseDep, buyDep, rate, finTerm, dep, electric])
+  const p = parseFloat(price.replace(/[£,\s]/g, '')) || 0
+  const result = useMemo(() => calculate(p, parseFloat(leaseM)||0, Math.min(120, parseInt(leaseT)||36), parseFloat(leaseDep.replace(/[£,\s]/g, ''))||0, parseFloat(buyDep.replace(/[£,\s]/g, ''))||0, Math.min(100, parseFloat(rate)||0), Math.min(120, parseInt(finTerm)||36), parseFloat(dep)||15, electric), [p, leaseM, leaseT, leaseDep, buyDep, rate, finTerm, dep, electric])
 
   return (
     <div className="space-y-6">

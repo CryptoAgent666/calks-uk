@@ -57,7 +57,7 @@ export default function CriticalIllnessCalculator() {
   const [term, setTerm] = useState('25')
   const [smoker, setSmoker] = useState(false)
 
-  const c = parseFloat(cover.replace(/,/g,'')) || 0
+  const c = parseFloat(cover.replace(/[£,\s]/g, '')) || 0
   const a = parseInt(age) || 35
   const t = parseInt(term) || 25
   const result = useMemo(() => calculate(c, a, t, smoker), [c, a, t, smoker])

@@ -56,9 +56,9 @@ export default function CreditCardRepaymentCalculator() {
   const [apr, setApr] = useState('22.9')
   const [payment, setPayment] = useState('100')
 
-  const b = parseFloat(balance.replace(/,/g, '')) || 0
+  const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
   const a = apr.trim() === '' ? NaN : parseFloat(apr)
-  const p = parseFloat(payment.replace(/,/g, '')) || 0
+  const p = parseFloat(payment.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(b, a, p), [b, a, p])
 
   return (

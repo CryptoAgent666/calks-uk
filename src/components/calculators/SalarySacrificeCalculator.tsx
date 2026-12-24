@@ -124,8 +124,8 @@ export default function SalarySacrificeCalculator() {
   const [type, setType] = useState<Mode>('sacrifice')
   const [scotland, setScotland] = useState(false)
 
-  const s = parseFloat(salary.replace(/,/g, '')) || 0
-  const a = parseFloat(amount.replace(/,/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
+  const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(s, Math.min(a, s), type, scotland), [s, a, type, scotland])
   const isSacrifice = type !== 'relief'
   const isBenefit = type === 'benefit'

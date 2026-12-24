@@ -61,7 +61,7 @@ export default function VatReturnCalculator() {
   const [purch5, setPurch5] = useState('0')
   const [purchNoVat, setPurchNoVat] = useState('0')
 
-  const result = useMemo(() => calculate(parseFloat(salesStd.replace(/,/g,''))||0, parseFloat(sales5.replace(/,/g,''))||0, parseFloat(salesZero.replace(/,/g,''))||0, parseFloat(salesExempt.replace(/,/g,''))||0, parseFloat(purchStd.replace(/,/g,''))||0, parseFloat(purch5.replace(/,/g,''))||0, parseFloat(purchNoVat.replace(/,/g,''))||0), [salesStd, sales5, salesZero, salesExempt, purchStd, purch5, purchNoVat])
+  const result = useMemo(() => calculate(parseFloat(salesStd.replace(/[£,\s]/g, ''))||0, parseFloat(sales5.replace(/[£,\s]/g, ''))||0, parseFloat(salesZero.replace(/[£,\s]/g, ''))||0, parseFloat(salesExempt.replace(/[£,\s]/g, ''))||0, parseFloat(purchStd.replace(/[£,\s]/g, ''))||0, parseFloat(purch5.replace(/[£,\s]/g, ''))||0, parseFloat(purchNoVat.replace(/[£,\s]/g, ''))||0), [salesStd, sales5, salesZero, salesExempt, purchStd, purch5, purchNoVat])
 
 
   return (

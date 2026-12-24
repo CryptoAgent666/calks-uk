@@ -39,11 +39,11 @@ export default function SavingsGoalCalculator() {
   const [rate, setRate] = useState('4.5')
   const [targetYears, setTargetYears] = useState('5')
 
-  const g = parseFloat(goal.replace(/,/g,'')) || 0
-  const c = parseFloat(current.replace(/,/g,'')) || 0
-  const m = parseFloat(monthly.replace(/,/g,'')) || 0
-  const r = parseFloat(rate) || 0
-  const ty = parseInt(targetYears) || 0
+  const g = parseFloat(goal.replace(/[£,\s]/g, '')) || 0
+  const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
+  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
+  const r = Math.min(100, parseFloat(rate) || 0)
+  const ty = Math.min(100, parseInt(targetYears) || 0)
 
   const result = useMemo(() => calculate(g, c, m, r), [g, c, m, r])
   const needed = useMemo(() => calcMonthlyNeeded(g, c, r, ty * 12), [g, c, r, ty])

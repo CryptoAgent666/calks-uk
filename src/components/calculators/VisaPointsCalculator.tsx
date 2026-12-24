@@ -117,11 +117,11 @@ export default function VisaPointsCalculator() {
   const isOther = occupation === OTHER_OCCUPATION
   const result = useMemo(() => assess({
     occupation,
-    manualRate: parseFloat(manualRate.replace(/,/g, '')) || 0,
+    manualRate: parseFloat(manualRate.replace(/[£,\s]/g, '')) || 0,
     option,
     lowerRates,
     hours: parseFloat(hours) || STANDARD_HOURS,
-    salary: parseFloat(salary.replace(/,/g, '')) || 0,
+    salary: parseFloat(salary.replace(/[£,\s]/g, '')) || 0,
     sponsor,
     skillTick,
     english,

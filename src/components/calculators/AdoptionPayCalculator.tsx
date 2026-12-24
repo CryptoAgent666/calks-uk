@@ -69,7 +69,7 @@ export default function AdoptionPayCalculator() {
   const [start, setStart] = useState(DEFAULT_START)
   const [excluded, setExcluded] = useState(false)
 
-  const p = parseFloat(pay.replace(/,/g, '')) || 0
+  const p = parseFloat(pay.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(p, start), [p, start])
 
   return (

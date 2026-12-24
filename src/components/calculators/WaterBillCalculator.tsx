@@ -1,19 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { BOTH_SERVICES, WATER_ONLY, EW_AVERAGE, SCOTTISH_CHARGES, TYPICAL_METERED, WATER_YEAR, type ScottishBand } from '@/data/water-bills'
 
-type BillingType = 'metered' | 'unmetered'
+type BillingType = 'metered' | 'unmetered' | 'scotland'
 
-// Typical metered rates 2026/27 (Ofwat PR24, ~26% increase from April 2025). Each company sets its own.
-const AVG_METERED_WATER = 2.15 // £/m³ (up from ~1.74 in 2024/25)
-const AVG_METERED_SEWERAGE = 2.42 // £/m³ (up from ~1.96 in 2024/25)
-const AVG_STANDING_WATER = 55 // £/year
-const AVG_STANDING_SEWERAGE = 68 // £/year
-const LITRES_PER_PERSON_DAY = 145
-// England & Wales average household bill 2026/27 (Water UK forecast via Discover Water):
-// £639 combined, £309 water and £330 sewerage. Shown for reference only.
-const EW_AVERAGE_BILL = 639
-const EW_AVERAGE_WATER = 309
-const EW_AVERAGE_SEWERAGE = 330
+// Council Tax's single-adult discount also comes off the Scottish Water charges on the same bill.
+const SCOTTISH_SINGLE_DISCOUNT = 0.25
 
 export interface UnmeteredRates {
   waterRatePerPound: number // £ per £1 of rateable value, from the company's charges scheme
@@ -22,11 +14,22 @@ export interface UnmeteredRates {
   sewerageStanding: number
 }
 
-export function calculateMetered(people: number) {
-  const dailyLitres = people * LITRES_PER_PERSON_DAY
+/** Average bills for the chosen companies. '' means the England and Wales average. */
+export function areaAverage(waterId: string, sewerageId: string) {
+  const both = BOTH_SERVICES.find((c) => c.id === waterId)
+  const water = both?.water ?? WATER_ONLY.find((c) => c.id === waterId)?.water ?? EW_AVERAGE.water
+  const sewerage = BOTH_SERVICES.find((c) => c.id === sewerageId)?.sewerage ?? EW_AVERAGE.sewerage
+  const combined = both && waterId === sewerageId ? both.combined : !waterId && !sewerageId ? EW_AVERAGE.combined : water + sewerage
+  return { water, sewerage, combined }
+}
+
+// The typical rates are scaled by how the chosen company's average bill compares with the national average.
+export function calculateMetered(people: number, waterId = '', sewerageId = '') {
+  const dailyLitres = people * TYPICAL_METERED.litresPerPersonDay
   const annualM3 = (dailyLitres * 365) / 1000
-  const waterCharge = annualM3 * AVG_METERED_WATER + AVG_STANDING_WATER
-  const sewerageCharge = annualM3 * AVG_METERED_SEWERAGE + AVG_STANDING_SEWERAGE
+  const area = areaAverage(waterId, sewerageId)
+  const waterCharge = (annualM3 * TYPICAL_METERED.waterPerM3 + TYPICAL_METERED.waterStanding) * (area.water / EW_AVERAGE.water)
+  const sewerageCharge = (annualM3 * TYPICAL_METERED.seweragePerM3 + TYPICAL_METERED.sewerageStanding) * (area.sewerage / EW_AVERAGE.sewerage)
   const total = waterCharge + sewerageCharge
   return { total, waterCharge, sewerageCharge, monthly: total / 12, dailyLitres, annualM3 }
 }
@@ -41,36 +44,89 @@ export function calculateUnmetered(rateableValue: number, rates: UnmeteredRates)
   return { hasRates, total, waterCharge, sewerageCharge, monthly: total / 12 }
 }
 
+export function calculateScotland(band: ScottishBand, singleAdult: boolean) {
+  const k = singleAdult ? 1 - SCOTTISH_SINGLE_DISCOUNT : 1
+  const waterCharge = SCOTTISH_CHARGES[band].water * k
+  const sewerageCharge = SCOTTISH_CHARGES[band].sewerage * k
+  const total = waterCharge + sewerageCharge
+  return { total, waterCharge, sewerageCharge, monthly: total / 12 }
+}
+
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 const num = (s: string) => Math.max(0, parseFloat(s) || 0)
 
 export default function WaterBillCalculator() {
   const [type, setType] = useState<BillingType>('metered')
   const [people, setPeople] = useState('3')
+  const [waterId, setWaterId] = useState('')
+  const [sewerageId, setSewerageId] = useState('')
+  const [band, setBand] = useState<ScottishBand>('D')
+  const [singleAdult, setSingleAdult] = useState(false)
   const [rv, setRv] = useState('200')
   const [waterRate, setWaterRate] = useState('')
   const [sewerageRate, setSewerageRate] = useState('')
   const [waterStanding, setWaterStanding] = useState('')
   const [sewerageStanding, setSewerageStanding] = useState('')
 
-  const p = parseInt(people) || 0
-  const metered = useMemo(() => calculateMetered(p), [p])
+  const p = Math.min(20, Math.max(0, parseInt(people) || 0))
+  const metered = useMemo(() => calculateMetered(p, waterId, sewerageId), [p, waterId, sewerageId])
+  const scotland = useMemo(() => calculateScotland(band, singleAdult), [band, singleAdult])
+  const area = areaAverage(waterId, sewerageId)
+  const isWaterOnly = WATER_ONLY.some((c) => c.id === waterId)
+  const chosen = waterId !== '' || sewerageId !== ''
+
+  // Most companies do both jobs; where only the water is separate, the reader picks who takes the sewage
+  const chooseWater = (id: string) => {
+    setWaterId(id)
+    setSewerageId(BOTH_SERVICES.some((c) => c.id === id) ? id : '')
+  }
   const unmetered = useMemo(() => calculateUnmetered(num(rv), {
     waterRatePerPound: num(waterRate), sewerageRatePerPound: num(sewerageRate),
     waterStanding: num(waterStanding), sewerageStanding: num(sewerageStanding),
   }), [rv, waterRate, sewerageRate, waterStanding, sewerageStanding])
-  const result = type === 'metered' ? metered : unmetered
-  const showResult = type === 'metered' || unmetered.hasRates
+  const result = type === 'metered' ? metered : type === 'scotland' ? scotland : unmetered
+  const showResult = type === 'unmetered' ? unmetered.hasRates : type === 'scotland' || p > 0
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setType('metered')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${type === 'metered' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Metered</button>
-        <button onClick={() => setType('unmetered')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${type === 'unmetered' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Unmetered</button>
+      <div className="grid grid-cols-3 gap-2">
+        {([['metered', 'Metered'], ['unmetered', 'Unmetered'], ['scotland', 'Scotland']] as [BillingType, string][]).map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={type === id} onClick={() => setType(id)} className={`px-2 py-2.5 rounded-xl text-sm font-medium border transition-colors ${type === id ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{label}</button>
+        ))}
       </div>
 
-      {type === 'metered' ? (
-        <div><label className="block text-sm font-medium mb-2">People in Household</label><input type="number" min="1" max="10" value={people} onChange={(e) => setPeople(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="People in Household" /><p className="text-xs text-muted-foreground mt-1">Average usage: {LITRES_PER_PERSON_DAY} litres/person/day</p></div>
+      {type === 'scotland' ? (
+        <div className="space-y-4">
+          <div>
+            <label htmlFor="water-band" className="block text-sm font-medium mb-2">Council Tax band</label>
+            <select id="water-band" value={band} onChange={(e) => setBand(e.target.value as ScottishBand)} className={inputClass}>
+              {(Object.keys(SCOTTISH_CHARGES) as ScottishBand[]).map((b) => <option key={b} value={b}>Band {b}</option>)}
+            </select>
+          </div>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={singleAdult} onChange={(e) => setSingleAdult(e.target.checked)} className="h-5 w-5" />Only one adult lives here (25% discount)</label>
+        </div>
+      ) : type === 'metered' ? (
+        <div className="space-y-4">
+          <div>
+            <label htmlFor="water-company" className="block text-sm font-medium mb-2">Water company</label>
+            <select id="water-company" value={waterId} onChange={(e) => chooseWater(e.target.value)} className={inputClass}>
+              <option value="">England and Wales average</option>
+              <optgroup label="Water and sewerage">{BOTH_SERVICES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</optgroup>
+              <optgroup label="Water only">{WATER_ONLY.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</optgroup>
+            </select>
+          </div>
+          {isWaterOnly && (
+            <div>
+              <label htmlFor="sewerage-company" className="block text-sm font-medium mb-2">Sewerage company</label>
+              <select id="sewerage-company" value={sewerageId} onChange={(e) => setSewerageId(e.target.value)} className={inputClass}>
+                <option value="">Not sure: use the average</option>
+                {BOTH_SERVICES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+              <p className="text-xs text-muted-foreground mt-1">This company supplies water only. Your bill names the company that takes away waste water.</p>
+            </div>
+          )}
+          <div><label className="block text-sm font-medium mb-2">People in Household</label><input type="number" min="1" max="10" value={people} onChange={(e) => setPeople(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="People in Household" /><p className="text-xs text-muted-foreground mt-1">Average usage: {TYPICAL_METERED.litresPerPersonDay} litres/person/day</p></div>
+        </div>
       ) : (
         <div className="space-y-4">
           <div><label className="block text-sm font-medium mb-2">Rateable Value (£)</label><input type="number" min="0" max="2000" value={rv} onChange={(e) => setRv(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Rateable Value (£)" /><p className="text-xs text-muted-foreground mt-1">Find on your water bill</p></div>
@@ -98,12 +154,13 @@ export default function WaterBillCalculator() {
             </div>
           </>
         ) : (
-          <div className="rounded-2xl bg-muted/50 p-6 text-center text-sm text-muted-foreground">Enter your company's rate per £1 of rateable value to see the unmetered bill.</div>
+          <div className="rounded-2xl bg-muted/50 p-6 text-center text-sm text-muted-foreground">{type === 'metered' ? 'Enter at least 1 person.' : `Enter your company's rate per £1 of rateable value to see the unmetered bill.`}</div>
         )}
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           {type === 'metered' && <p>Estimated usage: {metered.dailyLitres} litres/day ({metered.annualM3.toFixed(0)} m³/year)</p>}
-          {type === 'metered' && <p className="mt-1">Metered rates are typical England and Wales figures; your water company's charges will differ.</p>}
-          <p className="mt-1">England and Wales average bill for 2026/27: {formatCurrency(EW_AVERAGE_BILL)} ({formatCurrency(EW_AVERAGE_WATER)} water, {formatCurrency(EW_AVERAGE_SEWERAGE)} sewerage), Water UK forecast.</p>
+          {type === 'metered' && <p className="mt-1">{chosen ? `Typical metered rates, scaled to your company's average bill. The company's own tariff will differ.` : `Metered rates are typical England and Wales figures; choose your water company for a closer estimate.`}</p>}
+          {type === 'scotland' && <p>Scottish Water charges for {WATER_YEAR}, the same across Scotland. The council collects them with Council Tax, so they are due even if Council Tax Reduction covers the rest of the bill.</p>}
+          {type !== 'scotland' && <p className="mt-1">{chosen ? 'Average bill in this area' : 'England and Wales average bill'} for {WATER_YEAR}, metered and unmetered together: {formatCurrency(area.combined)} ({formatCurrency(area.water)} water, {formatCurrency(area.sewerage)} sewerage), Water UK forecast.</p>}
         </div>
       </div>
     </div>

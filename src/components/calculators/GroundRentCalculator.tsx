@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import CalcTabs from '@/components/CalcTabs'
+import { RPI_YEARS, RPI_LATEST, RPI_LATEST_LABEL, MONTH_NAMES, rpiFor, rpiReview } from '@/data/rpi-monthly'
 
 const DOUBLING_PERIODS = [10, 15, 20, 25, 33]
 // Proposed cap on ground rent under existing leases: Commonhold and Leasehold Reform Bill, introduced
@@ -60,7 +62,83 @@ function calculate(currentRent: number, escalation: string, escalationRate: numb
 
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
-export default function GroundRentCalculator() {
+function MonthPicker({ label, year, month, onYear, onMonth }: { label: string; year: number; month: number; onYear: (y: number) => void; onMonth: (m: number) => void }) {
+  return (
+    <fieldset>
+      <legend className="block text-sm font-medium mb-2">{label}</legend>
+      <div className="grid grid-cols-2 gap-2">
+        <select value={month} onChange={(e) => onMonth(Number(e.target.value))} className={inputClass} aria-label={`${label}: month`}>
+          {MONTH_NAMES.map((m, i) => <option key={m} value={i} disabled={rpiFor(year, i) === null}>{m}</option>)}
+        </select>
+        <select value={year} onChange={(e) => onYear(Number(e.target.value))} className={inputClass} aria-label={`${label}: year`}>
+          {[...RPI_YEARS].reverse().map((y) => <option key={y} value={y}>{y}</option>)}
+        </select>
+      </div>
+    </fieldset>
+  )
+}
+
+/** Checks one RPI review: the rent fixed at a past month, moved by the published index. */
+function RpiReview() {
+  const [rent, setRent] = useState('250')
+  const [base, setBase] = useState({ year: 2001, month: 0 })
+  const [review, setReview] = useState({ year: 2026, month: 0 })
+  const [demanded, setDemanded] = useState('')
+
+  const r = Math.max(0, parseFloat(rent.replace(/[£,\s]/g, '')) || 0)
+  const asked = Math.max(0, parseFloat(demanded.replace(/[£,\s]/g, '')) || 0)
+  // Switching to the current year keeps the month inside the published figures
+  const withYear = (m: { year: number; month: number }, year: number) => ({ year, month: rpiFor(year, m.month) === null ? RPI_LATEST.month : m.month })
+  const result = useMemo(() => rpiReview(r, base, review), [r, base, review])
+  const diff = result ? asked - result.newRent : 0
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="gr-old" className="block text-sm font-medium mb-2">Rent before the review (£ a year)</label>
+          <input id="gr-old" type="text" inputMode="decimal" value={rent} onChange={(e) => setRent(e.target.value)} className={inputClass} />
+        </div>
+        <div>
+          <label htmlFor="gr-asked" className="block text-sm font-medium mb-2">Rent you are asked to pay (optional)</label>
+          <input id="gr-asked" type="text" inputMode="decimal" value={demanded} onChange={(e) => setDemanded(e.target.value)} placeholder="From the notice" className={inputClass} />
+        </div>
+        <MonthPicker label="RPI month when the rent was set" year={base.year} month={base.month} onYear={(y) => setBase((b) => withYear(b, y))} onMonth={(month) => setBase((b) => ({ ...b, month }))} />
+        <MonthPicker label="RPI month for the review" year={review.year} month={review.month} onYear={(y) => setReview((b) => withYear(b, y))} onMonth={(month) => setReview((b) => ({ ...b, month }))} />
+      </div>
+
+      {!result ? (
+        <div role="alert" className="rounded-xl border border-border p-4 text-sm text-muted-foreground">The review month must be later than the month when the rent was set.</div>
+      ) : (
+        <div className="space-y-4 animate-fade-in-up">
+          <div className="rounded-2xl bg-primary/10 p-6 text-center">
+            <p className="text-sm text-muted-foreground">Rent after the RPI review</p>
+            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.newRent)}</p>
+            <p className="text-sm text-muted-foreground mt-1">{result.increase >= 0 ? 'Up' : 'Down'} {formatCurrency(Math.abs(result.increase))} ({Math.abs(result.percent).toFixed(1)}%), or {result.perYear.toFixed(2)}% a year</p>
+          </div>
+          <div className="grid grid-cols-3 gap-3 text-center">
+            <div className="rounded-xl bg-muted/50 p-3"><p className="text-xs text-muted-foreground">RPI, {MONTH_NAMES[base.month].slice(0, 3)} {base.year}</p><p className="text-lg font-bold">{result.from.toFixed(1)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3"><p className="text-xs text-muted-foreground">RPI, {MONTH_NAMES[review.month].slice(0, 3)} {review.year}</p><p className="text-lg font-bold">{result.to.toFixed(1)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3"><p className="text-xs text-muted-foreground">Multiplier</p><p className="text-lg font-bold">{result.factor.toFixed(4)}</p></div>
+          </div>
+          {asked > 0 && (
+            <div className={`rounded-xl p-3 text-sm ${diff > 1 ? 'bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-300' : 'bg-muted/50 text-muted-foreground'}`}>
+              {diff > 1
+                ? <p>The notice asks for {formatCurrency(diff)} a year more than this. Check which RPI months the lease names, then ask the freeholder or managing agent to show the calculation before you pay.</p>
+                : <p>The rent you are asked to pay is no higher than the RPI figure for these months.</p>}
+            </div>
+          )}
+        </div>
+      )}
+      <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+        <p>New rent = old rent × RPI at the review ÷ RPI when the rent was set. Use the two months your lease names. That may be the last figure published before each date, not the figure for the date itself.</p>
+        <p>If RPI has fallen, read the clause: an upward-only review keeps the old rent. Uses the ONS all items index (CHAW) up to {RPI_LATEST_LABEL}.</p>
+      </div>
+    </div>
+  )
+}
+
+function RentOverLease() {
   const [rent, setRent] = useState('300')
   const [escalation, setEscalation] = useState('doubling')
   const [period, setPeriod] = useState('25')
@@ -116,5 +194,17 @@ export default function GroundRentCalculator() {
         <p>Until 27 December 2025 a ground rent above £250 a year (£1,000 in Greater London) could make a long lease of your only or main home an assured tenancy under the Housing Act 1988, giving the freeholder stronger possession rights over rent arrears. The Renters' Rights Act 2025 ended that: a lease of more than 21 years can no longer be an assured tenancy.</p>
       </div>
     </div>
+  )
+}
+
+export default function GroundRentCalculator() {
+  return (
+    <CalcTabs
+      label="Ground rent calculators"
+      tabs={[
+        { id: 'over-the-lease', label: 'Rent over the lease', render: () => <RentOverLease /> },
+        { id: 'rpi-review', label: 'RPI rent review', render: () => <RpiReview /> },
+      ]}
+    />
   )
 }

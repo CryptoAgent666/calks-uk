@@ -72,9 +72,9 @@ export default function DebtConsolidationCalculator() {
   const removeDebt = (i: number) => setDebts(debts.filter((_, idx) => idx !== i))
   const updateDebt = (i: number, field: string, value: number) => setDebts(debts.map((d, idx) => idx === i ? { ...d, [field]: value } : d))
 
-  const a = parseFloat(consApr) || 0
-  const t = parseInt(consTerm) || 5
-  const f = parseFloat(fee.replace(/,/g, '')) || 0
+  const a = Math.min(100, parseFloat(consApr) || 0)
+  const t = Math.min(60, parseInt(consTerm) || 5)
+  const f = parseFloat(fee.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(debts.filter(d => d.balance > 0), a, t, f), [debts, a, t, f])
   const neverRepaid = debts.map((d, i) => ({ ...d, n: i + 1, ...payOffDebt(d.balance, d.apr, d.monthly) })).filter(d => d.balance > 0 && d.neverRepays)
 

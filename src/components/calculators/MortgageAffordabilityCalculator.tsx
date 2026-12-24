@@ -36,11 +36,11 @@ export default function MortgageAffordabilityCalculator() {
   const [multiplier, setMultiplier] = useState('4.5')
   const [commitments, setCommitments] = useState('0')
 
-  const i1 = parseFloat(income1.replace(/,/g, '')) || 0
-  const i2 = parseFloat(income2.replace(/,/g, '')) || 0
-  const d = parseFloat(deposit.replace(/,/g, '')) || 0
+  const i1 = parseFloat(income1.replace(/[£,\s]/g, '')) || 0
+  const i2 = parseFloat(income2.replace(/[£,\s]/g, '')) || 0
+  const d = parseFloat(deposit.replace(/[£,\s]/g, '')) || 0
   const m = parseFloat(multiplier) || 4.5
-  const c = parseFloat(commitments.replace(/,/g, '')) || 0
+  const c = parseFloat(commitments.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(i1, i2, d, m, c), [i1, i2, d, m, c])
 
   return (

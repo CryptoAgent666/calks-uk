@@ -51,8 +51,8 @@ export default function StocksSharesIsaCalculator() {
   const [growth, setGrowth] = useState('6')
   const [divYield, setDivYield] = useState('2')
 
-  const m = parseFloat(monthly.replace(/,/g,'')) || 0
-  const c = parseFloat(current.replace(/,/g,'')) || 0
+  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
+  const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
   const y = Math.max(0, Math.min(70, parseInt(years) || 0))
   const g = Math.max(-50, Math.min(50, parseFloat(growth) || 0))
   const d = Math.max(-50, Math.min(50, parseFloat(divYield) || 0))

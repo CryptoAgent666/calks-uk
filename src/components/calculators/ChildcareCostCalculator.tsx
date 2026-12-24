@@ -52,7 +52,7 @@ export default function ChildcareCostCalculator() {
   const [freeHours, setFreeHours] = useState('0')
   const [tfc, setTfc] = useState(true)
 
-  const w = parseFloat(weekly.replace(/,/g,'')) || 0
+  const w = parseFloat(weekly.replace(/[£,\s]/g, '')) || 0
   const h = parseFloat(hours) || 50
   const wk = parseInt(weeks) || 50
   const c = parseInt(children) || 1

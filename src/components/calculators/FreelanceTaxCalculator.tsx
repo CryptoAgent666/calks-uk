@@ -64,7 +64,7 @@ export default function FreelanceTaxCalculator() {
   const r = parseFloat(rate) || 0
   const d = parseFloat(days) || 0
   const m = parseInt(months) || 0
-  const e = parseFloat(expenses.replace(/,/g,'')) || 0
+  const e = parseFloat(expenses.replace(/[£,\s]/g, '')) || 0
   const a = parseFloat(accountancy) || 0
   const result = useMemo(() => calculate(r, d, m, e, a, scotland), [r, d, m, e, a, scotland])
 

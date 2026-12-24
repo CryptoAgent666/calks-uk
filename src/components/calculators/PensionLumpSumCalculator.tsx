@@ -54,9 +54,9 @@ export default function PensionLumpSumCalculator() {
   const [other, setOther] = useState('0')
   const [region, setRegion] = useState('ruk')
 
-  const p = parseFloat(pot.replace(/,/g,'')) || 0
+  const p = parseFloat(pot.replace(/[£,\s]/g, '')) || 0
   const pc = Number.isNaN(parseFloat(pct)) ? 25 : parseFloat(pct)
-  const o = parseFloat(other.replace(/,/g,'')) || 0
+  const o = parseFloat(other.replace(/[£,\s]/g, '')) || 0
   const scotland = region === 'scotland'
   const result = useMemo(() => calculate(p, pc, o, scotland), [p, pc, o, scotland])
 

@@ -48,7 +48,7 @@ export default function CorporationTaxCalculator() {
   const [profit, setProfit] = useState('120,000')
   const [associates, setAssociates] = useState('0')
   const [days, setDays] = useState('365')
-  const val = parseFloat(profit.replace(/,/g, '')) || 0
+  const val = parseFloat(profit.replace(/[£,\s]/g, '')) || 0
   const assoc = Math.max(0, parseInt(associates) || 0)
   const periodDays = Math.min(Math.max(parseInt(days) || 365, 1), 365)
   const result = useMemo(() => calculate(val, assoc, periodDays), [val, assoc, periodDays])

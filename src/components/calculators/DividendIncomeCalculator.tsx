@@ -39,11 +39,11 @@ export default function DividendIncomeCalculator() {
   const [reinvest, setReinvest] = useState(true)
   const [other, setOther] = useState('35000')
 
-  const a = parseFloat(amount.replace(/,/g,'')) || 0
+  const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const d = parseFloat(divYield) || 0
   const g = parseFloat(growth) || 0
   const y = parseInt(years) || 0
-  const o = parseFloat(other.replace(/,/g,'')) || 0
+  const o = parseFloat(other.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(a, d, g, y, reinvest, o), [a, d, g, y, reinvest, o])
 
   return (

@@ -69,12 +69,12 @@ function RepayInFull() {
   const [ercYears, setErcYears] = useState('1')
   const [savingsRate, setSavingsRate] = useState('4')
 
-  const b = Math.max(0, parseFloat(balance.replace(/,/g, '')) || 0)
-  const r = parseFloat(rate) || 0
-  const y = parseFloat(years) || 0
+  const b = Math.max(0, parseFloat(balance.replace(/[£,\s]/g, '')) || 0)
+  const r = Math.min(100, parseFloat(rate) || 0)
+  const y = Math.min(60, parseFloat(years) || 0)
   const ep = parseFloat(ercPct) || 0
   const ey = parseFloat(ercYears) || 0
-  const sr = parseFloat(savingsRate) || 0
+  const sr = Math.min(100, parseFloat(savingsRate) || 0)
   const result = useMemo(() => calculate(b, r, y, ep, ey, sr), [b, r, y, ep, ey, sr])
 
   const ahead = result ? Math.abs(result.netBenefit) : 0
@@ -120,7 +120,7 @@ function RepayInFull() {
               <tr className="border-b border-border/50"><td className="py-2 text-muted-foreground">Interest over the whole remaining term ({plural(y, 'year')})</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.totalInterest)}</td></tr>
             </tbody>
           </table>
-          <p className="text-xs text-muted-foreground">Waiting means keeping the cash in savings, paying the mortgage from it, and clearing the balance once the ERC period ends. The charge is applied to the whole balance, as many lenders do on a full repayment; paying off up to your yearly overpayment allowance (often 10%) is usually free. Enter the savings rate you would actually keep after tax.</p>
+          <p className="text-xs text-muted-foreground">These figures assume a repayment mortgage. Waiting means keeping the cash in savings, paying the mortgage from it, and clearing the balance once the ERC period ends. The charge is applied to the whole balance, as many lenders do on a full repayment; paying off up to your yearly overpayment allowance (often 10%) is usually free. Enter the savings rate you would actually keep after tax. The FSCS protects up to £120,000 per person with each bank, so split a larger sum between banks.</p>
         </div>
       )}
     </div>

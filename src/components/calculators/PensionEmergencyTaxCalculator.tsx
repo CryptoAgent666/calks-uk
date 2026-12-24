@@ -89,8 +89,8 @@ export default function PensionEmergencyTaxCalculator() {
   const [potEmptied, setPotEmptied] = useState(false)
   const [region, setRegion] = useState<Region>('ruk')
 
-  const w = parseFloat(amount.replace(/,/g, '')) || 0
-  const oi = parseFloat(otherIncome.replace(/,/g, '')) || 0
+  const w = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
+  const oi = parseFloat(otherIncome.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(w, taxFreeIncluded, oi, potEmptied, region), [w, taxFreeIncluded, oi, potEmptied, region])
 
   return (

@@ -27,9 +27,9 @@ export default function JuniorIsaCalculator() {
   const [current, setCurrent] = useState('0')
   const [growth, setGrowth] = useState('5')
 
-  const m = parseFloat(monthly.replace(/,/g,'')) || 0
+  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const a = parseInt(age) || 0
-  const c = parseFloat(current.replace(/,/g,'')) || 0
+  const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
   const g = parseFloat(growth) || 0
   const result = useMemo(() => calculate(m, a, c, g), [m, a, c, g])
 

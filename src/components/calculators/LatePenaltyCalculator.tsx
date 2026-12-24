@@ -48,7 +48,7 @@ export default function LatePenaltyCalculator() {
     if (idx >= 0) setPeriod(String(idx))
   }, [])
 
-  const a = parseFloat(amount.replace(/,/g,'')) || 0
+  const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const d = parseInt(days) || 0
   const reference = REFERENCE_PERIODS[parseInt(period)] ?? REFERENCE_PERIODS[0]
   const result = useMemo(() => calculate(a, d, reference.baseRate), [a, d, reference.baseRate])

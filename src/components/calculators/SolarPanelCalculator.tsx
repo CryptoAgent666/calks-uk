@@ -22,7 +22,7 @@ export default function SolarPanelCalculator() {
   const [selfUse, setSelfUse] = useState('50')
 
   const sz = parseFloat(size) || 0
-  const c = parseFloat(cost.replace(/,/g, '')) || 0
+  const c = parseFloat(cost.replace(/[£,\s]/g, '')) || 0
   const er = parseFloat(elecRate) || 0
   const xr = parseFloat(exportRate) || 0
   const su = parseFloat(selfUse) || 0

@@ -85,16 +85,16 @@ export default function LeaseExtensionCalculator() {
   const [legal, setLegal] = useState('1500')
   const [landlord, setLandlord] = useState('2500')
 
-  const v = parseFloat(value.replace(/,/g, '')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const l = Math.min(Math.max(parseFloat(lease) || 0, 0), 999)
   const r = parseFloat(rent) || 0
   const dr = parseFloat(deferment) || 0
   const cr = parseFloat(capRate) || 0
   const defaultRel = typicalRelativity(l)
   const rel = relOverride !== null ? Math.min(Math.max(parseFloat(relOverride) || 0, 0), 100) : defaultRel
-  const vf = parseFloat(valuer.replace(/,/g, '')) || 0
-  const lf = parseFloat(legal.replace(/,/g, '')) || 0
-  const lc = parseFloat(landlord.replace(/,/g, '')) || 0
+  const vf = parseFloat(valuer.replace(/[£,\s]/g, '')) || 0
+  const lf = parseFloat(legal.replace(/[£,\s]/g, '')) || 0
+  const lc = parseFloat(landlord.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(v, l, r, dr, cr, rel, vf, lf, lc), [v, l, r, dr, cr, rel, vf, lf, lc])
 
   return (

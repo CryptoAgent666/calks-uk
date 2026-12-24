@@ -106,7 +106,7 @@ export default function FreeschoolMealsCalculator() {
   const [earnings, setEarnings] = useState('6000')
 
   const c = parseInt(children) || 0
-  const e = parseFloat(earnings.replace(/,/g, '')) || 0
+  const e = parseFloat(earnings.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(c, benefit, e), [c, benefit, e])
 
   const stageList = nation === 'scotland' || nation === 'wales' ? STAGES[nation] : null

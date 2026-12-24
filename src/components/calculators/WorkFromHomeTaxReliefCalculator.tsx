@@ -30,7 +30,7 @@ export default function WorkFromHomeTaxReliefCalculator() {
 
   // A cleared or zero weeks field means no weeks, not the default 48; capped at 52 weeks a year
   const w = Math.min(MAX_WEEKS, Math.max(0, parseInt(weeks) || 0))
-  const a = parseFloat(actual.replace(/,/g, '')) || 0
+  const a = parseFloat(actual.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(taxYear, band, w, useActual, a), [taxYear, band, w, useActual, a])
   const needWeeks = w === 0 && (!result.reliefAvailable || result.isFlat)
 

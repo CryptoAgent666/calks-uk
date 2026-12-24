@@ -42,7 +42,7 @@ function calculate(elec: Fuel, gas: Fuel, hasGas: boolean) {
 }
 
 function num(v: string) {
-  return Math.max(0, parseFloat(v.replace(/,/g, '')) || 0)
+  return Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')) || 0)
 }
 
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
@@ -109,7 +109,7 @@ export default function StandingChargeSavingsCalculator() {
             <Field id="sc-gas-prem" label="Extra on gas unit rate (p/kWh)" value={gasPremium} onChange={setGasPremium} step="0.1" />
           </>}
         </div>
-        <p className="text-xs text-muted-foreground mt-2">Defaults follow the Ofgem pilot (about £150 a year off for dual fuel) and E.ON&apos;s pilot unit rates (about +3.5p electricity, +1p gas). Set the cut to your whole standing charge to model a zero standing charge tariff.</p>
+        <p className="text-xs text-muted-foreground mt-2">Defaults follow the Ofgem pilot (about £150 a year off for dual fuel) and E.ON&apos;s pilot unit rates (about +3.5p electricity, +1p gas). Set the cut to your whole standing charge to model a zero standing charge tariff. To test the plan to abolish gas standing charges, set both electricity boxes to 0 and enter 108 and 1.14 for gas.</p>
       </div>
 
       <div className="space-y-4 animate-fade-in-up">
@@ -135,7 +135,7 @@ export default function StandingChargeSavingsCalculator() {
             <tr className="border-b border-border/50"><td className="py-2 text-muted-foreground">Worth it below</td><td className="text-right tabular-nums text-muted-foreground">{kwhText(result.e.breakEven)}</td>{result.g && <td className="text-right tabular-nums text-muted-foreground">{kwhText(result.g.breakEven)}</td>}</tr>
           </tbody>
         </table>
-        <p className="text-xs text-muted-foreground">Default rates are the Ofgem price cap for 1 October to 31 December 2026, GB average by Direct Debit. The 54.83p electricity standing charge carries no VAT from 1 October 2026 to 1 July 2027; the 29.68p gas figure includes 5% VAT. Your own region and tariff can differ, so enter the rates from your bill. The government has asked Ofgem to abolish gas standing charges, aiming for the end of 2027 or as soon as possible after, with the cost moved into gas unit rates; that is a plan, so today&apos;s charge still applies.</p>
+        <p className="text-xs text-muted-foreground">Default rates are the Ofgem price cap for 1 October to 31 December 2026, GB average by Direct Debit. The 54.83p electricity standing charge carries no VAT from 1 October 2026 to 30 June 2027; the 29.68p gas figure includes 5% VAT. Your own region and tariff can differ, so enter the rates from your bill. The government has asked Ofgem to abolish gas standing charges, aiming for the end of 2027 or as soon as possible after, with the cost moved into gas unit rates; that is a plan, so today&apos;s charge still applies.</p>
       </div>
     </div>
   )

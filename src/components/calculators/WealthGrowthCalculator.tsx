@@ -43,8 +43,8 @@ export default function WealthGrowthCalculator() {
   const [growth, setGrowth] = useState('7')
   const [years, setYears] = useState('20')
 
-  const c = parseFloat(current.replace(/,/g,'')) || 0
-  const a = parseFloat(annual.replace(/,/g,'')) || 0
+  const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
+  const a = parseFloat(annual.replace(/[£,\s]/g, '')) || 0
   const g = parseFloat(growth) || 0
   const y = parseInt(years) || 0
   const result = useMemo(() => calculate(c, a, g, y), [c, a, g, y])

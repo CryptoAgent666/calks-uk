@@ -48,10 +48,10 @@ export default function IsaCalculator() {
   const [current, setCurrent] = useState('0')
   const [band, setBand] = useState('basic')
 
-  const m = parseFloat(monthly.replace(/,/g, '')) || 0
+  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(rate) || 0
   const y = parseInt(years) || 0
-  const c = parseFloat(current.replace(/,/g, '')) || 0
+  const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(m, r, y, c, band), [m, r, y, c, band])
 
   return (

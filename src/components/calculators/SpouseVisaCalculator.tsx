@@ -72,9 +72,9 @@ export default function SpouseVisaCalculator() {
   const [route, setRoute] = useState<Route>('outside')
   const [transitional, setTransitional] = useState(false) // only applies to an in-UK extension
 
-  const ai = parseFloat(appIncome.replace(/,/g,'')) || 0
-  const pi = parseFloat(partIncome.replace(/,/g,'')) || 0
-  const s = parseFloat(savings.replace(/,/g,'')) || 0
+  const ai = parseFloat(appIncome.replace(/[£,\s]/g, '')) || 0
+  const pi = parseFloat(partIncome.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(savings.replace(/[£,\s]/g, '')) || 0
   const nc = parseInt(numChildren) || 0
   const result = useMemo(() => calculate(ai, pi, s, children, nc, route, transitional), [ai, pi, s, children, nc, route, transitional])
 

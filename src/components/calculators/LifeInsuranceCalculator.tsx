@@ -13,7 +13,7 @@ function calculate(annualIncome: number, yearsToReplace: number, mortgage: numbe
 // Defined at module level: a component declared inside render is remounted on every
 // keystroke, which drops focus after each digit.
 // Negative amounts are treated as zero.
-const money = (v: string) => Math.max(0, parseFloat(v.replace(/,/g, '')) || 0)
+const money = (v: string) => Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')) || 0)
 
 const Input = ({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) => (
   <div>

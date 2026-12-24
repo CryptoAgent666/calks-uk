@@ -34,8 +34,8 @@ export default function InvestmentReturnCalculator() {
   const [returnRate, setReturnRate] = useState('7')
   const [inflation, setInflation] = useState('3')
 
-  const i = parseFloat(initial.replace(/,/g,'')) || 0
-  const m = parseFloat(monthly.replace(/,/g,'')) || 0
+  const i = parseFloat(initial.replace(/[£,\s]/g, '')) || 0
+  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const y = Math.max(0, Math.min(70, parseInt(years) || 0))
   const r = Math.max(-50, Math.min(50, parseFloat(returnRate) || 0))
   const inf = Math.max(-50, Math.min(50, parseFloat(inflation) || 0))

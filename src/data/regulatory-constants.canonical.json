@@ -30295,6 +30295,7 @@
         "computed"
       ],
       "used_by": [
+        "src/data/water-bills.ts",
         "src/components/calculators/WaterBillCalculator.tsx"
       ],
       "source_url": "https://www.water.org.uk/annual-average-bill-changes-2026-27",
@@ -30317,6 +30318,7 @@
         "computed"
       ],
       "used_by": [
+        "src/data/water-bills.ts",
         "src/components/calculators/WaterBillCalculator.tsx"
       ],
       "source_url": "https://www.water.org.uk/annual-average-bill-changes-2026-27",
@@ -30339,6 +30341,7 @@
         "computed"
       ],
       "used_by": [
+        "src/data/water-bills.ts",
         "src/components/calculators/WaterBillCalculator.tsx"
       ],
       "source_url": "https://www.water.org.uk/annual-average-bill-changes-2026-27",
@@ -30361,6 +30364,7 @@
         "computed"
       ],
       "used_by": [
+        "src/data/water-bills.ts",
         "src/components/calculators/WaterBillCalculator.tsx"
       ],
       "source_url": "https://www.water.org.uk/annual-average-bill-changes-2026-27",
@@ -30383,6 +30387,7 @@
         "computed"
       ],
       "used_by": [
+        "src/data/water-bills.ts",
         "src/components/calculators/WaterBillCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
@@ -37302,7 +37307,7 @@
     },
     {
       "key": "abi_average_home_premium_paid",
-      "value": "383",
+      "value": "389",
       "unit": "GBP/year",
       "law": "ABI Property Insurance Premium Tracker (market)",
       "theme": "insurance",
@@ -37315,14 +37320,14 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.abi.org.uk/",
+      "source_url": "https://www.insurancebusinessmag.com/uk/news/property-insurance/uk-property-insurance-claims-hit-record-10000-average-as-subsidence-surges-595778.aspx",
       "status": "current",
       "change_frequency": "",
-      "note": "Average combined buildings and contents premium paid Q2 2026 £383 (buildings only £309, contents only £118), incl. 12% IPT (reported by Selectra UK 18 Oct 2026; Which?). Home-insurance tool re-based on these.",
-      "official_value": "383 (309 buildings, 118 contents)",
+      "note": "ABI Property Insurance Premium Tracker, average premium paid Q3 2026: combined £389, buildings only £310, contents only £118, incl. 12% IPT. Read in a trade article of 2 November 2026; abi.org.uk refuses automated reading. HomeInsuranceCalculator scales other property types from these.",
+      "official_value": "389",
       "confidence": "medium",
-      "verified_date": "2026-10-19",
-      "verify_method": "calkcheck-2026-10-19-r12"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
     },
     {
       "key": "fca_gi_renewal_pricing_rule",
@@ -37364,10 +37369,10 @@
       "source_url": "https://www.ofgem.gov.uk/policy/lower-standing-charge-tariffs-next-steps",
       "status": "current",
       "change_frequency": "",
-      "note": "One-year pilot from June 2026 (moved from April); Sep 2025 consultation on a mandatory lower standing charge tariff closed 23 Oct 2025. Pilot terms (MSE 8 Jul 2026): about £150 a year lower standing charges for dual fuel, E.ON about +3.5p/kWh elec and +1p gas, break-even roughly 1,800 kWh elec / 7,500 kWh gas.",
+      "note": "One-year pilot from June 2026 (moved from April); Sep 2025 consultation on a mandatory lower standing charge tariff closed 23 Oct 2025. Pilot terms (MSE 8 Jul 2026): about £150 a year lower standing charges for dual fuel, E.ON about +3.5p/kWh elec and +1p gas, break-even roughly 1,800 kWh elec / 7,500 kWh gas. British Gas says it ran its trial earlier in 2026 for eligible existing customers (read 25 December 2026).",
       "official_value": "2026-06",
       "confidence": "high",
-      "verified_date": "2026-10-19",
+      "verified_date": "2026-12-25",
       "verify_method": "calkcheck-2026-10-19-r12",
       "changes_next_fy": "Pilot due to end about June 2027; Ofgem decision on a permanent requirement and the cost allocation review to follow."
     },
@@ -40752,6 +40757,7 @@
         "computed"
       ],
       "used_by": [
+        "src/data/water-bills.ts",
         "src/components/calculators/WaterBillCalculator.tsx",
         "src/data/calculator-content.ts"
       ],
@@ -41369,7 +41375,7 @@
     },
     {
       "key": "moneyfacts_best_1yr_fixed_bond",
-      "value": "5.21",
+      "value": "5.50",
       "unit": "percent",
       "law": "market",
       "theme": "isa_savings",
@@ -41379,15 +41385,15 @@
       "used_by": [
         "src/data/calculator-content.ts"
       ],
-      "source_url": "https://moneyfactsgroup.co.uk/media-centre/consumer/savers-spoiled-for-choice-as-5-deals-surge/",
+      "source_url": "https://moneyfactscompare.co.uk/news/savings/moneyfacts-pick-of-the-week/",
       "status": "current",
       "change_frequency": "market",
-      "note": "17 November 2026.",
-      "official_value": "5.21",
+      "note": "Expected profit rate, 18 December 2026. Was 5.21 in mid-November.",
+      "official_value": "5.50",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 22 2026-12-02, checked at source"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
     },
     {
       "key": "council_tax_disabled_band_a_discount",
@@ -48228,6 +48234,655 @@
       "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
       "confidence": "high",
       "official_value": "6.66"
+    },
+    {
+      "key": "water_company_average_bills",
+      "value": "2026/27 combined: Northumbrian 535, Severn Trent 587, Hafren Dyfrdwy 635, Yorkshire 636, Thames 658, United Utilities 660, Anglian 674, Welsh Water 683, Wessex 695, South West 740, Southern 759",
+      "unit": "GBP/year",
+      "law": "Water UK forecast via Discover Water, 2026-27",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/water-bills.ts",
+        "src/components/calculators/WaterBillCalculator.tsx"
+      ],
+      "source_url": "https://www.discoverwater.co.uk/annual-bill",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "CSV files behind the company charts: /csv/ plus the data-csv name in the page source. Water-only and sewerage figures are in the module.",
+      "official_value": "2026/27 combined: Northumbrian 535, Severn Trent 587, Hafren Dyfrdwy 635, Yorkshire 636, Thames 658, United Utilities 660, Anglian 674, Welsh Water 683, Wessex 695, South West 740, Southern 759",
+      "confidence": "high",
+      "changes_next_fy": "Water UK publishes the 2027/28 forecasts around the end of January 2027.",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "scottish_water_unmetered_charges",
+      "value": "2026/27 water + waste water: A 434.88, B 507.36, C 579.84, D 652.32, E 797.28, F 942.24, G 1087.20, H 1304.64",
+      "unit": "GBP/year",
+      "law": "Scottish Water unmetered household charges 2026/27 (up 8.67%)",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/water-bills.ts",
+        "src/components/calculators/WaterBillCalculator.tsx"
+      ],
+      "source_url": "https://www.edinburgh.gov.uk/council-tax/council-tax-bands",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Same in every council area. scottishwater.co.uk refuses scripts (403); council tax pages list the charges.",
+      "official_value": "2026/27 water + waste water: A 434.88, B 507.36, C 579.84, D 652.32, E 797.28, F 942.24, G 1087.20, H 1304.64",
+      "confidence": "high",
+      "changes_next_fy": "New charges from 1 April 2027.",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "ons_rpi_index_monthly_latest",
+      "value": "423.8 (November 2026)",
+      "unit": "index, Jan 1987 = 100",
+      "law": "ONS series CHAW",
+      "theme": "other",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/rpi-monthly.ts",
+        "src/components/calculators/GroundRentCalculator.tsx"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chaw/mm23",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "Run npm run update:rpi after each release; it rewrites the module.",
+      "official_value": "423.8 (November 2026)",
+      "confidence": "high",
+      "changes_next_fy": "Next release 20 January 2027.",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "ground_rent_notice_s166",
+      "value": "30 to 60 days after the notice",
+      "unit": "days",
+      "law": "Commonhold and Leasehold Reform Act 2002 s.166",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2002/15/section/166",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Ground rent on a long lease of a dwelling is not payable until a notice in the prescribed form has been given.",
+      "official_value": "30 to 60 days after the notice",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "mortgage_avg_svr_dec_2026",
+      "value": "7.34",
+      "unit": "%",
+      "law": "Moneyfacts average standard variable rate",
+      "theme": "mortgage",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RemortgageCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://moneyfactscompare.co.uk/news/banking/bank-of-england-base-rate-december-2026/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "Quoted 17 December 2026. Start of December: two-year fix 5.97%, five-year 5.98%. Before: 7.13%.",
+      "official_value": "7.34",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "blind_persons_allowance_2027_28",
+      "value": "3370",
+      "unit": "GBP/year",
+      "law": "Budget 2026 OOTLAR Annex A",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "From 6 April 2027.",
+      "official_value": "3370",
+      "confidence": "high",
+      "changes_next_fy": "Becomes the current value on 6 April 2027.",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "blind_persons_allowance_transfer_rule",
+      "value": "allowance less (net income minus Personal Allowance)",
+      "unit": "rule",
+      "law": "Income Tax Act 2007 s.39",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BlindPersonsAllowanceCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2007/3/section/39",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Form 575. £10,000 income: £3,250; £14,000: £1,820; £15,820 or more: nothing.",
+      "official_value": "allowance less (net income minus Personal Allowance)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "sdlt_non_resident_surcharge_floor",
+      "value": "40000",
+      "unit": "GBP",
+      "law": "Finance Act 2003 Sch 9A para 2(3)",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StampDutyAdditionalCalculator.tsx",
+        "src/components/calculators/StampDutyFTBCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/14/schedule/9A",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The 2% surcharge does not apply below this price.",
+      "official_value": "40000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "sdlt_replacement_main_home_rule",
+      "value": "old main home sold within 3 years before the purchase",
+      "unit": "rule",
+      "law": "Finance Act 2003 Sch 4ZA para 3(6)",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StampDutyAdditionalCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/14/schedule/4ZA",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No 5% surcharge even with other homes, if lived in as main home in those 3 years and no interest is kept. Spouses living together count as buying together (para 9).",
+      "official_value": "old main home sold within 3 years before the purchase",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "vat_energy_saving_materials_zero_rate_end",
+      "value": "2027-03-31",
+      "unit": "date",
+      "law": "VAT Notice 708/6; Budget 2026 OOTLAR 2.22",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/vat-rates-on-different-goods-and-services",
+      "status": "current",
+      "change_frequency": "",
+      "note": "0% on installed solar, insulation and heat pumps, then 5% from 1 April 2027.",
+      "official_value": "2027-03-31",
+      "confidence": "high",
+      "changes_next_fy": "5% from 1 April 2027.",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "pension_scheme_pays_deadline_2026_27",
+      "value": "2028-07-31",
+      "unit": "date",
+      "law": "Finance Act 2004 ss.237B, 237BA",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionAnnualAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/who-must-pay-the-pensions-annual-allowance-tax-charge",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Mandatory Scheme Pays covers only the charge on savings over £60,000 in that scheme; taper and MPAA ignored (HMRC PTM056410).",
+      "official_value": "2028-07-31",
+      "confidence": "high",
+      "changes_next_fy": "2027/28: 31 July 2029.",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "employment_allowance_charity_and_director_rules",
+      "value": "charities exempt from the public work test; second employee above £96 in a week is enough",
+      "unit": "rule",
+      "law": "National Insurance Contributions Act 2014 s.2; HMRC guidance 28 May 2026",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EmployerNICalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/employment-allowance-more-detailed-guidance/single-director-companies-and-employment-allowance-further-employer-guidance",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Directors are tested on the annual threshold (£5,000).",
+      "official_value": "charities exempt from the public work test; second employee above £96 in a week is enough",
+      "confidence": "high",
+      "changes_next_fy": "£96 a week is unchanged for 2027/28.",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "uk_hpi_regions_oct_2026",
+      "value": "UK 272566, London 536220, North West 221120, North East 168230",
+      "unit": "GBP",
+      "law": "UK House Price Index, October 2026",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/house-prices.ts",
+        "src/components/calculators/HousePriceSqFtCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/collections/uk-house-price-index-reports",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "Run npm run update:hpi -- YYYY-MM after each release; prose on the price per sq ft page is still edited by hand.",
+      "official_value": "UK 272566, London 536220, North West 221120, North East 168230",
+      "confidence": "high",
+      "changes_next_fy": "Next release 20 January 2027.",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "paternity_leave_northern_ireland_rules",
+      "value": "26 weeks with the employer; 2 weeks together; within 56 days of the birth",
+      "unit": "rule",
+      "law": "nidirect, Paternity leave",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/paternity-leave",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Great Britain: day-one right, 52 weeks, may be split. NI has not copied the April 2026 change; recheck when it does.",
+      "official_value": "26 weeks with the employer; 2 weeks together; within 56 days of the birth",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "bereaved_partners_paternity_leave",
+      "value": "up to 52 weeks, unpaid, from day one",
+      "unit": "rule",
+      "law": "SI 2026/237",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/bereaved-partners-paternity-leave",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England, Scotland and Wales, from 6 April 2026.",
+      "official_value": "up to 52 weeks, unpaid, from day one",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "council_tax_disregard_discounts",
+      "value": "25% if one adult counts; 50% if none; exempt if all severely mentally impaired or students",
+      "unit": "%",
+      "law": "Local Government Finance Act 1992 s.11, s.79; gov.uk",
+      "theme": "council_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CouncilTaxReductionCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/council-tax/discounts-for-disabled-people",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Wales calls it significant cognitive impairment since 1 April 2026 (WSI 2026/8).",
+      "official_value": "25% if one adult counts; 50% if none; exempt if all severely mentally impaired or students",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "workplace_pension_opt_in_employer_threshold",
+      "value": "520",
+      "unit": "GBP/month",
+      "law": "Pensions Act 2008; gov.uk joining a workplace pension",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/workplace-pensions/joining-a-workplace-pension",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Employer must contribute above this if the worker asks to join. Existing members stay enrolled below £10,000.",
+      "official_value": "520",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "rolled_up_holiday_min_rate_21_plus",
+      "value": "14.25",
+      "unit": "GBP/hour",
+      "law": "£12.71 × 1.1207",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/calculating-the-minimum-wage/working-hours-for-which-the-minimum-wage-must-be-paid",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Derived; holiday pay does not count towards the minimum wage.",
+      "official_value": "14.25",
+      "confidence": "high",
+      "changes_next_fy": "From 1 April 2027: £13.21 × 1.1207 = £14.81.",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "state_pension_age_68_earlier_rise_plan",
+      "value": "births 6 April 1970 to 5 April 1978",
+      "unit": "rule",
+      "law": "State Pension age review 2017 (government report); not law",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StatePensionAgeCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/state-pension-age-review-final-report",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The third review had published no report on 25 December 2026.",
+      "official_value": "births 6 April 1970 to 5 April 1978",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "ehs_average_home_size_sqm",
+      "value": "96",
+      "unit": "m²",
+      "law": "English Housing Survey 2024, table DA1101",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/house-prices.ts",
+        "src/components/calculators/HousePriceSqFtCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/collections/english-housing-survey-live-tables",
+      "status": "current",
+      "change_frequency": "annual (July)",
+      "note": "Total usable floor area, all dwellings in England. By region: London 90, South East 103, South West 103, East 100, East Midlands 99, West Midlands 92, Yorkshire 91, North West 94, North East 87. Semi 100, mid terrace 90, detached 152, pre-1919 110, post-1990 93.",
+      "official_value": "96",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "ons_london_price_per_sqm_q3_2021",
+      "value": "7413.52",
+      "unit": "GBP/m²",
+      "law": "ONS, Regional house price level estimates per square metre (5 May 2023)",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/house-prices.ts",
+        "src/components/calculators/HousePriceSqFtCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/regionalhousepricelevelestimatespersquaremetre",
+      "status": "current",
+      "change_frequency": "",
+      "note": "£689 per sq ft. Moved on with the UK HPI for London (£539,165 average in Q3 2021) to about £685 in October 2026. Last quarter ONS published.",
+      "official_value": "7413.52",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "new_homes_average_floor_area_2026",
+      "value": "91",
+      "unit": "m²",
+      "law": "EPC live table NB3, January to September 2026",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistical-data-sets/live-tables-on-energy-performance-of-buildings-certificates",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "England 90.9 m² over 143,647 new homes, London 70.6 m².",
+      "official_value": "91",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "gas_standing_charge_abolition_savings",
+      "value": "60% of account holders save about £45 a year",
+      "unit": "estimate",
+      "law": "HM Treasury, 28 October 2026",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/news/chancellor-abolishes-standing-charges-on-gas-bills-to-make-payments-fairer",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Government estimate for moving £108 a year of gas standing charge into unit rates, planned for the end of 2027 or as soon as possible after. DESNZ said on 18 December 2026 that electricity standing charges would be tackled by 2028.",
+      "official_value": "60% of account holders save about £45 a year",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "annual_travel_policy_cancellation_start",
+      "value": "policy start date",
+      "unit": "rule",
+      "law": "insurer terms (Post Office)",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TravelInsuranceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.postoffice.co.uk/travel-insurance/annual-multi-trip",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Single trip policies cover cancellation from purchase; annual policies from the start date. Post Office sells annual cover up to age 75, Admiral up to 90.",
+      "official_value": "policy start date",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "car_value_lost_after_three_years_average",
+      "value": "43-45",
+      "unit": "%",
+      "law": "Auto Express forecasts from CDL data, November and December 2026",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CarDepreciationCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.thisismoney.co.uk/money/cars/article-16353385/Slowest-depreciating-cars-ten-guide.html",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Forecast part-exchange values at three years and 36,000 miles. Ten best lose 33-42%, ten worst 69-73% (nine electric). The calculator uses 48% (average), 37% (well) and 69% (badly).",
+      "official_value": "43-45",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "autotrader_used_ev_price_change_nov_2026",
+      "value": "4.8",
+      "unit": "% a year",
+      "law": "Autotrader Retail Price Index, November 2026",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://plc.autotrader.co.uk/news-views/press-releases/used-car-retail-prices-soften-as-demand-shifts-across-the-market/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "Like for like. Petrol down 2.8%, diesel down 2.7%.",
+      "official_value": "4.8",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "flood_re_flats_limit",
+      "value": "3",
+      "unit": "homes in a building",
+      "law": "Flood Re eligibility criteria",
+      "theme": "insurance",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.floodre.co.uk/find-an-insurer/eligibility-criteria/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Buildings cover for blocks of more than three flats is outside the scheme; contents cover in them can qualify. Homes built from 1 January 2009 are excluded.",
+      "official_value": "3",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r30"
     }
   ],
   "status_summary": {

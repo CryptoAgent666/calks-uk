@@ -20,7 +20,7 @@ const DEFAULT_ROWS: DebtRow[] = [
 ]
 
 function parseAmount(value: string) {
-  return parseFloat(value.replace(/,/g, '')) || 0
+  return parseFloat(value.replace(/[£,\s]/g, '')) || 0
 }
 
 // Month-by-month payoff. Interest is added at each debt's effective monthly rate,

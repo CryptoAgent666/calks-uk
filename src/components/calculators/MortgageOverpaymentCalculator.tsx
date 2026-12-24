@@ -1,10 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
-function calculate(balance: number, rate: number, termYears: number, monthlyOverpayment: number) {
+function calculate(balance: number, rate: number, termYears: number, monthlyOverpayment: number, lumpSum = 0) {
   const monthlyRate = Math.max(0, rate) / 100 / 12
   const totalPayments = Math.round(termYears * 12)
   monthlyOverpayment = Math.max(0, monthlyOverpayment)
+  lumpSum = Math.min(Math.max(0, lumpSum), Math.max(0, balance))
 
   if (balance <= 0 || totalPayments <= 0) return null
 
@@ -16,17 +17,28 @@ function calculate(balance: number, rate: number, termYears: number, monthlyOver
   const normalInterest = normalTotalPaid - balance
 
   // With overpayment
-  let bal = balance
+  let bal = balance - lumpSum // one-off overpayment made today
   let monthsPaid = 0
+  // Many lenders set the allowance afresh each year on the balance then, so it shrinks
+  // as you repay. Find the first year in which overpayments pass 10% of that year's balance.
+  let yearStart = balance
+  let yearOverpaid = lumpSum
+  let breachYear = lumpSum > balance * 0.1 ? 1 : 0
   let totalInterestWithOP = 0
-  const totalMonthlyWithOP = normalMonthly + monthlyOverpayment
 
   while (bal > 0.005 && monthsPaid < totalPayments) {
     const interest = bal * monthlyRate
     totalInterestWithOP += interest
-    const principalPayment = totalMonthlyWithOP - interest
-    bal = Math.max(0, bal - principalPayment)
+    if (monthsPaid > 0 && monthsPaid % 12 === 0) {
+      yearStart = bal
+      yearOverpaid = 0
+    }
+    const afterNormal = Math.max(0, bal + interest - normalMonthly)
+    const extra = Math.min(monthlyOverpayment, afterNormal)
+    yearOverpaid += extra
+    bal = afterNormal - extra
     monthsPaid++
+    if (!breachYear && yearOverpaid > yearStart * 0.1 + 0.005) breachYear = Math.ceil(monthsPaid / 12)
   }
 
   const totalPaidWithOP = normalMonthly * monthsPaid + monthlyOverpayment * monthsPaid
@@ -36,7 +48,7 @@ function calculate(balance: number, rate: number, termYears: number, monthlyOver
   // Most fixed and discounted deals let you overpay up to 10% of the balance a
   // year without an early repayment charge. Compare a year of overpayments with
   // 10% of the balance entered.
-  const annualOverpayment = monthlyOverpayment * 12
+  const annualOverpayment = lumpSum + monthlyOverpayment * 12
   const annualAllowance = balance * 0.1
   const overAllowance = annualOverpayment > annualAllowance
 
@@ -44,7 +56,7 @@ function calculate(balance: number, rate: number, termYears: number, monthlyOver
     normalMonthly, normalTotalPaid, normalInterest,
     monthsPaid, totalPaidWithOP, totalInterestWithOP,
     interestSaved, timeSaved,
-    annualOverpayment, annualAllowance, overAllowance,
+    annualOverpayment, annualAllowance, overAllowance, breachYear,
     yearsSaved: Math.floor(timeSaved / 12),
     monthsSaved: timeSaved % 12,
   }
@@ -55,12 +67,14 @@ export default function MortgageOverpaymentCalculator() {
   const [rate, setRate] = useState('4.5')
   const [term, setTerm] = useState('25')
   const [overpayment, setOverpayment] = useState('200')
+  const [lump, setLump] = useState('0')
 
-  const b = parseFloat(balance.replace(/,/g, '')) || 0
-  const r = parseFloat(rate) || 0
-  const t = parseFloat(term) || 0
-  const o = Math.max(0, parseFloat(overpayment.replace(/,/g, '')) || 0)
-  const result = useMemo(() => calculate(b, r, t, o), [b, r, t, o])
+  const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
+  const r = Math.min(100, parseFloat(rate) || 0)
+  const t = Math.min(60, parseFloat(term) || 0)
+  const o = Math.max(0, parseFloat(overpayment.replace(/[£,\s]/g, '')) || 0)
+  const l = Math.max(0, parseFloat(lump.replace(/[£,\s]/g, '')) || 0)
+  const result = useMemo(() => calculate(b, r, t, o, l), [b, r, t, o, l])
 
   return (
     <div className="space-y-6">
@@ -82,6 +96,11 @@ export default function MortgageOverpaymentCalculator() {
           <label className="block text-sm font-medium mb-2">Monthly Overpayment</label>
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
             <input type="text" inputMode="numeric" value={overpayment} onChange={(e) => setOverpayment(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Overpayment" /></div>
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-2">One-off Overpayment Now</label>
+          <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
+            <input type="text" inputMode="numeric" value={lump} onChange={(e) => setLump(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="One-off Overpayment Now" /></div>
         </div>
       </div>
 
@@ -108,11 +127,11 @@ export default function MortgageOverpaymentCalculator() {
           {result.annualOverpayment > 0 && (
             <div className={`rounded-xl p-4 text-sm ${result.overAllowance ? 'bg-destructive/10 text-destructive' : 'bg-muted/50 text-muted-foreground'}`}>
               {result.overAllowance
-                ? <p>{formatCurrency(result.annualOverpayment)} a year is more than 10% of your balance ({formatCurrency(result.annualAllowance)}). During a fixed or discounted deal, overpaying beyond your lender's annual allowance usually triggers an early repayment charge. Check your mortgage offer.</p>
-                : <p>{formatCurrency(result.annualOverpayment)} a year is within the usual 10% annual allowance ({formatCurrency(result.annualAllowance)} on this balance). Some deals allow only 5%, so check your mortgage offer.</p>}
+                ? <p>{formatCurrency(result.annualOverpayment)} in the first year is more than 10% of your balance ({formatCurrency(result.annualAllowance)}). During a fixed or discounted deal, overpaying beyond your lender's annual allowance usually triggers an early repayment charge. Check your mortgage offer.</p>
+                : <p>{formatCurrency(result.annualOverpayment)} in the first year is within 10% of today&apos;s balance ({formatCurrency(result.annualAllowance)}).{result.breachYear > 1 && result.breachYear <= 5 ? ` The balance falls as you repay, so if your lender resets the limit each year on the balance then, you would go over it in year ${result.breachYear}.` : ''} Lenders measure the limit differently, so check your mortgage offer.</p>}
             </div>
           )}
-          <p className="text-xs text-muted-foreground">Results assume each overpayment shortens the term, with your monthly payment unchanged.</p>
+          <p className="text-xs text-muted-foreground">Results assume a repayment mortgage and that each overpayment shortens the term, with your monthly payment unchanged. Some lenders lower your payment instead unless you tell them, which saves much less.</p>
         </div>
       )}
     </div>

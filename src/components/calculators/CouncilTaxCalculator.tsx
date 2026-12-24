@@ -124,7 +124,7 @@ export default function CouncilTaxCalculator() {
 
       <label className="flex items-center gap-3 cursor-pointer">
         <input type="checkbox" checked={single} onChange={(e) => setSingle(e.target.checked)} className="h-5 w-5 rounded border-border" />
-        <span className="text-sm">Single person discount (25% off)</span>
+        <span className="text-sm">25% off: you live alone, or every other adult is not counted (for example, a full-time student)</span>
       </label>
 
       <div className="space-y-4 animate-fade-in-up">

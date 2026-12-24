@@ -71,10 +71,10 @@ export default function WorkplacePensionCalculator() {
   const [growth, setGrowth] = useState('5')
   const [taxBand, setTaxBand] = useState('basic')
 
-  const s = parseFloat(salary.replace(/,/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const ep = parseFloat(employeePct) || 0
   const erp = parseFloat(employerPct) || 0
-  const cp = parseFloat(currentPot.replace(/,/g, '')) || 0
+  const cp = parseFloat(currentPot.replace(/[£,\s]/g, '')) || 0
   const y = parseInt(years) || 0
   const g = parseFloat(growth) || 0
   const taxRate = (TAX_RATES.find((t) => t.value === taxBand) ?? TAX_RATES[0]).rate

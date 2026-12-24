@@ -36,7 +36,7 @@ export default function ChildBenefitCalculator() {
   const [income, setIncome] = useState('70,000')
 
   const c = parseInt(children) || 0
-  const i = parseFloat(income.replace(/,/g, '')) || 0
+  const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(c, i), [c, i])
 
   return (

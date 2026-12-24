@@ -49,8 +49,8 @@ function calculate(claimAmount: number) {
 }
 
 export default function CourtFeeCalculator() {
-  const [amount, setAmount] = useState('')
-  const val = parseFloat(amount.replace(/,/g, '')) || 0
+  const [amount, setAmount] = useState('5,000')
+  const val = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(val), [val])
 
   return (

@@ -55,11 +55,11 @@ export default function PropertyCGTCalculator() {
   const [yearsLived, setYearsLived] = useState('0')
   const [livedUntilSale, setLivedUntilSale] = useState('no')
 
-  const p = parseFloat(purchase.replace(/,/g,'')) || 0
-  const s = parseFloat(sale.replace(/,/g,'')) || 0
-  const c = parseFloat(costs.replace(/,/g,'')) || 0
-  const imp = parseFloat(improvements.replace(/,/g,'')) || 0
-  const inc = parseFloat(income.replace(/,/g,'')) || 0
+  const p = parseFloat(purchase.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(sale.replace(/[£,\s]/g, '')) || 0
+  const c = parseFloat(costs.replace(/[£,\s]/g, '')) || 0
+  const imp = parseFloat(improvements.replace(/[£,\s]/g, '')) || 0
+  const inc = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const yo = Math.max(0, parseFloat(yearsOwned) || 0)
   const yl = Math.max(0, parseFloat(yearsLived) || 0)
   const untilSale = livedUntilSale === 'yes'

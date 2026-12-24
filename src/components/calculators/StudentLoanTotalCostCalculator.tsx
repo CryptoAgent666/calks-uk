@@ -97,8 +97,8 @@ export default function StudentLoanTotalCostCalculator() {
   const [rpi, setRpi] = useState('3')
   const [firstDue, setFirstDue] = useState(String(BASE_YEAR))
 
-  const b = parseFloat(balance.replace(/,/g,'')) || 0
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const g = parseFloat(growth) || 0
   const r = parseFloat(rpi) || 0
   const planId: PlanId = plan in PLANS ? (plan as PlanId) : 'plan2'

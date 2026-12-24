@@ -9,10 +9,10 @@ import { formatCurrency } from '@/utils'
 // The weekly and hourly figures use 52 weeks, the same basis as the
 // hourly-to-salary calculator, so a full-time salary at the National Living
 // Wage (£12.71 × 37.5 × 52 = £24,784.50) shows as £12.71 an hour.
-const HOLIDAY_ACCRUAL = 5.6 / 46.4
+const STATUTORY_HOLIDAY_WEEKS = 5.6
 const YEAR_WEEKS = 52.14
 const PAY_WEEKS = 52
-const MAX_WEEKS_WORKED = 48
+const MAX_WEEKS_WORKED = 46
 
 // National Minimum Wage rates from 1 April 2026 (gov.uk/national-minimum-wage-rates)
 const NLW_21_PLUS = 12.71
@@ -21,10 +21,13 @@ const NMW_UNDER_18_APPRENTICE = 8.0
 
 type Mode = 'part-time' | 'term-time'
 
-function calculate(fte: number, ftHours: number, hours: number, weeksWorked: number, mode: Mode) {
+function calculate(fte: number, ftHours: number, hours: number, weeksWorked: number, mode: Mode, holidayAllowance = STATUTORY_HOLIDAY_WEEKS) {
+  // Full-time paid holiday in weeks, never below the statutory minimum. It accrues at holiday / (52 - holiday).
+  const holiday = Math.min(Math.max(holidayAllowance, STATUTORY_HOLIDAY_WEEKS), 12)
+  const maxWeeks = Math.min(MAX_WEEKS_WORKED, Math.floor(PAY_WEEKS - holiday))
   if (fte <= 0 || ftHours <= 0 || hours <= 0) return { error: 'Enter a full-time salary, full-time weekly hours and your weekly hours, all above zero.', result: null }
-  if (mode === 'term-time' && (weeksWorked <= 0 || weeksWorked > MAX_WEEKS_WORKED)) {
-    return { error: `Enter between 1 and ${MAX_WEEKS_WORKED} weeks worked a year. A school year is typically 38 to 39 weeks.`, result: null }
+  if (mode === 'term-time' && (weeksWorked <= 0 || weeksWorked > maxWeeks)) {
+    return { error: `Enter between 1 and ${maxWeeks} weeks worked a year. A school year is typically 38 to 39 weeks.`, result: null }
   }
   const hoursRatio = Math.min(hours / ftHours, 2)
 
@@ -32,7 +35,7 @@ function calculate(fte: number, ftHours: number, hours: number, weeksWorked: num
   let paidWeeks = YEAR_WEEKS
   let holidayWeeks = 0
   if (mode === 'term-time') {
-    holidayWeeks = weeksWorked * HOLIDAY_ACCRUAL
+    holidayWeeks = weeksWorked * holiday / (PAY_WEEKS - holiday)
     paidWeeks = weeksWorked + holidayWeeks
     annual = fte * hoursRatio * (paidWeeks / YEAR_WEEKS)
   } else {
@@ -59,12 +62,14 @@ export default function ProRataSalaryCalculator() {
   const [ftHours, setFtHours] = useState('37.5')
   const [hours, setHours] = useState('22.5')
   const [weeks, setWeeks] = useState('39')
+  const [holidayWks, setHolidayWks] = useState('5.6')
 
-  const f = parseFloat(fte.replace(/,/g, '')) || 0
+  const f = parseFloat(fte.replace(/[£,\s]/g, '')) || 0
   const fh = parseFloat(ftHours) || 0
   const h = parseFloat(hours) || 0
   const w = parseFloat(weeks) || 0
-  const { result, error } = useMemo(() => calculate(f, fh, h, w, mode), [f, fh, h, w, mode])
+  const hol = parseFloat(holidayWks) || 5.6
+  const { result, error } = useMemo(() => calculate(f, fh, h, w, mode, hol), [f, fh, h, w, mode, hol])
 
   return (
     <div className="space-y-6">
@@ -94,6 +99,13 @@ export default function ProRataSalaryCalculator() {
             <label className="block text-sm font-medium mb-2">Weeks Worked/Year</label>
             <input type="number" min="1" max={MAX_WEEKS_WORKED} step="0.5" value={weeks} onChange={(e) => setWeeks(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Weeks Worked per Year" />
             <p className="text-xs text-muted-foreground mt-1">School year is typically 38–39 weeks</p>
+          </div>
+        )}
+        {mode === 'term-time' && (
+          <div>
+            <label className="block text-sm font-medium mb-2">Full-Time Holiday (weeks)</label>
+            <input type="number" min="5.6" max="12" step="0.1" value={holidayWks} onChange={(e) => setHolidayWks(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Full-Time Holiday in Weeks" />
+            <p className="text-xs text-muted-foreground mt-1">With bank holidays. 5.6 is the legal minimum; 25 days plus 8 is 6.6</p>
           </div>
         )}
       </div>
@@ -130,10 +142,10 @@ export default function ProRataSalaryCalculator() {
           {mode === 'term-time' ? (
             <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
               <p>
-                Paid for <strong className="text-foreground">{result.paidWeeks.toFixed(1)} weeks</strong>: {w} weeks worked + {result.holidayWeeks.toFixed(1)} weeks statutory holiday
-                (accrued at 5.6 ÷ 46.4 of worked weeks, taken during school holidays).
+                Paid for <strong className="text-foreground">{result.paidWeeks.toFixed(1)} weeks</strong>: {w} weeks worked + {result.holidayWeeks.toFixed(1)} weeks of paid holiday
+                (full-time holiday ÷ (52 − full-time holiday) of worked weeks, taken during school holidays).
               </p>
-              <p className="mt-1">Formula: FTE × (your hours ÷ full-time hours) × (paid weeks ÷ 52.14). Some employers use slightly different divisors, and contracts with more than the statutory 5.6 weeks of leave pay more, so check your contract.</p>
+              <p className="mt-1">Formula: FTE × (your hours ÷ full-time hours) × (paid weeks ÷ 52.14). Some employers use slightly different divisors, so check your contract.</p>
             </div>
           ) : (
             <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">

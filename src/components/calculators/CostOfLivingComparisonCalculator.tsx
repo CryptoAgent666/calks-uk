@@ -7,7 +7,7 @@ export default function CostOfLivingComparisonCalculator() {
   const [city2, setCity2] = useState('Manchester')
   const [salary, setSalary] = useState('40000')
 
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => compareCities(city1, city2, s), [city1, city2, s])
   const cities = Object.keys(CITIES)
 

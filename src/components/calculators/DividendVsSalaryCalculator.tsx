@@ -99,7 +99,7 @@ export default function DividendVsSalaryCalculator() {
   const [profit, setProfit] = useState('60000')
   const [scottish, setScottish] = useState(false)
 
-  const p = parseFloat(profit.replace(/,/g, '')) || 0
+  const p = parseFloat(profit.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => p > 0 ? calculate(p, scottish) : null, [p, scottish])
 
   return (

@@ -41,10 +41,10 @@ export default function FirstHomeBuyerCalculator() {
   const [salary, setSalary] = useState('35000')
   const [partner, setPartner] = useState('30000')
 
-  const p = parseFloat(price.replace(/,/g,'')) || 0
-  const d = parseFloat(deposit.replace(/,/g,'')) || 0
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
-  const ps = parseFloat(partner.replace(/,/g,'')) || 0
+  const p = parseFloat(price.replace(/[£,\s]/g, '')) || 0
+  const d = parseFloat(deposit.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
+  const ps = parseFloat(partner.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(p, d, s, ps), [p, d, s, ps])
 
   return (

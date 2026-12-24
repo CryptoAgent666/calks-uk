@@ -85,8 +85,8 @@ export default function SolicitorFeeCalculator() {
   const [value, setValue] = useState('300000')
   const [estate, setEstate] = useState('300000')
 
-  const v = parseFloat(value.replace(/,/g,'')) || 0
-  const e = parseFloat(estate.replace(/,/g,'')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
+  const e = parseFloat(estate.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(matter, v, e), [matter, v, e])
   const isConveyancing = matter.startsWith('conveyancing')
   const isProbate = matter === 'probate'

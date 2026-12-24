@@ -120,9 +120,9 @@ export default function StudentLoanEarlyRepayCalculator() {
   const [invest, setInvest] = useState('5')
   const [repaid, setRepaid] = useState('0')
 
-  const b = parseFloat(balance.replace(/,/g,'')) || 0
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
-  const l = parseFloat(lump.replace(/,/g,'')) || 0
+  const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
+  const l = parseFloat(lump.replace(/[£,\s]/g, '')) || 0
   const g = parseFloat(growth) || 0
   const r = parseFloat(rpi) || 0
   const x = parseFloat(invest) || 0

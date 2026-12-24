@@ -107,9 +107,9 @@ export default function SavingsInterestTaxCalculator() {
   const [rate, setRate] = useState('4')
   const [salary, setSalary] = useState('55000')
 
-  const b = parseFloat(balance.replace(/,/g,'')) || 0
+  const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(rate) || 0
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(b, r, s), [b, r, s])
   const bandLabel = result.band === 'basic' ? 'basic-rate' : result.band === 'higher' ? 'higher-rate' : 'additional-rate'
 

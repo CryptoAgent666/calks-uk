@@ -83,7 +83,7 @@ export default function SpeedFineCalculator() {
 
   const l = parseInt(limit) || 0
   const s = parseInt(speed) || 0
-  const i = parseFloat(income.replace(/,/g, '')) || 0
+  const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(l, s, i, motorway), [l, s, i, motorway])
 
   const routeText = (() => {

@@ -172,7 +172,7 @@ export default function CapitalAllowancesCalculator() {
     setTaxRate(isCompany ? '25' : '20')
   }
 
-  const c = parseFloat(cost.replace(/,/g,'')) || 0
+  const c = parseFloat(cost.replace(/[£,\s]/g, '')) || 0
   const dateOk = purchaseDate >= FIRST_DATE
   const isNew = condition === 'new'
   const rate = parseFloat(taxRate)

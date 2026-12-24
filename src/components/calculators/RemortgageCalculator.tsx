@@ -77,7 +77,7 @@ function breakEvenText(months: number | null, stillInDeal: boolean) {
 
 export default function RemortgageCalculator() {
   const [balance, setBalance] = useState('200000')
-  const [currentRate, setCurrentRate] = useState('7.1') // average SVR 7.13%, Moneyfacts Sept 2026
+  const [currentRate, setCurrentRate] = useState('7.3') // average SVR 7.34%, Moneyfacts 17 December 2026
   const [newRate, setNewRate] = useState('5.5')
   const [deal, setDeal] = useState('2')
   const [years, setYears] = useState('20')
@@ -88,12 +88,12 @@ export default function RemortgageCalculator() {
   const [legal, setLegal] = useState('500')
   const [feeOnLoan, setFeeOnLoan] = useState(false)
 
-  const b = parseFloat(balance.replace(/,/g,'')) || 0
+  const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
   const remainingYears = parseFloat(years)
   const termValid = Number.isFinite(remainingYears) && remainingYears > 0 && remainingYears <= 40
   const ercPct = parseFloat(erc) || 0
   const left = Math.max(0, parseInt(monthsLeft) || 0)
-  const result = useMemo(() => calculate(b, parseFloat(currentRate)||0, parseFloat(newRate)||0, termValid ? remainingYears : 20, ercPct, parseFloat(arrangement)||0, parseFloat(valuation)||0, parseFloat(legal)||0, Math.max(1, parseInt(deal)||2), left, feeOnLoan), [b, currentRate, newRate, termValid, remainingYears, ercPct, arrangement, valuation, legal, deal, left, feeOnLoan])
+  const result = useMemo(() => calculate(b, Math.min(100, parseFloat(currentRate)||0), Math.min(100, parseFloat(newRate)||0), termValid ? remainingYears : 20, ercPct, parseFloat(arrangement)||0, parseFloat(valuation)||0, parseFloat(legal)||0, Math.max(1, parseInt(deal)||2), left, feeOnLoan), [b, currentRate, newRate, termValid, remainingYears, ercPct, arrangement, valuation, legal, deal, left, feeOnLoan])
   const period = result.stillInDeal ? `the ${result.comparedMonths} ${result.comparedMonths === 1 ? 'Month' : 'Months'} Left` : `${result.dealMonths / 12}-yr Deal`
 
   return (

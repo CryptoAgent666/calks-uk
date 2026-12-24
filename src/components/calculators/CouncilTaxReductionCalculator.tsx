@@ -27,12 +27,13 @@ const CARE_LEAVER_NOTE: Record<Nation, string> = {
 
 // Discounts apply in turn, each to what is left of the bill: the disabled band reduction, then the
 // single person discount, then Council Tax Reduction at the maximum rate your scheme allows
-function calculate(annualCT: number, nation: Nation, band: string, isSingle: boolean, isStudent: boolean, isDisabled: boolean, isOnBenefits: boolean, ctrPct: number, isCareLeaver: boolean) {
+function calculate(annualCT: number, nation: Nation, band: string, isSingle: boolean, isStudent: boolean, isDisabled: boolean, isOnBenefits: boolean, ctrPct: number, isCareLeaver: boolean, allDisregarded: boolean, allSmi: boolean) {
   const reasons: string[] = []
   let bill = annualCT
   let exempt = false
 
   if (isStudent) { exempt = true; bill = 0; reasons.push('Everyone living there is a full-time student, so the property is exempt') }
+  else if (allSmi) { exempt = true; bill = 0; reasons.push('Everyone living there is severely mentally impaired, or a full-time student living with someone who is, so the property is exempt') }
   else if (isCareLeaver) { bill = 0; reasons.push(CARE_LEAVER_NOTE[nation]) }
   else {
     if (isDisabled) {
@@ -49,7 +50,8 @@ function calculate(annualCT: number, nation: Nation, band: string, isSingle: boo
         reasons.push(`Disabled band reduction (charged as Band ${bands[i - 1]})`)
       }
     }
-    if (isSingle) { bill *= 0.75; reasons.push('Single person discount (25%)') }
+    if (allDisregarded) { bill *= 0.5; reasons.push('Every adult is disregarded (50% discount)') }
+    else if (isSingle) { bill *= 0.75; reasons.push('Only one adult counts (25% discount)') }
     if (isOnBenefits && ctrPct > 0) { bill -= bill * Math.min(ctrPct, 100) / 100; reasons.push(`Council Tax Reduction at ${Math.min(ctrPct, 100)}% (the maximum; a means test can lower it)`) }
   }
 
@@ -65,15 +67,17 @@ export default function CouncilTaxReductionCalculator() {
   const [disabled, setDisabled] = useState(false)
   const [benefits, setBenefits] = useState(false)
   const [careleaver, setCareleaver] = useState(false)
+  const [allDisregarded, setAllDisregarded] = useState(false)
+  const [allSmi, setAllSmi] = useState(false)
   const [band, setBand] = useState('D')
   const [ctrPct, setCtrPct] = useState('100')
 
-  const c = parseFloat(ct.replace(/,/g,'')) || 0
+  const c = parseFloat(ct.replace(/[£,\s]/g, '')) || 0
   const pct = parseFloat(ctrPct) || 0
   const bands = Object.keys(BAND_RATIOS[nation])
   // Band I exists only in Wales; switching nation away from Wales falls back to Band H
   const activeBand = bands.includes(band) ? band : 'H'
-  const result = useMemo(() => calculate(c, nation, activeBand, single, student, disabled, benefits, pct, careleaver), [c, nation, activeBand, single, student, disabled, benefits, pct, careleaver])
+  const result = useMemo(() => calculate(c, nation, activeBand, single, student, disabled, benefits, pct, careleaver, allDisregarded, allSmi), [c, nation, activeBand, single, student, disabled, benefits, pct, careleaver, allDisregarded, allSmi])
 
   return (
     <div className="space-y-6">
@@ -89,8 +93,10 @@ export default function CouncilTaxReductionCalculator() {
         {nation === 'scotland' && <p className="text-xs text-muted-foreground mt-1">Scottish bills add water and sewerage charges. Council Tax Reduction does not cover them, although a CTR award brings a separate reduction of up to 35% on them, so enter the council tax part only.</p>}
       </div>
       <div className="space-y-2">
-        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={single} onChange={(e) => setSingle(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Only adult in property (25% discount)</span></label>
+        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={single} onChange={(e) => setSingle(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">You live alone, or every other adult is disregarded, such as a full-time student or someone severely mentally impaired (25% discount)</span></label>
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={student} onChange={(e) => setStudent(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">All occupants full-time students (exempt)</span></label>
+        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={allSmi} onChange={(e) => setAllSmi(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Everyone who lives there is severely mentally impaired{nation === 'wales' ? ' (significant cognitive impairment)' : ''}, or a mix of them and full-time students (exempt)</span></label>
+        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={allDisregarded} onChange={(e) => setAllDisregarded(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Every adult is disregarded for some other reason (50% discount)</span></label>
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={disabled} onChange={(e) => setDisabled(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Disabled resident, and the home has an extra bathroom, kitchen or other room, or extra wheelchair space, that they need (band reduction)</span></label>
         {disabled && <div className="pl-8"><label className="block text-sm font-medium mb-2">Council Tax Band</label><select value={activeBand} onChange={(e) => setBand(e.target.value)} className="w-32 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Council Tax Band">{bands.map(b => <option key={b} value={b}>Band {b}</option>)}</select></div>}
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={benefits} onChange={(e) => setBenefits(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">On a low income or benefits (Council Tax Reduction)</span></label>
@@ -103,7 +109,7 @@ export default function CouncilTaxReductionCalculator() {
           {result.exempt ? (
             <p className="text-lg font-bold text-green-700 dark:text-green-400">Exempt from Council Tax!</p>
           ) : result.discount > 0 ? (
-            <><p className="text-sm text-muted-foreground">You Pay</p><p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.finalBill)}/year</p><p className="text-sm text-muted-foreground mt-1">Saving {formatCurrency(result.discount)} a year &middot; you pay {formatCurrency(result.monthly)} a month over 10 months</p></>
+            <><p className="text-sm text-muted-foreground">You Pay</p><p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.finalBill)}/year</p><p className="text-sm text-muted-foreground mt-1">Saving {formatCurrency(result.discount)} a year &middot; you pay {formatCurrency(result.monthly)} a month over 10 months (you can ask your council for 12)</p></>
           ) : (
             <><p className="text-sm text-muted-foreground">No discounts apply</p><p className="text-2xl font-bold mt-1">{formatCurrency(c)}/year</p></>
           )}

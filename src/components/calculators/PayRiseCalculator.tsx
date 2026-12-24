@@ -64,8 +64,8 @@ export default function PayRiseCalculator() {
   const [sacrifice, setSacrifice] = useState(false)
   const [loan, setLoan] = useState('none')
 
-  const c = parseFloat(current.replace(/,/g,'')) || 0
-  const n = parseFloat(newSal.replace(/,/g,'')) || 0
+  const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
+  const n = parseFloat(newSal.replace(/[£,\s]/g, '')) || 0
   const i = parseFloat(inflation) || 0
   const p = parseFloat(pension) || 0
   const result = useMemo(() => calculate(c, n, i, p, sacrifice, loan), [c, n, i, p, sacrifice, loan])

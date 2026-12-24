@@ -60,7 +60,7 @@ export default function TaxWorkingCreditsCalculator() {
 
   const h = parseInt(hours) || 0
   const c = parseInt(children) || 0
-  const i = parseFloat(income.replace(/,/g,'')) || 0
+  const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const cc = parseFloat(childcare) || 0
   const bb = parseInt(bornBefore) || 0
   const result = useMemo(() => calculate(h, couple, c, i, cc, bb), [h, couple, c, i, cc, bb])

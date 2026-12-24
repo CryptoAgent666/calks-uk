@@ -89,8 +89,8 @@ export default function SharedParentalLeaveCalculator() {
 
   const mw = parseInt(motherWeeks) || 0
   const pw = parseInt(partnerWeeks) || 0
-  const p1 = parseFloat(pay1.replace(/,/g, '')) || 0
-  const p2 = parseFloat(pay2.replace(/,/g, '')) || 0
+  const p1 = parseFloat(pay1.replace(/[£,\s]/g, '')) || 0
+  const p2 = parseFloat(pay2.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(mw, pw, p1, p2, due), [mw, pw, p1, p2, due])
 
   return (

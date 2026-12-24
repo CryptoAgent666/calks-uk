@@ -19,7 +19,7 @@ function calculate(payBill: number) {
 export default function ApprenticeshipLevyCalculator() {
   const [payBill, setPayBill] = useState('4000000')
 
-  const p = parseFloat(payBill.replace(/,/g,'')) || 0
+  const p = parseFloat(payBill.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(p), [p])
 
   return (

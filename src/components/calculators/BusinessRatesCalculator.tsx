@@ -179,7 +179,7 @@ export default function BusinessRatesCalculator() {
     if (n !== 'england' && special.startsWith('rural')) setSpecial('none')
   }
 
-  const num = (s: string) => parseFloat(s.replace(/,/g, '')) || 0
+  const num = (s: string) => parseFloat(s.replace(/[£,\s]/g, '')) || 0
   // Rateable value is broadly the open-market annual rent at the valuation date
   const v = unknownRv ? num(rent) : num(rv)
   const r = useMemo(() => calculate({ nation, use, rv: v, onlyProperty, special, existing, ssb, lastBill: num(lastBill), london, island }),

@@ -113,7 +113,7 @@ export default function EnergyBillCalculator() {
           <p className="font-medium text-foreground">Ofgem price cap rates, 1 October to 31 December 2026 (Direct Debit, GB average):</p>
           <p>Electricity: {ELEC_UNIT}p/kWh + {ELEC_STANDING}p/day standing charge</p>
           {!noGas && <p>Gas: {GAS_UNIT}p/kWh + {GAS_STANDING}p/day standing charge</p>}
-          <p className="text-xs">No VAT on electricity in Great Britain from 1 October 2026 to 1 July 2027; gas rates include 5% VAT.</p>
+          <p className="text-xs">No VAT on electricity in Great Britain from 1 October 2026 to 30 June 2027; gas rates include 5% VAT.</p>
           <p className="text-xs">Not deducted here: the one-off £100 energy payment for homes in council tax bands A to D in England, Wales and Scotland. Wales and Scotland also include higher bands on Council Tax Reduction.</p>
         </div>
       </div>

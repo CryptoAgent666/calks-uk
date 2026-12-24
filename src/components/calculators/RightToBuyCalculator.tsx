@@ -66,12 +66,12 @@ export default function RightToBuyCalculator() {
   const [resale, setResale] = useState('200000')
   const [saleYear, setSaleYear] = useState('4')
 
-  const v = parseFloat(value.replace(/,/g, '')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const y = parseInt(years) || 0
   const exception = LOCAL_EXCEPTIONS[region]
   const localActive = inException && !!exception
   const result = useMemo(() => calculate(v, y, isHouse, region, localActive), [v, y, isHouse, region, localActive])
-  const rv = parseFloat(resale.replace(/,/g, '')) || 0
+  const rv = parseFloat(resale.replace(/[£,\s]/g, '')) || 0
   const sy = parseInt(saleYear) || 6
   const repay = useMemo(() => calculateRepayment(result.effectivePct, rv, sy), [result.effectivePct, rv, sy])
 

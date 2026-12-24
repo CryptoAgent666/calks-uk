@@ -52,11 +52,11 @@ export default function InheritanceTaxPensionCalculator() {
   const [homeValue, setHomeValue] = useState('300000')
   const [taxRate, setTaxRate] = useState('40')
 
-  const e = parseFloat(estate.replace(/,/g,'')) || 0
-  const p = parseFloat(pension.replace(/,/g,'')) || 0
-  const se = spouse ? parseFloat(spouseEstate.replace(/,/g,'')) || 0 : 0
-  const sp = spouse ? parseFloat(spousePension.replace(/,/g,'')) || 0 : 0
-  const home = rnrb ? parseFloat(homeValue.replace(/,/g,'')) || 0 : 0
+  const e = parseFloat(estate.replace(/[£,\s]/g, '')) || 0
+  const p = parseFloat(pension.replace(/[£,\s]/g, '')) || 0
+  const se = spouse ? parseFloat(spouseEstate.replace(/[£,\s]/g, '')) || 0 : 0
+  const sp = spouse ? parseFloat(spousePension.replace(/[£,\s]/g, '')) || 0 : 0
+  const home = rnrb ? parseFloat(homeValue.replace(/[£,\s]/g, '')) || 0 : 0
   const parsedRate = parseFloat(taxRate)
   const rate = Number.isNaN(parsedRate) ? 0 : Math.min(48, Math.max(0, parsedRate)) // 0% is a real rate; 48% is the top UK rate
   const result = useMemo(() => calculate(e, p, se, sp, home, rate), [e, p, se, sp, home, rate])

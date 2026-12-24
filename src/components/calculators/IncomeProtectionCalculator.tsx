@@ -23,7 +23,7 @@ export default function IncomeProtectionCalculator() {
   const [retire, setRetire] = useState('67')
   const [age, setAge] = useState('35')
 
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(s, parseFloat(cover)||60, parseInt(deferred)||13, parseInt(retire)||67, parseInt(age)||35), [s, cover, deferred, retire, age])
 
   return (

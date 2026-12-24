@@ -38,9 +38,9 @@ export default function LifetimeIsaCalculator() {
   const [growth, setGrowth] = useState('5')
   const [purpose, setPurpose] = useState('property')
 
-  const m = parseFloat(monthly.replace(/,/g,'')) || 0
+  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const a = parseInt(age) || 25
-  const c = parseFloat(current.replace(/,/g,'')) || 0
+  const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
   const g = parseFloat(growth) || 0
   const result = useMemo(() => calculate(m, a, c, g, purpose), [m, a, c, g, purpose])
 

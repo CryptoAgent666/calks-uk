@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getWebPageSchema, getBreadcrumbSchema } from '@/utils/seo'
 
 const schemas = [
-  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-24'),
+  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-25'),
   getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Updates', url: '/updates/' },
@@ -24,6 +24,71 @@ const schemas = [
     <p class="text-sm text-muted-foreground mb-8">Rate changes, new calculators and site improvements</p>
 
     <div class="space-y-8">
+      <!-- 25 December 2026 — calkcheck round 30, water, ground rent, house prices, input focus -->
+      <article class="relative pl-8 border-l-2 border-primary/20">
+        <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+        <div class="mb-2">
+          <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+            December 2026
+          </span>
+        </div>
+        <h2 class="text-lg font-semibold mb-2">Council tax discounts, water bills by company and an RPI rent check</h2>
+        <ul class="text-sm text-muted-foreground space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Council tax discounts.</strong> The <a href="/calculator/council-tax-reduction-calculator/" class="text-primary hover:underline">council tax reduction</a> calculator now covers homes where some adults are not counted, such as full-time students or people who are severely mentally impaired. It has the 50% discount and the full exemption, which were missing.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Paternity leave in Northern Ireland.</strong> The <a href="/calculator/paternity-pay-calculator/" class="text-primary hover:underline">paternity pay</a> calculator shows the Northern Ireland deadline of 56 days after the birth. It used to show only the 52-week limit that applies in England, Scotland and Wales.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Stamp duty.</strong> The <a href="/calculator/stamp-duty-additional-property-calculator/" class="text-primary hover:underline">additional property</a> calculator has an option for people replacing a main home they have already sold, who do not pay the 5% surcharge. The page now makes clear that a married buyer cannot avoid the surcharge by buying in their sole name.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Pensions.</strong> The <a href="/calculator/pension-annual-allowance-calculator/" class="text-primary hover:underline">annual allowance</a> calculator works out how much of the tax charge you can make your scheme pay, with the deadline, and explains what NHS, teachers’, civil service and council scheme members should enter.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Mortgage overpayments.</strong> The <a href="/calculator/mortgage-early-repayment-calculator/" class="text-primary hover:underline">overpayment</a> calculator accepts a one-off lump sum and warns when a plan would go over a 10% yearly limit later on.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Employment Allowance.</strong> The <a href="/calculator/employer-ni-calculator/" class="text-primary hover:underline">employer NI</a> page wrongly said charities must do less than half their work in the public sector to claim. Registered charities can claim either way.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Water bills.</strong> The <a href="/calculator/water-bill-calculator/" class="text-primary hover:underline">water bill</a> calculator now has the 2026/27 average for every water company in England and Wales, and Scottish Water charges by council tax band.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Ground rent.</strong> The <a href="/calculator/ground-rent-calculator/" class="text-primary hover:underline">ground rent</a> page has a new tool that checks an RPI rent increase against the official index, month by month since 1987.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">House prices and journeys.</strong> The <a href="/calculator/house-price-sqft-calculator/" class="text-primary hover:underline">price per square foot</a> page shows what homes from 500 to 2,000 sq ft cost in each region and now allows for smaller homes in London, where the rough figure is £555 to £685 per sq ft, and the <a href="/calculator/speed-distance-time-calculator/" class="text-primary hover:underline">speed, distance and time</a> calculator works in kilometres and has drive time tables.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Easier to use.</strong> Tapping a number box now selects the figure, so you can type over it, and calculators that used to open blank start with an example. You can also paste an amount with its pound sign, such as £45,000. Costs and warnings now show in red, as intended.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Car values.</strong> The <a href="/calculator/car-depreciation-calculator/" class="text-primary hover:underline">car depreciation</a> calculator has a setting for models that hold their value well or badly. One average curve overstated some electric cars by £8,000 or more after three years. You can also start from today’s price of a used car.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Travel insurance.</strong> The <a href="/calculator/travel-insurance-calculator/" class="text-primary hover:underline">travel insurance</a> page said cancellation cover starts when you buy. That holds for single trips, but an annual policy covers cancellation only from its start date.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Home insurance.</strong> The <a href="/calculator/home-insurance-calculator/" class="text-primary hover:underline">home insurance</a> calculator uses the average premiums for July to September 2026 (£389 for combined cover) and tells flat owners when they may need contents cover only.</span>
+          </li>
+        </ul>
+      </article>
+
       <!-- 24 December 2026 — December releases and calkcheck round 29 -->
       <article class="relative pl-8 border-l-2 border-primary/20">
         <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>

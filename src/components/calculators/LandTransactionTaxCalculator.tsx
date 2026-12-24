@@ -76,10 +76,10 @@ function calcBands(price: number, bands: typeof LBTT_BANDS) {
 
 export default function LandTransactionTaxCalculator() {
   const [country, setCountry] = useState<Country>('scotland')
-  const [price, setPrice] = useState('')
+  const [price, setPrice] = useState('300,000')
   const [txType, setTxType] = useState<TxType>('residential')
 
-  const val = parseFloat(price.replace(/,/g, '')) || 0
+  const val = parseFloat(price.replace(/[£,\s]/g, '')) || 0
   // Transaction types other than the main residential rates are Welsh-only here.
   const effectiveTx: TxType = country === 'wales' ? txType : 'residential'
   const bands = country === 'scotland'

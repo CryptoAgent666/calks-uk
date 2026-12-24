@@ -50,7 +50,7 @@ export default function ExtensionCostCalculator() {
   const [addVat, setAddVat] = useState(true)
 
   const s = parseFloat(sqm) || 0
-  const v = parseFloat(value.replace(/,/g,'')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const u = Math.max(0, parseFloat(uplift) || 0)
   const result = useMemo(() => calculate(type, s, v, kitchen, bathroom, u, addVat), [type, s, v, kitchen, bathroom, u, addVat])
 
