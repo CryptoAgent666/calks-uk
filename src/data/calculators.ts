@@ -34,7 +34,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     keywords: ['income tax', 'tax calculator', 'HMRC', 'personal allowance', 'tax bands', 'tax brackets'],
     priority: 1,
     financialYear: '2026-27',
-    metaTitle: 'UK Income Tax Calculator 2026/27 — Free HMRC Calculator',
+    metaTitle: 'Income Tax Calculator 2026/27: Bands and Take-Home Pay',
   },
   {
     slug: 'sixty-percent-tax-trap-calculator',
@@ -191,7 +191,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'inheritance-tax-calculator',
     title: 'Inheritance Tax Calculator',
-    description: 'Calculate UK Inheritance Tax for 2026/27. £325k nil-rate band + £175k residence nil-rate band, 40% above. Includes bands transferred from a late spouse and the RNRB taper for estates over £2m.',
+    description: 'UK Inheritance Tax for 2026/27: the £325k and £175k nil-rate bands, 40% above them, bands passed on by a late spouse and the taper over £2m.',
     category: 'tax',
     icon: 'Receipt',
     keywords: ['inheritance tax', 'IHT', 'estate tax', 'death tax', 'nil rate band'],
@@ -397,7 +397,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'pension-calculator',
     title: 'Workplace Pension Calculator',
-    description: 'Free UK workplace pension calculator. See your projected pot at retirement, employer contributions, and your net cost after 20%/40%/45% or Scottish-rate tax relief. Updated for 2026/27.',
+    description: 'See your projected workplace pension pot at retirement, what your employer adds and what it costs you after tax relief at UK or Scottish rates.',
     category: 'pension',
     icon: 'PiggyBank',
     keywords: ['workplace pension', 'auto enrolment', 'pension contributions', 'pension pot'],
@@ -479,7 +479,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'personal-loan-calculator',
     title: 'Personal Loan Calculator',
-    description: 'Monthly repayment, total payable and total interest on a UK personal loan from its APR, compared over 1 to 7 years, plus what it costs to settle early under the Consumer Credit Act.',
+    description: 'Monthly repayment and total interest on a personal loan from its APR, compared over 1 to 7 years, plus what it costs to settle early.',
     category: 'loans',
     icon: 'CreditCard',
     keywords: ['personal loan', 'loan calculator', 'loan repayment', 'personal loan repayments', '10000 loan monthly payment', 'representative APR', 'pay off loan early', 'early settlement'],
@@ -508,7 +508,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'business',
     icon: 'Briefcase',
     keywords: ['sole trader', 'self employed', 'sole trader tax', 'self employed tax'],
-    metaTitle: 'Sole Trader Tax Calculator — UK 2026/27 Business Calculator',
+    metaTitle: 'Sole Trader Tax Calculator 2026/27: Tax and Class 4 NI',
     priority: 1,
     financialYear: '2026-27',
   },
@@ -529,7 +529,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'business',
     icon: 'Briefcase',
     keywords: ['dividend vs salary', 'director salary', 'tax efficient', 'limited company'],
-    metaTitle: 'Dividend vs Salary Calculator — UK 2026/27 Business Calculator',
+    metaTitle: 'Dividend vs Salary Calculator 2026/27 for Directors',
     priority: 2,
     financialYear: '2026-27',
   },
@@ -544,7 +544,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'benefits',
     icon: 'Shield',
     keywords: ['child benefit', 'HICBC', 'high income charge'],
-    metaTitle: 'Child Benefit Calculator — UK 2026/27 Benefits Calculator',
+    metaTitle: 'Child Benefit Calculator 2026/27: Rates and £60k Charge',
     priority: 2,
     financialYear: '2026-27',
   },
@@ -593,7 +593,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'health',
     icon: 'Heart',
     keywords: ['calorie calculator', 'TDEE', 'daily calories', 'calorie intake'],
-    metaTitle: 'Calorie Calculator (TDEE) — UK Health Calculator',
+    metaTitle: 'Calorie Calculator UK: Daily Calories to Lose Weight',
     priority: 2,
   },
 
@@ -637,7 +637,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'age-calculator',
     title: 'Age Calculator — Years, Months & Days',
-    description: 'Calculate your exact age in years, months and days from your date of birth.',
+    description: 'Your exact age in years, months and days from your date of birth, the total in days and weeks, and how long until your next birthday.',
     category: 'tools',
     icon: 'Wrench',
     keywords: ['age calculator', 'date of birth', 'how old am I'],
@@ -657,7 +657,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'discount-calculator',
     title: 'Discount Calculator',
-    description: 'Calculate sale prices, savings and reverse percentage discounts instantly.',
+    description: 'Work out a sale price and what you save from the percentage off, or find the discount from the original and sale prices.',
     category: 'tools',
     icon: 'Wrench',
     keywords: ['discount', 'sale price', 'percentage off', 'savings'],
@@ -808,7 +808,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'health',
     icon: 'Heart',
     keywords: ['alcohol units', 'drink calculator', 'NHS units', 'alcohol intake'],
-    metaTitle: 'Alcohol Units Calculator — UK Health Calculator',
+    metaTitle: 'Alcohol Units Calculator: Pints, Wine, Vodka and Bottles',
     priority: 2,
   },
   {
@@ -1024,7 +1024,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'commute-cost-calculator',
     title: 'Commute Cost Calculator',
-    description: 'Calculate and compare annual commuting costs by car, train, bus or bicycle.',
+    description: 'Compare a year of commuting by car, train, bus or bike from your distance, days a week, fuel price and mpg, with the cost per month and per day.',
     category: 'auto',
     icon: 'Car',
     keywords: ['commute cost', 'travel cost', 'commuting', 'transport cost'],
@@ -1181,7 +1181,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'ratio-calculator',
     title: 'Ratio Calculator — Simplify & Solve',
-    description: 'Divide an amount by a given ratio. Simplify ratios and see percentage splits.',
+    description: 'Divide an amount in any ratio, simplify the ratio and see each share as an amount and a percentage. For example, 700 in the ratio 3:4 is 300 and 400.',
     category: 'tools',
     icon: 'Wrench',
     keywords: ['ratio', 'ratio calculator', 'divide ratio', 'proportion'],
@@ -1246,7 +1246,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'mulch-calculator',
     title: 'Mulch Calculator — Bags & Coverage',
-    description: 'Calculate mulch needed in litres and bags for garden beds and borders.',
+    description: 'How much mulch or bark you need in litres, cubic metres and 50L, 100L or bulk bags, from the size of the bed and the depth, with the cost.',
     category: 'gardening',
     icon: 'Flower2',
     keywords: ['mulch', 'bark mulch', 'garden mulch', 'wood chip'],
@@ -1256,11 +1256,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'ideal-weight-calculator',
     title: 'Ideal Weight Calculator',
-    description: 'Compare the Robinson, Miller, Devine and Hamwi ideal weight formulas for your height and sex, and see the healthy weight range from BMI bands.',
+    description: 'Your healthy weight range in kg and stones for any height, a chart from 145 to 200 cm (4ft 9in to 6ft 7in), and four ideal weight formulas for comparison.',
     category: 'health',
     icon: 'Heart',
     keywords: ['ideal weight', 'healthy weight', 'target weight', 'weight range'],
-    metaTitle: 'Ideal Weight Calculator UK',
+    metaTitle: 'Healthy Weight for Height Chart and Ideal Weight Calculator',
     priority: 2,
   },
   // FARMING
@@ -1356,7 +1356,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'business',
     icon: 'Briefcase',
     keywords: ['day rate', 'contractor rate', 'freelance rate', 'contract rate'],
-    metaTitle: 'Contractor Day Rate Calculator — UK 2026/27 Business Calculator',
+    metaTitle: 'Contractor Day Rate Calculator 2026/27: Inside or Outside IR35',
     priority: 1,
   },
   // ENERGY (additional)
@@ -1521,7 +1521,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'moving-cost-calculator',
     title: 'Home Moving Cost Calculator',
-    description: 'Calculate the total cost of moving home: solicitor, searches, Land Registry, stamp duty, survey, mortgage fees, removals, mail redirection and estate agent fees if you are selling.',
+    description: 'The full cost of moving home: solicitor, searches, Land Registry, stamp duty, survey, mortgage fees, removals and estate agent fees if you sell.',
     category: 'mortgage',
     icon: 'Home',
     keywords: ['moving cost', 'buying cost', 'conveyancing', 'survey cost', 'home buying'],
@@ -1580,7 +1580,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'business',
     icon: 'Briefcase',
     keywords: ['VAT return', 'VAT due', 'output VAT', 'input VAT', 'quarterly VAT'],
-    metaTitle: 'VAT Return Calculator — UK 2026/27 Business Calculator',
+    metaTitle: 'VAT Return Calculator UK: Boxes 1 to 7 Worked Out',
     priority: 2,
   },
   {
@@ -1690,17 +1690,17 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'income-protection-calculator', title: 'Income Protection Calculator', description: 'Calculate the income protection cover you need and estimate monthly premiums by age, cover level and deferred period, from 4 to 52 weeks.', category: 'insurance', icon: 'ShieldCheck', keywords: ['income protection', 'income insurance', 'sick cover', 'disability insurance'], priority: 2 , metaTitle: 'Income Protection Calculator UK 2026' },
   { slug: 'travel-insurance-calculator', title: 'Travel Insurance Calculator', description: 'Estimate UK travel insurance premiums for single trips or annual cover in Europe or worldwide, by cover level, trip length and travellers aged 65 or over.', category: 'insurance', icon: 'ShieldCheck', keywords: ['travel insurance', 'holiday insurance', 'medical cover', 'trip insurance'], priority: 2 , metaTitle: 'Travel Insurance Calculator UK 2026' },
   // LEGAL (additional)
-  { slug: 'spousal-maintenance-calculator', title: 'Spousal Maintenance Calculator', description: 'Rough guide to spousal maintenance after divorce in England, Wales or Scotland: rule-of-thumb shares of the net income gap and an indicative term.', category: 'legal', icon: 'Scale', keywords: ['spousal maintenance', 'alimony', 'divorce maintenance', 'spousal support'], priority: 2 , metaTitle: 'Spousal Maintenance Calculator UK 2026' },
+  { slug: 'spousal-maintenance-calculator', title: 'Spousal Maintenance Calculator', description: 'Rough guide to spousal maintenance after divorce in England, Wales, Scotland or Northern Ireland: rule-of-thumb shares of the net income gap and an indicative term.', category: 'legal', icon: 'Scale', keywords: ['spousal maintenance', 'alimony', 'divorce maintenance', 'spousal support'], priority: 2 , metaTitle: 'Spousal Maintenance Calculator UK 2026' },
   // EDUCATION (additional)
   { slug: 'gcse-grade-calculator', title: 'Attainment 8 & GCSE Grade Calculator', description: 'Work out your Attainment 8 score the DfE way, with English and maths double weighted and former-EBacc and open slots, plus your GCSE average grade and passes.', category: 'education', icon: 'GraduationCap', keywords: ['GCSE', 'GCSE grades', 'attainment 8', '9-1 grades', 'old GCSE grades', 'school results'], related: ['progress-8-calculator', 'a-level-grade-calculator', 'ucas-points-calculator', 'ks2-sats-scaled-score-calculator'], priority: 1 , metaTitle: 'Attainment 8 Calculator 2026: GCSE Points & Average Grade' },
-  { slug: 'progress-8-calculator', title: 'Progress 8 Calculator', description: 'Work out a pupil Progress 8 score from Attainment 8 and KS2 scaled scores using the DfE prior attainment averages, see the band it falls in, and why 2025 and 2026 have no official score.', category: 'education', icon: 'GraduationCap', keywords: ['Progress 8', 'Progress 8 score', 'attainment 8', 'KS2 scaled score', 'school performance tables'], priority: 2 , metaTitle: 'Progress 8 Calculator: Score from Attainment 8 & KS2' },
+  { slug: 'progress-8-calculator', title: 'Progress 8 Calculator', description: 'Work out a Progress 8 score from Attainment 8 and KS2 scaled scores using DfE averages, and see why 2025 and 2026 have no official score.', category: 'education', icon: 'GraduationCap', keywords: ['Progress 8', 'Progress 8 score', 'attainment 8', 'KS2 scaled score', 'school performance tables'], priority: 2 , metaTitle: 'Progress 8 Calculator: Score from Attainment 8 & KS2' },
   { slug: 'university-cost-calculator', title: 'University Cost Calculator', description: 'Calculate the total cost of university including tuition fees, maintenance loan and living costs. England 2026/27: £9,790 fees, Plan 5.', category: 'education', icon: 'GraduationCap', keywords: ['university cost', 'uni fees', 'student debt', 'tuition fees', 'student finance'], priority: 2 , metaTitle: 'UK University Cost Calculator 2026' },
   { slug: 'ks2-sats-scaled-score-calculator', title: 'KS2 SATs Scaled Score Calculator (Raw to Scaled, 2026)', description: 'Turn KS2 SATs raw marks into 2026 scaled scores with the official STA tables for reading, maths and GPS, and see the 100 and 110 thresholds.', category: 'education', icon: 'GraduationCap', keywords: ['KS2 SATs', 'scaled score', 'raw score to scaled score', 'SATs results', 'expected standard', 'year 6 SATs'], priority: 2, isTrending: true, metaTitle: 'KS2 SATs Scaled Score Calculator 2026: Raw to Scaled' },
   // GARDENING (additional)
   { slug: 'greenhouse-size-calculator', title: 'Greenhouse Size Calculator', description: 'Calculate greenhouse growing capacity. See how many plants fit by type with common size presets.', category: 'gardening', icon: 'Flower2', keywords: ['greenhouse', 'greenhouse size', 'growing space', 'greenhouse plants'], priority: 2 , metaTitle: 'Greenhouse Size Calculator UK' },
   { slug: 'pond-volume-calculator', title: 'Pond Volume Calculator', description: 'Calculate pond volume in litres, pump size and liner dimensions for rectangle, circle or oval ponds.', category: 'gardening', icon: 'Flower2', keywords: ['pond volume', 'pond calculator', 'pond liner', 'garden pond'], priority: 2 , metaTitle: 'Pond Volume Calculator UK — Litres' },
   // TAX (additional)
-  { slug: 'side-hustle-tax-calculator', title: 'Side Hustle / Trading Allowance Calculator', description: 'Work out the tax on side hustle income on top of your salary, using the £1,000 trading allowance (£3,000 planned from 6 April 2027) or actual expenses, with Class 4 NI where it applies.', category: 'tax', icon: 'Receipt', keywords: ['side hustle', 'trading allowance', 'extra income', 'freelance tax'], priority: 2 , metaTitle: 'Side Hustle Tax Calculator UK 2026 (£1,000 Allowance)' },
+  { slug: 'side-hustle-tax-calculator', title: 'Side Hustle / Trading Allowance Calculator', description: 'Tax on side hustle income on top of your salary, with the £1,000 trading allowance (£3,000 planned from April 2027) or your real expenses.', category: 'tax', icon: 'Receipt', keywords: ['side hustle', 'trading allowance', 'extra income', 'freelance tax'], priority: 2 , metaTitle: 'Side Hustle Tax Calculator UK 2026 (£1,000 Allowance)' },
   // LEGAL (additional)
   { slug: 'employment-tribunal-calculator', title: 'Employment Tribunal Award Calculator', description: 'Estimate an unfair dismissal award: basic award on pay capped at £751 a week, net lost earnings, and no compensatory cap where employment ends from 1 Jan 2027.', category: 'legal', icon: 'Scale', keywords: ['employment tribunal', 'unfair dismissal', 'tribunal award', 'compensation'], priority: 2 , metaTitle: 'Employment Tribunal Award Calculator UK 2026/27' },
   // CONSTRUCTION (additional)
@@ -1750,7 +1750,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // AUTO
   { slug: 'car-lease-vs-buy-calculator', title: 'Car Lease vs Buy Calculator', description: 'Compare leasing vs buying a car on finance. See which is cheaper after depreciation and interest.', category: 'auto', icon: 'Car', keywords: ['lease vs buy', 'car lease', 'PCH', 'car finance comparison'], priority: 2 , metaTitle: 'Car Lease vs Buy Calculator UK 2026' },
   // BUSINESS
-  { slug: 'sole-trader-vs-ltd-calculator', title: 'Sole Trader vs Limited Company Calculator', description: 'Compare take-home pay as a sole trader vs limited company director, with the full tax breakdown and a table from £20,000 to £100,000 of profit on 2026/27 rates.', category: 'business', icon: 'Briefcase', keywords: ['sole trader vs ltd', 'incorporate', 'limited company', 'self employed', 'sole trader vs ltd table', 'comparison table', 'profit levels', 'when to incorporate', 'should I go limited'], priority: 1 , metaTitle: 'Sole Trader vs Limited Company Calculator UK 2026/27' },
+  { slug: 'sole-trader-vs-ltd-calculator', title: 'Sole Trader vs Limited Company Calculator', description: 'Compare take-home pay as a sole trader or limited company director on 2026/27 rates, Scotland included, with a table from £20,000 to £100,000 of profit.', category: 'business', icon: 'Briefcase', keywords: ['sole trader vs ltd', 'incorporate', 'limited company', 'self employed', 'sole trader vs ltd table', 'comparison table', 'profit levels', 'when to incorporate', 'should I go limited'], priority: 1 , metaTitle: 'Sole Trader vs Limited Company Calculator UK 2026/27' },
   // BENEFITS
   { slug: 'carer-allowance-calculator', title: "Carer's Allowance Calculator", description: "Check if you qualify for Carer's Allowance at £86.45 a week in 2026/27, with the 35-hour caring test and the £204 weekly net earnings limit.", category: 'benefits', icon: 'Shield', keywords: ['carer allowance', 'caring', 'disability benefit', 'carer'], priority: 2, metaTitle: "Carer's Allowance Calculator 2026/27" },
   { slug: 'pension-credit-calculator', title: 'Pension Credit Calculator', description: 'Estimate Pension Credit, both Guarantee Credit and Savings Credit, based on income, pension and savings.', category: 'benefits', icon: 'Shield', keywords: ['pension credit', 'guarantee credit', 'retirement benefit', 'over 66'], priority: 2, metaTitle: 'Pension Credit Calculator UK 2026/27 — £238.00 Top-up' },
@@ -1782,8 +1782,8 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'teacher-pay-calculator', title: 'Teacher Pay Calculator', description: 'Calculate teacher salary by pay scale (M1-M6, UPS, Leadership). Includes London weighting and take-home pay.', category: 'pay', icon: 'Banknote', keywords: ['teacher pay', 'teacher salary', 'MPS', 'UPS', 'leadership pay'], priority: 2, metaTitle: 'UK Teacher Pay Calculator 2026/27 — M1-UPS3 Scales' },
   { slug: 'shared-parental-leave-calculator', title: 'Shared Parental Leave Calculator', description: 'Split parental leave between parents. Calculate ShPP payments for mother and partner.', category: 'pay', icon: 'Banknote', keywords: ['shared parental leave', 'ShPL', 'ShPP', 'parental pay'], priority: 2, metaTitle: 'Shared Parental Leave Pay Calculator UK 2026/27' },
   // BENEFITS
-  { slug: 'high-income-child-benefit-calculator', title: 'High Income Child Benefit Charge Calculator', description: 'Calculate HICBC clawback between £60K-£80K. See if you should still claim for NI credits.', category: 'benefits', icon: 'Shield', keywords: ['HICBC', 'high income', 'child benefit charge', 'clawback'], priority: 1, metaTitle: 'High Income Child Benefit Charge Calculator 2026/27 (Threshold £60k)' },
-  { slug: 'benefit-cap-calculator', title: 'Benefit Cap Calculator', description: 'Check if the benefit cap applies and how much your benefits will be reduced.', category: 'benefits', icon: 'Shield', keywords: ['benefit cap', 'cap limit', 'benefits limit', 'UC cap'], priority: 2, metaTitle: 'Benefit Cap Calculator UK 2026 — £22,020 / £25,323 Limits' },
+  { slug: 'high-income-child-benefit-calculator', title: 'High Income Child Benefit Charge Calculator', description: 'Calculate HICBC clawback between £60K-£80K. See if you should still claim for NI credits.', category: 'benefits', icon: 'Shield', keywords: ['HICBC', 'high income', 'child benefit charge', 'clawback'], priority: 1, metaTitle: 'High Income Child Benefit Charge Calculator 2026/27' },
+  { slug: 'benefit-cap-calculator', title: 'Benefit Cap Calculator', description: 'Check whether the 2026/27 benefit cap applies to your household in or outside London, how much it takes off each month and who is exempt.', category: 'benefits', icon: 'Shield', keywords: ['benefit cap', 'cap limit', 'benefits limit', 'UC cap'], priority: 2, metaTitle: 'Benefit Cap Calculator UK 2026 — £22,020 / £25,323 Limits' },
   // MATH
   { slug: 'trigonometry-calculator', title: 'Trigonometry Calculator', description: 'Calculate sin, cos, tan and inverse functions in degrees or radians. Includes sec, csc, cot.', category: 'math', icon: 'Calculator', keywords: ['trigonometry', 'sin cos tan', 'trig calculator', 'inverse trig', 'radians'], priority: 2 , metaTitle: 'Trigonometry Calculator — sin/cos/tan' },
   // PAY
@@ -1801,7 +1801,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'loft-conversion-calculator', title: 'Loft Conversion Cost Calculator', description: 'Estimate loft conversion costs by type (Velux, dormer, hip-to-gable, mansard). See ROI and value added.', category: 'building', icon: 'Hammer', keywords: ['loft conversion', 'attic conversion', 'dormer', 'loft extension'], priority: 2 , metaTitle: 'Loft Conversion Cost Calculator UK 2026' },
   { slug: 'extension-cost-calculator', title: 'Extension Cost Calculator', description: 'Estimate home extension costs per m² for single/double storey, side return and wrap-around extensions.', category: 'building', icon: 'Hammer', keywords: ['extension cost', 'house extension', 'rear extension', 'building costs'], priority: 2 , metaTitle: 'House Extension Cost Calculator UK 2026' },
   { slug: 'childcare-entitlement-calculator', title: '30 Hours Free Childcare Calculator', description: 'Funded childcare hours in England by child age and household: 30 hours for working parents from 9 months, 15 universal or on benefits, plus Tax-Free Childcare.', category: 'benefits', icon: 'Shield', keywords: ['30 hours', 'free childcare', 'childcare entitlement', '15 hours', 'working parents'], priority: 1 , metaTitle: 'Childcare Entitlement Calculator England 2026 (30 Hrs)' },
-  { slug: 'stock-unit-calculator', title: 'Livestock Unit (GLU) Calculator', description: 'Count grazing livestock units (GLU) for cattle, sheep, goats and horses with the GOV.UK SFI26 values, and work out your stocking rate per hectare.', category: 'farming', icon: 'Wheat', keywords: ['stock units', 'livestock units', 'grazing livestock units', 'GLU', 'stocking rate', 'cattle sheep'], priority: 2 , metaTitle: 'Livestock Unit Calculator UK — GLU and Stocking Rate' },
+  { slug: 'stock-unit-calculator', title: 'Livestock Unit (GLU) Calculator', description: 'Count livestock units for cattle, sheep, goats and horses with the official values for England, Wales or Scotland, and work out your stocking rate per hectare.', category: 'farming', icon: 'Wheat', keywords: ['stock units', 'livestock units', 'grazing livestock units', 'GLU', 'stocking rate', 'cattle sheep'], priority: 2 , metaTitle: 'Livestock Unit Calculator UK — GLU and Stocking Rate' },
   { slug: 'agricultural-worker-wage-calculator', title: 'Agricultural Worker Minimum Wage Calculator', description: 'Calculate 2026/27 farm worker pay in England (minimum wage), Wales (grades A-E), Scotland and Northern Ireland, with overtime and holiday entitlement.', category: 'farming', icon: 'Wheat', keywords: ['agricultural wages', 'AWO', 'farm worker pay', 'agricultural minimum wage'], priority: 2 , metaTitle: 'Agricultural Worker Wage Calculator UK 2026' },
   // MATH
   { slug: 'mean-median-mode-calculator', noindex: true, title: 'Mean, Median & Mode Calculator', description: 'Calculate mean, median, mode, range, sum, min and max from a set of numbers. Shows sorted data.', category: 'math', icon: 'Calculator', keywords: ['mean', 'median', 'mode', 'average', 'statistics'], priority: 1 , metaTitle: 'Mean Median Mode Calculator — Free Online' },
@@ -1879,7 +1879,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'business-mileage-calculator', title: 'Business Mileage Calculator', description: 'Compare your employer\'s mileage rate with HMRC\'s 55p/25p tax-free ceiling. See the tax relief on any gap and what your driving costs.', category: 'pay', icon: 'Banknote', keywords: ['business mileage', 'HMRC mileage', 'mileage allowance relief', '55p rate', 'fuel vs allowance'], priority: 2 , metaTitle: 'Business Mileage Calculator UK (HMRC 55p/25p)' },
   // INVESTMENT
   { slug: 'wealth-growth-calculator', noindex: true, title: 'Wealth Growth Projector', description: 'Project wealth growth over time with annual savings and compound returns. See milestones (£100K, £1M).', category: 'investment', icon: 'TrendingUp', keywords: ['wealth growth', 'wealth projector', 'net worth', 'millionaire calculator'], priority: 2 , metaTitle: 'Wealth Growth Calculator UK 2026' },
-  { slug: 'cgt-on-shares-calculator', title: 'CGT on Shares Calculator', description: 'Work out capital gains tax on a share sale for 2026/27: the £3,000 annual exempt amount, 18% and 24% rates, dealing costs and the £50,000 reporting rule.', category: 'investment', icon: 'TrendingUp', keywords: ['CGT shares', 'share tax', 'stock tax', 'investment tax', 'capital gains shares'], priority: 1 , metaTitle: 'CGT on Shares Calculator UK 2026/27' },
+  { slug: 'cgt-on-shares-calculator', title: 'CGT on Shares Calculator', description: 'Work out capital gains tax on a share sale for 2026/27: the £3,000 exempt amount, 18% and 24% rates, losses, other gains and the reporting deadlines.', category: 'investment', icon: 'TrendingUp', keywords: ['CGT shares', 'share tax', 'stock tax', 'investment tax', 'capital gains shares'], priority: 1 , metaTitle: 'CGT on Shares Calculator UK 2026/27' },
   { slug: 'dividend-income-calculator', title: 'Dividend Income Calculator', description: 'Calculate annual dividend income, estimate 2026/27 dividend tax on top of your other income, and project growth with or without DRIP.', category: 'investment', icon: 'TrendingUp', keywords: ['dividend income', 'dividend yield', 'DRIP', 'passive income', 'dividend investing'], priority: 2 , metaTitle: 'Dividend Income Calculator UK 2026/27' },
   // TAX
   { slug: 'non-dom-tax-calculator', title: 'Non-Dom Tax Calculator (FIG Regime)', description: 'Compare UK tax with and without a claim under the 4-year foreign income and gains (FIG) regime for new UK residents.', category: 'tax', icon: 'Receipt', keywords: ['non-dom', 'FIG', 'foreign income', 'non-domiciled', 'remittance basis'], priority: 2, isTrending: true , metaTitle: 'UK Non-Dom Tax Calculator 2026/27 (New Rules)' },
@@ -1907,7 +1907,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'service-charge-calculator', title: 'Service Charge Calculator', description: 'Estimate your leasehold service charge from building costs. Includes insurance, maintenance and reserve fund.', category: 'mortgage', icon: 'Home', keywords: ['service charge', 'leasehold costs', 'management fee', 'building insurance'], priority: 2 , metaTitle: 'Service Charge Calculator UK 2026' },
   // PENSION
   { slug: 'pension-consolidation-calculator', title: 'Pension Consolidation Calculator', description: 'Compare keeping multiple pension pots vs consolidating into one. See fee savings over time.', category: 'pension', icon: 'PiggyBank', keywords: ['pension consolidation', 'combine pensions', 'pension fees', 'pension transfer'], priority: 2 , metaTitle: 'Pension Consolidation Calculator UK 2026' },
-  { slug: 'employer-pension-contribution-calculator', title: 'Employer Pension Contribution Calculator', description: 'Auto-enrolment pension contributions on qualifying earnings of £6,240 to £50,270 or on all pay: 8% in total, at least 3% from the employer, with 20% basic-rate relief on your share.', category: 'pension', icon: 'PiggyBank', keywords: ['employer pension', 'auto enrolment', 'qualifying earnings', 'pension contribution'], priority: 2 , metaTitle: 'Employer Pension Contribution Calculator UK 2026/27' },
+  { slug: 'employer-pension-contribution-calculator', title: 'Employer Pension Contribution Calculator', description: 'Auto-enrolment pension contributions on qualifying earnings or on all pay: 8% in total, at least 3% from the employer, with tax relief on your share.', category: 'pension', icon: 'PiggyBank', keywords: ['employer pension', 'auto enrolment', 'qualifying earnings', 'pension contribution'], priority: 2 , metaTitle: 'Employer Pension Contribution Calculator UK 2026/27' },
   // MORTGAGE
   { slug: 'right-to-buy-calculator', title: 'Right to Buy Calculator', description: 'Work out your Right to Buy discount and price on a council home in England: how the home is valued, the regional cash caps, and the repayment if you sell within 5 years.', category: 'mortgage', icon: 'Home', keywords: ['right to buy', 'council house', 'council house value', 'RTB', 'housing discount'], priority: 2 , metaTitle: 'Right to Buy Calculator 2026: Council House Value and Discount' },
   { slug: 'staircasing-calculator', title: 'Shared Ownership Staircasing Calculator', description: 'Calculate the cost of buying a bigger share of your shared ownership home and new rent.', category: 'mortgage', icon: 'Home', keywords: ['staircasing', 'shared ownership', 'buy more share', 'increase share'], priority: 2 , metaTitle: 'Shared Ownership Staircasing Calculator' },
@@ -1931,7 +1931,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'farm-inheritance-tax-calculator',
     title: 'Farm Inheritance Tax Calculator (APR & BPR)',
-    description: "Inheritance tax on a farm or family business since April 2026: 100% relief on the first £2.5m (£5m with a late spouse's allowance), 50% above, and 10 interest-free yearly instalments.",
+    description: 'Inheritance tax on a farm or family business: 100% relief on the first £2.5m (£5m with a late spouse\'s allowance), 50% above, 10 yearly instalments.',
     category: 'farming',
     icon: 'Wheat',
     keywords: ['farm inheritance tax', 'agricultural property relief', 'business property relief', 'APR', 'BPR', '£2.5 million allowance', 'family farm tax', 'inheritance tax instalments', 'AIM shares inheritance tax'],
@@ -1964,7 +1964,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // AUTO
   { slug: 'congestion-charge-calculator', title: 'London Congestion Charge Calculator', description: 'Work out your annual London Congestion Charge at £18 a day, with the 25% electric-car Auto Pay discount, the 90% residents\' rate and Blue Badge exemption.', category: 'auto', icon: 'Car', keywords: ['congestion charge', 'London driving', 'C-charge', 'central London'], priority: 2 , metaTitle: 'London Congestion Charge Calculator 2026 (£18/day)' },
   // EDUCATION
-  { slug: 'a-level-grade-calculator', title: 'A-Level Grade Calculator', description: 'Turn your A-level grades into a grade profile such as ABB, see the UCAS points total and which grade offers, from A*A*A down, it meets.', category: 'education', icon: 'GraduationCap', keywords: ['A-Level', 'A-Level grades', 'grade profile', 'university offers'], related: ['ucas-points-calculator', 'gcse-grade-calculator', 'weighted-grade-calculator', 'degree-classification-calculator'], priority: 1 , metaTitle: 'A-Level Grade Calculator 2026: Grade Profile & Offers' },
+  { slug: 'a-level-grade-calculator', title: 'A-Level Grade Calculator', description: 'Add up UCAS points, check which offers your A-level grades meet, and see what A-level grades students with your GCSE results got in each subject.', category: 'education', icon: 'GraduationCap', keywords: ['A-Level', 'A-Level grades', 'grade profile', 'university offers', 'A-level points', 'predicted grades', 'GCSE to A-level'], related: ['ucas-points-calculator', 'gcse-grade-calculator', 'weighted-grade-calculator', 'degree-classification-calculator'], priority: 1 , metaTitle: 'A-Level Grade Calculator: UCAS Points and GCSE Predictor' },
   // LOANS
   // TAX (trending)
   { slug: 'crypto-carf-calculator', title: 'Crypto Tax CARF Calculator', description: 'Track crypto disposals, calculate CGT and understand CARF automatic reporting from 2026.', category: 'tax', icon: 'Receipt', keywords: ['crypto CARF', 'crypto reporting', 'crypto CGT', 'bitcoin tax'], priority: 2, isTrending: true , metaTitle: 'Crypto CARF Calculator UK 2026 — OECD Reporting' },
@@ -1979,14 +1979,14 @@ export const CALCULATORS: CalculatorMeta[] = [
   // MORTGAGE
   { slug: 'mortgage-early-repayment-calculator', title: 'Mortgage Overpayment & Early Repayment Calculator', description: 'See what overpaying your UK mortgage saves, monthly or as a lump sum, and whether repaying it now beats waiting for the early repayment charge to end.', category: 'mortgage', icon: 'Home', keywords: ['mortgage overpayment', 'overpay mortgage', 'pay off mortgage early', 'early repayment', 'ERC', 'pay off mortgage', 'repayment charge', 'early repayment charge', 'mortgage lump sum'], priority: 2 , metaTitle: 'Mortgage Overpayment Calculator UK 2026 — Overpay or Repay Early' },
   // PAY
-  { slug: 'shared-parental-pay-calculator', title: 'Shared Parental Pay (ShPP) Quick Calculator', description: 'Quick calculation of Shared Parental Pay at £194.32/week or 90% of salary.', category: 'pay', icon: 'Banknote', keywords: ['shared parental pay', 'ShPP', 'parental leave pay'], priority: 2 , metaTitle: 'UK Shared Parental Pay Calculator 2026/27' },
+  { slug: 'shared-parental-pay-calculator', title: 'Shared Parental Pay (ShPP) Quick Calculator', description: 'Shared Parental Pay for 2026/27 at £194.32 a week or 90% of earnings: total pay, weeks left to share and how much salary you would lose.', category: 'pay', icon: 'Banknote', keywords: ['shared parental pay', 'ShPP', 'parental leave pay'], priority: 2 , metaTitle: 'UK Shared Parental Pay Calculator 2026/27' },
   // MORTGAGE
   { slug: 'home-buying-total-cost-calculator', title: 'Home Buying Total Cost Calculator', description: 'Calculate every cost of buying a home — deposit, stamp duty, solicitor, survey, searches, and monthly mortgage.', category: 'mortgage', icon: 'Home', keywords: ['home buying cost', 'buying a house', 'total cost', 'first time buyer costs'], priority: 1 , metaTitle: 'UK Home Buying Total Cost Calculator 2026' },
   // TAX
   { slug: 'council-tax-reduction-calculator', title: 'Council Tax Reduction Calculator', description: 'Estimate your council tax bill after discounts, exemptions and Council Tax Reduction, with the disabled band reduction for England, Scotland and Wales.', category: 'tax', icon: 'Receipt', keywords: ['council tax reduction', 'CT discount', 'single person discount', 'student exemption'], priority: 2 , metaTitle: 'Council Tax Reduction Calculator UK 2026' },
   // EDUCATION
   // BENEFITS
-  { slug: 'care-cost-calculator', title: 'Care Home Cost Calculator', description: 'Estimate care costs and means-testing in England, Wales or Scotland. See if you\'re self-funded, means-tested or council-funded.', category: 'benefits', icon: 'Shield', keywords: ['care home', 'care costs', 'means test', 'residential care', 'elderly care'], priority: 2 , metaTitle: 'Care Home Cost Calculator — UK 2026/27 Benefits Calculator' },
+  { slug: 'care-cost-calculator', title: 'Care Home Cost Calculator', description: 'Estimate care costs and means-testing in England, Wales or Scotland. See if you\'re self-funded, means-tested or council-funded.', category: 'benefits', icon: 'Shield', keywords: ['care home', 'care costs', 'means test', 'residential care', 'elderly care'], priority: 2 , metaTitle: 'Care Home Cost Calculator 2026/27: What You Would Pay' },
   // PAY
   { slug: 'minimum-wage-calculator', title: 'UK Minimum Wage Calculator', description: "Are you being paid the legal minimum? Check your hourly, weekly and annual pay against UK National Living Wage (£12.71/hr) and NMW rates by age for 2026.", category: 'pay', icon: 'Banknote', keywords: ['minimum wage', 'NMW', 'NLW', 'living wage', 'hourly rate'], priority: 1, metaTitle: "Minimum Wage Calculator 2026/27" },
   { slug: 'minimum-wage-2027-calculator', title: 'Minimum Wage April 2027 Calculator (NLW £13.21)', description: 'Pay from 1 April 2027 at the confirmed rates: NLW £13.21, £11.27 at 18 to 20, £8.31 at 16 to 17 and for apprentices, with take-home and employer cost.', category: 'pay', icon: 'Banknote', keywords: ['minimum wage 2027', 'national living wage april 2027', 'NLW 2027', 'minimum wage increase', 'low pay commission'], priority: 2, isTrending: true, metaTitle: 'Minimum Wage April 2027 Calculator: NLW £13.21 Confirmed' },
@@ -1994,11 +1994,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'first-homes-scheme-calculator', title: 'First Homes Scheme Calculator', description: 'Calculate the First Homes discounted price (30-50% off), check the price and income caps, and estimate the mortgage and stamp duty.', category: 'mortgage', icon: 'Home', keywords: ['first homes', 'first homes scheme', 'discounted home', 'affordable housing'], priority: 2 , metaTitle: 'First Homes Scheme Calculator UK 2026 — 30% Discount' },
   { slug: 'shared-ownership-affordability-calculator', title: 'Shared Ownership Mortgage Affordability', description: 'Check if you can afford shared ownership: mortgage, rent and service charge against take-home pay, the income limit and the largest share that passes.', category: 'mortgage', icon: 'Home', keywords: ['shared ownership affordability', 'can I afford', 'shared ownership mortgage'], priority: 2 , metaTitle: 'Shared Ownership Affordability Calculator UK 2026' },
   // BUSINESS
-  { slug: 'invoice-profit-calculator', title: 'Invoice & Job Profit Calculator', description: 'Calculate profit margin and markup on jobs. Add VAT and generate invoice total.', category: 'business', icon: 'Briefcase', keywords: ['invoice', 'job profit', 'margin', 'markup', 'quote'], priority: 2 , metaTitle: 'Invoice Profit Calculator UK 2026' },
-  { slug: 'employee-vs-contractor-calculator', title: 'Contractor vs Permanent Salary Calculator', description: 'Compare a contractor day rate with a permanent salary on take-home pay, find the break-even day rate, and see what the same client budget pays each way.', category: 'business', icon: 'Briefcase', keywords: ['contractor vs perm', 'contractor vs permanent', 'day rate vs salary', 'employee vs contractor', 'perm vs contract', 'PAYE vs Ltd', 'employment status', 'contract premium', 'freelance vs employed'], priority: 2 , metaTitle: 'Contractor vs Permanent Calculator UK 2026 — Day Rate vs Salary' },
+  { slug: 'invoice-profit-calculator', title: 'Invoice & Job Profit Calculator', description: 'Profit, margin and markup on a job from materials, labour and overheads, with VAT at 20%, 5% or 0% or the reverse charge, and the invoice total.', category: 'business', icon: 'Briefcase', keywords: ['invoice', 'job profit', 'margin', 'markup', 'quote'], priority: 2 , metaTitle: 'Invoice Profit Calculator UK 2026' },
+  { slug: 'employee-vs-contractor-calculator', title: 'Contractor vs Permanent Salary Calculator', description: 'Compare a contractor day rate with a permanent salary on take-home pay, find the break-even day rate, and see what the same client budget pays each way.', category: 'business', icon: 'Briefcase', keywords: ['contractor vs perm', 'contractor vs permanent', 'day rate vs salary', 'employee vs contractor', 'perm vs contract', 'PAYE vs Ltd', 'employment status', 'contract premium', 'freelance vs employed'], priority: 2 , metaTitle: 'Contractor vs Permanent Calculator: Day Rate vs Salary' },
   // ENERGY
   { slug: 'standing-charge-savings-calculator', title: 'Standing Charge Savings Calculator', description: 'See what UK standing charges cost you a year and whether a lower standing charge tariff, with higher unit rates, would save money at your usage.', category: 'energy', icon: 'Zap', keywords: ['standing charge', 'zero standing', 'fixed charge', 'energy standing'], priority: 2 , metaTitle: 'Standing Charge Savings Calculator UK 2026' },
-  { slug: 'gas-cost-calculator', title: 'Gas Cost Calculator', description: 'Calculate annual gas bill from kWh usage, unit rate and standing charge.', category: 'energy', icon: 'Zap', keywords: ['gas cost', 'gas bill', 'gas calculator', 'gas usage'], priority: 2 , metaTitle: 'Gas Cost Calculator UK 2026' },
+  { slug: 'gas-cost-calculator', title: 'Gas Cost Calculator', description: 'Work out a yearly and monthly gas bill from your kWh, unit rate and daily standing charge, starting from the current Ofgem price cap rates.', category: 'energy', icon: 'Zap', keywords: ['gas cost', 'gas bill', 'gas calculator', 'gas usage'], priority: 2 , metaTitle: 'Gas Cost Calculator UK 2026' },
   // MATH
   { slug: 'exponent-calculator', title: 'Exponent / Power Calculator', description: 'Calculate any number raised to any power. See common powers of your base number.', category: 'math', icon: 'Calculator', keywords: ['exponent', 'power', 'raised to', 'indices', 'powers'], priority: 2 , metaTitle: 'Exponent Calculator — Powers and Roots' },
   { slug: 'logarithm-calculator', title: 'Logarithm Calculator', description: 'Calculate log₁₀, ln, log₂ and custom base logarithms. Includes antilog and log rules.', category: 'math', icon: 'Calculator', keywords: ['logarithm', 'log', 'natural log', 'ln', 'log base'], priority: 2 , metaTitle: 'Logarithm Calculator — Free Online' },
@@ -2011,7 +2011,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'speed-distance-time-calculator', title: 'Speed, Distance & Time Calculator', description: 'Work out speed, distance or time from the other two, in miles or km. With tables of how long 1 to 200 miles takes at 20 to 70 mph.', category: 'tools', icon: 'Wrench', keywords: ['speed distance time', 'SDT', 'how long', 'how far', 'how fast'], priority: 2 , metaTitle: 'Speed Distance Time Calculator: Miles, km, mph, km/h' },
   // BUSINESS
   { slug: 'profit-and-loss-calculator', title: 'Profit & Loss Calculator', description: 'Build a simple profit and loss statement from revenue, cost of sales, overheads and interest, with gross, operating and net margins and Corporation Tax.', category: 'business', icon: 'Briefcase', keywords: ['profit and loss', 'P&L', 'income statement', 'business profit'], priority: 1 , metaTitle: 'Profit and Loss Calculator UK 2026' },
-  { slug: 'freelance-quote-calculator', title: 'Freelance Quote Calculator', description: 'Build a quote from hourly rate, hours and materials. Add profit margin and VAT.', category: 'business', icon: 'Briefcase', keywords: ['freelance quote', 'job quote', 'estimate', 'pricing'], priority: 2 , metaTitle: 'Freelance Quote Calculator UK 2026' },
+  { slug: 'freelance-quote-calculator', title: 'Freelance Quote Calculator', description: 'Build a freelance quote from your hourly rate, hours and materials, add a profit margin and VAT, and see the hourly rate you really earn.', category: 'business', icon: 'Briefcase', keywords: ['freelance quote', 'job quote', 'estimate', 'pricing'], priority: 2 , metaTitle: 'Freelance Quote Calculator UK 2026' },
   // ADDED JULY 2026
   { slug: 'winter-fuel-payment-calculator', title: 'Winter Fuel Payment Calculator', description: 'Check if you get the 2026/27 Winter Fuel Payment, how much — and whether HMRC claws it back over the £35,000 income limit.', category: 'benefits', icon: 'Shield', keywords: ['winter fuel payment', 'winter fuel allowance', '£35000 threshold', 'pensioner payment', 'WFP opt out', 'pension age winter heating'], priority: 1, financialYear: '2026-27', isNew: true, isTrending: true, metaTitle: 'Winter Fuel Payment Calculator 2026/27 — £35k Income Test' },
   { slug: 'pro-rata-salary-calculator', title: 'Pro-Rata Salary Calculator', description: 'Work out part-time or term-time-only pay from a full-time salary, with statutory holiday, the hourly rate and a check against the 2026 minimum wage.', category: 'pay', icon: 'Banknote', keywords: ['pro rata', 'pro rata salary', 'part time salary', 'term time only', 'TTO pay', 'FTE salary', 'reduced hours'], priority: 1, isNew: true, metaTitle: 'Pro-Rata Salary Calculator UK — Part-Time and Term-Time Pay' },

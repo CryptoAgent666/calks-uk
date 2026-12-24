@@ -1,14 +1,15 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, ukIncomeTax, ukCorporationTax, ukDividendTax, ukPersonalAllowance } from '@/utils'
+import { formatCurrency, ukCorporationTax, ukDividendTax, ukPersonalAllowance } from '@/utils'
+import { incomeTaxFor, type TaxRegion } from '@/data/scottish-income-tax'
 
 // Profit levels for the side-by-side table under the calculator (#by-profit). The table was a
 // separate page, sole-trader-vs-ltd-comparison-calculator, until December 2026; it now uses the
 // same calculate() as the interactive part, so the two cannot disagree.
 const TABLE_PROFITS = [20_000, 30_000, 40_000, 50_000, 60_000, 75_000, 100_000]
 
-function calculate(profit: number) {
+function calculate(profit: number, region: TaxRegion) {
   // SOLE TRADER
-  const stTax = ukIncomeTax(profit)
+  const stTax = incomeTaxFor(region, profit)
   let stClass4 = 0
   if (profit > 12_570) { if (profit <= 50_270) stClass4 = (profit - 12_570) * 0.06; else stClass4 = (50_270 - 12_570) * 0.06 + (profit - 50_270) * 0.02 }
   // Compulsory Class 2 NI was abolished from 6 April 2024. Self-employed profits
@@ -19,12 +20,15 @@ function calculate(profit: number) {
   const stTakeHome = profit - stTotal
 
   // LIMITED COMPANY (optimal salary £12,570 + dividends)
-  const ltdSalary = 12_570
+  // Below about £14,900 of profit the company cannot cover £12,570, employer NI and its running
+  // costs, so the salary is whatever is left once employer NI on it has been paid.
+  const ltdPayBudget = Math.max(0, profit - 1200)
+  const ltdSalary = Math.min(12_570, ltdPayBudget <= 5_000 ? ltdPayBudget : (ltdPayBudget + 750) / 1.15)
   const ltdEmployerNI = Math.max(0, (ltdSalary - 5_000) * 0.15)
   // Accountancy is a company expense, so it comes off profit before Corporation Tax
   // (as in the table by profit level below), not out of the post-tax dividends.
   const ltdAccountancy = 1200
-  const ltdCorpProfit = profit - ltdSalary - ltdEmployerNI - ltdAccountancy
+  const ltdCorpProfit = Math.max(0, profit - ltdSalary - ltdEmployerNI - ltdAccountancy)
   const ltdCorpTax = ukCorporationTax(ltdCorpProfit)
   const ltdDividends = ltdCorpProfit - ltdCorpTax
   // Dividends stack on top of the £12,570 salary across the £500 allowance and the
@@ -32,7 +36,7 @@ function calculate(profit: number) {
   const ltdDivTax = ukDividendTax(ltdDividends, ltdSalary)
   // Once salary + dividends pass £100,000 the Personal Allowance tapers, so part
   // (above £125,140, all) of the £12,570 salary becomes taxable.
-  const ltdSalaryTax = ukIncomeTax(ltdSalary, ukPersonalAllowance(ltdSalary + ltdDividends))
+  const ltdSalaryTax = incomeTaxFor(region, ltdSalary, ukPersonalAllowance(ltdSalary + ltdDividends))
   const ltdTotal = ltdCorpTax + ltdDivTax + ltdSalaryTax + ltdEmployerNI + ltdAccountancy
   const ltdTakeHome = profit - ltdTotal
 
@@ -44,18 +48,26 @@ function calculate(profit: number) {
 
 export default function SoleTraderVsLtdCalculator() {
   const [profit, setProfit] = useState('60,000')
+  const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const p = parseFloat(profit.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(p), [p])
-  const table = useMemo(() => TABLE_PROFITS.map((profit) => ({ profit, ...calculate(profit) })), [])
+  const result = useMemo(() => calculate(p, region), [p, region])
+  const table = useMemo(() => TABLE_PROFITS.map((profit) => ({ profit, ...calculate(profit, region) })), [region])
 
   return (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-medium mb-2">Annual Profit / Revenue (before tax)</label>
+        <label className="block text-sm font-medium mb-2">Annual profit after business expenses, before tax</label>
         <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-          <input type="text" inputMode="numeric" value={profit} onChange={(e) => setProfit(e.target.value)} placeholder="50,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Profit / Revenue (before tax)" /></div>
+          <input type="text" inputMode="numeric" value={profit} onChange={(e) => setProfit(e.target.value)} placeholder="50,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual profit after business expenses, before tax" /></div>
         <div className="flex flex-wrap gap-2 mt-3">{[30_000, 50_000, 75_000, 100_000].map(a => <button key={a} onClick={() => setProfit(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a/1000}K</button>)}</div>
+      </div>
+      <div>
+        <label className="block text-sm font-medium mb-2">Where you pay Income Tax</label>
+        <select value={region} onChange={(e) => setRegion(e.target.value as TaxRegion)} aria-label="Where you pay Income Tax" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
+          <option value="ruk">England, Wales or NI</option>
+          <option value="scotland">Scotland</option>
+        </select>
       </div>
 
       {p > 0 && (
@@ -93,13 +105,13 @@ export default function SoleTraderVsLtdCalculator() {
           </div>
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Ltd assumes: £12,570 salary + dividends, ~£1,200 accountancy, and that you draw all the profit each year. On 2026/27 rates that leaves the sole trader ahead across this range — the 2pp dividend rise, 15% employer NI from £5,000 and the accountancy fee outweigh the Corporation Tax saving. A company still wins on limited liability, retained profits, timing dividends across tax years, splitting shares with a spouse and employer pension contributions. Consider IR35, admin burden and mortgage implications.</p>
+            <p>Ltd assumes: {formatCurrency(result.ltdSalary)} salary + dividends, ~£1,200 accountancy, and that you draw all the profit each year. {region === 'scotland' ? 'Scottish rates apply to a sole trader’s profits but not to dividends, so on 2026/27 rates the company comes out ahead between about £55,000 and £76,000 of profit and again between about £108,000 and £143,000. Elsewhere the sole trader keeps more.' : 'On 2026/27 rates that leaves the sole trader ahead at every level of profit: dividend tax, 15% employer NI from £5,000 and the accountancy fee outweigh the National Insurance and Income Tax saved.'} Beyond the tax, a company still wins on limited liability, retained profits, timing dividends across tax years, splitting shares with a spouse and employer pension contributions. Consider IR35, admin burden and mortgage implications.</p>
           </div>
         </div>
       )}
 
       <section aria-labelledby="by-profit" className="space-y-3 border-t border-border pt-6">
-        <h3 id="by-profit" className="text-base font-semibold scroll-mt-24">Sole trader vs limited company by profit level (2026/27)</h3>
+        <h3 id="by-profit" className="text-base font-semibold scroll-mt-24">Sole trader vs limited company by profit level (2026/27{region === 'scotland' ? ', Scotland' : ''})</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead><tr className="border-b border-border"><th className="text-left py-2 pr-2 font-medium text-muted-foreground">Profit</th><th className="text-right py-2 px-2 font-medium text-muted-foreground">Sole trader tax &amp; NI</th><th className="text-right py-2 px-2 font-medium text-muted-foreground">Sole trader take-home</th><th className="text-right py-2 px-2 font-medium text-muted-foreground">Ltd tax &amp; costs</th><th className="text-right py-2 px-2 font-medium text-muted-foreground">Ltd take-home</th><th className="text-right py-2 pl-2 font-medium text-muted-foreground">Ltd vs sole trader</th></tr></thead>

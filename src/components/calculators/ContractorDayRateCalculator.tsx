@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, ukIncomeTax, ukPersonalAllowance, ukCorporationTax, ukDividendTax } from '@/utils'
+import { formatCurrency, ukPersonalAllowance, ukCorporationTax, ukDividendTax } from '@/utils'
+import ScottishToggle from '@/components/ScottishToggle'
+import { incomeTaxFor, regionLabel, type TaxRegion } from '@/data/scottish-income-tax'
 
 const LTD_SALARY = 12_570
 const NI_SECONDARY_THRESHOLD = 5_000
@@ -26,12 +28,12 @@ function employeeNI(income: number) {
 // (a one-director company cannot claim the Employment Allowance). The salary is
 // taxed too once dividends push total income past £100,000 and the Personal
 // Allowance tapers away.
-function ltdTakeHome(revenue: number, businessCosts: number) {
+function ltdTakeHome(revenue: number, businessCosts: number, region: TaxRegion) {
   const employerNI = Math.max(0, (LTD_SALARY - NI_SECONDARY_THRESHOLD) * EMPLOYER_NI_RATE)
   const profit = Math.max(0, revenue - LTD_SALARY - employerNI - businessCosts)
   const corpTax = ukCorporationTax(profit)
   const dividends = profit - corpTax
-  const salaryTax = ukIncomeTax(LTD_SALARY, ukPersonalAllowance(LTD_SALARY + dividends))
+  const salaryTax = incomeTaxFor(region, LTD_SALARY, ukPersonalAllowance(LTD_SALARY + dividends))
   const divTax = ukDividendTax(dividends, LTD_SALARY)
   return { revenue, employerNI, corpTax, salaryTax, divTax, takeHome: LTD_SALARY - salaryTax + dividends - divTax }
 }
@@ -40,11 +42,11 @@ function ltdTakeHome(revenue: number, businessCosts: number) {
 // umbrella keeps its margin and pays employer NI (15% above £5,000) and, where
 // passed on, the 0.5% Apprenticeship Levy, both on the salary it pays. The rest
 // is gross salary taxed through PAYE. Employer pension and expenses are left out.
-function umbrellaTakeHome(revenue: number, marginPerYear: number, levy: boolean) {
+function umbrellaTakeHome(revenue: number, marginPerYear: number, levy: boolean, region: TaxRegion) {
   const levyRate = levy ? APPRENTICESHIP_LEVY_RATE : 0
   const salary = Math.max(0, (revenue - marginPerYear + NI_SECONDARY_THRESHOLD * EMPLOYER_NI_RATE) / (1 + EMPLOYER_NI_RATE + levyRate))
   const employerNI = Math.max(0, (salary - NI_SECONDARY_THRESHOLD) * EMPLOYER_NI_RATE)
-  const incomeTax = ukIncomeTax(salary)
+  const incomeTax = incomeTaxFor(region, salary)
   const ni = employeeNI(salary)
   return { revenue, salary, employerNI, levy: salary * levyRate, margin: marginPerYear, incomeTax, ni, takeHome: salary - incomeTax - ni }
 }
@@ -62,18 +64,18 @@ function solveRevenue(target: number, takeHomeAt: (revenue: number) => number) {
   return hi
 }
 
-function calculate(targetTakeHome: number, workingDays: number, insideIR35: boolean, umbrellaMarginPerWeek = 25, apprenticeshipLevy = true, businessCosts = 0) {
+function calculate(targetTakeHome: number, workingDays: number, insideIR35: boolean, umbrellaMarginPerWeek = 25, apprenticeshipLevy = true, businessCosts = 0, region: TaxRegion = 'ruk') {
   if (insideIR35) {
     // Margin is charged for each week worked
     const marginPerYear = umbrellaMarginPerWeek * (workingDays / 5)
-    const exact = solveRevenue(targetTakeHome, (r) => umbrellaTakeHome(r, marginPerYear, apprenticeshipLevy).takeHome)
+    const exact = solveRevenue(targetTakeHome, (r) => umbrellaTakeHome(r, marginPerYear, apprenticeshipLevy, region).takeHome)
     const dayRate = Math.ceil(exact / workingDays / 5) * 5
-    const out = umbrellaTakeHome(dayRate * workingDays, marginPerYear, apprenticeshipLevy)
+    const out = umbrellaTakeHome(dayRate * workingDays, marginPerYear, apprenticeshipLevy, region)
     return { dayRate, annualGross: out.revenue, takeHome: out.takeHome, inside: out, outside: null }
   }
-  const exact = solveRevenue(targetTakeHome, (r) => ltdTakeHome(r, businessCosts).takeHome)
+  const exact = solveRevenue(targetTakeHome, (r) => ltdTakeHome(r, businessCosts, region).takeHome)
   const dayRate = Math.ceil(exact / workingDays / 5) * 5
-  const out = ltdTakeHome(dayRate * workingDays, businessCosts)
+  const out = ltdTakeHome(dayRate * workingDays, businessCosts, region)
   return { dayRate, annualGross: out.revenue, takeHome: out.takeHome, inside: null, outside: out }
 }
 
@@ -84,12 +86,13 @@ export default function ContractorDayRateCalculator() {
   const [margin, setMargin] = useState('25')
   const [levy, setLevy] = useState(true)
   const [costs, setCosts] = useState('0')
+  const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const t = parseFloat(target.replace(/[£,\s]/g, '')) || 0
   const d = parseInt(days) || 220
   const mg = Math.max(0, parseFloat(margin) || 0)
   const bc = Math.max(0, parseFloat(costs.replace(/[£,\s]/g, '')) || 0)
-  const result = useMemo(() => calculate(t, d, ir35, mg, levy, bc), [t, d, ir35, mg, levy, bc])
+  const result = useMemo(() => calculate(t, d, ir35, mg, levy, bc, region), [t, d, ir35, mg, levy, bc, region])
 
   return (
     <div className="space-y-6">
@@ -105,6 +108,7 @@ export default function ContractorDayRateCalculator() {
         <input type="checkbox" checked={ir35} onChange={(e) => setIr35(e.target.checked)} className="h-5 w-5 rounded border-border" />
         <span className="text-sm">Inside IR35 (paid through an umbrella company)</span>
       </label>
+      <ScottishToggle region={region} onChange={setRegion} note="dividends are taxed at the same rates across the UK" />
 
       {ir35 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

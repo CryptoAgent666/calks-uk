@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { formatCurrency } from '@/utils'
+import { NMW_RATES } from '@/data/minimum-wage'
 
 const DEFAULT_INCOME = [
   { id: 'loan', label: 'Maintenance Loan', amount: 10830 }, // 2026/27 England, away from home outside London (maximum)
@@ -22,8 +23,8 @@ const DEFAULT_EXPENSES = [
   { id: 'other', label: 'Other', amount: 0 },
 ]
 
-const NLW_21_PLUS = 12.71 // National Living Wage (21 and over) from April 2026
-const NMW_18_20 = 10.85 // National Minimum Wage (18 to 20) from April 2026
+const NLW_21_PLUS = NMW_RATES['21plus'].rate
+const NMW_18_20 = NMW_RATES['18to20'].rate
 const NI_WEEKLY_PT = 242 // Employee NI primary threshold, weekly (8% above it)
 const WEEKS_PER_MONTH = 52 / 12
 
@@ -54,8 +55,9 @@ function calculate(totalIncome: number, monthlyRent: number, monthlyOther: numbe
 }
 
 export default function StudentBudgetCalculator() {
-  const [income, setIncome] = useState(DEFAULT_INCOME.map(i => ({ ...i })))
-  const [expenses, setExpenses] = useState(DEFAULT_EXPENSES.map(e => ({ ...e })))
+  // `raw` is the text as typed, `amount` the number read from it
+  const [income, setIncome] = useState(DEFAULT_INCOME.map(i => ({ ...i, raw: i.amount ? String(i.amount) : '' })))
+  const [expenses, setExpenses] = useState(DEFAULT_EXPENSES.map(e => ({ ...e, raw: e.amount ? String(e.amount) : '' })))
   const [rentWeeksInput, setRentWeeksInput] = useState(String(DEFAULT_RENT_WEEKS))
   const [termWeeksInput, setTermWeeksInput] = useState(String(DEFAULT_TERM_WEEKS))
 
@@ -72,9 +74,9 @@ export default function StudentBudgetCalculator() {
     calculate(totalIncome, monthlyRent, monthlyOther, rentWeeks, termWeeks)
 
   // Amounts cannot go below zero
-  const toAmount = (v: string) => Math.max(0, parseFloat(v) || 0)
-  const updateIncome = (idx: number, amount: number) => setIncome(prev => prev.map((i, j) => j === idx ? { ...i, amount } : i))
-  const updateExpense = (idx: number, amount: number) => setExpenses(prev => prev.map((e, j) => j === idx ? { ...e, amount } : e))
+  const toAmount = (v: string) => Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')) || 0)
+  const updateIncome = (idx: number, raw: string) => setIncome(prev => prev.map((i, j) => j === idx ? { ...i, raw, amount: toAmount(raw) } : i))
+  const updateExpense = (idx: number, raw: string) => setExpenses(prev => prev.map((e, j) => j === idx ? { ...e, raw, amount: toAmount(raw) } : e))
 
   return (
     <div className="space-y-6">
@@ -86,7 +88,7 @@ export default function StudentBudgetCalculator() {
               <div key={item.id} className="flex items-center gap-2">
                 <label htmlFor={`sb-in-${item.id}`} className="text-sm text-muted-foreground w-32 shrink-0">{item.label}</label>
                 <div className="relative flex-1"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">£</span>
-                  <input id={`sb-in-${item.id}`} type="number" min="0" value={item.amount || ''} onChange={(e) => updateIncome(i, toAmount(e.target.value))} className="w-full rounded-lg border border-input bg-background px-7 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+                  <input id={`sb-in-${item.id}`} type="text" inputMode="decimal" value={item.raw} onChange={(e) => updateIncome(i, e.target.value)} className="w-full rounded-lg border border-input bg-background px-7 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
               </div>
             ))}
             <div className="flex items-center justify-between pt-2 border-t border-border font-semibold text-sm">
@@ -102,7 +104,7 @@ export default function StudentBudgetCalculator() {
               <div key={item.id} className="flex items-center gap-2">
                 <label htmlFor={`sb-ex-${item.id}`} className="text-sm text-muted-foreground w-32 shrink-0">{item.label}</label>
                 <div className="relative flex-1"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">£</span>
-                  <input id={`sb-ex-${item.id}`} type="number" min="0" value={item.amount || ''} onChange={(e) => updateExpense(i, toAmount(e.target.value))} className="w-full rounded-lg border border-input bg-background px-7 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+                  <input id={`sb-ex-${item.id}`} type="text" inputMode="decimal" value={item.raw} onChange={(e) => updateExpense(i, e.target.value)} className="w-full rounded-lg border border-input bg-background px-7 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
               </div>
             ))}
             <div className="flex items-center justify-between pt-2 border-t border-border font-semibold text-sm">
@@ -116,7 +118,7 @@ export default function StudentBudgetCalculator() {
         <div>
           <label htmlFor="sb-rent-weeks" className="block text-sm font-medium mb-1">Rent paid for (weeks)</label>
           <input id="sb-rent-weeks" type="number" inputMode="numeric" min={0} max={52} step={1} value={rentWeeksInput} onChange={(e) => setRentWeeksInput(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
-          <p className="text-xs text-muted-foreground mt-1">{rentWeeksAdjusted ? `Using ${rentWeeks} weeks (0 to 52). ` : ''}The length of your tenancy: halls contracts often run 40 to 51 weeks, private lets usually 52.</p>
+          <p className="text-xs text-muted-foreground mt-1">{rentWeeksAdjusted ? `Using ${rentWeeks} weeks (0 to 52). ` : ''}Halls contracts often run 40 to 51 weeks. A private let in England rolls on until your two months' notice ends, so count the weeks up to then, or use 52 if you keep the room all year.</p>
         </div>
         <div>
           <label htmlFor="sb-term-weeks" className="block text-sm font-medium mb-1">Weeks at university (all other costs)</label>

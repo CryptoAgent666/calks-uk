@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, ukCorporationTax, ukDividendTax, ukIncomeTax, ukPersonalAllowance } from '@/utils'
+import { formatCurrency, ukCorporationTax, ukDividendTax, ukPersonalAllowance } from '@/utils'
+import ScottishToggle from '@/components/ScottishToggle'
+import { incomeTaxFor, type TaxRegion } from '@/data/scottish-income-tax'
 import CalcTabs from '@/components/CalcTabs'
 import ContractorVsPermCalculator from './ContractorVsPermCalculator'
 
@@ -31,7 +33,7 @@ function employeeNI(i: number) {
   return (50_270 - 12_570) * 0.08 + (i - 50_270) * 0.02
 }
 
-function calculate(annualCost: number) {
+function calculate(annualCost: number, region: TaxRegion) {
   // As employee: find the salary whose total cost (salary + employer NI + employer pension) uses the whole budget
   let lo = 0
   let hi = Math.max(0, annualCost)
@@ -46,7 +48,7 @@ function calculate(annualCost: number) {
   const empTotal = empSalary + empNI + empPension
   const empOwnPension = qualifyingEarnings(empSalary) * EMPLOYEE_PENSION
   // Pension contribution gets income tax relief (net pay arrangement; relief at source gives the same net cost)
-  const empIncomeTax = ukIncomeTax(empSalary - empOwnPension)
+  const empIncomeTax = incomeTaxFor(region, empSalary - empOwnPension)
   const empEmployeeNI = employeeNI(empSalary)
   const empTakeHome = empSalary - empIncomeTax - empEmployeeNI - empOwnPension
 
@@ -61,7 +63,7 @@ function calculate(annualCost: number) {
   const contrDividends = contrCorpProfit - contrCorpTax
   const contrDivTax = ukDividendTax(contrDividends, contrSalary)
   // Once salary + dividends pass £100,000 the Personal Allowance tapers, so part (or all) of the £12,570 salary becomes taxable
-  const contrSalaryTax = ukIncomeTax(contrSalary, ukPersonalAllowance(contrSalary + contrDividends))
+  const contrSalaryTax = incomeTaxFor(region, contrSalary, ukPersonalAllowance(contrSalary + contrDividends))
   const contrTakeHome = contrSalary - contrSalaryTax + contrDividends - contrDivTax
 
   return {
@@ -74,12 +76,14 @@ function calculate(annualCost: number) {
 
 function SameBudget() {
   const [cost, setCost] = useState('60000')
+  const [region, setRegion] = useState<TaxRegion>('ruk')
   const c = parseFloat(cost.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(c), [c])
+  const result = useMemo(() => calculate(c, region), [c, region])
 
   return (
     <div className="space-y-6">
       <div><label className="block text-sm font-medium mb-2">Total Budget (what the company pays)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={cost} onChange={(e) => setCost(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total Budget (what the company pays)" /></div></div>
+      <ScottishToggle region={region} onChange={setRegion} note="pay is taxed in Scottish bands; dividends at the same rates across the UK" />
 
       {c > 0 && (
         <div className="space-y-4 animate-fade-in-up">

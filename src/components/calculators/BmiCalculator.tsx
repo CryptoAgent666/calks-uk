@@ -28,6 +28,17 @@ function getBmiCategory(bmi: number, bg: Background) {
   return { label: 'Severe obesity (class 3)', color: 'text-red-600' }
 }
 
+// NICE NG246 1.9.14: 0.4 to 0.49 healthy, 0.5 to 0.59 increased risk, 0.6 or more further increased.
+// Cut down, not rounded up, so 0.496 is still "less than half your height".
+function waistRatio(waistM: number, heightM: number) {
+  const ratio = Math.floor((waistM / heightM) * 100 + 1e-6) / 100
+  const label = ratio >= 0.6 ? 'further increased health risks'
+    : ratio >= 0.5 ? 'increased health risks'
+    : ratio >= 0.4 ? 'healthy, no increased health risks'
+    : 'below the healthy band of 0.4 to 0.49'
+  return { ratio, label }
+}
+
 function fmtRange(lo: number, hi: number) {
   return `${lo.toFixed(1)} – ${hi.toFixed(1)}`
 }
@@ -48,13 +59,16 @@ export default function BmiCalculator() {
   const [heightIn, setHeightIn] = useState('9')
   const [weightSt, setWeightSt] = useState('11')
   const [weightLb, setWeightLb] = useState('10')
+  const [waistCm, setWaistCm] = useState('')
+  const [waistIn, setWaistIn] = useState('')
 
   const result = useMemo(() => {
     let heightM: number
     let weightKgVal: number
 
     if (unit === 'metric') {
-      heightM = (parseFloat(heightCm) || 0) / 100
+      const h = parseFloat(heightCm) || 0
+      heightM = h < 3 ? h : h / 100 // 1.75 typed into the cm box means metres
       weightKgVal = parseFloat(weightKg) || 0
     } else {
       const totalInches = (parseFloat(heightFt) || 0) * 12 + (parseFloat(heightIn) || 0)
@@ -72,8 +86,11 @@ export default function BmiCalculator() {
     const healthyMin = UNDERWEIGHT_BELOW * heightM * heightM
     const healthyMax = healthyTop * heightM * heightM
 
-    return { bmi: shown, category, healthyTop, healthyMin, healthyMax }
-  }, [unit, background, heightCm, weightKg, heightFt, heightIn, weightSt, weightLb])
+    const waistM = unit === 'metric' ? (parseFloat(waistCm) || 0) / 100 : (parseFloat(waistIn) || 0) * 0.0254
+    const waist = waistM >= 0.4 && waistM <= 2 ? waistRatio(waistM, heightM) : null // same 40 to 200 cm range as the waist to hip calculator
+
+    return { bmi: shown, category, healthyTop, healthyMin, healthyMax, waist }
+  }, [unit, background, heightCm, weightKg, heightFt, heightIn, weightSt, weightLb, waistCm, waistIn])
 
   return (
     <div className="space-y-6">
@@ -134,6 +151,19 @@ export default function BmiCalculator() {
         <p className="text-xs text-muted-foreground mt-1">NICE uses lower BMI thresholds for people from these backgrounds, because their health risks rise at a lower BMI.</p>
       </div>
 
+      <div>
+        <label className="block text-sm font-medium mb-2">{unit === 'metric' ? 'Waist (cm), optional' : 'Waist (inches), optional'}</label>
+        {unit === 'metric'
+          ? <input type="number" min="0" value={waistCm} onChange={(e) => setWaistCm(e.target.value)} placeholder="85" className={inputCls} aria-label="Waist (cm), optional" />
+          : <input type="number" min="0" value={waistIn} onChange={(e) => setWaistIn(e.target.value)} placeholder="34" className={inputCls} aria-label="Waist (inches), optional" />}
+        <p className="text-xs text-muted-foreground mt-1">Measure midway between the bottom of your ribs and the top of your hips. Aim for less than half your height.</p>
+      </div>
+
+      <div className="rounded-xl border border-border p-4 text-sm space-y-1">
+        <p>Do not use this calculator if you are pregnant, have or think you may have an eating disorder, or have a condition that affects your height. Ask your midwife or GP instead.</p>
+        <p className="text-muted-foreground">Beat, the eating disorder charity, has a confidential helpline on 0808 801 0677.</p>
+      </div>
+
       {/* Results */}
       {result && (
         <div className="space-y-4 animate-fade-in-up" aria-live="polite">
@@ -142,18 +172,24 @@ export default function BmiCalculator() {
             <p className="text-4xl font-bold mt-1">{result.bmi.toFixed(1)}</p>
             <p className={`text-lg font-semibold mt-1 ${result.category.color}`}>{result.category.label}</p>
           </div>
+          {result.bmi < UNDERWEIGHT_BELOW && (
+            <p className="rounded-xl border border-border p-4 text-sm">Being underweight can mean you are missing out on nutrients or have a health condition. Speak to a GP, especially if you have lost weight without trying or use food to cope with feelings.</p>
+          )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p>Healthy BMI range: <span className="font-medium text-foreground">18.5 – {result.healthyTop.toFixed(1)}</span></p>
             <p>Healthy weight for your height: <span className="font-medium text-foreground">{fmtRange(result.healthyMin, result.healthyMax)} kg</span>
               {unit === 'imperial' && <span className="font-medium text-foreground"> ({toStLb(result.healthyMin)} – {toStLb(result.healthyMax)})</span>}
             </p>
+            {result.waist && (result.bmi < 35
+              ? <p>Waist to height ratio: <span className="font-medium text-foreground">{result.waist.ratio.toFixed(2)}, {result.waist.label}</span></p>
+              : <p>NICE uses the waist to height ratio only for a BMI under 35.</p>)}
           </div>
         </div>
       )}
 
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
         <p>For adults aged 18 and over. For under-18s use the <a href="/calculator/bmi-children-calculator/" className="text-primary underline">BMI calculator for children</a>, because adult categories do not apply while they are growing.</p>
-        <p>BMI does not tell muscle from fat. NICE also suggests checking that your waist is less than half your height.</p>
+        <p>BMI does not tell muscle from fat, so it can mislead if you are very muscular. NICE also says to read it with caution from age 65, when a slightly higher BMI may be protective.</p>
       </div>
     </div>
   )

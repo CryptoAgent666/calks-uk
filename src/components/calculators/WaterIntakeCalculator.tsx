@@ -9,16 +9,22 @@ const HOT_WEATHER_UPLIFT = 0.1
 const FROM_FOOD_SHARE = 0.2
 const GLASS_ML = 250
 const MIN_ADULT_WEIGHT_KG = 40
+// Limits on the resting figure. 80% of 1,500 ml is the 1.2 litres of drinks in the UK 6 to 8 glasses advice.
+// NICE CG174 1.4.2 (hospital fluids): use ideal weight in obesity, rarely more than 3 litres a day in total.
+const MIN_BASE_ML = 1500
+const MAX_BASE_ML = 3000
 
 function calculate(weightKg: number, activity: Activity, climate: boolean) {
   // Base: ~33ml per kg body weight
-  const base = weightKg * ML_PER_KG
+  const byWeight = weightKg * ML_PER_KG
+  const base = Math.min(MAX_BASE_ML, Math.max(MIN_BASE_ML, byWeight))
+  const limited = byWeight < MIN_BASE_ML ? 'raised' : byWeight > MAX_BASE_ML ? 'capped' : ''
   const withActivity = base * MULTIPLIERS[activity]
   const total = climate ? withActivity * (1 + HOT_WEATHER_UPLIFT) : withActivity
   const drinks = total * (1 - FROM_FOOD_SHARE)
   const glasses = Math.ceil(drinks / GLASS_ML)
 
-  return { ml: Math.round(total), litres: total / 1000, drinksMl: Math.round(drinks), drinksLitres: drinks / 1000, glasses }
+  return { ml: Math.round(total), litres: total / 1000, drinksMl: Math.round(drinks), drinksLitres: drinks / 1000, glasses, limited }
 }
 
 export default function WaterIntakeCalculator() {
@@ -55,6 +61,9 @@ export default function WaterIntakeCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Drinks in 250 ml glasses</p><p className="text-lg font-bold">{result.glasses}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+            {result.limited === 'raised' && <p className="font-medium text-foreground">Raised to 1.5 litres, because 33 ml per kg at your weight gives less than the 6 to 8 glasses a day the NHS suggests.</p>}
+            {result.limited === 'capped' && <p className="font-medium text-foreground">Capped at 3 litres before activity: 33 ml per kg overstates what people with larger bodies need.</p>}
+            <p>Spread drinks through the day and do not force them down. Drinking more than about a litre an hour for several hours can make the salt in your blood fall dangerously low.</p>
             <p>For comparison, the NHS suggests aiming for 6 to 8 cups or glasses of fluid a day, which the British Nutrition Foundation puts at about 1.2 litres of drinks (150 to 200 ml glasses). The European Food Safety Authority&rsquo;s adequate intake is 2.0 litres of total water a day for women and 2.5 litres for men, including food.</p>
             <p>This is a weight-based estimate for adults. It does not add extra for pregnancy, breastfeeding, a fever or long exercise sessions, and people with heart or kidney conditions may be told to limit fluids, so follow medical advice.</p>
           </div>

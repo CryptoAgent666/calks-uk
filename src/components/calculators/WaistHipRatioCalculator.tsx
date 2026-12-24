@@ -25,7 +25,8 @@ function calculate(waist: number, hip: number, gender: Gender, height: number) {
   let whtr: number | null = null
   let whtrClass = ''
   if (inRange(height, 100, 250)) {
-    whtr = twoDp(waist / height)
+    // Cut down, not rounded up, so 0.496 is still "less than half your height" (same rule as the BMI page).
+    whtr = Math.floor((waist / height) * 100 + 1e-6) / 100
     if (whtr >= 0.6) whtrClass = 'High central adiposity'
     else if (whtr >= 0.5) whtrClass = 'Increased central adiposity'
     else if (whtr >= 0.4) whtrClass = 'Healthy central adiposity'

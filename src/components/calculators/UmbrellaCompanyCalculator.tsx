@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, formatPercent, ukIncomeTax } from '@/utils'
+import { formatCurrency, formatPercent } from '@/utils'
+import ScottishToggle from '@/components/ScottishToggle'
+import { incomeTaxFor, regionLabel, type TaxRegion } from '@/data/scottish-income-tax'
 
 // 2026/27 rates. Annual method: the umbrella runs PAYE each pay period, but for
 // steady pay across the year the annual figures come out the same or very close.
@@ -32,7 +34,7 @@ function employmentCosts(salary: number, pensionPct: number, payLevy: boolean) {
   return { employeePension, employerPension, taxablePay, employerNI, levy, total: salary + employerPension + employerNI + levy }
 }
 
-function calculate(dayRate: number, daysPerYear: number, marginPerWeek: number, pensionPct: number, payLevy: boolean) {
+function calculate(dayRate: number, daysPerYear: number, marginPerWeek: number, pensionPct: number, payLevy: boolean, region: TaxRegion) {
   const grossRevenue = dayRate * daysPerYear
   const weeksWorked = daysPerYear / 5
   const umbrellaFee = marginPerWeek * weeksWorked
@@ -49,7 +51,7 @@ function calculate(dayRate: number, daysPerYear: number, marginPerWeek: number, 
   const grossSalary = lo
   const c = employmentCosts(grossSalary, pensionPct, payLevy)
 
-  const tax = pennies(ukIncomeTax(c.taxablePay))
+  const tax = pennies(incomeTaxFor(region, c.taxablePay))
   const ni = pennies(employeeNI(c.taxablePay))
   const takeHome = c.taxablePay - tax - ni
   const pensionTotal = c.employeePension + c.employerPension
@@ -69,12 +71,13 @@ export default function UmbrellaCompanyCalculator() {
   const [margin, setMargin] = useState('25')
   const [pensionPct, setPensionPct] = useState('5')
   const [levy, setLevy] = useState(true)
+  const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const r = parseFloat(rate.replace(/[£,\s]/g, '')) || 0
   const d = parseInt(days) || 220
   const m = parseFloat(margin.replace(/[£,\s]/g, '')) || 0
   const p = parseFloat(pensionPct) || 0
-  const result = useMemo(() => calculate(r, d, m, p, levy), [r, d, m, p, levy])
+  const result = useMemo(() => calculate(r, d, m, p, levy, region), [r, d, m, p, levy, region])
 
   return (
     <div className="space-y-6">
@@ -85,6 +88,7 @@ export default function UmbrellaCompanyCalculator() {
         <div><label className="block text-sm font-medium mb-2">Your Pension (%)</label><input type="number" min="0" max="20" step="0.5" value={pensionPct} onChange={(e) => setPensionPct(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Your Pension (%)" /></div>
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={levy} onChange={(e) => setLevy(e.target.checked)} className="h-5 w-5 rounded border-border" aria-label="Umbrella pays the Apprenticeship Levy" /><span className="text-sm">Umbrella pays the Apprenticeship Levy (0.5%, pay bill over £3m, true of almost all umbrellas)</span></label>
+      <ScottishToggle region={region} onChange={setRegion} />
 
       {r > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -109,7 +113,7 @@ export default function UmbrellaCompanyCalculator() {
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>2026/27 annual estimate for England, Wales and Northern Ireland, with no student loan. Qualifying earnings are pay between £6,240 and £50,270; setting your pension to 0% treats you as opted out, so the employer 3% stops too. Holiday pay is funded from the same assignment income, so these annual figures include it whether it is banked or rolled up at 12.07% (allowed only for irregular-hours and part-year workers).</p>
+            <p>2026/27 annual estimate for {regionLabel(region)}, with no student loan. Qualifying earnings are pay between £6,240 and £50,270; setting your pension to 0% treats you as opted out, so the employer 3% stops too. Holiday pay is funded from the same assignment income, so these annual figures include it whether it is banked or rolled up at 12.07% (allowed only for irregular-hours and part-year workers).</p>
           </div>
         </div>
       )}

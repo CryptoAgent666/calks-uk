@@ -19,12 +19,14 @@
       "source_url": "https://www.gov.uk/national-minimum-wage-accommodation",
       "status": "current",
       "change_frequency": "",
-      "note": "agricultural-worker-wage-calculator: NMW Accommodation Offset England £56/week (£10.50/day Wales)",
+      "note": "National Minimum Wage accommodation offset, April 2026: £11.10 a day, £77.70 a week. England only on the farm wage page; other nations have lower limits.",
       "official_value": "77.70",
       "confidence": "high",
       "freshness_note": "NMW accommodation offset from 1 April 2026 is £11.10/day = £77.70/week (UK-wide; not England-specific). The 2025-26 figure was £10.66/day = £74.62/week. £56/week is a stale pre-2022 value (the offset ",
       "fixed": true,
-      "fixed_date": "2026-06-16"
+      "fixed_date": "2026-06-16",
+      "verify_method": "calkcheck 2026-12-25 r31",
+      "verified_date": "2026-12-25"
     },
     {
       "key": "additional_rate",
@@ -37687,8 +37689,8 @@
       "note": "Cattle >2 yrs 1.0; 6 months-2 yrs 0.6; lowland ewe and lamb or ram 0.12; store lamb, hill ewe and lamb, hogg or teg 0.08; goat 0.12; pony or donkey 0.8; horse 1.0; lambs at foot no separate allocation. UPL3 limit 0.04 GLU/ha (£111/ha). Page updated 17 Jun 2026. Cross compliance ended in England 1 Jan 2024.",
       "official_value": "1.0/0.6/0.12/0.08/0.12/0.8/1.0",
       "confidence": "high",
-      "verified_date": "2026-10-20",
-      "verify_method": "calkcheck-2026-10-20-r13"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
     },
     {
       "key": "nvz_share_of_england",
@@ -37892,8 +37894,8 @@
       "note": "Average 2025 wedding £21,990 (~£272/guest), London £24,622, Scotland £22,123. Bridebook 2026: £20,604 excl. honeymoon and ring (£278/guest), London £26,986, Scotland £22,987, North East £18,410. Market figure.",
       "official_value": "21990",
       "confidence": "medium",
-      "verified_date": "2026-10-20",
-      "verify_method": "calkcheck-2026-10-20-r13"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
     },
     {
       "key": "fuel_duty_2027_07_01_rate",
@@ -48887,6 +48889,767 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-25",
       "verify_method": "calkcheck 2026-12-25 r30"
+    },
+    {
+      "key": "scotland_agricultural_housing_deduction_2026",
+      "value": "£1 a week (house); £10.66 a day (other)",
+      "unit": "£",
+      "law": "Agricultural Wages (Scotland) Order No. 73, art 21",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AgricultureWorkerWageCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/agricultural-wages-scotland-order-no-73-2026/",
+      "status": "current",
+      "change_frequency": "annual (1 April)",
+      "note": "Most an employer can take from minimum pay.",
+      "official_value": "£1 a week (house); £10.66 a day (other)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "scotland_agricultural_overtime_first_26_weeks",
+      "value": "48",
+      "unit": "hours a week",
+      "law": "Agricultural Wages (Scotland) Order No. 73, art 8",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AgricultureWorkerWageCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/agricultural-wages-scotland-order-no-73-2026/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Over 8 hours a day or 48 a week in the first 26 weeks with the employer, then 39 a week (art 9).",
+      "official_value": "48",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "scotland_agricultural_dog_allowance_2026",
+      "value": "11.18",
+      "unit": "£ a week per dog",
+      "law": "Agricultural Wages (Scotland) Order No. 73, art 26",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AgricultureWorkerWageCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/agricultural-wages-scotland-order-no-73-2026/",
+      "status": "current",
+      "change_frequency": "annual (1 April)",
+      "note": "For each of up to 4 dogs.",
+      "official_value": "11.18",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "wales_agricultural_housing_deduction_2026",
+      "value": "£1.97 a week (house); £6.31 a day (other)",
+      "unit": "£",
+      "law": "Agricultural Wages (Wales) Order",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AgricultureWorkerWageCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.wales/agricultural-wages-minimum-rates-pay",
+      "status": "current",
+      "change_frequency": "annual (1 April)",
+      "note": "",
+      "official_value": "£1.97 a week (house); £6.31 a day (other)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "wales_agricultural_wage_2027_proposed",
+      "value": "13.21/13.62/14.03/15.39/16.89",
+      "unit": "£ an hour",
+      "law": "Agricultural Wages (Wales) Order 2027 (consultation)",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.wales/agricultural-wages-order-2027",
+      "status": "current",
+      "change_frequency": "annual (1 April)",
+      "note": "PROPOSED for 1 April 2027, grades A to E at 21 and over; consultation closed 19 November 2026. Replace when the Order is made.",
+      "official_value": "13.21/13.62/14.03/15.39/16.89",
+      "confidence": "high",
+      "changes_next_fy": "Order expected before 1 April 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "ni_agricultural_housing_deduction_2026",
+      "value": "60.00",
+      "unit": "£ a week",
+      "law": "Agricultural Wages Order No. 106 (NI), Part IV",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AgricultureWorkerWageCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.daera-ni.gov.uk/publications/awb-legislation-orders",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "£1.50 a week for most people employed in agriculture before 6 April 2009.",
+      "official_value": "60.00",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "ni_agricultural_holiday_table",
+      "value": "6/11.5/17/22.5/28",
+      "unit": "days for 1 to 5 days a week",
+      "law": "Agricultural Wages Order No. 106 (NI), Part V",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AgricultureWorkerWageCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.daera-ni.gov.uk/publications/awb-legislation-orders",
+      "status": "current",
+      "change_frequency": "",
+      "note": "One extra day a year after 12 months with the same employer.",
+      "official_value": "6/11.5/17/22.5/28",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "wales_sfs_livestock_units_2027",
+      "value": "1.0/0.6/0; 0.15/0.12/0.09; 0.12; 1.0/0.5",
+      "unit": "LU",
+      "law": "Sustainable Farming Scheme 2027, universal layer general guidance, Table 4",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StockUnitCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.wales/sustainable-farming-scheme-2027-universal-layer-general-guidance",
+      "status": "current",
+      "change_frequency": "annual (scheme guidance)",
+      "note": "Cattle over 24 months, 6 to 24, under 6; ewe with lamb, dry ewe or ram, yearling or lamb; goat; horse, pony. Open upland habitat: at least 0.04 LU/ha April to September, no more than 0.2 October to March.",
+      "official_value": "1.0/0.6/0; 0.15/0.12/0.09; 0.12; 1.0/0.5",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "scotland_aecs_livestock_units",
+      "value": "1.0/0.6/0.4; 0.15; 1.0; 0.5/0.3; 0.014/0.03",
+      "unit": "LU",
+      "law": "Rural Payments: how to calculate stocking density (AECS)",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StockUnitCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ruralpayments.org/topics/all-schemes/agri-environment-climate-scheme/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Cattle over 2 years, 6 months to 2 years, under 6 months; sheep and goats; horses over 6 months; breeding sows, other pigs; laying hens, other poultry.",
+      "official_value": "1.0/0.6/0.4; 0.15; 1.0; 0.5/0.3; 0.014/0.03",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "farm_business_tenancy_rent_review_notice",
+      "value": "12 to 24",
+      "unit": "months before the review date",
+      "law": "Agricultural Tenancies Act 1995 s10",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FarmTenancyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1995/8/section/10",
+      "status": "current",
+      "change_frequency": "",
+      "note": "At least 12 months but less than 24. An arbitrator can be applied for in the 6 months ending with the review date (s12).",
+      "official_value": "12 to 24",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "defra_fbt_average_term_2024_25",
+      "value": "5 years 7 months",
+      "unit": "",
+      "law": "Defra Farm Rents in England 2024/25, table 6.1",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "5 years 7 months",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "rhs_soil_test_scope",
+      "value": "texture, pH, organic matter, P, K, Mg",
+      "unit": "",
+      "law": "RHS soil analysis service",
+      "theme": "gardening",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.rhs.org.uk/membership/rhs-gardening-advice/soil-analysis-service",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Nitrogen is not measured.",
+      "official_value": "texture, pH, organic matter, P, K, Mg",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "mca_1973_remarriage_bar",
+      "value": "no new claim after remarriage",
+      "unit": "",
+      "law": "Matrimonial Causes Act 1973 s28(3)",
+      "theme": "family",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SpousalMaintenanceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1973/18/section/28",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Bars a new application for a financial provision or property adjustment order. A fixed term must be extended before it ends (s28(1A)). Northern Ireland: 1978 Order art 30(3).",
+      "official_value": "no new claim after remarriage",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "scotland_divorce_capital_claim_deadline",
+      "value": "on decree or in a period set then",
+      "unit": "",
+      "law": "Family Law (Scotland) Act 1985 s12(1)",
+      "theme": "family",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SpousalMaintenanceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1985/37/section/12",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "on decree or in a period set then",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "folic_acid_high_dose_bmi_rule",
+      "value": "BMI alone is not a reason for 5mg",
+      "unit": "",
+      "law": "NICE NG247 1.1.6 (January 2025)",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nice.org.uk/guidance/ng247",
+      "status": "current",
+      "change_frequency": "",
+      "note": "400 micrograms a day is enough unless another risk applies (NHS list).",
+      "official_value": "BMI alone is not a reason for 5mg",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "nhs_healthy_bmi_range",
+      "value": "18.5-24.9",
+      "unit": "kg/m2",
+      "law": "NHS healthy weight; NICE NG246",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/IdealWeightCalculator.tsx",
+        "src/components/calculators/BmiCalculator.tsx",
+        "src/data/healthy-weight.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "18.5 to 22.9 for people from the family backgrounds NICE names. Held in src/data/healthy-weight.ts.",
+      "official_value": "18.5-24.9",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "spirit_measures_uk",
+      "value": "25 or 35",
+      "unit": "ml",
+      "law": "Weights and Measures (Intoxicating Liquor) Order 1988",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AlcoholUnitsCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/weights-measures-and-packaging-the-law/specified-quantities",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Gin, rum, vodka and whisky, or multiples; one size in all bars of the premises.",
+      "official_value": "25 or 35",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "wjec_ccea_as_weight",
+      "value": "40",
+      "unit": "% of the A-level",
+      "law": "WJEC and CCEA GCE specifications",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.wjec.co.uk/media/dwknnvg4/grade-boundaries-information.pdf",
+      "status": "current",
+      "change_frequency": "",
+      "note": "AS units 200 of 500 uniform marks (WJEC). A needs 80% of UMS, A* an A plus 90% of UMS on A2 units. England: AS does not count.",
+      "official_value": "40",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "a_level_results_2026_uk",
+      "value": "97.5/28.5/9.6",
+      "unit": "% A*-E / A*-A / A*",
+      "law": "JCQ GCE results, 13 August 2026",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.jcq.org.uk/examination-results/",
+      "status": "current",
+      "change_frequency": "annual (August)",
+      "note": "All UK candidates.",
+      "official_value": "97.5/28.5/9.6",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "a_level_boundaries_june_2026",
+      "value": "11 subjects, AQA and Pearson Edexcel",
+      "unit": "marks",
+      "law": "AQA and Pearson Edexcel grade boundaries, June 2026",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.aqa.org.uk/exams-administration/results-days/grade-boundaries-and-ums",
+      "status": "current",
+      "change_frequency": "annual (August)",
+      "note": "Copied row by row from the PDFs of 13 August 2026.",
+      "official_value": "11 subjects, AQA and Pearson Edexcel",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "dfe_a_level_by_gcse_average_2026",
+      "value": "27 subjects x 7 bands",
+      "unit": "results",
+      "law": "DfE, A level and other 16 to 18 results 2025/26, KS5 transition matrices (provisional)",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/a-level-from-gcse.data.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://explore-education-statistics.service.gov.uk/find-statistics/a-level-and-other-16-to-18-results/2025-26",
+      "status": "current",
+      "change_frequency": "annual (autumn, revised in spring)",
+      "note": "936,311 A-level results. Regenerate with scripts/update-a-level-transition.mjs when the revised file comes out.",
+      "official_value": "27 subjects x 7 bands",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "ucas_equal_consideration_deadline_2027",
+      "value": "13 January 2027, 18:00",
+      "unit": "",
+      "law": "UCAS dates and deadlines, 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Same day as November 2026 GCSE resit results.",
+      "official_value": "13 January 2027, 18:00",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "dfe_gcse_entries_per_pupil_2026",
+      "value": "7.2",
+      "unit": "GCSEs",
+      "law": "DfE Key stage 4 performance 2025/26 (provisional)",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://explore-education-statistics.service.gov.uk/find-statistics/key-stage-4-performance",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "7.8 with all key stage 4 qualifications. State-funded schools, England.",
+      "official_value": "7.2",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "maintenance_loan_final_year_2026_27",
+      "value": "13096/10242/8579",
+      "unit": "£ a year",
+      "law": "Education (Student Support) Regulations; GOV.UK student finance",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/student-finance/new-fulltime-students",
+      "status": "current",
+      "change_frequency": "annual (August)",
+      "note": "London, elsewhere away from home, at home.",
+      "official_value": "13096/10242/8579",
+      "confidence": "high",
+      "changes_next_fy": "2027/28 rates not published",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "renters_rights_periodic_tenancies",
+      "value": "2 months",
+      "unit": "notice from the tenant",
+      "law": "Renters’ Rights Act 2025, in force 1 May 2026",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentBudgetCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England: assured tenancies have no end date. Student HMO ground can end one at the end of the academic year.",
+      "official_value": "2 months",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "marriage_notice_fee_ew_2026",
+      "value": "46.50",
+      "unit": "£ each",
+      "law": "SI 2026/233 (Registration fees), in force 6 April 2026",
+      "theme": "family",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WeddingCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/233/made",
+      "status": "current",
+      "change_frequency": "reviewed by regulations",
+      "note": "£63 where the immigration referral rules apply. Was £42.",
+      "official_value": "46.50",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "register_office_ceremony_fee_ew_2026",
+      "value": "62.00",
+      "unit": "£",
+      "law": "SI 2026/233, in force 6 April 2026",
+      "theme": "family",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WeddingCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/233/made",
+      "status": "current",
+      "change_frequency": "reviewed by regulations",
+      "note": "£114.50 at a registered religious building. Approved venues: set by the council. Certificate £12.50, so £167.50 a couple.",
+      "official_value": "62.00",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "marriage_fees_scotland_2026",
+      "value": "45/55/10",
+      "unit": "£",
+      "law": "National Records of Scotland fees",
+      "theme": "family",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nrscotland.gov.uk/registration/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Notice each, ceremony, certificate. Higher fees proposed from 1 April 2027 (£57/£87/£18.50).",
+      "official_value": "45/55/10",
+      "confidence": "high",
+      "changes_next_fy": "Higher fees proposed from 1 April 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "marriage_fees_ni_2026",
+      "value": "22/36",
+      "unit": "£",
+      "law": "nidirect: marriage and civil partnership fees",
+      "theme": "family",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/how-and-when-give-notice-marriage",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Notice each, weekday ceremony.",
+      "official_value": "22/36",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "cofe_wedding_fee_2026",
+      "value": "566",
+      "unit": "£",
+      "law": "Church of England table of parochial fees 2026",
+      "theme": "family",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.churchofengland.org/life-events/your-church-wedding",
+      "status": "current",
+      "change_frequency": "annual (1 January)",
+      "note": "Plus banns £39. Superseded for weddings from 1 January 2027 by £584 and £41.",
+      "official_value": "566",
+      "confidence": "high",
+      "changes_next_fy": "£584 from 1 January 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "cofe_wedding_fee_2027",
+      "value": "584",
+      "unit": "£",
+      "law": "Parochial Fees Order 2026; Church of England table from 1 January 2027",
+      "theme": "family",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.churchofengland.org/sites/default/files/2026-10/Parochial-Fees-A4_27b.pdf",
+      "status": "current",
+      "change_frequency": "annual (1 January)",
+      "note": "DBF £265 + PCC £319. Banns £41, certificate of banns £21. CPI increase each January until 2031, capped at 5%.",
+      "official_value": "584",
+      "confidence": "high",
+      "changes_next_fy": "New table from 1 January 2028",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "section_75_price_range",
+      "value": "over 100, up to 30000",
+      "unit": "£ cash price",
+      "law": "Consumer Credit Act 1974 s75(3)(b)",
+      "theme": "consumer",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1974/39/section/75",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "over 100, up to 30000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r31"
     }
   ],
   "status_summary": {

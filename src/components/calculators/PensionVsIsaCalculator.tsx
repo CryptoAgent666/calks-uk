@@ -15,6 +15,8 @@ const BANDS: Record<Region, { value: string; label: string; relief: number }[]> 
   ruk: [
     { value: 'basic', label: 'Basic (20%)', relief: 0.20 },
     { value: 'higher', label: 'Higher (40%)', relief: 0.40 },
+    // £100,000 to £125,140: 40% plus 40% on the Personal Allowance the contribution restores
+    { value: 'taper', label: '£100,000 to £125,140 (60%)', relief: 0.60 },
     { value: 'additional', label: 'Additional (45%)', relief: 0.45 },
   ],
   scotland: [
@@ -23,18 +25,21 @@ const BANDS: Record<Region, { value: string; label: string; relief: number }[]> 
     { value: 'intermediate', label: 'Intermediate (21%)', relief: 0.21 },
     { value: 'higher', label: 'Higher (42%)', relief: 0.42 },
     { value: 'advanced', label: 'Advanced (45%)', relief: 0.45 },
+    { value: 'taper', label: '£100,000 to £125,140 (67.5%)', relief: 0.675 },
     { value: 'top', label: 'Top (48%)', relief: 0.48 },
   ],
 }
 
-function calculate(monthlyNet: number, years: number, growthRate: number, reliefRate: number, retirementTaxRate: number) {
+function calculate(monthlyNet: number, years: number, growthRate: number, reliefRate: number, retirementTaxRate: number, employerMonthly: number) {
   // Effective monthly rate equivalent to the annual growth rate.
   const monthlyGrowth = Math.pow(1 + growthRate / 100, 1 / 12) - 1
 
   // Equal net cost: both wrappers cost you the same each month. In the pension that
   // buys a gross contribution of net / (1 - relief rate), which assumes any relief
   // above 20% claimed through Self Assessment is paid back into the pension.
-  const pensionMonthly = monthlyNet / (1 - reliefRate)
+  // Employer money only goes into the pension.
+  const ownGross = monthlyNet / (1 - reliefRate)
+  const pensionMonthly = ownGross + employerMonthly
 
   let pensionPot = 0
   let isaPot = 0
@@ -55,7 +60,7 @@ function calculate(monthlyNet: number, years: number, growthRate: number, relief
   return {
     pensionMonthly,
     pensionAnnualGross: pensionMonthly * 12,
-    reliefMonthly: pensionMonthly - monthlyNet,
+    reliefMonthly: ownGross - monthlyNet,
     pensionPot,
     pensionLumpSum,
     pensionTax,
@@ -68,6 +73,7 @@ function calculate(monthlyNet: number, years: number, growthRate: number, relief
 
 export default function PensionVsIsaCalculator() {
   const [amount, setAmount] = useState('500')
+  const [employer, setEmployer] = useState('0')
   const [years, setYears] = useState('20')
   const [growth, setGrowth] = useState('5')
   const [region, setRegion] = useState<Region>('ruk')
@@ -78,10 +84,11 @@ export default function PensionVsIsaCalculator() {
   const bandDef = bands.find((b) => b.value === band) ?? bands[0]
 
   const a = Math.max(0, parseFloat(amount.replace(/[£,\s]/g, '')) || 0)
+  const em = Math.max(0, parseFloat(employer.replace(/[£,\s]/g, '')) || 0)
   const y = Math.min(60, Math.max(0, parseInt(years) || 0))
   const g = Math.min(100, Math.max(0, parseFloat(growth) || 0))
   const rt = Math.min(60, Math.max(0, parseFloat(retirementRate) || 0)) / 100
-  const result = useMemo(() => calculate(a, y, g, bandDef.relief, rt), [a, y, g, bandDef.relief, rt])
+  const result = useMemo(() => calculate(a, y, g, bandDef.relief, rt, em), [a, y, g, bandDef.relief, rt, em])
 
   const changeRegion = (r: Region) => {
     setRegion(r)
@@ -94,6 +101,7 @@ export default function PensionVsIsaCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">Monthly Amount (net cost to you)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Monthly Amount (net cost to you)" /></div></div>
+        <div><label className="block text-sm font-medium mb-2">Employer pays into the pension (a month)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={employer} onChange={(e) => setEmployer(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Employer pays into the pension (a month)" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Years</label><input type="number" min="1" max="40" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Years" /></div>
         <div><label className="block text-sm font-medium mb-2">Growth (% a year)</label><input type="number" min="0" max="12" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className={inputClass} aria-label="Growth (% a year)" /></div>
         <div><label className="block text-sm font-medium mb-2">Where you pay Income Tax</label><select value={region} onChange={(e) => changeRegion(e.target.value as Region)} className={inputClass} aria-label="Where you pay Income Tax"><option value="ruk">England, Wales or NI</option><option value="scotland">Scotland</option></select></div>
@@ -118,7 +126,7 @@ export default function PensionVsIsaCalculator() {
             </div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm space-y-1">
-            <p>Gross pension contribution: <strong>{formatCurrency(result.pensionMonthly)}</strong> a month ({formatCurrency(a)} from you plus {formatCurrency(result.reliefMonthly)} of tax relief at {Math.round(bandDef.relief * 100)}%).</p>
+            <p>Gross pension contribution: <strong>{formatCurrency(result.pensionMonthly)}</strong> a month ({formatCurrency(a)} from you plus {formatCurrency(result.reliefMonthly)} of tax relief at {Number((bandDef.relief * 100).toFixed(1))}%{em > 0 ? `, plus ${formatCurrency(em)} from your employer` : ''}).</p>
             <p>Tax-free lump sum: {formatCurrency(result.pensionLumpSum)}. Tax on the rest at {Math.round(rt * 100)}%: {formatCurrency(result.pensionTax)}.</p>
           </div>
           {a * 12 > ISA_ALLOWANCE && (
@@ -132,7 +140,7 @@ export default function PensionVsIsaCalculator() {
             </div>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-            <p>Both wrappers cost you the same each month. The pension gets the gross amount that net cost buys at your relief rate, so any relief above 20% claimed through Self Assessment is assumed to be paid back into the pension. Withdrawals: 25% tax-free up to the £268,275 Lump Sum Allowance, the rest taxed at the retirement rate you enter (in practice it depends on your other income and how you draw the pot).</p>
+            <p>Both wrappers cost you the same each month; anything your employer pays goes into the pension only. The pension gets the gross amount that net cost buys at your relief rate, so any relief above 20% claimed through Self Assessment is assumed to be paid back into the pension. Withdrawals: 25% tax-free up to the £268,275 Lump Sum Allowance, the rest taxed at the retirement rate you enter (in practice it depends on your other income and how you draw the pot).</p>
             <p>Relief at your top rate only applies to contributions that fit within the income you pay that rate on, and relief is limited to 100% of your UK earnings. The £60,000 annual allowance tapers for adjusted income over £260,000 and drops to £10,000 (the Money Purchase Annual Allowance) once you have flexibly drawn a pension. Pension usually wins for higher-rate taxpayers who expect to pay basic rate in retirement.</p>
           </div>
         </div>
