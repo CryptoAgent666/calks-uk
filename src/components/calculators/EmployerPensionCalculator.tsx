@@ -36,7 +36,7 @@ export default function EmployerPensionCalculator() {
   const [erPct, setErPct] = useState('3')
   const [basis, setBasis] = useState<Basis>('qualifying')
 
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const ep = parseFloat(empPct) || 0
   const er = parseFloat(erPct) || 0
   const result = useMemo(() => calculate(s, ep, er, basis), [s, ep, er, basis])

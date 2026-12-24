@@ -21,7 +21,7 @@ export default function RealReturnCalculator() {
 
   const n = parseFloat(nominal) || 0
   const i = parseFloat(inflation) || 0
-  const a = parseFloat(amount.replace(/,/g,'')) || 0
+  const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const y = parseInt(years) || 0
   const taxRate = Math.min(100, Math.max(0, parseFloat(tax) || 0))
   const result = useMemo(() => calculate(n, i, a, y, taxRate), [n, i, a, y, taxRate])

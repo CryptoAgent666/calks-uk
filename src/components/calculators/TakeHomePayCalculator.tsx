@@ -144,9 +144,9 @@ export default function TakeHomePayCalculator() {
     if (g('spa') === '1') setOverSPA(true)
   }, [])
 
-  const salary = parseFloat(income.replace(/,/g, '')) || 0
-  const bon = parseFloat(bonus.replace(/,/g, '')) || 0
-  const tgt = parseFloat(target.replace(/,/g, '')) || 0
+  const salary = parseFloat(income.replace(/[£,\s]/g, '')) || 0
+  const bon = parseFloat(bonus.replace(/[£,\s]/g, '')) || 0
+  const tgt = parseFloat(target.replace(/[£,\s]/g, '')) || 0
   const pct = Math.min(Math.max(parseFloat(pensionPct) || 0, 0), 100)
 
   const base = { bonus: bon, region, pensionPct: pct, sacrifice, studentLoan, overSPA }

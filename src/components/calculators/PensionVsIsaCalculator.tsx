@@ -77,9 +77,9 @@ export default function PensionVsIsaCalculator() {
   const bands = BANDS[region]
   const bandDef = bands.find((b) => b.value === band) ?? bands[0]
 
-  const a = Math.max(0, parseFloat(amount.replace(/,/g, '')) || 0)
-  const y = Math.max(0, parseInt(years) || 0)
-  const g = Math.max(0, parseFloat(growth) || 0)
+  const a = Math.max(0, parseFloat(amount.replace(/[£,\s]/g, '')) || 0)
+  const y = Math.min(60, Math.max(0, parseInt(years) || 0))
+  const g = Math.min(100, Math.max(0, parseFloat(growth) || 0))
   const rt = Math.min(60, Math.max(0, parseFloat(retirementRate) || 0)) / 100
   const result = useMemo(() => calculate(a, y, g, bandDef.relief, rt), [a, y, g, bandDef.relief, rt])
 

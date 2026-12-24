@@ -48,9 +48,9 @@ export default function SavingsInterestCalculator() {
   const [taxBand, setTaxBand] = useState('basic')
   const [taxTiming, setTaxTiming] = useState('yearly')
 
-  const p = parseFloat(principal.replace(/,/g,'')) || 0
-  const r = parseFloat(rate) || 0
-  const y = parseInt(years) || 0
+  const p = parseFloat(principal.replace(/[£,\s]/g, '')) || 0
+  const r = Math.min(100, parseFloat(rate) || 0)
+  const y = Math.min(100, parseInt(years) || 0)
   const result = useMemo(() => calculate(p, r, compound, y, taxBand, taxTiming), [p, r, compound, y, taxBand, taxTiming])
   const atMaturity = taxTiming === 'maturity' && !result.payout
 

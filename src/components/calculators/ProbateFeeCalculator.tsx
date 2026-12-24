@@ -30,7 +30,7 @@ export default function ProbateFeeCalculator() {
   const [estate, setEstate] = useState('350,000') // matches the worked example on the page
   const [copies, setCopies] = useState('3')
   const [solicitorPct, setSolicitorPct] = useState('2')
-  const val = parseFloat(estate.replace(/,/g, '')) || 0
+  const val = parseFloat(estate.replace(/[£,\s]/g, '')) || 0
   const n = parseInt(copies) || 0
   const sp = parseFloat(solicitorPct) || 0
   const result = useMemo(() => calculate(val, n, sp), [val, n, sp])

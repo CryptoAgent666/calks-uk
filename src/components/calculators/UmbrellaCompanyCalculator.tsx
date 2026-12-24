@@ -70,9 +70,9 @@ export default function UmbrellaCompanyCalculator() {
   const [pensionPct, setPensionPct] = useState('5')
   const [levy, setLevy] = useState(true)
 
-  const r = parseFloat(rate.replace(/,/g, '')) || 0
+  const r = parseFloat(rate.replace(/[£,\s]/g, '')) || 0
   const d = parseInt(days) || 220
-  const m = parseFloat(margin.replace(/,/g, '')) || 0
+  const m = parseFloat(margin.replace(/[£,\s]/g, '')) || 0
   const p = parseFloat(pensionPct) || 0
   const result = useMemo(() => calculate(r, d, m, p, levy), [r, d, m, p, levy])
 

@@ -9,7 +9,7 @@ export default function RatioCalculator() {
 
   const av = parseFloat(a) || 0
   const bv = parseFloat(b) || 0
-  const tv = parseFloat(total.replace(/,/g, '')) || 0
+  const tv = parseFloat(total.replace(/[£,\s]/g, '')) || 0
   const sum = av + bv
   const partA = sum > 0 ? (av / sum) * tv : 0
   const partB = sum > 0 ? (bv / sum) * tv : 0

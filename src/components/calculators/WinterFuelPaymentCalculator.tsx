@@ -77,7 +77,7 @@ export default function WinterFuelPaymentCalculator() {
   const [careHome, setCareHome] = useState(false)
   const [inHomeSinceJune, setInHomeSinceJune] = useState(false)
 
-  const inc = parseFloat(income.replace(/,/g, '')) || 0
+  const inc = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(dob, household, inc, partner80, scotland, careHome, inHomeSinceJune), [dob, household, inc, partner80, scotland, careHome, inHomeSinceJune])
   const paymentName = scotland ? 'Pension Age Winter Heating Payment' : 'Winter Fuel Payment'
 

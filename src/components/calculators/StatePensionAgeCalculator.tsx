@@ -139,9 +139,9 @@ export default function StatePensionAgeCalculator() {
             <p className="font-medium text-foreground">Current UK State Pension ages:</p>
             <p>Born 6 October 1954 – 5 April 1960: <span className="font-medium text-foreground">66</span></p>
             <p>Born 6 April 1960 – 5 March 1961: <span className="font-medium text-foreground">66 plus 1 to 11 months</span> (reached from May 2026)</p>
-            <p>Born 6 March 1961 – 5 April 1977: <span className="font-medium text-foreground">67</span></p>
-            <p>Born 6 April 1977 – 5 April 1978: <span className="font-medium text-foreground">a fixed date between 6 May 2044 and 6 March 2046</span> (aged 67 and 1 month to 67 and 11 months)</p>
-            <p>Born after 5 April 1978: <span className="font-medium text-foreground">68</span> (the timing is under review)</p>
+            <p>Born 6 March 1961 – 5 April 1977: <span className="font-medium text-foreground">67</span> (an earlier rise to 68, proposed in 2017 but not law, would affect births from 6 April 1970)</p>
+            <p>Born 6 April 1977 – 5 April 1978: <span className="font-medium text-foreground">a fixed date between 6 May 2044 and 6 March 2046</span> (aged between 67 and 68)</p>
+            <p>Born after 5 April 1978: <span className="font-medium text-foreground">68</span></p>
             <p className="mt-1">Check your exact date at gov.uk/state-pension-age</p>
           </div>
         </div>

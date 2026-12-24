@@ -62,10 +62,10 @@ export default function EquityReleaseCalculator() {
   const [rate, setRate] = useState('7.25')
   const [growth, setGrowth] = useState('2')
 
-  const v = parseFloat(value.replace(/,/g, '')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const a = parseInt(age) || 0
-  const m = parseFloat(mortgage.replace(/,/g, '')) || 0
-  const req = parseFloat(amount.replace(/,/g, '')) || 0
+  const m = parseFloat(mortgage.replace(/[£,\s]/g, '')) || 0
+  const req = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(rate) || 0
   const g = parseFloat(growth) || 0
   const result = useMemo(() => calculate(v, a, m, r, g, req), [v, a, m, r, g, req])

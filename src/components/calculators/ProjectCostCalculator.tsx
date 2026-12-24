@@ -22,7 +22,7 @@ export default function ProjectCostCalculator() {
 
   const d = parseInt(days) || 0
   const r = parseFloat(rate) || 0
-  const m = parseFloat(materials.replace(/,/g,'')) || 0
+  const m = parseFloat(materials.replace(/[£,\s]/g, '')) || 0
   const o = parseFloat(overhead) || 0
   const c = parseFloat(contingency) || 0
   const result = useMemo(() => calculate(d, r, m, o, c), [d, r, m, o, c])

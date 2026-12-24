@@ -15,8 +15,8 @@ function calculate(miles: number, litres: number, pencePerLitre: number) {
 }
 
 export default function MilesPerGallonCalculator() {
-  const [miles, setMiles] = useState('')
-  const [litres, setLitres] = useState('')
+  const [miles, setMiles] = useState('350')
+  const [litres, setLitres] = useState('40')
   const [price, setPrice] = useState(String(PETROL_P))
 
   const m = parseFloat(miles) || 0

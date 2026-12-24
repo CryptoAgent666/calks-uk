@@ -53,9 +53,9 @@ export default function CompoundInterestCalculator() {
   const [frequency, setFrequency] = useState('12')
 
   // Negative entries are treated as 0; the term is capped at 100 years.
-  const p = Math.max(0, parseFloat(principal.replace(/,/g, '')) || 0)
-  const m = Math.max(0, parseFloat(monthly.replace(/,/g, '')) || 0)
-  const r = Math.max(0, parseFloat(rate) || 0)
+  const p = Math.max(0, parseFloat(principal.replace(/[£,\s]/g, '')) || 0)
+  const m = Math.max(0, parseFloat(monthly.replace(/[£,\s]/g, '')) || 0)
+  const r = Math.min(100, Math.max(0, parseFloat(rate) || 0))
   const y = Math.min(100, Math.max(0, parseFloat(years) || 0))
   const n = parseInt(frequency) || 12
 
@@ -94,7 +94,7 @@ export default function CompoundInterestCalculator() {
           </select>
         </div>
       </div>
-      <p className="text-xs text-muted-foreground">Monthly contributions are added at the end of each month. Part years are allowed and are rounded to the nearest month.</p>
+      <p className="text-xs text-muted-foreground">If your rate is an AER, choose Annually: AER already includes the effect of compounding. Use the other settings with a gross rate. Monthly contributions are added at the end of each month. Part years are allowed and are rounded to the nearest month.</p>
 
       {result.months > 0 && (
         <div className="space-y-4 animate-fade-in-up">

@@ -42,7 +42,7 @@ export default function MileageCalculator() {
   const [other, setOther] = useState('10')
   const [taxRate, setTaxRate] = useState('20')
 
-  const m = parseFloat(miles.replace(/,/g,'')) || 0
+  const m = parseFloat(miles.replace(/[£,\s]/g, '')) || 0
   const f = parseFloat(fuel) || 0
   const g = parseFloat(mpg) || 0
   const e = Math.max(0, parseFloat(employer) || 0)

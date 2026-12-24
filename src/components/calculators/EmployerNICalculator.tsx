@@ -49,7 +49,7 @@ export default function EmployerNICalculator() {
   const [claimEA, setClaimEA] = useState(false)
   const [category, setCategory] = useState<Category>('standard')
 
-  const sal = Math.max(0, parseFloat(salary.replace(/,/g, '')) || 0)
+  const sal = Math.max(0, parseFloat(salary.replace(/[£,\s]/g, '')) || 0)
   const num = Math.max(1, Math.floor(parseFloat(employees) || 1))
   const result = useMemo(() => calculate(sal, num, claimEA, category), [sal, num, claimEA, category])
 
@@ -83,7 +83,7 @@ export default function EmployerNICalculator() {
           <input type="checkbox" checked={claimEA} onChange={(e) => setClaimEA(e.target.checked)} className="h-5 w-5 rounded border-border" />
           <span className="text-sm">Claim Employment Allowance (£10,500)</span>
         </label>
-        <p className="mt-1 ml-8 text-xs text-muted-foreground">Not available if the only employee paid above £5,000 is a sole director.</p>
+        <p className="mt-1 ml-8 text-xs text-muted-foreground">Not available if a sole director is the only employee you owe employer NI on. Another employee paid over £96 in a week, or £417 in a month, is enough.</p>
       </div>
 
       {sal > 0 && (
@@ -139,7 +139,7 @@ export default function EmployerNICalculator() {
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p><span className="font-medium text-foreground">Rate:</span> 15% above £{CATEGORIES.standard.monthly} a month (the £{CATEGORIES.standard.annual.toLocaleString()} Secondary Threshold), worked out each pay period as payroll does. A year is 12 times the monthly figure.</p>
-            <p><span className="font-medium text-foreground">Reliefs:</span> 0% up to £{CATEGORIES.young.monthly.toLocaleString()} a month (£{CATEGORIES.young.annual.toLocaleString()}) for employees under 21 (category M), apprentices under 25 (H) and veterans in their first 12 months of civilian work (V); 0% up to £{CATEGORIES.freeport.monthly.toLocaleString()} a month (£{CATEGORIES.freeport.annual.toLocaleString()}) for new freeport or investment zone employees for their first 36 months. 15% applies above those limits.</p>
+            <p><span className="font-medium text-foreground">Reliefs:</span> 0% up to £{CATEGORIES.young.monthly.toLocaleString()} a month (£{CATEGORIES.young.annual.toLocaleString()}) for employees under 21 (category M), apprentices under 25 (H) and veterans in their first 12 months of civilian work (V); 0% up to £{CATEGORIES.freeport.monthly.toLocaleString()} a month (£{CATEGORIES.freeport.annual.toLocaleString()}) for new freeport or investment zone employees for their first 36 months. 15% applies above those limits. Staff over State Pension age pay no NI themselves, but you still pay 15% on their earnings above £5,000 (category C).</p>
             <p><span className="font-medium text-foreground">Employment Allowance:</span> Up to £10,500 off your total employer NI bill for eligible employers. Claim it each tax year through your Employer Payment Summary.</p>
             <p><span className="font-medium text-foreground">Directors:</span> a director has an annual earnings period, so their NI is worked out on the year&apos;s pay against the £{CATEGORIES.standard.annual.toLocaleString()} annual threshold.</p>
           </div>

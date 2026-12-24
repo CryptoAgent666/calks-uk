@@ -44,7 +44,7 @@ export default function NoticeCalculator() {
   const giver: Giver = giverRaw === 'employee' ? 'employee' : 'employer'
   const y = parseInt(years) || 0
   const c = parseInt(contract) || 0
-  const s = parseFloat(salary.replace(/,/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(y, c, s, giver), [y, c, s, giver])
   const endDate = noticeDate ? addWeeks(noticeDate, result.actual) : ''
 

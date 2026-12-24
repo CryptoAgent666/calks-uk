@@ -46,9 +46,9 @@ export default function RaisedBedCalculator() {
   const [price, setPrice] = useState('6')
   const [bagSize, setBagSize] = useState('50')
 
-  const l = parseFloat(length) || 0
-  const w = parseFloat(width) || 0
-  const d = parseFloat(depth) || 0
+  const l = Math.min(100, parseFloat(length) || 0)
+  const w = Math.min(100, parseFloat(width) || 0)
+  const d = Math.min(3000, parseFloat(depth) || 0)
   const p = Math.max(0, parseFloat(price) || 0)
   const bs = parseFloat(bagSize) || 50
   const result = useMemo(() => calculate(l, w, d, p, bs), [l, w, d, p, bs])

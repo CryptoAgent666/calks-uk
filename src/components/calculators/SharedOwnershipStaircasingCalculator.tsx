@@ -30,10 +30,10 @@ export default function SharedOwnershipStaircasingCalculator() {
   const [term, setTerm] = useState('25')
 
   const cs = parseInt(share) || 0
-  const v = parseFloat(value.replace(/,/g,'')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const ts = parseInt(target) || 0
-  const r = parseFloat(rate) || 0
-  const t = parseInt(term) || 25
+  const r = Math.min(100, parseFloat(rate) || 0)
+  const t = Math.min(60, parseInt(term) || 25)
   const result = useMemo(() => calculate(cs, v, ts, r, t), [cs, v, ts, r, t])
 
   return (

@@ -16,10 +16,12 @@ const NON_RESIDENT_SURCHARGE = 0.02
 const CORPORATE_FLAT_RATE = 0.17
 const CORPORATE_FLAT_THRESHOLD = 500_000
 
-type Buyer = 'individual' | 'company-relief' | 'company'
+type Buyer = 'individual' | 'replacing' | 'company-relief' | 'company'
 
 const BUYERS: Record<Buyer, string> = {
   individual: 'Individual who will own another home',
+  // Replacing a main home sold in the 3 years before: standard rates even with other homes (FA 2003 Sch 4ZA para 3(6))
+  replacing: 'Individual replacing a main home already sold',
   'company-relief': 'Company with a relief (e.g. property rental business)',
   company: 'Company with no relief',
 }
@@ -31,8 +33,9 @@ const pct = (rate: number) => `${Math.round(rate * 1000) / 10}%`
 
 function calculate(price: number, buyer: Buyer, nonResident: boolean) {
   // The higher rates do not apply to a property bought for less than £40,000 (gov.uk)
-  const surchargeApplies = price >= 40_000
-  const nonRes = nonResident ? NON_RESIDENT_SURCHARGE : 0
+  const surchargeApplies = price >= 40_000 && buyer !== 'replacing'
+  // Same £40,000 floor for the non-resident surcharge (FA 2003 Sch 9A para 2(3))
+  const nonRes = nonResident && price >= 40_000 ? NON_RESIDENT_SURCHARGE : 0
   const flatRate = buyer === 'company' && price > CORPORATE_FLAT_THRESHOLD
   let standardSDLT = 0
   let higherSDLT = 0
@@ -60,10 +63,10 @@ function calculate(price: number, buyer: Buyer, nonResident: boolean) {
 }
 
 export default function StampDutyAdditionalCalculator() {
-  const [price, setPrice] = useState('')
+  const [price, setPrice] = useState('350,000')
   const [buyer, setBuyer] = useState<Buyer>('individual')
   const [nonResident, setNonResident] = useState(false)
-  const val = Math.max(0, parseFloat(price.replace(/,/g,'')) || 0)
+  const val = Math.max(0, parseFloat(price.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(val, buyer, nonResident), [val, buyer, nonResident])
 
   return (
@@ -112,10 +115,14 @@ export default function StampDutyAdditionalCalculator() {
               </tbody>
             </table>
           )}
-          {nonResident && (
+          {result.nonResAmount > 0 && (
             <p className="text-sm text-muted-foreground">Includes the non-resident surcharge of {formatCurrency(result.nonResAmount)} (2% of {formatCurrency(val)}).</p>
           )}
+          {buyer === 'replacing' && (
+            <p className="rounded-xl bg-muted/50 p-4 text-sm">No 5% surcharge, even if you still own other homes. This applies if you sold your old main home in the 3 years before this purchase, lived in it as your main home at some point in those 3 years and kept no share of it.</p>
+          )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
+            <p>England and Northern Ireland only. Scotland adds an 8% Additional Dwelling Supplement to LBTT and Wales has its own higher rates: a £300,000 second home costs £28,600 in Scotland and £19,950 in Wales. Use the <a href="/calculator/lbtt-ltt-calculator/" className="text-primary underline">LBTT and LTT calculator</a>.</p>
             <p>5% surcharge applies to buy-to-let, second homes and additional properties from October 2024, on purchases of £40,000 or more. Effective rate: {formatPercent(result.effectiveRate)}. SDLT is rounded down to the whole pound.</p>
             <p>Companies pay the higher rates on any dwelling from £40,000. A company buying a dwelling for over £500,000 pays a flat 17% of the whole price unless a relief applies, for example for a property rental business. Non-UK residents pay 2% on top of all these rates.</p>
           </div>

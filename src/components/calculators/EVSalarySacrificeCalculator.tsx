@@ -97,10 +97,10 @@ export default function EVSalarySacrificeCalculator() {
   const [hours, setHours] = useState('37.5')
   const [scotland, setScotland] = useState(false)
 
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
-  const p = parseFloat(price.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
+  const p = parseFloat(price.replace(/[£,\s]/g, '')) || 0
   const t = Math.min(48, Math.max(24, parseInt(term) || 36))
-  const l = parseFloat(lease.replace(/,/g,'')) || 0
+  const l = parseFloat(lease.replace(/[£,\s]/g, '')) || 0
   const h = parseFloat(hours) || 0
   const result = useMemo(() => calculate(s, p, BIK_BANDS[band].rates, t, l, scotland, h), [s, p, band, t, l, scotland, h])
 

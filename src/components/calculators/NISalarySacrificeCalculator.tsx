@@ -88,8 +88,8 @@ export default function NISalarySacrificeCalculator() {
   const [sacrifice, setSacrifice] = useState('5000')
   const [region, setRegion] = useState<TaxRegion>('ruk')
 
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
-  const sc = parseFloat(sacrifice.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
+  const sc = parseFloat(sacrifice.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(s, Math.min(sc, s), region), [s, sc, region])
 
   return (

@@ -13,6 +13,7 @@ export default function Rule72Calculator() {
   const doublingYears = doubles ? 72 / r : 0
   const exact = doubles ? Math.log(2) / Math.log(1 + r / 100) : 0
   const rateNeeded = y > 0 ? 72 / y : 0
+  const exactNeeded = y > 0 ? (Math.pow(2, 1 / y) - 1) * 100 : 0
 
   return (
     <div className="space-y-6">
@@ -40,7 +41,7 @@ export default function Rule72Calculator() {
           <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center">
             <p className="text-sm text-muted-foreground">To double in {y > 0 ? y : '—'} years, you need</p>
             <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{y > 0 ? `${rateNeeded.toFixed(1)}%` : '—'}</p>
-            <p className="text-xs text-muted-foreground mt-1">annual return</p>
+            <p className="text-xs text-muted-foreground mt-1">annual return{y > 0 ? `. Exact: ${exactNeeded.toFixed(2)}%` : ''}</p>
           </div>
         </div>
 

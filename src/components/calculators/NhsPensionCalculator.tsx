@@ -71,7 +71,7 @@ export default function NhsPensionCalculator() {
   const [years, setYears] = useState('10')
   const [toGo, setToGo] = useState('20')
 
-  const s = parseFloat(salary.replace(/,/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const ys = parseFloat(years) || 0
   const yr = parseFloat(toGo) || 0
   const result = useMemo(() => calculate(s, ys, yr), [s, ys, yr])

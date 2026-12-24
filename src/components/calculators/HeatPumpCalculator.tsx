@@ -65,8 +65,8 @@ export default function HeatPumpCalculator() {
   const [useGrant, setUseGrant] = useState(true)
   const [boilerAvoided, setBoilerAvoided] = useState('0')
 
-  const result = useMemo(() => calculate(parseFloat(size)||0, fuel, parseFloat(boilerEff)||85, parseFloat(cop)||3, parseFloat(elec)||32.69, parseFloat(gas)||10.96, parseFloat(oil)||DEFAULT_OIL, parseFloat(lpg)||DEFAULT_LPG, parseFloat(installCost.replace(/,/g,''))||0, useGrant), [size, fuel, boilerEff, cop, elec, gas, oil, lpg, installCost, useGrant])
-  const boilerAvoidedValue = parseFloat(boilerAvoided.replace(/,/g, '')) || 0
+  const result = useMemo(() => calculate(parseFloat(size)||0, fuel, parseFloat(boilerEff)||85, parseFloat(cop)||3, parseFloat(elec)||32.69, parseFloat(gas)||10.96, parseFloat(oil)||DEFAULT_OIL, parseFloat(lpg)||DEFAULT_LPG, parseFloat(installCost.replace(/[£,\s]/g, ''))||0, useGrant), [size, fuel, boilerEff, cop, elec, gas, oil, lpg, installCost, useGrant])
+  const boilerAvoidedValue = parseFloat(boilerAvoided.replace(/[£,\s]/g, '')) || 0
   const pb = useMemo(() => paybackFigures(result.annualSaving, result.netInstallCost, boilerAvoidedValue), [result, boilerAvoidedValue])
 
   return (

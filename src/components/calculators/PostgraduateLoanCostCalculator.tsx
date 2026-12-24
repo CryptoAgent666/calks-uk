@@ -21,7 +21,7 @@ export default function PostgraduateLoanCostCalculator() {
   const [salary, setSalary] = useState('28000')
   const [growth, setGrowth] = useState('3')
 
-  const b = parseFloat(balance.replace(/,/g,'')) || 0; const s = parseFloat(salary.replace(/,/g,'')) || 0; const g = parseFloat(growth) || 0
+  const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0; const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0; const g = parseFloat(growth) || 0
   const result = useMemo(() => calculate(b, s, g), [b, s, g])
 
   return (

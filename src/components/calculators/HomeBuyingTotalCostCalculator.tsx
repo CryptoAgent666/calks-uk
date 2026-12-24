@@ -120,10 +120,10 @@ export default function HomeBuyingTotalCostCalculator() {
   const [includeSurvey, setIncludeSurvey] = useState(true)
   const [includeRemovals, setIncludeRemovals] = useState(true)
 
-  const p = parseFloat(price.replace(/,/g,'')) || 0
-  const d = parseFloat(deposit.replace(/,/g,'')) || 0
-  const r = parseFloat(rate) || 0
-  const t = parseInt(term) || 25
+  const p = Math.max(0, parseFloat(price.replace(/[£,\s]/g, '')) || 0)
+  const d = Math.max(0, parseFloat(deposit.replace(/[£,\s]/g, '')) || 0)
+  const r = Math.min(100, Math.max(0, parseFloat(rate) || 0))
+  const t = Math.min(60, Math.max(1, parseInt(term) || 25))
   const result = useMemo(() => calculate(p, d, country, buyer, r, t, includeSurvey, includeRemovals), [p, d, country, buyer, r, t, includeSurvey, includeRemovals])
 
   return (

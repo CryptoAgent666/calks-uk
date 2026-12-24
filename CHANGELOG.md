@@ -4,6 +4,20 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-25 (round 30) — Council tax discounts, water bills by company, RPI rent review
+
+Thirtieth `/calkcheck` pass (report: `AUDIT-2026-12-25.md`): the 20 pages from round 12, plus growth work and a sweep of every calculator. 126 defects, 9 HIGH, 48 MED, 69 LOW.
+
+**HIGH:** additional property stamp duty implied a married buyer avoids the 5% by buying alone; employer NI told charities to pass the public sector test; council tax reduction lacked the 50% discount and the severe mental impairment exemption; paternity pay showed the 52-week limit for Northern Ireland; pension annual allowance (Scheme Pays maximum, defined benefit input amount); mortgage overpayment on who decides between a lower payment and a shorter term; travel insurance said annual policies cover cancellation from purchase; car depreciation used one curve for every model.
+
+**New tools:** RPI rent review tab on ground rent; water bills for all 22 companies and Scottish Water bands; home prices by size and region; kilometres and drive time tables; one-off lump sum for mortgage overpayments; replacing-a-main-home option in additional property stamp duty; "holds its value" and "price today" settings for car depreciation.
+
+**Data modules:** `water-bills.ts`, `journey-times.ts`, `rpi-monthly.ts` (`npm run update:rpi`), `house-prices.ts` (`npm run update:hpi -- YYYY-MM`).
+
+**Sitewide:** number fields select on focus; 15 calculators start with an example; 324 fields accept a pasted pound sign; the `destructive` red is now defined (577 uses had no effect); rate and term caps stop NaN in 14 calculators; tick boxes keep their size on phones. Average SVR 7.34%; ABI home insurance averages for Q3 2026.
+
+Ledger now 2,188 entries; 1,739 guards.
+
 ## 2026-12-24 (round 29) — December releases, £100 energy payment, 2027/28 rates
 
 December releases sweep plus the twenty-ninth `/calkcheck` pass (report: `AUDIT-2026-12-24.md`): the 20 pages from round 11 (19 October, `AUDIT-2026-10-19-c.md`). 108 defects, 8 HIGH, 52 MED, 48 LOW.

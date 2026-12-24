@@ -25,9 +25,9 @@ export default function FreelanceQuoteCalculator() {
   const [margin, setMargin] = useState('20')
   const [vat, setVat] = useState(false)
 
-  const r = parseFloat(rate.replace(/,/g,'')) || 0
+  const r = parseFloat(rate.replace(/[£,\s]/g, '')) || 0
   const h = parseFloat(hours) || 0
-  const m = parseFloat(materials.replace(/,/g,'')) || 0
+  const m = parseFloat(materials.replace(/[£,\s]/g, '')) || 0
   const mg = Math.min(Math.max(parseFloat(margin) || 0, 0), 95)
   const result = useMemo(() => calculate(r, h, m, mg, vat), [r, h, m, mg, vat])
 

@@ -43,9 +43,9 @@ function calculate(profit: number) {
 }
 
 export default function SoleTraderVsLtdCalculator() {
-  const [profit, setProfit] = useState('')
+  const [profit, setProfit] = useState('60,000')
 
-  const p = parseFloat(profit.replace(/,/g, '')) || 0
+  const p = parseFloat(profit.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(p), [p])
   const table = useMemo(() => TABLE_PROFITS.map((profit) => ({ profit, ...calculate(profit) })), [])
 

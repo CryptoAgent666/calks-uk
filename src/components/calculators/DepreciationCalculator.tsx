@@ -36,8 +36,8 @@ export default function DepreciationCalculator() {
   const [years, setYears] = useState('5')
   const [method, setMethod] = useState<Method>('straight')
 
-  const c = parseFloat(cost.replace(/,/g,'')) || 0
-  const s = parseFloat(salvage.replace(/,/g,'')) || 0
+  const c = parseFloat(cost.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(salvage.replace(/[£,\s]/g, '')) || 0
   const y = parseInt(years) || 0
   const result = useMemo(() => calculate(c, s, y, method), [c, s, y, method])
   const needsResidual = method === 'reducing' && c > 0 && s <= 0

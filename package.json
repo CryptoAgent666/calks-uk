@@ -13,6 +13,8 @@
     "build:android": "PUBLIC_BUILD_ID=$(date +%Y%m%d%H%M) astro build && npx cap sync android",
     "build:ios": "PUBLIC_IS_IOS_BUILD=1 PUBLIC_BUILD_ID=$(date +%Y%m%d%H%M) astro build && npx cap sync ios",
     "update:fuel": "node scripts/update-fuel.mjs",
+    "update:rpi": "node scripts/update-rpi.mjs",
+    "update:hpi": "node scripts/update-hpi.mjs",
     "check:stale": "node scripts/check-stale-values.mjs && node scripts/check-ledger-consistency.mjs",
     "predeploy": "npm run check:stale",
     "deploy": "node scripts/deploy.mjs",

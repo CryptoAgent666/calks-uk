@@ -68,14 +68,14 @@ export default function SharedOwnershipMortgageAffordabilityCalculator() {
   const [service, setService] = useState('100')
   const [london, setLondon] = useState(false)
 
-  const v = parseFloat(value.replace(/,/g,'')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const sh = parseInt(share) || 25
-  const d = parseFloat(deposit.replace(/,/g,'')) || 0
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
-  const ps = parseFloat(partner.replace(/,/g,'')) || 0
-  const r = parseFloat(rate) || 0
+  const d = parseFloat(deposit.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
+  const ps = parseFloat(partner.replace(/[£,\s]/g, '')) || 0
+  const r = Math.min(100, parseFloat(rate) || 0)
   const rp = parseFloat(rentPct) || 0
-  const sc = parseFloat(service.replace(/,/g,'')) || 0
+  const sc = parseFloat(service.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(v, sh, d, s, ps, r, rp, sc, london), [v, sh, d, s, ps, r, rp, sc, london])
 
   const problems: string[] = []

@@ -36,7 +36,7 @@ function calculate(income: number) {
 export default function TaxBracketVisualizerCalculator() {
   const [income, setIncome] = useState('55000')
 
-  const i = parseFloat(income.replace(/,/g,'')) || 0
+  const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(i), [i])
 
   return (

@@ -82,12 +82,12 @@ export default function SIPPCalculator() {
   const [income, setIncome] = useState('40000')
   const [region, setRegion] = useState('ruk')
 
-  const m = parseFloat(monthly.replace(/,/g,'')) || 0
-  const e = parseFloat(employer.replace(/,/g,'')) || 0
-  const c = parseFloat(current.replace(/,/g,'')) || 0
+  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
+  const e = parseFloat(employer.replace(/[£,\s]/g, '')) || 0
+  const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
   const y = parseInt(years) || 0
   const g = parseFloat(growth) || 0
-  const earn = parseFloat(income.replace(/,/g,'')) || 0
+  const earn = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(m, e, c, y, g, earn, region === 'scotland'), [m, e, c, y, g, earn, region])
 
   return (

@@ -67,9 +67,9 @@ export default function TeachersPensionCalculator() {
   const [years, setYears] = useState('15')
   const [toRetire, setToRetire] = useState('20')
 
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
-  const y = parseInt(years) || 0
-  const tr = parseInt(toRetire) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
+  const y = Math.min(60, parseInt(years) || 0)
+  const tr = Math.min(60, parseInt(toRetire) || 0)
   const result = useMemo(() => calculate(s, y, tr), [s, y, tr])
 
   return (

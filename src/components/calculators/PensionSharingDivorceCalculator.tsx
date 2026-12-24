@@ -24,7 +24,7 @@ export default function PensionSharingDivorceCalculator() {
 
   const parsedShare = parseFloat(share)
   const sharePct = Number.isNaN(parsedShare) ? 50 : parsedShare // 0% (all to Person 2) is a real choice
-  const result = useMemo(() => calculate(parseFloat(p1.replace(/,/g,''))||0, parseFloat(p2.replace(/,/g,''))||0, sharePct), [p1,p2,sharePct])
+  const result = useMemo(() => calculate(parseFloat(p1.replace(/[£,\s]/g, ''))||0, parseFloat(p2.replace(/[£,\s]/g, ''))||0, sharePct), [p1,p2,sharePct])
 
   return (
     <div className="space-y-6">

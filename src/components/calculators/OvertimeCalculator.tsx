@@ -44,7 +44,7 @@ export default function OvertimeCalculator() {
   const [regionRaw, setRegion] = useState('ruk')
 
   const region: TaxRegion = regionRaw === 'scotland' ? 'scotland' : 'ruk'
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const h = parseFloat(hours) || 37.5
   const oh = parseFloat(otHours) || 0
   const or_ = otRate === 'custom' ? (parseFloat(customRate) || 1) : (parseFloat(otRate) || 1)

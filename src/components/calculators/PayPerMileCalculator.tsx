@@ -30,7 +30,7 @@ export default function PayPerMileCalculator() {
   const [ved, setVed] = useState('210') // standard VED rate from 1 April 2027 (Budget 2026; £200 in 2026/27)
   const [mpg, setMpg] = useState('40')
 
-  const m = parseFloat(miles.replace(/,/g, '')) || 0
+  const m = parseFloat(miles.replace(/[£,\s]/g, '')) || 0
   const v = parseFloat(ved) || 0
   const g = parseFloat(mpg) || 40
   const result = useMemo(() => calculate(m, vehicle, v, g), [m, vehicle, v, g])

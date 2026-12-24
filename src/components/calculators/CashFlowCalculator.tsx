@@ -43,11 +43,11 @@ export default function CashFlowCalculator() {
   const [oneOff, setOneOff] = useState('0')
   const [oneOffMonth, setOneOffMonth] = useState('3')
 
-  const o = parseFloat(opening.replace(/,/g,'')) || 0
-  const mi = parseFloat(monthlyIncome.replace(/,/g,'')) || 0
-  const me = parseFloat(monthlyExpenses.replace(/,/g,'')) || 0
+  const o = parseFloat(opening.replace(/[£,\s]/g, '')) || 0
+  const mi = parseFloat(monthlyIncome.replace(/[£,\s]/g, '')) || 0
+  const me = parseFloat(monthlyExpenses.replace(/[£,\s]/g, '')) || 0
   const nm = clampMonths(numMonths)
-  const op = Math.max(0, parseFloat(oneOff.replace(/,/g,'')) || 0)
+  const op = Math.max(0, parseFloat(oneOff.replace(/[£,\s]/g, '')) || 0)
   const om = Math.min(nm, Math.max(1, parseInt(oneOffMonth) || 1))
 
   const months = Array(nm).fill(null).map((_, i) => ({ income: mi, expenses: i + 1 === om ? me + op : me }))

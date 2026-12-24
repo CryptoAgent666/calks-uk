@@ -39,8 +39,8 @@ export default function CapitalGainsTaxCalculator() {
   const [income, setIncome] = useState('35000')
   const [assetType, setAssetType] = useState<AssetType>('shares')
 
-  const g = parseFloat(gain.replace(/,/g, '')) || 0
-  const inc = parseFloat(income.replace(/,/g, '')) || 0
+  const g = parseFloat(gain.replace(/[£,\s]/g, '')) || 0
+  const inc = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(g, inc, assetType), [g, inc, assetType])
 
   return (

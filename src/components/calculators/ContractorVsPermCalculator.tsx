@@ -72,10 +72,10 @@ export default function ContractorVsPermCalculator() {
   const [costs, setCosts] = useState('2100')
   const [holiday, setHoliday] = useState('28')
 
-  const p = parseFloat(perm.replace(/,/g,'')) || 0
+  const p = parseFloat(perm.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(rate) || 0
   const d = parseInt(days) || 220
-  const bc = Math.max(0, parseFloat(costs.replace(/,/g,'')) || 0)
+  const bc = Math.max(0, parseFloat(costs.replace(/[£,\s]/g, '')) || 0)
   const hd = Math.min(100, Math.max(0, parseInt(holiday) || 0))
   const result = useMemo(() => calculate(p, r, d, bc, hd), [p, r, d, bc, hd])
 

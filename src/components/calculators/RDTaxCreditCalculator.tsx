@@ -50,9 +50,9 @@ export default function RDTaxCreditCalculator() {
   const [type, setType] = useState<CompanyType>('profitable')
   const [payeNic, setPayeNic] = useState('')
 
-  const s = Math.max(0, parseFloat(spend.replace(/,/g, '')) || 0)
+  const s = Math.max(0, parseFloat(spend.replace(/[£,\s]/g, '')) || 0)
   // Blank means "do not apply the cap"; any figure (including 0) applies it
-  const p = payeNic.trim() === '' ? null : Math.max(0, parseFloat(payeNic.replace(/,/g, '')) || 0)
+  const p = payeNic.trim() === '' ? null : Math.max(0, parseFloat(payeNic.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(s, type, p), [s, type, p])
 
   return (

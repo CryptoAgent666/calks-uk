@@ -51,7 +51,7 @@ export default function AnnuityCalculator() {
   const [lump, setLump] = useState(true)
   const [type, setType] = useState<AnnuityType>('single-level')
 
-  const p = parseFloat(pot.replace(/,/g,'')) || 0
+  const p = parseFloat(pot.replace(/[£,\s]/g, '')) || 0
   const a = parseInt(age)
   const validAge = !Number.isNaN(a) && a >= MIN_AGE
   const beyondTable = validAge && a > QUOTE_AGES[QUOTE_AGES.length - 1]

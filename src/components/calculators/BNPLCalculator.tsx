@@ -51,10 +51,10 @@ export default function BNPLCalculator() {
   const [missed, setMissed] = useState('0')
   const [other, setOther] = useState('0')
 
-  const a = parseFloat(amount.replace(/,/g, '')) || 0
-  const lf = parseFloat(lateFee.replace(/,/g, '')) || 0
+  const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
+  const lf = parseFloat(lateFee.replace(/[£,\s]/g, '')) || 0
   const ms = parseInt(missed) || 0
-  const ot = parseFloat(other.replace(/,/g, '')) || 0
+  const ot = parseFloat(other.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(a, plan, parseInt(customInst) || 12, parseFloat(customApr) || 0, lf, ms, ot), [a, plan, customInst, customApr, lf, ms, ot])
 
   return (

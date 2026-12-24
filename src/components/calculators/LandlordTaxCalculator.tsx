@@ -74,10 +74,10 @@ export default function LandlordTaxCalculator() {
   const [region, setRegion] = useState<Region>('ruk')
   const [year, setYear] = useState<Year>('2026/27')
 
-  const ri = parseFloat(rental.replace(/,/g,'')) || 0
-  const mi = parseFloat(mortgage.replace(/,/g,'')) || 0
-  const ex = parseFloat(expenses.replace(/,/g,'')) || 0
-  const oi = parseFloat(other.replace(/,/g,'')) || 0
+  const ri = parseFloat(rental.replace(/[£,\s]/g, '')) || 0
+  const mi = parseFloat(mortgage.replace(/[£,\s]/g, '')) || 0
+  const ex = parseFloat(expenses.replace(/[£,\s]/g, '')) || 0
+  const oi = parseFloat(other.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(ri, mi, ex, oi, region, year), [ri, mi, ex, oi, region, year])
   const change = useMemo(() => calculate(ri, mi, ex, oi, region, '2027/28').netTaxOnRental - calculate(ri, mi, ex, oi, region, '2026/27').netTaxOnRental, [ri, mi, ex, oi, region])
 

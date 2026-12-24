@@ -80,9 +80,9 @@ export default function SideHustleTaxCalculator() {
   const [useAllowance, setUseAllowance] = useState(true)
   const [scotland, setScotland] = useState(false)
 
-  const i = parseFloat(income.replace(/,/g, '')) || 0
-  const e = parseFloat(empIncome.replace(/,/g, '')) || 0
-  const ex = parseFloat(expenses.replace(/,/g, '')) || 0
+  const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
+  const e = parseFloat(empIncome.replace(/[£,\s]/g, '')) || 0
+  const ex = parseFloat(expenses.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(i, e, ex, useAllowance, scotland), [i, e, ex, useAllowance, scotland])
   const options = useMemo(() => compareOptions(i, e, ex, scotland), [i, e, ex, scotland])
 

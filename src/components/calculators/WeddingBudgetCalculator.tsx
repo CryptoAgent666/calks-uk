@@ -31,7 +31,7 @@ function SplitBudget() {
   const [budget, setBudget] = useState('')
   const [guests, setGuests] = useState('80')
 
-  const b = parseFloat(budget.replace(/,/g, '')) || 0
+  const b = parseFloat(budget.replace(/[£,\s]/g, '')) || 0
   const g = parseInt(guests) || 0
   const breakdown = useMemo(() => calculate(b), [b])
   const perGuest = b > 0 && g > 0 ? b / g : 0

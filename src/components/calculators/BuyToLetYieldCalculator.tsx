@@ -48,7 +48,7 @@ function calculate(propertyPrice: number, monthlyRent: number, depositPct: numbe
   return { annualRentFull, annualRent, grossYield, managementFee, runningCosts, netOperatingIncome, netYield, deposit, mortgage, annualMortgage, annualCashflow, monthlyCashflow, sdlt, cashInvested, returnOnCash }
 }
 
-const num = (v: string) => parseFloat(v.replace(/,/g, '')) || 0
+const num = (v: string) => parseFloat(v.replace(/[£,\s]/g, '')) || 0
 
 export default function BuyToLetYieldCalculator() {
   const [price, setPrice] = useState('250000')

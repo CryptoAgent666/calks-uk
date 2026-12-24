@@ -50,11 +50,11 @@ export default function BuyToLetMortgageCalculator() {
   const [fix, setFix] = useState('short')
   const [borrower, setBorrower] = useState('higher')
 
-  const p = parseFloat(price.replace(/,/g,'')) || 0
-  const d = parseFloat(deposit.replace(/,/g,'')) || 0
-  const r = parseFloat(rate) || 0
-  const re = parseFloat(rent.replace(/,/g,'')) || 0
-  const t = parseInt(term) || 25
+  const p = parseFloat(price.replace(/[£,\s]/g, '')) || 0
+  const d = parseFloat(deposit.replace(/[£,\s]/g, '')) || 0
+  const r = Math.min(100, parseFloat(rate) || 0)
+  const re = parseFloat(rent.replace(/[£,\s]/g, '')) || 0
+  const t = Math.min(60, parseInt(term) || 25)
   const result = useMemo(() => calculate(p, d, r, re, t, fix === 'five', borrower), [p, d, r, re, t, fix, borrower])
 
   return (

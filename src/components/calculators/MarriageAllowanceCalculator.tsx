@@ -54,12 +54,12 @@ function calculate(income1: number, income2: number, region: Region = 'ruk') {
 }
 
 export default function MarriageAllowanceCalculator() {
-  const [income1, setIncome1] = useState('')
-  const [income2, setIncome2] = useState('')
+  const [income1, setIncome1] = useState('8,000')
+  const [income2, setIncome2] = useState('30,000')
   const [region, setRegion] = useState<Region>('ruk')
 
-  const i1 = parseFloat(income1.replace(/,/g, '')) || 0
-  const i2 = parseFloat(income2.replace(/,/g, '')) || 0
+  const i1 = parseFloat(income1.replace(/[£,\s]/g, '')) || 0
+  const i2 = parseFloat(income2.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(i1, i2, region), [i1, i2, region])
 
   return (

@@ -8,6 +8,7 @@ import {
   paternityPay,
   ratesForDue,
   SPP_RATE,
+  SPP_RATE_2027,
   LOWER_EARNINGS_LIMIT,
   type PayBasis,
 } from '@/data/paternity-pay'
@@ -109,9 +110,10 @@ export default function PaternityPayCalculator() {
                 <tbody>
                   <tr className="border-b border-border/50"><td className="py-2">Qualifying week (15th week before the week the baby is due)</td><td className="text-right">{longDate(dates.qualifyingWeekStart)} to {longDate(dates.qualifyingWeekEnd)}</td></tr>
                   <tr className="border-b border-border/50"><td className="py-2">To get pay, you must have started with this employer by</td><td className="text-right">{longDate(dates.latestStartForPay)}</td></tr>
-                  <tr className="border-b border-border/50"><td className="py-2">Tell your employer the due date by</td><td className="text-right">{longDate(dates.noticeBy)}</td></tr>
+                  <tr className="border-b border-border/50"><td className="py-2">Tell your employer the due date by (if this has passed, tell them as soon as you can)</td><td className="text-right">{longDate(dates.noticeBy)}</td></tr>
                   <tr className="border-b border-border/50"><td className="py-2">Week the baby is due starts</td><td className="text-right">{longDate(dates.ewcStart)}</td></tr>
-                  <tr><td className="py-2">Leave must end by (if born on the due date)</td><td className="text-right">{longDate(dates.leaveEndsBy)}</td></tr>
+                  <tr className="border-b border-border/50"><td className="py-2">Leave must end by, in England, Scotland and Wales (if born on the due date)</td><td className="text-right">{longDate(dates.leaveEndsBy)}</td></tr>
+                  <tr><td className="py-2">Leave must end by, in Northern Ireland</td><td className="text-right">{longDate(dates.leaveEndsByNI)}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -125,10 +127,11 @@ export default function PaternityPayCalculator() {
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p>Paternity leave is 1 or 2 weeks, taken together or as two separate weeks, any time from the birth until 52 weeks after it. The leave is a day-one right; the pay needs 26 weeks with your employer by the end of the qualifying week.</p>
+            <p>Northern Ireland: the pay is the same, but the leave also needs 26 weeks with your employer, 2 weeks must be taken together, and they must end within 56 days of the birth.</p>
             {rates.proposedRate || rates.proposedLel ? (
               <p>Rates for your due date use the government's proposals for 2027/28: {formatCurrency(rates.rate)} a week{rates.proposedLel ? ` and a ${formatCurrency(rates.lel)} earnings threshold` : ''}. They are proposals until the uprating order is made.</p>
             ) : (
-              <p>2026/27 rates: {formatCurrency(SPP_RATE)} a week or 90% of earnings if lower, with a {formatCurrency(LOWER_EARNINGS_LIMIT)} weekly earnings threshold.</p>
+              <p>2026/27 rates: {formatCurrency(SPP_RATE)} a week or 90% of earnings if lower, with a {formatCurrency(LOWER_EARNINGS_LIMIT)} weekly earnings threshold. Weeks taken after the April 2027 increase are expected to pay up to {formatCurrency(SPP_RATE_2027)}.</p>
             )}
           </div>
           <ShareRow params={{ pay, per: basis, weeks: String(weeks), due }} />

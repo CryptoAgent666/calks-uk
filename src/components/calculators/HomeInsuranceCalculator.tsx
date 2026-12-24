@@ -5,19 +5,19 @@ type PropertyType = 'detached' | 'semi' | 'terrace' | 'flat'
 type CoverType = 'buildings' | 'contents' | 'combined'
 
 // Annual premiums including 12% Insurance Premium Tax. The semi row is the ABI
-// Property Insurance Premium Tracker average premium paid in Q2 2026: buildings
-// only £309, contents only £118, combined £383. Other property types are scaled
+// Property Insurance Premium Tracker average premium paid in Q3 2026: buildings
+// only £310, contents only £118, combined £389. Other property types are scaled
 // from it (detached above, terrace and flat below) as an indicative assumption.
 const BASE: Record<PropertyType, { buildings: number; contents: number }> = {
   detached: { buildings: 380, contents: 140 },
-  semi: { buildings: 309, contents: 118 },
+  semi: { buildings: 310, contents: 118 },
   terrace: { buildings: 280, contents: 110 },
   flat: { buildings: 220, contents: 100 },
 }
 
-// Combined cover costs less than the two bought separately: £383 against
-// £309 + £118 = £427 in the ABI Q2 2026 averages.
-const COMBINED_RATIO = 383 / (309 + 118)
+// Combined cover costs less than the two bought separately: £389 against
+// £310 + £118 = £428 in the ABI Q3 2026 averages.
+const COMBINED_RATIO = 389 / (310 + 118)
 
 // Reference sums insured. Half of each part of the premium is treated as fixed
 // and half moves in line with the sum insured, up or down.
@@ -42,6 +42,10 @@ function calculate(propType: PropertyType, cover: CoverType, bedrooms: number, r
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
+const money = (v: string, blank: number) => {
+  const n = parseFloat(v.replace(/[£,\s]/g, ''))
+  return Number.isFinite(n) ? n : blank
+}
 
 export default function HomeInsuranceCalculator() {
   const [prop, setProp] = useState<PropertyType>('semi')
@@ -54,8 +58,8 @@ export default function HomeInsuranceCalculator() {
 
   const b = clamp(parseInt(beds) || 3, 1, 6)
   const c = clamp(parseInt(claims) || 0, 0, 5)
-  const rb = clamp(parseFloat(rebuild.replace(/,/g, '')) || REF_REBUILD, 50_000, 2_000_000)
-  const ct = clamp(parseFloat(contents.replace(/,/g, '')) || REF_CONTENTS, 5_000, 500_000)
+  const rb = clamp(money(rebuild, REF_REBUILD), 50_000, 2_000_000)
+  const ct = clamp(money(contents, REF_CONTENTS), 5_000, 500_000)
 
   const result = useMemo(() => calculate(prop, cover, b, rb, ct, alarm, c), [prop, cover, b, rb, ct, alarm, c])
 
@@ -73,15 +77,18 @@ export default function HomeInsuranceCalculator() {
           <div className="col-span-2"><label className="block text-sm font-medium mb-2">Contents Value</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={contents} onChange={(e) => setContents(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Contents Value" /></div></div>
         )}
       </div>
+      {prop === 'flat' && cover !== 'contents' && (
+        <p className="text-sm text-muted-foreground">Leasehold flat? Your landlord usually insures the building and charges you through the service charge. If so, choose Contents Only.</p>
+      )}
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={alarm} onChange={(e) => setAlarm(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Burglar alarm (-10%)</span></label>
 
       <div className="rounded-2xl bg-primary/10 p-6 text-center animate-fade-in-up">
         <p className="text-sm text-muted-foreground">Estimated Annual Premium</p>
         <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.premium)}</p>
-        <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthly)}/month</p>
+        <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthly)} a month on average, before any interest for paying monthly</p>
       </div>
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-        <p>Indicative estimate including 12% Insurance Premium Tax. A 3-bed semi at the reference sums insured (£250,000 rebuild, £50,000 contents), no claims and no alarm matches the ABI average premium paid in Q2 2026. Rebuild cost and contents value scale the price up or down from there. Actual premiums depend on postcode, flood risk, security, building age and provider. Always compare quotes.</p>
+        <p>Indicative estimate including 12% Insurance Premium Tax. A 3-bed semi at the reference sums insured (£250,000 rebuild, £50,000 contents), no claims and no alarm matches the ABI average premium paid in Q3 2026. Rebuild cost and contents value scale the price up or down from there. Actual premiums depend on postcode, flood risk, security, building age and provider. Always compare quotes.</p>
       </div>
     </div>
   )

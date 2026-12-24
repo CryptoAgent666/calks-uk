@@ -32,9 +32,9 @@ export default function BoilerReplacementCalculator() {
   const [beds, setBeds] = useState('3')
   const [standing, setStanding] = useState(String(DEFAULT_STANDING_CHARGE))
 
-  const g = parseFloat(gasBill.replace(/,/g, '')) || 0
+  const g = parseFloat(gasBill.replace(/[£,\s]/g, '')) || 0
   const b = parseInt(beds) || 3
-  const sc = parseFloat(standing.replace(/,/g, '')) || 0
+  const sc = parseFloat(standing.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(type, oldEff, g, b, sc), [type, oldEff, g, b, sc])
 
   return (

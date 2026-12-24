@@ -187,7 +187,7 @@ export default function PayrollCalculator() {
   const [sl, setSl] = useState('none')
   const [pgl, setPgl] = useState(false)
 
-  const s = parseFloat(salary.replace(/,/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(s, taxCode, parseFloat(pension) || 0, method, sl, pgl), [s, taxCode, pension, method, sl, pgl])
 
   return (

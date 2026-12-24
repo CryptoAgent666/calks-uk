@@ -32,10 +32,10 @@ export default function InvoiceProfitCalculator() {
   const [overhead, setOverhead] = useState('480')
   const [vat, setVat] = useState('20')
 
-  const r = parseFloat(revenue.replace(/,/g,'')) || 0
-  const m = parseFloat(materials.replace(/,/g,'')) || 0
-  const l = parseFloat(labour.replace(/,/g,'')) || 0
-  const o = parseFloat(overhead.replace(/,/g,'')) || 0
+  const r = parseFloat(revenue.replace(/[£,\s]/g, '')) || 0
+  const m = parseFloat(materials.replace(/[£,\s]/g, '')) || 0
+  const l = parseFloat(labour.replace(/[£,\s]/g, '')) || 0
+  const o = parseFloat(overhead.replace(/[£,\s]/g, '')) || 0
   const vatRate = vat === 'none' || vat === 'rc' ? 0 : parseFloat(vat)
   const result = useMemo(() => calculate(r, m, l, o, vatRate), [r, m, l, o, vatRate])
 

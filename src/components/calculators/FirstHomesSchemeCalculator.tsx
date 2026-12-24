@@ -99,11 +99,11 @@ export default function FirstHomesSchemeCalculator() {
   const [growth, setGrowth] = useState('3')
   const [resaleYears, setResaleYears] = useState('5')
 
-  const v = parseFloat(value.replace(/,/g, '')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const d = parseFloat(discount) || 30
-  const dp = parseFloat(deposit.replace(/,/g, '')) || 0
-  const s = parseFloat(salary.replace(/,/g, '')) || 0
-  const ps = parseFloat(partner.replace(/,/g, '')) || 0
+  const dp = parseFloat(deposit.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
+  const ps = parseFloat(partner.replace(/[£,\s]/g, '')) || 0
   const rt = parseFloat(rate) || 0
   const tm = Math.min(Math.max(parseInt(term) || 0, 0), 40)
   const g = parseFloat(growth) || 0

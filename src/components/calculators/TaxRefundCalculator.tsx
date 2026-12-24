@@ -66,9 +66,9 @@ export default function TaxRefundCalculator() {
   const [further, setFurther] = useState('0')
   const [region, setRegion] = useState<Region>('ruk')
 
-  const p = parseFloat(paid.replace(/,/g, '')) || 0
-  const t = parseFloat(tax.replace(/,/g, '')) || 0
-  const f = parseFloat(further.replace(/,/g, '')) || 0
+  const p = parseFloat(paid.replace(/[£,\s]/g, '')) || 0
+  const t = parseFloat(tax.replace(/[£,\s]/g, '')) || 0
+  const f = parseFloat(further.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(p, t, f, region), [p, t, f, region])
 
   return (

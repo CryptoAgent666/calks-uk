@@ -96,7 +96,8 @@ export default function TravelInsuranceCalculator() {
           <div className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">Baggage</p><p className="text-lg font-bold">{result.covers.baggage}</p></div>
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>Indicative premiums only. Each traveller is priced separately, and each one aged 65 or over at {OVER_65_LOADING} times the standard price. Actual costs vary by provider, age band, medical history and trip details, and some insurers sell couple or family policies. Always compare quotes.</p>
+          {type === 'annual' && <p className="mb-2">Annual cover protects you against cancelling only from its start date. If you already have a trip booked, start it on the day you buy it, not the day you travel.</p>}
+          <p>Indicative premiums only. Each traveller is priced separately, and each one aged 65 or over at {OVER_65_LOADING} times the standard price. Actual costs vary by provider, age band, medical history and trip details, and some insurers sell couple or family policies. Many set an upper age limit, often lower for annual cover (75 at the Post Office, 90 at Admiral). Always compare quotes.</p>
         </div>
       </div>
     </div>

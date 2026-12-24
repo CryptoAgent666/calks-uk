@@ -128,9 +128,9 @@ export default function PersonalInjuryCalculator() {
   const gdMin = tariffAmount ?? range.min
   const gdMax = tariffAmount ?? range.max
   // Losses cannot be negative; a minus sign would otherwise pull the total below the tariff
-  const le = Math.max(0, parseFloat(lostEarnings.replace(/,/g,'')) || 0)
-  const mc = Math.max(0, parseFloat(medicalCosts.replace(/,/g,'')) || 0)
-  const tc = Math.max(0, parseFloat(travelCosts.replace(/,/g,'')) || 0)
+  const le = Math.max(0, parseFloat(lostEarnings.replace(/[£,\s]/g, '')) || 0)
+  const mc = Math.max(0, parseFloat(medicalCosts.replace(/[£,\s]/g, '')) || 0)
+  const tc = Math.max(0, parseFloat(travelCosts.replace(/[£,\s]/g, '')) || 0)
   const specialDamages = le + mc + tc
   const totalMin = gdMin + specialDamages
   const totalMax = gdMax + specialDamages

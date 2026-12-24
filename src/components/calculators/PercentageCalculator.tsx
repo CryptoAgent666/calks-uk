@@ -1,12 +1,12 @@
 import { useState } from 'react'
 
 export default function PercentageCalculator() {
-  const [pctOf_pct, setPctOf_pct] = useState('')
-  const [pctOf_num, setPctOf_num] = useState('')
-  const [isWhat_part, setIsWhat_part] = useState('')
-  const [isWhat_whole, setIsWhat_whole] = useState('')
-  const [change_from, setChange_from] = useState('')
-  const [change_to, setChange_to] = useState('')
+  const [pctOf_pct, setPctOf_pct] = useState('15')
+  const [pctOf_num, setPctOf_num] = useState('240')
+  const [isWhat_part, setIsWhat_part] = useState('36')
+  const [isWhat_whole, setIsWhat_whole] = useState('240')
+  const [change_from, setChange_from] = useState('200')
+  const [change_to, setChange_to] = useState('240')
 
   const pctOfResult = (parseFloat(pctOf_pct) / 100) * parseFloat(pctOf_num)
   const isWhatResult = (parseFloat(isWhat_part) / parseFloat(isWhat_whole)) * 100

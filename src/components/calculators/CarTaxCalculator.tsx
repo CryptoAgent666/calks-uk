@@ -152,7 +152,7 @@ export default function CarTaxCalculator() {
   const [regMonth, setRegMonth] = useState('3')
 
   const c = parseInt(co2) || 0
-  const lp = parseFloat(listPrice.replace(/,/g, '')) || 0
+  const lp = parseFloat(listPrice.replace(/[£,\s]/g, '')) || 0
   const ry = parseInt(regYear) || 2021
   const rm = clampMonth(ry, parseInt(regMonth) || 1)
   const [monthLo, monthHi] = monthRange(ry)

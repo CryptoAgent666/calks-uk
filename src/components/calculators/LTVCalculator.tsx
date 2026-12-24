@@ -19,11 +19,11 @@ function calculate(propertyValue: number, mortgageAmount: number) {
 }
 
 export default function LTVCalculator() {
-  const [value, setValue] = useState('')
-  const [mortgage, setMortgage] = useState('')
+  const [value, setValue] = useState('275,000')
+  const [mortgage, setMortgage] = useState('240,000')
 
-  const v = parseFloat(value.replace(/,/g,'')) || 0
-  const m = parseFloat(mortgage.replace(/,/g,'')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
+  const m = parseFloat(mortgage.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(v, m), [v, m])
 
   return (

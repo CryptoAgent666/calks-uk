@@ -63,8 +63,8 @@ export default function SoleTraderTaxCalculator() {
   const [expenses, setExpenses] = useState('5000')
   const [scotland, setScotland] = useState(false)
 
-  const r = parseFloat(revenue.replace(/,/g, '')) || 0
-  const e = parseFloat(expenses.replace(/,/g, '')) || 0
+  const r = parseFloat(revenue.replace(/[£,\s]/g, '')) || 0
+  const e = parseFloat(expenses.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(r, e, scotland), [r, e, scotland])
 
   return (

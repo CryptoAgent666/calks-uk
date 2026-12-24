@@ -37,8 +37,8 @@ export default function StudentLoanInterestCalculator() {
   const [balance, setBalance] = useState('45000')
   const [salary, setSalary] = useState('35000')
 
-  const b = parseFloat(balance.replace(/,/g,'')) || 0
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(plan, b, s), [plan, b, s])
 
   return (

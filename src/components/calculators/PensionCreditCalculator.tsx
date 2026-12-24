@@ -71,7 +71,7 @@ export default function PensionCreditCalculator() {
 
   const i = parseFloat(income) || 0
   const p = parseFloat(pension) || 0
-  const s = parseFloat(savings.replace(/,/g, '')) || 0
+  const s = parseFloat(savings.replace(/[£,\s]/g, '')) || 0
   const disabledCount = single ? disabled : sdaCouple === 'both' ? 2 : sdaCouple === 'lower' ? 1 : 0
   const result = useMemo(() => calculate(single, i, p, hasSavings, hasSavings ? s : 0, disabledCount, carers, savingsCreditAge), [single, i, p, hasSavings, s, disabledCount, carers, savingsCreditAge])
   // A couple qualifies only if both have reached State Pension age, or one gets Housing Benefit for people over that age

@@ -59,11 +59,11 @@ export default function APRCalculator() {
   const [months, setMonths] = useState('36')
   const [fee, setFee] = useState('0')
 
-  const a = parseFloat(amount.replace(/,/g, '')) || 0
-  const t = parseFloat(total.replace(/,/g, '')) || 0
-  const p = parseFloat(monthly.replace(/,/g, '')) || 0
+  const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
+  const t = parseFloat(total.replace(/[£,\s]/g, '')) || 0
+  const p = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const m = parseInt(months) || 0
-  const f = parseFloat(fee.replace(/,/g, '')) || 0
+  const f = parseFloat(fee.replace(/[£,\s]/g, '')) || 0
   const byMonthly = known === 'monthly'
   const repaid = byMonthly ? p * m : t
   const result = useMemo(() => calculate(a, repaid, m, f), [a, repaid, m, f])

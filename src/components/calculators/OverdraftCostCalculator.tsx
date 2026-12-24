@@ -19,7 +19,7 @@ export default function OverdraftCostCalculator() {
   const [apr, setApr] = useState('39.9')
   const [days, setDays] = useState('30')
 
-  const a = parseFloat(amount.replace(/,/g,'')) || 0
+  const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(apr) || 0
   const d = parseInt(days) || 0
   const result = useMemo(() => calculate(a, r, d), [a, r, d])

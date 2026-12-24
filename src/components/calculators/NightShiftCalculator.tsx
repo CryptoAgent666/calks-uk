@@ -39,7 +39,7 @@ export default function NightShiftCalculator() {
   const [hours, setHours] = useState('8')
   const [premium, setPremium] = useState('25')
 
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const ch = parseFloat(contractHours) || DEFAULT_CONTRACT_HOURS // blank or 0 hours has no hourly rate
   const sh = parseInt(shifts) || 0
   const h = parseFloat(hours) || 0

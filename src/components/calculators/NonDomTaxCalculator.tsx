@@ -86,8 +86,8 @@ export default function NonDomTaxCalculator() {
   const [years, setYears] = useState('2')
   const [foreignType, setForeignType] = useState<ForeignType>('other')
 
-  const uk = parseFloat(ukIncome.replace(/,/g,'')) || 0
-  const fi = parseFloat(foreignIncome.replace(/,/g,'')) || 0
+  const uk = parseFloat(ukIncome.replace(/[£,\s]/g, '')) || 0
+  const fi = parseFloat(foreignIncome.replace(/[£,\s]/g, '')) || 0
   const y = parseInt(years) || 1
   const result = useMemo(() => calculate(uk, fi, y, foreignType), [uk, fi, y, foreignType])
 

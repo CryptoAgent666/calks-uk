@@ -37,7 +37,7 @@ export default function EmployerNIRiseCalculator() {
   const [canClaim, setCanClaim] = useState(true)
 
   const e = parseInt(employees) || 0
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(e, s, canClaim), [e, s, canClaim])
 
   return (

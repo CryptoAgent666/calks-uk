@@ -85,10 +85,10 @@ export default function ContractorDayRateCalculator() {
   const [levy, setLevy] = useState(true)
   const [costs, setCosts] = useState('0')
 
-  const t = parseFloat(target.replace(/,/g, '')) || 0
+  const t = parseFloat(target.replace(/[£,\s]/g, '')) || 0
   const d = parseInt(days) || 220
   const mg = Math.max(0, parseFloat(margin) || 0)
-  const bc = Math.max(0, parseFloat(costs.replace(/,/g, '')) || 0)
+  const bc = Math.max(0, parseFloat(costs.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(t, d, ir35, mg, levy, bc), [t, d, ir35, mg, levy, bc])
 
   return (

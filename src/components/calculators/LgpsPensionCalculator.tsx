@@ -67,7 +67,7 @@ export default function LgpsPensionCalculator() {
   const [toGo, setToGo] = useState('25')
   const [fiftyFifty, setFiftyFifty] = useState(false)
 
-  const s = parseFloat(salary.replace(/,/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const ys = parseFloat(years) || 0
   const yr = parseFloat(toGo) || 0
   const result = useMemo(() => calculate(s, ys, yr, fiftyFifty), [s, ys, yr, fiftyFifty])

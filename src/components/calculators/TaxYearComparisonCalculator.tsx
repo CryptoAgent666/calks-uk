@@ -146,8 +146,8 @@ export default function TaxYearComparisonCalculator() {
   const [region, setRegion] = useState<Region>('ruk')
   const [plan, setPlan] = useState('none')
 
-  const salary = parseFloat(income.replace(/,/g, '')) || 0
-  const divs = parseFloat(dividends.replace(/,/g, '')) || 0
+  const salary = parseFloat(income.replace(/[£,\s]/g, '')) || 0
+  const divs = parseFloat(dividends.replace(/[£,\s]/g, '')) || 0
 
   const result = useMemo(() => {
     if (salary <= 0 && divs <= 0) return null

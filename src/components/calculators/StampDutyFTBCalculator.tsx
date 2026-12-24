@@ -30,7 +30,7 @@ const wholePounds = (amount: number) => Math.floor(amount + 1e-6)
 
 function calculate(price: number, nonResident: boolean) {
   const ftbEligible = price <= 500_000
-  const surcharge = nonResident ? price * NON_RESIDENT_SURCHARGE : 0
+  const surcharge = nonResident && price >= 40_000 ? price * NON_RESIDENT_SURCHARGE : 0 // £40,000 floor: FA 2003 Sch 9A para 2(3)
   const ftbTax = wholePounds((ftbEligible ? calcBands(price, FTB_BANDS) : calcBands(price, STANDARD_BANDS)) + surcharge)
   const standardTax = wholePounds(calcBands(price, STANDARD_BANDS) + surcharge)
   const saving = standardTax - ftbTax
@@ -43,9 +43,9 @@ function calculate(price: number, nonResident: boolean) {
 }
 
 export default function StampDutyFTBCalculator() {
-  const [price, setPrice] = useState('')
+  const [price, setPrice] = useState('425,000')
   const [nonResident, setNonResident] = useState(false)
-  const val = Math.max(0, parseFloat(price.replace(/,/g, '')) || 0)
+  const val = Math.max(0, parseFloat(price.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(val, nonResident), [val, nonResident])
 
   return (
@@ -94,7 +94,7 @@ export default function StampDutyFTBCalculator() {
             )}
           </div>
 
-          {nonResident && (
+          {result.surcharge > 0 && (
             <p className="text-sm text-muted-foreground">Both figures include the non-resident surcharge of {formatCurrency(result.surcharge)} (2% of {formatCurrency(val)}).</p>
           )}
 
@@ -103,6 +103,7 @@ export default function StampDutyFTBCalculator() {
             <p>0% on the first £300,000</p>
             <p>5% on £300,001 to £500,000</p>
             <p>Properties over £500,000 pay standard rates.</p>
+            <p>England and Northern Ireland only. A £300,000 first home costs £4,000 of LBTT in Scotland and £4,500 of LTT in Wales: use the <a href="/calculator/lbtt-ltt-calculator/" className="text-primary underline">LBTT and LTT calculator</a>.</p>
             <p>Non-UK residents pay an extra 2% on the whole price on top of these rates, repayable if you spend 183 days in the UK in a continuous 365-day period within the year either side of completion (claim within 2 years). SDLT is rounded down to the whole pound.</p>
           </div>
         </div>

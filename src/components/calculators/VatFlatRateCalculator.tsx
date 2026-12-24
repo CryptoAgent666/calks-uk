@@ -53,8 +53,8 @@ export default function VatFlatRateCalculator() {
   const [limitedCost, setLimitedCost] = useState(false)
   const [firstYear, setFirstYear] = useState(false)
 
-  const t = parseFloat(turnover.replace(/,/g, '')) || 0
-  const iv = Math.max(0, parseFloat(inputVat.replace(/,/g, '')) || 0)
+  const t = parseFloat(turnover.replace(/[£,\s]/g, '')) || 0
+  const iv = Math.max(0, parseFloat(inputVat.replace(/[£,\s]/g, '')) || 0)
   const sectorRate = FLAT_RATES[sector] || 12
   const result = useMemo(() => calculate(t, sectorRate, limitedCost, firstYear, iv), [t, sectorRate, limitedCost, firstYear, iv])
   const saves = result.vatSaving > 0

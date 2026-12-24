@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 
 export default function MarginCalculator() {
-  const [cost, setCost] = useState('')
-  const [revenue, setRevenue] = useState('')
-  const [markupCost, setMarkupCost] = useState('')
-  const [markupPct, setMarkupPct] = useState('')
+  const [cost, setCost] = useState('27')
+  const [revenue, setRevenue] = useState('45')
+  const [markupCost, setMarkupCost] = useState('30')
+  const [markupPct, setMarkupPct] = useState('50')
 
   const c = parseFloat(cost) || 0
   const r = parseFloat(revenue) || 0

@@ -5,23 +5,24 @@ type VatMode = 'add' | 'remove'
 type VatRate = 20 | 5 | 0
 
 export default function VatCalculator() {
-  const [amount, setAmount] = useState('')
+  const [amount, setAmount] = useState('500')
   const [mode, setMode] = useState<VatMode>('add')
   const [rate, setRate] = useState<VatRate>(20)
 
-  const value = parseFloat(amount.replace(/,/g, '')) || 0
+  const value = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
 
   const result = useMemo(() => {
     const vatRate = rate / 100
     switch (mode) {
       case 'add': {
-        const vat = value * vatRate
+        const vat = Math.round(value * vatRate * 100) / 100
         return { net: value, vat, gross: value + vat }
       }
       case 'remove': {
         // Also called reverse VAT: take the VAT back out of a VAT-inclusive price
-        const net = value / (1 + vatRate)
-        const vat = value - net
+        // Round the VAT to the penny first, so net + VAT always equals the gross
+        const vat = Math.round((value - value / (1 + vatRate)) * 100) / 100
+        const net = value - vat
         return { net, vat, gross: value }
       }
       default:

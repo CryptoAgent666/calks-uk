@@ -16,7 +16,7 @@ export const BUDGET_2026_DATE = 'Wednesday 28 October 2026'
 export const BUDGET_2026_DATE_SHORT = '28 October 2026'
 export const BUDGET_2026_DATE_ISO = '2026-10-28'
 /** Date shown in the component status line; bump on every revision of this page. */
-export const PAGE_UPDATED = '24 December 2026'
+export const PAGE_UPDATED = '25 December 2026'
 
 /** HM Treasury: Budget 2026 document. */
 export const BUDGET_2026_SOURCE_URL =
@@ -238,9 +238,9 @@ export const APRIL_2027_SCHEDULE: ScheduleItem[] = [
     id: 'electricity-vat',
     label: 'VAT on domestic electricity (Great Britain)',
     status: 'announced',
-    effective: 'Extended to 1 July 2027',
+    effective: 'Extended to 30 June 2027',
     from: '0% to 31 March 2027',
-    to: '0% to 1 July 2027',
+    to: '0% to 30 June 2027',
     detail:
       'The 0% rate that began on 1 October 2026 runs for three more months and is expected to take around £50 off the annual Ofgem price cap in April 2027; gas stays at 5%, and the Northern Ireland Executive gets funding for comparable support.',
     ...BUDGET_DOC,

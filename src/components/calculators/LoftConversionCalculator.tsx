@@ -33,7 +33,7 @@ export default function LoftConversionCalculator() {
   const [value, setValue] = useState('350000')
   const [uplift, setUplift] = useState(DEFAULT_UPLIFT)
 
-  const v = parseFloat(value.replace(/,/g,'')) || 0
+  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const u = Math.max(0, parseFloat(uplift) || 0)
   const result = useMemo(() => calculate(type, v, u), [type, v, u])
 

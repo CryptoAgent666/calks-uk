@@ -93,8 +93,8 @@ export default function PensionTaxReliefCalculator() {
   const [salary, setSalary] = useState('60000')
   const [scotland, setScotland] = useState(false)
 
-  const c = parseFloat(contribution.replace(/,/g, '')) || 0
-  const s = parseFloat(salary.replace(/,/g, '')) || 0
+  const c = parseFloat(contribution.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(c, s, scotland), [c, s, scotland])
 
   return (

@@ -83,10 +83,10 @@ export default function OffsetMortgageCalculator() {
   const [term, setTerm] = useState('25')
   const [taxBand, setTaxBand] = useState('higher')
 
-  const m = parseFloat(mortgage.replace(/,/g,'')) || 0
-  const s = parseFloat(savings.replace(/,/g,'')) || 0
-  const r = parseFloat(rate) || 0
-  const t = parseInt(term) || 25
+  const m = parseFloat(mortgage.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(savings.replace(/[£,\s]/g, '')) || 0
+  const r = Math.min(100, parseFloat(rate) || 0)
+  const t = Math.min(60, parseInt(term) || 25)
   const result = useMemo(() => calculate(m, s, r, t, taxBand), [m, s, r, t, taxBand])
   const band = TAX_BANDS[taxBand]
 

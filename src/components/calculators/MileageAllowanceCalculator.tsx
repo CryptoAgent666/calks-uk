@@ -52,13 +52,13 @@ function calculate(miles: number, vehicle: Vehicle, passengerMiles: number) {
 }
 
 export default function MileageAllowanceCalculator() {
-  const [miles, setMiles] = useState('')
+  const [miles, setMiles] = useState('8,500')
   const [vehicle, setVehicle] = useState<Vehicle>('car')
   const [passengerMiles, setPassengerMiles] = useState('')
   const [employerPence, setEmployerPence] = useState('')
 
-  const m = Math.max(0, parseFloat(miles.replace(/,/g, '')) || 0)
-  const pm = Math.max(0, parseFloat(passengerMiles.replace(/,/g, '')) || 0)
+  const m = Math.max(0, parseFloat(miles.replace(/[£,\s]/g, '')) || 0)
+  const pm = Math.max(0, parseFloat(passengerMiles.replace(/[£,\s]/g, '')) || 0)
   // Blank means "not entered": no comparison is shown. 0 means the employer pays nothing.
   const ep = employerPence.trim() === '' ? null : Math.max(0, parseFloat(employerPence.replace(/[,p\s]/g, '')) || 0)
   const result = useMemo(() => calculate(m, vehicle, pm), [m, vehicle, pm])

@@ -81,7 +81,7 @@ export default function StampDutyCalculator() {
     if (params.get('nonres') === '1') setNonResident(true)
   }, [])
 
-  const value = parseFloat(price.replace(/,/g, '')) || 0
+  const value = parseFloat(price.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculateSdlt(value, buyerType, nonResident), [value, buyerType, nonResident])
 
   return (

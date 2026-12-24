@@ -63,14 +63,14 @@ export default function PensionPotCalculator() {
   const [monthly, setMonthly] = useState('200')
   const [growthBefore, setGrowthBefore] = useState('4.5')
 
-  const t = parseFloat(target.replace(/,/g,'')) || 0
+  const t = parseFloat(target.replace(/[£,\s]/g, '')) || 0
   const y = parseInt(years) || 25
   const s = parseFloat(sp) || 0
   const g = parseFloat(growth) || 0
   const r = parseFloat(rise) || 0
-  const cp = parseFloat(pot.replace(/,/g,'')) || 0
+  const cp = parseFloat(pot.replace(/[£,\s]/g, '')) || 0
   const ytg = parseFloat(yearsToGo) || 0
-  const m = parseFloat(monthly.replace(/,/g,'')) || 0
+  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const gb = parseFloat(growthBefore) || 0
   const result = useMemo(() => calculate(t, y, s, g, r), [t, y, s, g, r])
   const saving = useMemo(() => (result.annualShortfall > 0 && result.potFor4pct ? accumulate(cp, ytg, m, gb, result.potFor4pct) : null), [cp, ytg, m, gb, result])

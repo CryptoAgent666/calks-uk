@@ -123,9 +123,9 @@ export default function CareCostCalculator() {
   const [pensionAge, setPensionAge] = useState(true)
   const [fncHigher, setFncHigher] = useState(false)
 
-  const s = parseFloat(savings.replace(/,/g,'')) || 0
+  const s = parseFloat(savings.replace(/[£,\s]/g, '')) || 0
   const i = parseFloat(income) || 0
-  const p = parseFloat(property.replace(/,/g,'')) || 0
+  const p = parseFloat(property.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(type, s, i, p, ownsHome, someoneInHome, pensionAge, nation, fncHigher), [type, s, i, p, ownsHome, someoneInHome, pensionAge, nation, fncHigher])
 
   const nations: { key: Nation; label: string }[] = [

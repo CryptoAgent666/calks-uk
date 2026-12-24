@@ -49,9 +49,9 @@ export default function FarmTenancyCalculator() {
   const [price, setPrice] = useState('210')
 
   const h = Math.max(0, parseFloat(ha) || 0)
-  const r = Math.max(0, parseFloat(rent.replace(/,/g, '')) || 0)
+  const r = Math.max(0, parseFloat(rent.replace(/[£,\s]/g, '')) || 0)
   const y = Math.max(0, parseFloat(yld) || 0)
-  const p = Math.max(0, parseFloat(price.replace(/,/g, '')) || 0)
+  const p = Math.max(0, parseFloat(price.replace(/[£,\s]/g, '')) || 0)
   const benchmark = BENCHMARKS.find((b) => b.id === benchmarkId) ?? BENCHMARKS[0]
   const showRevenue = LAND_TYPES[type].cropRevenue
   const result = useMemo(() => calculate(h, benchmark.perHa, r, y, p), [h, benchmark.perHa, r, y, p])

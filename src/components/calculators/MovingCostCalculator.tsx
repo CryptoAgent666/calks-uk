@@ -90,7 +90,7 @@ function calculate(propertyPrice: number, buyer: BuyerOptions, costs: Record<Cos
   return { stampDuty: stampDutyTax, landRegistry, estateAgent, itemsTotal, total }
 }
 
-const num = (v: string) => parseFloat(v.replace(/,/g, '')) || 0
+const num = (v: string) => parseFloat(v.replace(/[£,\s]/g, '')) || 0
 
 export default function MovingCostCalculator() {
   const [price, setPrice] = useState('300000')

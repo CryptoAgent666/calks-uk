@@ -48,8 +48,10 @@ function personalAllowance(adjustedNetIncome: number) {
 // taxable income (FA 2004 s.227(4)). Relief-at-source contributions extend every band limit
 // above the lowest one (ITA 2007 s.192; in Scotland the starter band stays put).
 function chargeOnExcess(taxable: number, excess: number, scotland: boolean, rasGross: number) {
-  const bands = scotland ? SCOT_BANDS : RUK_BANDS
-  const uppers = bands.map((b, i) => (i === 0 && scotland ? b.upTo : b.upTo + rasGross))
+  // The Scottish starter rate never applies to this charge: the lowest rate is the
+  // Scottish basic rate (FA 2004 s.227(4AA)(b)(i); HMRC PTM056110).
+  const bands = scotland ? SCOT_BANDS.slice(1) : RUK_BANDS
+  const uppers = bands.map((b) => b.upTo + rasGross)
   const top = taxable + excess
   const parts: { rate: number; amount: number }[] = []
   let charge = 0
@@ -74,7 +76,9 @@ function calculate(inp: Inputs) {
   // Net pay contributions come off pay before tax, so they reduce net income.
   // Relief-at-source contributions do not; they are deducted for threshold income instead.
   const netPay = inp.method === 'net' ? Math.min(own, pay) : 0
-  const rasGross = inp.method === 'ras' ? own : 0
+  // Only contributions that get relief (100% of earnings, or £3,600) come off threshold income
+  // and extend the bands (FA 2004 ss.190, 192 and 228ZA(5)(c)).
+  const rasGross = inp.method === 'ras' ? Math.min(own, Math.max(pay, 3_600)) : 0
   const netIncome = Math.max(0, pay - netPay)
 
   // gov.uk "work out your tapered annual allowance":
@@ -101,16 +105,30 @@ function calculate(inp: Inputs) {
   const taxable = Math.max(0, netIncome - pa)
   const { charge, parts } = chargeOnExcess(taxable, excess, inp.scotland, rasGross)
 
+  // Mandatory Scheme Pays (FA 2004 s.237B): only savings over £60,000 in the scheme count, at the
+  // top rates of the charge first. The taper and the MPAA are ignored in that test, and with the
+  // MPAA the £2,000 test uses the charge there would be without it (s.237B(2A)).
+  const standardExcess = inp.mpaa ? Math.max(0, used - taperedAA - Math.max(0, inp.carryForward)) : excess
+  const standard = chargeOnExcess(taxable, standardExcess, inp.scotland, rasGross)
+  let left = Math.min(standardExcess, Math.max(0, used - ANNUAL_ALLOWANCE))
+  let schemeMax = 0
+  for (const p of [...standard.parts].reverse()) {
+    const part = Math.min(left, p.amount)
+    schemeMax += part * p.rate
+    left -= part
+  }
+
   return {
     netIncome, thresholdIncome, adjustedIncome, tapered, taperedAA, aa, carryForward, available,
     used, excess, remaining, taxable, charge, parts,
-    schemePays: charge > 2_000 && used > ANNUAL_ALLOWANCE,
+    schemePays: standard.charge > 2_000 && used > ANNUAL_ALLOWANCE,
+    schemeMax,
     overEarnings: own > Math.max(pay, 3_600),
   }
 }
 
 function parse(v: string) {
-  return Math.max(0, parseFloat(v.replace(/,/g, '')) || 0)
+  return Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')) || 0)
 }
 
 const inputClass = 'w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
@@ -156,7 +174,7 @@ export default function PensionAnnualAllowanceCalculator() {
             <option value="net">Net pay (taken from pay before tax)</option>
           </select>
         </div>
-        <MoneyField id="aa-employer" label="Employer contributions (incl. salary sacrifice)" value={employer} onChange={setEmployer} />
+        <MoneyField id="aa-employer" label="Employer contributions (incl. salary sacrifice)" hint="Defined benefit scheme (NHS, teachers, civil service, council)? Choose net pay and enter the scheme's pension input amount minus your own contributions, not what your employer paid" value={employer} onChange={setEmployer} />
         <MoneyField id="aa-sacrifice" label="Of which salary sacrifice" hint="Pay given up for pension under arrangements made on or after 9 July 2015" value={sacrifice} onChange={setSacrifice} />
         <MoneyField id="aa-cf" label="Unused allowance carried forward (previous 3 years)" hint="Only years you were in a registered scheme. Not usable against the MPAA" value={carryForward} onChange={setCarryForward} />
       </div>
@@ -194,14 +212,14 @@ export default function PensionAnnualAllowanceCalculator() {
           </tbody>
         </table>
         {result.schemePays && (
-          <p className="rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">The charge is over £2,000, so if this scheme&apos;s pension savings for the year are over £60,000 you can make it pay the charge from your pension (mandatory Scheme Pays). Otherwise you pay it through Self Assessment.</p>
+          <p className="rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">If all of this year&apos;s savings went into one scheme, you can make that scheme pay up to {formatCurrency(result.schemeMax)} of the charge from your pension (mandatory Scheme Pays). The limit covers only the savings over £60,000 in that scheme, whatever your own allowance is. For 2026/27 tell the scheme by 31 July 2028, or before you take all your benefits from it if that is sooner. You pay the rest through Self Assessment by 31 January 2028, unless the scheme agrees to pay it voluntarily.</p>
         )}
         {result.overEarnings && (
           <p className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">Tax relief on your own contributions is limited to 100% of your relevant UK earnings (or £3,600 gross with no earnings). Contributions above that get no relief, and carry forward does not change the limit.</p>
         )}
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
           <p>Standard allowance £{ANNUAL_ALLOWANCE.toLocaleString()}. It tapers by £1 for every £2 of adjusted income over £{TAPER_START.toLocaleString()}, to a minimum of £{MIN_ALLOWANCE.toLocaleString()} at £{TAPER_END.toLocaleString()}, but only when threshold income is also over £{THRESHOLD_INCOME_LIMIT.toLocaleString()}. Threshold income adds back salary sacrificed since 9 July 2015.</p>
-          <p>The charge taxes the excess as the top slice of your income at your own rates. MPAA £{MONEY_PURCHASE_AA.toLocaleString()} applies once you have flexibly accessed a defined contribution pension; this tool treats all savings as money purchase and all income as non-savings income.</p>
+          <p>The charge taxes the excess as the top slice of your income at your own rates. MPAA £{MONEY_PURCHASE_AA.toLocaleString()} applies once you have flexibly accessed a defined contribution pension; if you have defined benefit savings as well, this tool cannot work out an MPAA charge. It treats all income as non-savings income.</p>
         </div>
       </div>
     </div>

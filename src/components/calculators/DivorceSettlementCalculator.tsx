@@ -36,7 +36,7 @@ export default function DivorceSettlementCalculator() {
   const [years, setYears] = useState('12')
   const [children, setChildren] = useState(true)
 
-  const result = useMemo(() => calculate(parseFloat(property.replace(/,/g,''))||0, parseFloat(mortgage.replace(/,/g,''))||0, parseFloat(pensions1.replace(/,/g,''))||0, parseFloat(pensions2.replace(/,/g,''))||0, parseFloat(savings.replace(/,/g,''))||0, parseFloat(debts.replace(/,/g,''))||0, children), [property,mortgage,pensions1,pensions2,savings,debts,children])
+  const result = useMemo(() => calculate(parseFloat(property.replace(/[£,\s]/g, ''))||0, parseFloat(mortgage.replace(/[£,\s]/g, ''))||0, parseFloat(pensions1.replace(/[£,\s]/g, ''))||0, parseFloat(pensions2.replace(/[£,\s]/g, ''))||0, parseFloat(savings.replace(/[£,\s]/g, ''))||0, parseFloat(debts.replace(/[£,\s]/g, ''))||0, children), [property,mortgage,pensions1,pensions2,savings,debts,children])
   // Years married drives the note below only; the illustrative split does not change with it
   const yearsNum = parseInt(years) || 0
 
@@ -72,9 +72,9 @@ export default function DivorceSettlementCalculator() {
         <table className="w-full text-sm">
           <tbody>
             <tr className="border-b border-border/50"><td className="py-2">Property Equity</td><td className="text-right tabular-nums">{formatCurrency(result.equity)}</td></tr>
-            <tr className="border-b border-border/50"><td className="py-2">Pensions (combined)</td><td className="text-right tabular-nums">{formatCurrency((parseFloat(pensions1.replace(/,/g,''))||0) + (parseFloat(pensions2.replace(/,/g,''))||0))}</td></tr>
-            <tr className="border-b border-border/50"><td className="py-2">Savings</td><td className="text-right tabular-nums">{formatCurrency(parseFloat(savings.replace(/,/g,''))||0)}</td></tr>
-            <tr className="border-b border-border/50"><td className="py-2 text-destructive">Debts</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(parseFloat(debts.replace(/,/g,''))||0)}</td></tr>
+            <tr className="border-b border-border/50"><td className="py-2">Pensions (combined)</td><td className="text-right tabular-nums">{formatCurrency((parseFloat(pensions1.replace(/[£,\s]/g, ''))||0) + (parseFloat(pensions2.replace(/[£,\s]/g, ''))||0))}</td></tr>
+            <tr className="border-b border-border/50"><td className="py-2">Savings</td><td className="text-right tabular-nums">{formatCurrency(parseFloat(savings.replace(/[£,\s]/g, ''))||0)}</td></tr>
+            <tr className="border-b border-border/50"><td className="py-2 text-destructive">Debts</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(parseFloat(debts.replace(/[£,\s]/g, ''))||0)}</td></tr>
           </tbody>
         </table>
         <div className="rounded-xl bg-muted/30 p-4 text-sm text-muted-foreground space-y-1">

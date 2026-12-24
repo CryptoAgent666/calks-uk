@@ -22,7 +22,7 @@ export default function EmployersLiabilityCalculator() {
   const [type, setType] = useState<BusinessType>('office')
 
   const e = parseInt(employees) || 0
-  const w = parseFloat(wages.replace(/,/g,'')) || 0
+  const w = parseFloat(wages.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(e, w, type), [e, w, type])
 
   return (

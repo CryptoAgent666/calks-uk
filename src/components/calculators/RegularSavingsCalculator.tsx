@@ -30,7 +30,7 @@ export default function RegularSavingsCalculator() {
   const [rate, setRate] = useState('5')
   const [term, setTerm] = useState('12')
 
-  const m = parseFloat(monthly.replace(/,/g,'')) || 0
+  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(rate) || 0
   const t = parseInt(term) || 12
   const result = useMemo(() => calculate(m, r, t), [m, r, t])

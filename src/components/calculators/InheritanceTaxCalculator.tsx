@@ -57,9 +57,9 @@ export default function InheritanceTaxCalculator() {
   const [nrbTransfer, setNrbTransfer] = useState('0')
   const [rnrbTransfer, setRnrbTransfer] = useState('0')
 
-  const e = parseFloat(estate.replace(/,/g, '')) || 0
-  const s = parseFloat(spouseExempt.replace(/,/g, '')) || 0
-  const h = parseFloat(homeValue.replace(/,/g, '')) || 0
+  const e = parseFloat(estate.replace(/[£,\s]/g, '')) || 0
+  const s = parseFloat(spouseExempt.replace(/[£,\s]/g, '')) || 0
+  const h = parseFloat(homeValue.replace(/[£,\s]/g, '')) || 0
   const tn = parseFloat(nrbTransfer) || 0
   const tr = parseFloat(rnrbTransfer) || 0
   const result = useMemo(() => calculate(e, hasProperty, descendant, s, h, tn, tr), [e, hasProperty, descendant, s, h, tn, tr])

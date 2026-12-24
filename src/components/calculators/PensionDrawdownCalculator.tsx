@@ -49,8 +49,8 @@ export default function PensionDrawdownCalculator() {
   const [growth, setGrowth] = useState('4.5')
   const [lump, setLump] = useState(true)
 
-  const p = parseFloat(pot.replace(/,/g,'')) || 0
-  const w = parseFloat(withdrawal.replace(/,/g,'')) || 0
+  const p = parseFloat(pot.replace(/[£,\s]/g, '')) || 0
+  const w = parseFloat(withdrawal.replace(/[£,\s]/g, '')) || 0
   const g = parseFloat(growth) || 0
   const result = useMemo(() => calculate(p, w, g, lump), [p, w, g, lump])
 

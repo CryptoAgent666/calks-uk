@@ -49,7 +49,7 @@ export default function StudentAllowanceCalculator() {
   const [careLeaver, setCareLeaver] = useState(false)
   const [selected, setSelected] = useState<string[]>([])
 
-  const i = parseFloat(income.replace(/,/g,'')) || 0
+  const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
 
   const toggle = (id: string) => setSelected(prev => prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id])
 

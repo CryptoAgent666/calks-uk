@@ -45,9 +45,9 @@ export default function MortgageRepaymentCalculator() {
     if (new URLSearchParams(window.location.search).get('type') === 'interest-only') setType('interest-only')
   }, [])
 
-  const principal = parseFloat(amount.replace(/,/g, '')) || 0
-  const annualRate = parseFloat(rate) || 0
-  const termYears = parseInt(term) || 0
+  const principal = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
+  const annualRate = Math.min(100, parseFloat(rate) || 0)
+  const termYears = Math.min(60, parseInt(term) || 0)
 
   const result = useMemo(() => calculateMortgage(principal, annualRate, termYears, type), [principal, annualRate, termYears, type])
 

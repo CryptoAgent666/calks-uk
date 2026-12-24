@@ -62,10 +62,10 @@ function parse(s: string) {
 const inBrackets = (n: number) => (n < 0 ? `(${n})` : `${n}`)
 
 export default function SqrtCalculator() {
-  const [number, setNumber] = useState('')
-  const [degree, setDegree] = useState('')
-  const [customPower, setPower] = useState('')
-  const [log, setLog] = useState('')
+  const [number, setNumber] = useState('144')
+  const [degree, setDegree] = useState('4')
+  const [customPower, setPower] = useState('0.5')
+  const [log, setLog] = useState('100')
 
   // An empty box is null, so a typed 0 still gets its answer
   const n = parse(number)

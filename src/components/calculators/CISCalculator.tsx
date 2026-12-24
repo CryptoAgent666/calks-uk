@@ -25,8 +25,8 @@ export default function CISCalculator() {
   const [materials, setMaterials] = useState('1200')
   const [status, setStatus] = useState<CISStatus>('registered')
 
-  const i = parseFloat(invoice.replace(/,/g, '')) || 0
-  const m = parseFloat(materials.replace(/,/g, '')) || 0
+  const i = parseFloat(invoice.replace(/[£,\s]/g, '')) || 0
+  const m = parseFloat(materials.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(i, m, status), [i, m, status])
 
   return (

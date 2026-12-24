@@ -78,7 +78,7 @@ function calculateIncomeTax(gross: number) {
 export default function IncomeTaxCalculator() {
   const [income, setIncome] = useUrlParam('salary', '45000')
 
-  const gross = parseFloat(income.replace(/,/g, '')) || 0
+  const gross = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculateIncomeTax(gross), [gross])
 
   return (

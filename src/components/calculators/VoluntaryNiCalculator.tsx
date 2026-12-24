@@ -25,7 +25,7 @@ const selectCls = 'w-full rounded-xl border border-input bg-background px-4 py-3
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(Math.max(n, lo), hi)
 const num = (s: string, fallback: number) => {
-  const n = parseFloat(String(s).replace(/,/g, ''))
+  const n = parseFloat(String(s).replace(/[£,\s]/g, ''))
   return Number.isFinite(n) ? n : fallback
 }
 const years = (n: number) => (Number.isFinite(n) ? `${n.toFixed(1)} years` : 'never')

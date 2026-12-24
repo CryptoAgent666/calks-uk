@@ -66,7 +66,7 @@ export default function SharedParentalPayCalculator() {
   const [matWeeks, setMatWeeks] = useState('2')
   const [due, setDue] = useState('')
 
-  const s = parseFloat(salary.replace(/,/g,'')) || 0
+  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const w = parseInt(weeks) || 0
   const m = parseInt(matWeeks) || 2
   const result = useMemo(() => calculate(s, w, m, due), [s, w, m, due])

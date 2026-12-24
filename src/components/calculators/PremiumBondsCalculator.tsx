@@ -36,7 +36,7 @@ function calculate(holding: number) {
 export default function PremiumBondsCalculator() {
   const [holding, setHolding] = useState('10000')
 
-  const h = parseFloat(holding.replace(/,/g,'')) || 0
+  const h = parseFloat(holding.replace(/[£,\s]/g, '')) || 0
   const clamped = Math.min(Math.max(h, 0), MAX_HOLDING)
   const belowMin = clamped > 0 && clamped < MIN_HOLDING
   const result = useMemo(() => calculate(clamped), [clamped])

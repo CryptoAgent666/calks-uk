@@ -35,10 +35,10 @@ export default function CryptoTaxCalculator() {
   const [bfLosses, setBfLosses] = useState('0')
   const [income, setIncome] = useState('35000')
 
-  const g = parseFloat(gains.replace(/,/g, '')) || 0
-  const l = parseFloat(losses.replace(/,/g, '')) || 0
-  const b = parseFloat(bfLosses.replace(/,/g, '')) || 0
-  const i = parseFloat(income.replace(/,/g, '')) || 0
+  const g = parseFloat(gains.replace(/[£,\s]/g, '')) || 0
+  const l = parseFloat(losses.replace(/[£,\s]/g, '')) || 0
+  const b = parseFloat(bfLosses.replace(/[£,\s]/g, '')) || 0
+  const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(g, l, i, b), [g, l, i, b])
 
   return (
