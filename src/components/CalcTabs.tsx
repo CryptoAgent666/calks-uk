@@ -22,11 +22,17 @@ export default function CalcTabs({ tabs, label }: { tabs: CalcTab[]; label: stri
   useEffect(() => {
     const fromHash = () => {
       const id = window.location.hash.slice(1)
-      if (tabs.some((t) => t.id === id)) setActive(id)
+      if (!tabs.some((t) => t.id === id)) return false
+      setActive(id)
+      return true
+    }
+    // A link in the page text can open a tab too, so bring the tabs into view.
+    const onHashChange = () => {
+      if (fromHash()) document.getElementById(`tab-${window.location.hash.slice(1)}`)?.scrollIntoView({ block: 'center' })
     }
     fromHash()
-    window.addEventListener('hashchange', fromHash)
-    return () => window.removeEventListener('hashchange', fromHash)
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

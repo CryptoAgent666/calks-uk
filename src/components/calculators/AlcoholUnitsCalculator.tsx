@@ -1,35 +1,29 @@
 import { useState, useMemo } from 'react'
+import { WEEKLY_LIMIT, calcUnits, fmtUnits } from '@/data/alcohol-units'
 
 const DRINKS = [
   { name: 'Pint of lager (4%)', ml: 568, abv: 4 },
   { name: 'Pint of strong lager (5.2%)', ml: 568, abv: 5.2 },
+  { name: 'Can of lager (440ml, 5%)', ml: 440, abv: 5 },
   { name: 'Small glass of wine (125ml, 12%)', ml: 125, abv: 12 },
   { name: 'Medium glass of wine (175ml, 12%)', ml: 175, abv: 12 },
   { name: 'Large glass of wine (250ml, 12%)', ml: 250, abv: 12 },
+  { name: 'Bottle of wine (750ml, 13.5%)', ml: 750, abv: 13.5 },
   { name: 'Single spirit (25ml, 40%)', ml: 25, abv: 40 },
+  { name: 'Large single spirit (35ml, 40%)', ml: 35, abv: 40 },
   { name: 'Double spirit (50ml, 40%)', ml: 50, abv: 40 },
+  { name: 'Bottle of spirits (70cl, 40%)', ml: 700, abv: 40 },
   { name: 'Bottle of beer (330ml, 5%)', ml: 330, abv: 5 },
   { name: 'Can of cider (440ml, 4.5%)', ml: 440, abv: 4.5 },
   { name: 'Alcopop (275ml, 4%)', ml: 275, abv: 4 },
 ]
 
-const WEEKLY_LIMIT = 14
 const MAX_ML = 5000
 
 type CustomDrink = { ml: string; abv: string; qty: number }
 
 function clamp(n: number, min: number, max: number) {
   return Math.min(max, Math.max(min, n))
-}
-
-// Units = ml x ABV% / 1,000. ml x ABV is rounded to whole hundredths first so that
-// binary floating point does not turn 1.65 into 1.6 (330 ml of 5% beer is 1.7 units).
-function calcUnits(ml: number, abv: number) {
-  return Math.round(ml * abv * 100) / 100000
-}
-
-function fmtUnits(units: number) {
-  return (Math.round(units * 10 + 1e-9) / 10).toFixed(1)
 }
 
 function customUnits(d: CustomDrink) {
@@ -146,6 +140,8 @@ export default function AlcoholUnitsCalculator() {
           <p className="font-medium text-foreground">More than 8 units in a single session for men, or more than 6 units for women, counts as binge drinking (NHS).</p>
         )}
         <p>No one can say how many units keep you under the drink-drive limit. If you are driving, do not drink.</p>
+        <p>If you are pregnant or trying to get pregnant, the safest approach is not to drink at all. The {WEEKLY_LIMIT} unit guideline is not for you.</p>
+        <p className="font-medium text-foreground">If you get anxious, shaky, sweaty or sick when you cut down, do not stop suddenly. Withdrawal can be very dangerous, so see a GP or alcohol service first. Call 999 for a seizure, confusion or hallucinations. Drinkline is free on 0300 123 1110, or 0800 7314 314 in Scotland.</p>
       </div>
     </div>
   )

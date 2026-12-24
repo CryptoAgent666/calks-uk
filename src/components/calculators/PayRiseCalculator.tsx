@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, formatPercent, ukIncomeTax } from '@/utils'
+import { formatCurrency, formatPercent } from '@/utils'
+import ScottishToggle from '@/components/ScottishToggle'
+import { incomeTaxFor, regionLabel, type TaxRegion } from '@/data/scottish-income-tax'
 import { INFLATION, LATEST_INDEX_MONTH } from '@/data/uk-inflation-index'
 
 // 2026/27 student loan thresholds (annual) and repayment rates.
@@ -19,28 +21,28 @@ function employeeNI(pay: number) {
   return (50_270 - 12_570) * 0.08 + (pay - 50_270) * 0.02
 }
 
-// Take-home for England, Wales and Northern Ireland. The pension is a % of
+// Take-home at English or Scottish rates. The pension is a % of
 // salary taken before tax: under a net pay arrangement it saves income tax
 // only; by salary sacrifice it also lowers the pay NI and student loan use.
-function takeHome(salary: number, pensionPct: number, sacrifice: boolean, loan: string) {
+function takeHome(salary: number, pensionPct: number, sacrifice: boolean, loan: string, region: TaxRegion) {
   const pension = salary * (pensionPct / 100)
   const taxable = salary - pension
   const niPay = sacrifice ? salary - pension : salary
   const sl = STUDENT_LOANS[loan] ?? STUDENT_LOANS.none
-  const tax = ukIncomeTax(taxable)
+  const tax = incomeTaxFor(region, taxable)
   const ni = employeeNI(niPay)
   const studentLoan = Math.max(0, niPay - sl.threshold) * sl.rate
   return { pension, tax, ni, studentLoan, net: salary - pension - tax - ni - studentLoan }
 }
 
-function calculate(currentSalary: number, newSalary: number, inflationRate: number, pensionPct = 0, sacrifice = false, loan = 'none') {
+function calculate(currentSalary: number, newSalary: number, inflationRate: number, pensionPct = 0, sacrifice = false, loan = 'none', region: TaxRegion = 'ruk') {
   const increase = newSalary - currentSalary
   const pctIncrease = currentSalary > 0 ? (increase / currentSalary) * 100 : 0
   // Real change is a ratio, not a subtraction: (1 + rise) / (1 + inflation) - 1.
   const realIncrease = ((1 + pctIncrease / 100) / (1 + inflationRate / 100) - 1) * 100
 
-  const before = takeHome(currentSalary, pensionPct, sacrifice, loan)
-  const after = takeHome(newSalary, pensionPct, sacrifice, loan)
+  const before = takeHome(currentSalary, pensionPct, sacrifice, loan, region)
+  const after = takeHome(newSalary, pensionPct, sacrifice, loan, region)
   const netIncrease = after.net - before.net
   const keptPct = increase !== 0 ? (netIncrease / increase) * 100 : 0
   const marginalRate = increase !== 0 ? 100 - keptPct : 0
@@ -63,12 +65,13 @@ export default function PayRiseCalculator() {
   const [pension, setPension] = useState('5')
   const [sacrifice, setSacrifice] = useState(false)
   const [loan, setLoan] = useState('none')
+  const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
   const n = parseFloat(newSal.replace(/[£,\s]/g, '')) || 0
   const i = parseFloat(inflation) || 0
   const p = parseFloat(pension) || 0
-  const result = useMemo(() => calculate(c, n, i, p, sacrifice, loan), [c, n, i, p, sacrifice, loan])
+  const result = useMemo(() => calculate(c, n, i, p, sacrifice, loan, region), [c, n, i, p, sacrifice, loan, region])
 
   return (
     <div className="space-y-6">
@@ -82,6 +85,7 @@ export default function PayRiseCalculator() {
         <div><label className="block text-sm font-medium mb-2">Student Loan</label><select value={loan} onChange={(e) => setLoan(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Student Loan">{Object.entries(STUDENT_LOANS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></div>
         <label className="flex items-center gap-3 cursor-pointer sm:pt-7"><input type="checkbox" checked={sacrifice} onChange={(e) => setSacrifice(e.target.checked)} className="h-5 w-5 rounded border-border" aria-label="Pension by salary sacrifice" /><span className="text-sm">Pension by salary sacrifice (also saves NI)</span></label>
       </div>
+      <ScottishToggle region={region} onChange={setRegion} />
 
       {c > 0 && n > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -117,7 +121,7 @@ export default function PayRiseCalculator() {
               <tr className="font-semibold"><td className="py-2 text-primary">Extra take-home</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.netIncrease)}</td></tr>
             </tbody>
           </table>
-          <p className="text-xs text-muted-foreground">2026/27 income tax and NI for England, Wales and Northern Ireland, including the Personal Allowance taper above £100,000. The High Income Child Benefit Charge is not included.</p>
+          <p className="text-xs text-muted-foreground">2026/27 income tax and NI for {regionLabel(region)}, including the Personal Allowance taper above £100,000. The High Income Child Benefit Charge is not included.</p>
         </div>
       )}
     </div>

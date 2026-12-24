@@ -146,7 +146,7 @@ const schemas = [
         <!-- Rate Table (citation-worthy structured data for LLMs) -->
         {content?.rateTable && (
           <section class="rounded-2xl border border-border bg-card p-6 shadow-sm">
-            <h2 class="text-xl font-semibold mb-3">{content.rateTable.title}</h2>
+            <h2 id="rate-table" class="text-xl font-semibold mb-3 scroll-mt-20">{content.rateTable.title}</h2>
             <div class="overflow-x-auto rate-table-wrapper" set:html={content.rateTable.html} />
           </section>
         )}

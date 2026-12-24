@@ -10,6 +10,8 @@
  * and the "proposed" wording on the Scottish income tax, landlord tax and Budget 2026 pages.
  */
 
+import { ukIncomeTax, ukPersonalAllowance } from '../utils'
+
 export const SCOTTISH_BUDGET_2027_28_URL =
   'https://www.gov.scot/publications/scottish-income-tax-2027-to-2028-technical-factsheet/'
 export const SCOTTISH_2027_28_STATUS = 'proposed in the Scottish Budget of 3 December 2026, not yet passed by the Scottish Parliament'
@@ -57,6 +59,15 @@ export function scottishSliceTax(from: number, to: number, year: ScottishYear, k
   }
   return tax
 }
+
+export type TaxRegion = 'ruk' | 'scotland'
+
+/** 2026/27 Income Tax on pay or profits where the reader lives. Dividends and savings are taxed at UK rates everywhere. */
+export function incomeTaxFor(region: TaxRegion, gross: number, pa: number = ukPersonalAllowance(gross)): number {
+  return region === 'scotland' ? scottishSliceTax(0, Math.max(0, gross - pa), '2026/27') : ukIncomeTax(gross, pa)
+}
+
+export const regionLabel = (region: TaxRegion) => (region === 'scotland' ? 'Scotland' : 'England, Wales and Northern Ireland')
 
 /** Static table for the page: gross bands with the full £12,570 allowance, and both sets of 2027/28 rates. */
 export function scottishBandsTableHtml(): string {

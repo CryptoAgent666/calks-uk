@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, ukIncomeTax } from '@/utils'
+import { formatCurrency } from '@/utils'
+import ScottishToggle from '@/components/ScottishToggle'
+import { incomeTaxFor, regionLabel, type TaxRegion } from '@/data/scottish-income-tax'
 
 type HolidayMode = 'rolled' | 'leave'
 
@@ -19,7 +21,7 @@ function weeklyNi(pay: number) {
   return (Math.min(pay, NI_UEL_WEEK) - NI_PT_WEEK) * 0.08 + Math.max(0, pay - NI_UEL_WEEK) * 0.02
 }
 
-function calculate(hourlyRate: number, avgHoursWeek: number, weeksPerYear: number, mode: HolidayMode, pensionOn: boolean) {
+function calculate(hourlyRate: number, avgHoursWeek: number, weeksPerYear: number, mode: HolidayMode, pensionOn: boolean, region: TaxRegion) {
   const weeklyPay = hourlyRate * avgHoursWeek
   const workPay = weeklyPay * weeksPerYear
   // 12.07% of what is worked, up to the 5.6 weeks a year the leave is capped at
@@ -32,7 +34,7 @@ function calculate(hourlyRate: number, avgHoursWeek: number, weeksPerYear: numbe
   const nmw = 12.71
   const meetsNMW = hourlyRate >= nmw
 
-  const tax = ukIncomeTax(annualPay)
+  const tax = incomeTaxFor(region, annualPay)
 
   // NI is charged pay period by pay period, here on a typical week: rolled-up holiday
   // lifts each working week's pay, while leave taken adds further weeks at normal pay
@@ -57,11 +59,12 @@ export default function ZeroHoursCalculator() {
   const [weeks, setWeeks] = useState('46')
   const [mode, setMode] = useState<HolidayMode>('rolled')
   const [pensionOn, setPensionOn] = useState(true)
+  const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const r = parseFloat(rate) || 0
   const h = parseFloat(hours) || 0
   const w = parseInt(weeks) || 46
-  const result = useMemo(() => calculate(r, h, w, mode, pensionOn), [r, h, w, mode, pensionOn])
+  const result = useMemo(() => calculate(r, h, w, mode, pensionOn, region), [r, h, w, mode, pensionOn, region])
 
   return (
     <div className="space-y-6">
@@ -74,6 +77,7 @@ export default function ZeroHoursCalculator() {
         <div><label className="block text-sm font-medium mb-2">Holiday Pay</label><select value={mode} onChange={(e) => setMode(e.target.value as HolidayMode)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Holiday pay"><option value="rolled">Rolled up in each pay packet</option><option value="leave">Built up and paid when you take leave</option></select></div>
         <label className="flex items-center gap-3 cursor-pointer sm:mt-8"><input type="checkbox" checked={pensionOn} onChange={(e) => setPensionOn(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Auto-enrolled workplace pension (untick if under 22, over State Pension age or opted out)</span></label>
       </div>
+      <ScottishToggle region={region} onChange={setRegion} />
 
       {r > 0 && h > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -92,7 +96,7 @@ export default function ZeroHoursCalculator() {
           {result.overYear && <p className="text-sm text-destructive">Your working weeks plus {result.leaveWeeks.toFixed(1)} weeks of leave come to more than 52, so lower the weeks worked.</p>}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>Zero-hours workers are entitled to: NMW (£{result.nmw}/hr for 21+), up to 5.6 weeks holiday (accrued at 12.07% of hours worked), rest breaks, protection from discrimination. Employer cannot require exclusivity.</p>
-            <p className="mt-2">NI is worked out per week, as if every week you work has the same hours; income tax is on the yearly total. Rates are for England, Wales and Northern Ireland.</p>
+            <p className="mt-2">NI is worked out per week, as if every week you work has the same hours; income tax is on the yearly total. Rates are for {regionLabel(region)}.</p>
             <p className="mt-2">{result.belowTrigger ? `Yearly pay under the £10,000 trigger, so no pension is deducted here. Your employer need not auto-enrol you unless pay in a pay period passes the trigger (£192 a week), and you can still ask to join.` : `Pension is 5% of yearly pay between £6,240 and £50,270, before any tax relief. Auto-enrolment applies from age 22 to State Pension age once pay reaches £10,000 a year (£192 a week), and you can opt out.`}</p>
           </div>
         </div>

@@ -13,7 +13,7 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
   'gcse-grade-calculator': [
     { slug: 'progress-8-calculator', why: 'Turn Attainment 8 into a Progress 8 score' },
     { slug: 'ks2-sats-scaled-score-calculator', why: 'Convert KS2 SATs raw marks to scaled scores' },
-    { slug: 'a-level-grade-calculator', why: 'Check which grade offers, such as ABB, your grades meet' },
+    { slug: 'a-level-grade-calculator', why: 'See what A-level grades students with your GCSE average got' },
   ],
   // Education cluster: grades to points to offers, and the mark still needed
   'a-level-grade-calculator': [
@@ -194,7 +194,7 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
     { slug: 'self-assessment-penalty-calculator', why: 'What late filing and late payment cost' },
   ],
   'capital-gains-tax-calculator': [
-    { slug: 'cgt-on-shares-calculator', why: 'Gains on shares with pooling and the same-day rules' },
+    { slug: 'cgt-on-shares-calculator', why: 'Tax on a share sale, with losses and the matching rules explained' },
     { slug: 'property-cgt-calculator', why: 'Gains on a second home or let property' },
     { slug: 'self-assessment-tax-calculator', why: 'Report gains on a Self Assessment return' },
   ],

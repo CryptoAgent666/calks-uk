@@ -7,8 +7,8 @@ import WeddingCostCalculator from './WeddingCostCalculator'
 // or add up your own quotes line by line (formerly the separate wedding-cost-calculator page).
 
 const CATEGORIES = [
-  { id: 'venue', label: 'Venue Hire', defaultPct: 35 },
-  { id: 'catering', label: 'Catering & Drinks', defaultPct: 20 },
+  { id: 'venue', label: 'Venue Hire', defaultPct: 25 },
+  { id: 'catering', label: 'Catering & Drinks', defaultPct: 30 },
   { id: 'photo', label: 'Photography & Video', defaultPct: 10 },
   { id: 'flowers', label: 'Flowers & Decorations', defaultPct: 5 },
   { id: 'music', label: 'Music & Entertainment', defaultPct: 5 },
@@ -28,7 +28,7 @@ function calculate(budget: number) {
 }
 
 function SplitBudget() {
-  const [budget, setBudget] = useState('')
+  const [budget, setBudget] = useState('22000')
   const [guests, setGuests] = useState('80')
 
   const b = parseFloat(budget.replace(/[£,\s]/g, '')) || 0
@@ -76,7 +76,7 @@ function SplitBudget() {
             ))}
           </div>
 
-          <p className="text-xs text-center text-muted-foreground">UK average wedding cost: ~£20,000 (2025). Percentages are typical allocations — adjust to your priorities.</p>
+          <p className="text-xs text-center text-muted-foreground">Recent UK averages: £21,990 (Hitched, 2025 weddings) and £20,604 without the honeymoon and engagement ring (Bridebook, 2026). The percentages are a planning guide; use the "Add up my costs" tab to put in your own figures.</p>
         </div>
       )}
     </div>

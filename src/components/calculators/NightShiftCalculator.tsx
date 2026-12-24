@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, ukIncomeTax } from '@/utils'
+import { formatCurrency } from '@/utils'
+import ScottishToggle from '@/components/ScottishToggle'
+import { incomeTaxFor, regionLabel, type TaxRegion } from '@/data/scottish-income-tax'
 
 // 2026/27 employee Class 1 NI (8% main rate, 2% above £50,270).
 function employeeNI(pay: number) {
@@ -8,7 +10,7 @@ function employeeNI(pay: number) {
   return (50_270 - 12_570) * 0.08 + (pay - 50_270) * 0.02
 }
 
-const netPay = (gross: number) => gross - ukIncomeTax(gross) - employeeNI(gross)
+const netPay = (gross: number, region: TaxRegion) => gross - incomeTaxFor(region, gross) - employeeNI(gross)
 
 const DEFAULT_CONTRACT_HOURS = 37.5
 const PREMIUM_PICKS: [string, string][] = [
@@ -20,14 +22,14 @@ const PREMIUM_PICKS: [string, string][] = [
   ['100', '100% (double time)'],
 ]
 
-function calculate(baseSalary: number, contractHours: number, nightShifts: number, nightHours: number, nightPremiumPct: number) {
+function calculate(baseSalary: number, contractHours: number, nightShifts: number, nightHours: number, nightPremiumPct: number, region: TaxRegion) {
   const hourlyBase = baseSalary / (contractHours * 52)
   const nightRate = hourlyBase * (1 + nightPremiumPct / 100)
   const nightPremium = (nightRate - hourlyBase) * nightHours * nightShifts * 52
   const totalAnnual = baseSalary + nightPremium
   const monthlyExtra = nightPremium / 12
   // What the premium adds to take-home once income tax and employee NI come off.
-  const extraNet = netPay(totalAnnual) - netPay(baseSalary)
+  const extraNet = netPay(totalAnnual, region) - netPay(baseSalary, region)
 
   return { hourlyBase, nightRate, nightPremium, totalAnnual, monthlyExtra, extraNet }
 }
@@ -38,13 +40,14 @@ export default function NightShiftCalculator() {
   const [shifts, setShifts] = useState('3')
   const [hours, setHours] = useState('8')
   const [premium, setPremium] = useState('25')
+  const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const ch = parseFloat(contractHours) || DEFAULT_CONTRACT_HOURS // blank or 0 hours has no hourly rate
   const sh = parseInt(shifts) || 0
   const h = parseFloat(hours) || 0
   const p = Math.max(0, parseFloat(premium) || 0)
-  const result = useMemo(() => calculate(s, ch, sh, h, p), [s, ch, sh, h, p])
+  const result = useMemo(() => calculate(s, ch, sh, h, p, region), [s, ch, sh, h, p, region])
 
   return (
     <div className="space-y-6">
@@ -60,6 +63,7 @@ export default function NightShiftCalculator() {
           <button key={pct} type="button" onClick={() => setPremium(pct)} className={`px-3 py-2 rounded-xl text-sm border transition-colors ${premium === pct ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{label}</button>
         ))}
       </div>
+      <ScottishToggle region={region} onChange={setRegion} />
 
       {s > 0 && sh > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -73,7 +77,7 @@ export default function NightShiftCalculator() {
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Night Hourly</p><p className="text-lg font-bold">{formatCurrency(result.nightRate)}</p></div>
             <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Total Annual</p><p className="text-lg font-bold text-primary">{formatCurrency(result.totalAnnual)}</p></div>
           </div>
-          <div className="rounded-xl bg-muted/50 p-3 text-center text-sm">Premium after income tax and employee NI: {formatCurrency(result.extraNet)}/year (2026/27 rates for England, Wales and Northern Ireland, before any pension or student loan)</div>
+          <div className="rounded-xl bg-muted/50 p-3 text-center text-sm">Premium after income tax and employee NI: {formatCurrency(result.extraNet)}/year (2026/27 rates for {regionLabel(region)}, before any pension or student loan)</div>
         </div>
       )}
     </div>

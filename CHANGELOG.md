@@ -1,5 +1,19 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-25 (round 31) — GCSE to A-level data, Scottish switch, health and farm rules
+
+Thirty-first `/calkcheck` pass (report: `AUDIT-2026-12-25-b.md`): the 20 pages from round 13, plus growth work. 96 defects, 19 HIGH, 45 MED, 32 LOW.
+
+**HIGH:** CGT on shares ignored other gains and losses; sole trader vs limited company was wrong for Scottish taxpayers; Corporation Tax charged on accounting profit; farm housing deduction shown as UK-wide (England only); farm rents compared with the wrong Defra group and rent review notice missing; England's livestock units given to every nation, with the 0.04 limit lost to rounding; divorce claims lost on remarriage or at the Scottish decree not mentioned; no withdrawal warning on alcohol; BMI and ideal weight shown without the NHS exclusions; 5mg folic acid advice out of date on two pages; AS results and GCSE resits; student lets in England; wedding notice and ceremony fees, deposits.
+
+**New:** A-level "From GCSE results" tab and two tables from the DfE 2026 transition matrices (936,311 results); June 2026 A-level grade boundaries; Scottish switch in seven calculators; livestock units for Wales and Scotland; healthy weight range first on the ideal weight page.
+
+**Data modules:** `a-level-from-gcse.data.ts` (`node scripts/update-a-level-transition.mjs <csv> "<label>"`), `attainment8-tables.ts`, `healthy-weight.ts`, `alcohol-units.ts`; `incomeTaxFor` in `scottish-income-tax.ts`; `ScottishToggle.tsx`.
+
+**Consistency:** protein advice while losing weight is 1.2 to 1.6 g per kg on the calorie, body fat and weight loss pages, in line with the macro calculator; unsourced muscle-loss percentages removed. Ten titles and 18 descriptions rewritten. Links to a tab (`#from-gcse`) scroll to it.
+
+Ledger now 2,220 entries; 1,784 guards.
+
 ## 2026-12-25 (round 30) — Council tax discounts, water bills by company, RPI rent review
 
 Thirtieth `/calkcheck` pass (report: `AUDIT-2026-12-25.md`): the 20 pages from round 12, plus growth work and a sweep of every calculator. 126 defects, 9 HIGH, 48 MED, 69 LOW.

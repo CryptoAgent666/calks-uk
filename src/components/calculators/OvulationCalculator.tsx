@@ -43,6 +43,8 @@ function calculate(lastPeriod: string, cycleLength: number) {
     cycleDay: cycleLength - LUTEAL_DAYS + 1,
     fertileWindow: `${fmt(first.fertileStart)} – ${fmt(first.fertileEnd)}`,
     nextPeriod: fmtLong(first.nextPeriod),
+    // NHS: ovulation usually happens 10 to 16 days before the next period
+    likelyRange: `${fmt(addDays(first.nextPeriod, -16))} to ${fmt(addDays(first.nextPeriod, -10))}`,
     cycles: cycles.map(c => ({ start: fmt(c.cycleStart), ovulation: fmt(c.ovulation), fertile: `${fmt(c.fertileStart)} – ${fmt(c.fertileEnd)}` })),
   }
 }
@@ -62,7 +64,7 @@ export default function OvulationCalculator() {
         <div><label className="block text-sm font-medium mb-2">First Day of Last Period</label><input type="date" value={lmp} onChange={(e) => setLmp(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="First Day of Last Period" /></div>
         <div><label className="block text-sm font-medium mb-2">Average Cycle Length (days)</label><input type="number" min={MIN_CYCLE} max={MAX_CYCLE} value={cycle} onChange={(e) => setCycle(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Average Cycle Length (days)" />
           <div className="flex gap-2 mt-2">{[26, 28, 30, 32].map(v => <button key={v} type="button" onClick={() => setCycle(v.toString())} className={`px-3 py-1 rounded-lg text-xs font-medium ${parseInt(cycle)===v ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent'}`}>{v}</button>)}</div>
-          {!cycleOk && <p className="text-sm text-destructive mt-2" role="alert">Enter an average cycle length between {MIN_CYCLE} and {MAX_CYCLE} days. This calendar method cannot estimate ovulation for cycles outside that range.</p>}
+          {!cycleOk && <p className="text-sm text-destructive mt-2" role="alert">Enter an average cycle length between {MIN_CYCLE} and {MAX_CYCLE} days. This calendar method cannot estimate ovulation for cycles outside that range. The NHS advises seeing a GP if your periods come less than 21 or more than 35 days apart.</p>}
         </div>
       </div>
 
@@ -76,7 +78,11 @@ export default function OvulationCalculator() {
             <p className="text-sm text-muted-foreground">Estimated Ovulation</p>
             <p className="text-2xl font-bold text-pink-700 dark:text-pink-400 mt-1">{result.ovulationDay}</p>
             <p className="text-sm text-muted-foreground mt-1">Day {result.cycleDay} of your cycle · Fertile window: {result.fertileWindow}</p>
+            <p className="text-xs text-muted-foreground mt-1">Ovulation could fall anywhere from {result.likelyRange} (NHS: 10 to 16 days before your next period).</p>
           </div>
+          {c > 35 && (
+            <p className="rounded-xl border border-border p-4 text-sm">The NHS counts a cycle of more than 35 days as irregular. You may not ovulate every cycle, so these dates are less reliable. See a GP, especially if you are trying to get pregnant. Having sex every 2 to 3 days throughout your cycle does not depend on the dates.</p>
+          )}
           <div className="rounded-xl bg-muted/50 p-4 text-center">
             <p className="text-xs text-muted-foreground">Next Period Expected</p>
             <p className="text-lg font-bold">{result.nextPeriod}</p>

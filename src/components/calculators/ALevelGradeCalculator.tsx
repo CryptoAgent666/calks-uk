@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import CalcTabs from '@/components/CalcTabs'
+import ALevelFromGcse from './ALevelFromGcse'
 
 const UCAS_POINTS: Record<string, number> = { 'A*': 56, 'A': 48, 'B': 40, 'C': 32, 'D': 24, 'E': 16 }
 const GRADES = Object.keys(UCAS_POINTS)
@@ -22,7 +24,7 @@ export function meetsOffer(best3: string[], offer: string): boolean {
   return want.every((g, i) => rank(best3[i]) <= rank(g))
 }
 
-export default function ALevelGradeCalculator() {
+function GradesAndOffers() {
   const [grades, setGrades] = useState<string[]>(['A', 'B', 'B'])
 
   const addGrade = () => setGrades([...grades, 'C'])
@@ -93,5 +95,17 @@ export default function ALevelGradeCalculator() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function ALevelGradeCalculator() {
+  return (
+    <CalcTabs
+      label="A-level grade tools"
+      tabs={[
+        { id: 'grades', label: 'Grades and offers', render: () => <GradesAndOffers /> },
+        { id: 'from-gcse', label: 'From GCSE results', render: () => <ALevelFromGcse /> },
+      ]}
+    />
   )
 }

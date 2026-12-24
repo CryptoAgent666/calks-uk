@@ -128,7 +128,7 @@ export default function GCSEGradeCalculator() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">{s.unknown ? 'Attainment 8 (known grades)' : 'Attainment 8'}</p><p className="text-xl font-bold text-primary">{fmt(a8.total)} <span className="text-sm font-normal text-muted-foreground">/ 90</span></p></div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">vs national average ({NATIONAL_A8})</p><p className={`text-xl font-bold ${vsNational >= 0 ? 'text-green-700 dark:text-green-400' : ''}`}>{vsNational >= 0 ? '+' : ''}{vsNational.toFixed(1)}</p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Average point score per entry</p><p className="text-xl font-bold">{s.average.toFixed(1)}</p></div>
+          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Average point score per entry</p><p className="text-xl font-bold">{s.average.toFixed(1)}</p>{s.average >= 4 && <a href={`/calculator/a-level-grade-calculator/?gcse=${s.average.toFixed(2)}#from-gcse`} className="text-xs text-primary underline">What A-levels does this point to?</a>}</div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">English & Maths</p><p className="text-xl font-bold">{s.englishMaths5 ? '5+ both' : s.englishMaths4 ? '4+ both' : 'Below 4'}</p></div>
         </div>
 

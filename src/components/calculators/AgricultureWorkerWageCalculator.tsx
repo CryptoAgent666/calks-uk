@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { NMW_RATES, NMW_RATES_2027, NMW_2027_EFFECTIVE_FROM } from '@/data/minimum-wage'
 
 // Farm worker minimum pay 2026/27.
 // England: no Agricultural Wages Order since 1 October 2013 (ERRA 2013 s.72). Workers get the
@@ -17,17 +18,22 @@ import { formatCurrency } from '@/utils'
 // Year's Day (art 11).
 // Northern Ireland: Agricultural Wages Board for NI, Order No 106, from the first pay period
 // starting on or after 1 April 2026 (DAERA, 19 March 2026). Overtime at the normal hourly
-// rate; accommodation offset £60.00 a week. Holiday shown is the statutory 5.6 weeks / 28 days
-// (Working Time Regulations (NI) 1998).
+// rate; accommodation offset £60.00 a week. Holiday: Part V para 1 table by days worked (days
+// rounded to the nearest whole number, half up, para 8), plus one extra day a year after 12
+// months with the same employer (para 2).
 type Nation = 'england' | 'wales' | 'scotland' | 'ni'
+// Time with the current employer: Scotland's overtime limit changes after 26 weeks, Northern
+// Ireland's holiday after 12 months.
+type Service = 'short' | 'mid' | 'long'
 
-interface Grade { name: string; hourly: number; overtimeBase?: number }
+// next = the confirmed rate from 1 April 2027 (England only so far).
+interface Grade { name: string; hourly: number; overtimeBase?: number; next?: number }
 
 const RATES: Record<Nation, Grade[]> = {
   england: [
-    { name: 'National Living Wage (21+)', hourly: 12.71 },
-    { name: 'Minimum wage, age 18-20', hourly: 10.85 },
-    { name: 'Minimum wage, under 18 or apprentice', hourly: 8.00 },
+    { name: 'National Living Wage (21+)', hourly: NMW_RATES['21plus'].rate, next: NMW_RATES_2027['21plus'] },
+    { name: 'Minimum wage, age 18-20', hourly: NMW_RATES['18to20'].rate, next: NMW_RATES_2027['18to20'] },
+    { name: 'Under 18, or apprentice under 19 or in first year', hourly: NMW_RATES.under18.rate, next: NMW_RATES_2027.under18 },
   ],
   wales: [
     { name: 'Grade A/B, age 21+', hourly: 12.71 },
@@ -48,9 +54,9 @@ const RATES: Record<Nation, Grade[]> = {
     { name: 'Apprentice, first 18 months', hourly: 8.00 },
   ],
   ni: [
-    { name: 'Grade 1 — Trainee, under 18', hourly: 8.00 },
-    { name: 'Grade 1 — Trainee, age 18-20', hourly: 10.85 },
-    { name: 'Grade 1 — Trainee, age 21+', hourly: 12.71 },
+    { name: 'Grade 1 trainee (first 40 weeks), under 18', hourly: 8.00 },
+    { name: 'Grade 1 trainee (first 40 weeks), age 18-20', hourly: 10.85 },
+    { name: 'Grade 1 trainee (first 40 weeks), age 21+', hourly: 12.71 },
     { name: 'Grade 2 — Agricultural Worker', hourly: 13.30 },
     { name: 'Grade 3 — Lead Skilled Worker', hourly: 13.66 },
     { name: 'Grade 4 — Multi-skilled Worker', hourly: 13.89 },
@@ -59,10 +65,10 @@ const RATES: Record<Nation, Grade[]> = {
 }
 
 const NATIONS: Record<Nation, { label: string; overtime: number; note: string }> = {
-  england: { label: 'England', overtime: 1, note: 'England has had no Agricultural Wages Order since October 2013, so the National Minimum Wage applies and there is no statutory overtime premium. Workers employed before 1 October 2013 keep any Agricultural Minimum Wage terms written into their contract. Holiday is the statutory 5.6 weeks, capped at 28 days.' },
-  wales: { label: 'Wales', overtime: 1.5, note: 'Agricultural Wages (Wales) Order 2025, rates from 1 April 2026. Overtime is at least 1.5x the basic rate for hours beyond the contracted basic hours, which cannot exceed 39 a week, and for work on a public holiday. On top of pay come a dog allowance of £11.18 a week per dog, £2.12 an hour for night work, and an on-call allowance of 3 times the hourly rate for each on-call period of up to 24 hours. Annual leave follows the Order\'s table by days worked a week, and public holidays not worked are taken out of it.' },
-  scotland: { label: 'Scotland', overtime: 1.5, note: 'Agricultural Wages (Scotland) (No. 73) Order 2026, from 1 April 2026. Overtime is 1.5x the minimum rate (£19.07 an hour on £12.71) and the qualification premium is not added to overtime hours. After 26 weeks with the employer, overtime is any hour over 8 in a day or 39 in a week (48 a week before that); this tool assumes more than 26 weeks and hours spread evenly over the days worked. Holiday follows the Order\'s Table 3 by days worked a week, plus Christmas Day and New Year\'s Day.' },
-  ni: { label: 'Northern Ireland', overtime: 1, note: 'Agricultural Wages Board for Northern Ireland, Order No 106, from the first pay period starting on or after 1 April 2026. Overtime is paid at the normal hourly rate unless the contract gives more, and the accommodation offset is £60.00 a week. Holiday shown is the statutory 5.6 weeks, capped at 28 days.' },
+  england: { label: 'England', overtime: 1, note: 'England has had no Agricultural Wages Order since October 2013, so the National Minimum Wage applies and there is no statutory overtime premium. Workers employed before 1 October 2013 keep any Agricultural Minimum Wage terms written into their contract. Holiday is the statutory 5.6 weeks, capped at 28 days. If the employer provides housing, at most £11.10 a day (£77.70 a week) can come off minimum pay.' },
+  wales: { label: 'Wales', overtime: 1.5, note: 'Agricultural Wages (Wales) Order 2025, rates from 1 April 2026. Overtime is at least 1.5x the basic rate for hours beyond the contracted basic hours, which cannot exceed 39 a week, and for work on a public holiday. On top of pay come a dog allowance of £11.18 a week per dog, £2.12 an hour for night work, and an on-call allowance of 3 times the hourly rate for each on-call period of up to 24 hours. Annual leave follows the Order\'s table by days worked a week, and public holidays not worked are taken out of it. If the employer provides housing, at most £1.97 a week for a house or £6.31 a day for other accommodation can come off minimum pay.' },
+  scotland: { label: 'Scotland', overtime: 1.5, note: 'Agricultural Wages (Scotland) (No. 73) Order 2026, from 1 April 2026. Overtime is 1.5x the minimum rate (£19.07 an hour on £12.71) and the qualification premium is not added to overtime hours. After 26 weeks with the employer, overtime is any hour over 8 in a day or 39 in a week (48 a week before that); this tool assumes your hours are spread evenly over the days worked. Holiday follows the Order\'s Table 3 by days worked a week, plus Christmas Day and New Year\'s Day. A dog allowance of £11.18 a week is due for each of up to 4 working dogs. If the employer provides housing, at most £1 a week for a house or £10.66 a day for other accommodation can come off minimum pay.' },
+  ni: { label: 'Northern Ireland', overtime: 1, note: 'Agricultural Wages Board for Northern Ireland, Order No 106, from the first pay period starting on or after 1 April 2026. Overtime is paid at the normal hourly rate unless the contract gives more, and at most £60.00 a week can come off pay for accommodation (£1.50 for most people who worked in agriculture before 6 April 2009). Holiday follows the Order\'s table, 28 days for a 5-day week, plus one extra day a year after 12 months with the same employer.' },
 }
 
 // Wales: AWO 2025 Schedule 2 (days of annual leave by days worked each week).
@@ -80,7 +86,10 @@ function walesLeaveDays(days: number): number {
 const SCOTLAND_TABLE_3 = [8, 13, 18, 23, 28, 33, 38]
 const SCOTLAND_SPECIAL_HOLIDAYS = 2 // Christmas Day and New Year's Day (art 11)
 
-function leaveDays(nation: Nation, days: number): { days: number; detail: string } {
+// Northern Ireland: Order No 106 Part V para 1, days of holiday by days worked a week.
+const NI_TABLE = [6, 11.5, 17, 22.5, 28, 28, 28]
+
+function leaveDays(nation: Nation, days: number, service: Service): { days: number; detail: string } {
   if (nation === 'wales') {
     const d = walesLeaveDays(days)
     return { days: d, detail: 'Wales Order table, incl. public holidays' }
@@ -90,21 +99,28 @@ function leaveDays(nation: Nation, days: number): { days: number; detail: string
     const base = SCOTLAND_TABLE_3[whole - 1]
     return { days: base + SCOTLAND_SPECIAL_HOLIDAYS, detail: `${base} + Christmas and New Year's Day` }
   }
+  if (nation === 'ni') {
+    const base = NI_TABLE[Math.min(7, Math.max(1, Math.floor(days + 0.5))) - 1]
+    return service === 'long'
+      ? { days: base + 1, detail: `${base} + 1 extra day after 12 months` }
+      : { days: base, detail: 'Northern Ireland Order table' }
+  }
   const d = Math.min(28, 5.6 * days)
   return { days: d, detail: '5.6 weeks, max 28 days' }
 }
 
-function calculate(nation: Nation, gradeIdx: number, standardHours: number, overtimeHours: number, daysPerWeek: number) {
+function calculate(nation: Nation, gradeIdx: number, standardHours: number, overtimeHours: number, daysPerWeek: number, service: Service) {
   const grades = RATES[nation]
   const grade = grades[Math.min(gradeIdx, grades.length - 1)]
   const hourly = grade.hourly
   const multiplier = NATIONS[nation].overtime
   const overtimeRate = (grade.overtimeBase ?? hourly) * multiplier
 
-  // Wales: basic hours are at most 39 a week. Scotland: overtime over 39 a week or 8 a day.
+  // Wales: basic hours are at most 39 a week. Scotland: overtime over 39 a week or 8 a day,
+  // or over 48 a week or 8 a day in the first 26 weeks with the employer (art 8).
   let basicCap = Infinity
   if (nation === 'wales') basicCap = 39
-  if (nation === 'scotland') basicCap = Math.min(39, 8 * daysPerWeek)
+  if (nation === 'scotland') basicCap = Math.min(service === 'short' ? 48 : 39, 8 * daysPerWeek)
   const basicHours = Math.min(standardHours, basicCap)
   const movedToOvertime = standardHours - basicHours
   const totalOvertime = overtimeHours + movedToOvertime
@@ -113,7 +129,7 @@ function calculate(nation: Nation, gradeIdx: number, standardHours: number, over
   const annualPay = weeklyPay * 52
   const monthlyPay = annualPay / 12
 
-  const leave = leaveDays(nation, daysPerWeek)
+  const leave = leaveDays(nation, daysPerWeek, service)
   const holidayHours = leave.days * (basicHours / daysPerWeek)
 
   return { hourly, overtimeRate, multiplier, basicHours, movedToOvertime, totalOvertime, weeklyPay, monthlyPay, annualPay, leave, holidayHours, grade }
@@ -127,16 +143,17 @@ export default function AgricultureWorkerWageCalculator() {
   const [hours, setHours] = useState('39')
   const [overtime, setOvertime] = useState('5')
   const [days, setDays] = useState('5')
+  const [service, setService] = useState<Service>('long')
 
   const h = Math.max(0, parseFloat(hours) || 0)
   const o = Math.max(0, parseFloat(overtime) || 0)
   const d = Math.min(7, Math.max(0.5, parseFloat(days) || 5))
-  const result = useMemo(() => calculate(nation, gradeIdx, h, o, d), [nation, gradeIdx, h, o, d])
+  const result = useMemo(() => calculate(nation, gradeIdx, h, o, d, service), [nation, gradeIdx, h, o, d, service])
 
   const movedNote = result.movedToOvertime > 0
     ? nation === 'wales'
       ? `Basic hours in Wales are capped at 39 a week, so ${result.movedToOvertime.toFixed(1).replace(/\.0$/, '')} of your standard hours are paid as overtime (${result.totalOvertime.toFixed(1).replace(/\.0$/, '')} overtime hours in total).`
-      : `In Scotland hours over 39 a week or 8 a day are overtime, so ${result.movedToOvertime.toFixed(1).replace(/\.0$/, '')} of your standard hours are paid as overtime (${result.totalOvertime.toFixed(1).replace(/\.0$/, '')} overtime hours in total).`
+      : `In Scotland ${service === 'short' ? 'in the first 26 weeks, hours over 48' : 'hours over 39'} a week or 8 a day are overtime, so ${result.movedToOvertime.toFixed(1).replace(/\.0$/, '')} of your standard hours are paid as overtime (${result.totalOvertime.toFixed(1).replace(/\.0$/, '')} overtime hours in total).`
     : null
 
   return (
@@ -147,6 +164,9 @@ export default function AgricultureWorkerWageCalculator() {
         <div><label className="block text-sm font-medium mb-2">Standard Hours/Week</label><input type="number" min="0" max="60" value={hours} onChange={(e) => setHours(e.target.value)} className={inputClass} aria-label="Standard Hours/Week" /></div>
         <div><label className="block text-sm font-medium mb-2">Overtime Hours/Week</label><input type="number" min="0" max="30" value={overtime} onChange={(e) => setOvertime(e.target.value)} className={inputClass} aria-label="Overtime Hours/Week" /></div>
         <div><label className="block text-sm font-medium mb-2">Days Worked/Week</label><input type="number" min="0.5" max="7" step="0.5" value={days} onChange={(e) => setDays(e.target.value)} className={inputClass} aria-label="Days Worked/Week" /></div>
+        {(nation === 'scotland' || nation === 'ni') && (
+          <div><label className="block text-sm font-medium mb-2">Time With This Employer</label><select value={service} onChange={(e) => setService(e.target.value as Service)} className={inputClass} aria-label="Time With This Employer"><option value="short">26 weeks or less</option><option value="mid">Over 26 weeks, under 1 year</option><option value="long">1 year or more</option></select></div>
+        )}
       </div>
 
       <div className="space-y-4 animate-fade-in-up">
@@ -161,6 +181,9 @@ export default function AgricultureWorkerWageCalculator() {
           <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Holiday</p><p className="text-lg font-bold">{result.leave.days % 1 === 0 ? result.leave.days.toFixed(0) : result.leave.days.toFixed(1)} days</p><p className="text-xs text-muted-foreground">{result.holidayHours.toFixed(0)} hrs/yr</p></div>
         </div>
         <p className="text-xs text-muted-foreground text-center">Holiday: {result.leave.detail}. Hours use your basic hours spread over the days you work.</p>
+        {result.grade.next && result.weeklyPay > 0 && (
+          <p className="text-sm text-center">From {NMW_2027_EFFECTIVE_FROM} this rate rises to {formatCurrency(result.grade.next)} an hour, or {formatCurrency(result.weeklyPay / result.hourly * result.grade.next)} a week on the same hours.</p>
+        )}
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
           {movedNote && <p className="font-medium text-foreground">{movedNote}</p>}
           <p>{NATIONS[nation].note}</p>
