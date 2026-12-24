@@ -1597,7 +1597,7 @@
     },
     {
       "key": "boe_base_rate",
-      "value": 4.0,
+      "value": 4,
       "unit": "%",
       "law": "Bank of England base rate",
       "theme": "other",
@@ -1618,7 +1618,7 @@
       "fixed_date": "2026-06-16",
       "volatile": true,
       "resolve_note": "variable/market value - applied current figure; refresh manually (not annual monitor)",
-      "official_value": 4.0,
+      "official_value": 4,
       "verified_date": "2026-11-09",
       "verify_method": "monitor alert 2026-11-09",
       "confidence": "high",
@@ -12649,7 +12649,7 @@
       "note": "CongestionChargeCalculator CC_DAILY: standard daily congestion charge, from 2 January 2026",
       "conflict": true,
       "conflict_values": [
-        18.0,
+        18,
         15
       ],
       "official_value": "18",
@@ -17094,7 +17094,7 @@
       "conflict": true,
       "conflict_values": [
         227.1,
-        238.0
+        238
       ],
       "official_value": "238.00",
       "confidence": "high",
@@ -26859,7 +26859,10 @@
       "fixed": true,
       "fixed_date": "2026-06-16",
       "verified_source": "https://www.gov.uk/student-finance/new-fulltime-students",
-      "verified_date": "2026-10-19"
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "changes_next_fy": "£10,050 from 1 August 2027 for new and continuing students (SI 2026/329). No 2028/29 cap set."
     },
     {
       "key": "uc_2025_26_aet_couple_monthly",
@@ -27937,12 +27940,16 @@
       "used_by": [
         "src/components/calculators/UniversityCostCalculator.tsx"
       ],
-      "source_url": "",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/329/made",
       "status": "current",
       "change_frequency": "",
       "note": "Maximum annual tuition fee for England, raised to £9,790 for 2026/27 (TUITION_FEE)",
       "fixed": true,
-      "fixed_date": "2026-06-16"
+      "fixed_date": "2026-06-16",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "changes_next_fy": "£10,050 from 1 August 2027 (SI 2026/329). FEE_2026_27 and FEE_2027_28 in UniversityCostCalculator."
     },
     {
       "key": "vat_cash_accounting_turnover_limit",
@@ -33021,7 +33028,7 @@
     },
     {
       "key": "pump_price_petrol_ppl",
-      "value": 150.6,
+      "value": 148.3,
       "unit": "pence/litre",
       "law": "DESNZ weekly road fuel prices (market)",
       "theme": "transport",
@@ -33042,10 +33049,10 @@
       "source_url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
       "status": "current",
       "change_frequency": "",
-      "note": "DESNZ week commencing 14 December 2026; defaults round to 151p.",
-      "official_value": 150.6,
-      "verified_date": "2026-12-21",
-      "verify_method": "monitor alert 2026-12-21",
+      "note": "DESNZ week commencing 21 December 2026; defaults round to 148p. Site copy: src/data/fuel-prices.ts.",
+      "official_value": 148.3,
+      "verified_date": "2026-12-23",
+      "verify_method": "npm run update:fuel (DESNZ CSV)",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Market figure: refresh defaults and dated prose each calkcheck cycle (DESNZ CSV weekly)",
@@ -33053,7 +33060,7 @@
     },
     {
       "key": "pump_price_diesel_ppl",
-      "value": 184.74,
+      "value": 181.7,
       "unit": "pence/litre",
       "law": "DESNZ weekly road fuel prices (market)",
       "theme": "transport",
@@ -33070,10 +33077,10 @@
       "source_url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
       "status": "current",
       "change_frequency": "",
-      "note": "DESNZ week commencing 14 December 2026; defaults round to 185p.",
-      "official_value": 184.74,
-      "verified_date": "2026-12-21",
-      "verify_method": "monitor alert 2026-12-21",
+      "note": "DESNZ week commencing 21 December 2026; defaults round to 182p. Site copy: src/data/fuel-prices.ts.",
+      "official_value": 181.7,
+      "verified_date": "2026-12-23",
+      "verify_method": "npm run update:fuel (DESNZ CSV)",
       "confidence": "high",
       "volatile": true,
       "changes_next_fy": "Market figure: refresh each calkcheck cycle",
@@ -33150,7 +33157,7 @@
     },
     {
       "key": "nsi_direct_saver_rate",
-      "value": 4.0,
+      "value": 4,
       "unit": "% AER",
       "law": "NS&I product terms (market)",
       "theme": "savings",
@@ -33167,7 +33174,7 @@
       "status": "current",
       "change_frequency": "",
       "note": "From 19 November 2026 (was 3.75% from 18 August 2026).",
-      "official_value": 4.0,
+      "official_value": 4,
       "verified_date": "2026-12-01",
       "verify_method": "monitor alert 2026-12-01",
       "confidence": "high",
@@ -33469,16 +33476,16 @@
         "src/data/faqs.ts",
         "src/data/uk-inflation-index.ts"
       ],
-      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026",
       "status": "current",
       "change_frequency": "",
-      "note": "CPI 3.6% in the 12 months to October 2026 (September 3.5%), released 18 Nov 2026. PayRiseCalculator default inflation 3.6 (was 3.1).",
+      "note": "CPI 3.6% in the 12 months to November 2026 (October 3.6%), released 16 Dec 2026. Site copy: LATEST_INDEX_MONTH in src/data/uk-inflation-index.ts; the pay rise default and text read it.",
       "official_value": "3.6",
-      "verified_date": "2026-12-04",
-      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source",
       "confidence": "high",
       "volatile": true,
-      "changes_next_fy": "Monthly ONS release (November figure due 16 Dec 2026)"
+      "changes_next_fy": "Monthly ONS release (December figure due 20 Jan 2027)"
     },
     {
       "key": "umbrella_paye_joint_liability_from",
@@ -36555,9 +36562,9 @@
       "status": "current",
       "verified_date": "2026-12-03",
       "confidence": "high",
-      "value": 8.0,
+      "value": 8,
       "unit": "percent",
-      "official_value": 8.0,
+      "official_value": 8,
       "law": "HMRC late payment interest = Bank Rate + 4% (from 6 Apr 2025)",
       "theme": "self_assessment",
       "surfaces": [
@@ -37123,7 +37130,7 @@
     },
     {
       "key": "mortgage_avg_five_year_fix_moneyfacts",
-      "value": 6.0,
+      "value": 6,
       "unit": "%",
       "law": "Moneyfacts UK Mortgage Trends (market)",
       "theme": "mortgage",
@@ -37138,7 +37145,7 @@
       "status": "current",
       "change_frequency": "",
       "note": "Start of November 2026.",
-      "official_value": 6.0,
+      "official_value": 6,
       "confidence": "high",
       "verified_date": "2026-11-17",
       "verify_method": "calkcheck 2026-11-17 r21"
@@ -38119,10 +38126,10 @@
       "source_url": "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
       "status": "current",
       "change_frequency": "",
-      "note": "Bands A to D, England, from January 2027, through councils.",
+      "note": "England: main home in bands A to D on 4 January 2027; automatic by council tax Direct Debit, otherwise bank details by 1 March 2027 or credited to the council tax account. Wales £100 (bands A to D, plus any band on CTR or disabled band reduction) by home on 28 October 2026. Scotland £100 council tax credit (A to D, plus E to H on CTR).",
       "official_value": "100",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
       "confidence": "high",
       "changes_next_fy": "Remove from prose after the 2027 payments end."
     },
@@ -40090,9 +40097,9 @@
     },
     {
       "key": "ons_cpi_rpi_annual_index",
-      "value": "annual D7BT and L522 from 1988, CHAW from 1987; October 2026 CPI 144.9, CPIH 144.6, RPI 424.5",
+      "value": "annual D7BT and L522 from 1988, CHAW from 1987; November 2026 CPI 144.5, CPIH 144.4, RPI 423.8",
       "unit": "index",
-      "law": "ONS MM23, release of 18 November 2026",
+      "law": "ONS MM23, release of 16 December 2026",
       "theme": "other",
       "surfaces": [
         "computed"
@@ -40106,10 +40113,10 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
       "status": "current",
       "change_frequency": "",
-      "note": "CPIH: series L522 (added 2026-12-04). RPI: series CHAW. Annual values and October 2026 compared with the ONS CSV downloads (release date 18-11-2026). CPI before 1996 and CPIH before 2005 are ONS modelled estimates.",
-      "official_value": "annual D7BT and L522 from 1988, CHAW from 1987; October 2026 CPI 144.9, CPIH 144.6, RPI 424.5",
-      "verified_date": "2026-12-04",
-      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "note": "CPIH: series L522. RPI: series CHAW. Annual values unchanged; the latest month is in LATEST_INDEX_MONTH and the prose is worked out from it (INFLATION). CPI before 1996 and CPIH before 2005 are ONS modelled estimates.",
+      "official_value": "annual D7BT and L522 from 1988, CHAW from 1987; November 2026 CPI 144.5, CPIH 144.4, RPI 423.8",
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source",
       "confidence": "high",
       "changes_next_fy": "Roll LATEST_INDEX_MONTH at each ONS release; next 16 December 2026 (November figures)."
     },
@@ -40345,7 +40352,7 @@
     },
     {
       "key": "hmrc_repayment_interest_rate",
-      "value": 3.0,
+      "value": 3,
       "unit": "percent",
       "law": "HMRC interest rates",
       "theme": "tax",
@@ -40359,7 +40366,7 @@
       "status": "current",
       "change_frequency": "",
       "note": "Bank Rate minus 1%, minimum 0.5%. 3.00% from 24 November 2026; 2.75% before. Not currently quoted in prose.",
-      "official_value": 3.0,
+      "official_value": 3,
       "confidence": "high",
       "changes_next_fy": "moves with every Bank Rate change",
       "verified_date": "2026-12-03",
@@ -42076,8 +42083,8 @@
       "verify_method": "calkcheck round 23 2026-12-02, checked at source"
     },
     {
-      "key": "ons_uk_house_price_annual_change_sep_2026",
-      "value": "1.2",
+      "key": "ons_uk_house_price_annual_change_oct_2026",
+      "value": "1.1",
       "unit": "%",
       "law": "ONS private rent and house prices",
       "theme": "mortgage",
@@ -42093,16 +42100,16 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest",
       "status": "current",
       "change_frequency": "monthly",
-      "note": "UK average £273,000, 12 months to September 2026. Shown as a hint; rent-vs-buy default growth is a 2% long-run assumption.",
-      "official_value": "1.2",
+      "note": "UK average £273,000, 12 months to October 2026 (September 1.2). Shown as a hint; rent-vs-buy default growth is a 2% long-run assumption.",
+      "official_value": "1.1",
       "confidence": "high",
       "changes_next_fy": "Monthly; dated in prose.",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source"
     },
     {
-      "key": "ons_uk_private_rent_annual_change_oct_2026",
-      "value": "3.8",
+      "key": "ons_uk_private_rent_annual_change_nov_2026",
+      "value": "3.6",
       "unit": "%",
       "law": "ONS private rent and house prices",
       "theme": "mortgage",
@@ -42110,17 +42117,18 @@
         "prose"
       ],
       "used_by": [
+        "src/data/ons-rents.ts",
         "src/components/calculators/RentVsBuyCalculator.tsx"
       ],
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest",
       "status": "current",
       "change_frequency": "monthly",
-      "note": "UK average rent £1,411, 12 months to October 2026.",
-      "official_value": "3.8",
+      "note": "UK average rent £1,415, 12 months to November 2026 (ONS, 16 December 2026).",
+      "official_value": "3.6",
       "confidence": "high",
       "changes_next_fy": "Monthly; dated in prose.",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source"
     },
     {
       "key": "rent_vs_buy_default_house_price_growth",
@@ -42140,12 +42148,12 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest",
       "status": "current",
       "change_frequency": "",
-      "note": "Default changed 3 -> 2 in round 24; example: buying ahead £11,305 from year 7 (3%: £46,365 from year 3; 1.2%: renting ahead £14,557).",
+      "note": "Default 2 since round 24; example: buying ahead £11,305 from year 7 (3%: £46,365 from year 3; 1.1%: renting ahead £17,659).",
       "official_value": "2",
-      "confidence": "medium",
+      "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source"
     },
     {
       "key": "sdlt_non_resident_refund_presence_days",
@@ -42358,7 +42366,7 @@
     },
     {
       "key": "ons_regular_pay_growth",
-      "value": "3.5",
+      "value": "3.4",
       "unit": "%",
       "law": "ONS Labour market overview",
       "theme": "employment",
@@ -42368,15 +42376,15 @@
       "used_by": [
         "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/november2026",
+      "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026",
       "status": "current",
       "change_frequency": "monthly",
-      "note": "July to September 2026, regular pay.",
-      "official_value": "3.5",
+      "note": "August to October 2026, regular pay (July to September: 3.5).",
+      "official_value": "3.4",
       "confidence": "high",
       "changes_next_fy": "Monthly",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source"
     },
     {
       "key": "umbrella_regulation_era2025_expected",
@@ -45609,12 +45617,12 @@
       ],
       "status": "current",
       "change_frequency": "monthly",
-      "note": "12 months to October 2026 (September: CPIH 3.6, RPI 3.9). LATEST_INDEX_MONTH.rate in uk-inflation-index.ts.",
+      "note": "12 months to November 2026 (October: CPIH 3.7, RPI 4.2). LATEST_INDEX_MONTH.rate in uk-inflation-index.ts.",
       "confidence": "high",
-      "verified_date": "2026-12-04",
-      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
-      "key": "ons_cpih_rpi_12_month_rate_oct_2026",
-      "value": "CPIH 3.7; RPI 4.2",
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source",
+      "key": "ons_cpih_rpi_12_month_rate_nov_2026",
+      "value": "CPIH 3.6; RPI 4.5",
       "unit": "%",
       "law": "ONS MM23 L55O and CZBH (12-month rates)",
       "theme": "other",
@@ -45624,10 +45632,10 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026",
       "volatile": true,
-      "changes_next_fy": "Monthly ONS release (November figure due 16 Dec 2026).",
-      "official_value": "CPIH 3.7; RPI 4.2"
+      "changes_next_fy": "Monthly ONS release (December figure due 20 Jan 2027).",
+      "official_value": "CPIH 3.6; RPI 4.5"
     },
     {
       "surfaces": [
@@ -46802,8 +46810,8 @@
       "verify_method": "calkcheck round 27 2026-12-04, checked at source"
     },
     {
-      "key": "ons_one_bed_rents_oct_2026",
-      "value": "London 1774; Manchester 1010; Birmingham 838; Lothian 1038; Bristol 1239; Leeds 784; Greater Glasgow 846; Cardiff 909; Newcastle 819; Liverpool 689; Sheffield 694; Nottingham 736; Hull 501; Sunderland 527",
+      "key": "ons_one_bed_rents_nov_2026",
+      "value": "London 1774; Manchester 1015; Birmingham 841; Lothian 1038; Bristol 1244; Leeds 786; Greater Glasgow 848; Cardiff 908; Newcastle 823; Liverpool 692; Sheffield 697; Nottingham 736; Hull 504; Sunderland 530; Havering 1224; Kensington and Chelsea 2687",
       "unit": "GBP/month",
       "law": "ONS Price Index of Private Rents (local)",
       "theme": "housing",
@@ -46812,6 +46820,7 @@
         "prose"
       ],
       "used_by": [
+        "src/data/ons-rents.ts",
         "src/components/calculators/CostOfLivingComparisonCalculator.tsx",
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
@@ -46819,16 +46828,16 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
       "status": "current",
       "change_frequency": "monthly",
-      "note": "One-bedroom averages, October 2026.",
-      "official_value": "London 1774; Manchester 1010; Birmingham 838; Lothian 1038; Bristol 1239; Leeds 784; Greater Glasgow 846; Cardiff 909; Newcastle 819; Liverpool 689; Sheffield 694; Nottingham 736; Hull 501; Sunderland 527",
-      "confidence": "medium",
+      "note": "One-bedroom averages, November 2026. Baskets and equivalent salaries are worked out in ons-rents.ts.",
+      "official_value": "London 1774; Manchester 1015; Birmingham 841; Lothian 1038; Bristol 1244; Leeds 786; Greater Glasgow 848; Cardiff 908; Newcastle 823; Liverpool 692; Sheffield 697; Nottingham 736; Hull 504; Sunderland 530; Havering 1224; Kensington and Chelsea 2687",
+      "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source"
     },
     {
-      "key": "ons_cpi_food_annual_oct_2026",
-      "value": "0.9",
+      "key": "ons_cpi_food_annual_nov_2026",
+      "value": "1.5",
       "unit": "%",
       "law": "ONS CPI (food and non-alcoholic beverages)",
       "theme": "prices",
@@ -46838,15 +46847,15 @@
       "used_by": [
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest",
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026",
       "status": "current",
       "change_frequency": "monthly",
-      "note": "12 months to October 2026.",
-      "official_value": "0.9",
+      "note": "12 months to November 2026 (October 0.9).",
+      "official_value": "1.5",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source"
     },
     {
       "key": "ons_business_five_year_survival",
@@ -47794,6 +47803,435 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-04",
       "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+    },
+    {
+      "key": "ons_average_rents_nov_2026",
+      "value": "UK 1415; England 1476; Wales 849; Scotland 1017; London 2351; North East 797; Northern Ireland 874 (September 2026)",
+      "unit": "GBP/month",
+      "law": "ONS Price Index of Private Rents",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ons-rents.ts",
+        "src/components/calculators/CostOfLivingCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "All property sizes. Northern Ireland is published two months later.",
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "UK 1415; England 1476; Wales 849; Scotland 1017; London 2351; North East 797; Northern Ireland 874 (September 2026)"
+    },
+    {
+      "key": "ons_cpi_motor_insurance_annual_nov_2026",
+      "value": "9.3",
+      "unit": "%",
+      "law": "ONS CPI 12.5.4.1 Motor vehicle insurance (series L7U3)",
+      "theme": "insurance",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceinflation",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "12 months to November 2026 (October 7.4). Table 17 of the detailed reference tables.",
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "9.3"
+    },
+    {
+      "key": "scottish_income_tax_bands_2027_28",
+      "value": "starter to 16676; basic to 30117; intermediate to 43662; higher to 75000; advanced to 125140",
+      "unit": "GBP gross with full allowance",
+      "law": "Scottish Budget 2027-28 (3 December 2026), proposed",
+      "theme": "scottish_income_tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/scottish-income-tax.ts",
+        "src/components/calculators/ScottishIncomeTaxCalculator.tsx",
+        "src/components/calculators/LandlordTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/scottish-income-tax-2027-to-2028-technical-factsheet/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Rates unchanged 19/20/21/42/45/48. Needs the Scottish Rate Resolution vote (due before 6 April 2027).",
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source",
+      "confidence": "high",
+      "changes_next_fy": "Confirm after the Scottish Rate Resolution, February to March 2027",
+      "official_value": "starter to 16676; basic to 30117; intermediate to 43662; higher to 75000; advanced to 125140"
+    },
+    {
+      "key": "scottish_property_income_rates_2027_28",
+      "value": "25% / 26% / 27% / 48% / 51% / 54%",
+      "unit": "percent",
+      "law": "Scottish Budget 2027-28, proposed; power in FA 2026 s8",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/scottish-income-tax.ts",
+        "src/components/calculators/ScottishIncomeTaxCalculator.tsx",
+        "src/components/calculators/LandlordTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/budget-2026.ts",
+        "src/components/calculators/BuyToLetYieldCalculator.tsx",
+        "src/components/calculators/Budget2026Calculator.tsx"
+      ],
+      "source_url": "https://www.gov.scot/publications/scottish-income-tax-2027-to-2028-technical-factsheet/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "6 points above each Scottish rate. Finance cost credit stays at the UK property basic rate (24% planned) for Scottish taxpayers: FA 2026 Sch 1 para 40.",
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source",
+      "confidence": "high",
+      "changes_next_fy": "Confirm after the Scottish Rate Resolution, February to March 2027",
+      "official_value": "25% / 26% / 27% / 48% / 51% / 54%"
+    },
+    {
+      "key": "council_tax_referendum_limits_2027_28",
+      "value": "3% core + 2% adult social care; shire districts 3% or £5",
+      "unit": "percent",
+      "law": "Provisional local government finance settlement 2027-28, proposed",
+      "theme": "council_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/provisional-local-government-finance-settlement-2027-to-2028-consultation",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Published 17 December 2026, consultation closes 14 January 2027. Same as 2026/27.",
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source",
+      "confidence": "high",
+      "changes_next_fy": "Final settlement, February 2027",
+      "official_value": "3% core + 2% adult social care; shire districts 3% or £5"
+    },
+    {
+      "key": "scotland_council_tax_bands_i_j_2028",
+      "value": "Band I £1m to £2m; Band J over £2m, from 1 April 2028",
+      "unit": "GBP value at 1 April 2026",
+      "law": "Council Tax (High Value Dwellings etc.) (Scotland) Bill, introduced 18 November 2026",
+      "theme": "council_tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/scottish-budget-2027-2028/pages/3/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Bill before the Scottish Parliament, not passed.",
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source",
+      "confidence": "high",
+      "changes_next_fy": "Follow the Bill",
+      "official_value": "Band I £1m to £2m; Band J over £2m, from 1 April 2028"
+    },
+    {
+      "key": "scotland_business_rates_2027_28",
+      "value": "48.1p / 55.4p / 56.7p; SBBS retail, hospitality and leisure £18,000 full, £21,000 taper",
+      "unit": "pence and GBP",
+      "law": "Scottish Budget 2027-28, proposed",
+      "theme": "business_rates",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/scottish-budget-2027-2028/pages/3/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "SBBS change is for single-site qualifying premises from 1 April 2027.",
+      "verified_date": "2026-12-24",
+      "verify_method": "December releases sweep 2026-12-24, checked at source",
+      "confidence": "high",
+      "changes_next_fy": "1 April 2027",
+      "official_value": "48.1p / 55.4p / 56.7p; SBBS retail, hospitality and leisure £18,000 full, £21,000 taper"
+    },
+    {
+      "key": "sandwich_year_fee_cap",
+      "value": "1955 (2026/27); 2010 (2027/28)",
+      "unit": "GBP/year",
+      "law": "SI 2026/329",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/UniversityCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/329/made",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Placement year at up to 20% of the full fee.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "1955 (2026/27); 2010 (2027/28)"
+    },
+    {
+      "key": "lifelong_learning_entitlement_total",
+      "value": "39160",
+      "unit": "GBP",
+      "law": "Lifelong Learning Entitlement, courses starting from 1 January 2027",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/student-finance-from-1-january-2027",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "480 credits at the 2026/27 fee; will move with the fee cap.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "39160"
+    },
+    {
+      "key": "dfe_plan5_average_debt_and_repayment",
+      "value": "45800 debt; 27900 repaid (2025-26 prices)",
+      "unit": "GBP",
+      "law": "DfE Student loan forecasts for England 2025-26",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://explore-education-statistics.service.gov.uk/find-statistics/student-loan-forecasts-for-england",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "2025/26 starters; 55% forecast to repay in full.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "45800 debt; 27900 repaid (2025-26 prices)"
+    },
+    {
+      "key": "student_loan_final_year_max_2026_27",
+      "value": "10242 away; 13096 London; 8579 at home",
+      "unit": "GBP/year",
+      "law": "Student finance 2026 to 2027",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/UniversityCostCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Final-year maximum maintenance loan.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "10242 away; 13096 London; 8579 at home"
+    },
+    {
+      "key": "ehs_cost_to_epc_c",
+      "value": "12430 average for band E (6002 for D; 17354 for F and G)",
+      "unit": "GBP",
+      "law": "English Housing Survey 2024 energy report",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/collections/english-housing-survey",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Used in the EPC comparison worked example (payback 10.4 years at £1,200 a year).",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "changes_next_fy": "Next energy release expected late January 2027.",
+      "official_value": "12430 average for band E (6002 for D; 17354 for F and G)"
+    },
+    {
+      "key": "mees_max_fine",
+      "value": "5000, rising to 30000 under the Energy Independence Bill",
+      "unit": "GBP",
+      "law": "MEES regulations; Energy Independence Bill",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/domestic-private-rented-property-minimum-energy-efficiency-standard-landlord-guidance",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Bill in Parliament on 24 December 2026.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "5000, rising to 30000 under the Energy Independence Bill"
+    },
+    {
+      "key": "part_l_lighting_efficacy",
+      "value": "75 lm/W; 105 from 24 March 2027",
+      "unit": "lumens per circuit-watt",
+      "law": "Approved Document L (England)",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/conservation-of-fuel-and-power-approved-document-l",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Fixed lighting in new and existing homes.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "75 lm/W; 105 from 24 March 2027"
+    },
+    {
+      "key": "octopus_go_rates_dec_2026",
+      "value": "Go 9.4 off-peak, 33 to 35 day; Intelligent Go from 6.5; Outgoing 12; Prime Outgoing 18 (4pm to 7pm) and 9",
+      "unit": "p/kWh",
+      "law": "Octopus Energy tariffs",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://octopus.energy/smart/go/",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "Read 24 December 2026.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "Go 9.4 off-peak, 33 to 35 day; Intelligent Go from 6.5; Outgoing 12; Prime Outgoing 18 (4pm to 7pm) and 9"
+    },
+    {
+      "key": "regular_saver_top_rates_dec_2026",
+      "value": "Santander 8; Tembo 8; First Direct 7",
+      "unit": "percent AER",
+      "law": "Provider websites",
+      "theme": "savings",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.santander.co.uk/personal/savings-and-investments/savings",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "Checked on the providers' own sites on 24 December 2026.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "Santander 8; Tembo 8; First Direct 7"
+    },
+    {
+      "key": "sfi26_limited_area_actions_limit",
+      "value": "25",
+      "unit": "percent of farm agricultural area",
+      "law": "SFI26 scheme rules, section 4.5",
+      "theme": "agriculture",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/sustainable-farming-incentive-scheme-expanded-offer-for-2024",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "CIPM2, CAHL1 and CAHL2 count towards it. 2027 offer: no dates or rates published.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "25"
+    },
+    {
+      "key": "scottish_low_emission_zones",
+      "value": "Aberdeen, Dundee, Edinburgh, Glasgow",
+      "unit": "",
+      "law": "Transport (Scotland) Act 2019",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.mygov.scot/low-emission-zones",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "£60 (£30 if paid in 14 days), doubling to £480 for cars.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "Aberdeen, Dundee, Edinburgh, Glasgow"
+    },
+    {
+      "key": "edf_goelectric_off_peak_dec_2026",
+      "value": "6.66",
+      "unit": "p/kWh",
+      "law": "EDF Energy tariff",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.edfenergy.com/electric-cars/tariffs",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "11pm to 6am. Read 24 December 2026.",
+      "verified_date": "2026-12-24",
+      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "confidence": "high",
+      "official_value": "6.66"
     }
   ],
   "status_summary": {

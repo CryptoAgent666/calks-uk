@@ -19,6 +19,8 @@ function calculate(oldWatts: number, newWatts: number, bulbs: number, hoursPerDa
   return { oldKwhYear, newKwhYear, savedKwh, annualSaving, oldCostYear, newCostYear, totalLedCost, paybackMonths, lifeYears, lifetimeSaving }
 }
 
+const pos = (v: string) => Math.max(0, parseFloat(v) || 0)
+
 export default function LedSavingsCalculator() {
   const [oldW, setOldW] = useState('60')
   const [newW, setNewW] = useState('8')
@@ -27,7 +29,7 @@ export default function LedSavingsCalculator() {
   const [rate, setRate] = useState('32.69')
   const [cost, setCost] = useState('3')
 
-  const result = useMemo(() => calculate(parseFloat(oldW)||0, parseFloat(newW)||0, parseInt(bulbs)||0, parseFloat(hours)||0, parseFloat(rate)||0, parseFloat(cost)||0), [oldW, newW, bulbs, hours, rate, cost])
+  const result = useMemo(() => calculate(pos(oldW), pos(newW), Math.floor(pos(bulbs)), Math.min(24, pos(hours)), pos(rate), pos(cost)), [oldW, newW, bulbs, hours, rate, cost])
 
   return (
     <div className="space-y-6">

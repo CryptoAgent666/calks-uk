@@ -4064,7 +4064,8 @@
   {
    "was": "£34,225",
    "now": "Corporation Tax with marginal relief on one hundred and fifty thousand",
-   "what": "ct_150k_example (round 13)"
+   "what": "ct_150k_example (round 13)",
+   "ctx": "corporation|profit|marginal"
   },
   {
    "was": "After £8k of tax, net profit is £32k",
@@ -8946,6 +8947,197 @@
    "was": "Dividing the September 2026 UK House Price Index",
    "now": "latest monthly HPI",
    "what": "uk_hpi_average_price_oct_2026 (monitor alert 21 December 2026)"
+  },
+  {
+   "was": "week commencing 14 December 2026",
+   "now": "FUEL_WEEK in fuel-prices.ts",
+   "what": "pump prices (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "averaged 150.60p",
+   "now": "FUEL.petrolExact",
+   "what": "pump prices (December releases sweep 24 December 2026)",
+   "ctx": "litre|pump|average"
+  },
+  {
+   "was": "184.74p a litre",
+   "now": "FUEL.dieselExact",
+   "what": "pump prices (December releases sweep 24 December 2026)",
+   "ctx": "litre|pump|average"
+  },
+  {
+   "was": "£1.51 a litre",
+   "now": "FUEL.petrol",
+   "what": "pump prices (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "£199.31",
+   "now": "INFLATION.worth2000",
+   "what": "inflation examples (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "£249.27",
+   "now": "INFLATION.worth2000Rpi",
+   "what": "inflation examples (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "£39,990.80",
+   "now": "INFLATION.salary2020",
+   "what": "inflation examples (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "12 months to October 2026",
+   "now": "LATEST_INDEX_MONTH.label",
+   "what": "ONS CPI month (December releases sweep 24 December 2026)",
+   "ctx": "CPIH was|RPI|private rent|motor insurance"
+  },
+  {
+   "was": "RPI 4.2%",
+   "now": "INFLATION.rpi",
+   "what": "ONS RPI rate (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "£1,411 a month",
+   "now": "RENT.uk",
+   "what": "ONS average rent (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "£1,472",
+   "now": "RENT.england",
+   "what": "ONS average rent (December releases sweep 24 December 2026)",
+   "ctx": "rent"
+  },
+  {
+   "was": "£33,767",
+   "now": "RENT.equivalent50k",
+   "what": "city comparison example (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "£41,875",
+   "now": "RENT.equivalent60kManchester",
+   "what": "city comparison example (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "£37,775",
+   "now": "RENT.equivalent60kNewcastle",
+   "what": "city comparison example (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "3.5% a year in July to September",
+   "now": "latest ONS regular pay growth",
+   "what": "ons_regular_pay_growth (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "to set their own from a later year",
+   "now": "Scottish property rates are proposed from April",
+   "what": "scottish_property_income_rates (December releases sweep 24 December 2026)"
+  },
+  {
+   "was": "£61,860",
+   "now": "package with the higher fee cap from the second year",
+   "what": "university cost (round 29)"
+  },
+  {
+   "was": "£29,370",
+   "now": "tuition with the higher fee cap from the second year",
+   "what": "university cost (round 29)"
+  },
+  {
+   "was": "4 years (incl. placement)",
+   "now": "separate placement option",
+   "what": "university cost (round 29)"
+  },
+  {
+   "was": "45-week tenancies",
+   "now": "rolling tenancies since the Renters' Rights Act",
+   "what": "university cost (round 29)"
+  },
+  {
+   "was": "roughly £75k and above on Plan 5",
+   "now": "average salary needed to clear a Plan 5 loan",
+   "what": "maintenance loan (round 29)"
+  },
+  {
+   "was": "Buffer strips pay most",
+   "now": "flower-rich margins pay most",
+   "what": "SFI (round 29)"
+  },
+  {
+   "was": "such as a PGCE",
+   "now": "PGCE is funded through undergraduate student finance",
+   "what": "postgraduate loan (round 29)"
+  },
+  {
+   "was": "for households in council tax bands A to D in England from January 2027 (Budget 2026)",
+   "now": "energy payment covers all of Great Britain",
+   "what": "household energy payment (round 29)"
+  },
+  {
+   "was": "7 to 9p per kWh",
+   "now": "Octopus Go off-peak rate",
+   "what": "energy tariffs (round 29)",
+   "ctx": "Octopus Go"
+  },
+  {
+   "was": "£600 to £1,200 a year against a flat rate",
+   "now": "overnight charging saving",
+   "what": "energy tariffs (round 29)"
+  },
+  {
+   "was": "usually moves the property 2 to 3 bands",
+   "now": "a heat pump does not guarantee a better band",
+   "what": "EPC (round 29)"
+  },
+  {
+   "was": "typically jumps 2 to 3 bands",
+   "now": "a heat pump does not guarantee a better band",
+   "what": "EPC (round 29)"
+  },
+  {
+   "was": "five replacement incandescents",
+   "now": "about twenty-five incandescents",
+   "what": "LED (round 29)"
+  },
+  {
+   "was": "most modern LED dimmers are leading-edge",
+   "now": "trailing-edge dimmers",
+   "what": "LED (round 29)"
+  },
+  {
+   "was": "(£140 in Northern Ireland)",
+   "now": "Energy Saving Trust figure for Northern Ireland windows",
+   "what": "double glazing (round 29)"
+  },
+  {
+   "was": "ECO4 runs until",
+   "now": "ECO4 closing date",
+   "what": "EPC grants (round 29)"
+  },
+  {
+   "was": "+1.2% in the year to September 2026",
+   "now": "ONS house price change, October",
+   "what": "rent vs buy (round 29)",
+   "ctx": "long-run assumption|ONS recorded"
+  },
+  {
+   "was": "£14,557",
+   "now": "rent vs buy at the latest ONS growth rate",
+   "what": "rent vs buy (round 29)"
+  },
+  {
+   "was": "Octopus Go at 7.5p",
+   "now": "Octopus Go off-peak rate",
+   "what": "EV tariffs (round 29)"
+  },
+  {
+   "was": "Eon Next Drive",
+   "now": "tariffs read at source",
+   "what": "EV tariffs (round 29)"
+  },
+  {
+   "was": "down to British Gas at 6.4p",
+   "now": "export rates read at source",
+   "what": "SEG (round 29)"
   }
  ]
 }

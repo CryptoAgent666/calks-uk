@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { PETROL_P, EV_HOME_ELEC_P } from '@/data/fuel-prices'
 
 function calculate(annualMiles: number, petrolMpg: number, petrolPriceP: number, evEfficiency: number, homeElecP: number, publicElecP: number, homePct: number) {
   // Petrol costs
@@ -29,13 +30,13 @@ function calculate(annualMiles: number, petrolMpg: number, petrolPriceP: number,
 export default function EVSavingsCalculator() {
   const [miles, setMiles] = useState('10000')
   const [mpg, setMpg] = useState('40')
-  const [petrolP, setPetrolP] = useState('151') // UK average petrol, DESNZ w/c 14 Dec 2026 (150.60p)
+  const [petrolP, setPetrolP] = useState(String(PETROL_P)) // UK average petrol
   const [evEff, setEvEff] = useState('3.5')
-  const [homeElec, setHomeElec] = useState('32.69')
+  const [homeElec, setHomeElec] = useState(String(EV_HOME_ELEC_P))
   const [publicElec, setPublicElec] = useState('70')
   const [homePct, setHomePct] = useState('80')
 
-  const result = useMemo(() => calculate(parseFloat(miles)||0, parseFloat(mpg)||40, parseFloat(petrolP)||151, parseFloat(evEff)||3.5, parseFloat(homeElec)||32.69, parseFloat(publicElec)||70, Number.isNaN(parseFloat(homePct)) ? 80 : parseFloat(homePct)), [miles, mpg, petrolP, evEff, homeElec, publicElec, homePct])
+  const result = useMemo(() => calculate(parseFloat(miles)||0, parseFloat(mpg)||40, parseFloat(petrolP)||PETROL_P, parseFloat(evEff)||3.5, parseFloat(homeElec)||EV_HOME_ELEC_P, parseFloat(publicElec)||70, Number.isNaN(parseFloat(homePct)) ? 80 : parseFloat(homePct)), [miles, mpg, petrolP, evEff, homeElec, publicElec, homePct])
 
   return (
     <div className="space-y-6">

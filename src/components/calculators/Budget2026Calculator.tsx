@@ -481,7 +481,7 @@ export default function Budget2026Calculator() {
             <p className="text-muted-foreground">Enter any rental profit or savings interest above to compare the tax on it this year and next. The rates in 2026/27 are 20%, 40% and 45%.</p>
           )}
           <p className="text-muted-foreground">
-            Finance Bill 2026-27, still before Parliament, would bring in these rates in place of the 22%, 42% and 47% set by Finance Act 2026. The savings rates apply across the UK; the property rates apply in England, Wales and Northern Ireland. Your Personal Savings Allowance here is {formatCurrency(r.psa)} and the £5,000 starting rate limit is unchanged. Rent is taken before any mortgage interest credit, which the <a href="/calculator/landlord-tax-calculator/" className="text-primary underline">landlord tax calculator</a> handles.
+            Finance Bill 2026-27, still before Parliament, would bring in these rates in place of the 22%, 42% and 47% set by Finance Act 2026. The savings rates apply across the UK; the property rates apply in England, Wales and Northern Ireland, and Scotland proposes its own, 25% to 54%. Your Personal Savings Allowance here is {formatCurrency(r.psa)} and the £5,000 starting rate limit is unchanged. Rent is taken before any mortgage interest credit, which the <a href="/calculator/landlord-tax-calculator/" className="text-primary underline">landlord tax calculator</a> handles.
           </p>
           <SourceLine id="savings-rates" />
         </div>

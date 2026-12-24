@@ -116,7 +116,7 @@ export default function BuyToLetYieldCalculator() {
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             <p>Figures are before tax and leave out capital growth. Stamp Duty uses the England and Northern Ireland rates; Scotland (LBTT) and Wales (LTT) differ.</p>
-            <p>For 2026/27, rental profit is taxed at 20%, 40% or 45% (Scottish rates, 19% to 48%, in Scotland) with a 20% credit for mortgage interest. For 2027/28, Finance Act 2026 already sets property rates of 22%, 42% and 47% in England, Wales and Northern Ireland; Budget 2026 plans 24%, 44% and 49% instead, with the credit at 24%, through a Finance Bill that is not yet law.</p>
+            <p>For 2026/27, rental profit is taxed at 20%, 40% or 45% (Scottish rates, 19% to 48%, in Scotland) with a 20% credit for mortgage interest. For 2027/28, Finance Act 2026 already sets property rates of 22%, 42% and 47% in England, Wales and Northern Ireland; Budget 2026 plans 24%, 44% and 49% instead, with the credit at 24%, through a Finance Bill that is not yet law. Scotland proposes 25% to 54% for the same year.</p>
           </div>
         </div>
       )}

@@ -1,10 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, ukIncomeTax, ukPersonalAllowance } from '@/utils'
+import { AVERAGE_RENT, RENT, RENTS_MONTH } from '@/data/ons-rents'
 
 // Prefilled monthly figures. Rent, council tax, energy and water are dated official averages; the rest are
 // illustrative round figures for the user to overwrite.
 const AVERAGES: Record<string, { label: string; avg: number }> = {
-  rent: { label: 'Rent / Mortgage', avg: 1411 }, // ONS average UK private rent, October 2026 (published 18 Nov 2026)
+  rent: { label: 'Rent / Mortgage', avg: AVERAGE_RENT.uk }, // ONS average UK private rent
   council_tax: { label: 'Council Tax', avg: 199 }, // England average Band D 2026/27 £2,392 / 12
   energy: { label: 'Energy (gas + electric)', avg: 181 }, // Ofgem cap 1 Jan to 31 Mar 2027, £2,166.58 / 12
   water: { label: 'Water', avg: 53 }, // Water UK 2026/27 average bill £639 / 12
@@ -91,7 +92,7 @@ export default function CostOfLivingCalculator() {
           </div>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground">Prefilled for a whole household, so overwrite them with your own bills. Rent: ONS UK average, October 2026 (£1,411). Council Tax: England average Band D, 2026/27 (£2,392 a year). Energy: Ofgem cap, January to March 2027 (£2,166 a year). Water: Water UK average, 2026/27 (£639 a year). The other lines are illustrative round figures.</p>
+      <p className="text-xs text-muted-foreground">Prefilled for a whole household, so overwrite them with your own bills. Rent: ONS UK average, {RENTS_MONTH} ({RENT.uk}). Council Tax: England average Band D, 2026/27 (£2,392 a year). Energy: Ofgem cap, January to March 2027 (£2,166 a year). Water: Water UK average, 2026/27 (£639 a year). The other lines are illustrative round figures.</p>
 
       <div className="space-y-4 animate-fade-in-up">
         <div className={`rounded-2xl p-6 text-center ${surplus >= 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>

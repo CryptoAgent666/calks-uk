@@ -5,7 +5,7 @@ const APPLIANCES = [
   { name: 'Kettle', watts: 3000, defaultHours: 0.17 },
   { name: 'Washing Machine', watts: 500, defaultHours: 1 },
   { name: 'Tumble Dryer', watts: 2500, defaultHours: 1 },
-  { name: 'Dishwasher', watts: 1800, defaultHours: 1 },
+  { name: 'Dishwasher (average draw)', watts: 900, defaultHours: 1 },
   { name: 'Oven', watts: 2000, defaultHours: 1 },
   { name: 'Microwave', watts: 800, defaultHours: 0.25 },
   { name: 'TV (55")', watts: 100, defaultHours: 4 },
@@ -34,7 +34,7 @@ export default function ElectricityCostCalculator() {
   const [preset, setPreset] = useState('')
 
   const w = Math.max(0, parseFloat(watts) || 0)
-  const h = Math.max(0, parseFloat(hours) || 0)
+  const h = Math.min(24, Math.max(0, parseFloat(hours) || 0))
   const r = Math.max(0, parseFloat(rate) || 0)
   const result = useMemo(() => calculate(w, h, r), [w, h, r])
 

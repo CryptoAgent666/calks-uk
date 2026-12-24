@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { PETROL_P, DIESEL_P, FUEL_WEEK } from '@/data/fuel-prices'
 
 type Unit = 'miles' | 'km'
 type Efficiency = 'mpg' | 'lper100km'
@@ -28,10 +29,6 @@ function calculate(distance: number, distanceUnit: Unit, fuelPrice: number, effi
   return { cost, litresNeeded, costPerMile, distanceMiles, distanceKm, hmrcAllowance, allowanceMinusFuel }
 }
 
-// UK average pump prices, DESNZ weekly road fuel prices, week commencing 14 December 2026
-// (ULSP 150.60p, ULSD 184.74p per litre). Volatile: users should enter what they paid.
-const PETROL_P = 151
-const DIESEL_P = 185
 
 export default function FuelCostCalculator() {
   const [distance, setDistance] = useState('100')
@@ -69,7 +66,7 @@ export default function FuelCostCalculator() {
               <button key={o.l} onClick={() => setFuelPrice(String(o.v))} className={`flex-1 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors border ${fp === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l} {o.v}p</button>
             ))}
           </div>
-          <p className="text-xs text-muted-foreground mt-1">UK averages, week commencing 14 December 2026 (DESNZ)</p>
+          <p className="text-xs text-muted-foreground mt-1">UK averages, week commencing {FUEL_WEEK} (DESNZ)</p>
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Fuel Efficiency</label>

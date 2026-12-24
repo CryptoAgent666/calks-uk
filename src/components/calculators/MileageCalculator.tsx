@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { PETROL_P } from '@/data/fuel-prices'
 
 // HMRC's approved amount is a tax-free ceiling on what an employer can pay, not money anyone is owed.
 // Paid less: tax relief on the gap. Paid more: the excess is taxable, and Class 1 NI starts only above
@@ -35,7 +36,7 @@ function calculate(annualMiles: number, fuelPriceP: number, mpg: number, employe
 
 export default function MileageCalculator() {
   const [miles, setMiles] = useState('8000')
-  const [fuel, setFuel] = useState('151') // UK average petrol, DESNZ w/c 14 Dec 2026 (150.60p)
+  const [fuel, setFuel] = useState(String(PETROL_P)) // UK average petrol
   const [mpg, setMpg] = useState('40')
   const [employer, setEmployer] = useState('0')
   const [other, setOther] = useState('10')

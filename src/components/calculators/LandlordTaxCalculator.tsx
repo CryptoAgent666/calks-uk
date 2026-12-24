@@ -1,40 +1,41 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, formatPercent, ukIncomeTax, ukPersonalAllowance } from '@/utils'
+import { formatCurrency, formatPercent, ukPersonalAllowance } from '@/utils'
+import { BASIC_RATE_BAND, HIGHER_RATE_LIMIT, SALARY_RATES, PROPERTY_RATES_FROM_2027 } from '@/data/budget-2026'
+import { scottishSliceTax } from '@/data/scottish-income-tax'
 
 type Region = 'ruk' | 'scotland'
+type Year = '2026/27' | '2027/28'
 
-/** Section 24 credit rate for 2026/27 (basic rate). From 6 April 2027 it follows the property basic rate (FA 2026 Sch 1 para 40), a planned 24% under Budget 2026 (Finance Bill 2026-27, not yet law). */
-const FINANCE_COST_CREDIT_RATE = 0.20
+/**
+ * Section 24 credit rate. It follows the UK property basic rate for every landlord, Scottish taxpayers
+ * included (ITTOIA 2005 s274AA(5), amended by FA 2026 Sch 1 para 40): 20% in 2026/27 and a planned 24% in
+ * 2027/28 (Finance Bill 2026-27, not yet law).
+ */
+const CREDIT_RATE: Record<Year, number> = { '2026/27': 0.2, '2027/28': PROPERTY_RATES_FROM_2027.basic }
 
-// Scottish Income Tax 2026/27 on non-savings income (which includes rental
-// profit), as bands of TAXABLE income, i.e. after the Personal Allowance:
-// starter 19% on the first £3,967, basic 20% to £16,956, intermediate 21% to
-// £31,092, higher 42% to £62,430, advanced 45% to £125,140, top 48% above.
-const SCOTTISH_TAXABLE_BANDS = [
-  { rate: 0.19, to: 3_967 },
-  { rate: 0.20, to: 16_956 },
-  { rate: 0.21, to: 31_092 },
-  { rate: 0.42, to: 62_430 },
-  { rate: 0.45, to: 125_140 },
-  { rate: 0.48, to: Infinity },
-]
+/** Tax on a slice of taxable income in England, Wales and NI. The bands are the same in both years. */
+function ukSliceTax(from: number, to: number, rates: { basic: number; higher: number; additional: number }): number {
+  const slice = (lo: number, hi: number) => Math.max(0, Math.min(to, hi) - Math.max(from, lo))
+  return slice(0, BASIC_RATE_BAND) * rates.basic + slice(BASIC_RATE_BAND, HIGHER_RATE_LIMIT) * rates.higher + slice(HIGHER_RATE_LIMIT, Infinity) * rates.additional
+}
 
-function scottishTax(gross: number): number {
-  const taxable = Math.max(0, gross - ukPersonalAllowance(gross))
-  let tax = 0
-  let from = 0
-  for (const band of SCOTTISH_TAXABLE_BANDS) {
-    if (taxable > from) tax += (Math.min(taxable, band.to) - from) * band.rate
-    from = band.to
+/**
+ * Income tax on other income plus rental profit. The profit is the top slice: the Personal Allowance goes to
+ * the other income first, as FA 2026 requires from 2027/28 (in 2026/27 the order makes no difference, because
+ * both are taxed at the same rates).
+ */
+function incomeTax(otherIncome: number, profit: number, region: Region, year: Year): number {
+  const total = otherIncome + profit
+  const allowance = ukPersonalAllowance(total)
+  const otherTaxable = Math.max(0, otherIncome - allowance)
+  const taxable = Math.max(0, total - allowance)
+  if (region === 'scotland') {
+    return scottishSliceTax(0, otherTaxable, year) + scottishSliceTax(otherTaxable, taxable, year, 'propertyRate')
   }
-  return tax
+  return ukSliceTax(0, otherTaxable, SALARY_RATES) + ukSliceTax(otherTaxable, taxable, year === '2026/27' ? SALARY_RATES : PROPERTY_RATES_FROM_2027)
 }
 
-function incomeTax(gross: number, region: Region): number {
-  return region === 'scotland' ? scottishTax(gross) : ukIncomeTax(gross)
-}
-
-function calculate(rentalIncome: number, mortgageInterest: number, expenses: number, otherIncome: number, region: Region = 'ruk') {
+function calculate(rentalIncome: number, mortgageInterest: number, expenses: number, otherIncome: number, region: Region = 'ruk', year: Year = '2026/27') {
   const profit = rentalIncome - expenses
   const taxableProfit = Math.max(0, profit)
   // A property loss is not set against other income: it is carried forward against future rental profits
@@ -44,17 +45,16 @@ function calculate(rentalIncome: number, mortgageInterest: number, expenses: num
   // The tax the rent adds is the bill on everything less the bill on the other
   // income alone. Each figure uses its own Personal Allowance, so the taper
   // above £100k that the rent causes is charged to the rent.
-  const totalTax = incomeTax(totalIncome, region)
-  const taxWithout = incomeTax(otherIncome, region)
-  const taxOnRental = totalTax - taxWithout
+  const totalTax = incomeTax(otherIncome, taxableProfit, region, year)
+  const taxOnRental = totalTax - incomeTax(otherIncome, 0, region, year)
 
-  // Section 24: a basic rate credit on the LOWEST of finance costs, property
-  // profits and adjusted total income above the Personal Allowance. Finance
-  // costs above that limit are carried forward to the next year.
+  // Section 24: a credit on the LOWEST of finance costs, property profits and
+  // adjusted total income above the Personal Allowance. Finance costs above
+  // that limit are carried forward to the next year.
   const incomeAbovePA = Math.max(0, totalIncome - ukPersonalAllowance(totalIncome))
   const relievedInterest = Math.min(Math.max(0, mortgageInterest), taxableProfit, incomeAbovePA)
   const carriedForward = Math.max(0, mortgageInterest - relievedInterest)
-  const mortgageRelief = Math.min(relievedInterest * FINANCE_COST_CREDIT_RATE, totalTax)
+  const mortgageRelief = Math.min(relievedInterest * CREDIT_RATE[year], totalTax)
   const netTaxOnRental = Math.max(0, taxOnRental - mortgageRelief)
 
   // What is left in cash: rent less expenses, mortgage interest and tax.
@@ -72,12 +72,14 @@ export default function LandlordTaxCalculator() {
   const [expenses, setExpenses] = useState('4,000')
   const [other, setOther] = useState('60,000')
   const [region, setRegion] = useState<Region>('ruk')
+  const [year, setYear] = useState<Year>('2026/27')
 
   const ri = parseFloat(rental.replace(/,/g,'')) || 0
   const mi = parseFloat(mortgage.replace(/,/g,'')) || 0
   const ex = parseFloat(expenses.replace(/,/g,'')) || 0
   const oi = parseFloat(other.replace(/,/g,'')) || 0
-  const result = useMemo(() => calculate(ri, mi, ex, oi, region), [ri, mi, ex, oi, region])
+  const result = useMemo(() => calculate(ri, mi, ex, oi, region, year), [ri, mi, ex, oi, region, year])
+  const change = useMemo(() => calculate(ri, mi, ex, oi, region, '2027/28').netTaxOnRental - calculate(ri, mi, ex, oi, region, '2026/27').netTaxOnRental, [ri, mi, ex, oi, region])
 
   return (
     <div className="space-y-6">
@@ -96,6 +98,15 @@ export default function LandlordTaxCalculator() {
         </div>
       </div>
 
+      <div>
+        <p className="block text-sm font-medium mb-2">Tax year</p>
+        <div className="grid grid-cols-2 gap-2">
+          {(['2026/27', '2027/28'] as const).map((y) => (
+            <button key={y} onClick={() => setYear(y)} aria-pressed={year === y} className={`px-3 py-3 rounded-xl text-sm font-medium border ${year === y ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>{y}{y === '2027/28' ? ' (planned rates)' : ''}</button>
+          ))}
+        </div>
+      </div>
+
       {ri > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
@@ -109,7 +120,7 @@ export default function LandlordTaxCalculator() {
               <tr className="border-b border-border/50"><td className="py-2">Expenses</td><td className="text-right tabular-nums">-{formatCurrency(result.expenses)}</td></tr>
               <tr className="border-b border-border font-medium"><td className="py-2">Taxable Rental Profit</td><td className="text-right tabular-nums">{formatCurrency(result.taxableProfit)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income Tax on Rental Profit{region === 'scotland' ? ' (Scottish rates)' : ''}</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.taxOnRental)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2 text-green-600">Section 24 Credit (20% of {formatCurrency(result.relievedInterest)})</td><td className="text-right tabular-nums text-green-600">+{formatCurrency(result.mortgageRelief)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2 text-green-600">Section 24 Credit ({Math.round(CREDIT_RATE[year] * 100)}% of {formatCurrency(result.relievedInterest)})</td><td className="text-right tabular-nums text-green-600">+{formatCurrency(result.mortgageRelief)}</td></tr>
               <tr className="border-b border-border/50 font-medium"><td className="py-2 text-destructive">Tax Due on Rental</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.netTaxOnRental)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Mortgage Interest Paid</td><td className="text-right tabular-nums">-{formatCurrency(result.mortgageInterest)}</td></tr>
               <tr className="font-semibold"><td className="py-2 text-primary">Profit After Interest and Tax</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.netProfit)}</td></tr>
@@ -118,7 +129,9 @@ export default function LandlordTaxCalculator() {
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Under Section 24, mortgage interest is not deducted from rental profit. Instead you get a 20% tax credit, limited to the lower of the interest, your rental profit and your income above the Personal Allowance. Interest that misses out is carried forward. Budget 2026 plans rates of 24%, 44% and 49% for property income in England, Wales and NI from 6 April 2027 (not yet law), and the credit, which follows the property basic rate, would rise to 24%. The figures above use 2026/27 rates and actual expenses; the £1,000 property allowance, which replaces expenses and cannot be combined with the finance cost credit, is not modelled.</p>
+            <p>Under Section 24, mortgage interest is not deducted from rental profit. Instead you get a tax credit, 20% in 2026/27, limited to the lower of the interest, your rental profit and your income above the Personal Allowance. Interest that misses out is carried forward.</p>
+            <p className="mt-2">From 6 April 2027 rent is due to have its own rates: {region === 'scotland' ? '25%, 26%, 27%, 48%, 51% and 54% in Scotland, proposed in the Scottish Budget of 3 December 2026' : '24%, 44% and 49% in England, Wales and Northern Ireland, planned in Budget 2026'}, with a credit of 24% on the interest{region === 'scotland' ? ', the same as in the rest of the UK' : ''}. Neither is law yet. {change >= 0.005 ? `On these figures the tax on your rent would be ${formatCurrency(change)} ${year === '2027/28' ? 'more than in 2026/27' : 'more in 2027/28'}.` : change <= -0.005 ? `On these figures the tax on your rent would be ${formatCurrency(-change)} ${year === '2027/28' ? 'less than in 2026/27' : 'less in 2027/28'}.` : 'On these figures the tax on your rent would not change.'}</p>
+            <p className="mt-2">The figures use actual expenses; the £1,000 property allowance, which replaces expenses and cannot be combined with the finance cost credit, is not modelled.</p>
           </div>
         </div>
       )}

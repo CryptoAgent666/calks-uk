@@ -53,9 +53,9 @@ export default function StocksSharesIsaCalculator() {
 
   const m = parseFloat(monthly.replace(/,/g,'')) || 0
   const c = parseFloat(current.replace(/,/g,'')) || 0
-  const y = parseInt(years) || 0
-  const g = parseFloat(growth) || 0
-  const d = parseFloat(divYield) || 0
+  const y = Math.max(0, Math.min(70, parseInt(years) || 0))
+  const g = Math.max(-50, Math.min(50, parseFloat(growth) || 0))
+  const d = Math.max(-50, Math.min(50, parseFloat(divYield) || 0))
   const result = useMemo(() => calculate(m, c, y, g, d), [m, c, y, g, d])
 
   return (
@@ -68,7 +68,7 @@ export default function StocksSharesIsaCalculator() {
         <div><label className="block text-sm font-medium mb-2">Dividend Yield (%)</label><input type="number" min="0" max="10" step="0.5" value={divYield} onChange={(e) => setDivYield(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Dividend Yield (%)" /></div>
       </div>
 
-      {y > 0 && m > 0 && (
+      {y > 0 && (m > 0 || c > 0) && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">S&S ISA Value in {y} Years</p>

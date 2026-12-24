@@ -1,5 +1,6 @@
 ---
 import { RATES_VERIFIED } from '@/data/site'
+import { ONS_RELEASE } from '@/data/uk-inflation-index'
 
 interface Props {
   lastUpdated?: string
@@ -44,10 +45,11 @@ const VERIFICATION_BY_SLUG: Record<string, string> = {
   // London road-user charges are set by TfL, not DVLA
   'ulez-calculator': 'Checked against Transport for London (TfL) 2026 charges',
   'congestion-charge-calculator': 'Checked against Transport for London (TfL) 2026 charges',
+  'train-season-ticket-calculator': 'Checked against National Rail and TfL 2026 fares',
   // tolls are the operators', city charges TfL's and the councils', fuel prices DESNZ's
   'road-trip-cost-calculator': 'Tolls and city charges checked against the operators and TfL, November 2026; pump prices from DESNZ',
   // index values come straight from the ONS series
-  'inflation-calculator': 'Index values from ONS series D7BT and CHAW, release of 21 October 2026',
+  'inflation-calculator': `Index values from ONS series D7BT, L522 and CHAW, release of ${ONS_RELEASE.published}`,
   // the cap is Ofgem's, the savings evidence DESNZ's, and the tariff examples one supplier's
   'smart-meter-calculator': 'Checked against Ofgem, DESNZ, Citizens Advice and Octopus Energy tariffs, November 2026',
   // the legal figures come from HSE and the 1969 Act; the premium rates are the site's own indicative assumptions

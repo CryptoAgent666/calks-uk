@@ -69,6 +69,7 @@ export default function RegularSavingsCalculator() {
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>Note: regular saver accounts typically have a 12-month term with a fixed monthly deposit limit (often £25-£500). The effective return on a 12-month regular saver at {r}% AER is roughly half the headline rate because you only earn interest on the average balance. Interest is added monthly at the rate that compounds to exactly {r}% over a year.</p>
+            {t > 12 && <p className="mt-2">Most regular savers end or drop to a lower rate after 12 months. This result assumes {r}% for all {t} months.</p>}
           </div>
         </div>
       )}

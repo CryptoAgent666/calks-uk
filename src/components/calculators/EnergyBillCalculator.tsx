@@ -10,11 +10,13 @@ const GAS_STANDING = 29.65 // p/day
 
 // hasGas = false: no gas supply (all-electric home), so no gas units and no gas standing charge.
 // A home with a gas meter but zero use still pays the gas standing charge.
-function calculate(elecKwh: number, gasKwh: number, hasGas = true) {
-  const elecStanding = ELEC_STANDING * 365 / 100
-  const gasStanding = hasGas ? GAS_STANDING * 365 / 100 : 0
-  const elecCost = (elecKwh * ELEC_UNIT / 100) + elecStanding
-  const gasCost = hasGas ? (gasKwh * GAS_UNIT / 100) + gasStanding : 0
+const CAP_RATES = { elecUnit: ELEC_UNIT, elecStanding: ELEC_STANDING, gasUnit: GAS_UNIT, gasStanding: GAS_STANDING }
+
+function calculate(elecKwh: number, gasKwh: number, hasGas = true, rates = CAP_RATES) {
+  const elecStanding = rates.elecStanding * 365 / 100
+  const gasStanding = hasGas ? rates.gasStanding * 365 / 100 : 0
+  const elecCost = (elecKwh * rates.elecUnit / 100) + elecStanding
+  const gasCost = hasGas ? (gasKwh * rates.gasUnit / 100) + gasStanding : 0
   const totalAnnual = elecCost + gasCost
 
   return {
@@ -30,10 +32,22 @@ export default function EnergyBillCalculator() {
   const [elec, setElec] = useState('2500')
   const [gas, setGas] = useState('9500')
   const [noGas, setNoGas] = useState(false)
+  const [ownRates, setOwnRates] = useState(false)
+  const [rates, setRates] = useState({ elecUnit: String(ELEC_UNIT), elecStanding: String(ELEC_STANDING), gasUnit: String(GAS_UNIT), gasStanding: String(GAS_STANDING) })
 
   const e = Math.max(0, parseFloat(elec) || 0)
   const g = Math.max(0, parseFloat(gas) || 0)
-  const result = useMemo(() => calculate(e, g, !noGas), [e, g, noGas])
+  const result = useMemo(() => {
+    const num = (v: string) => Math.max(0, parseFloat(v) || 0)
+    const used = ownRates
+      ? { elecUnit: num(rates.elecUnit), elecStanding: num(rates.elecStanding), gasUnit: num(rates.gasUnit), gasStanding: num(rates.gasStanding) }
+      : CAP_RATES
+    return calculate(e, g, !noGas, used)
+  }, [e, g, noGas, ownRates, rates])
+  const rateFields: [keyof typeof rates, string][] = [
+    ['elecUnit', 'Electricity (p/kWh)'], ['elecStanding', 'Electricity standing (p/day)'],
+    ...(noGas ? [] : [['gasUnit', 'Gas (p/kWh)'], ['gasStanding', 'Gas standing (p/day)']] as [keyof typeof rates, string][]),
+  ]
 
   return (
     <div className="space-y-6">
@@ -55,6 +69,21 @@ export default function EnergyBillCalculator() {
       <div>
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={noGas} onChange={(e) => setNoGas(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">No gas supply (electricity only)</span></label>
         <p className="text-xs text-muted-foreground mt-1">Tick only if the home has no gas meter. With a gas meter the standing charge applies even if you use no gas.</p>
+      </div>
+
+      <div>
+        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={ownRates} onChange={(e) => setOwnRates(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Use the rates on my bill</span></label>
+        <p className="text-xs text-muted-foreground mt-1">For a fixed tariff, Northern Ireland or a heat network. The Ofgem cap covers default tariffs in England, Scotland and Wales only.</p>
+        {ownRates && (
+          <div className={`grid grid-cols-2 gap-3 mt-3 ${noGas ? '' : 'sm:grid-cols-4'}`}>
+            {rateFields.map(([key, label]) => (
+              <div key={key}>
+                <label className="block text-xs font-medium mb-1">{label}</label>
+                <input type="number" min="0" step="0.01" value={rates[key]} onChange={(e) => setRates({ ...rates, [key]: e.target.value })} className="w-full rounded-xl border border-input bg-background px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={label} />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="space-y-4 animate-fade-in-up">
@@ -80,11 +109,12 @@ export default function EnergyBillCalculator() {
         </div>
 
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
+          {ownRates && <p>The result uses your own rates. For comparison:</p>}
           <p className="font-medium text-foreground">Ofgem price cap rates, 1 January to 31 March 2027 (Direct Debit, GB average):</p>
           <p>Electricity: {ELEC_UNIT}p/kWh + {ELEC_STANDING}p/day standing charge</p>
           {!noGas && <p>Gas: {GAS_UNIT}p/kWh + {GAS_STANDING}p/day standing charge</p>}
           <p className="text-xs">No VAT on electricity in Great Britain from 1 October 2026 to 1 July 2027; gas rates include 5% VAT.</p>
-          <p className="text-xs">Not deducted here: the £100 Household Energy Payment for households in council tax bands A to D in England from January 2027 (Budget 2026).</p>
+          <p className="text-xs">Not deducted here: the one-off £100 energy payment for homes in council tax bands A to D in England, Wales and Scotland. Wales and Scotland also include higher bands on Council Tax Reduction.</p>
         </div>
       </div>
     </div>

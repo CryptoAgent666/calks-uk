@@ -77,7 +77,7 @@ export default function MOTDateCalculator() {
           <div className={`rounded-2xl p-6 text-center ${result.isOverdue ? 'bg-destructive/10' : result.canBookNow ? 'bg-orange-100 dark:bg-orange-950' : 'bg-green-100 dark:bg-green-950'}`}>
             <p className="text-sm text-muted-foreground">{result.isOverdue ? 'MOT Overdue!' : 'Next MOT Due'}</p>
             <p className={`text-2xl font-bold mt-1 ${result.isOverdue ? 'text-destructive' : 'text-foreground'}`}>{result.nextMOT}</p>
-            <p className="text-sm text-muted-foreground mt-1">{result.isOverdue ? `${result.daysUntil} days overdue — do not drive!` : `${result.daysUntil} days away`}</p>
+            <p className="text-sm text-muted-foreground mt-1">{result.isOverdue ? `${result.daysUntil} ${result.daysUntil === 1 ? 'day' : 'days'} overdue. You can only drive to a repair or a booked MOT.` : `${result.daysUntil} ${result.daysUntil === 1 ? 'day' : 'days'} away`}</p>
           </div>
           {!result.isOverdue && (
             <div className="rounded-xl bg-primary/10 p-4 text-center text-sm">Earliest MOT that keeps your renewal date: <span className="font-medium">{result.earliestBooking}</span>{result.canBookNow ? ' (that window is open now)' : ''}</div>

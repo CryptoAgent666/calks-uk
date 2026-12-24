@@ -41,7 +41,7 @@ export default function EmployersLiabilityCalculator() {
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyPremium)}/month &middot; {formatCurrency(result.premiumPerEmployee)}/employee</p>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Rate</p><p className="text-lg font-bold">£{result.ratePerThousand}/£1K wages</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Rate</p><p className="text-lg font-bold">£{result.ratePerThousand.toFixed(2)}/£1K wages</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Min Cover Required</p><p className="text-lg font-bold">£{(result.minCover/1e6).toFixed(0)}M</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Per Employee</p><p className="text-lg font-bold">{formatCurrency(result.premiumPerEmployee)}</p></div>
           </div>

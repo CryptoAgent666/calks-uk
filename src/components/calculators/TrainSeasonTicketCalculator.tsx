@@ -30,8 +30,8 @@ export default function TrainSeasonTicketCalculator() {
   const [weeks, setWeeks] = useState('48')
 
   const f = parseFloat(fare) || 0
-  const d = parseInt(days) || 5
-  const w = parseInt(weeks) || 48
+  const d = Math.min(7, Math.max(0, parseInt(days) || 0))
+  const w = Math.min(52, Math.max(0, parseInt(weeks) || 0))
   const result = useMemo(() => calculate(f, d, w), [f, d, w])
 
   return (
@@ -42,7 +42,7 @@ export default function TrainSeasonTicketCalculator() {
         <div><label className="block text-sm font-medium mb-2">Weeks per Year</label><input type="number" min="1" max="52" value={weeks} onChange={(e) => setWeeks(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Weeks per Year" /></div>
       </div>
 
-      {f > 0 && (
+      {f > 0 && d > 0 && w > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="space-y-2">
             {result.options.map((opt, i) => (
@@ -61,7 +61,7 @@ export default function TrainSeasonTicketCalculator() {
           <div className="rounded-xl bg-primary/10 p-4 text-center text-sm">
             <p>Best option saves you <span className="font-bold text-primary">{formatCurrency(result.saving)}/year</span> vs worst option</p>
           </div>
-          <p className="text-xs text-muted-foreground text-center">Estimates based on typical season-ticket ratios (weekly 3.6 × the day return, monthly 3.84 × weekly, annual 40 × weekly); check the National Rail season ticket calculator for your route.</p>
+          <p className="text-xs text-muted-foreground text-center">Estimates based on typical season-ticket ratios (weekly 3.6 × the day return, monthly 3.84 × weekly, annual 40 × weekly, with monthly shown as 12 tickets); check the National Rail season ticket calculator for your route.</p>
         </div>
       )}
     </div>

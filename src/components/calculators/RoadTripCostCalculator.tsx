@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { PETROL_P } from '@/data/fuel-prices'
 
 function calculate(distanceMiles: number, mpg: number, fuelPriceP: number, passengers: number, tolls: number, parking: number) {
   const gallons = distanceMiles / mpg
@@ -20,14 +21,14 @@ function calculate(distanceMiles: number, mpg: number, fuelPriceP: number, passe
 export default function RoadTripCostCalculator() {
   const [distance, setDistance] = useState('300')
   const [mpg, setMpg] = useState('40')
-  const [fuel, setFuel] = useState('151') // UK average petrol, DESNZ w/c 14 Dec 2026 (150.60p)
+  const [fuel, setFuel] = useState(String(PETROL_P)) // UK average petrol
   const [passengers, setPassengers] = useState('2')
   const [tolls, setTolls] = useState('0')
   const [parking, setParking] = useState('10')
 
   const d = parseFloat(distance) || 0
   const m = parseFloat(mpg) || 40
-  const f = parseFloat(fuel) || 151
+  const f = parseFloat(fuel) || PETROL_P
   const p = parseInt(passengers) || 1
   const t = parseFloat(tolls) || 0
   const pk = parseFloat(parking) || 0

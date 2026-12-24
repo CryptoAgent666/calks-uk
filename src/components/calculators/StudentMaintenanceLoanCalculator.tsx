@@ -41,7 +41,11 @@ export default function StudentMaintenanceLoanCalculator() {
   const [income, setIncome] = useState('40000')
   const [living, setLiving] = useState<LivingSituation>('home_away')
 
-  const i = parseFloat(income.replace(/,/g, '')) || 0
+  // £0 income means the full loan, so text that is not a number must not be read as zero
+  const cleaned = income.replace(/[£,\s]/g, '')
+  const parsed = cleaned === '' ? NaN : Number(cleaned)
+  const valid = Number.isFinite(parsed) && parsed >= 0
+  const i = valid ? parsed : 0
   const result = useMemo(() => calculate(i, living), [i, living])
 
   return (
@@ -51,20 +55,21 @@ export default function StudentMaintenanceLoanCalculator() {
         <div><label className="block text-sm font-medium mb-2">Living Situation</label><select value={living} onChange={(e) => setLiving(e.target.value as LivingSituation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Living Situation"><option value="home_parents">Living with Parents</option><option value="home_away">Away from Home</option><option value="london">London</option></select></div>
       </div>
 
-      <div className="space-y-4 animate-fade-in-up">
+      {!valid && <p className="text-sm text-muted-foreground">Enter your household income as a number, for example 40000.</p>}
+      {valid && <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Estimated Maintenance Loan</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.loan)}/year</p>
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.termlyLoan)}/term &middot; {formatCurrency(result.weeklyLoan)}/week</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Maximum Loan</p><p className="text-lg font-bold">{formatCurrency(result.max)}</p><p className="text-xs text-muted-foreground">Income under £25K</p></div>
+          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Maximum Loan</p><p className="text-lg font-bold">{formatCurrency(result.max)}</p><p className="text-xs text-muted-foreground">Income £25,000 or less</p></div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Minimum Loan</p><p className="text-lg font-bold">{formatCurrency(result.min)}</p><p className="text-xs text-muted-foreground">Income from {formatCurrency(result.minFrom)}</p></div>
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>England rates 2026/27, for a dependent full-year student who is not entitled to benefits. Scotland, Wales and NI have different rates. Above £25,000 the loan falls by £1 for roughly every £6.36 to £6.54 of household income, then stops falling at the basic rate shown. Final-year students and students entitled to benefits are assessed on different figures. Apply via Student Finance England.</p>
+          <p>England rates 2026/27, for a dependent full-year student who is not entitled to benefits. Scotland, Wales and NI have different rates. Above £25,000 the loan falls by £1 for roughly every £6.36 to £6.54 of household income, then stops falling at the basic rate shown. Final-year students and students entitled to benefits are assessed on different figures. Care leavers can take the maximum loan whatever the household income. Apply via Student Finance England.</p>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }
