@@ -1,6 +1,9 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
+const MAX_RETURN = 20
+const MAX_YEARS = 60
+
 // Value of £1 paid in at the end of each month for `months` months
 function fvFactor(monthlyReturn: number, months: number) {
   return monthlyReturn > 0 ? (Math.pow(1 + monthlyReturn, months) - 1) / monthlyReturn : months
@@ -39,10 +42,12 @@ export default function CostOfDelayCalculator() {
   const [delay, setDelay] = useState('5')
   const [total, setTotal] = useState('30')
 
-  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
-  const r = parseFloat(returnRate) || 0
-  const d = parseInt(delay) || 0
-  const t = parseInt(total) || 0
+  // Returns of 0% to 20% a year and up to 60 years; a negative delay or amount counts as zero
+  const m = Math.max(0, parseFloat(monthly.replace(/[£,\s]/g, '')) || 0)
+  const r = Math.min(MAX_RETURN, Math.max(0, parseFloat(returnRate) || 0))
+  const d = Math.min(MAX_YEARS, Math.max(0, parseInt(delay) || 0))
+  const t = Math.min(MAX_YEARS, Math.max(0, parseInt(total) || 0))
+  const bounded = parseFloat(returnRate) < 0 || parseFloat(returnRate) > MAX_RETURN || parseInt(delay) < 0 || parseInt(delay) > MAX_YEARS || parseInt(total) > MAX_YEARS
   const result = useMemo(() => calculate(m, r, d, t), [m, r, d, t])
   const comparison = useMemo(() => [0, 1, 5, 10, d].filter((x, i, a) => x < t && a.indexOf(x) === i).sort((a, b) => a - b).map(delay => ({ delay, ...calculate(m, r, delay, t) })), [m, r, d, t])
 
@@ -50,10 +55,12 @@ export default function CostOfDelayCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div><label className="block text-sm font-medium mb-2">Monthly Investment</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={monthly} onChange={(e) => setMonthly(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Investment" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Expected Return (%)</label><input type="number" min="1" max="15" step="0.5" value={returnRate} onChange={(e) => setReturnRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Expected Return (%)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Delay (years)</label><input type="number" min="1" max="20" value={delay} onChange={(e) => setDelay(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Delay (years)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Total Horizon (years)</label><input type="number" min="5" max="50" value={total} onChange={(e) => setTotal(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total Horizon (years)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Expected Return (%)</label><input type="number" min="0" max={MAX_RETURN} step="0.5" value={returnRate} onChange={(e) => setReturnRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Expected Return (%)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Delay (years)</label><input type="number" min="0" max={MAX_YEARS} value={delay} onChange={(e) => setDelay(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Delay (years)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Total Horizon (years)</label><input type="number" min="1" max={MAX_YEARS} value={total} onChange={(e) => setTotal(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total Horizon (years)" /></div>
       </div>
+
+      {bounded && <p className="text-sm text-muted-foreground">Worked out at {r}% a year, a delay of {d} years and a horizon of {t} years. The calculator covers returns of 0% to {MAX_RETURN}% and up to {MAX_YEARS} years.</p>}
 
       {m > 0 && t <= d && (
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
@@ -73,7 +80,8 @@ export default function CostOfDelayCalculator() {
             <div className="rounded-xl border border-border p-4 text-center"><p className="text-sm font-medium">Start in {d} Years</p><p className="text-2xl font-bold mt-1">{formatCurrency(result.balanceDelayed)}</p><p className="text-xs text-muted-foreground">Invested: {formatCurrency(result.totalInvestedDelayed)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>To finish level with starting now, you would need to invest <span className="font-medium text-foreground">{formatCurrency(result.catchUpMonthly)}</span> a month from year {d + 1}, {((result.catchUpMonthly / m - 1) * 100).toFixed(0)}% more than {formatCurrency(m)}.</p>
+            <p>To finish level with starting now, you would need to invest <span className="font-medium text-foreground">{formatCurrency(result.catchUpMonthly)}</span> a month from year {d + 1}, {Math.round((result.catchUpMonthly / m - 1) * 100)}% more than {formatCurrency(m)}.</p>
+            <p className="mt-1">The return is an assumption, before charges and inflation. Investments can fall as well as rise, so waiting can also turn out cheaper than this shows.</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

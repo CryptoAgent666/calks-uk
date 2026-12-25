@@ -1,10 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { buyerLegalFee, LEASEHOLD_EXTRA, registrationFee, SALE_CONVEYANCING, SEARCHES } from '@/data/moving-costs'
 
 type MatterType = 'conveyancing_buy' | 'conveyancing_sell' | 'divorce' | 'will' | 'probate' | 'employment'
 
 // Solicitor fees here are the site's rough estimates, not official or survey figures.
-// Conveyancing fees come from conveyancingFee() below, so buying and selling share one scale.
+// Conveyancing uses the same figures as the moving cost and home buying calculators (moving-costs.ts), which include VAT.
 const MATTERS: Record<MatterType, { name: string; baseFee: number; description: string }> = {
   conveyancing_buy: { name: 'Conveyancing (Buying)', baseFee: 0, description: 'Legal fees for purchasing a property' },
   conveyancing_sell: { name: 'Conveyancing (Selling)', baseFee: 0, description: 'Legal fees for selling a property' },
@@ -17,34 +18,22 @@ const MATTERS: Record<MatterType, { name: string; baseFee: number; description: 
 const DIVORCE_COURT_FEE = 628 // gov.uk/divorce
 const PROBATE_FEE = 526 // estates over £5,000 (gov.uk/applying-for-probate/fees)
 const PROBATE_FEE_THRESHOLD = 5_000
-const SEARCHES_ESTIMATE = 300 // rough estimate
 const BANK_TRANSFER_ESTIMATE = 40 // rough estimate
 const SALE_DISBURSEMENTS_ESTIMATE = 100 // rough estimate
 const TRIBUNAL_EXPENSES_ESTIMATE = 200 // rough allowance; a tribunal claim itself carries no fee (gov.uk/employment-tribunals)
 
-function conveyancingFee(propertyValue: number) {
-  if (propertyValue > 500_000) return 2000
-  if (propertyValue > 300_000) return 1700
-  if (propertyValue > 200_000) return 1500
-  return 1200
-}
-
-// HM Land Registry Scale 1, portal fee for a whole-title transfer (from 9 Dec 2024)
-function landRegistryFee(price: number) {
-  if (price <= 80_000) return 20
-  if (price <= 100_000) return 40
-  if (price <= 200_000) return 100
-  if (price <= 500_000) return 150
-  if (price <= 1_000_000) return 295
-  return 500
+/** The legal fee before VAT. */
+function conveyancingFee(selling: boolean, propertyValue: number, leasehold: boolean) {
+  const withVat = (selling ? SALE_CONVEYANCING - SALE_DISBURSEMENTS_ESTIMATE : buyerLegalFee(propertyValue)) + (leasehold ? LEASEHOLD_EXTRA : 0)
+  return withVat / 1.2
 }
 
 function getDisbursements(matter: MatterType, propertyValue: number, estateValue: number) {
   switch (matter) {
     case 'conveyancing_buy':
       return [
-        { label: 'Land Registry fee (online)', amount: landRegistryFee(propertyValue) },
-        { label: 'Searches (rough estimate)', amount: SEARCHES_ESTIMATE },
+        { label: 'Land Registry fee (online)', amount: registrationFee('england', propertyValue, false) },
+        { label: 'Searches (rough estimate)', amount: SEARCHES },
         { label: 'Bank transfer fee (rough estimate)', amount: BANK_TRANSFER_ESTIMATE },
       ]
     case 'conveyancing_sell':
@@ -60,9 +49,9 @@ function getDisbursements(matter: MatterType, propertyValue: number, estateValue
   }
 }
 
-function calculate(matter: MatterType, propertyValue: number, estateValue: number) {
+function calculate(matter: MatterType, propertyValue: number, estateValue: number, leasehold: boolean) {
   const info = MATTERS[matter]
-  const fee = matter.startsWith('conveyancing') ? conveyancingFee(propertyValue) : info.baseFee
+  const fee = matter.startsWith('conveyancing') ? conveyancingFee(matter === 'conveyancing_sell', propertyValue, leasehold) : info.baseFee
   const vat = fee * 0.20 // VAT on the solicitor's fee only, not on the disbursements listed
   const items = getDisbursements(matter, propertyValue, estateValue)
   const disbursements = items.reduce((sum, item) => sum + item.amount, 0)
@@ -72,8 +61,8 @@ function calculate(matter: MatterType, propertyValue: number, estateValue: numbe
 }
 
 const NOTES: Record<MatterType, string> = {
-  conveyancing_buy: 'Solicitor fee, searches and bank transfer fee are rough estimates, not official or survey figures. The Land Registry fee is the HM Land Registry online rate for a transfer of a whole registered title in England and Wales. Stamp Duty is separate.',
-  conveyancing_sell: 'Solicitor fee and disbursements are rough estimates, not official or survey figures. The same fee scale is used for buying and selling; selling has fewer disbursements.',
+  conveyancing_buy: 'Solicitor fee, searches and bank transfer fee are estimates. The HomeOwners Alliance puts the average buyer at £1,509 with VAT, searches and registration (December 2026), so this leaves some room. The Land Registry fee is the HM Land Registry online rate for a transfer of a whole registered title in England and Wales. Stamp Duty is separate.',
+  conveyancing_sell: 'One flat estimate at any price, close to the averages published for sellers: £929 (HomeOwners Alliance) and £1,023 (Compare My Move), VAT and disbursements included. A leasehold seller also pays the managing agent £300 to £800 for an information pack, which is not in the total.',
   divorce: 'Solicitor fee is a rough estimate, not an official or survey figure. The court fee is the GOV.UK divorce application fee.',
   will: 'Solicitor fee is a rough estimate, not an official or survey figure.',
   probate: 'The solicitor fee is one flat rough estimate for a simple estate and does not rise with the value you enter. Some firms charge a percentage of the estate instead, which can cost far more on a large estate. The estate value only decides the GOV.UK application fee: £526 over £5,000 and nothing at or below it.',
@@ -84,10 +73,11 @@ export default function SolicitorFeeCalculator() {
   const [matter, setMatter] = useState<MatterType>('conveyancing_buy')
   const [value, setValue] = useState('300000')
   const [estate, setEstate] = useState('300000')
+  const [leasehold, setLeasehold] = useState(false)
 
   const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const e = parseFloat(estate.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(matter, v, e), [matter, v, e])
+  const result = useMemo(() => calculate(matter, v, e, leasehold), [matter, v, e, leasehold])
   const isConveyancing = matter.startsWith('conveyancing')
   const isProbate = matter === 'probate'
   const ready = isConveyancing ? v > 0 : isProbate ? e > 0 : true
@@ -99,6 +89,7 @@ export default function SolicitorFeeCalculator() {
         {isConveyancing && <div><label className="block text-sm font-medium mb-2">Property Value</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={value} onChange={(ev) => setValue(ev.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Property Value" /></div></div>}
         {isProbate && <div><label className="block text-sm font-medium mb-2">Estate Value</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={estate} onChange={(ev) => setEstate(ev.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Estate Value" /></div></div>}
       </div>
+      {isConveyancing && <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={leasehold} onChange={(ev) => setLeasehold(ev.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">The property is leasehold (about £{LEASEHOLD_EXTRA} more)</span></label>}
 
       {!ready && <p className="text-sm text-muted-foreground">Enter a value above to see the estimate.</p>}
       {ready && (

@@ -64,7 +64,7 @@ const LTT_HIGHER: Band[] = [
 const SDLT_ADDITIONAL = 0.05 // since 31 October 2024
 const SDLT_NON_RESIDENT = 0.02 // since 1 April 2021
 const LBTT_ADS = 0.08 // since 5 December 2024
-const ADDITIONAL_MIN_PRICE = 40_000 // no surcharge or higher rates below £40,000 in any nation
+export const ADDITIONAL_MIN_PRICE = 40_000 // no surcharge or higher rates below £40,000 in any nation
 
 function bandTax(price: number, bands: Band[]) {
   let tax = 0
@@ -118,7 +118,18 @@ export function registrationFee(nation: Nation, price: number, mortgaged: boolea
 export const VAT = 0.2
 export const DEFAULT_AGENT_PCT = 1 // plus VAT; averages quoted for 2026 run from about 1.1% to 1.4% including VAT
 const REDIRECTION_12_MONTHS = 95 // Royal Mail, one person, prices from April 2026
-const SALE_CONVEYANCING = 1_000 // HomeOwners Alliance £929, Compare My Move £1,023, VAT and disbursements included
+export const SALE_CONVEYANCING = 1_000 // HomeOwners Alliance £929, Compare My Move £1,023, VAT and disbursements included
+export const SEARCHES = 300 // HomeOwners Alliance: a package typically costs £250 to £450
+export const LEASEHOLD_EXTRA = 300 // HomeOwners Alliance: around £300 more in legal fees on a leasehold home
+
+/**
+ * The buyer's legal fee, VAT included and before searches and registration. One scale for every page that
+ * shows it (moving cost, home buying, first-time buyer, solicitor fee). HomeOwners Alliance puts the average
+ * buyer's bill at £1,509 with VAT, searches and registration, so this sits a little above the average.
+ */
+export function buyerLegalFee(price: number) {
+  return price < 250_000 ? 1200 : price < 500_000 ? 1500 : 2000
+}
 const EPC = 65 // HomeOwners Alliance and Which?, 2026
 const HOME_REPORT = 450 // Scotland: Compare My Move average £433, rounded up; it includes the energy report
 
@@ -127,8 +138,8 @@ export function defaultCosts(nation: Nation, price: number, mortgaged: boolean, 
   const buying = price > 0
   const selling = salePrice > 0
   return {
-    conveyancing: !buying ? 0 : price < 250_000 ? 1200 : price < 500_000 ? 1500 : 2000,
-    searches: buying ? 300 : 0,
+    conveyancing: buying ? buyerLegalFee(price) : 0,
+    searches: buying ? SEARCHES : 0,
     // In Scotland the seller's Home Report already contains a survey
     survey: !buying || nation === 'scotland' ? 0 : price < 250_000 ? 400 : price < 500_000 ? 600 : 1000,
     mortgageFee: buying && mortgaged ? 999 : 0,

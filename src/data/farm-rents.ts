@@ -23,7 +23,7 @@ export type AgreementId = 'all' | 'fbt' | 'fat' | 'seasonal' | 'informal'
 
 export const AGREEMENTS: Record<AgreementId, string> = {
   all: 'All agreements',
-  fbt: 'Farm Business Tenancy (from Sept 1995)',
+  fbt: 'Farm Business Tenancy (1995 on)',
   fat: '1986 Act / FAT (before Sept 1995)',
   seasonal: 'Seasonal let or grazing licence',
   informal: 'Informal agreement',

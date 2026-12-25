@@ -16,6 +16,9 @@ export const NMW_EFFECTIVE_FROM = '1 April 2026'
 export const NMW_SOURCE_URL = 'https://www.gov.uk/national-minimum-wage-rates'
 
 /** Rates from 1 April 2026 (the only legal minimums until 31 March 2027). */
+/** Shorter names for dropdowns, which cut long text off on phones. */
+export const NMW_SHORT: Record<NmwBand, string> = { '21plus': 'Age 21 and over', '18to20': 'Age 18-20', under18: 'Under 18', apprentice: 'Apprentice' }
+
 export const NMW_RATES: Record<NmwBand, { rate: number; name: string }> = {
   '21plus': { rate: 12.71, name: 'National Living Wage (21+)' },
   '18to20': { rate: 10.85, name: 'Age 18-20' },

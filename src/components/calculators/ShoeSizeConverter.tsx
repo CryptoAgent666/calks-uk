@@ -1,21 +1,22 @@
 import { useState, useMemo } from 'react'
 
-// UK to EU from the Clarks size guide (Clarks EU column). Clarks lists no UK 11.5 or
-// 12.5, so those two EU sizes are the midpoints of the sizes either side.
-const UK_TO_EU: [number, number][] = [
-  [3, 35.5], [3.5, 36], [4, 37], [4.5, 37.5], [5, 38], [5.5, 39], [6, 39.5], [6.5, 40], [7, 41], [7.5, 41.5],
-  [8, 42], [8.5, 42.5], [9, 43], [9.5, 44], [10, 44.5], [10.5, 45], [11, 46], [11.5, 46.5], [12, 47], [12.5, 47.5], [13, 48],
+// UK size, EU size and foot length in mm from the Clarks UK fit guide (EU and foot length columns).
+// Clarks lists no UK 11.5 or 12.5, so those two rows are the midpoints of the sizes either side.
+const ADULT: [number, number, number][] = [
+  [3, 35.5, 221], [3.5, 36, 225], [4, 37, 229], [4.5, 37.5, 233], [5, 38, 237], [5.5, 39, 241], [6, 39.5, 246], [6.5, 40, 250],
+  [7, 41, 254], [7.5, 41.5, 258], [8, 42, 263], [8.5, 42.5, 267], [9, 43, 272], [9.5, 44, 276], [10, 44.5, 280], [10.5, 45, 285],
+  [11, 46, 289], [11.5, 46.5, 293], [12, 47, 298], [12.5, 47.5, 302], [13, 48, 306], [14, 49.5, 314],
 ]
+// US men's = UK + 1 and US women's = UK + 2.5, as on Nike's UK charts
+const SIZES = ADULT.map(([uk, eu, mm]) => ({ uk, eu, us_m: uk + 1, us_w: uk + 2.5, cm: mm / 10 }))
 
-// UK = US men's − 1 = US women's − 2.5, and UK = 3 × foot length in inches − 23.5
-// (J. S. Gilstrap, Paris Point / Barleycorn Sizing System)
-const SIZES = UK_TO_EU.map(([uk, eu]) => ({
-  uk,
-  eu,
-  us_m: uk + 1,
-  us_w: uk + 2.5,
-  cm: Math.round((((uk + 23.5) / 3) * 2.54) * 10) / 10,
-}))
+// Children's sizes from the same guide. They run to 13.5 and then start again at 1.
+const CHILD: [string, number, number][] = [
+  ['2', 17.5, 101], ['2.5', 18, 105], ['3', 18.5, 109], ['3.5', 19, 113], ['4', 20, 117], ['4.5', 20.5, 122], ['5', 21, 126], ['5.5', 22, 130],
+  ['6', 22.5, 134], ['6.5', 23, 138], ['7', 24, 142], ['7.5', 25, 147], ['8', 25.5, 151], ['8.5', 26, 155], ['9', 27, 159], ['9.5', 27.5, 164],
+  ['10', 28, 168], ['10.5', 28.5, 172], ['11', 29, 176], ['11.5', 29.5, 181], ['12', 30, 185], ['12.5', 31, 189], ['13', 32, 193], ['13.5', 32.5, 198],
+  ["1 (older)", 33, 202], ["1.5 (older)", 33.5, 206], ["2 (older)", 34, 210], ["2.5 (older)", 35, 214],
+]
 
 type System = 'uk' | 'eu' | 'us_m' | 'us_w' | 'cm'
 
@@ -40,6 +41,28 @@ function rangeFor(system: System) {
 function inRange(system: System, value: number) {
   const { min, max, slack } = rangeFor(system)
   return value >= min - slack && value <= max + slack
+}
+
+function ChildSizes() {
+  const [row, setRow] = useState(16) // UK 10
+  const [uk, eu, mm] = CHILD[row]
+  return (
+    <div className="rounded-xl border border-border p-5 space-y-4">
+      <h3 className="font-semibold">Children's Sizes</h3>
+      <div>
+        <label htmlFor="child-size" className="block text-sm font-medium mb-2">Children's UK size</label>
+        <select id="child-size" value={row} onChange={(e) => setRow(Number(e.target.value))} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
+          {CHILD.map(([size, , length], i) => <option key={size} value={i}>UK {size}, {(length / 10).toFixed(1)} cm</option>)}
+        </select>
+      </div>
+      <div className="grid grid-cols-3 gap-3">
+        <div className="rounded-xl bg-primary/10 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">UK</p><p className="text-lg font-bold text-primary">{uk.replace(' (older)', '')}</p></div>
+        <div className="rounded-xl bg-muted/50 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">EU</p><p className="text-lg font-bold">{eu}</p></div>
+        <div className="rounded-xl bg-muted/50 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">Foot (cm)</p><p className="text-lg font-bold">{(mm / 10).toFixed(1)}</p></div>
+      </div>
+      <p className="text-xs text-muted-foreground">From the Clarks children's chart. Foot length is heel to longest toe: measure both feet and use the longer one.</p>
+    </div>
+  )
 }
 
 export default function ShoeSizeConverter() {
@@ -72,7 +95,7 @@ export default function ShoeSizeConverter() {
       </div>
 
       {v > 0 && !covered && (
-        <p className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive" role="alert">That is outside the adult range this tool covers ({system === 'uk' ? 'UK 3 to 13' : `${SYSTEM_LABEL[system]} ${min} to ${max}, which is UK 3 to 13`}). Children's sizes run on their own scale and are not covered here, so use the shoe maker's own children's chart.</p>
+        <p className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive" role="alert">That is outside the adult range this tool covers ({system === 'uk' ? 'UK 3 to 14' : `${SYSTEM_LABEL[system]} ${min} to ${max}, which is UK 3 to 14`}). For a child, use the children's sizes below.</p>
       )}
 
       {v > 0 && covered && (
@@ -88,6 +111,8 @@ export default function ShoeSizeConverter() {
           <p className="text-xs text-muted-foreground">An indicative guide based on the Clarks chart, and brands differ: Nike lists UK 8 as EU 42.5 and UK 9 as EU 44. Check the maker's own chart before buying.</p>
         </div>
       )}
+
+      <ChildSizes />
     </div>
   )
 }

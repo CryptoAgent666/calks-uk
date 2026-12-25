@@ -4,13 +4,52 @@
 export function fmtPercent(p: number): string {
   const pct = p * 100
   if (pct === 0) return '0%'
-  const digits = pct >= 1 ? 2 : Math.min(20, 2 - Math.floor(Math.log10(pct)))
+  // Rounding must never turn a near certainty into 100%, or a tiny chance into 0%
+  if (p < 1 && pct > 99.99) return 'over 99.99%'
+  if (pct < 1e-12) {
+    const [mantissa, exponent] = pct.toExponential(2).split('e')
+    return `${mantissa} × 10^${Number(exponent)}%`
+  }
+  const digits = pct >= 1 ? 2 : 2 - Math.floor(Math.log10(pct))
   return `${pct.toLocaleString('en-GB', { maximumFractionDigits: digits })}%`
 }
 
 export function fmtOneIn(p: number): string {
   const n = 1 / p
-  return `1 in ${n.toLocaleString('en-GB', { maximumFractionDigits: n < 100 ? 2 : 0 })}`
+  const digits = p < 1 && n < 1.01 ? 6 : n < 100 ? 2 : 0
+  return `1 in ${n.toLocaleString('en-GB', { maximumFractionDigits: digits })}`
+}
+
+// Reads a chance the way people write it: "13,000", "13k", "1 in 13,000", "1:137,500", "1/52",
+// "3 in 1000", "0.05%". Returns a probability, or null when it is not a possible chance.
+export type ChanceMode = 'oneIn' | 'percent' | 'decimal'
+const SCALE: Record<string, number> = { k: 1e3, m: 1e6, bn: 1e9 }
+function readNumber(text: string): number {
+  const m = text.match(/^(\d+\.?\d*|\.\d+)(k|m|bn)?$/)
+  return m ? Number(m[1]) * (m[2] ? SCALE[m[2]] : 1) : NaN
+}
+export function parseChance(value: string, mode: ChanceMode): number | null {
+  const text = value.toLowerCase().replace(/[,\s]/g, '')
+  const ratio = text.match(/^([^a-z:/]+)(?:in|outof|:|\/)(.+)$/)
+  if (ratio) {
+    const a = readNumber(ratio[1])
+    const b = readNumber(ratio[2])
+    return a > 0 && b >= a ? a / b : null
+  }
+  const isPercent = mode === 'percent' || text.endsWith('%')
+  const n = readNumber(text.replace(/%$/, ''))
+  if (isPercent) return n > 0 && n <= 100 ? n / 100 : null
+  if (mode === 'decimal') return n > 0 && n <= 1 ? n : null
+  return n >= 1 && isFinite(n) ? 1 / n : null
+}
+
+// The same chance several times in a row, as "1 in N". Works in logs, because p^N soon underflows.
+export function inARow(p: number, times: number): string {
+  if (p === 1) return 'certain'
+  const log10 = -times * Math.log10(p)
+  if (log10 > 30) return 'rarer than 1 in 10^30'
+  if (log10 < 15) return fmtOneIn(Math.pow(p, times))
+  return `1 in ${(10 ** (log10 % 1)).toFixed(2)} × 10^${Math.floor(log10)}`
 }
 
 // Chance of at least one success in a number of independent tries

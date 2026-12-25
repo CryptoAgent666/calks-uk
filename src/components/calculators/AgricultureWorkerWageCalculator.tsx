@@ -31,9 +31,9 @@ interface Grade { name: string; hourly: number; overtimeBase?: number; next?: nu
 
 const RATES: Record<Nation, Grade[]> = {
   england: [
-    { name: 'National Living Wage (21+)', hourly: NMW_RATES['21plus'].rate, next: NMW_RATES_2027['21plus'] },
-    { name: 'Minimum wage, age 18-20', hourly: NMW_RATES['18to20'].rate, next: NMW_RATES_2027['18to20'] },
-    { name: 'Under 18, or apprentice under 19 or in first year', hourly: NMW_RATES.under18.rate, next: NMW_RATES_2027.under18 },
+    { name: 'Age 21 and over', hourly: NMW_RATES['21plus'].rate, next: NMW_RATES_2027['21plus'] },
+    { name: 'Age 18-20', hourly: NMW_RATES['18to20'].rate, next: NMW_RATES_2027['18to20'] },
+    { name: 'Under 18, or new apprentice', hourly: NMW_RATES.under18.rate, next: NMW_RATES_2027.under18 },
   ],
   wales: [
     { name: 'Grade A/B, age 21+', hourly: 12.71 },

@@ -19,10 +19,10 @@ const CORPORATE_FLAT_THRESHOLD = 500_000
 type Buyer = 'individual' | 'replacing' | 'company-relief' | 'company'
 
 const BUYERS: Record<Buyer, string> = {
-  individual: 'Individual who will own another home',
+  individual: 'Person who will own another home',
   // Replacing a main home sold in the 3 years before: standard rates even with other homes (FA 2003 Sch 4ZA para 3(6))
-  replacing: 'Individual replacing a main home already sold',
-  'company-relief': 'Company with a relief (e.g. property rental business)',
+  replacing: 'Person replacing a main home sold',
+  'company-relief': 'Company with a relief (e.g. lettings)',
   company: 'Company with no relief',
 }
 

@@ -105,7 +105,7 @@ export default function LandRentPerAcreCalculator() {
           <label htmlFor="lr-output" className="block text-sm font-medium mb-2">Optional: farm output from the land, £ per {unit === 'ha' ? 'hectare' : 'acre'} a year</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-medium">£</span>
-            <input id="lr-output" type="text" inputMode="decimal" value={outputStr} onChange={(e) => setOutput(e.target.value)} placeholder="e.g. crop sales or livestock output" className={moneyCls} aria-label={`Farm output from the land per ${unit === 'ha' ? 'hectare' : 'acre'}`} />
+            <input id="lr-output" type="text" inputMode="decimal" value={outputStr} onChange={(e) => setOutput(e.target.value)} placeholder="e.g. crop sales" className={moneyCls} aria-label={`Farm output from the land per ${unit === 'ha' ? 'hectare' : 'acre'}`} />
           </div>
           <p className="text-xs text-muted-foreground mt-1">Yield times price for a crop, or livestock sales per {unit === 'ha' ? 'hectare' : 'acre'} for grazing, before costs. Shows rent as a share of output.</p>
         </div>

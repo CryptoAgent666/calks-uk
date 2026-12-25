@@ -18,7 +18,7 @@ const DAY_MS = 1000 * 60 * 60 * 24
 
 type Route = 'standard' | 'spouse'
 const ROUTES: Record<Route, { label: string; years: number; maxAbsence: number; ilrWaitMonths: number }> = {
-  standard: { label: 'Standard (5 years, ILR for 12 months)', years: 5, maxAbsence: 450, ilrWaitMonths: 12 },
+  standard: { label: 'Standard (5 years, ILR 12 months)', years: 5, maxAbsence: 450, ilrWaitMonths: 12 },
   spouse: { label: 'Married to a British citizen (3 years)', years: 3, maxAbsence: 270, ilrWaitMonths: 0 },
 }
 

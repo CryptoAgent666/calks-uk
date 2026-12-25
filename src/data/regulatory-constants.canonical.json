@@ -38476,9 +38476,9 @@
     },
     {
       "key": "planning_fee_householder_enlarge_england",
-      "value": "548",
+      "value": "575",
       "unit": "GBP",
-      "law": "Planning fees England, 1 April 2026",
+      "law": "SI 2026/1192, in force 8 December 2026",
       "theme": "legal",
       "surfaces": [
         "computed"
@@ -38488,15 +38488,15 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://ecab.planningportal.co.uk/uploads/english_application_fees.pdf",
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/1192/made",
       "status": "current",
       "change_frequency": "",
-      "note": "£272 for outbuildings and means of enclosure.",
-      "official_value": "548",
-      "verified_date": "2026-11-01",
-      "verify_method": "calkcheck 2026-11-01 r16",
+      "note": "£548 before 8 December 2026. Prior approval for a larger extension £310 (was £240).",
+      "official_value": "575",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34",
       "confidence": "high",
-      "changes_next_fy": "MHCLG indexes planning fees each April."
+      "changes_next_fy": "Up 3.5% on 1 April 2027."
     },
     {
       "key": "pd_rear_extension_depth_limits",
@@ -38781,7 +38781,7 @@
     },
     {
       "key": "checkatrade_build_cost_guides_2026",
-      "value": "extensions £1,800-£3,000/m² ex VAT (June); kitchens £5,250 / £10,550 / £28,400 (March); ready-mix £100-£160/m³ plus delivery (August)",
+      "value": "extensions £1,800-£3,000/m² ex VAT (June); kitchens £5,400 / £12,000 / £25,650 (December); ready-mix £100-£160/m³ plus delivery (August)",
       "unit": "GBP",
       "law": "Checkatrade price guides",
       "theme": "building",
@@ -38799,9 +38799,9 @@
       "status": "current",
       "change_frequency": "",
       "note": "Market guides, indicative; dated in the code.",
-      "official_value": "extensions £1,800-£3,000/m² ex VAT (June); kitchens £5,250 / £10,550 / £28,400 (March); ready-mix £100-£160/m³ plus delivery (August)",
-      "verified_date": "2026-11-01",
-      "verify_method": "calkcheck 2026-11-01 r16",
+      "official_value": "extensions £1,800-£3,000/m² ex VAT (June); kitchens £5,400 / £12,000 / £25,650 (December); ready-mix £100-£160/m³ plus delivery (August)",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34",
       "confidence": "high",
       "changes_next_fy": "Refresh with each annual review."
     },
@@ -43724,9 +43724,9 @@
     },
     {
       "key": "your_first_home_scheme",
-      "value": "applications Feb 2027; first sales Apr 2027; deposit 2.5%; equity loan 20% (0% years 1-5, 1.5% year 6, 3% from year 7); income £110k / £140k London",
+      "value": "applications Feb 2027; first sales Apr 2027; deposit 2.5% to 15%; equity loan 10%, 15% or 20% (0% years 1-5, 1.5% year 6, 3% from year 7); income £110k / £140k London",
       "unit": "scheme",
-      "law": "MHCLG Your First Home (gov.uk, updated 3 Nov 2026)",
+      "law": "MHCLG Your First Home (gov.uk, updated 22 Dec 2026)",
       "theme": "property",
       "surfaces": [
         "prose"
@@ -43740,11 +43740,11 @@
       "status": "current",
       "change_frequency": "",
       "note": "New-build homes in England within local price caps.",
-      "official_value": "applications Feb 2027; first sales Apr 2027; deposit 2.5%; equity loan 20% (0% years 1-5, 1.5% year 6, 3% from year 7); income £110k / £140k London",
+      "official_value": "applications Feb 2027; first sales Apr 2027; deposit 2.5% to 15%; equity loan 10%, 15% or 20% (0% years 1-5, 1.5% year 6, 3% from year 7); income £110k / £140k London",
       "confidence": "high",
-      "changes_next_fy": "",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 26 2026-12-03, checked at source"
+      "changes_next_fy": "Recheck when applications open in February 2027: full rules still to be published.",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
     },
     {
       "key": "first_homes_default_mortgage_rate",
@@ -50942,6 +50942,503 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-25",
       "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "your_first_home_price_caps",
+      "value": "296 councils, 215000 (North Lincolnshire) to 650000 (14 London boroughs)",
+      "unit": "£",
+      "law": "MHCLG Your First Home price caps, 22 December 2026",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FirstHomesSchemeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/your-first-home/your-first-home-local-authority-property-price-caps",
+      "status": "current",
+      "change_frequency": "",
+      "note": "All 296 compared with the page by script on 25 December 2026.",
+      "official_value": "296 councils, 215000 (North Lincolnshire) to 650000 (14 London boroughs)",
+      "confidence": "high",
+      "changes_next_fy": "Recheck in February 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "landlord_registration_england",
+      "value": "65",
+      "unit": "£ a property a year",
+      "law": "SI 2026/1246; GOV.UK",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BuyToLetYieldCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/register-your-rental-property",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Compulsory from 15 December 2026. Fine up to £7,000, or £40,000 for false information. Deadlines: West Midlands 14 March 2027 to South West 14 November 2027.",
+      "official_value": "65",
+      "confidence": "high",
+      "changes_next_fy": "Regional deadlines run from 14 March to 14 November 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "landlord_registration_scotland",
+      "value": "85 plus 20 a property",
+      "unit": "£ for 3 years",
+      "law": "Antisocial Behaviour etc. (Scotland) Act 2004",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://landlordregistrationscotland.gov.uk/fees-information",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "Late application £170. Fine up to £50,000.",
+      "official_value": "85 plus 20 a property",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "landlord_registration_wales",
+      "value": "60 online / 102",
+      "unit": "£ for 5 years",
+      "law": "Housing (Wales) Act 2014",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://rentsmart.gov.wales/en/landlord/landlord-registration/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "A licence is separate.",
+      "official_value": "60 online / 102",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "landlord_registration_ni",
+      "value": "70 online / 80 paper",
+      "unit": "£ for 3 years",
+      "law": "Landlord Registration Scheme Regulations (NI) 2014",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/landlord-registration-scheme",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "70 online / 80 paper",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "first_homes_fund_scotland",
+      "value": "up to 10000 on homes up to 300000, fee 650",
+      "unit": "£",
+      "law": "mygov.scot First Homes Fund",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.mygov.scot/first-homes-fund/apply",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "LIFT Open Market Shared Equity is closed for 2026/27.",
+      "official_value": "up to 10000 on homes up to 300000, fee 650",
+      "confidence": "high",
+      "changes_next_fy": "Check whether both reopen in April 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "co_ownership_value_limits",
+      "value": "215000 / 230000",
+      "unit": "£ (existing / new-build)",
+      "law": "Co-Ownership Northern Ireland",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://co-ownership.org/property-value-limits",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "215000 / 230000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "planning_fee_householder_wales",
+      "value": "585",
+      "unit": "£",
+      "law": "Welsh Government fee schedule from 1 December 2025",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ExtensionCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.wales/sites/default/files/publications/2025-11/changes-to-fees-for-planning-and-related-applications-1-december-2025.pdf",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "",
+      "official_value": "585",
+      "confidence": "high",
+      "changes_next_fy": "630 from 1 April 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "planning_fee_householder_scotland",
+      "value": "371",
+      "unit": "£",
+      "law": "Planning circular 1/2026",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ExtensionCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/circular-1-2026-planning-fees-applications-local-reviews-appeals/pages/8/",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "Starting without a building warrant is an offence.",
+      "official_value": "371",
+      "confidence": "high",
+      "changes_next_fy": "Check April 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "planning_fee_householder_ni",
+      "value": "347",
+      "unit": "£",
+      "law": "Planning (Fees) Regulations (NI) 2015 as amended",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ExtensionCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://causewaycoastandglens.gov.uk/assets/minutes/Letter-to-Chief-Executives-re-Planning-Fees-13.03.25.pdf",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "Department for Infrastructure letter: £340 to £347 from 1 April 2025. Also on a council page.",
+      "official_value": "347",
+      "confidence": "high",
+      "changes_next_fy": "Check April 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "wraparound_extension_rate_2026",
+      "value": "2300 to 2900",
+      "unit": "£ per m², before VAT, fees and kitchen",
+      "law": "BestBuilders, 12 December 2026",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ExtensionCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.bestbuilders.co.uk/guides/costs/house-extension-cost-per-m2-uk",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "The tool uses 2,600. The older £2,800 to £3,500 already includes VAT.",
+      "official_value": "2300 to 2900",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "stair_limits_scotland",
+      "value": "going at least 225, rise 100 to 220",
+      "unit": "mm",
+      "law": "Domestic Technical Handbook, April 2026, 4.3",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StaircaseCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/building-standards-technical-handbook-domestic-april-2026-pdf/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No reduced headroom for lofts.",
+      "official_value": "going at least 225, rise 100 to 220",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "stair_limits_ni",
+      "value": "going at least 220, rise 75 to 220",
+      "unit": "mm",
+      "law": "Technical Booklet H (2012)",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StaircaseCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.finance-ni.gov.uk/publications/technical-booklet-h",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "going at least 220, rise 75 to 220",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "nhs_unsocial_hours_rates",
+      "value": "30/35/41/47 weekday nights and Saturday, 60/69/83/94 Sundays (Bands 4-9 / 3 / 2 / 1)",
+      "unit": "%",
+      "law": "NHS Terms and Conditions of Service Handbook s2",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NightShiftCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhsemployers.org/publications/tchandbook",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England, Wales and Northern Ireland. Scotland Bands 1 to 3: 50/44/37 and double/88/74. Whole weekday shift counts if more than half falls between 8pm and 6am (2.11).",
+      "official_value": "30/35/41/47 weekday nights and Saturday, 60/69/83/94 Sundays (Bands 4-9 / 3 / 2 / 1)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "front_garden_paving_rule",
+      "value": "5 m² allowance in England and Northern Ireland; none in Wales and Scotland",
+      "unit": "",
+      "law": "GPDO 2015 Class F; SSI 2011/357 Class 3C; Welsh Government; NISR 2015/70",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ssi/2011/357/made",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Impermeable surface in front of the house, unless it drains to a permeable area.",
+      "official_value": "5 m² allowance in England and Northern Ireland; none in Wales and Scotland",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "ofs_firsts_2023_24",
+      "value": "28.8 across the sector; 24.9 to 52.5 at English Russell Group universities",
+      "unit": "%",
+      "law": "Office for Students, 15 January 2026",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.officeforstudents.org.uk/publications/analysis-of-degree-classifications-over-time-changes-in-graduate-attainment-from-2010-11-to-2023-24/",
+      "status": "current",
+      "change_frequency": "annual (January)",
+      "note": "",
+      "official_value": "28.8 across the sector; 24.9 to 52.5 at English Russell Group universities",
+      "confidence": "high",
+      "changes_next_fy": "2024-25 figures due early 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "sleepiness_driving_rule",
+      "value": "no driving until free from excessive sleepiness or symptoms are controlled",
+      "unit": "",
+      "law": "GOV.UK excessive sleepiness and driving",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/excessive-sleepiness-and-driving",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No confirmed diagnosis needed. Fine up to £1,000 for not telling the DVLA (DVA in Northern Ireland).",
+      "official_value": "no driving until free from excessive sleepiness or symptoms are controlled",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "macro_protein_safety_floors",
+      "value": "no plan under 1200 kcal; none to lose or maintain under BMI 18.5; none at all under BMI 16",
+      "unit": "",
+      "law": "NICE NG246 1.16.8; NICE CG32 box 1",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MacroCalculator.tsx",
+        "src/components/calculators/CalorieCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nice.org.uk/guidance/cg32/chapter/Recommendations",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "no plan under 1200 kcal; none to lose or maintain under BMI 18.5; none at all under BMI 16",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "radiator_heat_rates",
+      "value": "40/35/45/30",
+      "unit": "W per m³ (living / bedroom / bathroom / kitchen)",
+      "law": "QS Supplies sizing guide, May 2026",
+      "theme": "home",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RadiatorBtuCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.qssupplies.co.uk/btu-calculator-how-to-size-your-radiator-for-any-room.html",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Two outside walls and double glazing as the base; 15% margin. Viessmann 135 BTU/m³ for a living room agrees.",
+      "official_value": "40/35/45/30",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "clarks_foot_lengths",
+      "value": "UK 7 254, UK 8 263, UK 9 272",
+      "unit": "mm",
+      "law": "Clarks UK fit guide",
+      "theme": "home",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ShoeSizeConverter.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.clarks.com/en-gb/fitguide",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Also the children's chart. Blocks scripts, read in a browser.",
+      "official_value": "UK 7 254, UK 8 263, UK 9 272",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "powerball_uk_jackpot_odds",
+      "value": "292201338",
+      "unit": "1 in N",
+      "law": "69 choose 5 × 26",
+      "theme": "maths",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.lottery.co.uk/powerball/odds",
+      "status": "current",
+      "change_frequency": "",
+      "note": "On sale in the UK since 21 July 2026. Lotto per £2 line per draw: 1 in 22,528,738.",
+      "official_value": "292201338",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r34"
     }
   ],
   "status_summary": {

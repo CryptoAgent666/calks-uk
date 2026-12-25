@@ -4,6 +4,7 @@ import ShareRow, { useUrlParam } from '@/components/ShareRow'
 import {
   NMW_RATES,
   NMW_RATES_2027,
+  NMW_SHORT,
   NMW_TAX_YEAR,
   NMW_EFFECTIVE_FROM,
   NMW_2027_EFFECTIVE_FROM,
@@ -122,7 +123,7 @@ export default function MinimumWage2027Calculator() {
         <div>
           <label htmlFor="mw27-band" className="block text-sm font-medium mb-2">Age band</label>
           <select id="mw27-band" value={band} onChange={(e) => setBand(e.target.value)} className={inputClass} aria-label="Age band">
-            {(Object.keys(NMW_RATES) as NmwBand[]).map((k) => <option key={k} value={k}>{NMW_RATES[k].name} (£{NMW_RATES[k].rate.toFixed(2)} now)</option>)}
+            {(Object.keys(NMW_RATES) as NmwBand[]).map((k) => <option key={k} value={k}>{NMW_SHORT[k]} (£{NMW_RATES[k].rate.toFixed(2)} now)</option>)}
           </select>
         </div>
         <div>

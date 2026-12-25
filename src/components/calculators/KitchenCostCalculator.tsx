@@ -3,16 +3,16 @@ import { formatCurrency } from '@/utils'
 
 type KitchenType = 'small' | 'average' | 'large'
 
-// Checkatrade new kitchen cost guide, table last updated March 2026: low cost (small
+// Checkatrade new kitchen cost guide, table last updated December 2026: low cost (small
 // kitchen), average, and high cost (large kitchen). Plastering sits outside that table:
 // Checkatrade gives about £1,100 for a small room and £1,900 for a large one, and the
 // average here is the midpoint of the two.
 const TYPES: Record<KitchenType, { name: string; units: number; worktop: number; appliances: number; labour: number; plumbing: number; electrical: number; flooring: number; plastering: number }> = {
-  small: { name: 'Small, Budget', units: 1500, worktop: 100, appliances: 450, labour: 2200, plumbing: 200, electrical: 300, flooring: 500, plastering: 1100 },
-  average: { name: 'Average', units: 3000, worktop: 1000, appliances: 2000, labour: 3000, plumbing: 300, electrical: 500, flooring: 750, plastering: 1500 },
-  large: { name: 'Large, High Spec', units: 10000, worktop: 5000, appliances: 5200, labour: 4600, plumbing: 600, electrical: 1000, flooring: 2000, plastering: 1900 },
+  small: { name: 'Small, Budget', units: 1500, worktop: 200, appliances: 450, labour: 2000, plumbing: 200, electrical: 300, flooring: 750, plastering: 1100 },
+  average: { name: 'Average', units: 3000, worktop: 700, appliances: 2000, labour: 3700, plumbing: 300, electrical: 500, flooring: 1800, plastering: 1500 },
+  large: { name: 'Large, High Spec', units: 10000, worktop: 1150, appliances: 5200, labour: 5000, plumbing: 600, electrical: 1000, flooring: 2700, plastering: 1900 },
 }
-const PAINTING = 450 // Checkatrade: painting a room, about £450
+const PAINTING = 400 // Checkatrade: painting a medium-sized room, about £400
 
 const pounds = (n: number) => `£${n.toLocaleString('en-GB')}`
 
@@ -35,9 +35,11 @@ export default function KitchenCostCalculator() {
   const [flooring, setFlooring] = useState(true)
   const [plastering, setPlastering] = useState(false)
   const [painting, setPainting] = useState(false)
+  const [contingency, setContingency] = useState('10')
 
   const result = useMemo(() => calculate(type, plumbing, electrical, flooring, plastering, painting), [type, plumbing, electrical, flooring, plastering, painting])
   const info = TYPES[type]
+  const contingencyPct = Math.min(100, Math.max(0, parseFloat(contingency.replace(/[%,\s]/g, '')) || 0))
 
   return (
     <div className="space-y-6">
@@ -56,11 +58,17 @@ export default function KitchenCostCalculator() {
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={plastering} onChange={(e) => setPlastering(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Plastering (+~{pounds(info.plastering)})</span></label>
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={painting} onChange={(e) => setPainting(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Painting (+~{pounds(PAINTING)})</span></label>
       </div>
+      <div className="sm:w-1/2">
+        <label htmlFor="kitchen-contingency" className="block text-sm font-medium mb-2">Contingency (%)</label>
+        <input id="kitchen-contingency" type="text" inputMode="decimal" value={contingency} onChange={(e) => setContingency(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+        <p className="text-xs text-muted-foreground mt-1">10% is our starting point, not a Checkatrade figure.</p>
+      </div>
 
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Estimated Total ({result.name} Kitchen)</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.total)}</p>
+          {contingencyPct > 0 && <p className="text-sm text-muted-foreground mt-1">{formatCurrency(Math.round(result.total * (1 + contingencyPct / 100)))} with a {contingencyPct}% contingency</p>}
         </div>
         <table className="w-full text-sm">
           <tbody>
@@ -75,7 +83,7 @@ export default function KitchenCostCalculator() {
             {result.painting > 0 && <tr className="border-b border-border/50"><td className="py-2">Painting</td><td className="text-right tabular-nums">{formatCurrency(result.painting)}</td></tr>}
           </tbody>
         </table>
-        <p className="text-xs text-muted-foreground">Ballpark figures from Checkatrade's new kitchen cost guide, March 2026. Plastering and painting are extras outside its total. The guide does not say whether VAT is included, so check that on every quote.</p>
+        <p className="text-xs text-muted-foreground">Ballpark figures from Checkatrade's new kitchen cost guide, December 2026. Plastering and painting are extras outside its table. The guide tells readers to check whether quotes include VAT.</p>
       </div>
     </div>
   )

@@ -3,9 +3,11 @@
  *
  * Source: ONS Price Index of Private Rents, monthly price statistics
  * (ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics).
- * EACH MONTH: change the labels, AVERAGE_RENT, ONE_BED_OTHER and the rents in CITIES. The cost of living
+ * EACH MONTH: change the labels, AVERAGE_RENT, AREA_RENT, ONE_BED_OTHER and the rents in CITIES. The cost of living
  * pages, the rent vs buy hint, their examples and FAQs all read this file.
  */
+
+import { HPI_AVERAGE, HPI_MONTH_LABEL } from './house-prices'
 
 export const RENTS_MONTH = 'November 2026'
 export const RENTS_PUBLISHED = '16 December 2026'
@@ -16,6 +18,22 @@ export const RENT_ANNUAL_CHANGE = 3.6
 export const AVERAGE_RENT = {
   uk: 1_415, england: 1_476, wales: 849, scotland: 1_017, london: 2_351, northEast: 797,
   northernIreland: 874, northernIrelandMonth: 'September 2026',
+}
+/** Average monthly rent, all sizes, for the areas house-prices.ts has a price for (same names). */
+export const AREA_RENT: Record<string, number> = {
+  'United Kingdom': 1_415, 'England': 1_476, 'Wales': 849, 'Scotland': 1_017, 'Northern Ireland': 874,
+  'London': 2_351, 'South East': 1_453, 'South West': 1_256, 'East of England': 1_305, 'East Midlands': 928,
+  'West Midlands Region': 990, 'Yorkshire and The Humber': 880, 'North West': 982, 'North East': 797,
+  'Manchester': 1_393, 'Liverpool': 922, 'Newcastle upon Tyne': 1_231, 'City of Bristol': 1_916, 'Sunderland': 718,
+}
+/** Gross yield on the average home: a year of average rent over the average price, e.g. "6.2%". */
+export const areaYield = (area: string) => `${((AREA_RENT[area] * 1200) / HPI_AVERAGE[area]).toFixed(1)}%`
+
+/** Rent, price and gross yield by nation and region, for the buy-to-let page. */
+export function areaYieldTableHtml() {
+  const label: Record<string, string> = { 'United Kingdom': 'UK average', 'West Midlands Region': 'West Midlands', 'Yorkshire and The Humber': 'Yorkshire and the Humber', 'Newcastle upon Tyne': 'Newcastle', 'City of Bristol': 'Bristol' }
+  const rows = Object.keys(AREA_RENT).map((a) => `<tr><td>${label[a] ?? a}</td><td>£${AREA_RENT[a].toLocaleString('en-GB')}</td><td>£${HPI_AVERAGE[a].toLocaleString('en-GB')}</td><td><strong>${areaYield(a)}</strong></td></tr>`).join('')
+  return `<table><thead><tr><th>Area</th><th>Rent a month</th><th>House price</th><th>Gross yield</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">ONS average private rent, ${RENTS_MONTH} (Northern Ireland ${AVERAGE_RENT.northernIrelandMonth}), and UK House Price Index, ${HPI_MONTH_LABEL}. The homes that are rented are not the same mix as the homes that are sold, so treat the yield as a guide.</p>`
 }
 /** One-bedroom rents quoted in the text but not offered in the calculator. */
 export const ONE_BED_OTHER = { havering: 1_224, kensington: 2_687, sunderland: 530, hull: 504 }

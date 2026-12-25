@@ -49,7 +49,8 @@ function calculate(modules: Module[]) {
   if (modules.length === 0 || !modules.every(isValidModule)) return null
   const rows = modules.map(m => ({ mark: Number(m.mark), credits: Number(m.credits) }))
   const totalCredits = rows.reduce((s, m) => s + m.credits, 0)
-  const mean = Math.round((rows.reduce((s, m) => s + m.mark * m.credits, 0) / totalCredits) * 10) / 10
+  // two decimals and never rounded up, so 69.96% does not show as 70.0% and a First
+  const mean = Math.floor((rows.reduce((s, m) => s + m.mark * m.credits, 0) / totalCredits) * 100 + 1e-6) / 100
   const gpa = rows.reduce((s, m) => s + gradePoints(m.mark) * m.credits, 0) / totalCredits
   return { mean, gpa, totalCredits, classification: indicativeClass(mean) }
 }
@@ -96,13 +97,13 @@ export default function GPACalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Credit-weighted average</p>
-            <p className="text-4xl font-bold text-primary mt-1">{result.mean.toFixed(1)}%</p>
+            <p className="text-4xl font-bold text-primary mt-1">{result.mean.toFixed(2)}%</p>
             <p className="text-lg font-semibold mt-1">Indicative: {result.classification}</p>
             <p className="text-sm text-muted-foreground">GPA {result.gpa.toFixed(2)} on the HEA 0 to 4.25 scale &middot; {result.totalCredits} credits</p>
           </div>
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>The class uses the usual 70/60/50/40 boundaries on a plain credit-weighted average. Your university may weight years differently, so its result can differ.</p>
+            <p>The class uses the usual 70/60/50/40 boundaries on a plain credit-weighted average. Your university may weight years differently, so its result can differ. Enter percentages only: marks on a Scottish 20 or 22-point scale will give a wrong answer.</p>
             <p className="font-medium text-foreground mt-3">HEA UK GPA scale (lowest mark in each band):</p>
             <div className="flex flex-wrap gap-2 mt-1">
               {HEA_SCALE.map(b => <span key={b.grade} className="px-2 py-1 rounded bg-muted text-xs">{b.min}%+ = {b.points}</span>)}

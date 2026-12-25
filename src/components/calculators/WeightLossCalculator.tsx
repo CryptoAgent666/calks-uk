@@ -8,11 +8,11 @@ type Activity = 'sedentary' | 'light' | 'moderate' | 'active' | 'veryActive'
 
 // Same factors as the calorie calculator
 const ACTIVITY: Record<Activity, { factor: number; label: string }> = {
-  sedentary: { factor: 1.2, label: 'Sedentary (office job, little exercise)' },
-  light: { factor: 1.375, label: 'Lightly active (1 to 3 days a week)' },
-  moderate: { factor: 1.55, label: 'Moderately active (3 to 5 days a week)' },
-  active: { factor: 1.725, label: 'Very active (6 to 7 days a week)' },
-  veryActive: { factor: 1.9, label: 'Extra active (physical job or athlete)' },
+  sedentary: { factor: 1.2, label: 'Sedentary (little exercise)' },
+  light: { factor: 1.375, label: 'Light (1 to 3 days a week)' },
+  moderate: { factor: 1.55, label: 'Moderate (3 to 5 days a week)' },
+  active: { factor: 1.725, label: 'Very active (6 to 7 days)' },
+  veryActive: { factor: 1.9, label: 'Extra (physical job, athlete)' },
 }
 const RATES = [
   { kg: 0.25, label: '0.25 kg, about ½ lb (slower)' },

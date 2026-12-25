@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 import ScottishToggle from '@/components/ScottishToggle'
 import { incomeTaxFor, regionLabel, type TaxRegion } from '@/data/scottish-income-tax'
+import { NMW_RATES, NMW_RATES_2027, NMW_2027_EFFECTIVE_FROM, gbp2 } from '@/data/minimum-wage'
 
 // 2026/27 employee Class 1 NI (8% main rate, 2% above £50,270).
 function employeeNI(pay: number) {
@@ -14,7 +15,7 @@ const netPay = (gross: number, region: TaxRegion) => gross - incomeTaxFor(region
 
 const DEFAULT_CONTRACT_HOURS = 37.5
 const PREMIUM_PICKS: [string, string][] = [
-  ['15', '15%'],
+  ['10', '10% (police)'],
   ['25', '25%'],
   ['30', '30% (NHS Bands 4-9)'],
   ['33.33', '33.33% (time + a third)'],
@@ -22,16 +23,16 @@ const PREMIUM_PICKS: [string, string][] = [
   ['100', '100% (double time)'],
 ]
 
-function calculate(baseSalary: number, contractHours: number, nightShifts: number, nightHours: number, nightPremiumPct: number, region: TaxRegion) {
+function calculate(baseSalary: number, contractHours: number, nightShifts: number, nightHours: number, premium: number, inPounds: boolean, region: TaxRegion) {
   const hourlyBase = baseSalary / (contractHours * 52)
-  const nightRate = hourlyBase * (1 + nightPremiumPct / 100)
+  const nightRate = inPounds ? hourlyBase + premium : hourlyBase * (1 + premium / 100)
   const nightPremium = (nightRate - hourlyBase) * nightHours * nightShifts * 52
   const totalAnnual = baseSalary + nightPremium
   const monthlyExtra = nightPremium / 12
   // What the premium adds to take-home once income tax and employee NI come off.
   const extraNet = netPay(totalAnnual, region) - netPay(baseSalary, region)
 
-  return { hourlyBase, nightRate, nightPremium, totalAnnual, monthlyExtra, extraNet }
+  return { hourlyBase, nightRate, perShift: (nightRate - hourlyBase) * nightHours, nightPremium, totalAnnual, monthlyExtra, extraNet }
 }
 
 export default function NightShiftCalculator() {
@@ -40,25 +41,29 @@ export default function NightShiftCalculator() {
   const [shifts, setShifts] = useState('3')
   const [hours, setHours] = useState('8')
   const [premium, setPremium] = useState('25')
+  const [unit, setUnit] = useState<'pct' | 'gbp'>('pct')
   const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
-  const ch = parseFloat(contractHours) || DEFAULT_CONTRACT_HOURS // blank or 0 hours has no hourly rate
-  const sh = parseInt(shifts) || 0
-  const h = parseFloat(hours) || 0
-  const p = Math.max(0, parseFloat(premium) || 0)
-  const result = useMemo(() => calculate(s, ch, sh, h, p, region), [s, ch, sh, h, p, region])
+  const chTyped = parseFloat(contractHours)
+  const ch = chTyped > 0 ? Math.min(chTyped, 84) : DEFAULT_CONTRACT_HOURS // blank or 0 hours has no hourly rate
+  const sh = Math.min(Math.max(parseFloat(shifts) || 0, 0), 7) // 3.5 shifts a week is a normal rota average
+  const h = Math.min(Math.max(parseFloat(hours) || 0, 0), 24)
+  const p = Math.max(0, parseFloat(premium.replace(/[£,\s]/g, '')) || 0)
+  const inPounds = unit === 'gbp'
+  const result = useMemo(() => calculate(s, ch, sh, h, p, inPounds, region), [s, ch, sh, h, p, inPounds, region])
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 items-end">
         <div><label className="block text-sm font-medium mb-2">Base Annual Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Base Annual Salary" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Contract Hours/Week</label><input type="number" min="1" max="60" step="0.5" value={contractHours} onChange={(e) => setContractHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Contract Hours/Week" /></div>
-        <div><label className="block text-sm font-medium mb-2">Night Shifts/Week</label><input type="number" min="0" max="7" value={shifts} onChange={(e) => setShifts(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Night Shifts/Week" /></div>
-        <div><label className="block text-sm font-medium mb-2">Hours/Night Shift</label><input type="number" min="1" max="12" value={hours} onChange={(e) => setHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Hours/Night Shift" /></div>
-        <div><label className="block text-sm font-medium mb-2">Night Premium (%)</label><input type="number" min="0" max="200" step="any" value={premium} onChange={(e) => setPremium(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Night Premium (%)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Night Shifts/Week</label><input type="number" min="0" max="7" step="0.5" value={shifts} onChange={(e) => setShifts(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Night Shifts/Week" /></div>
+        <div><label className="block text-sm font-medium mb-2">Hours/Night Shift</label><input type="number" min="0" max="24" step="0.5" value={hours} onChange={(e) => setHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Hours/Night Shift" /></div>
+        <div><label className="block text-sm font-medium mb-2">Premium is paid as</label><select value={unit} onChange={(e) => { const next = e.target.value as 'pct' | 'gbp'; setUnit(next); setPremium(next === 'gbp' ? '2.35' : '25') }} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Premium is paid as"><option value="pct">% of hourly pay</option><option value="gbp">£ per hour</option></select></div>
+        <div><label className="block text-sm font-medium mb-2">Night Premium ({inPounds ? '£ an hour' : '%'})</label><input type="number" min="0" max="200" step="any" value={premium} onChange={(e) => setPremium(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={inPounds ? 'Night premium in pounds an hour' : 'Night premium as a percentage'} /></div>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className={inPounds ? 'hidden' : 'flex flex-wrap gap-2'}>
         {PREMIUM_PICKS.map(([pct, label]) => (
           <button key={pct} type="button" onClick={() => setPremium(pct)} className={`px-3 py-2 rounded-xl text-sm border transition-colors ${premium === pct ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{label}</button>
         ))}
@@ -71,8 +76,12 @@ export default function NightShiftCalculator() {
             <p className="text-sm text-muted-foreground">Night Shift Premium</p>
             <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">+{formatCurrency(result.nightPremium)}/year</p>
             <p className="text-sm text-muted-foreground mt-1">+{formatCurrency(result.monthlyExtra)}/month gross &middot; about +{formatCurrency(result.extraNet / 12)}/month after income tax and NI</p>
+            <p className="text-sm text-muted-foreground mt-1">+{formatCurrency(result.perShift)} for each {h}-hour night shift</p>
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          {result.hourlyBase < NMW_RATES['21plus'].rate && (
+            <p className="rounded-xl bg-destructive/10 p-3 text-sm">Your basic rate works out at {gbp2(result.hourlyBase)} an hour. If you are 21 or over, the minimum is {gbp2(NMW_RATES['21plus'].rate)} ({gbp2(NMW_RATES_2027['21plus'])} from {NMW_2027_EFFECTIVE_FROM}), day or night, and a night premium paid on top of an hourly rate does not count towards it. Check the salary and contract hours, then contact Acas if they are right.</p>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Base Hourly</p><p className="text-lg font-bold">{formatCurrency(result.hourlyBase)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Night Hourly</p><p className="text-lg font-bold">{formatCurrency(result.nightRate)}</p></div>
             <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Total Annual</p><p className="text-lg font-bold text-primary">{formatCurrency(result.totalAnnual)}</p></div>

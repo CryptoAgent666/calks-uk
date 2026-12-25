@@ -24,10 +24,10 @@ type Writing = 'none' | 'gds' | 'exs' | 'wts' | 'below'
 
 const WRITING_OPTIONS: { v: Writing; l: string }[] = [
   { v: 'none', l: 'Not entered' },
-  { v: 'gds', l: 'Working at greater depth (GDS)' },
-  { v: 'exs', l: 'Working at the expected standard (EXS)' },
-  { v: 'wts', l: 'Working towards the expected standard (WTS)' },
-  { v: 'below', l: 'Pre-key stage standard or below' },
+  { v: 'gds', l: 'Greater depth (GDS)' },
+  { v: 'exs', l: 'Expected standard (EXS)' },
+  { v: 'wts', l: 'Working towards it (WTS)' },
+  { v: 'below', l: 'Pre-key stage or below' },
 ]
 
 const parseInRange = (s: string, min: number, max: number): number | null => {

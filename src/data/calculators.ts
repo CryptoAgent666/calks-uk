@@ -396,7 +396,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // ========================================
   {
     slug: 'pension-calculator',
-    title: 'Workplace Pension Calculator',
+    title: 'Pension Calculator: Your Pot at Retirement',
     description: 'See your projected workplace pension pot at retirement, what your employer adds and what it costs you after tax relief at UK or Scottish rates.',
     category: 'pension',
     icon: 'PiggyBank',
@@ -603,11 +603,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'concrete-calculator',
     title: 'Concrete Calculator',
-    description: 'Calculate how much concrete you need in cubic metres or bags for slabs, footings, posts and columns.',
+    description: 'Work out concrete in cubic metres: a 3m x 3m slab 100mm deep needs 0.99 m³ with waste, about 2.4 tonnes or 99 bags. With cement and ready-mix cost.',
     category: 'building',
     icon: 'Hammer',
     keywords: ['concrete', 'concrete calculator', 'cement', 'cubic metres'],
-    metaTitle: 'Concrete Calculator UK — Cubic Metres + Bag Requirement',
+    metaTitle: 'Concrete Calculator UK: Cubic Metres, Bags and Cost',
     priority: 2,
   },
   {
@@ -1052,11 +1052,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'radiator-btu-calculator',
     title: 'Radiator BTU Calculator',
-    description: 'Calculate the BTU and wattage needed for your radiators based on room size, glazing and external walls.',
+    description: 'What size radiator do I need? A 5m x 4m living room needs about 6,550 BTU (1,920 W). BTU calculator with a radiator size chart and Delta T table.',
     category: 'building',
     icon: 'Hammer',
     keywords: ['radiator', 'BTU', 'heating', 'radiator size', 'central heating'],
-    metaTitle: 'Radiator BTU Calculator UK — Room Heating',
+    metaTitle: 'BTU Calculator UK: What Size Radiator Do I Need?',
     priority: 2,
   },
   {
@@ -1171,11 +1171,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'shoe-size-converter',
     title: 'Shoe Size Converter (UK/EU/US)',
-    description: 'Convert adult shoe sizes between UK, EU, US (men and women) and foot length in centimetres.',
+    description: 'EU 38 is a UK 5, and a UK 8 is EU 42 with a 26.3 cm foot. Convert UK, EU and US shoe sizes, adults and children, or find your size from foot length.',
     category: 'tools',
     icon: 'Wrench',
     keywords: ['shoe size', 'shoe converter', 'UK to EU', 'shoe size chart'],
-    metaTitle: 'UK Shoe Size Converter (UK/EU/US)',
+    metaTitle: 'Shoe Size Converter UK: EU, US, Kids and Foot Length',
     priority: 2,
   },
   {
@@ -1708,7 +1708,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // ENERGY (additional)
   { slug: 'water-bill-calculator', title: 'Water Bill Calculator', description: 'Average water bill by company for 2026/27, and an estimate for your home: metered by household size, unmetered by rateable value, or Scottish charges by band.', category: 'energy', icon: 'Zap', keywords: ['water bill', 'average water bill', 'water rates', 'metered water', 'sewerage', 'Scottish Water charges', 'water bill by company'], priority: 2 , metaTitle: 'Average Water Bill UK 2026/27 by Company + Calculator' },
   // MORTGAGE (additional)
-  { slug: 'buy-to-let-yield-calculator', title: 'Rental Yield Calculator (Buy-to-Let)', description: 'Work out gross and net rental yield on a UK buy-to-let, then cash flow after mortgage interest and the return on the cash you put in, including Stamp Duty.', category: 'mortgage', icon: 'Home', keywords: ['rental yield', 'buy to let', 'BTL yield', 'rental return', 'property investment', 'BTL', 'gross yield', 'net yield', 'rental yield calculator'], priority: 2, metaTitle: 'Rental Yield Calculator UK 2026 — Buy-to-Let Gross & Net Yield' },
+  { slug: 'buy-to-let-yield-calculator', title: 'Rental Yield Calculator (Buy-to-Let)', description: 'Work out gross and net rental yield on a UK buy-to-let, then cash flow after mortgage interest and the return on the cash you put in, including Stamp Duty.', category: 'mortgage', icon: 'Home', keywords: ['rental yield', 'buy to let', 'BTL yield', 'rental return', 'property investment', 'BTL', 'gross yield', 'net yield', 'rental yield calculator'], priority: 2, metaTitle: 'Rental Yield Calculator UK 2026: Gross, Net and After Tax' },
   { slug: 'ltv-calculator', title: 'Loan-to-Value (LTV) Calculator', description: 'Calculate your loan-to-value ratio and see exactly how much it cuts your mortgage rate across 60%/75%/85%/90%/95% tiers.', category: 'mortgage', icon: 'Home', keywords: ['LTV', 'loan to value', 'equity', 'mortgage ratio'], priority: 2, metaTitle: 'LTV Calculator UK 2026 — Loan-to-Value Ratio & Rate Tiers' },
   { slug: 'stamp-duty-additional-property-calculator', title: 'Stamp Duty Additional Property Calculator', description: 'Work out Stamp Duty on a buy-to-let or second home in England and Northern Ireland, with the 5% surcharge on every band and the extra over a main home.', category: 'tax', icon: 'Receipt', keywords: ['additional property', 'second home stamp duty', 'BTL stamp duty', '5% surcharge'], priority: 2 , metaTitle: 'Additional Property Stamp Duty 2026 (+5% Surcharge)' },
   { slug: 'remortgage-calculator', title: 'Remortgage Calculator', description: 'Compare your current mortgage rate with a new deal: monthly saving, break-even point and net saving after the early repayment charge and fees.', category: 'mortgage', icon: 'Home', keywords: ['remortgage', 'switch mortgage', 'mortgage renewal', 'save on mortgage'], priority: 1 , metaTitle: 'UK Remortgage Calculator 2026 — Save on Switch' },
@@ -1729,7 +1729,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'steps-to-miles-calculator', noindex: true, title: 'Steps to Miles/Km Calculator', description: 'Convert steps to distance, rough calories and walking time based on your height and gender.', category: 'health', icon: 'Heart', keywords: ['steps', 'steps to miles', 'walking distance', 'step counter', 'pedometer'], priority: 2 , metaTitle: 'Steps to Miles Calculator UK' },
   { slug: 'heart-rate-zone-calculator', title: 'Heart Rate Zone Calculator', description: 'Calculate your 5 heart rate training zones using the Karvonen formula with resting heart rate.', category: 'health', icon: 'Heart', keywords: ['heart rate zones', 'training zones', 'max heart rate', 'Karvonen', 'cardio zones'], priority: 2 , metaTitle: 'Heart Rate Zone Calculator — Training Zones' },
   // MATH (additional)
-  { slug: 'probability-calculator', title: 'Probability Calculator', description: 'Turn a 1 in N chance into a percentage or back: 1 in 1,000 is 0.1%, 1 in 13,000 is 0.0077%. Also P(A or B), P(A and B), nCr and nPr.', category: 'math', icon: 'Calculator', keywords: ['probability', 'combinations', 'permutations', 'nCr', 'nPr', 'odds', '1 in 1000 chance', 'chance to percentage'], priority: 2 , metaTitle: 'Probability Calculator: 1 in N Chance to Percent' },
+  { slug: 'probability-calculator', title: 'Probability Calculator', description: 'A 1 in 13,000 chance is 0.0077%. Convert any chance to a percentage, then see the odds over 100 tries, twice in a row, for two events, nCr and nPr.', category: 'math', icon: 'Calculator', keywords: ['probability', 'combinations', 'permutations', 'nCr', 'nPr', 'odds', '1 in 1000 chance', 'chance to percentage'], priority: 2 , metaTitle: 'Probability Calculator: 1 in N Chance to Percent' },
   // TAX
   { slug: 'annual-tax-summary-calculator', title: 'Annual Tax Summary Calculator', description: 'Calculate your total tax bill from all income sources — salary, dividends, self-employment, rental and capital gains.', category: 'tax', icon: 'Receipt', keywords: ['annual tax', 'tax summary', 'total tax', 'all income', 'tax bill'], priority: 1 , metaTitle: 'Annual Tax Summary Calculator UK 2026/27' },
   // BUSINESS
@@ -1745,7 +1745,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'double-glazing-calculator', title: 'Double Glazing Savings Calculator', description: 'Work out double glazing costs and annual energy savings by house type from Energy Saving Trust figures. See the payback period and 20-year net saving.', category: 'energy', icon: 'Zap', keywords: ['double glazing', 'windows', 'energy saving', 'UPVC'], priority: 2 , metaTitle: 'Double Glazing Savings Calculator UK 2026' },
   // HEALTH
   { slug: 'weight-loss-calculator', title: 'Weight Loss Calculator', description: 'Find the daily calorie deficit to lose 0.5 to 1 kg a week safely, how much to eat, and when you could reach your target weight. Kg or stone.', category: 'health', icon: 'Heart', keywords: ['weight loss', 'lose weight', 'diet calculator', 'calorie deficit'], priority: 2 , metaTitle: 'Calorie Deficit Calculator UK: Weight Loss Planner' },
-  { slug: 'protein-intake-calculator', title: 'Protein Intake Calculator', description: 'Calculate daily protein needs by weight and goal. See common protein sources per serving.', category: 'health', icon: 'Heart', keywords: ['protein', 'protein intake', 'daily protein', 'macros', 'muscle building'], priority: 2 , metaTitle: 'Protein Intake Calculator UK — By Goal' },
+  { slug: 'protein-intake-calculator', title: 'Protein Intake Calculator', description: 'How much protein do you need a day? Enter your weight in kg or stone, your age and goal to see a range based on UK guidance, with a table by weight.', category: 'health', icon: 'Heart', keywords: ['protein', 'protein intake', 'daily protein', 'macros', 'muscle building'], priority: 2 , metaTitle: 'Protein Calculator UK: How Much Do You Need a Day?' },
   { slug: 'ovulation-calculator', noindex: true, title: 'Ovulation Calculator', description: 'Estimate your ovulation date and six-day fertile window from your last period and cycle length, for this cycle and the next two. Not for contraception.', category: 'health', icon: 'Heart', keywords: ['ovulation', 'fertile window', 'conception', 'period tracker', 'fertility'], priority: 2 , metaTitle: 'Ovulation Calculator UK — Fertile Window' },
   // AUTO
   { slug: 'car-lease-vs-buy-calculator', title: 'Car Lease vs Buy Calculator', description: 'Compare leasing vs buying a car on finance. See which is cheaper after depreciation and interest.', category: 'auto', icon: 'Car', keywords: ['lease vs buy', 'car lease', 'PCH', 'car finance comparison'], priority: 2 , metaTitle: 'Car Lease vs Buy Calculator UK 2026' },
@@ -1760,7 +1760,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'umbrella-company-calculator', title: 'Umbrella Company Calculator', description: 'Calculate take-home pay through an umbrella company. See full payslip breakdown with employer NI and fees.', category: 'pay', icon: 'Banknote', keywords: ['umbrella company', 'umbrella pay', 'contractor umbrella', 'PAYE umbrella'], priority: 2 , metaTitle: 'Umbrella Company Calculator UK 2026/27' },
   // CONSTRUCTION
   { slug: 'plaster-calculator', title: 'Plaster Calculator — Bags & Coverage', description: 'Calculate plaster needed in 25kg bags for skim coat, bonding coat, hardwall or one-coat plaster.', category: 'building', icon: 'Hammer', keywords: ['plaster', 'plastering', 'skim coat', 'bonding', 'hardwall'], priority: 2 , metaTitle: 'Plaster Calculator UK — Bags Needed' },
-  { slug: 'staircase-calculator', title: 'Staircase Calculator', description: 'Calculate risers, treads, pitch and going for a staircase. Checks Building Regulations Part K compliance.', category: 'building', icon: 'Hammer', keywords: ['staircase', 'stairs', 'risers', 'treads', 'building regs'], priority: 2 , metaTitle: 'Staircase Calculator UK — Building Regs' },
+  { slug: 'staircase-calculator', title: 'Staircase Calculator', description: 'Work out risers, treads, going, pitch and stairwell opening, checked against the stair rules for England, Wales, Scotland or Northern Ireland.', category: 'building', icon: 'Hammer', keywords: ['staircase', 'stairs', 'risers', 'treads', 'building regs'], priority: 2 , metaTitle: 'Staircase Calculator UK — Building Regs' },
   // MATH
   { slug: 'roman-numeral-converter', title: 'Roman Numeral Converter', description: 'Turn numbers, years and dates into Roman numerals, or numerals back into numbers, with a chart from 1 to 100. 2027 is MMXXVII and 1999 is MCMXCIX.', category: 'math', icon: 'Calculator', keywords: ['roman numerals', 'roman numbers', 'numeral converter', 'roman numerals date', 'roman numerals chart', 'MMXXVII'], priority: 2 , metaTitle: 'Roman Numeral Converter: Numbers, Years and Dates' },
   // BUSINESS
@@ -1854,13 +1854,13 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'epc-calculator', title: 'EPC Rating Improvement Calculator', description: 'Estimate your EPC rating and see which upgrades will improve it most. Includes typical costs and savings where published.', category: 'energy', icon: 'Zap', keywords: ['EPC', 'energy performance', 'EPC rating', 'energy efficiency', 'EPC improvement'], priority: 1, isTrending: true , metaTitle: 'EPC Calculator UK 2026 — Rating Estimator' },
   // CONSTRUCTION
   { slug: 'bathroom-cost-calculator', title: 'Bathroom Cost Calculator', description: 'Estimate bathroom renovation costs for budget, mid-range and premium finishes with optional extras.', category: 'building', icon: 'Hammer', keywords: ['bathroom cost', 'bathroom renovation', 'bathroom refit', 'shower room'], priority: 2 , metaTitle: 'Bathroom Renovation Cost Calculator UK 2026' },
-  { slug: 'kitchen-cost-calculator', title: 'Kitchen Cost Calculator', description: 'Estimate kitchen installation costs by budget level. Includes units, worktops, appliances and labour.', category: 'building', icon: 'Hammer', keywords: ['kitchen cost', 'new kitchen', 'kitchen renovation', 'kitchen units'], priority: 2 , metaTitle: 'Kitchen Renovation Cost Calculator UK 2026' },
+  { slug: 'kitchen-cost-calculator', title: 'Kitchen Cost Calculator', description: 'New kitchen cost in the UK: about £5,400 small, £12,000 average and £25,650 large at December 2026 prices, split into units, worktops and fitting.', category: 'building', icon: 'Hammer', keywords: ['kitchen cost', 'new kitchen', 'kitchen renovation', 'kitchen units'], priority: 2 , metaTitle: 'Kitchen Renovation Cost Calculator UK 2026' },
   { slug: 'timber-calculator', title: 'Timber Calculator — Board Feet & Cost', description: 'Calculate timber volume, total length, board feet and cost for construction projects. Common size presets included.', category: 'building', icon: 'Hammer', keywords: ['timber', 'wood', 'lumber', 'timber volume', 'construction timber'], priority: 2 , metaTitle: 'Timber Calculator UK — Length & Volume' },
   { slug: 'underfloor-heating-calculator', title: 'Underfloor Heating Calculator', description: 'Work out underfloor heating installation cost per m² for electric and wet systems, new build or retrofit, and running cost against gas radiators.', category: 'building', icon: 'Hammer', keywords: ['underfloor heating', 'UFH', 'radiant heating', 'floor heating'], priority: 2 , metaTitle: 'Underfloor Heating Installation Cost Calculator UK 2026' },
   // EDUCATION
   { slug: 'student-allowance-calculator', title: 'Bursary & Scholarship Impact Calculator', description: 'Calculate total student support from maintenance loan plus NHS, teacher training, DSA and other bursaries.', category: 'education', icon: 'GraduationCap', keywords: ['bursary', 'scholarship', 'student allowance', 'NHS bursary', 'DSA'], priority: 2 , metaTitle: 'Student Allowance Calculator UK 2026' },
   // PAY
-  { slug: 'night-shift-calculator', title: 'Night Shift Allowance Calculator', description: 'Calculate your night shift premium at any percentage rate and contract hours. See annual extra earnings from night work.', category: 'pay', icon: 'Banknote', keywords: ['night shift', 'night premium', 'unsocial hours', 'shift pay'], priority: 2 , metaTitle: 'Night Shift Allowance Calculator UK 2026' },
+  { slug: 'night-shift-calculator', title: 'Night Shift Allowance Calculator', description: 'How much is night shift allowance? NHS 30-47%, police 10%, Tesco £2.35 an hour. Work out your own premium and what is left after tax.', category: 'pay', icon: 'Banknote', keywords: ['night shift', 'night premium', 'unsocial hours', 'shift pay'], priority: 2 , metaTitle: 'Night Shift Allowance UK 2026: Rates and Calculator' },
   {
     slug: 'benefits-in-kind-calculator',
     title: 'Benefits in Kind (P11D) Calculator',
@@ -1907,7 +1907,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'service-charge-calculator', title: 'Service Charge Calculator', description: 'Estimate your leasehold service charge from building costs. Includes insurance, maintenance and reserve fund.', category: 'mortgage', icon: 'Home', keywords: ['service charge', 'leasehold costs', 'management fee', 'building insurance'], priority: 2 , metaTitle: 'Service Charge Calculator UK 2026' },
   // PENSION
   { slug: 'pension-consolidation-calculator', title: 'Pension Consolidation Calculator', description: 'Compare keeping multiple pension pots vs consolidating into one. See fee savings over time.', category: 'pension', icon: 'PiggyBank', keywords: ['pension consolidation', 'combine pensions', 'pension fees', 'pension transfer'], priority: 2 , metaTitle: 'Pension Consolidation Calculator UK 2026' },
-  { slug: 'employer-pension-contribution-calculator', title: 'Employer Pension Contribution Calculator', description: 'Auto-enrolment pension contributions on qualifying earnings or on all pay: 8% in total, at least 3% from the employer, with tax relief on your share.', category: 'pension', icon: 'PiggyBank', keywords: ['employer pension', 'auto enrolment', 'qualifying earnings', 'pension contribution'], priority: 2 , metaTitle: 'Employer Pension Contribution Calculator UK 2026/27' },
+  { slug: 'employer-pension-contribution-calculator', title: 'Workplace Pension Contribution Calculator', description: 'Work out workplace pension contributions a month: your share, your employer\'s share, tax relief and the cost to your take-home pay in 2026/27.', category: 'pension', icon: 'PiggyBank', keywords: ['workplace pension', 'employer pension', 'auto enrolment', 'qualifying earnings', 'pensionable earnings', 'pension contribution'], priority: 2 , metaTitle: 'Workplace Pension Contribution Calculator UK 2026/27' },
   // MORTGAGE
   { slug: 'right-to-buy-calculator', title: 'Right to Buy Calculator', description: 'Work out your Right to Buy discount and price on a council home in England: how the home is valued, the regional cash caps, and the repayment if you sell within 5 years.', category: 'mortgage', icon: 'Home', keywords: ['right to buy', 'council house', 'council house value', 'RTB', 'housing discount'], priority: 2 , metaTitle: 'Right to Buy Calculator 2026: Council House Value and Discount' },
   { slug: 'staircasing-calculator', title: 'Shared Ownership Staircasing Calculator', description: 'Calculate the cost of buying a bigger share of your shared ownership home and new rent.', category: 'mortgage', icon: 'Home', keywords: ['staircasing', 'shared ownership', 'buy more share', 'increase share'], priority: 2 , metaTitle: 'Shared Ownership Staircasing Calculator' },
@@ -1991,7 +1991,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'minimum-wage-calculator', title: 'UK Minimum Wage Calculator', description: "Are you being paid the legal minimum? Check your hourly, weekly and annual pay against UK National Living Wage (£12.71/hr) and NMW rates by age for 2026.", category: 'pay', icon: 'Banknote', keywords: ['minimum wage', 'NMW', 'NLW', 'living wage', 'hourly rate'], priority: 1, metaTitle: "Minimum Wage Calculator 2026/27" },
   { slug: 'minimum-wage-2027-calculator', title: 'Minimum Wage April 2027 Calculator (NLW £13.21)', description: 'Pay from 1 April 2027 at the confirmed rates: NLW £13.21, £11.27 at 18 to 20, £8.31 at 16 to 17 and for apprentices, with take-home and employer cost.', category: 'pay', icon: 'Banknote', keywords: ['minimum wage 2027', 'national living wage april 2027', 'NLW 2027', 'minimum wage increase', 'low pay commission'], priority: 2, isTrending: true, metaTitle: 'Minimum Wage April 2027 Calculator: NLW £13.21 Confirmed' },
   // MORTGAGE
-  { slug: 'first-homes-scheme-calculator', title: 'First Homes Scheme Calculator', description: 'Calculate the First Homes discounted price (30-50% off), check the price and income caps, and estimate the mortgage and stamp duty.', category: 'mortgage', icon: 'Home', keywords: ['first homes', 'first homes scheme', 'discounted home', 'affordable housing'], priority: 2 , metaTitle: 'First Homes Scheme Calculator UK 2026 — 30% Discount' },
+  { slug: 'first-homes-scheme-calculator', title: 'First Homes & Your First Home Calculator', description: 'Work out a First Homes price (30-50% off), or the deposit, equity loan and monthly cost under Your First Home, with income limits and price caps.', category: 'mortgage', icon: 'Home', keywords: ['first homes', 'your first home', 'help to buy', 'first homes scheme', 'discounted home', 'affordable housing'], priority: 2 , metaTitle: 'Your First Home and First Homes Scheme Calculator' },
   { slug: 'shared-ownership-affordability-calculator', title: 'Shared Ownership Mortgage Affordability', description: 'Check if you can afford shared ownership: mortgage, rent and service charge against take-home pay, the income limit and the largest share that passes.', category: 'mortgage', icon: 'Home', keywords: ['shared ownership affordability', 'can I afford', 'shared ownership mortgage'], priority: 2 , metaTitle: 'Shared Ownership Affordability Calculator UK 2026' },
   // BUSINESS
   { slug: 'invoice-profit-calculator', title: 'Invoice & Job Profit Calculator', description: 'Profit, margin and markup on a job from materials, labour and overheads, with VAT at 20%, 5% or 0% or the reverse charge, and the invoice total.', category: 'business', icon: 'Briefcase', keywords: ['invoice', 'job profit', 'margin', 'markup', 'quote'], priority: 2 , metaTitle: 'Invoice Profit Calculator UK 2026' },

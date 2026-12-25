@@ -1,28 +1,31 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
+import { propertyTax, NATION_LABEL, TAX_NAME, type Nation } from '@/data/moving-costs'
 
-// SDLT residential bands from April 2025 (England & Northern Ireland)
-const SDLT_BANDS = [
-  { from: 0, to: 125_000, rate: 0 },
-  { from: 125_000, to: 250_000, rate: 0.02 },
-  { from: 250_000, to: 925_000, rate: 0.05 },
-  { from: 925_000, to: 1_500_000, rate: 0.10 },
-  { from: 1_500_000, to: Infinity, rate: 0.12 },
-]
-const ADDITIONAL_SURCHARGE = 0.05 // higher rates for additional dwellings, 5% since 31 October 2024
-const SURCHARGE_MIN_PRICE = 40_000 // the surcharge does not apply below £40,000
-
-function stampDuty(price: number, additionalProperty: boolean) {
-  let tax = 0
-  for (const band of SDLT_BANDS) {
-    if (price <= band.from) break
-    tax += (Math.min(price, band.to) - band.from) * band.rate
-  }
-  if (additionalProperty && price >= SURCHARGE_MIN_PRICE) tax += price * ADDITIONAL_SURCHARGE
-  return tax
+// Tax on rent in 2026/27, charged at the owner's main income tax rate, less a credit for mortgage interest
+// (Finance (No. 2) Act 2015, s.24). 2027/28 as planned: the Finance Bill before Parliament adds 4 points in
+// England, Wales and NI (24/44/49%); the Scottish Budget proposes 6 more (25% to 54%); both give a 24% credit.
+const RENT_TAX_RATES: Record<'ruk' | 'scotland', number[]> = { ruk: [20, 40, 45], scotland: [19, 20, 21, 42, 45, 48] }
+const INTEREST_CREDIT = { now: 20, next: 24 }
+const NEXT_YEAR_ADD = { ruk: 4, scotland: 6 }
+const ADDITIONAL_LABEL: Record<Nation, string> = {
+  england: '5% Stamp Duty surcharge', ni: '5% Stamp Duty surcharge', wales: 'higher LTT rates', scotland: '8% LBTT supplement',
+}
+const REGISTRATION_HINT: Record<Nation, string> = {
+  england: 'Include certificates and the £65 a year registration',
+  wales: 'Include certificates and Rent Smart Wales fees',
+  scotland: 'Include certificates and landlord registration',
+  ni: 'Include certificates and landlord registration',
 }
 
-function calculate(propertyPrice: number, monthlyRent: number, depositPct: number, mortgageRate: number, managementPct: number, insurance: number, maintenance: number, voidWeeks: number, purchaseFees = 0, additionalProperty = true) {
+/** Income tax on rental profit at one rate, less the credit on the lower of the interest and the profit. */
+function rentTax(profit: number, interest: number, ratePct: number, creditPct: number) {
+  const taxable = Math.max(0, profit)
+  return Math.max(0, taxable * ratePct / 100 - Math.min(interest, taxable) * creditPct / 100)
+}
+
+
+function calculate(propertyPrice: number, monthlyRent: number, depositPct: number, mortgageRate: number, managementPct: number, insurance: number, maintenance: number, voidWeeks: number, purchaseFees: number, additionalProperty: boolean, nation: Nation, taxRate: number) {
   const annualRentFull = monthlyRent * 12
   const annualRent = annualRentFull * (52 - voidWeeks) / 52
   const grossYield = propertyPrice > 0 ? (annualRentFull / propertyPrice) * 100 : 0
@@ -41,14 +44,21 @@ function calculate(propertyPrice: number, monthlyRent: number, depositPct: numbe
   const monthlyCashflow = annualCashflow / 12
 
   // Cash invested: deposit + Stamp Duty + purchase fees
-  const sdlt = stampDuty(propertyPrice, additionalProperty)
+  const sdlt = propertyTax(nation, propertyPrice, { ftb: false, additional: additionalProperty, nonResident: false })
   const cashInvested = deposit + sdlt + purchaseFees
   const returnOnCash = cashInvested > 0 ? (annualCashflow / cashInvested) * 100 : 0
 
-  return { annualRentFull, annualRent, grossYield, managementFee, runningCosts, netOperatingIncome, netYield, deposit, mortgage, annualMortgage, annualCashflow, monthlyCashflow, sdlt, cashInvested, returnOnCash }
+  // taxRate 0 means the reader has left tax out
+  const nextRate = taxRate + NEXT_YEAR_ADD[nation === 'scotland' ? 'scotland' : 'ruk']
+  const tax = taxRate > 0 ? rentTax(netOperatingIncome, annualMortgage, taxRate, INTEREST_CREDIT.now) : 0
+  const taxNext = taxRate > 0 ? rentTax(netOperatingIncome, annualMortgage, nextRate, INTEREST_CREDIT.next) : 0
+  const afterTax = annualCashflow - tax
+  const returnAfterTax = cashInvested > 0 ? (afterTax / cashInvested) * 100 : 0
+
+  return { nextRate, tax, taxNext, afterTax, returnAfterTax, annualRentFull, annualRent, grossYield, managementFee, runningCosts, netOperatingIncome, netYield, deposit, mortgage, annualMortgage, annualCashflow, monthlyCashflow, sdlt, cashInvested, returnOnCash }
 }
 
-const num = (v: string) => parseFloat(v.replace(/[£,\s]/g, '')) || 0
+const num = (v: string) => Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')) || 0)
 
 export default function BuyToLetYieldCalculator() {
   const [price, setPrice] = useState('250000')
@@ -61,6 +71,8 @@ export default function BuyToLetYieldCalculator() {
   const [voids, setVoids] = useState('2')
   const [fees, setFees] = useState('2000')
   const [additional, setAdditional] = useState(true)
+  const [nation, setNation] = useState<Nation>('england')
+  const [taxRate, setTaxRate] = useState(40)
 
   const p = num(price)
   const r = num(rent)
@@ -71,10 +83,22 @@ export default function BuyToLetYieldCalculator() {
   const maintenance = num(maint)
   const v = Math.min(Math.max(num(voids), 0), 52)
   const f = num(fees)
-  const result = useMemo(() => calculate(p, r, dp, rt, mg, insurance, maintenance, v, f, additional), [p, r, dp, rt, mg, insurance, maintenance, v, f, additional])
+  const result = useMemo(() => calculate(p, r, dp, rt, mg, insurance, maintenance, v, f, additional, nation, taxRate), [p, r, dp, rt, mg, insurance, maintenance, v, f, additional, nation, taxRate])
+
+  const rates = RENT_TAX_RATES[nation === 'scotland' ? 'scotland' : 'ruk']
+  const changeNation = (next: Nation) => {
+    setNation(next)
+    // Keep the taxpayer in the matching band when the rates change: 40% becomes 42% in Scotland, and back
+    if (next === 'scotland' && taxRate === 40) setTaxRate(42)
+    else if (next !== 'scotland' && taxRate > 0) setTaxRate(taxRate < 40 ? 20 : taxRate < 45 ? 40 : 45)
+  }
 
   return (
     <div className="space-y-6">
+      <div className="grid grid-cols-2 gap-4">
+        <div><label className="block text-sm font-medium mb-2">Where is the property?</label><select value={nation} onChange={(e) => changeNation(e.target.value as Nation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where is the property?">{(Object.keys(NATION_LABEL) as Nation[]).map((k) => <option key={k} value={k}>{NATION_LABEL[k]}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Tax rate on the rent</label><select value={taxRate} onChange={(e) => setTaxRate(Number(e.target.value))} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Your income tax rate on the rent"><option value={0}>Leave tax out</option>{rates.map((x) => <option key={x} value={x}>{x}%</option>)}</select></div>
+      </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div><label className="block text-sm font-medium mb-2">Property Price</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Property Price" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Monthly Rent</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={rent} onChange={(e) => setRent(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Rent" /></div></div>
@@ -82,10 +106,10 @@ export default function BuyToLetYieldCalculator() {
         <div><label className="block text-sm font-medium mb-2">Mortgage Rate (%)</label><input type="number" min="0" max="10" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Mortgage Rate (%)" /><p className="text-xs text-muted-foreground mt-1">Interest-only</p></div>
         <div><label className="block text-sm font-medium mb-2">Management (%)</label><input type="number" min="0" max="20" value={mgmt} onChange={(e) => setMgmt(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Management (%)" /></div>
         <div><label className="block text-sm font-medium mb-2">Insurance (£/yr)</label><input type="number" min="0" value={ins} onChange={(e) => setIns(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Insurance (£/yr)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Maintenance (£/yr)</label><input type="number" min="0" value={maint} onChange={(e) => setMaint(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Maintenance (£/yr)" /><p className="text-xs text-muted-foreground mt-1">Include safety certificates</p></div>
+        <div><label className="block text-sm font-medium mb-2">Maintenance (£/yr)</label><input type="number" min="0" value={maint} onChange={(e) => setMaint(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Maintenance (£/yr)" /><p className="text-xs text-muted-foreground mt-1">{REGISTRATION_HINT[nation]}</p></div>
         <div><label className="block text-sm font-medium mb-2">Void Weeks/Year</label><input type="number" min="0" max="12" value={voids} onChange={(e) => setVoids(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Void Weeks/Year" /></div>
         <div><label className="block text-sm font-medium mb-2">Purchase Fees (£)</label><input type="number" min="0" value={fees} onChange={(e) => setFees(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Purchase fees: legal, survey and broker (£)" /><p className="text-xs text-muted-foreground mt-1">Legal, survey, broker</p></div>
-        <div className="col-span-2 sm:col-span-3 flex items-center"><label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={additional} onChange={(e) => setAdditional(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Additional property (5% Stamp Duty surcharge)</span></label></div>
+        <div className="col-span-2 sm:col-span-3 flex items-center"><label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={additional} onChange={(e) => setAdditional(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Additional property ({ADDITIONAL_LABEL[nation]})</span></label></div>
       </div>
 
       {p > 0 && r > 0 && (
@@ -104,18 +128,25 @@ export default function BuyToLetYieldCalculator() {
               <tr className="border-b border-border/50 font-semibold"><td className="py-2">Net Operating Income (net yield)</td><td className="text-right tabular-nums">{formatCurrency(result.netOperatingIncome)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Mortgage Interest ({formatCurrency(result.mortgage)} at {rt}%)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.annualMortgage)}</td></tr>
               <tr className={`font-semibold ${result.annualCashflow > 0 ? '' : 'text-destructive'}`}><td className="py-2">Annual Cash Flow Before Tax</td><td className="text-right tabular-nums">{formatCurrency(result.annualCashflow)}</td></tr>
+              {taxRate > 0 && (
+                <>
+                  <tr className="border-y border-border/50"><td className="py-2 text-destructive">Income tax at {taxRate}%, less the 20% interest credit</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.tax)}</td></tr>
+                  <tr className={`font-semibold ${result.afterTax > 0 ? '' : 'text-destructive'}`}><td className="py-2">Cash Flow After Tax ({formatPercent(result.returnAfterTax)} on cash)</td><td className="text-right tabular-nums">{formatCurrency(result.afterTax)}</td></tr>
+                </>
+              )}
             </tbody>
           </table>
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Deposit ({dp}%)</td><td className="text-right tabular-nums">{formatCurrency(result.deposit)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2">Stamp Duty ({additional ? 'additional-property rates' : 'standard rates'})</td><td className="text-right tabular-nums">{formatCurrency(result.sdlt)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2">{TAX_NAME[nation]}, {additional ? 'additional-property rates' : 'standard rates'}</td><td className="text-right tabular-nums">{formatCurrency(result.sdlt)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Purchase Fees</td><td className="text-right tabular-nums">{formatCurrency(f)}</td></tr>
               <tr className="font-semibold"><td className="py-2">Cash Invested</td><td className="text-right tabular-nums">{formatCurrency(result.cashInvested)}</td></tr>
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-            <p>Figures are before tax and leave out capital growth. Stamp Duty uses the England and Northern Ireland rates; Scotland (LBTT) and Wales (LTT) differ.</p>
+            <p>The yields, monthly cash flow and return on cash are before tax, and nothing here includes capital growth. The tax line charges all the rental profit at the one rate you pick, so it is a guide if the rent takes you across a band.</p>
+            {taxRate > 0 && <p>On the planned 2027/28 rates this profit would be taxed at {result.nextRate}% with a 24% credit, a bill of {Math.abs(result.taxNext - result.tax) < 0.005 ? `the same ${formatCurrency(result.tax)}` : `${formatCurrency(result.taxNext)} instead of ${formatCurrency(result.tax)}`}.</p>}
             <p>For 2026/27, rental profit is taxed at 20%, 40% or 45% (Scottish rates, 19% to 48%, in Scotland) with a 20% credit for mortgage interest. For 2027/28, Finance Act 2026 already sets property rates of 22%, 42% and 47% in England, Wales and Northern Ireland; Budget 2026 plans 24%, 44% and 49% instead, with the credit at 24%, through a Finance Bill that is not yet law. Scotland proposes 25% to 54% for the same year.</p>
           </div>
         </div>

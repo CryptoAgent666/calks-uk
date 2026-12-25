@@ -1,77 +1,138 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { incomeTaxFor, type TaxRegion } from '@/data/scottish-income-tax'
+import { employeeNI } from '@/data/uk-paye'
+import ScottishToggle from '@/components/ScottishToggle'
 
-// Auto-enrolment minimums
+// Auto-enrolment minimums. The Department for Work and Pensions review of 3 November 2026 keeps the
+// £6,240, £50,270 and £10,000 figures for 2027/28.
 const MIN_EMPLOYEE = 5
 const MIN_EMPLOYER = 3
 const MIN_TOTAL = 8
+const MIN_TOTAL_ALL_PAY = 7 // a scheme that counts all pay can be certified at 7% in total
 const QUALIFYING_LOWER = 6_240
 const QUALIFYING_UPPER = 50_270
 const AUTO_ENROL_TRIGGER = 10_000
+const PERSONAL_ALLOWANCE = 12_570
+const SCOTTISH_STARTER_TOP = PERSONAL_ALLOWANCE + 3_967 // pay taxed at 19%, where the 20% top-up is kept in full
+const ANNUAL_ALLOWANCE = 60_000
+const TAPER_THRESHOLD_INCOME = 200_000
+const EMPLOYER_NI_RATE = 0.15
+const EMPLOYER_NI_THRESHOLD = 5_000
+const NI_FREE_SACRIFICE_2029 = 2_000 // NICs (Employer Pensions Contributions) Act 2026, from 6 April 2029
 
 type Basis = 'qualifying' | 'all'
+type Method = 'relief' | 'netpay' | 'sacrifice'
+type Period = 'year' | 'month' | 'week'
 
-function calculate(salary: number, employeePct: number, employerPct: number, basis: Basis = 'qualifying') {
-  const qualifyingEarnings = Math.max(0, Math.min(salary, QUALIFYING_UPPER) - QUALIFYING_LOWER)
-  const pensionablePay = basis === 'all' ? salary : qualifyingEarnings
-  // The employee % is the gross contribution — under auto-enrolment it already includes basic-rate
-  // tax relief. We split it into the part funded from take-home pay and the relief portion, rather
-  // than adding relief on top (which would overstate the pot and break the 5%+3%=8% statement).
+const PERIODS: Record<Period, number> = { year: 1, month: 12, week: 52 }
+
+function calculate(salary: number, employeePct: number, employerPct: number, basis: Basis, method: Method, region: TaxRegion) {
+  const pensionablePay = basis === 'all' ? salary : Math.max(0, Math.min(salary, QUALIFYING_UPPER) - QUALIFYING_LOWER)
+  // The employee % is the gross contribution: under relief at source it already includes the 20% top-up
   const employeeContrib = pensionablePay * (employeePct / 100)
   const employerContrib = pensionablePay * (employerPct / 100)
   const totalContrib = employeeContrib + employerContrib
-  const taxRelief = employeeContrib * 0.20 // basic-rate relief contained within the gross employee contribution
-  const employeeNet = employeeContrib - taxRelief // what actually leaves your take-home pay
 
-  const monthlyEmployee = employeeContrib / 12
-  const monthlyEmployer = employerContrib / 12
-  const monthlyTotal = totalContrib / 12
+  const payAfter = salary - employeeContrib
+  let taxRelief: number
+  let niSaved = 0
+  let extraToClaim = 0
+  if (method === 'relief') {
+    taxRelief = employeeContrib * 0.2
+    // Relief above 20% is claimed from HMRC. Pay in the 0% and 19% bands keeps the 20% and has nothing to claim.
+    const floor = Math.max(payAfter, region === 'scotland' ? SCOTTISH_STARTER_TOP : PERSONAL_ALLOWANCE)
+    if (salary > floor) extraToClaim = Math.max(0, incomeTaxFor(region, salary) - incomeTaxFor(region, floor) - 0.2 * (salary - floor))
+  } else {
+    taxRelief = incomeTaxFor(region, salary) - incomeTaxFor(region, payAfter)
+    if (method === 'sacrifice') niSaved = employeeNI(salary, 'annual') - employeeNI(payAfter, 'annual')
+  }
+  const takeHomeCost = employeeContrib - taxRelief - niSaved
+  const employerNiSaved = method === 'sacrifice'
+    ? (Math.max(0, salary - EMPLOYER_NI_THRESHOLD) - Math.max(0, payAfter - EMPLOYER_NI_THRESHOLD)) * EMPLOYER_NI_RATE
+    : 0
 
-  return { qualifyingEarnings, pensionablePay, employeeContrib, employerContrib, totalContrib, taxRelief, employeeNet, monthlyEmployee, monthlyEmployer, monthlyTotal, grossInPension: totalContrib }
+  return { pensionablePay, employeeContrib, employerContrib, totalContrib, taxRelief, niSaved, takeHomeCost, extraToClaim, employerNiSaved }
 }
 
 export default function EmployerPensionCalculator() {
   const [salary, setSalary] = useState('30000')
+  const [period, setPeriod] = useState<Period>('year')
   const [empPct, setEmpPct] = useState('5')
   const [erPct, setErPct] = useState('3')
   const [basis, setBasis] = useState<Basis>('qualifying')
+  const [method, setMethod] = useState<Method>('relief')
+  const [region, setRegion] = useState<TaxRegion>('ruk')
 
-  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
-  const ep = parseFloat(empPct) || 0
-  const er = parseFloat(erPct) || 0
-  const result = useMemo(() => calculate(s, ep, er, basis), [s, ep, er, basis])
+  const pct = (v: string) => Math.min(100, Math.max(0, parseFloat(v) || 0))
+  const s = Math.max(0, parseFloat(salary.replace(/[£,\s]/g, '')) || 0) * PERIODS[period]
+  const ep = pct(empPct)
+  const er = pct(erPct)
+  const result = useMemo(() => calculate(s, ep, er, basis, method, region), [s, ep, er, basis, method, region])
+
+  const minTotal = basis === 'all' ? MIN_TOTAL_ALL_PAY : MIN_TOTAL
+  const belowMinimum = result.pensionablePay > 0 && (er < MIN_EMPLOYER || ep + er < minTotal)
+  const row = (label: string, value: number, strong = false, sub = false) => (
+    <tr className={`border-b border-border/50 ${strong ? 'font-semibold' : ''} ${sub ? 'text-muted-foreground text-xs' : ''}`}>
+      <td className={`py-2 pr-2 ${sub ? 'pl-4' : ''}`}>{label}</td>
+      <td className="text-right tabular-nums">{formatCurrency(value)}</td>
+      <td className="text-right tabular-nums pl-2">{formatCurrency(value / 12)}</td>
+    </tr>
+  )
+  const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Annual Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Salary" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Your Contribution (%)</label><input type="number" min="0" max="50" step="0.5" value={empPct} onChange={(e) => setEmpPct(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Your Contribution (%)" /><p className="text-xs text-muted-foreground mt-1">Usually {MIN_EMPLOYEE}%; can be less if your employer pays more than {MIN_EMPLOYER}%</p></div>
-        <div><label className="block text-sm font-medium mb-2">Employer Contribution (%)</label><input type="number" min="0" max="50" step="0.5" value={erPct} onChange={(e) => setErPct(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Employer Contribution (%)" /><p className="text-xs text-muted-foreground mt-1">Min {MIN_EMPLOYER}%</p></div>
+      <div className="grid grid-cols-2 gap-4">
+        <div className="col-span-2 sm:col-span-1"><label htmlFor="erp-pay" className="block text-sm font-medium mb-2">Your Pay</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="erp-pay" type="text" inputMode="decimal" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div><p className="text-xs text-muted-foreground mt-1">Before tax</p></div>
+        <div><label htmlFor="erp-period" className="block text-sm font-medium mb-2">Pay Is Per</label><select id="erp-period" value={period} onChange={(e) => setPeriod(e.target.value as Period)} className={inputClass}><option value="year">Year</option><option value="month">Month</option><option value="week">Week</option></select></div>
+        <div><label htmlFor="erp-you" className="block text-sm font-medium mb-2">Your Contribution (%)</label><input id="erp-you" type="number" min="0" max="100" step="0.5" value={empPct} onChange={(e) => setEmpPct(e.target.value)} className={inputClass} /><p className="text-xs text-muted-foreground mt-1">Usually {MIN_EMPLOYEE}%; can be less if your employer pays more than {MIN_EMPLOYER}%</p></div>
+        <div><label htmlFor="erp-er" className="block text-sm font-medium mb-2">Employer Contribution (%)</label><input id="erp-er" type="number" min="0" max="100" step="0.5" value={erPct} onChange={(e) => setErPct(e.target.value)} className={inputClass} /><p className="text-xs text-muted-foreground mt-1">Legal minimum {MIN_EMPLOYER}%</p></div>
       </div>
-      <div className="sm:w-1/2"><label className="block text-sm font-medium mb-2">Contributions Worked Out On</label><select value={basis} onChange={(e) => setBasis(e.target.value as Basis)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Contributions Worked Out On"><option value="qualifying">Qualifying earnings (£{QUALIFYING_LOWER.toLocaleString()} to £{QUALIFYING_UPPER.toLocaleString()})</option><option value="all">All pay</option></select><p className="text-xs text-muted-foreground mt-1">It depends on your scheme, so check with your employer</p></div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div><label htmlFor="erp-basis" className="block text-sm font-medium mb-2">Contributions Worked Out On</label><select id="erp-basis" value={basis} onChange={(e) => setBasis(e.target.value as Basis)} className={inputClass}><option value="qualifying">Qualifying earnings</option><option value="all">All pay</option></select><p className="text-xs text-muted-foreground mt-1">Qualifying earnings are pay between £{QUALIFYING_LOWER.toLocaleString()} and £{QUALIFYING_UPPER.toLocaleString()} a year. It depends on your scheme, so ask your employer</p></div>
+        <div><label htmlFor="erp-method" className="block text-sm font-medium mb-2">How Your Share Is Taken</label><select id="erp-method" value={method} onChange={(e) => setMethod(e.target.value as Method)} className={inputClass}><option value="relief">After tax (relief at source)</option><option value="netpay">Before tax (net pay)</option><option value="sacrifice">Salary sacrifice</option></select><p className="text-xs text-muted-foreground mt-1">Your payslip or pension provider will show which</p></div>
+      </div>
+      <ScottishToggle region={region} onChange={setRegion} />
 
       {s > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Total Going Into Your Pension</p>
-            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.grossInPension)}/year</p>
-            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.grossInPension / 12)}/month</p>
+            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.totalContrib / 12)}/month</p>
+            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.totalContrib)}/year</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Your take-home pay falls by</p><p className="text-lg font-bold">{formatCurrency(result.takeHomeCost / 12)}</p><p className="text-xs text-muted-foreground">a month</p></div>
+            <div className="rounded-xl bg-green-100 dark:bg-green-950 p-3 text-center"><p className="text-xs text-muted-foreground">Your employer adds</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.employerContrib / 12)}</p><p className="text-xs text-muted-foreground">a month</p></div>
           </div>
           <table className="w-full text-sm">
+            <thead><tr className="border-b border-border text-muted-foreground"><th className="text-left py-2 font-medium">Contribution</th><th className="text-right py-2 font-medium">Year</th><th className="text-right py-2 pl-2 font-medium">Month</th></tr></thead>
             <tbody>
-              <tr className="border-b border-border/50"><td className="py-2">Your contribution ({empPct}%)</td><td className="text-right tabular-nums">{formatCurrency(result.employeeContrib)}</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.monthlyEmployee)}/mo</td></tr>
-              <tr className="border-b border-border/50 text-muted-foreground"><td className="py-1.5 pl-4 text-xs">— from your take-home pay</td><td className="text-right tabular-nums text-xs">{formatCurrency(result.employeeNet)}</td><td></td></tr>
-              <tr className="border-b border-border/50 text-muted-foreground"><td className="py-1.5 pl-4 text-xs">— basic-rate tax relief (20%)</td><td className="text-right tabular-nums text-xs text-green-600">{formatCurrency(result.taxRelief)}</td><td></td></tr>
-              <tr className="border-b border-border/50"><td className="py-2 text-green-600">Employer contribution ({erPct}%)</td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.employerContrib)}</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.monthlyEmployer)}/mo</td></tr>
-              <tr className="font-semibold"><td className="py-2">Total in pension</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.grossInPension)}</td><td></td></tr>
+              {row(basis === 'all' ? 'Pay counted (all of it)' : 'Pay counted (qualifying earnings)', result.pensionablePay)}
+              {row(`Your contribution (${ep}%)`, result.employeeContrib)}
+              {row('from your take-home pay', result.takeHomeCost, false, true)}
+              {row(method === 'relief' ? 'tax relief added by the provider (20%)' : 'income tax saved', result.taxRelief, false, true)}
+              {method === 'sacrifice' && row('National Insurance saved', result.niSaved, false, true)}
+              {row(`Employer contribution (${er}%)`, result.employerContrib)}
+              {row('Total into your pension', result.totalContrib, true)}
             </tbody>
           </table>
-          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Auto-enrolment minimum: {MIN_TOTAL}% in total on qualifying earnings (£{QUALIFYING_LOWER.toLocaleString()} – £{QUALIFYING_UPPER.toLocaleString()}), with at least {MIN_EMPLOYER}% from your employer. You pay {MIN_EMPLOYEE}% where your employer pays {MIN_EMPLOYER}%, and can pay less where your employer pays more.</p>
-            {basis === 'all' && <p className="mt-1">A scheme using all pay can be certified at a lower minimum: at least 7% in total, with at least {MIN_EMPLOYER}% from your employer.</p>}
-            {s < AUTO_ENROL_TRIGGER && <p className="mt-1 font-medium text-foreground">Below £{AUTO_ENROL_TRIGGER.toLocaleString()} a year you are not automatically enrolled, though you can still choose to join. {s > QUALIFYING_LOWER ? `Your employer must then contribute, because you earn more than £${QUALIFYING_LOWER.toLocaleString()}.` : `Your employer does not have to contribute at £${QUALIFYING_LOWER.toLocaleString()} or less.`}</p>}
-            <p className="mt-1">Automatic enrolment applies from age 22 to State Pension age.</p>
-            <p className="mt-1">Shows basic-rate relief at source. Higher-rate taxpayers claim the extra 20% (25% at the additional rate) on their Self Assessment return or through HMRC&apos;s online claim service; in a net-pay scheme they get it automatically. Scottish taxpayers can claim an extra 1% at the 21% rate, 22% at 42%, 25% at 45% and 28% at 48%; starter-rate (19%) payers keep the full 20%.</p>
+          {result.extraToClaim >= 0.005 && (
+            <p className="rounded-xl border border-border p-4 text-sm">You can claim a further <strong>{formatCurrency(result.extraToClaim)}</strong> a year of tax relief from HMRC, on a Self Assessment return or through its online claim service. It is not added for you. Your real cost is then {formatCurrency((result.takeHomeCost - result.extraToClaim) / 12)} a month.</p>
+          )}
+          {belowMinimum && (
+            <p className="rounded-xl bg-destructive/10 p-4 text-sm">This is below the legal minimum for anyone enrolled automatically: at least {MIN_EMPLOYER}% from the employer and {minTotal}% in total{basis === 'all' ? ' where the scheme counts all pay' : ' on qualifying earnings'}.</p>
+          )}
+          {result.totalContrib > ANNUAL_ALLOWANCE && (
+            <p className="rounded-xl bg-destructive/10 p-4 text-sm">The total is over the £{ANNUAL_ALLOWANCE.toLocaleString()} annual allowance, so tax may be due on the excess unless you have unused allowance from the last three tax years.</p>
+          )}
+          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
+            {s < AUTO_ENROL_TRIGGER && <p className="font-medium text-foreground">Below £{AUTO_ENROL_TRIGGER.toLocaleString()} a year you are not automatically enrolled, though you can still choose to join. {s > QUALIFYING_LOWER ? `Your employer must then contribute, because you earn more than £${QUALIFYING_LOWER.toLocaleString()}.` : `Your employer does not have to contribute at £${QUALIFYING_LOWER.toLocaleString()} or less.`}</p>}
+            {method === 'netpay' && s - result.employeeContrib < PERSONAL_ALLOWANCE && <p>Pay under the £{PERSONAL_ALLOWANCE.toLocaleString()} Personal Allowance gets no tax relief through payroll in a net pay scheme. HMRC pays a 20% top-up to low earners after the tax year ends.</p>}
+            {method === 'sacrifice' && <p>Your employer pays your share as its own contribution and saves {formatCurrency(result.employerNiSaved)} a year of National Insurance. The sacrifice cannot take your pay below the minimum wage.{result.employeeContrib > NI_FREE_SACRIFICE_2029 ? ` From 6 April 2029 only the first £${NI_FREE_SACRIFICE_2029.toLocaleString()} a year is free of National Insurance.` : ''}</p>}
+            {s > TAPER_THRESHOLD_INCOME && <p>On income over £{TAPER_THRESHOLD_INCOME.toLocaleString()} the £{ANNUAL_ALLOWANCE.toLocaleString()} annual allowance can be tapered, to as little as £10,000.</p>}
+            <p>Automatic enrolment covers ages 22 to State Pension age. The minimum is {MIN_TOTAL}% of qualifying earnings in total, or {MIN_TOTAL_ALL_PAY}% where a scheme counts all pay, with at least {MIN_EMPLOYER}% from the employer.</p>
           </div>
         </div>
       )}

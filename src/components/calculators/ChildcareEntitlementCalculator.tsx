@@ -21,8 +21,8 @@ const FREE_HOURS: Record<Household, Record<ChildAge, number>> = {
 }
 const AGE_LABEL: Record<ChildAge, string> = { under2: 'Under 2', '2': 'Age 2', '3_4': 'Age 3-4', school: 'School Age' }
 const HOUSEHOLD_OPTIONS: { value: Household; label: string }[] = [
-  { value: 'working', label: 'Working: every parent meets the earnings test' },
-  { value: 'not_working', label: 'Not working, or either parent over £100,000' },
+  { value: 'working', label: 'Every parent works and qualifies' },
+  { value: 'not_working', label: 'Not working, or over £100,000' },
   { value: 'benefits', label: 'Receiving qualifying benefits' },
 ]
 const EARNINGS_TEST = 'each expecting to earn at least £2,643.68 over the next 3 months (16 hours a week at the National Living Wage, about £10,575 a year; £2,256.80 at 18 to 20, £1,664 under 18 or as an apprentice) and under £100,000 adjusted net income'

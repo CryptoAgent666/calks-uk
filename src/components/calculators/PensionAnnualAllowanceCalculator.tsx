@@ -170,7 +170,7 @@ export default function PensionAnnualAllowanceCalculator() {
         <div>
           <label htmlFor="aa-method" className="block text-sm font-medium mb-2">How your own contributions are paid</label>
           <select id="aa-method" value={method} onChange={(e) => setMethod(e.target.value as Method)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
-            <option value="ras">Relief at source (provider adds 20%)</option>
+            <option value="ras">Relief at source (20% added)</option>
             <option value="net">Net pay (taken from pay before tax)</option>
           </select>
         </div>
