@@ -52,8 +52,8 @@ export default function RedundancyPayCalculator() {
       <div>
         <label htmlFor="red-nation" className="block text-sm font-medium mb-2">Where you work</label>
         <select id="red-nation" value={nation} onChange={(e) => setNation(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
-          <option value="gb">England, Scotland or Wales (week's pay capped at £{WEEKLY_PAY_CAP})</option>
-          <option value="ni">Northern Ireland (week's pay capped at £{WEEKLY_PAY_CAP_NI})</option>
+          <option value="gb">Great Britain (£{WEEKLY_PAY_CAP} a week cap)</option>
+          <option value="ni">Northern Ireland (£{WEEKLY_PAY_CAP_NI} a week cap)</option>
         </select>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

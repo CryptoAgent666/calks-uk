@@ -141,7 +141,7 @@ export const SPP_MAX = paternityPay(10_000)
 export const SPP_MAX_2027 = paternityPay(10_000, 2, SPP_RATE_2027, LOWER_EARNINGS_LIMIT_2027)
 
 export function paternityTableHtml(): string {
-  return `<table><thead><tr><th></th><th>2026/27</th><th>2027/28 (proposed)</th></tr></thead><tbody>
+  return `<table><thead><tr><td></td><th>2026/27</th><th>2027/28 (proposed)</th></tr></thead><tbody>
 <tr><td>Weekly rate</td><td><strong>${fmtGBP(SPP_RATE)}</strong> or 90% of average weekly earnings if lower</td><td>${fmtGBP(SPP_RATE_2027)} or 90% if lower</td></tr>
 <tr><td>Most for 2 weeks</td><td>${fmtGBP(SPP_MAX.total)}</td><td>${fmtGBP(SPP_MAX_2027.total)}</td></tr>
 <tr><td>Earnings needed (average a week)</td><td>${fmtGBP(LOWER_EARNINGS_LIMIT)}</td><td>${fmtGBP(LOWER_EARNINGS_LIMIT_2027)}</td></tr>

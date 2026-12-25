@@ -57,6 +57,8 @@ export const CLASS4_LOWER = 12_570
 export const CLASS4_UPPER = 50_270
 export const CLASS4_MAIN_RATE = 0.06
 export const CLASS4_ADDITIONAL_RATE = 0.02
+/** Dividend allowance, both years: taxed at 0% but still uses band space */
+export const DIVIDEND_ALLOWANCE = 500
 
 const SCOTTISH_RATES = [0.19, 0.20, 0.21, 0.42, 0.45, 0.48]
 
@@ -78,6 +80,8 @@ export interface SaYear {
   scottishWidths: number[]
   smallProfitsThreshold: number
   class2Weekly: number
+  /** Basic, higher, additional rate on dividends (gov.uk/tax-on-dividends), the same across the UK */
+  dividendRates: [number, number, number]
 }
 
 export const SA_YEARS: Record<SaYearId, SaYear> = {
@@ -94,6 +98,7 @@ export const SA_YEARS: Record<SaYearId, SaYear> = {
     scottishWidths: [2_827, 12_094, 16_171, 31_338, 62_710],
     smallProfitsThreshold: 6_845,
     class2Weekly: 3.50,
+    dividendRates: [0.0875, 0.3375, 0.3935],
   },
   '2026-27': {
     id: '2026-27',
@@ -108,6 +113,7 @@ export const SA_YEARS: Record<SaYearId, SaYear> = {
     scottishWidths: [3_967, 12_989, 14_136, 31_338, 62_710],
     smallProfitsThreshold: 7_105,
     class2Weekly: 3.65,
+    dividendRates: [0.1075, 0.3575, 0.3935],
   },
 }
 
@@ -138,6 +144,19 @@ export function incomeTaxOnTaxable(taxable: number, scottish: boolean, year: SaY
     remaining -= inBand
   })
   return tax
+}
+
+/**
+ * Tax on taxable dividends (after any unused Personal Allowance) stacked on `taxableOther`. UK bands
+ * apply to dividends for Scottish taxpayers too (gov.uk/scottish-income-tax).
+ */
+export function dividendTax(taxableOther: number, taxableDividends: number, year: SaYearId): number {
+  const [basic, higher, additional] = SA_YEARS[year].dividendRates
+  const used = taxableOther + Math.min(DIVIDEND_ALLOWANCE, taxableDividends)
+  const charged = Math.max(0, taxableDividends - DIVIDEND_ALLOWANCE)
+  const inBasic = Math.min(charged, Math.max(0, BASIC_BAND - used))
+  const inHigher = Math.min(charged - inBasic, Math.max(0, ADDITIONAL_THRESHOLD - Math.max(used, BASIC_BAND)))
+  return inBasic * basic + inHigher * higher + (charged - inBasic - inHigher) * additional
 }
 
 export function class4(profit: number): number {
@@ -203,6 +222,8 @@ export interface SaBillInput {
   profit: number
   /** Salary or pension taxed through PAYE */
   otherIncome?: number
+  /** Dividends outside an ISA or pension, before the £500 allowance */
+  dividends?: number
   /** Income tax already deducted through PAYE */
   taxDeducted?: number
   /** Payments on account already made towards this year */
@@ -214,12 +235,15 @@ export interface SaBill {
   year: SaYear
   profit: number
   otherIncome: number
+  dividends: number
   totalIncome: number
   personalAllowance: number
   taxable: number
+  /** Income tax on everything except dividends */
   incomeTax: number
+  dividendTax: number
   class4: number
-  /** Income tax plus Class 4 NI */
+  /** Income tax, dividend tax and Class 4 NI */
   totalTax: number
   taxDeducted: number
   /** Tax for the year collected through Self Assessment */
@@ -242,12 +266,16 @@ export function saBill(input: SaBillInput): SaBill {
   const otherIncome = Math.max(0, input.otherIncome ?? 0)
   const taxDeducted = Math.max(0, input.taxDeducted ?? 0)
   const poaPaid = Math.max(0, input.poaPaid ?? 0)
-  const totalIncome = profit + otherIncome
+  const dividends = Math.max(0, input.dividends ?? 0)
+  const totalIncome = profit + otherIncome + dividends
   const pa = personalAllowance(totalIncome)
   const taxable = Math.max(0, totalIncome - pa)
-  const incomeTax = incomeTaxOnTaxable(taxable, !!input.scottish, input.year)
+  // The allowance covers profit and pay first; dividends sit on top
+  const taxableOther = Math.max(0, profit + otherIncome - pa)
+  const incomeTax = incomeTaxOnTaxable(taxableOther, !!input.scottish, input.year)
+  const divTax = dividendTax(taxableOther, taxable - taxableOther, input.year)
   const c4 = class4(profit)
-  const totalTax = incomeTax + c4
+  const totalTax = incomeTax + divTax + c4
   const poa = paymentsOnAccount(totalTax, taxDeducted)
   const bill = poa.relevant
   // PAYE above the year's tax is repaid through the return too, so it is not floored at zero here
@@ -256,10 +284,12 @@ export function saBill(input: SaBillInput): SaBill {
     year,
     profit,
     otherIncome,
+    dividends,
     totalIncome,
     personalAllowance: pa,
     taxable,
     incomeTax,
+    dividendTax: divTax,
     class4: c4,
     totalTax,
     taxDeducted,
@@ -356,6 +386,52 @@ export function lateInterest(amount: number, dueIso: string, paidIso: string): {
   })
   total.total = Math.round(total.total * 100) / 100
   return total
+}
+
+// ---------------------------------------------------------------------------------------------
+// Statutory interest on late business payments. Not a Self Assessment figure: it sits here to share
+// Bank Rate and the date helpers. Used by LatePenaltyCalculator.tsx and that page's tables.
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Bank Rate on each 30 June and 31 December. The Late Payment of Commercial Debts (Rate of Interest)
+ * (No. 3) Order 2002 (SI 2002/1675) art. 4 sets the rate at 8% over the Bank Rate on 30 June for
+ * interest that starts to run from 1 July to 31 December, and on 31 December for interest that starts
+ * from 1 January to 30 June. Rates from the Bank of England's Bank Rate history (checked 25 December
+ * 2026: held at 4% on 17 December 2026). ADD A ROW EACH HALF-YEAR and move STATUTORY_LAST_START.
+ */
+export const STATUTORY_REFERENCE_RATES: { from: string; refDate: string; bankRate: number }[] = [
+  { from: '2027-01-01', refDate: '2026-12-31', bankRate: 4.0 },
+  { from: '2026-07-01', refDate: '2026-06-30', bankRate: 3.75 },
+  { from: '2026-01-01', refDate: '2025-12-31', bankRate: 3.75 },
+  { from: '2025-07-01', refDate: '2025-06-30', bankRate: 4.25 },
+  { from: '2025-01-01', refDate: '2024-12-31', bankRate: 4.75 },
+  { from: '2024-07-01', refDate: '2024-06-30', bankRate: 5.25 },
+  { from: '2024-01-01', refDate: '2023-12-31', bankRate: 5.25 },
+  { from: '2023-07-01', refDate: '2023-06-30', bankRate: 5.0 },
+  { from: '2023-01-01', refDate: '2022-12-31', bankRate: 3.5 },
+  { from: '2022-07-01', refDate: '2022-06-30', bankRate: 1.25 },
+  { from: '2022-01-01', refDate: '2021-12-31', bankRate: 0.25 },
+  { from: '2021-07-01', refDate: '2021-06-30', bankRate: 0.1 },
+  { from: '2021-01-01', refDate: '2020-12-31', bankRate: 0.1 },
+  { from: '2020-07-01', refDate: '2020-06-30', bankRate: 0.1 },
+]
+export const STATUTORY_UPLIFT = 8
+/** Last interest start date the table covers; the next rate is fixed on this day. */
+export const STATUTORY_LAST_START = '2027-06-30'
+
+/** The reference rate for interest that starts to run on `startIso` (the day after payment was due). */
+export const statutoryReference = (startIso: string) =>
+  STATUTORY_REFERENCE_RATES.find((r) => isoToUtc(r.from) <= isoToUtc(startIso)) ?? STATUTORY_REFERENCE_RATES[STATUTORY_REFERENCE_RATES.length - 1]
+
+/** Late Payment of Commercial Debts (Interest) Act 1998 s.5A(2) */
+export const fixedCompensation = (debt: number): number => (debt < 1_000 ? 40 : debt < 10_000 ? 70 : 100)
+
+/** Statutory rates by the date interest starts, newest first. */
+export function statutoryRatesTableHtml(rows: number): string {
+  return `<table><thead><tr><th>Interest starts from</th><th>Bank Rate used</th><th>Statutory rate</th></tr></thead><tbody>${STATUTORY_REFERENCE_RATES.slice(0, rows)
+    .map((r) => `<tr><td>${fmtDate(r.from)}</td><td>${r.bankRate}% on ${fmtDate(r.refDate)}</td><td><strong>${r.bankRate + STATUTORY_UPLIFT}%</strong></td></tr>`)
+    .join('')}</tbody></table>`
 }
 
 // ---------------------------------------------------------------------------------------------

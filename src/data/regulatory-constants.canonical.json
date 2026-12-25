@@ -11686,12 +11686,14 @@
         "computed"
       ],
       "used_by": [
+        "src/data/self-assessment.ts",
         "src/components/calculators/LatePenaltyCalculator.tsx"
       ],
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "LatePenaltyCalculator: statutory fixed compensation £100 for debt £10,000 or more"
+      "note": "LatePenaltyCalculator: statutory fixed compensation £100 for debt £10,000 or more",
+      "verified_date": "2026-12-25"
     },
     {
       "key": "late_payment_fixed_compensation_1000_to_9999",
@@ -11703,12 +11705,14 @@
         "computed"
       ],
       "used_by": [
+        "src/data/self-assessment.ts",
         "src/components/calculators/LatePenaltyCalculator.tsx"
       ],
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "LatePenaltyCalculator: statutory fixed compensation £70 for debt £1,000-£9,999.99"
+      "note": "LatePenaltyCalculator: statutory fixed compensation £70 for debt £1,000-£9,999.99",
+      "verified_date": "2026-12-25"
     },
     {
       "key": "late_payment_fixed_compensation_under_1000",
@@ -11720,12 +11724,14 @@
         "computed"
       ],
       "used_by": [
+        "src/data/self-assessment.ts",
         "src/components/calculators/LatePenaltyCalculator.tsx"
       ],
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "LatePenaltyCalculator: statutory fixed compensation £40 for debt under £1,000 (B2B invoices)"
+      "note": "LatePenaltyCalculator: statutory fixed compensation £40 for debt under £1,000 (B2B invoices)",
+      "verified_date": "2026-12-25"
     },
     {
       "key": "late_payment_interest_margin",
@@ -11754,6 +11760,7 @@
         "prose"
       ],
       "used_by": [
+        "src/data/self-assessment.ts",
         "src/data/calculators.ts",
         "src/components/calculators/LatePenaltyCalculator.tsx",
         "src/components/calculators/InvoiceProfitCalculator.tsx"
@@ -11765,7 +11772,7 @@
       "official_value": "Bank of England base rate + 8%",
       "confidence": "high",
       "freshness_note": "Late Payment of Commercial Debts (Interest) Act 1998: statutory interest = 8% above BoE base rate for B2B debts. Reference rate set at 31 Dec / 30 Jun. Unchanged.",
-      "verified_date": "2026-09-28",
+      "verified_date": "2026-12-25",
       "verify_method": "calkcheck-2026-09-28-r8"
     },
     {
@@ -11778,12 +11785,14 @@
         "computed"
       ],
       "used_by": [
+        "src/data/self-assessment.ts",
         "src/components/calculators/LatePenaltyCalculator.tsx"
       ],
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "LatePenaltyCalculator: statutory interest = BoE base rate + 8% margin (STATUTORY_RATE = BOE_BASE_RATE + 8); margin also stated in prose '+ 8%'"
+      "note": "LatePenaltyCalculator: statutory interest = BoE base rate + 8% margin (STATUTORY_RATE = BOE_BASE_RATE + 8); margin also stated in prose '+ 8%'",
+      "verified_date": "2026-12-25"
     },
     {
       "key": "lbtt_band1_threshold_nil_rate_upper",
@@ -38239,6 +38248,7 @@
         "computed"
       ],
       "used_by": [
+        "src/data/self-assessment.ts",
         "src/components/calculators/LatePenaltyCalculator.tsx",
         "src/data/calculator-content.ts"
       ],
@@ -38247,7 +38257,7 @@
       "change_frequency": "",
       "note": "Rate = base rate on the 30 June or 31 December before interest starts, plus 8%. It is fixed for that debt.",
       "official_value": "4.00 (31 Dec 2026); 3.75 (31 Dec 2025, 30 Jun 2026); 4.25 (30 Jun 2025); 4.75 (31 Dec 2024); 5.25 (30 Jun 2024)",
-      "verified_date": "2026-12-18",
+      "verified_date": "2026-12-25",
       "verify_method": "BoE MPC 17 Dec 2026, checked at source",
       "confidence": "high",
       "changes_next_fy": "Bank Rate on 30 Jun 2027 sets the rate for 1 Jul-31 Dec 2027. Add the row after the June 2027 MPC."
@@ -50213,6 +50223,725 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-25",
       "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "late_payment_rate_fixed_by_start_date",
+      "value": "Bank Rate on 30 June or 31 December before interest starts, plus 8",
+      "unit": "%",
+      "law": "SI 2002/1675 art. 4",
+      "theme": "business",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/LatePenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2002/1675/article/4",
+      "status": "current",
+      "change_frequency": "every six months",
+      "note": "The rate does not move once interest has started. 11.75% to 31 December 2026, 12% for starts from 1 January to 30 June 2027.",
+      "official_value": "Bank Rate on 30 June or 31 December before interest starts, plus 8",
+      "confidence": "high",
+      "changes_next_fy": "Add a row for 30 June 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "court_interest_usual_rate",
+      "value": "8",
+      "unit": "% a year (simple)",
+      "law": "County Courts Act 1984 s69; Senior Courts Act 1981 s35A",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/LatePenaltyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/make-court-claim-for-money/work-out-interest",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Discretionary: must be asked for in the claim.",
+      "official_value": "8",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "rd_claim_time_limit",
+      "value": "2 years from the end of the period of account",
+      "unit": "",
+      "law": "CTA 2009; GOV.UK R&D tax relief",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/corporation-tax-research-and-development-rd-relief",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Separate from the 6-month claim notification.",
+      "official_value": "2 years from the end of the period of account",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "dividend_rates_2025_26",
+      "value": "8.75/33.75/39.35",
+      "unit": "%",
+      "law": "ITA 2007 s8",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2025-to-2026",
+      "status": "current",
+      "change_frequency": "",
+      "note": "For the return due 31 January 2027. 10.75/35.75/39.35 from 6 April 2026.",
+      "official_value": "8.75/33.75/39.35",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "student_loan_thresholds_2025_26",
+      "value": "26065/28470/32745/21000",
+      "unit": "£ (Plan 1 / 2 / 4 / Postgraduate)",
+      "law": "Education (Student Loans) (Repayment) Regulations 2009",
+      "theme": "education",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/SideHustleTaxCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/guidance/previous-annual-repayment-thresholds",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Plan 5 repayments began on 6 April 2026.",
+      "official_value": "26065/28470/32745/21000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "mtd_income_tax_stages",
+      "value": "50000/30000/20000",
+      "unit": "£ qualifying income (April 2026 / 2027 / 2028)",
+      "law": "SI 2021/1076 as amended",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "50000/30000/20000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "utr_postal_wait",
+      "value": "15",
+      "unit": "working days",
+      "law": "GOV.UK",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/find-utr-number",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "15",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "premium_bonds_eligibility_month",
+      "value": "one full calendar month",
+      "unit": "",
+      "law": "NS&I",
+      "theme": "savings",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nsandi.com/products/premium-bonds",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Reinvested prizes go into the next draw.",
+      "official_value": "one full calendar month",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "premium_bonds_draw_dates_2027",
+      "value": "first working day of each month",
+      "unit": "",
+      "law": "NS&I",
+      "theme": "savings",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nsandi.com/files/asset/pdf/premium-bonds-brochure.pdf",
+      "status": "current",
+      "change_frequency": "annual (December)",
+      "note": "Dates worked out from the rule and UK bank holidays; January draw 4 January 2027.",
+      "official_value": "first working day of each month",
+      "confidence": "medium",
+      "changes_next_fy": "Write the 2028 dates in December 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "savings_credit_couple_rule",
+      "value": "both partners reached State Pension age before 6 April 2016, or an unbroken award",
+      "unit": "",
+      "law": "State Pension Credit Regulations 2002 reg 7A",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionCreditCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2002/1792/regulation/7A",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "both partners reached State Pension age before 6 April 2016, or an unbroken award",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "pension_credit_guarantee_2027_28",
+      "value": "247.30/377.40",
+      "unit": "£ a week (single / couple)",
+      "law": "Proposed benefit and pension rates 2027 to 2028",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "Proposed; applies from April 2027.",
+      "official_value": "247.30/377.40",
+      "confidence": "medium",
+      "changes_next_fy": "Becomes current in April 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "scottish_pension_share_deadline",
+      "value": "2",
+      "unit": "months from the extract decree",
+      "law": "Welfare Reform and Pensions Act 1999 s28(7)",
+      "theme": "pensions",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionSharingDivorceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1999/30/section/28",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The scheme needs the agreement or order and the decree in time, or the share has no effect.",
+      "official_value": "2",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "disqualifying_pension_credit_no_pcls",
+      "value": "no tax-free lump sum from a pension already in payment",
+      "unit": "",
+      "law": "Finance Act 2004 Sch. 29 para 2; PTM063230",
+      "theme": "pensions",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm063230",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "no tax-free lump sum from a pension already in payment",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "nhs_pensions_sharing_charge",
+      "value": "1693.56",
+      "unit": "£",
+      "law": "NHS Pensions schedule of charges, June 2024",
+      "theme": "pensions",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhsbsa.nhs.uk/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Reviewed each year.",
+      "official_value": "1693.56",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "small_pot_lump_sum_rule",
+      "value": "10000 each, up to 3 personal pots",
+      "unit": "£",
+      "law": "Registered Pension Schemes (Authorised Payments) Regulations 2009 regs 11 to 12",
+      "theme": "pensions",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-on-pension/tax-free",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Does not trigger the money purchase annual allowance.",
+      "official_value": "10000 each, up to 3 personal pots",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "normal_minimum_pension_age_2028",
+      "value": "57",
+      "unit": "years from 6 April 2028",
+      "law": "Finance Act 2022 s10",
+      "theme": "pensions",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/increasing-normal-minimum-pension-age/increasing-normal-minimum-pension-age",
+      "status": "current",
+      "change_frequency": "",
+      "note": "55 until then.",
+      "official_value": "57",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "wfh_relief_last_year",
+      "value": "2025/26",
+      "unit": "",
+      "law": "ITEPA 2003 s360B, inserted by Finance Act 2026 s21",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WorkFromHomeTaxReliefCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-relief-for-employees/working-at-home",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No relief for costs from 6 April 2026. Four-year limit: 2022/23 closes on 5 April 2027.",
+      "official_value": "2025/26",
+      "confidence": "high",
+      "changes_next_fy": "5 April 2027: 2022/23 drops out of the calculator",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "scottish_tax_top_rates_2022_to_2026",
+      "value": "41 and 46 (2022/23); 42 and 47 (2023/24); 42, 45 and 48 (from 2024/25)",
+      "unit": "%",
+      "law": "Scottish Rate Resolutions",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WorkFromHomeTaxReliefCalculator.tsx",
+        "src/components/calculators/ScottishIncomeTaxCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/scottish-income-tax-2022-2023/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "41 and 46 (2022/23); 42 and 47 (2023/24); 42, 45 and 48 (from 2024/25)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "scotland_injury_child_limit",
+      "value": "19th birthday",
+      "unit": "",
+      "law": "Prescription and Limitation (Scotland) Act 1973 s17",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1973/52/section/17",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England, Wales and Northern Ireland: 21st birthday.",
+      "official_value": "19th birthday",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "cica_under_18_limit",
+      "value": "20th birthday if reported before 18; otherwise 2 years from the first police report",
+      "unit": "",
+      "law": "Criminal Injuries Compensation Scheme 2012 para 88",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/criminal-injuries-compensation-a-guide",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Adults: 2 years from the incident. Northern Ireland has its own scheme.",
+      "official_value": "20th birthday if reported before 18; otherwise 2 years from the first police report",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "whiplash_portal_limits",
+      "value": "5000 injury / 10000 whole claim",
+      "unit": "£",
+      "law": "CPR 26.9; Civil Liability Act 2018",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.officialinjuryclaim.org.uk/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England and Wales, adults, vehicle occupants.",
+      "official_value": "5000 injury / 10000 whole claim",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "ros_registration_fees",
+      "value": "80/140/260/400/530/660/800/930/1100/3300/5500/8250",
+      "unit": "£ to 50k/100k/150k/200k/300k/500k/700k/1m/2m/3m/5m/over",
+      "law": "Registers of Scotland (Fees) Order 2014 Sch. 1, amended by SSI 2021/139",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/moving-costs.ts",
+        "src/components/calculators/MovingCostCalculator.tsx",
+        "src/components/calculators/HomeBuyingTotalCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ssi/2014/188/schedule/1",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Standard column. £80 for the mortgage. A lower column applies to the digital registration system.",
+      "official_value": "80/140/260/400/530/660/800/930/1100/3300/5500/8250",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "ni_land_registry_fees",
+      "value": "100/160/220/260/370/425/535",
+      "unit": "£ to 20k/80k/100k/150k/200k/250k/over",
+      "law": "Land Registry (Fees) Order (Northern Ireland) 2014",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/moving-costs.ts",
+        "src/components/calculators/MovingCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/nisr/2014/7",
+      "status": "current",
+      "change_frequency": "",
+      "note": "£110 for the mortgage. New order consulted on in 2026.",
+      "official_value": "100/160/220/260/370/425/535",
+      "confidence": "high",
+      "changes_next_fy": "Check for a 2027 order in April",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "moving_cost_estimates_2026",
+      "value": "1500/1000/65/450/800",
+      "unit": "£ (buying solicitor / selling solicitor / EPC / Home Report / removals)",
+      "law": "HomeOwners Alliance, Which?, Compare My Move averages",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/moving-costs.ts",
+        "src/components/calculators/MovingCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://hoa.org.uk/cost-of-moving-calculator/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Editable estimates, VAT included. Agent 1% plus VAT.",
+      "official_value": "1500/1000/65/450/800",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "nice_low_energy_diet_floor",
+      "value": "800 to 1200",
+      "unit": "kcal a day, specialist services only, at most 12 weeks",
+      "law": "NICE NG246 1.16.8 to 1.16.11",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WeightLossCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nice.org.uk/guidance/ng246/chapter/Physical-activity-and-diet",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The calculator shows no plan below 1,200 kcal, below BMI 18.5 or under 18.",
+      "official_value": "800 to 1200",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "nhs_calorie_cut",
+      "value": "600",
+      "unit": "kcal a day",
+      "law": "NHS Better Health",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WeightLossCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhs.uk/better-health/lose-weight/calorie-counting/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "600",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "mounjaro_nhs_england_phases",
+      "value": "BMI 40+ with 4 conditions; 35 to 39.9 with 4 from June 2026; 40+ with 3 from March 2027",
+      "unit": "",
+      "law": "NICE TA1026",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nice.org.uk/guidance/ta1026/chapter/1-Recommendations",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "BMI 40+ with 4 conditions; 35 to 39.9 with 4 from June 2026; 40+ with 3 from March 2027",
+      "confidence": "high",
+      "changes_next_fy": "March 2027: third phase starts",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "acsm_intensity_bands_hrr",
+      "value": "40 to 59 moderate, 60 to 89 vigorous",
+      "unit": "% of heart rate reserve",
+      "law": "ACSM bands, read in PMC11946962",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HeartRateZoneCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946962/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "40 to 59 moderate, 60 to 89 vigorous",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "hosepipe_ban_pond_fine",
+      "value": "1000",
+      "unit": "£ (level 3)",
+      "law": "Water Industry Act 1991 s76",
+      "theme": "home",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1991/56/section/76",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England and Wales. Ponds with captive fish are exempt.",
+      "official_value": "1000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
+    },
+    {
+      "key": "butyl_liner_price_dec_2026",
+      "value": "11.49 to 16.09",
+      "unit": "£ per m²",
+      "law": "Pondkeeper and Bradshaws Direct",
+      "theme": "home",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.pondkeeper.co.uk/pond-products/pond-liners/butyl-pond-liners/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "11.49 to 16.09",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r33"
     }
   ],
   "status_summary": {

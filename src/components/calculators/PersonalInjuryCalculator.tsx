@@ -15,7 +15,7 @@ type HowInjured = 'vehicle' | 'other'
 type AccidentDate = 'from2025' | 'before2025'
 
 const INJURY_TYPES: Record<string, { name: string; tariff?: boolean; ranges: Range[] }> = {
-  whiplash: { name: 'Whiplash: soft-tissue neck, back or shoulder (up to 2 years)', tariff: true, ranges: [
+  whiplash: { name: 'Whiplash: neck, back or shoulder', tariff: true, ranges: [
     { severity: 'Up to 3 months', min: 275, max: 275, withPsych: 300, table1: 240, table1Psych: 260 },
     { severity: '3 to 6 months', min: 565, max: 565, withPsych: 595, table1: 495, table1Psych: 520 },
     { severity: '6 to 9 months', min: 965, max: 965, withPsych: 1_025, table1: 840, table1Psych: 895 },
@@ -137,7 +137,7 @@ export default function PersonalInjuryCalculator() {
 
   return (
     <div className="space-y-6">
-      <div><label className="block text-sm font-medium mb-2">How the Injury Happened</label><select value={howInjured} onChange={(e) => { setHowInjured(e.target.value as HowInjured); setSeverity(0) }} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="How the Injury Happened"><option value="vehicle">In a car, van, bus or other motor vehicle (not a motorcycle), through another driver's negligence</option><option value="other">Any other way (cyclist, motorcyclist, pedestrian, at work, a fall)</option></select></div>
+      <div><label className="block text-sm font-medium mb-2">How the Injury Happened</label><select value={howInjured} onChange={(e) => { setHowInjured(e.target.value as HowInjured); setSeverity(0) }} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="How the Injury Happened"><option value="vehicle">Car, van or bus, other driver at fault</option><option value="other">Motorbike, bike, on foot, work or a fall</option></select></div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label className="block text-sm font-medium mb-2">Injury Type</label><select value={injuryType} onChange={(e) => { setInjuryType(e.target.value); setSeverity(0) }} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Injury Type">{Object.entries(INJURY_TYPES).map(([k, v]) => <option key={k} value={k}>{v.name}</option>)}</select></div>
         <div><label className="block text-sm font-medium mb-2">{softTissuePicker ? 'Recovery Time' : 'Severity'}</label><select value={severity} onChange={(e) => setSeverity(parseInt(e.target.value))} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Severity">{ranges.map((r, i) => <option key={i} value={i}>{r.severity}</option>)}</select></div>
@@ -167,7 +167,7 @@ export default function PersonalInjuryCalculator() {
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>{isTariff
             ? `A soft-tissue neck, back or shoulder injury lasting up to 2 years, suffered in a motor vehicle other than a motorcycle through another driver's negligence, is paid on the fixed tariff in the Whiplash Injury Regulations 2021: ${accidentDate === 'before2025' ? 'the original 2021 amounts (£240 to £4,215, or £260 to £4,345 with a minor psychological injury) for accidents before 31 May 2025' : 'the uprated amounts (£275 to £4,830, or £300 to £4,975 with a minor psychological injury) for accidents on or after 31 May 2025'}. A court can add up to 20% only in exceptional circumstances.`
-            : `Brackets from the Judicial College Guidelines, 18th edition (April 2026), including the 10% Simmons v Castle uplift. They are where a valuation starts, not a guaranteed award.${howInjured === 'vehicle' ? ' Soft-tissue neck, back or shoulder injuries lasting up to 2 years are on the whiplash tariff, so pick Whiplash above for those.' : ' Cyclists, motorcyclists and pedestrians are outside the whiplash tariff.'}`} Most claims settle out of court, and a no win no fee solicitor can take a success fee of up to 25% of your general damages and past financial losses. These figures are for England and Wales; claims in Scotland and Northern Ireland follow their own rules.</p>
+            : `Brackets from the Judicial College Guidelines, 18th edition (April 2026), including the 10% Simmons v Castle uplift. They are where a valuation starts, not a guaranteed award.${howInjured === 'vehicle' ? ' Soft-tissue neck, back or shoulder injuries lasting up to 2 years are on the whiplash tariff, so pick Whiplash above for those.' : ' Cyclists, motorcyclists and pedestrians are outside the whiplash tariff.'}`} {isTariff && 'If you were also hurt somewhere else, such as a knee or a wrist, that injury is valued separately on the Guidelines and added, less a reduction for overlap. '}A no win no fee solicitor can take a success fee of up to 25% of your general damages and past financial losses. These figures are for England and Wales. Scotland has no whiplash tariff and Northern Ireland uses its own guidelines, which put minor neck injuries much higher.</p>
         </div>
       </div>
     </div>

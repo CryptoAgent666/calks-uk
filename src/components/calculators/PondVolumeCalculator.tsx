@@ -1,8 +1,13 @@
 import { useState, useMemo } from 'react'
 
 type Shape = 'rectangle' | 'circle' | 'oval'
+type Unit = 'm' | 'ft'
 
-function calculate(shape: Shape, length: number, width: number, depth: number, maxDepth: number) {
+const M_PER_FT = 0.3048
+const MAX_SIDE_M = 50
+const MAX_DEPTH_M = 5
+
+function calculate(shape: Shape, length: number, width: number, depth: number, maxDepth: number, overlap: number) {
   let volumeM3: number
   switch (shape) {
     case 'rectangle': volumeM3 = length * width * depth; break
@@ -12,49 +17,81 @@ function calculate(shape: Shape, length: number, width: number, depth: number, m
 
   const litres = volumeM3 * 1000
   const gallons = litres * 0.219969
-  const pumpLph = litres // pump should circulate full volume per hour
-  const linerLength = length + 2 * maxDepth + 0.6 // 30cm overlap each side
-  const linerWidth = (shape === 'circle' ? length : width) + 2 * maxDepth + 0.6
+  const linerLength = length + 2 * maxDepth + 2 * overlap
+  const linerWidth = (shape === 'circle' ? length : width) + 2 * maxDepth + 2 * overlap
 
-  return { volumeM3, litres, gallons, pumpLph, linerLength, linerWidth, linerArea: linerLength * linerWidth }
+  return { volumeM3, litres, gallons, linerLength, linerWidth, linerArea: linerLength * linerWidth }
 }
 
-export function assess(shape: Shape, length: string, width: string, depth: string, deepest: string) {
-  const l = parseFloat(length) || 0
-  const w = parseFloat(width) || 0
-  const d = parseFloat(depth) || 0
-  const m = parseFloat(deepest) || 0
+/** Sizes as typed, in the chosen unit; overlap in cm. Results are always metric. */
+export function assess(shape: Shape, length: string, width: string, depth: string, deepest: string, unit: Unit = 'm', overlapCm = 30) {
+  const k = unit === 'ft' ? M_PER_FT : 1
+  const l = (parseFloat(length) || 0) * k
+  const w = (parseFloat(width) || 0) * k
+  const d = (parseFloat(depth) || 0) * k
+  const m = (parseFloat(deepest) || 0) * k
   const deepestEntered = deepest.trim() !== ''
 
   let error: string | null = null
   if (l <= 0 || d <= 0 || (shape !== 'circle' && w <= 0)) error = 'Enter each measurement as a number above zero.'
+  else if (l > MAX_SIDE_M || (shape !== 'circle' && w > MAX_SIDE_M) || d > MAX_DEPTH_M || m > MAX_DEPTH_M) {
+    error = unit === 'm'
+      ? 'That is too big for a garden pond. Enter metres, not centimetres: 60 cm is 0.6.'
+      : 'That is too big for a garden pond. Enter feet, not inches: 18 inches is 1.5.'
+  }
   else if (deepestEntered && m < d) error = 'The deepest point cannot be shallower than the average depth.'
 
-  return { error, result: error ? null : calculate(shape, l, w, d, deepestEntered ? m : d) }
+  return { error, result: error ? null : calculate(shape, l, w, d, deepestEntered ? m : d, overlapCm / 100) }
 }
+
+const inputCls = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const toggleCls = (on: boolean) => `px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${on ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`
 
 export default function PondVolumeCalculator() {
   const [shape, setShape] = useState<Shape>('rectangle')
+  const [unit, setUnit] = useState<Unit>('m')
   const [length, setLength] = useState('3')
   const [width, setWidth] = useState('2')
   const [depth, setDepth] = useState('0.6')
   const [deepest, setDeepest] = useState('')
+  const [overlap, setOverlap] = useState('30')
 
-  const { error, result } = useMemo(() => assess(shape, length, width, depth, deepest), [shape, length, width, depth, deepest])
+  const { error, result } = useMemo(() => assess(shape, length, width, depth, deepest, unit, parseFloat(overlap)), [shape, length, width, depth, deepest, unit, overlap])
+
+  // Changing unit converts what is already typed, so 3 m becomes 9.8 ft rather than 3 ft
+  const switchUnit = (next: Unit) => {
+    if (next === unit) return
+    const conv = (s: string) => {
+      const v = parseFloat(s)
+      return Number.isFinite(v) ? String(Number((next === 'ft' ? v / M_PER_FT : v * M_PER_FT).toFixed(2))) : s
+    }
+    setLength(conv(length)); setWidth(conv(width)); setDepth(conv(depth)); setDeepest(conv(deepest))
+    setUnit(next)
+  }
+
+  const field = (label: string, value: string, set: (v: string) => void, placeholder?: string) => (
+    <div><label className="block text-sm font-medium mb-2">{label}</label><input type="number" min="0" step="any" value={value} onChange={(e) => set(e.target.value)} placeholder={placeholder} className={inputCls} aria-label={label} /></div>
+  )
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-2">
         {([{v:'rectangle' as Shape,l:'Rectangle'},{v:'circle' as Shape,l:'Circle'},{v:'oval' as Shape,l:'Oval'}]).map(o => (
-          <button key={o.v} onClick={() => setShape(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${shape === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
+          <button key={o.v} type="button" onClick={() => setShape(o.v)} className={toggleCls(shape === o.v)}>{o.l}</button>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        {(['m', 'ft'] as Unit[]).map(u => (
+          <button key={u} type="button" onClick={() => switchUnit(u)} className={toggleCls(unit === u)}>{u === 'm' ? 'Metres' : 'Feet'}</button>
         ))}
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div><label className="block text-sm font-medium mb-2">{shape === 'circle' ? 'Diameter (m)' : 'Length (m)'}</label><input type="number" min="0" step="0.1" value={length} onChange={(e) => setLength(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
-        {shape !== 'circle' && <div><label className="block text-sm font-medium mb-2">Width (m)</label><input type="number" min="0" step="0.1" value={width} onChange={(e) => setWidth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Width (m)" /></div>}
-        <div><label className="block text-sm font-medium mb-2">Average Depth (m)</label><input type="number" min="0" max="3" step="0.1" value={depth} onChange={(e) => setDepth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Average Depth (m)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Deepest Point (m, optional)</label><input type="number" min="0" max="3" step="0.1" value={deepest} onChange={(e) => setDeepest(e.target.value)} placeholder="for the liner" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Deepest Point (m, optional)" /></div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {field(shape === 'circle' ? `Diameter (${unit})` : `Length (${unit})`, length, setLength)}
+        {shape !== 'circle' && field(`Width (${unit})`, width, setWidth)}
+        {field(`Average Depth (${unit})`, depth, setDepth)}
+        {field(`Deepest Point (${unit}, optional)`, deepest, setDeepest, 'for the liner')}
+        <div><label className="block text-sm font-medium mb-2">Liner Overlap Each Side</label><select value={overlap} onChange={(e) => setOverlap(e.target.value)} className={inputCls} aria-label="Liner Overlap Each Side"><option value="30">30 cm</option><option value="50">50 cm</option></select></div>
       </div>
 
       {error && (
@@ -66,10 +103,13 @@ export default function PondVolumeCalculator() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-blue-100 dark:bg-blue-950 p-4 text-center"><p className="text-xs text-muted-foreground">Volume</p><p className="text-xl font-bold text-blue-700 dark:text-blue-400">{Math.round(result.litres).toLocaleString('en-GB')} litres</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Imperial Gallons</p><p className="text-lg font-bold">{Math.round(result.gallons).toLocaleString('en-GB')}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pump Size (1 hour turnover)</p><p className="text-lg font-bold">{Math.round(result.pumpLph).toLocaleString('en-GB')} LPH</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Liner Size</p><p className="text-lg font-bold">{result.linerLength.toFixed(1)} x {result.linerWidth.toFixed(1)}m</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pump for a Fish Pond</p><p className="text-lg font-bold">{Math.round(result.litres).toLocaleString('en-GB')} LPH</p><p className="text-xs text-muted-foreground">whole pond every hour</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Liner Size</p><p className="text-lg font-bold">{result.linerLength.toFixed(1)} x {result.linerWidth.toFixed(1)}m</p>{unit === 'ft' && <p className="text-xs text-muted-foreground">{(result.linerLength / M_PER_FT).toFixed(1)} x {(result.linerWidth / M_PER_FT).toFixed(1)} ft</p>}</div>
           </div>
-          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">The liner adds twice the deepest point (or the average depth, if you leave that blank) plus 30 cm of overlap each side. Check the overlap your supplier advises before ordering.</div>
+          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+            <p>The liner adds twice the deepest point (or the average depth, if you leave that blank) plus the overlap on each side. Check the overlap your supplier advises before ordering. A wildlife pond without fish does not need a pump or filter.</p>
+            <p className="font-medium text-foreground">Children can drown in a few centimetres of water. If young children use or visit the garden, fence the pond, cover it with a rigid metal grille or wait until they are older.</p>
+          </div>
         </div>
       )}
     </div>

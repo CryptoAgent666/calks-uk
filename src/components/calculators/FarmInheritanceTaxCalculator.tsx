@@ -103,8 +103,8 @@ export default function FarmInheritanceTaxCalculator() {
       <div>
         <label htmlFor="fiht-status" className="block text-sm font-medium mb-2">Late husband, wife or civil partner?</label>
         <select id="fiht-status" value={widowed ? 'widowed' : 'single'} onChange={(e) => setStatus(e.target.value)} className={pctCls} aria-label="Late husband, wife or civil partner?">
-          <option value="single">No: single, divorced, or working out the first death of a couple</option>
-          <option value="widowed">Yes: widowed or a surviving civil partner</option>
+          <option value="single">No, or this is the first death of a couple</option>
+          <option value="widowed">Yes: widowed or surviving partner</option>
         </select>
         {widowed ? (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">

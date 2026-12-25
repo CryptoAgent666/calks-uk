@@ -19,9 +19,9 @@ export default function RatioCalculator() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3 flex-wrap justify-center">
-        <input type="number" min="0" step="any" value={a} onChange={(e) => setA(e.target.value)} placeholder="3" className="w-24 rounded-xl border border-input bg-background px-4 py-3 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+        <input type="number" min="0" step="any" aria-label="First number in the ratio" value={a} onChange={(e) => setA(e.target.value)} placeholder="3" className="w-24 rounded-xl border border-input bg-background px-4 py-3 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
         <span className="text-2xl font-bold">:</span>
-        <input type="number" min="0" step="any" value={b} onChange={(e) => setB(e.target.value)} placeholder="4" className="w-24 rounded-xl border border-input bg-background px-4 py-3 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+        <input type="number" min="0" step="any" aria-label="Second number in the ratio" value={b} onChange={(e) => setB(e.target.value)} placeholder="4" className="w-24 rounded-xl border border-input bg-background px-4 py-3 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
       </div>
 
       <div>

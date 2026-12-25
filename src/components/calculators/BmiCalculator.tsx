@@ -20,12 +20,12 @@ const UNDERWEIGHT_BELOW = 18.5
 
 function getBmiCategory(bmi: number, bg: Background) {
   const t = THRESHOLDS[bg]
-  if (bmi < UNDERWEIGHT_BELOW) return { label: 'Underweight', color: 'text-blue-600' }
-  if (bmi < t.overweight) return { label: 'Healthy weight', color: 'text-green-600' }
-  if (bmi < t.obese) return { label: 'Overweight', color: 'text-orange-600' }
-  if (bmi < t.class2) return { label: 'Obesity (class 1)', color: 'text-red-600' }
-  if (bmi < t.class3) return { label: 'Obesity (class 2)', color: 'text-red-600' }
-  return { label: 'Severe obesity (class 3)', color: 'text-red-600' }
+  if (bmi < UNDERWEIGHT_BELOW) return { label: 'Underweight', color: 'text-blue-800 dark:text-blue-400' }
+  if (bmi < t.overweight) return { label: 'Healthy weight', color: 'text-green-800 dark:text-green-400' }
+  if (bmi < t.obese) return { label: 'Overweight', color: 'text-orange-800 dark:text-orange-400' }
+  if (bmi < t.class2) return { label: 'Obesity (class 1)', color: 'text-red-800 dark:text-red-400' }
+  if (bmi < t.class3) return { label: 'Obesity (class 2)', color: 'text-red-800 dark:text-red-400' }
+  return { label: 'Severe obesity (class 3)', color: 'text-red-800 dark:text-red-400' }
 }
 
 // NICE NG246 1.9.14: 0.4 to 0.49 healthy, 0.5 to 0.59 increased risk, 0.6 or more further increased.

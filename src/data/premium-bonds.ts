@@ -107,7 +107,7 @@ export function premiumBondOddsTableHtml() {
     const o = premiumBondOdds(h)
     return `<tr id="odds-row-${h}"><td><strong>${gbp(h)}</strong></td><td>${o.expectedPrizesPerMonth.toFixed(2)}</td><td>${pct(o.chanceMonth)}</td><td>${pct(o.chanceYear)}</td><td>${gbp(o.expectedAnnual)}</td><td>${gbp(o.medianAnnual)}</td><td>${oneIn(o.jackpotYearOneIn)}</td></tr>`
   }).join('')
-  return `<table><thead><tr><th>Holding</th><th>Prizes a month (average)</th><th>Chance of a prize each month</th><th>Chance of a prize in a year</th><th>Average winnings a year</th><th>Typical (median) winnings a year</th><th>Chance of the £1m jackpot in a year</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">At the ${(PRIZE_RATE * 100).toFixed(2)}% prize fund rate and odds of ${ODDS.toLocaleString('en-GB')} to 1 per £1 bond per month (${AS_OF}). Bonds must be held for a full calendar month before they enter a draw. The typical figure is the median: half of holders of that size win more in a year and half win less, because the average includes rare large prizes.</p>`
+  return `<table><thead><tr><th>Holding</th><th>Prizes a month (average)</th><th>Chance of a prize each month</th><th>Chance of a prize in a year</th><th>Average winnings a year</th><th>Typical (median) winnings a year</th><th>Chance of the £1m jackpot in a year</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">At the ${(PRIZE_RATE * 100).toFixed(2)}% prize fund rate and odds of ${ODDS.toLocaleString('en-GB')} to 1 per £1 bond per month (${AS_OF}). New bonds must be held for a full calendar month before they enter a draw, but prizes reinvested into bonds go into the very next one. The typical figure is the median: about half of holders of that size win more in a year and about half win less. At £1,000 it is £0, because ${Math.round((1 - premiumBondOdds(1_000).chanceYear) * 100)}% of those holders win nothing in a year. The average is higher because it includes rare large prizes.</p>`
 }
 
 /** Holdings that get their own anchored section on the page: the amounts people search for. */
@@ -129,6 +129,32 @@ function prizeFrequency(perMonth: number) {
 }
 
 export interface PremiumBondSection { id: string; title: string; html: string }
+
+// First working day of each month in 2027 (England and Wales bank holidays), then the day after, when NS&I updates its prize checker
+const DRAW_DATES_2027: [string, string, string][] = [
+  ['January', 'Monday 4 January', 'Tuesday 5 January'],
+  ['February', 'Monday 1 February', 'Tuesday 2 February'],
+  ['March', 'Monday 1 March', 'Tuesday 2 March'],
+  ['April', 'Thursday 1 April', 'Friday 2 April'],
+  ['May', 'Tuesday 4 May', 'Wednesday 5 May'],
+  ['June', 'Tuesday 1 June', 'Wednesday 2 June'],
+  ['July', 'Thursday 1 July', 'Friday 2 July'],
+  ['August', 'Monday 2 August', 'Tuesday 3 August'],
+  ['September', 'Wednesday 1 September', 'Thursday 2 September'],
+  ['October', 'Friday 1 October', 'Saturday 2 October'],
+  ['November', 'Monday 1 November', 'Tuesday 2 November'],
+  ['December', 'Wednesday 1 December', 'Thursday 2 December'],
+]
+
+/** Draw dates for 2027, how winners are told and unclaimed prizes. */
+export function premiumBondDrawDatesSection(): PremiumBondSection {
+  const rows = DRAW_DATES_2027.map(([m, draw, results]) => `<tr><td><strong>${m}</strong></td><td>${draw}</td><td>${results}</td></tr>`).join('')
+  return {
+    id: 'draw-dates-2027',
+    title: 'Premium Bonds draw dates 2027 and how winners are told',
+    html: `<p>NS&amp;I announces the two £1 million winners on the first working day of each month. Every other prize shows in its prize checker the day after. These dates apply that rule to the 2027 bank holidays.</p><table><thead><tr><th>Month</th><th>£1 million winners announced</th><th>All results in the prize checker</th></tr></thead><tbody>${rows}</tbody></table><p>If NS&amp;I has your contact details, it tells you by email or text when you win. Money paid to a bank account normally arrives by the seventh working day of the month. If you win £25,000, £50,000 or £100,000, you get a claim form and are not paid until you send it back. Agent Million visits the £1 million winners in person.</p><p>If you have moved house or changed your email address, check your holder's number. NS&amp;I counted 2,886,763 unclaimed prizes worth £129.6 million on 2 November 2026. After a holder dies, the bonds can stay in the draw for up to 12 months, but they cannot be moved into someone else's name.</p>`,
+  }
+}
 
 /** One anchored section per holding, generated from premiumBondOdds() so the prose can never disagree with the calculator or the table. */
 function holdingSection(h: number): PremiumBondSection {
@@ -159,7 +185,24 @@ function jackpotSection(): PremiumBondSection {
   }
 }
 
-/** Anchored sections for the page: one per holding in SECTION_HOLDINGS, then the £1 million jackpot. */
+/** Chance of winning a prize of one particular size, for searches such as "odds of winning £10,000 on Premium Bonds". */
+function prizeSizeSection(): PremiumBondSection {
+  const sizes = [100_000, 50_000, 25_000, 10_000, 5_000, 1_000]
+  const holdings = [1_000, 10_000, 50_000]
+  const count = (amount: number) => PRIZES.find((p) => p.amount === amount)!.count
+  const chance = (amount: number, holding: number, months: number) =>
+    oneInSig(-1 / Math.expm1(holding * months * Math.log1p(-count(amount) / ELIGIBLE_BONDS)))
+  const rows = sizes.map((a) =>
+    `<tr><td><strong>${gbp(a)}</strong></td><td>${count(a).toLocaleString('en-GB')}</td>${holdings.map((h) => `<td>${chance(a, h, 12)}</td>`).join('')}</tr>`
+  ).join('')
+  return {
+    id: 'odds-by-prize',
+    title: 'Odds of winning £1,000, £10,000 or £100,000 on Premium Bonds',
+    html: `<p>With £10,000 in bonds, the chance of winning a £10,000 prize is about ${chance(10_000, 10_000, 1)} in any month, or ${chance(10_000, 10_000, 12)} over a year. With the maximum ${gbp(MAX_HOLDING)} it is about ${chance(10_000, MAX_HOLDING, 1)} a month, or ${chance(10_000, MAX_HOLDING, 12)} over a year. The table shows the chance of at least one prize of exactly that size in 12 monthly draws, using the ${AS_OF}.</p><table><thead><tr><th>Prize</th><th>Number in the draw</th>${holdings.map((h) => `<th>Chance in a year with ${gbp(h)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`,
+  }
+}
+
+/** Anchored sections for the page: one per holding in SECTION_HOLDINGS, then the £1 million jackpot, then each larger prize. */
 export function premiumBondOddsSections(): PremiumBondSection[] {
-  return [...SECTION_HOLDINGS.map(holdingSection), jackpotSection()]
+  return [...SECTION_HOLDINGS.map(holdingSection), jackpotSection(), prizeSizeSection()]
 }

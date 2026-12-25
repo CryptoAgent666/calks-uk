@@ -86,13 +86,13 @@ export default function CarLeaseVsBuyCalculator() {
               <p className="text-sm font-medium">Lease</p>
               <p className="text-2xl font-bold mt-1">{formatCurrency(result.leaseTotal)}</p>
               <p className="text-xs text-muted-foreground">{formatCurrency(result.leaseMonthlyEff)}/month effective</p>
-              {result.leaseBetter && <span className="inline-block mt-2 text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">Cheaper</span>}
+              {result.leaseBetter && <span className="inline-block mt-2 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Cheaper</span>}
             </div>
             <div className={`rounded-2xl p-5 text-center ${!result.leaseBetter ? 'bg-green-100 dark:bg-green-950 border-2 border-green-300 dark:border-green-800' : 'border border-border'}`}>
               <p className="text-sm font-medium">Buy (net of resale)</p>
               <p className="text-2xl font-bold mt-1">{formatCurrency(result.buyNetCost)}</p>
               <p className="text-xs text-muted-foreground">{formatCurrency(result.buyMonthlyEff)}/month effective</p>
-              {!result.leaseBetter && <span className="inline-block mt-2 text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">Cheaper</span>}
+              {!result.leaseBetter && <span className="inline-block mt-2 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Cheaper</span>}
             </div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm space-y-2">

@@ -97,8 +97,8 @@ function MonthlyRepayments() {
               }`}
             >
               <div className="font-medium">{plan.name}</div>
-              <div className={`text-xs ${selectedPlans.includes(id) ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}>{plan.who}</div>
-              <div className={`text-xs ${selectedPlans.includes(id) ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
+              <div className={`text-xs ${selectedPlans.includes(id) ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{plan.who}</div>
+              <div className={`text-xs ${selectedPlans.includes(id) ? 'text-primary-foreground' : 'text-muted-foreground'}`}>
                 {(plan.rate * 100)}% above {formatCurrency(plan.threshold)}
               </div>
             </button>

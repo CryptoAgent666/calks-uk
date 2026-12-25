@@ -59,15 +59,15 @@ export default function NICEFIQCalculator() {
   const plausible = bmi >= BMI_PLAUSIBLE_MIN && bmi <= BMI_PLAUSIBLE_MAX
 
   let category = ''
-  let color = 'text-green-700 dark:text-green-400'
+  let color = 'text-green-800 dark:text-green-400'
   let centile = ''
   if (inRange && plausible) {
     const z = bmiZ(gender, ageMonths, bmi)
     centile = formatCentile(normalCdf(z) * 100, z)
-    if (z <= Z_2ND) { category = 'Underweight'; color = 'text-blue-600' }
-    else if (z < Z_91ST) { category = 'Healthy weight'; color = 'text-green-700 dark:text-green-400' }
-    else if (z < Z_98TH) { category = 'Overweight'; color = 'text-orange-600' }
-    else { category = 'Very overweight (obese)'; color = 'text-red-600' }
+    if (z <= Z_2ND) { category = 'Underweight'; color = 'text-blue-800 dark:text-blue-400' }
+    else if (z < Z_91ST) { category = 'Healthy weight'; color = 'text-green-800 dark:text-green-400' }
+    else if (z < Z_98TH) { category = 'Overweight'; color = 'text-orange-800 dark:text-orange-400' }
+    else { category = 'Very overweight (obese)'; color = 'text-red-800 dark:text-red-400' }
   }
 
   return (

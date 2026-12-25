@@ -126,7 +126,7 @@ export default function StandingChargeSavingsCalculator() {
           <p className="text-sm text-muted-foreground mt-1">Bill {formatCurrency(result.currentBill)} now, {formatCurrency(result.newBill)} on the lower standing charge tariff</p>
         </div>
         <table className="w-full text-sm">
-          <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground"></th><th className="text-right py-2 font-medium text-muted-foreground">Electricity</th>{result.g && <th className="text-right py-2 font-medium text-muted-foreground">Gas</th>}</tr></thead>
+          <thead><tr className="border-b border-border"><td className="py-2"></td><th className="text-right py-2 font-medium text-muted-foreground">Electricity</th>{result.g && <th className="text-right py-2 font-medium text-muted-foreground">Gas</th>}</tr></thead>
           <tbody>
             <tr className="border-b border-border/50"><td className="py-2">Standing charge now</td><td className="text-right tabular-nums">{formatCurrency(result.e.standingYear)}</td>{result.g && <td className="text-right tabular-nums">{formatCurrency(result.g.standingYear)}</td>}</tr>
             <tr className="border-b border-border/50"><td className="py-2">Standing charge cut</td><td className="text-right tabular-nums">−{formatCurrency(result.e.cut)}</td>{result.g && <td className="text-right tabular-nums">−{formatCurrency(result.g.cut)}</td>}</tr>

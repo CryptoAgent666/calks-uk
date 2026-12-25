@@ -8,11 +8,11 @@ function calculate(monthlyIncome: number, mortgagePayment: number, carPayment: n
 
   let assessment: string
   let color: string
-  if (dti <= 28) { assessment = 'Healthy — well within most lender limits'; color = 'text-green-700 dark:text-green-400' }
-  else if (dti <= 36) { assessment = 'Manageable — most lenders comfortable'; color = 'text-green-600' }
-  else if (dti <= 43) { assessment = 'Stretched — may limit borrowing options'; color = 'text-orange-600' }
-  else if (dti <= 50) { assessment = 'High — lenders may decline applications'; color = 'text-red-500' }
-  else { assessment = 'Very High — seek debt advice'; color = 'text-destructive' }
+  if (dti <= 28) { assessment = 'Healthy — well within most lender limits'; color = 'text-green-800 dark:text-green-400' }
+  else if (dti <= 36) { assessment = 'Manageable — most lenders comfortable'; color = 'text-green-800 dark:text-green-400' }
+  else if (dti <= 43) { assessment = 'Stretched — may limit borrowing options'; color = 'text-orange-800 dark:text-orange-400' }
+  else if (dti <= 50) { assessment = 'High — lenders may decline applications'; color = 'text-red-800 dark:text-red-400' }
+  else { assessment = 'Very High — seek debt advice'; color = 'text-red-800 dark:text-red-400' }
 
   const remaining = monthlyIncome - totalDebt
 
@@ -61,7 +61,7 @@ export default function DebtToIncomeCalculator() {
           <div className="w-full bg-muted rounded-full h-4 overflow-hidden">
             <div className={`h-4 rounded-full transition-all ${result.dti <= 36 ? 'bg-green-500' : result.dti <= 43 ? 'bg-orange-500' : 'bg-red-500'}`} style={{ width: `${Math.min(result.dti, 100)}%` }} />
           </div>
-          <div className="flex justify-between text-xs text-muted-foreground"><span>0%</span><span className="text-green-600">28%</span><span className="text-orange-600">43%</span><span className="text-red-600">50%+</span></div>
+          <div className="flex justify-between text-xs text-muted-foreground"><span>0%</span><span className="text-green-600">28%</span><span className="text-orange-600">43%</span><span className="text-red-700 dark:text-red-400">50%+</span></div>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Monthly Debts</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.totalDebt)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">DTI (excl. mortgage)</p><p className="text-lg font-bold">{formatPercent(result.dtiExMortgage)}</p></div>

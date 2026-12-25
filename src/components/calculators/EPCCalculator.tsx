@@ -41,9 +41,9 @@ function calculate(walls: WallType, glazing: GlazingType, heating: HeatingType, 
   else if (score >= 21) band = 'F'
   else band = 'G'
 
-  const bandColors: Record<string, string> = { A: 'bg-green-600', B: 'bg-green-500', C: 'bg-lime-500', D: 'bg-yellow-500', E: 'bg-orange-500', F: 'bg-orange-600', G: 'bg-red-600' }
+  const bandColors: Record<string, string> = { A: 'bg-green-700 text-white', B: 'bg-green-500 text-black', C: 'bg-lime-500 text-black', D: 'bg-yellow-500 text-black', E: 'bg-orange-500 text-black', F: 'bg-orange-700 text-white', G: 'bg-red-700 text-white' }
 
-  return { score, band, color: bandColors[band] || 'bg-gray-500', upgrades: upgradesFor(walls, glazing, heating, hasLoftInsulation, hasSolar) }
+  return { score, band, color: bandColors[band] || 'bg-gray-700 text-white', upgrades: upgradesFor(walls, glazing, heating, hasLoftInsulation, hasSolar) }
 }
 
 export default function EPCCalculator() {
@@ -70,7 +70,7 @@ export default function EPCCalculator() {
       <div className="rounded-2xl bg-muted/50 p-6 text-center animate-fade-in-up">
         <p className="text-sm text-muted-foreground">Estimated EPC Rating</p>
         <div className="flex items-center justify-center gap-4 mt-3">
-          <div className={`${result.color} text-white text-4xl font-bold w-16 h-16 rounded-xl flex items-center justify-center`}>{result.band}</div>
+          <div className={`${result.color} text-4xl font-bold w-16 h-16 rounded-xl flex items-center justify-center`}>{result.band}</div>
           <p className="text-3xl font-bold">{result.score}</p>
         </div>
       </div>

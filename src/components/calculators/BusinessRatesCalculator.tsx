@@ -14,7 +14,7 @@ type Special = 'none' | 'charity' | 'rural-shop' | 'rural-pub'
 
 const USES: Record<Nation, { v: Use; l: string }[]> = {
   england: [
-    { v: 'eng-rhl', l: 'Shop, café, restaurant, salon, gym, hotel, holiday let or other retail, hospitality or leisure' },
+    { v: 'eng-rhl', l: 'Retail, hospitality or leisure (shop, café, salon, gym, hotel, holiday let)' },
     { v: 'eng-pub', l: 'Pub or live music venue' },
     { v: 'eng-other', l: 'Office, workshop, warehouse, bank, surgery, professional or other use' },
   ],

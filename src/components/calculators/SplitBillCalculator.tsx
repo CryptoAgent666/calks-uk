@@ -52,8 +52,8 @@ export default function SplitBillCalculator() {
         <div className="flex flex-wrap gap-2">
           {people.map((p, i) => (
             <div key={i} className="flex items-center gap-1">
-              <input type="text" value={p} onChange={(e) => setPeople(people.map((pp, idx) => idx === i ? e.target.value : pp))} className="w-24 rounded-lg border border-input bg-background px-2 py-1.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
-              {people.length > 2 && <button onClick={() => removePerson(i)} className="px-1 py-1 rounded-lg bg-muted hover:bg-destructive/10 text-xs">x</button>}
+              <input type="text" aria-label={`Name of person ${i + 1}`} value={p} onChange={(e) => setPeople(people.map((pp, idx) => idx === i ? e.target.value : pp))} className="w-24 rounded-lg border border-input bg-background px-2 py-1.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+              {people.length > 2 && <button type="button" aria-label={`Remove ${p || `person ${i + 1}`}`} onClick={() => removePerson(i)} className="min-h-8 min-w-8 rounded-lg bg-muted hover:bg-destructive/10 text-xs">x</button>}
             </div>
           ))}
         </div>
@@ -64,9 +64,9 @@ export default function SplitBillCalculator() {
         <div className="space-y-2">
           {items.map((item, i) => (
             <div key={i} className="flex items-center gap-2">
-              <input type="text" value={item.name} onChange={(e) => updateItem(i, 'name', e.target.value)} placeholder="Item" className="flex-1 rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
-              <div className="relative w-24"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><input type="number" min="0" step="0.01" value={item.amount} onChange={(e) => updateItem(i, 'amount', e.target.value)} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm text-right font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Item amount in pounds" /></div>
-              <button onClick={() => removeItem(i)} className="px-1.5 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-xs">x</button>
+              <input type="text" aria-label={`Name of item ${i + 1}`} value={item.name} onChange={(e) => updateItem(i, 'name', e.target.value)} placeholder="Item" className="flex-1 rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+              <div className="relative w-24"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><input type="number" min="0" step="0.01" aria-label={`Price of ${item.name || `item ${i + 1}`}`} value={item.amount} onChange={(e) => updateItem(i, 'amount', e.target.value)} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm text-right font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Item amount in pounds" /></div>
+              <button type="button" aria-label={`Remove ${item.name || `item ${i + 1}`}`} onClick={() => removeItem(i)} className="min-h-8 min-w-8 rounded-lg bg-muted hover:bg-destructive/10 text-xs">x</button>
             </div>
           ))}
         </div>

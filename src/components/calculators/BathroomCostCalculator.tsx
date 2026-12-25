@@ -43,7 +43,7 @@ export default function BathroomCostCalculator() {
         {(Object.entries(TYPES) as [BathroomType, typeof TYPES[BathroomType]][]).map(([k, v]) => (
           <button key={k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
             <div className="font-medium">{v.name}</div>
-            <div className={`text-xs ${type === k ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>Suite ~{formatCurrency(v.suiteCost)}</div>
+            <div className={`text-xs ${type === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>Suite ~{formatCurrency(v.suiteCost)}</div>
           </button>
         ))}
       </div>

@@ -8,7 +8,8 @@
   --color-background: #ffffff;
   --color-foreground: #0a0a0a;
   --color-muted: #f5f5f5;
-  --color-muted-foreground: #737373;
+  /* #666 rather than #737373: small grey text also sits on tinted tiles and has to reach 4.5:1 there */
+  --color-muted-foreground: #666666;
   --color-popover: #ffffff;
   --color-primary: #1e3a5f;
   --color-primary-foreground: #ffffff;
@@ -20,6 +21,9 @@
   --color-destructive: #b91c1c;
   --color-surface: #ffffff;
   --color-text: #0a0a0a;
+  /* Tailwind's 600 shades are too pale for text on white */
+  --color-green-600: #15803d;
+  --color-orange-600: #c2410c;
 }
 
 /* Dark theme overrides — triggered by .dark class on <html> */
@@ -39,6 +43,23 @@
   --color-destructive: #f87171;
   --color-surface: #0a0a0a;
   --color-text: #fafafa;
+  --color-green-600: #00a63e;
+  --color-orange-600: #f97316;
+}
+
+/* White text on the dark theme's primary blue is 3.7:1, so filled buttons and tabs use a deeper blue */
+.dark .bg-primary {
+  background-color: #2563eb;
+}
+.dark :is(a, button).bg-primary:hover {
+  background-color: #1d4ed8;
+}
+
+/* Links inside running text need more than colour to stand out */
+main :is(p, li) :is(span, strong) a.text-primary,
+main p > a.text-primary {
+  text-decoration-line: underline;
+  text-underline-offset: 2px;
 }
 
 /* Long labels squeezed the tick boxes on phones: keep them full size */
@@ -92,6 +113,15 @@
   src: url('/fonts/inter-variable-subset.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* A sum in the tens of millions wraps inside its box instead of widening the page. */
+[data-calc-root] :is(.text-3xl, .text-4xl) {
+  overflow-wrap: anywhere;
+}
+[data-calc-root] td:last-child.tabular-nums,
+[data-calc-root] .justify-between > .tabular-nums {
+  white-space: nowrap;
+}
+
 /* Result tiles on phones. Three tiles in a row leave about 70px for a sum such as £226,407.27, so the
    figure ran over the edge of its tile (63 calculators, December 2026). Two in a row, and a last odd tile
    across the full width. Only grids of centred tiles: button groups and input rows keep their layout. */
@@ -100,7 +130,7 @@
   [data-calc-root] .grid-cols-3.text-center {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  [data-calc-root] .grid-cols-3:has(> .text-center) > :last-child:nth-child(odd),
+  [data-calc-root] :is(.grid-cols-2, .grid-cols-3):has(> .text-center) > :last-child:nth-child(odd),
   [data-calc-root] .grid-cols-3.text-center > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
@@ -114,9 +144,29 @@
   [data-calc-root] :is(.grid-cols-2, .grid-cols-3, .grid-cols-4) > button {
     padding-inline: 0.25rem;
   }
+  /* A drop-down in half a row showed "Band D (~£1" instead of its text (65 calculators): give it the row. */
+  [data-calc-root] :is(.grid-cols-2, .grid-cols-3) > :is(:has(> select), :has(> label + div > select)) {
+    grid-column: 1 / -1;
+  }
+  [data-calc-root] select {
+    text-overflow: ellipsis;
+  }
+  [data-calc-root] select.w-full {
+    padding-inline: 0.75rem;
+  }
+  /* Columns of figures need a gap, and a minus sign must stay with its number. */
+  [data-calc-root] table :is(td, th) + :is(td, th) {
+    padding-inline-start: 0.5rem;
+  }
   /* A very long figure breaks inside its tile instead of widening the page. */
   [data-calc-root] .text-center :is(.text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl) {
     overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 374px) {
+  /* 16px is what stops iPhones zooming in on focus; phones this narrow are Android. */
+  [data-calc-root] select.w-full {
+    font-size: 0.875rem;
   }
 }
 @media (max-width: 379px) {

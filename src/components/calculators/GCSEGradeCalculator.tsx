@@ -85,11 +85,11 @@ export default function GCSEGradeCalculator() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {rows.map((r, i) => (
-          <div key={i} className="flex items-center gap-2">
-            <select value={r.type} onChange={(e) => updateRow(i, { type: e.target.value as SubjectType })} aria-label={`Subject ${i + 1}`} className="flex-1 min-w-0 rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+          <div key={i} className="flex items-center gap-1.5 sm:gap-2">
+            <select value={r.type} onChange={(e) => updateRow(i, { type: e.target.value as SubjectType })} aria-label={`Subject ${i + 1}`} className="flex-1 min-w-0 rounded-lg border border-input bg-background px-2 sm:px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
               {SUBJECTS.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
             </select>
-            <select value={r.grade} onChange={(e) => updateRow(i, { grade: e.target.value })} aria-label={`Grade for subject ${i + 1}`} className="w-24 rounded-lg border border-input bg-background px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
+            <select value={r.grade} onChange={(e) => updateRow(i, { grade: e.target.value })} aria-label={`Grade for subject ${i + 1}`} className="w-[4.5rem] sm:w-24 rounded-lg border border-input bg-background px-2 sm:px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
               {(r.type === 'combined' ? COMBINED_GRADES : GRADES).map((gr) => <option key={gr} value={gr}>{gr}</option>)}
               <option value={UNKNOWN_GRADE}>Not yet known</option>
             </select>

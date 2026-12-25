@@ -112,7 +112,7 @@ export default function HeaderSearch() {
           <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
         </svg>
         <span className="hidden md:inline">Search</span>
-        <kbd className="hidden lg:inline text-[10px] font-mono border border-border rounded px-1.5 py-0.5 text-muted-foreground/70">⌘K</kbd>
+        <kbd className="hidden lg:inline text-[10px] font-mono border border-border rounded px-1.5 py-0.5 text-muted-foreground">⌘K</kbd>
       </button>
 
       {open && (

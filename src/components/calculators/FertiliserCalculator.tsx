@@ -60,7 +60,7 @@ export default function FertiliserCalculator() {
           return (
             <button key={k} type="button" aria-pressed={active} onClick={() => setRate(String(v.gPerSqm))} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
               <div className="font-medium">{v.name}</div>
-              <div className={`text-xs ${active ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>{v.gPerSqm}g/m²</div>
+              <div className={`text-xs ${active ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{v.gPerSqm}g/m²</div>
             </button>
           )
         })}

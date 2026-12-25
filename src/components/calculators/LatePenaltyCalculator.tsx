@@ -1,82 +1,131 @@
 import { useState, useMemo, useEffect } from 'react'
 import { formatCurrency } from '@/utils'
+import {
+  addDays,
+  daysBetween,
+  fixedCompensation,
+  fmtDate,
+  isValidIso,
+  lateInterest,
+  statutoryReference,
+  CURRENT_LATE_INTEREST,
+  HMRC_LATE_INTEREST,
+  STATUTORY_LAST_START,
+  STATUTORY_REFERENCE_RATES,
+  STATUTORY_UPLIFT,
+} from '@/data/self-assessment'
 
-// Late payment interest (commercial debts) - Late Payment of Commercial Debts Act
-// The statutory rate is 8% over the Bank of England base rate in force on 30 June (interest that
-// starts to run 1 July to 31 December) or 31 December (interest that starts 1 January to 30 June)
-// immediately before interest starts: SI 2002/1675 art. 4. Add a row each half-year.
-const REFERENCE_PERIODS = [
-  { start: '1 Jan to 30 Jun 2027', refDate: '31 December 2026', baseRate: 4.0, from: '2027-01-01' },
-  { start: '1 Jul to 31 Dec 2026', refDate: '30 June 2026', baseRate: 3.75, from: '2026-07-01' },
-  { start: '1 Jan to 30 Jun 2026', refDate: '31 December 2025', baseRate: 3.75, from: '2026-01-01' },
-  { start: '1 Jul to 31 Dec 2025', refDate: '30 June 2025', baseRate: 4.25, from: '2025-07-01' },
-  { start: '1 Jan to 30 Jun 2025', refDate: '31 December 2024', baseRate: 4.75, from: '2025-01-01' },
-  { start: '1 Jul to 31 Dec 2024', refDate: '30 June 2024', baseRate: 5.25, from: '2024-07-01' },
-]
-const STATUTORY_UPLIFT = 8 // base rate + 8%
-// Statutory fixed compensation bands: £40 for debt under £1,000;
-// £70 for £1,000–£9,999.99; £100 for £10,000 or more.
-const FIXED_COMPENSATION = [
-  { below: 1_000, amount: 40 },
-  { below: 10_000, amount: 70 },
-  { below: Infinity, amount: 100 },
-]
+// Interest on a late payment, by who owes it: a business (Late Payment of Commercial Debts (Interest)
+// Act 1998), anyone taken to court (8%), a debt with its own contract rate, or HMRC.
+// The statutory reference rates and HMRC's rates live in src/data/self-assessment.ts.
+type DebtKind = 'business' | 'court' | 'contract' | 'hmrc'
 
-function calculate(invoiceAmount: number, daysLate: number, baseRate: number) {
-  const statutoryRate = baseRate + STATUTORY_UPLIFT
-  let fixedComp = 0
-  for (const band of FIXED_COMPENSATION) {
-    if (invoiceAmount < band.below) { fixedComp = band.amount; break }
+const KINDS: { id: DebtKind; label: string }[] = [
+  { id: 'business', label: 'Unpaid business invoice (statutory interest)' },
+  { id: 'court', label: 'Court claim against a person or business (8%)' },
+  { id: 'contract', label: 'Debt with its own interest rate in the contract' },
+  { id: 'hmrc', label: 'Tax owed to HMRC' },
+]
+const COURT_RATE = 8 // gov.uk/make-court-claim-for-money/interest: "The rate is usually 8%"
+
+const DEFAULT_DAYS = 45
+// Deterministic defaults for the SSR prerender; after mount the client moves both dates to end
+// today, so there is no hydration mismatch (React #418).
+const DEFAULT_PAID = '2026-12-25'
+
+function calculate(kind: DebtKind, amount: number, dueIso: string, paidIso: string, contractRate: number) {
+  const days = daysBetween(dueIso, paidIso)
+  const startIso = addDays(dueIso, 1) // interest runs from the day after payment was due
+  const simple = (rate: number) => (amount * rate) / 100 / 365
+
+  if (kind === 'hmrc') {
+    const r = lateInterest(amount, dueIso, paidIso)
+    const lastRate = r.segments.length ? r.segments[r.segments.length - 1].rate : CURRENT_LATE_INTEREST.rate
+    return { days, startIso, rate: lastRate, daily: simple(lastRate), interest: r.total, compensation: 0, total: amount + r.total, extra: r.total, segments: r.segments, reference: null }
   }
-
-  const dailyRate = statutoryRate / 100 / 365
-  const interest = invoiceAmount * dailyRate * daysLate
-  const total = interest + fixedComp
-
-  return { interest, dailyInterest: invoiceAmount * dailyRate, fixedComp, total, dailyRate: dailyRate * 100, statutoryRate }
+  const reference = kind === 'business' ? statutoryReference(startIso) : null
+  const rate = reference ? reference.bankRate + STATUTORY_UPLIFT : kind === 'court' ? COURT_RATE : contractRate
+  const daily = simple(rate)
+  const interest = daily * days
+  const compensation = kind === 'business' ? fixedCompensation(amount) : 0
+  return { days, startIso, rate, daily, interest, compensation, total: amount + interest + compensation, extra: interest + compensation, segments: [], reference }
 }
 
+const inputCls = 'w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const num = (s: string) => Math.max(0, parseFloat(s.replace(/[£%,\s]/g, '')) || 0)
+
 export default function LatePenaltyCalculator() {
+  const [kind, setKind] = useState<DebtKind>('business')
   const [amount, setAmount] = useState('5500')
-  const [days, setDays] = useState('45')
-  // Deterministic default for the SSR prerender (the 1 Jul-31 Dec 2026 row); after mount the
-  // client switches to the period that contains today, so no hydration mismatch (React #418).
-  const [period, setPeriod] = useState('1')
+  const [paid, setPaid] = useState(DEFAULT_PAID)
+  const [due, setDue] = useState(addDays(DEFAULT_PAID, -DEFAULT_DAYS))
+  const [contractRate, setContractRate] = useState('')
   useEffect(() => {
-    const today = new Date().toISOString().slice(0, 10)
-    const idx = REFERENCE_PERIODS.findIndex((p) => p.from <= today)
-    if (idx >= 0) setPeriod(String(idx))
+    const now = new Date()
+    const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10)
+    setPaid(today)
+    setDue(addDays(today, -DEFAULT_DAYS))
   }, [])
 
-  const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
-  const d = parseInt(days) || 0
-  const reference = REFERENCE_PERIODS[parseInt(period)] ?? REFERENCE_PERIODS[0]
-  const result = useMemo(() => calculate(a, d, reference.baseRate), [a, d, reference.baseRate])
+  const a = num(amount)
+  const c = num(contractRate)
+  const datesOk = isValidIso(due) && isValidIso(paid)
+  const days = datesOk ? daysBetween(due, paid) : 0
+  const earliest = kind === 'hmrc' ? HMRC_LATE_INTEREST[0].from : STATUTORY_REFERENCE_RATES[STATUTORY_REFERENCE_RATES.length - 1].from
+  const tooOld = datesOk && (kind === 'business' || kind === 'hmrc') && daysBetween(due, earliest) > 0
+  const problem = !datesOk
+    ? 'Enter both dates.'
+    : days <= 0
+      ? 'Nothing is overdue on these dates: the second date must be after the date payment was due.'
+      : tooOld
+        ? `This covers ${kind === 'hmrc' ? 'tax' : 'payments'} due from ${fmtDate(earliest)} onwards.${kind === 'business' ? ' Court claims for an ordinary contract debt are usually out of time after six years (five in Scotland).' : ''}`
+        : a <= 0
+          ? 'Enter the amount owed.'
+          : kind === 'contract' && c <= 0
+            ? 'Enter the yearly interest rate from the contract.'
+            : ''
+  const r = useMemo(() => (problem ? null : calculate(kind, a, due, paid, c)), [problem, kind, a, due, paid, c])
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Invoice Amount</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="5,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Invoice Amount" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Days Overdue</label><input type="number" min="1" max="365" value={days} onChange={(e) => setDays(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Days Overdue" /></div>
-        <div className="sm:col-span-2"><label className="block text-sm font-medium mb-2">When Interest Started</label><select value={period} onChange={(e) => setPeriod(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="When Interest Started">{REFERENCE_PERIODS.map((p, i) => <option key={p.start} value={i}>{p.start} ({p.baseRate + STATUTORY_UPLIFT}%)</option>)}</select><p className="text-xs text-muted-foreground mt-1">The rate is fixed by the base rate on the 30 June or 31 December before interest starts, so it depends on this date and not on today's base rate.</p></div>
+        <div className="sm:col-span-2"><label htmlFor="lp-kind" className="block text-sm font-medium mb-2">What is owed</label><select id="lp-kind" value={kind} onChange={(e) => setKind(e.target.value as DebtKind)} className={inputCls} aria-label="What is owed">{KINDS.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}</select></div>
+        <div className={kind === 'contract' ? '' : 'sm:col-span-2'}><label htmlFor="lp-amount" className="block text-sm font-medium mb-2">Amount owed</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="lp-amount" type="text" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="5,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Amount owed" /></div></div>
+        {kind === 'contract' && <div><label htmlFor="lp-rate" className="block text-sm font-medium mb-2">Contract rate (% a year)</label><input id="lp-rate" type="text" inputMode="decimal" value={contractRate} onChange={(e) => setContractRate(e.target.value)} className={inputCls} aria-label="Contract rate (% a year)" /></div>}
+        <div><label htmlFor="lp-due" className="block text-sm font-medium mb-2">Payment was due on</label><input id="lp-due" type="date" value={due} onChange={(e) => setDue(e.target.value)} className={inputCls} aria-label="Payment was due on" /></div>
+        <div><label htmlFor="lp-paid" className="block text-sm font-medium mb-2">Paid on, or work out to</label><input id="lp-paid" type="date" value={paid} onChange={(e) => setPaid(e.target.value)} className={inputCls} aria-label="Paid on, or work out to" /></div>
+        {kind === 'business' && <p className="sm:col-span-2 text-xs text-muted-foreground">No payment date agreed? Use the date 30 days after your customer got the invoice or you delivered, whichever was later.</p>}
       </div>
 
-      {a > 0 && d > 0 && (
+      {problem && <p className="text-sm text-muted-foreground" role="status">{problem}</p>}
+
+      {r && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Total You Can Claim</p>
-            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.total)}</p>
+            <p className="text-sm text-muted-foreground">{kind === 'business' ? 'Interest and compensation you can claim' : kind === 'hmrc' ? 'Interest HMRC charges' : 'Interest'}</p>
+            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.extra)}</p>
+            <p className="text-sm text-muted-foreground mt-1">{r.days} {r.days === 1 ? 'day' : 'days'} late, {formatCurrency(r.total)} in all</p>
           </div>
           <table className="w-full text-sm">
             <tbody>
-              <tr className="border-b border-border/50"><td className="py-2.5">Daily interest</td><td className="text-right tabular-nums font-medium">£{result.dailyInterest.toFixed(3)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2.5">Statutory interest ({result.statutoryRate}% pa)</td><td className="text-right tabular-nums font-medium">{formatCurrency(result.interest)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2.5">Fixed compensation</td><td className="text-right tabular-nums font-medium">{formatCurrency(result.fixedComp)}</td></tr>
-              <tr className="font-semibold"><td className="py-2.5">Total claimable</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.total)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2.5">Interest starts</td><td className="text-right tabular-nums font-medium">{fmtDate(r.startIso)}</td></tr>
+              {r.segments.length > 1
+                ? r.segments.map((s) => <tr key={s.from} className="border-b border-border/50"><td className="py-2.5">{s.days} {s.days === 1 ? 'day' : 'days'} at {s.rate.toFixed(2)}%</td><td className="text-right tabular-nums font-medium">{formatCurrency(s.interest)}</td></tr>)
+                : <tr className="border-b border-border/50"><td className="py-2.5">Rate</td><td className="text-right tabular-nums font-medium">{r.rate}% a year</td></tr>}
+              <tr className="border-b border-border/50"><td className="py-2.5">Daily interest{r.segments.length > 1 ? ' at the latest rate' : ''}</td><td className="text-right tabular-nums font-medium">£{r.daily.toFixed(3)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2.5">Interest for {r.days} {r.days === 1 ? 'day' : 'days'}</td><td className="text-right tabular-nums font-medium">{formatCurrency(r.interest)}</td></tr>
+              {kind === 'business' && <tr className="border-b border-border/50"><td className="py-2.5">Fixed compensation</td><td className="text-right tabular-nums font-medium">{formatCurrency(r.compensation)}</td></tr>}
+              <tr className="font-semibold"><td className="py-2.5">Debt plus {kind === 'business' ? 'interest and compensation' : 'interest'}</td><td className="text-right tabular-nums text-primary">{formatCurrency(r.total)}</td></tr>
             </tbody>
           </table>
-          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Under the Late Payment of Commercial Debts Act, you can charge statutory interest at {result.statutoryRate}% (BoE base rate of {reference.baseRate}% on {reference.refDate} + 8%) plus fixed compensation on B2B invoices.</p>
+          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+            {kind === 'business' && r.reference && <>
+              <p>Interest that starts on {fmtDate(r.startIso)} runs at {r.rate}%: the Bank Rate of {r.reference.bankRate}% on {fmtDate(r.reference.refDate)} plus {STATUTORY_UPLIFT}%. The rate is fixed by that date for the life of the debt, so later changes in Bank Rate do not alter it. This right covers business and public sector customers across the UK, not private individuals.</p>
+              {daysBetween(STATUTORY_LAST_START, r.startIso) > 0 && <p>The rate for interest starting after {fmtDate(STATUTORY_LAST_START)} is set by the Bank Rate on that day, which is not known yet. The latest known rate is used here.</p>}
+            </>}
+            {kind === 'court' && <p>If a contract does not set a rate, gov.uk says court claims for money usually use 8% a year. You have to ask for the interest in the claim, and the court decides whether to award it. In Northern Ireland the rate is also 8% unless the court orders otherwise. In Scotland interest included in a decree is 8% a year unless the decree says otherwise. A business claiming from another business should use the first option instead.</p>}
+            {kind === 'contract' && <p>Simple interest at the rate in your contract, credit terms or loan agreement. Statutory interest cannot be added on top. If the agreement compounds interest, as credit cards do, the real figure will be higher.</p>}
+            {kind === 'hmrc' && <p>HMRC charges the same late payment rate, now {CURRENT_LATE_INTEREST.rate.toFixed(2)}%, on Income Tax, National Insurance, VAT, Capital Gains Tax and, after the normal due date, Corporation Tax. The rate moves with Bank Rate. Penalties are separate: the <a href="/calculator/self-assessment-penalty-calculator/" className="text-primary underline">Self Assessment late penalty calculator</a> adds those for a late tax return or tax bill.</p>}
           </div>
         </div>
       )}
