@@ -28,10 +28,10 @@ export const NI_UPPER_EARNINGS_LIMIT_WEEKLY = 967
 
 export const STUDENT_LOAN_PLANS = {
   none: { name: 'No student loan', threshold: 0, rate: 0 },
-  plan1: { name: 'Plan 1 (pre-2012)', threshold: 26_900, rate: 0.09 },
-  plan2: { name: 'Plan 2 (post-2012)', threshold: 29_385, rate: 0.09 },
+  plan1: { name: 'Plan 1 (NI, or before Sept 2012)', threshold: 26_900, rate: 0.09 },
+  plan2: { name: 'Plan 2 (Wales, or England 2012-23)', threshold: 29_385, rate: 0.09 },
   plan4: { name: 'Plan 4 (Scotland)', threshold: 33_795, rate: 0.09 },
-  plan5: { name: 'Plan 5 (post-2023)', threshold: 25_000, rate: 0.09 },
+  plan5: { name: 'Plan 5 (England from Aug 2023)', threshold: 25_000, rate: 0.09 },
   postgrad: { name: 'Postgraduate Loan', threshold: 21_000, rate: 0.06 },
 } as const
 export type PlanId = keyof typeof STUDENT_LOAN_PLANS

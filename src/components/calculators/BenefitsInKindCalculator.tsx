@@ -100,7 +100,7 @@ export default function BenefitsInKindCalculator() {
   const anyEntered = r.total > 0 || r.loanBalance > 0 || van === 'zero' || accEntered
   // Open the loans panel when a shared link fills it; never close it while someone is typing
   const moreRef = useRef<HTMLDetailsElement>(null)
-  const moreFilled = num(loan) > 0 || accEntered
+  const moreFilled = num(loan) > 0
   useEffect(() => {
     if (moreFilled && moreRef.current) moreRef.current.open = true
   }, [moreFilled])
@@ -190,7 +190,7 @@ export default function BenefitsInKindCalculator() {
       <fieldset className="rounded-xl border border-border p-4">
         <legend className="px-1 text-sm font-semibold">Benefits taxed at what they cost your employer (a year)</legend>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <MoneyInput id="bik-medical" label="Private medical insurance" value={medical} onChange={setMedical} placeholder="0" hint="The premium your employer pays" />
+          <MoneyInput id="bik-medical" label="Private medical (health) insurance" value={medical} onChange={setMedical} placeholder="0" hint="The yearly premium your employer pays, less anything you pay towards it" />
           <MoneyInput id="bik-gym" label="Gym membership" value={gym} onChange={setGym} placeholder="0" hint="A public gym; an on-site gym for all staff is tax free" />
           <MoneyInput id="bik-phone" label="Second mobile phone" value={phone} onChange={setPhone} placeholder="0" hint="One phone on your employer's contract is tax free" />
           <MoneyInput id="bik-other" label="Other benefits" value={other} onChange={setOther} placeholder="0" hint="Anything else your employer provides, at its cost" />
@@ -198,7 +198,7 @@ export default function BenefitsInKindCalculator() {
       </fieldset>
 
       <details ref={moreRef} className="rounded-xl border border-border p-4">
-        <summary className="cursor-pointer text-sm font-medium">Cheap loans and living accommodation</summary>
+        <summary className="cursor-pointer text-sm font-medium">Cheap or interest-free loan</summary>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
           <MoneyInput id="bik-loan" label="Loan from your employer" value={loan} onChange={setLoan} placeholder="0" hint="Average balance over the tax year" />
           <div>
@@ -206,11 +206,18 @@ export default function BenefitsInKindCalculator() {
             <input id="bik-loan-rate" type="text" inputMode="decimal" value={loanRate} onChange={(e) => setLoanRate(e.target.value)} placeholder="0" className={plainInputClass} />
             <p className="text-xs text-muted-foreground mt-1">The official rate for 2026/27 is {OFFICIAL_RATE_PCT}%</p>
           </div>
-          <MoneyInput id="bik-acc-value" label="Accommodation: annual value" value={accValue} onChange={setAccValue} placeholder="0" hint="Its rateable value, or the rent your employer pays if higher" />
-          <MoneyInput id="bik-acc-cost" label="What the property cost your employer" value={accCost} onChange={setAccCost} placeholder="0" hint={`With improvements. Over ${gbp0(ACCOMMODATION_COST_THRESHOLD)} adds a charge. Owned 6+ years before you moved in: use its value then`} />
-          <MoneyInput id="bik-acc-rent" label="Rent you pay for it (a year)" value={accRent} onChange={setAccRent} placeholder="0" />
         </div>
       </details>
+
+      <fieldset className="rounded-xl border border-border p-4">
+        <legend className="px-1 text-sm font-semibold">Living accommodation</legend>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <MoneyInput id="bik-acc-value" label="Accommodation: annual value" value={accValue} onChange={setAccValue} placeholder="0" hint="Its old gross rateable value (ask payroll), or the rent your employer pays if higher. In Scotland, the 1985 value x 100/270" />
+          <MoneyInput id="bik-acc-cost" label="What the property cost your employer" value={accCost} onChange={setAccCost} placeholder="0" hint={`Purchase price plus improvements. At ${gbp0(ACCOMMODATION_COST_THRESHOLD)} or less there is no extra charge, whatever it is worth now. If it cost more than that and your employer had owned it for 6 years or more when you moved in, enter its market value on that date instead`} />
+          <MoneyInput id="bik-acc-rent" label="Rent you pay for it (a year)" value={accRent} onChange={setAccRent} placeholder="0" />
+        </div>
+        <p className="text-xs text-muted-foreground mt-3">Leave blank if you need the home to do your job, or it is customary in it, as for a pub manager. Put heating, repairs, furniture and other bills your employer pays under Other benefits.</p>
+      </fieldset>
 
       {anyEntered && (
         <div className="space-y-4 animate-fade-in-up">

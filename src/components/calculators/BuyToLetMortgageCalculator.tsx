@@ -77,8 +77,8 @@ export default function BuyToLetMortgageCalculator() {
       {p > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Interest Only</p><p className="text-xl font-bold text-primary">{formatCurrency(result.monthlyInterestOnly)}/month</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Repayment</p><p className="text-xl font-bold">{formatCurrency(result.monthlyRepayment)}/month</p></div>
+            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Interest Only</p><p className="text-xl font-bold text-primary">{formatCurrency(result.monthlyInterestOnly)}/mo</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Repayment</p><p className="text-xl font-bold">{formatCurrency(result.monthlyRepayment)}/mo</p></div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">LTV</p><p className="text-lg font-bold">{formatPercent(result.ltv)}</p></div>

@@ -193,10 +193,10 @@ export default function TaxYearComparisonCalculator() {
         </div>
         <select value={plan} onChange={(e) => setPlan(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-2.5 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Student Loan">
           <option value="none">No student loan</option>
-          <option value="plan1">Plan 1 (pre-2012)</option>
-          <option value="plan2">Plan 2 (post-2012)</option>
+          <option value="plan1">Plan 1 (NI, or before Sept 2012)</option>
+          <option value="plan2">Plan 2 (Wales, or England 2012-23)</option>
           <option value="plan4">Plan 4 (Scotland)</option>
-          <option value="plan5">Plan 5 (post-2023)</option>
+          <option value="plan5">Plan 5 (England from Aug 2023)</option>
           <option value="postgrad">Postgraduate</option>
         </select>
       </div>

@@ -9452,6 +9452,446 @@
    "was": "the North East at £18,410",
    "now": "lowest region is the North West",
    "what": "wedding cost by region (round thirty-one)"
+  },
+  {
+   "was": "saves 32-42% on a bike costing up to",
+   "now": "no price limit in tax law, NI at the current rate",
+   "what": "Cycle to Work saving (round thirty-two)"
+  },
+  {
+   "was": "covers bikes costing £1,000-£3,000, repaid over 12-18 months",
+   "now": "no price limit in tax law",
+   "what": "Cycle to Work limit (round thirty-two)"
+  },
+  {
+   "was": "covers bikes worth £1,000-£3,000 repaid over 12-18 months",
+   "now": "no price limit in tax law",
+   "what": "Cycle to Work limit (round thirty-two)"
+  },
+  {
+   "was": "typically 7% after a year, 13% at 18 months and 3% after four years",
+   "now": "HMRC table for a bike that cost more than the lower limit",
+   "what": "Cycle to Work end price (round thirty-two)"
+  },
+  {
+   "was": "saving 32% for basic-rate taxpayers through income tax and National Insurance",
+   "now": "current employee NI rate",
+   "what": "Cycle to Work saving (round thirty-two)"
+  },
+  {
+   "was": "a basic-rate taxpayer saves 32% from income tax at 20% and National Insurance at 12%",
+   "now": "current employee NI rate",
+   "what": "Cycle to Work saving (round thirty-two)"
+  },
+  {
+   "was": "costs £5,000 to £8,000 installed",
+   "now": "median from government cost data",
+   "what": "solar installation cost (round thirty-two)"
+  },
+  {
+   "was": "lifting the share you use yourself from around 30 to 50% up to 70 to 80%",
+   "now": "Energy Saving Trust shares",
+   "what": "solar self-use (round thirty-two)"
+  },
+  {
+   "was": "worth £1,200 to £3,000 on a typical installation",
+   "now": "end date named",
+   "what": "solar VAT relief (round thirty-two)"
+  },
+  {
+   "was": "A 3.5kW system, typical for a three-bedroom home, costs £6,000 to £8,500",
+   "now": "median from government cost data",
+   "what": "solar installation cost (round thirty-two)"
+  },
+  {
+   "was": "Battery storage from Tesla or GivEnergy adds",
+   "now": "Energy Saving Trust battery price",
+   "what": "solar battery cost (round thirty-two)"
+  },
+  {
+   "was": "Public rapid charging at 60-80p per kWh costs 15-20p per mile",
+   "now": "Zapmap average, dearer than petrol",
+   "what": "public charging price (round thirty-two)"
+  },
+  {
+   "was": "typically comes out cheaper from year 4-5 onwards",
+   "now": "depends on the price gap and where you charge",
+   "what": "EV total cost (round thirty-two)"
+  },
+  {
+   "was": "Salary sacrifice EV schemes can save 30-50%",
+   "now": "tax and NI saved less company car tax",
+   "what": "electric car through salary sacrifice (round thirty-two)"
+  },
+  {
+   "was": "saves a higher-rate taxpayer 30-50%",
+   "now": "tax and NI saved less company car tax",
+   "what": "electric car through salary sacrifice (round thirty-two)"
+  },
+  {
+   "was": "can cut the net cost by 30% to 50% for a higher-rate taxpayer",
+   "now": "tax and NI saved less company car tax",
+   "what": "electric car through salary sacrifice (round thirty-two)"
+  },
+  {
+   "was": "Aggressive acceleration uses 30-40% more fuel than smooth driving",
+   "now": "fueleconomy.gov range",
+   "what": "driving style (round thirty-two)"
+  },
+  {
+   "was": "Tyres under-inflated by 0.5 bar cost 5-10% in fuel economy",
+   "now": "fueleconomy.gov figure",
+   "what": "tyre pressure (round thirty-two)"
+  },
+  {
+   "was": "A faulty oxygen sensor can cost 40% in efficiency",
+   "now": "no figure",
+   "what": "oxygen sensor (round thirty-two)"
+  },
+  {
+   "was": "a cold engine uses 50% more",
+   "now": "no figure",
+   "what": "cold engine (round thirty-two)"
+  },
+  {
+   "was": "save the average UK family £200-£400 a year",
+   "now": "no figure",
+   "what": "driving style (round thirty-two)"
+  },
+  {
+   "was": "People born between 6 April 1960 and 5 March 1961 reach it at 66 and 1 to 11 months, between May 2026 and March 2028",
+   "now": "timetable corrected",
+   "what": "State Pension age timetable (round thirty-two)"
+  },
+  {
+   "was": "The reduced rate of 5% on domestic energy behaves the same way",
+   "now": "electricity has no VAT for now",
+   "what": "VAT on household energy (round thirty-two)"
+  },
+  {
+   "was": "the reduced 5% rate on domestic energy works identically",
+   "now": "electricity has no VAT for now",
+   "what": "VAT on household energy (round thirty-two)"
+  },
+  {
+   "was": "paying £80 a month takes over five years",
+   "now": "recomputed",
+   "what": "card payoff example (round thirty-two)"
+  },
+  {
+   "was": "often works out at 4.6% to 4.8% APR",
+   "now": "recomputed",
+   "what": "mortgage APR example (round thirty-two)"
+  },
+  {
+   "was": "while ultra-rapid units of 150 to 350 kW can reach 70 to 85p",
+   "now": "Zapmap average",
+   "what": "public charging price (round thirty-two)"
+  },
+  {
+   "was": "The average UK EV driver does 80 to 90% of charging at home",
+   "now": "Zapmap survey share",
+   "what": "home charging share (round thirty-two)"
+  },
+  {
+   "was": "The average UK EV driver charges 80 to 90% at home",
+   "now": "Zapmap survey share",
+   "what": "home charging share (round thirty-two)"
+  },
+  {
+   "was": "still beats an equivalent petrol car by more than half",
+   "now": "smaller gap on capped electricity",
+   "what": "EV cost against petrol (round thirty-two)"
+  },
+  {
+   "was": "a 7 kW home wallbox costs £400 to £800 fitted",
+   "now": "typical cost implied by the government grant",
+   "what": "home charger cost (round thirty-two)"
+  },
+  {
+   "was": "A 7 kW wallbox comes to £400 to £800 fitted",
+   "now": "typical cost implied by the government grant",
+   "what": "home charger cost (round thirty-two)"
+  },
+  {
+   "was": "Tesla Superchargers are usually the cheapest public rapids at roughly 45 to 55p",
+   "now": "cheap price is for Tesla owners",
+   "what": "Tesla charging price (round thirty-two)"
+  },
+  {
+   "was": "New homes built since June 2022 must include EV charging infrastructure",
+   "now": "England, homes with parking",
+   "what": "chargepoints in new homes (round thirty-two)"
+  },
+  {
+   "was": "more than 60,000 public chargers across the UK",
+   "now": "Zapmap count",
+   "what": "charger count (round thirty-two)"
+  },
+  {
+   "was": "roughly 70,000 chargers across the UK in 2026",
+   "now": "Zapmap count",
+   "what": "charger count (round thirty-two)"
+  },
+  {
+   "was": "claim £350 per socket under the Workplace Charging",
+   "now": "rate raised in April",
+   "what": "Workplace Charging Scheme (round thirty-two)"
+  },
+  {
+   "was": "more than 90% of EV journeys are covered by home charging",
+   "now": "Zapmap survey share",
+   "what": "home charging share (round thirty-two)"
+  },
+  {
+   "was": "Batteries lose about 1 to 2% of capacity a year",
+   "now": "Geotab average",
+   "what": "EV battery fade (round thirty-two)"
+  },
+  {
+   "was": "at £2,000 a year of savings it breaks even in year five",
+   "now": "ten-year saving shown",
+   "what": "EV payback (round thirty-two)"
+  },
+  {
+   "was": "often sit 40 to 50% below their original list price",
+   "now": "no figure",
+   "what": "used EV prices (round thirty-two)"
+  },
+  {
+   "was": "Rapid charging at 60 to 80p per kWh works out at 15 to 20p a mile",
+   "now": "Zapmap average, dearer than petrol",
+   "what": "public charging price (round thirty-two)"
+  },
+  {
+   "was": "Rapid charging at 60 to 80p per kWh costs 15 to 20p a mile",
+   "now": "Zapmap average, dearer than petrol",
+   "what": "public charging price (round thirty-two)"
+  },
+  {
+   "was": "on public rapid chargers at 60 to 80p per kWh costs 15 to 20p",
+   "now": "Zapmap average, dearer than petrol",
+   "what": "public charging price (round thirty-two)"
+  },
+  {
+   "was": "The average UK commuter spends 59 minutes a day travelling",
+   "now": "Department for Transport average",
+   "what": "commuting time (round thirty-two)"
+  },
+  {
+   "was": "commuting cover usually costs 5 to 10% more than social-only",
+   "now": "social cover excludes commuting",
+   "what": "commuting insurance (round thirty-two)"
+  },
+  {
+   "was": "ONS Family Spending data for 2024 puts the median outside London",
+   "now": "no official average",
+   "what": "average commuting cost (round thirty-two)"
+  },
+  {
+   "was": "The median UK household outside London spends £146 a month on commuting",
+   "now": "no official average",
+   "what": "average commuting cost (round thirty-two)"
+  },
+  {
+   "was": "eligible commuters can save £2,000 to £3,000 a year",
+   "now": "loan saves nothing by itself",
+   "what": "season ticket loan (round thirty-two)"
+  },
+  {
+   "was": "Budget 2026 caps single fares at £2 in England outside London",
+   "now": "Department for Transport",
+   "what": "bus fare cap source (round thirty-two)"
+  },
+  {
+   "was": "Regular saver accounts advertise the highest headline rates at 6-8%",
+   "now": "current table",
+   "what": "regular saver rates (round thirty-two)"
+  },
+  {
+   "was": "They pay the best advertised rates in the UK at 6-8%",
+   "now": "current table",
+   "what": "regular saver rates (round thirty-two)"
+  },
+  {
+   "was": "Easy access accounts pay 4.0-5.0%, with Chase, Marcus and Atom",
+   "now": "current averages",
+   "what": "savings rates (round thirty-two)"
+  },
+  {
+   "was": "winter wheat at 8.0 to 8.5 t/ha",
+   "now": "Defra average",
+   "what": "wheat yield (round thirty-two)"
+  },
+  {
+   "was": "Winter wheat typically returns 8.0 to 8.5 tonnes per hectare",
+   "now": "Defra average",
+   "what": "wheat yield (round thirty-two)"
+  },
+  {
+   "was": "can produce £2,000 to £4,000 of food when managed intensively",
+   "now": "measured allotment yields",
+   "what": "allotment yield (round thirty-two)"
+  },
+  {
+   "was": "A polytunnel raises yields 30 to 50%",
+   "now": "no figure",
+   "what": "polytunnel yield (round thirty-two)"
+  },
+  {
+   "was": "Yes, typically by 30 to 50%, and it extends the growing season by 6 to 8 weeks",
+   "now": "no figure",
+   "what": "polytunnel yield (round thirty-two)"
+  },
+  {
+   "was": "Supermarkets make 25 to 35% gross on food",
+   "now": "company accounts",
+   "what": "sector margins (round thirty-two)"
+  },
+  {
+   "was": "Supermarkets make 25 to 35% on food",
+   "now": "company accounts",
+   "what": "sector margins (round thirty-two)"
+  },
+  {
+   "was": "allows annual purchases of 1% at fixed RPI-linked valuations",
+   "now": "House Price Index",
+   "what": "shared ownership gradual staircasing (round thirty-two)"
+  },
+  {
+   "was": "Transactions have historically had a minimum size of 10%",
+   "now": "steps by lease date",
+   "what": "staircasing minimum step (round thirty-two)"
+  },
+  {
+   "was": "The only ways past it are a terminal illness diagnosis or waiting until age 60",
+   "now": "death and transfers named",
+   "what": "Lifetime ISA charge (round thirty-two)"
+  },
+  {
+   "was": "Twelve months must also pass between opening the account and withdrawing for a property",
+   "now": "from the first payment in",
+   "what": "Lifetime ISA waiting time (round thirty-two)"
+  },
+  {
+   "was": "Loft insulation to the recommended 270mm depth costs £300-£600",
+   "now": "Energy Saving Trust figures",
+   "what": "insulation cost (round thirty-two)"
+  },
+  {
+   "was": "Cavity wall insulation costs £500-£1,500 and saves £150-£300",
+   "now": "Energy Saving Trust figures",
+   "what": "insulation cost (round thirty-two)"
+  },
+  {
+   "was": "is more expensive at £4,000-£14,000 per property",
+   "now": "Energy Saving Trust figures",
+   "what": "insulation cost (round thirty-two)"
+  },
+  {
+   "was": "requires the home to meet minimum insulation standards first",
+   "now": "no insulation condition",
+   "what": "Boiler Upgrade Scheme condition (round thirty-two)"
+  },
+  {
+   "was": "Loft insulation at 270mm saves £200 to £500 a year",
+   "now": "Energy Saving Trust figures",
+   "what": "insulation saving (round thirty-two)"
+  },
+  {
+   "was": "a typical UK home saves £600 to £1,200 a year",
+   "now": "no total",
+   "what": "gas saving (round thirty-two)"
+  },
+  {
+   "was": "Stacked together these measures save a typical home £600 to £1,200",
+   "now": "no total",
+   "what": "gas saving (round thirty-two)"
+  },
+  {
+   "was": "Storage heaters on Economy 7 run at around 11p",
+   "now": "current night rate",
+   "what": "Economy 7 rate (round thirty-two)"
+  },
+  {
+   "was": "gets through 12,000 to 14,000 kWh a year, which is £700 to £950 of gas",
+   "now": "recomputed at the cap",
+   "what": "gas bill by home (round thirty-two)"
+  },
+  {
+   "was": "the rate lands at roughly 4.55%",
+   "now": "recomputed",
+   "what": "Plan 2 interest example (round thirty-two)"
+  },
+  {
+   "was": "Interest at roughly 4.55% on £45,000",
+   "now": "recomputed",
+   "what": "Plan 2 interest example (round thirty-two)"
+  },
+  {
+   "was": "the total repaid comes to about £60-£80k",
+   "now": "simulated",
+   "what": "Plan 2 lifetime repayments (round thirty-two)"
+  },
+  {
+   "was": "the total is nearer £90-£120k",
+   "now": "simulated",
+   "what": "Plan 5 lifetime repayments (round thirty-two)"
+  },
+  {
+   "was": "You can typically buy shares in increments of 10% or more, up to 100%",
+   "now": "steps by lease date",
+   "what": "staircasing minimum step (round thirty-two)"
+  },
+  {
+   "was": "SDLT becomes due when your total share exceeds 80%, and it is charged on the current market value",
+   "now": "tax on what you have paid in total",
+   "what": "staircasing stamp duty (round thirty-two)"
+  },
+  {
+   "was": "owes SDLT on the extra 65%",
+   "now": "tax on what you have paid in total",
+   "what": "staircasing stamp duty (round thirty-two)"
+  },
+  {
+   "was": "it is calculated on the current market value",
+   "now": "tax on what you have paid in total",
+   "what": "staircasing stamp duty (round thirty-two)"
+  },
+  {
+   "was": "Staircasing is typically cheaper than selling and buying by £3-£8k",
+   "now": "no figure",
+   "what": "staircasing against moving (round thirty-two)"
+  },
+  {
+   "was": "Penalties for undeclared crypto gains run up to £30,000",
+   "now": "penalty rules by behaviour",
+   "what": "crypto penalties (round thirty-two)"
+  },
+  {
+   "was": "the repurchase is matched against the original cost",
+   "now": "sale matched to the repurchase",
+   "what": "crypto matching rule (round thirty-two)"
+  },
+  {
+   "was": "the repurchase is matched to the original cost instead",
+   "now": "sale matched to the repurchase",
+   "what": "crypto matching rule (round thirty-two)"
+  },
+  {
+   "was": "At its defaults of 10,000 miles a year, 40 mpg",
+   "now": "losses and eVED counted",
+   "what": "EV saving example (round thirty-two)"
+  },
+  {
+   "was": "Homes built since June 2022 have to include charging infrastructure",
+   "now": "England, homes with parking",
+   "what": "chargepoints in new homes (round thirty-two)"
+  },
+  {
+   "was": "Sizes vary by brand, so we use ASOS as a comparison",
+   "now": "store charts",
+   "what": "clothing charts (round thirty-two)"
   }
  ]
 }

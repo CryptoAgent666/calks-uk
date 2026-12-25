@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { STUDENT_LOANS, POSTGRAD_LOAN } from '@/data/uk-paye'
 
 // Salary sacrifice into a pension (against relief at source) or for another benefit such as a
 // cycle-to-work bike, an electric car or a workplace nursery place. Before December 2026 the
@@ -23,7 +24,7 @@ const SCOT_BANDS = [
 ]
 const LOWER_EARNINGS_LIMIT = 6_708 // 2026/27, £129 a week
 const NLW_HOURLY = 12.71 // National Living Wage, 21 and over, from 1 April 2026
-const NLW_FULL_TIME = NLW_HOURLY * 37.5 * 52
+const NLW_HOURLY_2027 = 13.21 // from 1 April 2027
 const NI_FREE_SACRIFICE_2029 = 2_000 // NICs (Employer Pensions Contributions) Act 2026, from 6 April 2029
 const ANNUAL_ALLOWANCE = 60_000
 
@@ -59,7 +60,13 @@ function calcEmployerNI(income: number) {
   return income > 5_000 ? (income - 5_000) * 0.15 : 0
 }
 
-function calculate(salary: number, amount: number, mode: Mode, scotland = false) {
+type Loan = 'none' | 'plan1' | 'plan2' | 'plan4' | 'plan5' | 'postgrad'
+const LOANS: Record<Loan, { label: string; annual: number; rate: number }> = { ...STUDENT_LOANS, postgrad: POSTGRAD_LOAN }
+
+/** Student loan repayments on a year's pay. Sacrificed pay does not count, relief at source does. */
+const loanRepayment = (income: number, loan: Loan) => Math.max(0, income - LOANS[loan].annual) * LOANS[loan].rate
+
+function calculate(salary: number, amount: number, mode: Mode, scotland = false, loan: Loan = 'none', hours = 37.5) {
   // A benefit other than a pension is sacrificed the same way; only the pension rules
   // (the 2029 NI cap and the annual allowance) differ
   const isSacrifice = mode !== 'relief'
@@ -67,7 +74,9 @@ function calculate(salary: number, amount: number, mode: Mode, scotland = false)
 
   const taxBefore = incomeTax(salary, scotland)
   const niBefore = calcNI(salary)
-  const takeHomeBefore = salary - taxBefore - niBefore
+  const loanBefore = loanRepayment(salary, loan)
+  const takeHomeBefore = salary - taxBefore - niBefore - loanBefore
+  let loanSaving = 0
 
   let takeHomeAfter: number, taxSaving: number, niSaving = 0, employerNISaving = 0
   let reliefAtSource = 0, selfAssessmentRelief = 0
@@ -79,7 +88,9 @@ function calculate(salary: number, amount: number, mode: Mode, scotland = false)
     newGross = salary - amount
     const taxAfter = incomeTax(newGross, scotland)
     const niAfter = calcNI(newGross)
-    takeHomeAfter = newGross - taxAfter - niAfter
+    const loanAfter = loanRepayment(newGross, loan)
+    loanSaving = loanBefore - loanAfter
+    takeHomeAfter = newGross - taxAfter - niAfter - loanAfter
     taxSaving = taxBefore - taxAfter
     niSaving = niBefore - niAfter
     employerNISaving = calcEmployerNI(salary) - calcEmployerNI(newGross)
@@ -98,15 +109,18 @@ function calculate(salary: number, amount: number, mode: Mode, scotland = false)
 
   const takeHomeDrop = takeHomeBefore - takeHomeAfter
   const totalSaving = taxSaving + niSaving
-  const effectiveCost = amount - totalSaving
+  // What take-home pay falls by: lower student loan repayments cushion it as well
+  const effectiveCost = amount - totalSaving - loanSaving
   const reliefRate = amount > 0 ? (totalSaving / amount) * 100 : 0
 
   return {
     takeHomeBefore, takeHomeAfter, takeHomeDrop, taxSaving, niSaving, totalSaving, effectiveCost, reliefRate,
     pensionContrib: amount, employerNISaving, reliefAtSource, selfAssessmentRelief, niSaving2029, employerNISaving2029,
-    newGross,
+    newGross, loanSaving,
     belowLEL: isSacrifice && newGross < LOWER_EARNINGS_LIMIT,
-    nearMinimumWage: isSacrifice && newGross < NLW_FULL_TIME,
+    wageFloor: NLW_HOURLY * hours * 52,
+    wageFloor2027: NLW_HOURLY_2027 * hours * 52,
+    nearMinimumWage: isSacrifice && newGross < NLW_HOURLY_2027 * hours * 52,
     capFrom2029: mode === 'sacrifice' && amount > NI_FREE_SACRIFICE_2029,
     overAllowance: isPension && amount > ANNUAL_ALLOWANCE,
   }
@@ -123,10 +137,13 @@ export default function SalarySacrificeCalculator() {
   const [amount, setAmount] = useState('5000')
   const [type, setType] = useState<Mode>('sacrifice')
   const [scotland, setScotland] = useState(false)
+  const [loan, setLoan] = useState<Loan>('none')
+  const [hours, setHours] = useState('37.5')
 
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(s, Math.min(a, s), type, scotland), [s, a, type, scotland])
+  const h = parseFloat(hours) || 0
+  const result = useMemo(() => calculate(s, Math.min(a, s), type, scotland, loan, h), [s, a, type, scotland, loan, h])
   const isSacrifice = type !== 'relief'
   const isBenefit = type === 'benefit'
   const amountLabel = isBenefit ? 'Annual Amount Sacrificed' : 'Annual Pension Contribution (gross)'
@@ -141,6 +158,19 @@ export default function SalarySacrificeCalculator() {
         {MODES.map((m) => (
           <button key={m.id} type="button" onClick={() => setType(m.id)} aria-pressed={type === m.id} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${type === m.id ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{m.label}</button>
         ))}
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="ss-loan" className="block text-sm font-medium mb-2">Student Loan</label>
+          <select id="ss-loan" value={loan} onChange={(e) => setLoan(e.target.value as Loan)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
+            {(Object.keys(LOANS) as Loan[]).map((k) => <option key={k} value={k}>{LOANS[k].label}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="ss-hours" className="block text-sm font-medium mb-2">Hours You Work a Week</label>
+          <input id="ss-hours" type="number" min="0" max="80" step="0.5" value={hours} onChange={(e) => setHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+          <p className="text-xs text-muted-foreground mt-1">For the minimum wage check</p>
+        </div>
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(e) => setScotland(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Scottish taxpayer (Scottish income tax bands)</span></label>
 
@@ -160,6 +190,7 @@ export default function SalarySacrificeCalculator() {
                 <>
                   <tr className="border-b border-border/50"><td className="py-2 text-green-600">Income Tax Saved</td><td></td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.taxSaving)}</td></tr>
                   <tr className="border-b border-border/50"><td className="py-2 text-green-600">NI Saved</td><td></td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.niSaving)}</td></tr>
+                  {result.loanSaving > 0 && <tr className="border-b border-border/50"><td className="py-2">Student Loan Repayments Fall By</td><td></td><td className="text-right tabular-nums">{formatCurrency(result.loanSaving)}</td></tr>}
                   {result.employerNISaving > 0 && <tr className="border-b border-border/50"><td className="py-2 text-green-600">Employer NI Saved</td><td></td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.employerNISaving)}</td></tr>}
                 </>
               ) : (
@@ -179,8 +210,9 @@ export default function SalarySacrificeCalculator() {
               : isSacrifice
               ? <p>From 6 April 2029 only the first £2,000 a year of sacrificed pay stays free of National Insurance (employee and employer). {result.capFrom2029 ? `At today's rates your NI saving would fall to ${formatCurrency(result.niSaving2029)} and your employer's to ${formatCurrency(result.employerNISaving2029)}. ` : ''}Income tax relief is unaffected.</p>
               : <p>You pay {formatCurrency(result.pensionContrib * 0.8)} from net pay. After-tax take-home includes the extra relief you reclaim through Self Assessment or directly from HMRC. Relief at source never saves National Insurance.</p>}
+            {result.loanSaving > 0 && <p>Your student loan repayments fall by {formatCurrency(result.loanSaving)} a year, which is already in the cost above. It is not a tax saving: the loan goes down more slowly.</p>}
             {result.belowLEL && <p className="text-destructive">Pay after sacrifice ({formatCurrency(result.newGross)}) is below the lower earnings limit of £6,708, so the year would not count towards your State Pension and Statutory Maternity Pay or contribution-based benefits could be lost.</p>}
-            {result.nearMinimumWage && <p>Sacrifice cannot take your pay below the National Minimum Wage (£12.71 an hour at 21 and over). For a 37.5-hour week that is {formatCurrency(Math.round(NLW_FULL_TIME))} a year, so check the reduced pay against your own hours.</p>}
+            {result.nearMinimumWage && <p className={result.newGross < result.wageFloor ? 'text-destructive' : undefined}>Sacrifice cannot take your pay below the National Minimum Wage. At 21 and over and {h} hours a week that is {formatCurrency(result.wageFloor)} a year (£12.71 an hour), rising to {formatCurrency(result.wageFloor2027)} on 1 April 2027 (£13.21 an hour). Your pay after sacrifice would be {formatCurrency(result.newGross)}, so your employer {result.newGross < result.wageFloor ? 'cannot agree to this amount' : 'would have to reduce the sacrifice from April'}. Lower rates apply under 21 and to apprentices.</p>}
             {result.overAllowance && <p>Pension input above the £60,000 annual allowance (less if tapered) is taxed back through the annual allowance charge, which this calculator does not model.</p>}
           </div>
         </div>

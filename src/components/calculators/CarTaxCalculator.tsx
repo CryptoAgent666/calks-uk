@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { BANDS_2001_2017, ENGINE_SIZE_RATES, getBand2001, type EngineSize } from '@/data/vehicle-tax'
 import { formatCurrency } from '@/utils'
 
 // VED rates 2026/27 (from 1 April 2026), per gov.uk/vehicle-tax-rate-tables.
@@ -28,29 +29,8 @@ const FIRST_YEAR_BANDS = [
   { upTo: Infinity, rate: 5_690 },
 ]
 
-// Cars registered 1 March 2001 to 31 March 2017: annual rate by CO2 band, the
-// same for petrol, diesel, alternative fuel and zero-emission cars.
-const BANDS_2001_2017 = [
-  { band: 'A', from: 0, upTo: 100, rate: 20 },
-  { band: 'B', from: 101, upTo: 110, rate: 20 },
-  { band: 'C', from: 111, upTo: 120, rate: 35 },
-  { band: 'D', from: 121, upTo: 130, rate: 170 },
-  { band: 'E', from: 131, upTo: 140, rate: 200 },
-  { band: 'F', from: 141, upTo: 150, rate: 225 },
-  { band: 'G', from: 151, upTo: 165, rate: 275 },
-  { band: 'H', from: 166, upTo: 175, rate: 325 },
-  { band: 'I', from: 176, upTo: 185, rate: 360 },
-  { band: 'J', from: 186, upTo: 200, rate: 410 },
-  { band: 'K', from: 201, upTo: 225, rate: 445 },
-  { band: 'L', from: 226, upTo: 255, rate: 760 },
-  { band: 'M', from: 256, upTo: Infinity, rate: 790 },
-]
-
-// Cars registered before 1 March 2001: annual rate by engine size
-const PRE_2001_RATES = { small: 230, large: 375 } // up to 1,549cc / over 1,549cc
-
 type Registered = 'from2025' | '2017to2025' | '2001to2017' | 'pre2001'
-type Engine = keyof typeof PRE_2001_RATES
+type Engine = EngineSize
 
 // First-registration year and month for the 1 April 2017 to 31 March 2025 path.
 // The expensive car supplement runs for 5 years from the second time the car is
@@ -85,10 +65,6 @@ function getFirstYearRate(co2: number, fuelType: string): number {
   return FIRST_YEAR_BANDS[j].rate
 }
 
-function getBand2001(co2: number) {
-  return BANDS_2001_2017.find((b) => co2 <= b.upTo)!
-}
-
 function calculate(
   co2: number,
   fuelType: string,
@@ -110,10 +86,11 @@ function calculate(
   let supplementEnds: { endMonth: string; endYear: number } | null = null
 
   if (registered === 'pre2001') {
-    standard = PRE_2001_RATES[engine]
+    standard = ENGINE_SIZE_RATES[engine]
   } else if (registered === '2001to2017') {
-    band = getBand2001(emissions)
-    standard = band.rate
+    const found = getBand2001(emissions)
+    band = found
+    standard = found.rate
   } else {
     standard = STANDARD_RATE
     // Zero-emission cars registered before 1 April 2025 never pay the supplement

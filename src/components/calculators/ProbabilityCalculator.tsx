@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { atLeastOnce, fmtOneIn, fmtPercent } from '@/data/chance'
 
 type Relation = 'independent' | 'exclusive'
 
@@ -52,12 +53,30 @@ function countingResults(n: number, r: number) {
   return { valid, comb: valid ? combination(n, r) : null, perm: valid ? permutation(n, r) : null }
 }
 
+type ChanceMode = 'oneIn' | 'percent'
+
+// Turns "1 in N" or a percentage into a probability; null when it is not a possible chance
+function parseChance(value: string, mode: ChanceMode): number | null {
+  const n = parseFloat(value.replace(/[,%\s]/g, ''))
+  if (!isFinite(n)) return null
+  if (mode === 'oneIn') return n >= 1 ? 1 / n : null
+  return n > 0 && n <= 100 ? n / 100 : null
+}
+
 export default function ProbabilityCalculator() {
+  const [mode, setMode] = useState<ChanceMode>('oneIn')
+  const [chance, setChance] = useState('13,000')
+  const [tries, setTries] = useState('100')
   const [eventA, setEventA] = useState('0.3')
   const [eventB, setEventB] = useState('0.5')
   const [relation, setRelation] = useState<Relation>('independent')
   const [combN, setCombN] = useState('10')
   const [combR, setCombR] = useState('3')
+
+  const p = parseChance(chance, mode)
+  const triesN = Number(tries.replace(/[,\s]/g, ''))
+  const triesOk = Number.isInteger(triesN) && triesN >= 1
+  const once = p !== null && triesOk ? (p === 1 ? 1 : atLeastOnce(p, triesN)) : null
 
   const a = parseFloat(eventA) || 0
   const b = parseFloat(eventB) || 0
@@ -71,6 +90,26 @@ export default function ProbabilityCalculator() {
 
   return (
     <div className="space-y-8">
+      <div className="rounded-xl border border-border p-5 space-y-4">
+        <h3 className="font-semibold">1 in N Chance to Percentage</h3>
+        <div className="grid grid-cols-2 gap-2">
+          {([{ v: 'oneIn' as ChanceMode, l: '1 in N' }, { v: 'percent' as ChanceMode, l: 'Percentage' }]).map((o) => (
+            <button key={o.v} aria-pressed={mode === o.v} onClick={() => { if (o.v === mode) return; setMode(o.v); if (p !== null) setChance(o.v === 'oneIn' ? String(Number((1 / p).toPrecision(6))) : fmtPercent(p).replace('%', '')) }} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
+          ))}
+        </div>
+        <div className="grid grid-cols-2 gap-4 items-end">
+          <div><label htmlFor="chance-value" className="block text-sm font-medium mb-2">{mode === 'oneIn' ? 'Chance: 1 in' : 'Chance (%)'}</label><input id="chance-value" type="text" inputMode="decimal" value={chance} onChange={(e) => setChance(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+          <div><label htmlFor="chance-tries" className="block text-sm font-medium mb-2">Number of tries</label><input id="chance-tries" type="text" inputMode="numeric" value={tries} onChange={(e) => setTries(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-xl bg-primary/10 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">{mode === 'oneIn' ? 'As a percentage' : 'As 1 in N'}</p><p className="text-lg sm:text-xl font-bold text-primary break-words">{p === null ? '—' : mode === 'oneIn' ? fmtPercent(p) : fmtOneIn(p)}</p></div>
+          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">At least once in {triesOk ? triesN.toLocaleString('en-GB') : 'N'} {triesN === 1 ? 'try' : 'tries'}</p><p className="text-lg sm:text-xl font-bold break-words">{once === null ? '—' : once > 0.9999 && p !== 1 ? 'over 99.99%' : fmtPercent(once)}</p></div>
+        </div>
+        {p === null && <p role="alert" className="text-sm text-destructive">{mode === 'oneIn' ? 'Enter a number of 1 or more, such as 500 for a 1 in 500 chance.' : 'Enter a percentage above 0 and up to 100.'}</p>}
+        {!triesOk && <p role="alert" className="text-sm text-destructive">Enter the number of tries as a whole number of 1 or more.</p>}
+        <p className="text-xs text-muted-foreground">Assumes each try is independent with the same chance.</p>
+      </div>
+
       <div className="rounded-xl border border-border p-5 space-y-4">
         <h3 className="font-semibold">Event Probability</h3>
         <div className="grid grid-cols-2 gap-2">

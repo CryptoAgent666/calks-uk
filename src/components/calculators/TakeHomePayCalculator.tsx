@@ -71,6 +71,8 @@ interface Inputs {
   pensionPct: number
   sacrifice: boolean
   studentLoan: string
+  /** A Postgraduate Loan as well as the undergraduate plan above */
+  postgradToo?: boolean
   overSPA: boolean
 }
 
@@ -94,7 +96,11 @@ function calculate(i: Inputs) {
   }
 
   const plan = STUDENT_LOAN_PLANS[i.studentLoan]
-  const studentLoanRepayment = plan && slBase > plan.threshold ? (slBase - plan.threshold) * plan.rate : 0
+  const pg = STUDENT_LOAN_PLANS.postgrad
+  const alsoPostgrad = !!i.postgradToo && i.studentLoan !== 'none' && i.studentLoan !== 'postgrad'
+  const studentLoanRepayment =
+    (plan ? Math.max(0, slBase - plan.threshold) * plan.rate : 0) +
+    (alsoPostgrad ? Math.max(0, slBase - pg.threshold) * pg.rate : 0)
 
   const totalDeductions = tax + ni + pension + studentLoanRepayment
   const takeHome = gross - totalDeductions
@@ -105,13 +111,22 @@ function calculate(i: Inputs) {
   }
 }
 
-// Net-to-gross: find the salary whose take-home hits the target (monotonic → bisect)
-function requiredGross(targetTakeHome: number, base: Omit<Inputs, 'salary'>): number {
-  let lo = targetTakeHome
-  let hi = targetTakeHome * 3 + 50_000
+// Net-to-gross: find the salary whose take-home, with any bonus, hits the target. Take-home always
+// rises with salary, so bisect between £0 and a limit that is doubled until it is high enough.
+// Null when no salary can reach the target (a 100% pension contribution).
+function requiredGross(targetTakeHome: number, base: Omit<Inputs, 'salary'>): number | null {
+  const net = (salary: number) => calculate({ ...base, salary }).takeHome
+  if (net(0) >= targetTakeHome) return 0
+  let lo = 0
+  let hi = Math.max(targetTakeHome, 50_000)
+  while (net(hi) < targetTakeHome) {
+    if (hi > 1e9) return null
+    lo = hi
+    hi *= 2
+  }
   for (let k = 0; k < 60; k++) {
     const mid = (lo + hi) / 2
-    if (calculate({ ...base, salary: mid }).takeHome < targetTakeHome) lo = mid
+    if (net(mid) < targetTakeHome) lo = mid
     else hi = mid
   }
   return Math.round(hi)
@@ -126,6 +141,7 @@ export default function TakeHomePayCalculator() {
   const [pensionPct, setPensionPct] = useState('5')
   const [sacrifice, setSacrifice] = useState(false)
   const [studentLoan, setStudentLoan] = useState('none')
+  const [postgradToo, setPostgradToo] = useState(false)
   const [overSPA, setOverSPA] = useState(false)
 
   // Restore a shared calculation from the query string. Applied after mount so
@@ -141,6 +157,7 @@ export default function TakeHomePayCalculator() {
     const p = g('pension'); if (p) setPensionPct(p)
     if (g('sac') === '1') setSacrifice(true)
     const sl = g('sl'); if (sl && sl in STUDENT_LOAN_PLANS) setStudentLoan(sl)
+    if (g('pg') === '1') setPostgradToo(true)
     if (g('spa') === '1') setOverSPA(true)
   }, [])
 
@@ -149,24 +166,27 @@ export default function TakeHomePayCalculator() {
   const tgt = parseFloat(target.replace(/[£,\s]/g, '')) || 0
   const pct = Math.min(Math.max(parseFloat(pensionPct) || 0, 0), 100)
 
-  const base = { bonus: bon, region, pensionPct: pct, sacrifice, studentLoan, overSPA }
+  const hasUndergradLoan = studentLoan !== 'none' && studentLoan !== 'postgrad'
+  const base = { bonus: bon, region, pensionPct: pct, sacrifice, studentLoan, postgradToo, overSPA }
 
   const result = useMemo(() => {
     if (mode === 'net') {
       if (tgt <= 0) return null
       const g = requiredGross(tgt, base)
+      if (g === null) return null
       return { need: g, ...calculate({ ...base, salary: g }) }
     }
     if (salary <= 0) return null
     return { need: 0, ...calculate({ ...base, salary }) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, salary, tgt, bon, region, pct, sacrifice, studentLoan, overSPA])
+  }, [mode, salary, tgt, bon, region, pct, sacrifice, studentLoan, postgradToo, overSPA])
 
   const shareParams: Record<string, string> = {
     mode, region, pension: pensionPct, sl: studentLoan,
     ...(mode === 'net' ? { target } : { salary: income }),
     ...(bonus ? { bonus } : {}),
     ...(sacrifice ? { sac: '1' } : {}),
+    ...(postgradToo && hasUndergradLoan ? { pg: '1' } : {}),
     ...(overSPA ? { spa: '1' } : {}),
   }
 
@@ -245,6 +265,7 @@ export default function TakeHomePayCalculator() {
             <input type="checkbox" checked={sacrifice} onChange={(e) => setSacrifice(e.target.checked)} className="h-4 w-4 rounded border-border" />
             <span>Via salary sacrifice <span className="text-muted-foreground">(also saves NI)</span></span>
           </label>
+          <p className="text-xs text-muted-foreground mt-1">Taken from your whole pay, before income tax. Most automatic enrolment schemes only count earnings between £6,240 and £50,270, so compare with your payslip.</p>
         </div>
 
         <div>
@@ -254,12 +275,18 @@ export default function TakeHomePayCalculator() {
             className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"
             aria-label="Student Loan">
             <option value="none">None</option>
-            <option value="plan1">Plan 1 (pre-2012)</option>
-            <option value="plan2">Plan 2 (post-2012)</option>
+            <option value="plan1">Plan 1 (NI, or before Sept 2012)</option>
+            <option value="plan2">Plan 2 (Wales, or England 2012-23)</option>
             <option value="plan4">Plan 4 (Scotland)</option>
-            <option value="plan5">Plan 5 (post-2023)</option>
-            <option value="postgrad">Postgraduate</option>
+            <option value="plan5">Plan 5 (England from Aug 2023)</option>
+            <option value="postgrad">Postgraduate Loan only (England/Wales)</option>
           </select>
+          {hasUndergradLoan && (
+            <label className="flex items-center gap-2 mt-2 cursor-pointer text-sm">
+              <input type="checkbox" checked={postgradToo} onChange={(e) => setPostgradToo(e.target.checked)} className="h-4 w-4 rounded border-border" />
+              <span>I also have a Postgraduate Loan <span className="text-muted-foreground">(6% above £21,000)</span></span>
+            </label>
+          )}
           <label className="flex items-center gap-2 mt-2 cursor-pointer text-sm">
             <input type="checkbox" checked={overSPA} onChange={(e) => setOverSPA(e.target.checked)} className="h-4 w-4 rounded border-border" />
             <span>Over State Pension age <span className="text-muted-foreground">(no employee NI)</span></span>
@@ -276,7 +303,7 @@ export default function TakeHomePayCalculator() {
               <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.need)}</p>
               <p className="text-sm text-muted-foreground mt-2">
                 to take home {formatCurrency(tgt)}/year ({formatCurrency(tgt / 12)}/month)
-                {bon > 0 ? ' including your bonus' : ''}
+                {bon > 0 ? (result.need > 0 ? ', on top of your bonus' : ': your bonus alone covers it') : ''}
               </p>
             </div>
           )}
