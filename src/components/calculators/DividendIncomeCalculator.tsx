@@ -39,12 +39,19 @@ export default function DividendIncomeCalculator() {
   const [reinvest, setReinvest] = useState(true)
   const [other, setOther] = useState('35000')
 
-  const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
+  const a = Math.max(0, parseFloat(amount.replace(/[£,\s]/g, '')) || 0)
   const d = parseFloat(divYield) || 0
   const g = parseFloat(growth) || 0
   const y = parseInt(years) || 0
-  const o = parseFloat(other.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(a, d, g, y, reinvest, o), [a, d, g, y, reinvest, o])
+  const o = Math.max(0, parseFloat(other.replace(/[£,\s]/g, '')) || 0)
+  const problem = y < 1 || y > 50
+    ? 'Enter between 1 and 50 years.'
+    : d < 0 || d > 30
+      ? 'Enter a dividend yield between 0% and 30%.'
+      : g < -50 || g > 30
+        ? 'Enter capital growth between -50% and 30%.'
+        : ''
+  const result = useMemo(() => calculate(a, d, g, problem ? 1 : y, reinvest, o), [a, d, g, y, reinvest, o, problem])
 
   return (
     <div className="space-y-6">
@@ -57,21 +64,23 @@ export default function DividendIncomeCalculator() {
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={reinvest} onChange={(e) => setReinvest(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Reinvest dividends (DRIP)</span></label>
 
-      {a > 0 && (
+      {problem && <p className="text-sm text-muted-foreground" role="status">{problem}</p>}
+
+      {a > 0 && !problem && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-primary/10 p-5 text-center"><p className="text-sm text-muted-foreground">Annual Dividend Income</p><p className="text-2xl font-bold text-primary mt-1">{formatCurrency(result.annualDividend)}</p><p className="text-xs text-muted-foreground">{formatCurrency(result.monthlyDividend)}/month</p></div>
-            <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-5 text-center"><p className="text-sm text-muted-foreground">Portfolio in {y} Years</p><p className="text-2xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.balance)}</p><p className="text-xs text-muted-foreground">Total dividends: {formatCurrency(result.totalDividends)}</p></div>
+            <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-5 text-center"><p className="text-sm text-muted-foreground">Portfolio in {y} {y === 1 ? 'Year' : 'Years'}</p><p className="text-2xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.balance)}</p><p className="text-xs text-muted-foreground">Total dividends: {formatCurrency(result.totalDividends)}</p></div>
           </div>
           <div className="rounded-xl bg-muted/50 p-3 text-center text-sm">Estimated dividend tax on year-one dividends outside an ISA, with {formatCurrency(o)} of other income: {formatCurrency(result.dividendTax)}/year ({result.effectiveRate.toFixed(2)}% of the dividends) &middot; First £500 at 0%, then 10.75% / 35.75% / 39.35% by band (2026/27){result.taperTax > 0 && <> &middot; The dividends also reduce your Personal Allowance, adding {formatCurrency(result.taperTax)} of income tax on your other income at England, Wales and NI rates, so {formatCurrency(result.dividendTax + result.taperTax)} extra tax in all</>}</div>
 
           {result.schedule.length > 0 && (
-            <table className="w-full text-sm">
+            <div className="overflow-x-auto"><table className="w-full text-sm">
               <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Year</th><th className="text-right py-2 font-medium text-muted-foreground">Dividend</th><th className="text-right py-2 font-medium text-muted-foreground">Total Divs</th><th className="text-right py-2 font-medium text-muted-foreground">Portfolio</th></tr></thead>
               <tbody>{result.schedule.map(r => (
                 <tr key={r.year} className="border-b border-border/50"><td className="py-1.5">{r.year}</td><td className="text-right tabular-nums">{formatCurrency(r.dividend)}</td><td className="text-right tabular-nums text-green-600">{formatCurrency(r.totalDivs)}</td><td className="text-right tabular-nums font-medium">{formatCurrency(r.balance)}</td></tr>
               ))}</tbody>
-            </table>
+            </table></div>
           )}
           <p className="text-xs text-muted-foreground">The projection uses dividends before tax, which fits an ISA or pension. Outside a wrapper any tax due has to be paid from somewhere, so a reinvested portfolio would grow more slowly than shown.</p>
         </div>

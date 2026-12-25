@@ -116,13 +116,13 @@ export default function PensionVsIsaCalculator() {
               <p className="text-sm font-medium">Pension (after tax)</p>
               <p className="text-2xl font-bold mt-1">{formatCurrency(result.pensionNet)}</p>
               <p className="text-xs text-muted-foreground mt-1">Pot: {formatCurrency(result.pensionPot)}</p>
-              {result.pensionAdvantage > 0 && <span className="inline-block mt-2 text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">Better by {formatCurrency(result.pensionAdvantage)}</span>}
+              {result.pensionAdvantage > 0 && <span className="inline-block mt-2 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Better by {formatCurrency(result.pensionAdvantage)}</span>}
             </div>
             <div className={`rounded-2xl p-6 text-center ${result.pensionAdvantage <= 0 ? 'bg-green-100 dark:bg-green-950 border-2 border-green-300 dark:border-green-800' : 'border border-border'}`}>
               <p className="text-sm font-medium">ISA</p>
               <p className="text-2xl font-bold mt-1">{formatCurrency(result.isaNet)}</p>
               <p className="text-xs text-muted-foreground mt-1">All tax-free</p>
-              {result.pensionAdvantage <= 0 && <span className="inline-block mt-2 text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">Better by {formatCurrency(-result.pensionAdvantage)}</span>}
+              {result.pensionAdvantage <= 0 && <span className="inline-block mt-2 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Better by {formatCurrency(-result.pensionAdvantage)}</span>}
             </div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm space-y-1">

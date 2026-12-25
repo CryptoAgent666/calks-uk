@@ -182,7 +182,7 @@ export default function SalarySacrificeCalculator() {
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.pensionContrib)} {isBenefit ? 'of benefit' : 'into pension'} costs you {formatCurrency(result.effectiveCost)} in take-home pay ({result.reliefRate.toFixed(0)}% relief)</p>
           </div>
           <table className="w-full text-sm">
-            <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground"></th><th className="text-right py-2 font-medium text-muted-foreground">Before</th><th className="text-right py-2 font-medium text-muted-foreground">After</th></tr></thead>
+            <thead><tr className="border-b border-border"><td className="py-2"></td><th className="text-right py-2 font-medium text-muted-foreground">Before</th><th className="text-right py-2 font-medium text-muted-foreground">After</th></tr></thead>
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Annual Take-Home</td><td className="text-right tabular-nums">{formatCurrency(result.takeHomeBefore)}</td><td className="text-right tabular-nums">{formatCurrency(result.takeHomeAfter)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Monthly Take-Home</td><td className="text-right tabular-nums">{formatCurrency(result.takeHomeBefore / 12)}</td><td className="text-right tabular-nums">{formatCurrency(result.takeHomeAfter / 12)}</td></tr>

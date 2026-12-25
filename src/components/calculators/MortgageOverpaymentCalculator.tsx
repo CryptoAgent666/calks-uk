@@ -117,7 +117,7 @@ export default function MortgageOverpaymentCalculator() {
             </div>
           </div>
           <table className="w-full text-sm">
-            <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground"></th><th className="text-right py-2 font-medium text-muted-foreground">Without Overpay</th><th className="text-right py-2 font-medium text-muted-foreground">With Overpay</th></tr></thead>
+            <thead><tr className="border-b border-border"><td className="py-2"></td><th className="text-right py-2 font-medium text-muted-foreground">Without Overpay</th><th className="text-right py-2 font-medium text-muted-foreground">With Overpay</th></tr></thead>
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2.5">Monthly Payment</td><td className="text-right tabular-nums">{formatCurrency(result.normalMonthly)}</td><td className="text-right tabular-nums">{formatCurrency(result.normalMonthly + o)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2.5">Total Interest</td><td className="text-right tabular-nums">{formatCurrency(result.normalInterest)}</td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.totalInterestWithOP)}</td></tr>

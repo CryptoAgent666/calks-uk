@@ -71,7 +71,7 @@ export default function MileageAllowanceCalculator() {
         {([{v:'car' as Vehicle,l:'Car/Van',r:'55p/25p'},{v:'motorcycle' as Vehicle,l:'Motorcycle',r:'24p'},{v:'bicycle' as Vehicle,l:'Bicycle',r:'20p'}]).map(o => (
           <button key={o.v} onClick={() => setVehicle(o.v)} className={`px-4 py-3 rounded-xl text-sm text-left transition-colors border ${vehicle === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
             <div className="font-medium">{o.l}</div>
-            <div className={`text-xs ${vehicle === o.v ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>{o.r}/mile</div>
+            <div className={`text-xs ${vehicle === o.v ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{o.r}/mile</div>
           </button>
         ))}
       </div>

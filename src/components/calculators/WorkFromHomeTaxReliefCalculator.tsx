@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import ScottishToggle from '@/components/ScottishToggle'
+import type { TaxRegion } from '@/data/scottish-income-tax'
 
 // Employee tax relief for the extra household costs of working from home ended on
 // 6 April 2026 (s360B ITEPA 2003, inserted by FA 2026 s.21). Claims for the four previous tax
@@ -11,18 +13,35 @@ const EMPLOYER_TAX_FREE_MONTHLY = 26
 const CLAIM_YEARS = ['2025-26', '2024-25', '2023-24', '2022-23']
 const MAX_WEEKS = 52
 
-function calculate(taxYear: string, taxBand: string, weeksWfh: number, useActual: boolean, actualCosts: number) {
-  const taxRate = taxBand === 'higher' ? 0.40 : taxBand === 'additional' ? 0.45 : 0.20
+// Relief is worth the reader's own rate in the year claimed for. Scottish rates: gov.scot, Scottish Income Tax
+// 2022 to 2023 and 2023 to 2024; gov.uk, Income Tax rates and allowances for current and past years.
+type Band = { id: string; name: string; rate: number }
+const RUK_BANDS: Band[] = [{ id: 'basic', name: 'Basic', rate: 0.20 }, { id: 'higher', name: 'Higher', rate: 0.40 }, { id: 'top', name: 'Additional', rate: 0.45 }]
+const scottishBands = (taxYear: string): Band[] => [
+  { id: 'starter', name: 'Starter', rate: 0.19 },
+  { id: 'basic', name: 'Basic', rate: 0.20 },
+  { id: 'intermediate', name: 'Intermediate', rate: 0.21 },
+  { id: 'higher', name: 'Higher', rate: taxYear === '2022-23' ? 0.41 : 0.42 },
+  // The Advanced band started in 2024/25
+  ...(taxYear === '2022-23' || taxYear === '2023-24' ? [] : [{ id: 'advanced', name: 'Advanced', rate: 0.45 }]),
+  { id: 'top', name: 'Top', rate: taxYear === '2022-23' ? 0.46 : taxYear === '2023-24' ? 0.47 : 0.48 },
+]
+const bandsFor = (region: TaxRegion, taxYear: string) => (region === 'scotland' ? scottishBands(taxYear) : RUK_BANDS)
+// A band that does not exist for the chosen year or nation falls back to the one those earners were in
+const FALLBACK: Record<string, string> = { starter: 'basic', intermediate: 'basic', advanced: 'higher' }
+
+function calculate(taxYear: string, taxRate: number, weeksWfh: number, useActual: boolean, actualCosts: number) {
   const reliefAvailable = CLAIM_YEARS.includes(taxYear)
   const claimAmount = reliefAvailable ? (useActual ? actualCosts : FLAT_RATE_WEEKLY * weeksWfh) : 0
   const taxRelief = claimAmount * taxRate
   const employerTaxFree = FLAT_RATE_WEEKLY * weeksWfh
 
-  return { claimAmount, taxRelief, taxRate: taxRate * 100, isFlat: !useActual, reliefAvailable, employerTaxFree }
+  return { claimAmount, taxRelief, taxRate: Math.round(taxRate * 100), isFlat: !useActual, reliefAvailable, employerTaxFree }
 }
 
 export default function WorkFromHomeTaxReliefCalculator() {
   const [taxYear, setTaxYear] = useState('2026-27')
+  const [region, setRegion] = useState<TaxRegion>('ruk')
   const [band, setBand] = useState('basic')
   const [weeks, setWeeks] = useState('48')
   const [useActual, setUseActual] = useState(false)
@@ -30,8 +49,10 @@ export default function WorkFromHomeTaxReliefCalculator() {
 
   // A cleared or zero weeks field means no weeks, not the default 48; capped at 52 weeks a year
   const w = Math.min(MAX_WEEKS, Math.max(0, parseInt(weeks) || 0))
-  const a = parseFloat(actual.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(taxYear, band, w, useActual, a), [taxYear, band, w, useActual, a])
+  const a = Math.max(0, parseFloat(actual.replace(/[£,\s]/g, '')) || 0)
+  const bands = bandsFor(region, taxYear)
+  const chosen = bands.find((b) => b.id === band) ?? bands.find((b) => b.id === FALLBACK[band]) ?? bands[0]
+  const result = useMemo(() => calculate(taxYear, chosen.rate, w, useActual, a), [taxYear, chosen.rate, w, useActual, a])
   const needWeeks = w === 0 && (!result.reliefAvailable || result.isFlat)
 
   return (
@@ -40,8 +61,8 @@ export default function WorkFromHomeTaxReliefCalculator() {
         <div><label className="block text-sm font-medium mb-2">Tax Year</label><select value={taxYear} onChange={(e) => setTaxYear(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Tax Year"><option value="2026-27">2026/27 (relief abolished)</option><option value="2025-26">2025/26 (backdated claim)</option><option value="2024-25">2024/25 (backdated claim)</option><option value="2023-24">2023/24 (backdated claim)</option><option value="2022-23">2022/23 (backdated claim)</option></select></div>
         <div>
           <label className="block text-sm font-medium mb-2">Tax Band</label>
-          <select value={band} onChange={(e) => setBand(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Tax Band"><option value="basic">Basic (20%)</option><option value="higher">Higher (40%)</option><option value="additional">Additional (45%)</option></select>
-          <p className="text-xs text-muted-foreground mt-1">Scottish taxpayers get relief at their own rates (19% up to the top rate for that year), so the figures differ slightly.</p>
+          <select value={chosen.id} onChange={(e) => setBand(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Tax Band">{bands.map((b) => <option key={b.id} value={b.id}>{b.name} ({Math.round(b.rate * 100)}%)</option>)}</select>
+          <div className="mt-2"><ScottishToggle region={region} onChange={setRegion} note="in that year" /></div>
         </div>
         <div><label className="block text-sm font-medium mb-2">Weeks Working from Home</label><input type="number" min="0" max={MAX_WEEKS} value={weeks} onChange={(e) => setWeeks(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Weeks Working from Home" /></div>
       </div>
@@ -76,12 +97,13 @@ export default function WorkFromHomeTaxReliefCalculator() {
               {result.isFlat ? (
                 <>
                   {w > 0 && <p>£{FLAT_RATE_WEEKLY}/week flat rate x {w} weeks = {formatCurrency(result.claimAmount)}</p>}
-                  <p>No receipts for costs, but HMRC asks for evidence that you had to work from home; the 2022/23 year closes on 5 April 2027. Claim via Self Assessment or form P87.</p>
+                  <p>No receipts for costs, but HMRC asks for evidence that you had to work from home; the 2022/23 year closes on 5 April 2027.</p>
                 </>
               ) : (
-                <p>You'll need evidence of additional costs (e.g. higher energy bills) that are solely for work purposes.</p>
+                <p>You'll need receipts or bills for the additional costs (e.g. higher energy bills), and evidence that you had to work from home.</p>
               )}
-              <p>Your employer must have required you to work from home; choosing to is not enough.</p>
+              <p>Claim on form P87 if you do not file a tax return. If you do, {taxYear === '2025-26' ? 'put it in your 2025/26 return, due by 31 January 2027' : taxYear === '2024-25' ? 'change your 2024/25 return by 31 January 2027, or write to HMRC after that' : 'write to HMRC, because it is too late to change that return'}.</p>
+              <p>Your employer must have required you to work from home; choosing to is not enough. You cannot claim costs your employer has already paid back.</p>
             </>
           ) : (
             <>

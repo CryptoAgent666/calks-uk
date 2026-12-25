@@ -121,14 +121,14 @@ export default function BusinessMileageRecordCalculator() {
       <div className="space-y-2">
         {trips.map((trip, i) => (
           <div key={i} className="flex items-center gap-2 flex-wrap">
-            <input type="date" value={trip.date} onChange={(e) => updateTrip(i, 'date', e.target.value)} className="rounded-lg border border-input bg-background px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+            <input type="date" aria-label={`Date of trip ${i + 1}`} value={trip.date} onChange={(e) => updateTrip(i, 'date', e.target.value)} className="rounded-lg border border-input bg-background px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
             <input type="text" value={trip.from} onChange={(e) => updateTrip(i, 'from', e.target.value)} placeholder="From postcode" aria-label="Start postcode" className="w-28 rounded-lg border border-input bg-background px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
             <span className="text-xs">→</span>
             <input type="text" value={trip.to} onChange={(e) => updateTrip(i, 'to', e.target.value)} placeholder="To postcode" aria-label="End postcode" className="w-28 rounded-lg border border-input bg-background px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
             <input type="text" value={trip.purpose} onChange={(e) => updateTrip(i, 'purpose', e.target.value)} placeholder="Business purpose" aria-label="Business purpose" className="w-40 rounded-lg border border-input bg-background px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
             <input type="number" min="0" value={trip.miles || ''} onChange={(e) => updateTrip(i, 'miles', parseMiles(e.target.value, trip.miles))} placeholder="Mi" aria-label="Miles each way" className="w-16 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-ring" />
             <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={trip.return_trip} onChange={(e) => updateTrip(i, 'return_trip', e.target.checked)} className="h-4 w-4 rounded" />Return</label>
-            <button onClick={() => removeTrip(i)} className="px-1.5 py-1.5 rounded-lg bg-muted hover:bg-destructive/10 text-xs">x</button>
+            <button type="button" aria-label={`Remove trip ${i + 1}`} onClick={() => removeTrip(i)} className="min-h-8 min-w-8 rounded-lg bg-muted hover:bg-destructive/10 text-xs">x</button>
           </div>
         ))}
       </div>

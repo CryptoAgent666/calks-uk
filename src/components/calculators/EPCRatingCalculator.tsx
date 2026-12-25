@@ -22,7 +22,7 @@ export default function EPCRatingCalculator() {
   const upgradeCost = Math.max(0, parseFloat(upgrade) || 0)
   const { annualSaving, tenYearSaving, paybackYears, tenYearNet } = calculate(current, target, upgradeCost)
   const bands = ['A','B','C','D','E','F','G']
-  const colors: Record<string,string> = { A:'bg-green-600', B:'bg-green-500', C:'bg-lime-500', D:'bg-yellow-500', E:'bg-orange-500', F:'bg-orange-600', G:'bg-red-600' }
+  const colors: Record<string,string> = { A: 'bg-green-700 text-white', B: 'bg-green-500 text-black', C: 'bg-lime-500 text-black', D: 'bg-yellow-500 text-black', E: 'bg-orange-500 text-black', F: 'bg-orange-700 text-white', G: 'bg-red-700 text-white' }
 
   return (
     <div className="space-y-6">
@@ -31,7 +31,7 @@ export default function EPCRatingCalculator() {
         <div><label className="block text-sm font-medium mb-2">Target EPC Band</label><select value={target} onChange={(e) => setTarget(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Target EPC Band">{bands.map(b => <option key={b} value={b}>Band {b} (~£{EPC_COSTS[b].toLocaleString('en-GB')}/yr)</option>)}</select></div>
       </div>
       <div><label className="block text-sm font-medium mb-2">Upgrade cost (£, optional)</label><input type="number" min="0" step="100" value={upgrade} placeholder="e.g. 5000" onChange={(e) => setUpgrade(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Upgrade cost (£, optional)" /></div>
-      <div className="flex gap-1 justify-center">{bands.map(b => <div key={b} className={`${colors[b]} text-white text-sm font-bold w-10 h-10 rounded flex items-center justify-center ${b === current ? 'ring-2 ring-foreground ring-offset-2' : 'opacity-60'}`}>{b}</div>)}</div>
+      <div className="flex gap-1 justify-center">{bands.map(b => <div key={b} className={`${colors[b]} text-sm font-bold w-10 h-10 rounded flex items-center justify-center ${b === current ? 'ring-2 ring-foreground ring-offset-2 ring-offset-background' : 'scale-[0.85]'}`}>{b}</div>)}</div>
       {annualSaving > 0 && (
         <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center animate-fade-in-up">
           <p className="text-sm text-muted-foreground">Moving from Band {current} to Band {target}</p>

@@ -37,7 +37,7 @@ export default function LawnSeedCalculator() {
           {([{ v: 'new' as Purpose, l: 'New Lawn', d: `${RATES.new}g/m²` }, { v: 'overseed' as Purpose, l: 'Overseed', d: `${RATES.overseed}g/m²` }, { v: 'repair' as Purpose, l: 'Repair Patches', d: `${RATES.repair}g/m²` }]).map(o => (
             <button key={o.v} onClick={() => { setPurpose(o.v); setRate(String(RATES[o.v])) }} className={`px-4 py-3 rounded-xl text-sm text-left transition-colors border ${purpose === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
               <div className="font-medium">{o.l}</div>
-              <div className={`text-xs ${purpose === o.v ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>{o.d}</div>
+              <div className={`text-xs ${purpose === o.v ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{o.d}</div>
             </button>
           ))}
         </div>

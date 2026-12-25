@@ -11,10 +11,10 @@ function calculate(income: number) {
   // up to £2,514. The 45% rate starts at £125,140, where the allowance is nil.
   const basicTop = pa + 37_700
   const bands = [
-    { name: 'Personal Allowance', from: 0, to: pa, rate: 0, color: 'bg-green-500' },
-    { name: 'Basic Rate (20%)', from: pa, to: basicTop, rate: 20, color: 'bg-blue-500' },
-    { name: 'Higher Rate (40%)', from: basicTop, to: 125_140, rate: 40, color: 'bg-orange-500' },
-    { name: 'Additional Rate (45%)', from: 125_140, to: Infinity, rate: 45, color: 'bg-red-500' },
+    { name: 'Personal Allowance', from: 0, to: pa, rate: 0, color: 'bg-green-700' },
+    { name: 'Basic Rate (20%)', from: pa, to: basicTop, rate: 20, color: 'bg-blue-700' },
+    { name: 'Higher Rate (40%)', from: basicTop, to: 125_140, rate: 40, color: 'bg-orange-700' },
+    { name: 'Additional Rate (45%)', from: 125_140, to: Infinity, rate: 45, color: 'bg-red-700' },
   ]
 
   // 60% trap. Marginal rate is income tax on the next pound (NI not included).

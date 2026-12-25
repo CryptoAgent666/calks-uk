@@ -10,13 +10,17 @@ const CATEGORIES: Record<'volume' | 'weight' | 'temperature', { name: string; un
       { id: 'ml', name: 'Millilitres (ml)', factor: 1 },
       { id: 'l', name: 'Litres (L)', factor: 1000 },
       { id: 'tsp', name: 'Teaspoons (tsp, 5 ml)', factor: 5 },
+      { id: 'dsp', name: 'Dessertspoons (10 ml)', factor: 10 },
       { id: 'tbsp', name: 'Tablespoons (tbsp, 15 ml)', factor: 15 },
       { id: 'tbsp_us', name: 'Tablespoons (US, 14.79 ml)', factor: 14.7868 },
+      { id: 'tbsp_au', name: 'Tablespoons (Australia, 20 ml)', factor: 20 },
       { id: 'floz', name: 'Fluid Ounces (UK fl oz)', factor: 28.4131 },
       { id: 'floz_us', name: 'Fluid Ounces (US fl oz)', factor: 29.5735 },
-      { id: 'cup_uk', name: 'Cups (old UK, 284 ml)', factor: 284.131 },
       { id: 'cup_us', name: 'Cups (US, 237 ml)', factor: 236.588 },
-      { id: 'pint', name: 'Pints (UK)', factor: 568.261 },
+      { id: 'cup_metric', name: 'Cups (metric, 250 ml)', factor: 250 },
+      { id: 'cup_uk', name: 'Cups (UK half pint, 284 ml)', factor: 284.131 },
+      { id: 'pint', name: 'Pints (UK, 568 ml)', factor: 568.261 },
+      { id: 'pint_us', name: 'Pints (US, 473 ml)', factor: 473.176 },
       { id: 'gill', name: 'Gills', factor: 142.065 },
     ],
   },
@@ -27,6 +31,7 @@ const CATEGORIES: Record<'volume' | 'weight' | 'temperature', { name: string; un
       { id: 'kg', name: 'Kilograms (kg)', factor: 1000 },
       { id: 'oz', name: 'Ounces (oz)', factor: 28.3495 },
       { id: 'lb', name: 'Pounds (lb)', factor: 453.592 },
+      { id: 'stick', name: 'US Sticks of Butter (113 g)', factor: 113.398 },
     ],
   },
   temperature: {
@@ -43,6 +48,9 @@ const GAS_MARKS = [
   { gas: '7', c: 220, f: 425 }, { gas: '8', c: 230, f: 450 },
   { gas: '9', c: 240, f: 475 },
 ]
+
+// Two decimals, or three significant figures below 1 so small amounts never show as 0.000
+export const show = (n: number) => (n >= 1 ? n.toFixed(2) : String(Number(n.toPrecision(3))))
 
 export default function CookingConverter() {
   const [cat, setCat] = useState<'volume' | 'weight' | 'temperature'>('volume')
@@ -77,10 +85,11 @@ export default function CookingConverter() {
             <div><label className="block text-sm font-medium mb-2">Value</label><input type="number" min="0" step="any" value={value} onChange={(e) => setValue(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Value" /></div>
             <div><label className="block text-sm font-medium mb-2">From</label><select value={from} onChange={(e) => setFrom(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="From">{units.map(u => <option key={u.id} value={u.id}>{u.name}</option>)}</select></div>
           </div>
+          {v <= 0 && <p role="alert" className="rounded-xl border border-border p-4 text-sm text-muted-foreground">Enter an amount above zero.</p>}
           {v > 0 && (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 animate-fade-in-up">
               {results.filter(r => r.id !== from).map(r => (
-                <div key={r.id} className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">{r.name}</p><p className="text-sm font-bold">{r.value < 1 ? r.value.toFixed(3) : r.value.toFixed(2)}</p></div>
+                <div key={r.id} className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">{r.name}</p><p className="text-sm font-bold">{show(r.value)}</p></div>
               ))}
             </div>
           )}

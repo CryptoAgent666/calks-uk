@@ -40,7 +40,7 @@ const VERIFICATION_BY_SLUG: Record<string, string> = {
   'lease-extension-calculator': 'Checked against legislation.gov.uk and GOV.UK leasehold guidance, December 2026; valuation inputs are estimates',
   'right-to-buy-calculator': 'Checked against the Housing Act 1985 and GOV.UK Right to Buy guidance, December 2026',
   'first-homes-scheme-calculator': 'Checked against GOV.UK First Homes guidance and planning policy, December 2026; the mortgage rate is indicative',
-  'moving-cost-calculator': 'Stamp duty and registration fees checked against GOV.UK and HM Land Registry, December 2026; other costs are estimates',
+  'moving-cost-calculator': 'Property tax and registration fees checked against GOV.UK, GOV.SCOT, GOV.WALES and legislation.gov.uk, December 2026; other costs are estimates',
   'postgraduate-loan-calculator': 'Verified against SLC and GOV.UK 2026/27 thresholds and interest rates',
   // London road-user charges are set by TfL, not DVLA
   'ulez-calculator': 'Checked against Transport for London (TfL) 2026 charges',
@@ -143,7 +143,7 @@ const verificationText = VERIFICATION_BY_SLUG[slug] || (category && VERIFICATION
 
 <div class="flex items-center gap-3 py-3 border-y border-border mb-6">
   <img
-    src="/author.jpg"
+    src="/author-240.webp"
     alt="Konstantin Iakovlev"
     width="36"
     height="36"

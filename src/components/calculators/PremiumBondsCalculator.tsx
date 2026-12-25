@@ -39,6 +39,7 @@ export default function PremiumBondsCalculator() {
   const h = parseFloat(holding.replace(/[£,\s]/g, '')) || 0
   const clamped = Math.min(Math.max(h, 0), MAX_HOLDING)
   const belowMin = clamped > 0 && clamped < MIN_HOLDING
+  const overMax = h > MAX_HOLDING
   const result = useMemo(() => calculate(clamped), [clamped])
 
   return (
@@ -59,6 +60,10 @@ export default function PremiumBondsCalculator() {
         <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">The minimum Premium Bonds purchase is £{MIN_HOLDING}. Enter £{MIN_HOLDING} or more to see your odds.</p>
       )}
 
+      {overMax && (
+        <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">£{MAX_HOLDING.toLocaleString('en-GB')} is the most one person can hold. Bonds above the limit cannot win, so these figures are for £{MAX_HOLDING.toLocaleString('en-GB')}.</p>
+      )}
+
       {clamped >= MIN_HOLDING && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -72,7 +77,7 @@ export default function PremiumBondsCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Chance of a Prize in a Year</p><p className="text-lg font-bold">{result.chanceYear >= 99.95 ? '99.9%+' : `${result.chanceYear.toFixed(1)}%`}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">£1m Jackpot in a Year</p><p className="text-lg font-bold">1 in {(Math.round(result.jackpotYearOneIn / 1000) * 1000).toLocaleString('en-GB')}</p></div>
           </div>
-          <p className="text-xs text-muted-foreground">Half of holders with £{clamped.toLocaleString('en-GB')} win more than the typical figure in a year and half win less. The average is higher because it includes rare large prizes. Figures use the {AS_OF} rate and odds.</p>
+          <p className="text-xs text-muted-foreground">{result.medianAnnual > 0 ? `About half of holders with £${clamped.toLocaleString('en-GB')} win more than the typical figure in a year and about half win less.` : `${(100 - result.chanceYear).toFixed(0)}% of holders with £${clamped.toLocaleString('en-GB')} win nothing in a year, so the typical figure is £0.`} The average is higher because it includes rare large prizes. Figures use the {AS_OF} rate and odds.</p>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>Prize fund rate: {(PRIZE_RATE * 100)}% (tax-free). Odds of winning per £1 bond per month: 1 in {ODDS.toLocaleString()}. The most common prizes are £50 and £100 (about {prizeShare(50).toFixed(0)}% of prizes each), then £25 (about {prizeShare(25).toFixed(0)}%).</p>
             <p className="mt-1">Prizes are tax-free and do not use your Personal Savings Allowance. If your savings interest already uses up that allowance, {(PRIZE_RATE * 100)}% tax-free matches {GROSS_EQUIVALENT.basic.toFixed(2)}% in a taxable account for a basic-rate taxpayer, {GROSS_EQUIVALENT.higher.toFixed(2)}% for a higher-rate taxpayer and {GROSS_EQUIVALENT.additional.toFixed(2)}% for an additional-rate taxpayer. Interest that still fits inside the allowance is tax-free anyway, so compare headline rates.</p>

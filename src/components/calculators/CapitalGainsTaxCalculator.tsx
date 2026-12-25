@@ -51,7 +51,7 @@ export default function CapitalGainsTaxCalculator() {
           {([{ v: 'shares' as AssetType, l: 'Shares & Investments', d: '18% / 24%' }, { v: 'property' as AssetType, l: 'Residential Property', d: '18% / 24%' }]).map((o) => (
             <button key={o.v} onClick={() => setAssetType(o.v)} className={`px-4 py-3 rounded-xl text-sm text-left transition-colors border ${assetType === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
               <div className="font-medium">{o.l}</div>
-              <div className={`text-xs ${assetType === o.v ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>{o.d}</div>
+              <div className={`text-xs ${assetType === o.v ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{o.d}</div>
             </button>
           ))}
         </div>

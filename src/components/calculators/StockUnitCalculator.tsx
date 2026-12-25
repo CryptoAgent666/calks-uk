@@ -10,7 +10,7 @@ type Scheme = 'england' | 'wales' | 'scotland'
 
 const SCHEMES: Record<Scheme, { label: string; note: string; stock: { name: string; glu: number }[] }> = {
   england: {
-    label: 'England: SFI26 and Countryside Stewardship',
+    label: 'England (SFI26, Stewardship)',
     note: 'Compare the stocking rate with the limit in your scheme agreement. For example, the SFI26 action UPL3 (limited livestock grazing on moorland) allows no more than 0.04 GLU/ha at any time, UPL2 0.08 and UPL1 0.16.',
     stock: [
       { name: 'Dairy cow (over 2 years)', glu: 1.0 },
@@ -30,7 +30,7 @@ const SCHEMES: Record<Scheme, { label: string; note: string; stock: { name: stri
     ],
   },
   wales: {
-    label: 'Wales: Sustainable Farming Scheme',
+    label: 'Wales (Sustainable Farming)',
     note: 'Values from Table 4 of the Welsh scheme guidance for 2027, the same as for 2026. On open upland habitat the scheme asks for an average of at least 0.04 LU/ha from 1 April to 30 September and no more than 0.2 LU/ha from 1 October to 31 March. Other habitats have their own ranges.',
     stock: [
       { name: 'Cattle over 24 months', glu: 1.0 },
@@ -48,7 +48,7 @@ const SCHEMES: Record<Scheme, { label: string; note: string; stock: { name: stri
     ],
   },
   scotland: {
-    label: 'Scotland: Agri-Environment Climate Scheme',
+    label: 'Scotland (Agri-Environment)',
     note: 'Values from the Rural Payments guidance on stocking density, which gives one figure for all sheep and does not say how to treat lambs at foot. Follow the grazing plan in your contract, and ask your area office if it is not clear.',
     stock: [
       { name: 'Bull, cow or other cattle over 2 years', glu: 1.0 },

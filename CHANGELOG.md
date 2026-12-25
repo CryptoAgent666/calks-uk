@@ -3,6 +3,19 @@
 ## 2027-01-01 — Ofgem price cap 1 January to 31 March 2027
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
+## 2026-12-25 (round 33) — late payment interest, moving costs by nation, safer weight loss, accessibility
+
+Thirty-third `/calkcheck` pass (report: `AUDIT-2026-12-25-d.md`): the 20 pages from round 15, plus growth work and an accessibility and phone sweep of every calculator. 106 defects, 12 HIGH, 59 MED, 35 LOW, and 10 growth items.
+
+**HIGH:** late payment rate taken from today's date instead of the day interest started; employees with the High Income Child Benefit Charge told they need no return; side hustle tax without student loan repayments; Savings Credit promised to couples where only one partner qualifies; disability benefits not excluded from Pension Credit income; two-month Scottish pension sharing deadline missing; tax-free lump sum promised from a pension already in payment; injury time limit for children in Scotland (19, not 21); criminal injuries limit for under-18s; English Stamp Duty charged to Scottish and Welsh buyers; weight loss plans for underweight targets and for intakes under 1,200 kcal.
+
+**New:** interest on court claims, contract debts and tax owed to HMRC; selling costs and four nations in the moving cost calculator; dividends in Self Assessment; ERIS trading loss; decreasing critical illness cover; Premium Bonds odds by prize and 2027 draw dates; frequency tables in standard deviation; zones by maximum heart rate; feet in the pond calculator; metric cups and US pints in the cooking converter.
+
+**Data modules:** `moving-costs.ts` (taxes, registration fees and estimates for four nations); statutory interest reference rates and `dividendTax` in `self-assessment.ts`.
+
+**Sitewide:** darker grey, green and orange text (contrast failures from 2,681 to none in the checked states), underlined links in running text, labels on every field, tables that scroll with the keyboard, drop-downs that fit on phones, smaller author photo, a more exact privacy page.
+
+Ledger now 2,273 entries; 1,957 guards.
 
 ## 2026-12-25 (round 32) — EV running costs, Plan 2 interest, solar and insulation, used imports
 

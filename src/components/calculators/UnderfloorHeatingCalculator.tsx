@@ -43,8 +43,8 @@ export default function UnderfloorHeatingCalculator() {
   const [area, setArea] = useState('15')
   const [hours, setHours] = useState('8')
 
-  const a = parseFloat(area) || 0
-  const h = parseFloat(hours) || 0
+  const a = Math.max(0, parseFloat(area) || 0)
+  const h = Math.min(24, Math.max(0, parseFloat(hours) || 0))
   const result = useMemo(() => calculate(type, a, h, project), [type, a, h, project])
 
   return (
@@ -53,7 +53,7 @@ export default function UnderfloorHeatingCalculator() {
         {(Object.entries(SYSTEMS) as [SystemType, typeof SYSTEMS[SystemType]][]).map(([k, v]) => (
           <button key={k} onClick={() => setType(k)} className={`px-3 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
             <div className="font-medium">{v.name}</div>
-            <div className={`text-xs ${type === k ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>£{v.rates[project][0]}–£{v.rates[project][1]}/m²</div>
+            <div className={`text-xs ${type === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>£{v.rates[project][0]}–£{v.rates[project][1]}/m²</div>
           </button>
         ))}
       </div>

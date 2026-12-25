@@ -52,7 +52,7 @@ function ByWeight() {
         <div className="space-y-2">
           {rows.map((r, i) => (
             <div key={i} className="grid grid-cols-[1fr_4rem_4rem_auto] items-center gap-2">
-              <input type="text" value={r.name} onChange={(e) => update(i, { name: e.target.value })} aria-label={`Component ${i + 1} name`} className="min-w-0 rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+              <input type="text" value={r.name} onChange={(e) => update(i, { name: e.target.value })} aria-label={`Component ${i + 1} name`} className="min-w-0 rounded-lg border border-input bg-background px-2 sm:px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
               <input type="number" inputMode="decimal" min="0" max="100" value={r.weight} onChange={(e) => update(i, { weight: e.target.value })} aria-label={`${r.name || `Component ${i + 1}`} weight in per cent`} className={inputCls} />
               <input type="number" inputMode="decimal" min="0" max="100" value={r.mark} placeholder="to sit" onChange={(e) => update(i, { mark: e.target.value })} aria-label={`${r.name || `Component ${i + 1}`} mark in per cent, blank if not yet sat`} className={`${inputCls} placeholder:text-xs`} />
               <button onClick={() => removeRow(i)} aria-label={`Remove ${r.name || `component ${i + 1}`}`} className="w-8 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
@@ -220,7 +220,7 @@ function RawMarks() {
         <div className="space-y-2">
           {rows.map((r, i) => (
             <div key={i} className="grid grid-cols-[1fr_4.5rem_4.5rem_auto] items-center gap-2">
-              <input type="text" value={r.name} onChange={(e) => update(i, { name: e.target.value })} aria-label={`Paper ${i + 1} name`} className="min-w-0 rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+              <input type="text" value={r.name} onChange={(e) => update(i, { name: e.target.value })} aria-label={`Paper ${i + 1} name`} className="min-w-0 rounded-lg border border-input bg-background px-2 sm:px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
               <input type="number" inputMode="decimal" min="0" value={r.scored} placeholder="to sit" onChange={(e) => update(i, { scored: e.target.value })} aria-label={`${r.name || `Paper ${i + 1}`} marks scored, blank if not yet sat`} className={`${inputCls} placeholder:text-xs`} />
               <input type="number" inputMode="decimal" min="1" value={r.outOf} onChange={(e) => update(i, { outOf: e.target.value })} aria-label={`${r.name || `Paper ${i + 1}`} maximum marks`} className={inputCls} />
               <button onClick={() => removeRow(i)} aria-label={`Remove ${r.name || `paper ${i + 1}`}`} className="w-8 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>

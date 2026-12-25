@@ -70,7 +70,7 @@ export default function CarDepreciationCalculator() {
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Total Depreciation</p><p className="text-xl font-bold text-destructive">{formatCurrency(result.totalDepreciation)}</p></div>
           </div>
           <p className="text-xs text-muted-foreground">Projecting {pr} {pr === 1 ? 'year' : 'years'} forward from age {a}{(parseInt(project) || 5) !== pr || (parseInt(age) || 0) !== a ? ' (ages are limited to 0-20 and projections to 1-15 years)' : ''}. Each year the car loses a declining share of its value: {FIRST_THREE[hold].map((r) => `${Math.round(r * 100)}%`).join(', ')}, 12% and 10% in years 1 to 5, then 8%, 7%, 6%, 5% and 5%, and 4% a year after that. This is a model, not a valuation. Some electric cars lose about 70% in three years while others keep 60%, so look up the exact model before you buy.</p>
-          <table className="w-full text-xs sm:text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-xs sm:text-sm">
             <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Age</th><th className="pl-2 text-right py-2 font-medium text-muted-foreground">Value</th><th className="pl-2 text-right py-2 font-medium text-muted-foreground">Year's Loss</th><th className="pl-2 text-right py-2 font-medium text-muted-foreground">Total Lost</th></tr></thead>
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">{a} (now)</td><td className="pl-2 text-right tabular-nums font-medium">{formatCurrency(result.currentValue)}</td><td></td><td className="pl-2 text-right tabular-nums text-destructive">{formatCurrency(p - result.currentValue)}</td></tr>
@@ -78,7 +78,7 @@ export default function CarDepreciationCalculator() {
                 <tr key={r.year} className="border-b border-border/50"><td className="py-2">{r.age}</td><td className="pl-2 text-right tabular-nums font-medium">{formatCurrency(r.value)}</td><td className="pl-2 text-right tabular-nums text-destructive">{formatCurrency(r.depreciation)}</td><td className="pl-2 text-right tabular-nums text-destructive">{formatCurrency(r.totalLost)}</td></tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
     </div>

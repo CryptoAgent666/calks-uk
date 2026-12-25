@@ -44,7 +44,7 @@ export default function MTDReadinessCalculator() {
           const na = notApplicable.has(item.id)
           const ticked = checked.has(item.id) && !na
           return (
-            <div key={item.id} className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border p-3 transition-colors ${ticked ? 'border-green-300 dark:border-green-800 bg-green-100/50 dark:bg-green-950/50' : 'border-border hover:bg-accent'} ${na ? 'opacity-60' : ''}`}>
+            <div key={item.id} className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border p-3 transition-colors ${ticked ? 'border-green-300 dark:border-green-800 bg-green-100/50 dark:bg-green-950/50' : 'border-border hover:bg-accent'} ${na ? 'border-dashed bg-muted/40' : ''}`}>
               <label className="flex flex-1 items-center gap-3 cursor-pointer min-w-[14rem]">
                 <input type="checkbox" checked={ticked} disabled={na} onChange={() => toggleIn(setChecked, item.id)} className="h-5 w-5 rounded border-border" />
                 <div><span className="text-sm font-medium">{item.label}</span><span className="text-xs text-muted-foreground ml-2">{item.required ? 'Required' : item.category}</span></div>

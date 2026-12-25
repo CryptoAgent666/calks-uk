@@ -53,7 +53,7 @@ export default function TrainSeasonTicketCalculator() {
                 </div>
                 <div className="text-right">
                   <p className={`text-xl font-bold ${i === 0 ? 'text-green-700 dark:text-green-400' : ''}`}>{formatCurrency(opt.cost)}/yr</p>
-                  {i === 0 && <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">Best value</span>}
+                  {i === 0 && <span className="text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Best value</span>}
                 </div>
               </div>
             ))}

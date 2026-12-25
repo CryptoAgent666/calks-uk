@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { registrationFee } from '@/data/moving-costs'
 
 type Country = 'england' | 'scotland' | 'wales'
 type Buyer = 'standard' | 'ftb' | 'additional'
@@ -91,8 +92,8 @@ function calculate(price: number, deposit: number, country: Country, buyer: Buye
   const solicitor = solicitorNet + solicitorVat
   const survey = includeSurvey ? (price < 250_000 ? 400 : 600) : 0
   const searches = 300
-  // HM Land Registry Scale 1, portal fee for a whole-title transfer (from 9 Dec 2024)
-  const landRegistry = price <= 80_000 ? 20 : price <= 100_000 ? 40 : price <= 200_000 ? 100 : price <= 500_000 ? 150 : price <= 1_000_000 ? 295 : 500
+  // HM Land Registry portal fee, or the Registers of Scotland fee with the lender's security
+  const landRegistry = registrationFee(country, price, mortgage > 0)
   const mortgageFee = mortgage > 0 ? 999 : 0 // a cash buyer has no arrangement fee
   const removals = includeRemovals ? 800 : 0
   const totalUpfront = depositPaid + tax + solicitor + survey + searches + landRegistry + mortgageFee + removals
@@ -155,14 +156,14 @@ export default function HomeBuyingTotalCostCalculator() {
               <tr className="border-b border-border/50"><td className="py-2">Solicitor ({formatCurrency(result.solicitorNet)} + 20% VAT)</td><td className="text-right tabular-nums">{formatCurrency(result.solicitor)}</td></tr>
               {includeSurvey && <tr className="border-b border-border/50"><td className="py-2">Survey</td><td className="text-right tabular-nums">{formatCurrency(result.survey)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2">Searches</td><td className="text-right tabular-nums">{formatCurrency(result.searches)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2">Land Registry</td><td className="text-right tabular-nums">{formatCurrency(result.landRegistry)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2">Registration fee</td><td className="text-right tabular-nums">{formatCurrency(result.landRegistry)}</td></tr>
               {result.mortgageFee > 0 && <tr className="border-b border-border/50"><td className="py-2">Mortgage Fee</td><td className="text-right tabular-nums">{formatCurrency(result.mortgageFee)}</td></tr>}
               {includeRemovals && <tr className="border-b border-border/50"><td className="py-2">Removals</td><td className="text-right tabular-nums">{formatCurrency(result.removals)}</td></tr>}
               <tr className="font-semibold"><td className="py-2">Total</td><td className="text-right tabular-nums">{formatCurrency(result.totalUpfront)}</td></tr>
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>{TAX_NOTES[country]} The solicitor, survey, searches, mortgage fee and removals lines are rough estimates. The Land Registry line is the HM Land Registry online fee for England and Wales; Scotland and Northern Ireland have their own registers and fees, so treat it as a guide there.</p>
+            <p>{TAX_NOTES[country]} The solicitor, survey, searches, mortgage fee and removals lines are rough estimates. The registration fee is HM Land Registry's online fee in England and Wales and the Registers of Scotland fee in Scotland. Northern Ireland charges more, £535 above £250,000 plus £110 to register a mortgage.</p>
           </div>
         </div>
       )}

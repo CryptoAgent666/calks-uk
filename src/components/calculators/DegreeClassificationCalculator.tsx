@@ -169,7 +169,7 @@ export default function DegreeClassificationCalculator() {
         const s = summaries[idx]
         const counted = weights[idx] > 0
         return (
-          <div key={lvl} className={`rounded-xl border border-border p-4 space-y-3 ${counted ? '' : 'opacity-70'}`}>
+          <div key={lvl} className={`rounded-xl border border-border p-4 space-y-3 ${counted ? '' : 'border-dashed bg-muted/40'}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-semibold">{LEVEL_LABELS[lvl]}</h3>
@@ -185,7 +185,7 @@ export default function DegreeClassificationCalculator() {
               <div className="space-y-2">
                 {rows.map((row, i) => (
                   <div key={i} className="flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground w-16 shrink-0">Module {i + 1}</span>
+                    <span className="text-xs text-muted-foreground w-4 sm:w-16 shrink-0"><span className="hidden sm:inline">Module </span>{i + 1}</span>
                     <input
                       type="number"
                       inputMode="decimal"

@@ -21,7 +21,7 @@ const FREE_HOURS: Record<Household, Record<ChildAge, number>> = {
 }
 const AGE_LABEL: Record<ChildAge, string> = { under2: 'Under 2', '2': 'Age 2', '3_4': 'Age 3-4', school: 'School Age' }
 const HOUSEHOLD_OPTIONS: { value: Household; label: string }[] = [
-  { value: 'working', label: 'Both parents working (or a working single parent), each earning £2,643.68+ a quarter and under £100,000' },
+  { value: 'working', label: 'Working: every parent meets the earnings test' },
   { value: 'not_working', label: 'Not working, or either parent over £100,000' },
   { value: 'benefits', label: 'Receiving qualifying benefits' },
 ]
@@ -93,7 +93,7 @@ export default function ChildcareEntitlementCalculator() {
           return (
             <button key={k} onClick={() => setAge(k)} className={`px-3 py-3 rounded-xl text-sm text-left border transition-colors ${age === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
               <div className="font-medium">{AGE_LABEL[k]}</div>
-              <div className={`text-xs ${age === k ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>{hrs === 0 ? 'No free hours' : k === 'under2' ? `${hrs}hrs from 9 months` : `${hrs}hrs free`}</div>
+              <div className={`text-xs ${age === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{hrs === 0 ? 'No free hours' : k === 'under2' ? `${hrs}hrs from 9 months` : `${hrs}hrs free`}</div>
             </button>
           )
         })}

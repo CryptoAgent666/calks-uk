@@ -183,7 +183,7 @@ export default function SecondJobTaxCalculator() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="text-left py-2 font-medium text-muted-foreground"></th>
+                  <td className="py-2"></td>
                   {result.jobs.map((j) => (
                     <th key={j.label} className="text-right py-2 font-medium text-muted-foreground">
                       {j.label}

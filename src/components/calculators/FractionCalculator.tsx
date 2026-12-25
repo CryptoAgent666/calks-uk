@@ -43,9 +43,9 @@ export default function FractionCalculator() {
     <div className="space-y-6">
       <div className="flex items-center gap-3 flex-wrap justify-center">
         <div className="text-center">
-          <input type="number" value={n1} onChange={(e) => setN1(e.target.value)} className="w-16 rounded-lg border border-input bg-background px-2 py-2 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+          <input type="number" aria-label="First numerator" value={n1} onChange={(e) => setN1(e.target.value)} className="w-16 rounded-lg border border-input bg-background px-2 py-2 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
           <div className="border-t-2 border-foreground my-1 mx-2" />
-          <input type="number" value={d1} onChange={(e) => setD1(e.target.value)} className="w-16 rounded-lg border border-input bg-background px-2 py-2 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+          <input type="number" aria-label="First denominator" value={d1} onChange={(e) => setD1(e.target.value)} className="w-16 rounded-lg border border-input bg-background px-2 py-2 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
         </div>
 
         <div className="flex gap-1">
@@ -55,9 +55,9 @@ export default function FractionCalculator() {
         </div>
 
         <div className="text-center">
-          <input type="number" value={n2} onChange={(e) => setN2(e.target.value)} className="w-16 rounded-lg border border-input bg-background px-2 py-2 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+          <input type="number" aria-label="Second numerator" value={n2} onChange={(e) => setN2(e.target.value)} className="w-16 rounded-lg border border-input bg-background px-2 py-2 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
           <div className="border-t-2 border-foreground my-1 mx-2" />
-          <input type="number" value={d2} onChange={(e) => setD2(e.target.value)} className="w-16 rounded-lg border border-input bg-background px-2 py-2 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+          <input type="number" aria-label="Second denominator" value={d2} onChange={(e) => setD2(e.target.value)} className="w-16 rounded-lg border border-input bg-background px-2 py-2 text-center text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
         </div>
 
         <span className="text-2xl font-bold">=</span>

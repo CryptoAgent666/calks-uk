@@ -86,7 +86,7 @@ export default function ScottishIncomeTaxCalculator() {
           </div>
           <div>
             <h3 className="text-sm font-semibold mb-3">Tax Band Breakdown</h3>
-            <table className="w-full text-sm">
+            <div className="overflow-x-auto"><table className="w-full text-sm">
               <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Band</th><th className="text-right py-2 font-medium text-muted-foreground">Taxable</th><th className="text-right py-2 font-medium text-muted-foreground">Tax</th></tr></thead>
               <tbody>
                 {result.breakdown.map((b) => (
@@ -98,7 +98,7 @@ export default function ScottishIncomeTaxCalculator() {
                 ))}
                 <tr className="font-semibold"><td className="py-2.5">Total</td><td className="text-right py-2.5 tabular-nums">{formatCurrency(gross)}</td><td className="text-right py-2.5 tabular-nums text-destructive">{formatCurrency(result.totalTax)}</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             {saving2027 >= 0.005

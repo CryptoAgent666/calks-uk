@@ -45,7 +45,7 @@ export default function LoftConversionCalculator() {
           {(Object.entries(TYPES) as [ConversionType, typeof TYPES[ConversionType]][]).map(([k, v]) => (
             <button key={k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
               <div className="font-medium">{v.name}</div>
-              <div className={`text-xs ${type === k ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>£{(v.costRange[0]/1000).toFixed(1).replace('.0', '')}K–£{(v.costRange[1]/1000).toFixed(0)}K{v.planningNeeded ? ' • Planning usually req.' : ' • Permitted dev. within limits'}</div>
+              <div className={`text-xs ${type === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>£{(v.costRange[0]/1000).toFixed(1).replace('.0', '')}K–£{(v.costRange[1]/1000).toFixed(0)}K{v.planningNeeded ? ' • Planning usually req.' : ' • Permitted dev. within limits'}</div>
             </button>
           ))}
         </div>
@@ -69,7 +69,8 @@ export default function LoftConversionCalculator() {
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             <p>Budget with extras such as drawings, structural calculations and finishes, at 10% to 15%: {formatCurrency(result.budgetLow)} to {formatCurrency(result.budgetHigh)}. Costs are Checkatrade's averages for a 30 m² loft (March 2026).</p>
-            <p>{result.info.planning} Rules are for England. Building Regulations approval always needed. Party Wall Act may apply for semi/terrace.</p>
+            <p>{result.info.planning} These are the rules for England. Wales, Scotland and Northern Ireland set different limits, described below; in Scotland a dormer wider than half the roof needs planning permission.</p>
+            <p>Building Regulations approval is always needed (in Scotland, a building warrant before work starts). In England and Wales, work on a wall you share with a neighbour needs notice under the Party Wall Act.</p>
           </div>
         </div>
       )}

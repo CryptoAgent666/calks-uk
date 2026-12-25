@@ -150,7 +150,7 @@ export default function DebtFreeCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label className="block text-sm font-medium mb-2">Total Monthly Budget</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={budget} onChange={(e) => setBudget(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total Monthly Budget" /></div>{result && <p className="text-xs text-muted-foreground mt-1">Minimum payments total {formatCurrency(result.minimums)} a month</p>}</div>
         <div><label className="block text-sm font-medium mb-2">Strategy</label><div className="grid grid-cols-2 gap-2">{STRATEGIES.map((s) => (
-          <button key={s.key} onClick={() => setStrategy(s.key)} className={`px-4 py-2.5 rounded-xl text-sm text-left border transition-colors ${strategy === s.key ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}><span className="block font-medium">{s.label}</span><span className="block text-xs opacity-80">{s.hint}</span></button>
+          <button key={s.key} onClick={() => setStrategy(s.key)} className={`px-4 py-2.5 rounded-xl text-sm text-left border transition-colors ${strategy === s.key ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}><span className="block font-medium">{s.label}</span><span className="block text-xs">{s.hint}</span></button>
         ))}</div></div>
       </div>
 

@@ -14,10 +14,10 @@ const MAX_EXTERNAL_WALLS = 4
 // Output as a share of the ΔT50 rating, for a 20°C room: QS Supplies' Delta T 50
 // correction table, which matches the n = 1.3 Zehnder assumes for most radiators.
 const WATER_TEMPS: Record<WaterTemp, { label: string; deltaT: number; factor: number }> = {
-  dt50: { label: 'ΔT50: mean water 70°C (80°C flow, 60°C return)', deltaT: 50, factor: 1 },
-  dt30: { label: 'ΔT30: mean water 50°C (55°C flow, 45°C return)', deltaT: 30, factor: 0.51 },
-  dt25: { label: 'ΔT25: mean water 45°C (50°C flow, 40°C return)', deltaT: 25, factor: 0.41 },
-  dt20: { label: 'ΔT20: mean water 40°C (45°C flow, 35°C return)', deltaT: 20, factor: 0.3 },
+  dt50: { label: 'ΔT50 (80°C flow, 60°C return)', deltaT: 50, factor: 1 },
+  dt30: { label: 'ΔT30 (55°C flow, 45°C return)', deltaT: 30, factor: 0.51 },
+  dt25: { label: 'ΔT25 (50°C flow, 40°C return)', deltaT: 25, factor: 0.41 },
+  dt20: { label: 'ΔT20 (45°C flow, 35°C return)', deltaT: 20, factor: 0.3 },
 }
 
 function calculate(length: number, width: number, height: number, roomType: RoomType, windowType: WindowType, numExternalWalls: number, waterTemp: WaterTemp) {

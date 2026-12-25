@@ -95,7 +95,7 @@ const schemas = [
           </h1>
           <p class="mt-2 text-muted-foreground">{calc.description}</p>
           {content?.sourceUrl && content?.sourceName && (
-            <p class="mt-1.5 text-xs text-muted-foreground/70">
+            <p class="mt-1.5 text-xs text-muted-foreground">
               Source: <a href={content.sourceUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">{content.sourceName}</a>
             </p>
           )}
@@ -109,6 +109,7 @@ const schemas = [
 
         <!-- Calculator Component -->
         {/* data-calc-root: the calculator_use event listens here (src/scripts/analytics.ts) */}
+        <h2 class="sr-only">Calculator</h2>
         <div class="rounded-2xl border border-border bg-card p-6 shadow-sm" data-calc-root={calc.slug}>
           <CalculatorRenderer client:visible slug={slug as string} />
         </div>
@@ -177,7 +178,7 @@ const schemas = [
             )}
 
             {content.sourceUrl && content.sourceName && (
-              <p class="mt-4 text-xs text-muted-foreground/70">
+              <p class="mt-4 text-xs text-muted-foreground">
                 Source: <a href={content.sourceUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">{content.sourceName}</a>
               </p>
             )}
@@ -245,7 +246,9 @@ const schemas = [
   <script>
     import { initCalculatorPageEvents } from '../../scripts/analytics'
     import { initSelectOnFocus } from '../../scripts/input-focus'
+    import { initScrollRegions } from '../../scripts/scroll-regions'
     initCalculatorPageEvents()
     initSelectOnFocus()
+    initScrollRegions()
   </script>
 </Layout>

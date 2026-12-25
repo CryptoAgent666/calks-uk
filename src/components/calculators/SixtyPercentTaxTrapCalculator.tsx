@@ -218,7 +218,7 @@ export default function SixtyPercentTaxTrapCalculator() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border">
-                      <th className="text-left py-2 font-medium text-muted-foreground"></th>
+                      <td className="py-2"></td>
                       <th className="text-right py-2 font-medium text-muted-foreground">Now</th>
                       <th className="text-right py-2 font-medium text-muted-foreground">After contribution</th>
                       <th className="text-right py-2 font-medium text-muted-foreground">Saving</th>

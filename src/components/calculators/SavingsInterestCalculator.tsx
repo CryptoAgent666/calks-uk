@@ -72,7 +72,7 @@ export default function SavingsInterestCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">When the Interest Is Taxed</label>
           <select value={taxTiming} onChange={(e) => setTaxTiming(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="When the Interest Is Taxed">
-            <option value="yearly">Each year it is added (Direct Saver, Income Bonds)</option>
+            <option value="yearly">Yearly (Direct Saver, Income Bonds)</option>
             <option value="maturity">All at maturity (Growth Bonds, Green Savings Bonds)</option>
           </select>
         </div>

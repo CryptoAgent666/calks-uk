@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getWebPageSchema, getBreadcrumbSchema } from '@/utils/seo'
 
 const schemas = [
-  getWebPageSchema('Privacy Policy', 'How Calks.uk handles your data. All calculations run in your browser — no personal data is collected.', '/privacy/', '2026-04-06'),
+  getWebPageSchema('Privacy Policy', 'How Calks.uk handles your data. All calculations run in your browser, and the figures you enter are not collected.', '/privacy/', '2026-12-25'),
   getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Privacy Policy', url: '/privacy/' },
@@ -11,7 +11,7 @@ const schemas = [
 ]
 ---
 
-<Layout title="Privacy Policy" description="How Calks.uk handles your data. All calculations run in your browser — no personal data is collected." schemas={schemas}>
+<Layout title="Privacy Policy" description="How Calks.uk handles your data. All calculations run in your browser, and the figures you enter are not collected." schemas={schemas}>
   <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12">
     <!-- Breadcrumbs -->
     <nav class="flex items-center gap-2 text-sm text-muted-foreground mb-6" aria-label="Breadcrumb">
@@ -21,7 +21,7 @@ const schemas = [
     </nav>
 
     <h1 class="text-3xl font-bold tracking-tight mb-2">Privacy Policy</h1>
-    <p class="text-sm text-muted-foreground mb-8">Last updated: September 2026</p>
+    <p class="text-sm text-muted-foreground mb-8">Last updated: December 2026</p>
 
     <div class="prose prose-neutral dark:prose-invert max-w-none space-y-6">
       <section>
@@ -32,12 +32,13 @@ const schemas = [
       <section>
         <h2 class="text-xl font-semibold mt-8 mb-3">What We Collect</h2>
         <h3 class="text-lg font-medium mt-4 mb-2">Calculator Data</h3>
-        <p>Nothing. Zero. All calculations are performed client-side using JavaScript in your web browser. No data is sent to our servers or any third party.</p>
+        <p>None. Calculations are performed by JavaScript in your web browser. The figures you enter are not sent to our servers or to any third party. If you use Copy link, the link you copy contains the figures from the calculator so that it opens with the same result, and anyone you send it to can see them.</p>
 
         <h3 class="text-lg font-medium mt-4 mb-2">Analytics</h3>
         <p>We use Google Analytics to understand which pages are visited and how our site is used. This collects:</p>
         <ul class="list-disc pl-6 space-y-1">
           <li>Pages viewed</li>
+          <li>Whether a calculator was used, a suggested calculator opened or a result shared, without the figures</li>
           <li>Approximate location (country/city level)</li>
           <li>Device type and browser</li>
           <li>Referring website</li>
@@ -85,7 +86,7 @@ const schemas = [
       <section>
         <h2 class="text-xl font-semibold mt-8 mb-3">Data Retention</h2>
         <p>Since we do not collect personal data from calculator usage, there is nothing to retain or delete. For analytics data collected by Google Analytics, data is retained according to Google's standard retention policy (14 months by default). Advertising data is managed by Google AdSense under their own data retention policies.</p>
-        <p>Your dark/light theme preference is stored in your browser's localStorage on your device. You can clear it at any time through your browser settings. It is never transmitted to our servers.</p>
+        <p>Your light or dark theme, your favourite and recently viewed calculators and any trips you save in the business mileage record are stored in your browser's localStorage on your device. You can clear them at any time through your browser settings. They are never sent to our servers.</p>
       </section>
 
       <section>

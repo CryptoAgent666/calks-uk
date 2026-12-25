@@ -12,8 +12,8 @@ const pbJackpotYearOneIn = (holding: number) => 1 / (1 - Math.pow(1 - PB_JACKPOT
 const pbPct = (x: number) => `${Math.round(x * 100)}%`
 const pb50k = premiumBondOdds(50_000)
 // A count of prizes, not a percentage, so the title cannot be read as a 91% return.
-const PB_META_TITLE = `Odds of Winning Premium Bonds With £50,000: ${Math.round(pb50k.expectedPrizesPerYear)} Prizes a Year`
-const PB_META_DESCRIPTION = `With £50,000 you win a prize in ${pbPct(pbChanceMonth(50_000))} of months and typically £${pb50k.medianAnnual.toLocaleString('en-GB')} a year (${(pb50k.medianRate * 100).toFixed(1)}%, against the ${(PB_RATE * 100).toFixed(2)}% prize rate). £1 million odds: 1 in ${Math.round(pbJackpotYearOneIn(50_000) / 1000).toLocaleString('en-GB')},000 a year. Odds for any amount, ${PB_AS_OF}.`
+const PB_META_TITLE = `Odds of Winning Premium Bonds With £50,000: ${Math.round(pb50k.expectedPrizesPerYear)} Wins a Year`
+const PB_META_DESCRIPTION = `£50,000 wins in ${pbPct(pbChanceMonth(50_000))} of months and typically £${pb50k.medianAnnual.toLocaleString('en-GB')} a year (${(pb50k.medianRate * 100).toFixed(1)}%, not ${(PB_RATE * 100).toFixed(2)}%). £1 million: 1 in ${Math.round(pbJackpotYearOneIn(50_000) / 1000).toLocaleString('en-GB')},000 a year. Any amount, ${PB_AS_OF}.`
 
 // Land rent per acre meta description: England-wide Defra averages from farm-rents.ts, per acre and per hectare,
 // so the snippet moves with the data when the next Farm Rents release is rolled in.
@@ -1520,12 +1520,12 @@ export const CALCULATORS: CalculatorMeta[] = [
   },
   {
     slug: 'moving-cost-calculator',
-    title: 'Home Moving Cost Calculator',
-    description: 'The full cost of moving home: solicitor, searches, Land Registry, stamp duty, survey, mortgage fees, removals and estate agent fees if you sell.',
+    title: 'Cost of Moving House Calculator',
+    description: 'Work out the cost of moving house: stamp duty, LBTT or LTT, solicitors, survey, removals and the cost of selling, with typical totals by price for 2026.',
     category: 'mortgage',
     icon: 'Home',
-    keywords: ['moving cost', 'buying cost', 'conveyancing', 'survey cost', 'home buying'],
-    metaTitle: 'UK House Moving Cost Calculator 2026',
+    keywords: ['moving cost', 'cost of moving house', 'cost of selling a house', 'buying cost', 'conveyancing', 'survey cost', 'home buying'],
+    metaTitle: 'Cost of Moving House Calculator UK 2026/27',
     priority: 2,
   },
   // PAY (additional)
@@ -1596,11 +1596,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'late-payment-interest-calculator',
     title: 'Late Payment Interest Calculator',
-    description: 'Calculate statutory interest and compensation on overdue commercial invoices under UK law.',
+    description: 'Interest on a late invoice at Bank Rate plus 8% with £40 to £100 compensation, on a court claim at 8%, on a contract debt, or on tax owed to HMRC.',
     category: 'business',
     icon: 'Briefcase',
-    keywords: ['late payment', 'invoice interest', 'statutory interest', 'commercial debt'],
-    metaTitle: 'Late Payment Interest Calculator UK (BoE+8%)',
+    keywords: ['late payment', 'invoice interest', 'statutory interest', 'commercial debt', 'debt interest', 'HMRC late payment interest', 'interest on outstanding balance'],
+    metaTitle: 'Late Payment Interest Calculator: Invoices, Court, HMRC',
     priority: 2,
   },
   // PAY (additional)
@@ -1698,7 +1698,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'ks2-sats-scaled-score-calculator', title: 'KS2 SATs Scaled Score Calculator (Raw to Scaled, 2026)', description: 'Turn KS2 SATs raw marks into 2026 scaled scores with the official STA tables for reading, maths and GPS, and see the 100 and 110 thresholds.', category: 'education', icon: 'GraduationCap', keywords: ['KS2 SATs', 'scaled score', 'raw score to scaled score', 'SATs results', 'expected standard', 'year 6 SATs'], priority: 2, isTrending: true, metaTitle: 'KS2 SATs Scaled Score Calculator 2026: Raw to Scaled' },
   // GARDENING (additional)
   { slug: 'greenhouse-size-calculator', title: 'Greenhouse Size Calculator', description: 'Calculate greenhouse growing capacity. See how many plants fit by type with common size presets.', category: 'gardening', icon: 'Flower2', keywords: ['greenhouse', 'greenhouse size', 'growing space', 'greenhouse plants'], priority: 2 , metaTitle: 'Greenhouse Size Calculator UK' },
-  { slug: 'pond-volume-calculator', title: 'Pond Volume Calculator', description: 'Calculate pond volume in litres, pump size and liner dimensions for rectangle, circle or oval ponds.', category: 'gardening', icon: 'Flower2', keywords: ['pond volume', 'pond calculator', 'pond liner', 'garden pond'], priority: 2 , metaTitle: 'Pond Volume Calculator UK — Litres' },
+  { slug: 'pond-volume-calculator', title: 'Pond Volume Calculator', description: 'Work out how many litres your pond holds from its length, width and depth in metres or feet, plus gallons, pump size and liner size.', category: 'gardening', icon: 'Flower2', keywords: ['pond volume', 'pond calculator', 'pond liner', 'garden pond'], priority: 2 , metaTitle: 'Pond Volume Calculator UK: Litres and Liner Size' },
   // TAX (additional)
   { slug: 'side-hustle-tax-calculator', title: 'Side Hustle / Trading Allowance Calculator', description: 'Tax on side hustle income on top of your salary, with the £1,000 trading allowance (£3,000 planned from April 2027) or your real expenses.', category: 'tax', icon: 'Receipt', keywords: ['side hustle', 'trading allowance', 'extra income', 'freelance tax'], priority: 2 , metaTitle: 'Side Hustle Tax Calculator UK 2026 (£1,000 Allowance)' },
   // LEGAL (additional)
@@ -1744,7 +1744,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'boiler-replacement-calculator', title: 'Boiler Replacement Cost Calculator', description: 'Compare old vs new boiler efficiency. Calculate installation cost, annual savings and payback period.', category: 'energy', icon: 'Zap', keywords: ['boiler', 'boiler replacement', 'gas boiler', 'new boiler cost'], priority: 2 , metaTitle: 'Boiler Replacement Cost Calculator UK 2026' },
   { slug: 'double-glazing-calculator', title: 'Double Glazing Savings Calculator', description: 'Work out double glazing costs and annual energy savings by house type from Energy Saving Trust figures. See the payback period and 20-year net saving.', category: 'energy', icon: 'Zap', keywords: ['double glazing', 'windows', 'energy saving', 'UPVC'], priority: 2 , metaTitle: 'Double Glazing Savings Calculator UK 2026' },
   // HEALTH
-  { slug: 'weight-loss-calculator', title: 'Weight Loss Calculator', description: 'Calculate how long to reach your target weight with milestones and daily calorie deficit.', category: 'health', icon: 'Heart', keywords: ['weight loss', 'lose weight', 'diet calculator', 'calorie deficit'], priority: 2 , metaTitle: 'Weight Loss Calculator UK — Calorie Deficit' },
+  { slug: 'weight-loss-calculator', title: 'Weight Loss Calculator', description: 'Find the daily calorie deficit to lose 0.5 to 1 kg a week safely, how much to eat, and when you could reach your target weight. Kg or stone.', category: 'health', icon: 'Heart', keywords: ['weight loss', 'lose weight', 'diet calculator', 'calorie deficit'], priority: 2 , metaTitle: 'Calorie Deficit Calculator UK: Weight Loss Planner' },
   { slug: 'protein-intake-calculator', title: 'Protein Intake Calculator', description: 'Calculate daily protein needs by weight and goal. See common protein sources per serving.', category: 'health', icon: 'Heart', keywords: ['protein', 'protein intake', 'daily protein', 'macros', 'muscle building'], priority: 2 , metaTitle: 'Protein Intake Calculator UK — By Goal' },
   { slug: 'ovulation-calculator', noindex: true, title: 'Ovulation Calculator', description: 'Estimate your ovulation date and six-day fertile window from your last period and cycle length, for this cycle and the next two. Not for contraception.', category: 'health', icon: 'Heart', keywords: ['ovulation', 'fertile window', 'conception', 'period tracker', 'fertility'], priority: 2 , metaTitle: 'Ovulation Calculator UK — Fertile Window' },
   // AUTO
@@ -1753,7 +1753,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'sole-trader-vs-ltd-calculator', title: 'Sole Trader vs Limited Company Calculator', description: 'Compare take-home pay as a sole trader or limited company director on 2026/27 rates, Scotland included, with a table from £20,000 to £100,000 of profit.', category: 'business', icon: 'Briefcase', keywords: ['sole trader vs ltd', 'incorporate', 'limited company', 'self employed', 'sole trader vs ltd table', 'comparison table', 'profit levels', 'when to incorporate', 'should I go limited'], priority: 1 , metaTitle: 'Sole Trader vs Limited Company Calculator UK 2026/27' },
   // BENEFITS
   { slug: 'carer-allowance-calculator', title: "Carer's Allowance Calculator", description: "Check if you qualify for Carer's Allowance at £86.45 a week in 2026/27, with the 35-hour caring test and the £204 weekly net earnings limit.", category: 'benefits', icon: 'Shield', keywords: ['carer allowance', 'caring', 'disability benefit', 'carer'], priority: 2, metaTitle: "Carer's Allowance Calculator 2026/27" },
-  { slug: 'pension-credit-calculator', title: 'Pension Credit Calculator', description: 'Estimate Pension Credit, both Guarantee Credit and Savings Credit, based on income, pension and savings.', category: 'benefits', icon: 'Shield', keywords: ['pension credit', 'guarantee credit', 'retirement benefit', 'over 66'], priority: 2, metaTitle: 'Pension Credit Calculator UK 2026/27 — £238.00 Top-up' },
+  { slug: 'pension-credit-calculator', title: 'Pension Credit Calculator', description: 'Estimate Pension Credit, both Guarantee Credit and Savings Credit, based on income, pension and savings.', category: 'benefits', icon: 'Shield', keywords: ['pension credit', 'guarantee credit', 'retirement benefit', 'over 66'], priority: 2, metaTitle: 'Pension Credit Calculator 2026/27: £238 or £363.25 a Week' },
   { slug: 'housing-benefit-calculator', title: 'Housing Benefit Calculator', description: 'Check whether you can make a new Housing Benefit claim and estimate the weekly award from your rent, income and savings, with the 65% taper and 2026/27 allowances.', category: 'benefits', icon: 'Shield', keywords: ['housing benefit', 'LHA', 'rent help', 'housing element'], priority: 2, metaTitle: 'Housing Benefit Calculator UK 2026 — LHA Rates' },
   // BUSINESS
   { slug: 'vat-threshold-calculator', title: 'VAT Threshold Monitor', description: 'Track your rolling 12-month turnover against the £90,000 VAT registration threshold. See headroom remaining.', category: 'business', icon: 'Briefcase', keywords: ['VAT threshold', 'VAT registration', '£90000', 'turnover monitor'], priority: 2 , metaTitle: 'VAT Threshold Calculator UK (£90,000)' },
@@ -1856,7 +1856,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'bathroom-cost-calculator', title: 'Bathroom Cost Calculator', description: 'Estimate bathroom renovation costs for budget, mid-range and premium finishes with optional extras.', category: 'building', icon: 'Hammer', keywords: ['bathroom cost', 'bathroom renovation', 'bathroom refit', 'shower room'], priority: 2 , metaTitle: 'Bathroom Renovation Cost Calculator UK 2026' },
   { slug: 'kitchen-cost-calculator', title: 'Kitchen Cost Calculator', description: 'Estimate kitchen installation costs by budget level. Includes units, worktops, appliances and labour.', category: 'building', icon: 'Hammer', keywords: ['kitchen cost', 'new kitchen', 'kitchen renovation', 'kitchen units'], priority: 2 , metaTitle: 'Kitchen Renovation Cost Calculator UK 2026' },
   { slug: 'timber-calculator', title: 'Timber Calculator — Board Feet & Cost', description: 'Calculate timber volume, total length, board feet and cost for construction projects. Common size presets included.', category: 'building', icon: 'Hammer', keywords: ['timber', 'wood', 'lumber', 'timber volume', 'construction timber'], priority: 2 , metaTitle: 'Timber Calculator UK — Length & Volume' },
-  { slug: 'underfloor-heating-calculator', title: 'Underfloor Heating Calculator', description: 'Compare water, electric mat and cable underfloor heating. See install costs and running costs vs radiators.', category: 'building', icon: 'Hammer', keywords: ['underfloor heating', 'UFH', 'radiant heating', 'floor heating'], priority: 2 , metaTitle: 'Underfloor Heating Calculator UK 2026' },
+  { slug: 'underfloor-heating-calculator', title: 'Underfloor Heating Calculator', description: 'Work out underfloor heating installation cost per m² for electric and wet systems, new build or retrofit, and running cost against gas radiators.', category: 'building', icon: 'Hammer', keywords: ['underfloor heating', 'UFH', 'radiant heating', 'floor heating'], priority: 2 , metaTitle: 'Underfloor Heating Installation Cost Calculator UK 2026' },
   // EDUCATION
   { slug: 'student-allowance-calculator', title: 'Bursary & Scholarship Impact Calculator', description: 'Calculate total student support from maintenance loan plus NHS, teacher training, DSA and other bursaries.', category: 'education', icon: 'GraduationCap', keywords: ['bursary', 'scholarship', 'student allowance', 'NHS bursary', 'DSA'], priority: 2 , metaTitle: 'Student Allowance Calculator UK 2026' },
   // PAY

@@ -42,7 +42,7 @@ export default function FarmOperatingCostCalculator() {
       <h3 className="text-sm font-semibold">Costs per Hectare (£/ha)</h3>
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         {[{l:'Rent',v:rent,s:setRent},{l:'Seed',v:seed,s:setSeed},{l:'Fertiliser',v:fert,s:setFert},{l:'Sprays',v:spray,s:setSpray},{l:'Fuel',v:fuel,s:setFuel},{l:'Labour',v:labour,s:setLabour},{l:'Machinery',v:machinery,s:setMachinery},{l:'Insurance',v:ins,s:setIns},{l:'Other',v:other,s:setOther}].map(i => (
-          <div key={i.l}><label className="block text-xs text-muted-foreground mb-1">{i.l}</label><input type="number" min="0" value={i.v} onChange={(e) => i.s(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+          <div key={i.l}><label className="block text-xs text-muted-foreground mb-1">{i.l}</label><input type="number" min="0" aria-label={i.l} value={i.v} onChange={(e) => i.s(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
         ))}
       </div>
 

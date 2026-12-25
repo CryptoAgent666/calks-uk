@@ -127,7 +127,7 @@ export default function DividendVsSalaryCalculator() {
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="font-semibold">{opt.name}</p>
-                    {i === 0 && <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">Best</span>}
+                    {i === 0 && <span className="text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Best</span>}
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
                     Salary: {formatCurrency(opt.salary)} | Dividends: {formatCurrency(opt.dividends)}

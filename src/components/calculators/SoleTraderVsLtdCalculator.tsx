@@ -77,13 +77,13 @@ export default function SoleTraderVsLtdCalculator() {
               <p className="text-sm font-medium">Sole Trader</p>
               <p className="text-2xl font-bold mt-1">{formatCurrency(result.stTakeHome)}</p>
               <p className="text-xs text-muted-foreground">Tax: {formatCurrency(result.stTotal)}</p>
-              {!result.ltdBetter && <span className="inline-block mt-2 text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">Better</span>}
+              {!result.ltdBetter && <span className="inline-block mt-2 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Better</span>}
             </div>
             <div className={`rounded-2xl p-5 text-center ${result.ltdBetter ? 'bg-green-100 dark:bg-green-950 border-2 border-green-300 dark:border-green-800' : 'border border-border'}`}>
               <p className="text-sm font-medium">Limited Company</p>
               <p className="text-2xl font-bold mt-1">{formatCurrency(result.ltdTakeHome)}</p>
               <p className="text-xs text-muted-foreground">Tax + costs: {formatCurrency(result.ltdTotal)}</p>
-              {result.ltdBetter && <span className="inline-block mt-2 text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">Better by {formatCurrency(result.saving)}</span>}
+              {result.ltdBetter && <span className="inline-block mt-2 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Better by {formatCurrency(result.saving)}</span>}
             </div>
           </div>
 
