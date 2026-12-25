@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { formatCurrency } from '@/utils'
 import CalcTabs from '@/components/CalcTabs'
+import { STUDENT_LOANS, POSTGRAD_LOAN, loanDeduction } from '@/data/uk-paye'
 import StudentLoanTotalCostCalculator from './StudentLoanTotalCostCalculator'
 import StudentLoanEarlyRepayCalculator from './StudentLoanEarlyRepayCalculator'
 
@@ -61,6 +62,47 @@ function calculate(salary: number, planIds: PlanId[]) {
   return { results, totalAnnual, totalMonthly, multipleUndergrad: undergrad.length > 1, undergradThreshold }
 }
 
+// One month's payslip: a single 9% deduction over the lowest undergraduate threshold and 6% for a Postgraduate Loan
+export function payslipCheck(pay: number, planIds: PlanId[]) {
+  const lowest = planIds
+    .filter((id): id is Exclude<PlanId, 'postgrad'> => id !== 'postgrad')
+    .sort((a, b) => STUDENT_LOANS[a].annual - STUDENT_LOANS[b].annual)[0]
+  return {
+    student: lowest ? loanDeduction(pay, STUDENT_LOANS[lowest], 'monthly') : 0,
+    postgrad: planIds.includes('postgrad') ? loanDeduction(pay, POSTGRAD_LOAN, 'monthly') : 0,
+    lowestAnnual: lowest ? STUDENT_LOANS[lowest].annual : POSTGRAD_LOAN.annual,
+  }
+}
+
+function PayslipCheck({ planIds, salary }: { planIds: PlanId[]; salary: number }) {
+  const [pay, setPay] = useState('')
+  const month = Math.max(0, parseFloat(pay.replace(/[£,\s]/g, '')) || 0)
+  const { student, postgrad, lowestAnnual } = payslipCheck(month, planIds)
+  const refund = student > 0 && salary > 0 && salary < lowestAnnual
+  const refundPostgrad = postgrad > 0 && salary > 0 && salary < POSTGRAD_LOAN.annual
+  return (
+    <div className="rounded-xl border border-border p-4 space-y-3">
+      <label htmlFor="sl-payslip" className="block text-sm font-medium">Check a payslip: gross pay this month</label>
+      <div className="relative">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-medium">£</span>
+        <input id="sl-payslip" type="text" inputMode="decimal" value={pay} onChange={(e) => setPay(e.target.value)} placeholder="3,200" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+      </div>
+      {month > 0 && (
+        <p className="text-sm">
+          Your payslip should show {planIds.some((id) => id !== 'postgrad') && <><span className="font-semibold">{formatCurrency(student)}</span> for the student loan</>}{planIds.includes('postgrad') && planIds.length > 1 && ' and '}{planIds.includes('postgrad') && <><span className="font-semibold">{formatCurrency(postgrad)}</span> for the Postgraduate Loan</>}.
+        </p>
+      )}
+      {month > 0 && refund && (
+        <p className="text-sm text-muted-foreground">On {formatCurrency(salary)} for the whole tax year you are under the {formatCurrency(lowestAnnual)} threshold, so you can ask for this student loan deduction back through your online account after 5 April. Count the bonus or overtime in your yearly figure.</p>
+      )}
+      {month > 0 && refundPostgrad && (
+        <p className="text-sm text-muted-foreground">On {formatCurrency(salary)} for the whole tax year you are under the {formatCurrency(POSTGRAD_LOAN.annual)} Postgraduate Loan threshold, so you can ask for that deduction back through your online account after 5 April.</p>
+      )}
+      <p className="text-xs text-muted-foreground">For a monthly payslip. Several jobs are each checked on their own.</p>
+    </div>
+  )
+}
+
 function MonthlyRepayments() {
   const [salary, setSalary] = useState('32,000')
   const [selectedPlans, setSelectedPlans] = useState<PlanId[]>(['plan2'])
@@ -79,6 +121,10 @@ function MonthlyRepayments() {
   }
 
   const result = useMemo(() => calculate(gross, selectedPlans), [gross, selectedPlans])
+  // One 9% deduction for all undergraduate plans and one 6% deduction, each rounded down
+  const postgradAnnual = selectedPlans.includes('postgrad') ? Math.max(0, gross - PLANS.postgrad.threshold) * PLANS.postgrad.rate : 0
+  const payslipPostgrad = Math.floor(postgradAnnual / 12 + 1e-9)
+  const payslipTotal = payslipPostgrad + Math.floor((result.totalAnnual - postgradAnnual) / 12 + 1e-9)
 
   return (
     <div className="space-y-6">
@@ -155,9 +201,13 @@ function MonthlyRepayments() {
             </div>
           )}
 
-          {result.results.length === 1 && (
+          <p className="text-xs text-muted-foreground">
+            Payroll rounds each deduction down to the whole pound, so a monthly payslip shows {formatCurrency(payslipTotal)}{payslipPostgrad > 0 && payslipTotal > payslipPostgrad ? `: ${formatCurrency(payslipTotal - payslipPostgrad)} for the student loan and ${formatCurrency(payslipPostgrad)} for the Postgraduate Loan` : ''}.
+          </p>
+
+          {selectedPlans.includes('plan1') && selectedPlans.includes('postgrad') && (
             <p className="text-xs text-muted-foreground">
-              Payroll rounds each deduction down to the whole pound, so a monthly payslip shows {formatCurrency(Math.floor(result.totalMonthly))}.
+              If you borrowed for postgraduate study through Student Finance NI, that loan is on Plan 1 too, so untick Postgraduate Loan. The separate 6% applies only to loans from Student Finance England or Wales.
             </p>
           )}
 
@@ -166,6 +216,8 @@ function MonthlyRepayments() {
               Plan 4 covers loans from SAAS in Scotland, including SAAS postgraduate loans, so a Scottish postgraduate loan adds no separate deduction. Only a Postgraduate Loan from Student Finance England or Wales is repaid on its own, at 6% over £21,000.
             </p>
           )}
+
+          <PayslipCheck planIds={selectedPlans} salary={gross} />
 
           {result.multipleUndergrad && (
             <p className="text-xs text-muted-foreground">

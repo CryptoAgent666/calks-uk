@@ -38,14 +38,15 @@ export default function SelfAssessmentCalculator() {
   const [poaPaid, setPoaPaid] = useState('')
   const [dividends, setDividends] = useState('')
   const [scotland, setScotland] = useState(false)
+  const [pensionAge, setPensionAge] = useState(false)
 
   const year = SA_YEARS[yearId]
   const val = parse(profit)
   const otherVal = parse(other)
   const divVal = parse(dividends)
   const r = useMemo(
-    () => saBill({ year: yearId, profit: val, otherIncome: otherVal, dividends: divVal, taxDeducted: parse(paye), poaPaid: parse(poaPaid), scottish: scotland }),
-    [yearId, val, otherVal, divVal, paye, poaPaid, scotland],
+    () => saBill({ year: yearId, profit: val, otherIncome: otherVal, dividends: divVal, taxDeducted: parse(paye), poaPaid: parse(poaPaid), scottish: scotland, overPensionAge: pensionAge }),
+    [yearId, val, otherVal, divVal, paye, poaPaid, scotland, pensionAge],
   )
   const onlyProfit = r.otherIncome === 0 && r.dividends === 0 && r.taxDeducted === 0
 
@@ -85,6 +86,7 @@ export default function SelfAssessmentCalculator() {
       </div>
 
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(e) => setScotland(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I pay Scottish Income Tax (Class 4 NI is the same across the UK)</span></label>
+      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={pensionAge} onChange={(e) => setPensionAge(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I reached State Pension age before 6 April {yearId.slice(0, 4)} (no Class 4 NI)</span></label>
 
       {(val > 0 || divVal > 0) && (
         <div className="space-y-4 animate-fade-in-up">
@@ -139,12 +141,18 @@ export default function SelfAssessmentCalculator() {
             </p>
           )}
 
+          {r.balancing > 0 && r.balancing < 3_000 && r.balancing <= r.taxDeducted && (
+            <p className="text-sm">
+              You pay tax through PAYE and the bill is under £3,000. If you file online by 30 December {year.paperDeadline.slice(-4)}, HMRC normally collects it through your tax code over the following tax year. Then nothing is due in January and there are no payments on account. If you would rather pay it directly, say so on the return.
+            </p>
+          )}
+
           <p className="text-sm text-muted-foreground">
             Miss {year.deadline} and HMRC charges £100 straight away, then interest on unpaid tax and a 5% penalty after 30 days. The <a href="/calculator/self-assessment-penalty-calculator/" className="text-primary underline">late penalty calculator</a> works out the cost for your dates.
             {yearId === '2026-27' && ' If you have used Making Tax Digital for Income Tax since 6 April 2026, the 2026/27 return falls under its points-based penalties instead: a point for a late return (£200 once you reach 4 points) and late payment penalties of 3% of the unpaid tax at day 15 and again at day 30, then 10% a year, although in your first year nothing is charged if you pay within 30 days.'}
           </p>
 
-          {r.class2Voluntary && (
+          {r.class2Voluntary && !pensionAge && (
             <p className="text-xs text-muted-foreground">Profit under the {year.label} Small Profits Threshold of {formatCurrency(year.smallProfitsThreshold)}: no Class 2 is due, but you can pay it voluntarily at {formatCurrency(year.class2Weekly)} a week to protect your State Pension record.</p>
           )}
           {r.otherIncome > 0 && r.class4 > 0 && (

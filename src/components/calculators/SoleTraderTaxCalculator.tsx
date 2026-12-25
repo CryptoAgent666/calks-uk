@@ -6,7 +6,7 @@ import { saBill, incomeTaxOnTaxable, personalAllowance } from '@/data/self-asses
 const YEAR = '2026-27' as const
 const TRADING_ALLOWANCE = 1_000
 
-function calculate(revenue: number, expenses: number, otherIncome: number, scottish: boolean) {
+function calculate(revenue: number, expenses: number, otherIncome: number, scottish: boolean, overPensionAge = false) {
   // £1,000 trading allowance or actual expenses, whichever is more. The allowance cannot create a loss.
   const allowance = Math.min(TRADING_ALLOWANCE, revenue)
   const usesAllowance = revenue > 0 && allowance > expenses
@@ -14,13 +14,13 @@ function calculate(revenue: number, expenses: number, otherIncome: number, scott
   const profit = Math.max(0, revenue - deducted)
   // Tax already taken from a salary or pension through PAYE, on the standard tax code
   const paye = incomeTaxOnTaxable(otherIncome - personalAllowance(otherIncome), scottish, YEAR)
-  const s = saBill({ year: YEAR, profit, otherIncome, taxDeducted: paye, scottish })
+  const s = saBill({ year: YEAR, profit, otherIncome, taxDeducted: paye, scottish, overPensionAge })
   const incomeTax = s.incomeTax - paye
   const totalTax = incomeTax + s.class4
   return {
     revenue, deducted, usesAllowance, profit, loss: Math.max(0, expenses - revenue), incomeTax, class4: s.class4, totalTax,
     // The allowance is not money spent, so what is left is worked out from the real costs
-    takeHome: Math.max(0, revenue - expenses) - totalTax, effectiveRate: profit > 0 ? (totalTax / profit) * 100 : 0,
+    paye, takeHome: Math.max(0, revenue - expenses) - totalTax, effectiveRate: profit > 0 ? (totalTax / profit) * 100 : 0,
     poa: s.poa, dueJanuary: s.dueJanuary, dueJuly: s.dueJuly, year: s.year, totalIncome: s.totalIncome,
   }
 }
@@ -30,11 +30,12 @@ export default function SoleTraderTaxCalculator() {
   const [expenses, setExpenses] = useState('5000')
   const [other, setOther] = useState('')
   const [scotland, setScotland] = useState(false)
+  const [pensionAge, setPensionAge] = useState(false)
 
   const r = parseFloat(revenue.replace(/[£,\s]/g, '')) || 0
   const e = parseFloat(expenses.replace(/[£,\s]/g, '')) || 0
   const o = parseFloat(other.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(r, e, o, scotland), [r, e, o, scotland])
+  const result = useMemo(() => calculate(r, e, o, scotland, pensionAge), [r, e, o, scotland, pensionAge])
 
   return (
     <div className="space-y-6">
@@ -57,6 +58,7 @@ export default function SoleTraderTaxCalculator() {
       </div>
 
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(ev) => setScotland(ev.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I pay Scottish Income Tax (Class 4 NI is the same across the UK)</span></label>
+      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={pensionAge} onChange={(ev) => setPensionAge(ev.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I reached State Pension age before 6 April 2026 (no Class 4 NI)</span></label>
 
       {r > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -86,9 +88,10 @@ export default function SoleTraderTaxCalculator() {
               <p className="text-xs text-muted-foreground">{result.poa.required
                 ? `January is the whole ${result.year.label} bill plus half as much again towards ${result.year.nextLabel}, and July is the other half. Payments on account you have already made for ${result.year.label} come off the January figure.`
                 : `No payments on account, because the bill is under £1,000 or more than 80% of your tax is deducted through PAYE.`}</p>
+              {result.totalTax < 3_000 && result.totalTax <= result.paye && <p className="text-xs text-muted-foreground">File online by 30 December {result.year.paperDeadline.slice(-4)} and HMRC normally collects a bill under £3,000 through your tax code instead, with nothing due in January and no payments on account. You can ask it not to on the return.</p>}
             </div>
           )}
-          <p className="text-xs text-muted-foreground">{o > 0 ? 'Assumes PAYE has taken the right Income Tax from your salary or pension on the standard code. ' : ''}Leaves out rent, dividends and savings interest, student loan repayments and the High Income Child Benefit Charge, which starts when your income passes £60,000.</p>
+          <p className="text-xs text-muted-foreground">{o > 0 ? 'Assumes PAYE has taken the right Income Tax from your salary or pension on the standard code. If you also pay Class 1 NI on a salary, an annual maximum can cut the Class 4 shown here: the side hustle tax calculator applies it. ' : ''}Leaves out rent, dividends and savings interest, student loan repayments and the High Income Child Benefit Charge, which starts when your income passes £60,000.</p>
         </div>
       )}
     </div>

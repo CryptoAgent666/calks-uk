@@ -122,7 +122,7 @@ export const NEXT_CALCULATIONS: Record<string, { slug: string; why: string }[]> 
     { slug: 'car-insurance-estimate-calculator', why: 'Estimate the insurance premium' },
   ],
   'holiday-entitlement-calculator': [
-    { slug: 'zero-hours-calculator', why: 'Holiday pay on varying hours by the 52-week average' },
+    { slug: 'zero-hours-calculator', why: 'A year of take-home pay, holiday pay included' },
     { slug: 'notice-period-calculator', why: 'Notice you owe or are owed when you leave' },
     { slug: 'pro-rata-salary-calculator', why: 'Pay for a part-time or part-year job' },
   ],

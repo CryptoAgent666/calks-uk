@@ -229,6 +229,8 @@ export interface SaBillInput {
   /** Payments on account already made towards this year */
   poaPaid?: number
   scottish?: boolean
+  /** Over State Pension age on 6 April of the year: no Class 4 (gov.uk/tax-national-insurance-after-state-pension-age) */
+  overPensionAge?: boolean
 }
 
 export interface SaBill {
@@ -274,7 +276,7 @@ export function saBill(input: SaBillInput): SaBill {
   const taxableOther = Math.max(0, profit + otherIncome - pa)
   const incomeTax = incomeTaxOnTaxable(taxableOther, !!input.scottish, input.year)
   const divTax = dividendTax(taxableOther, taxable - taxableOther, input.year)
-  const c4 = class4(profit)
+  const c4 = input.overPensionAge ? 0 : class4(profit)
   const totalTax = incomeTax + divTax + c4
   const poa = paymentsOnAccount(totalTax, taxDeducted)
   const bill = poa.relevant

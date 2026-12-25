@@ -159,6 +159,9 @@ export default function AdoptionPayCalculator() {
                 {result.newWeeks > 0 && ` The ${formatCurrency(SAP_RATE_2027)} rate is proposed, and the calculator assumes it applies to weeks starting on or after 6 April 2027; the Up-rating Order 2027 that sets the actual day has not been made yet.`}
               </p>
             )}
+            <p>
+              Tell your employer within 7 days of being matched, and give at least 28 days&apos; notice of when pay starts{result.dated ? `: ${longDate(addWeeksIso(start, -4))} for this start date` : ''}. If the child is placed less than 28 days after you are matched, the 28 days do not apply, so tell your employer as soon as you can. Overseas adoption and surrogacy have their own deadlines, listed below.
+            </p>
             {!result.dated && <p>Figures use the 2026/27 rate of {formatCurrency(SAP_RATE)}. Add the leave start date to pay weeks after the April 2027 uprating at the proposed {formatCurrency(SAP_RATE_2027)}; the exact day of that change is not yet set.</p>}
             {result.betweenThresholds && <p className="text-orange-600">Your earnings clear the £{LOWER_EARNINGS_LIMIT} threshold but not the proposed £{LOWER_EARNINGS_LIMIT_2027}. If the week you are matched with the child ends on or after 6 April 2027, the higher threshold applies and no Statutory Adoption Pay would be due.</p>}
             <p>
@@ -166,7 +169,7 @@ export default function AdoptionPayCalculator() {
               Lower Earnings Limit in force at the end of the matching week: £{LOWER_EARNINGS_LIMIT} a week, or a proposed £{LOWER_EARNINGS_LIMIT_2027} if your matching week ends on or after 6 April 2027. Stepchild, family-member and private adoptions, special guardians and kinship carers do not qualify. Only one parent takes adoption leave — the other may qualify for{' '}
               <a href="/calculator/paternity-pay-calculator/" className="text-primary underline">paternity pay</a> or{' '}
               <a href="/calculator/shared-parental-pay-calculator/" className="text-primary underline">shared parental pay</a>.
-              Fostering-to-adopt and overseas adoptions have their own timing rules.
+              For overseas adoptions the 26 weeks count to when pay starts, and with a surrogate to the 15th week before the due date. Leave has no minimum service, so you can take it unpaid if you do not qualify for pay.
             </p>
           </div>
         </div>

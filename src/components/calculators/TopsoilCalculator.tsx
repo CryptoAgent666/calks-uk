@@ -49,6 +49,9 @@ export default function TopsoilCalculator() {
       {!(result.volumeM3 > 0 && num(depth) >= 1) && (
         <p className="text-sm text-destructive" role="alert">{result.volumeM3 > 0 ? 'Depth is in millimetres: enter 150 for 150 mm (15 cm).' : 'Enter the length, width and depth of the topsoil.'}</p>
       )}
+      {result.volumeM3 > 0 && num(depth) >= 1 && num(depth) <= 30 && (
+        <p className="text-sm text-destructive" role="status">Depth is read as {num(depth)} mm, a thin top dressing. If you meant {num(depth)} cm, enter {num(depth) * 10}.</p>
+      )}
       {result.volumeM3 > 0 && num(depth) >= 1 && (
         <div className="space-y-3 animate-fade-in-up">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">

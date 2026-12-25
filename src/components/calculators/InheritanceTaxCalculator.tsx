@@ -33,7 +33,7 @@ function calculate(estate: number, hasProperty: boolean, passToDirectDescendant:
       rnrbTaper = Math.min(defaultAllowance, Math.floor((estate - RNRB_TAPER_START) / 2))
       maxRnrb = defaultAllowance - rnrbTaper
     }
-    const homeValue = Math.max(0, Math.min(homeToDescendants, estate))
+    const homeValue = Math.max(0, Math.min(homeToDescendants, netEstate)) // out of what the spouse does not receive
     rnrb = Math.min(maxRnrb, homeValue)
     rnrbCappedByHome = homeValue < maxRnrb
   }
@@ -97,7 +97,7 @@ export default function InheritanceTaxCalculator() {
           <label htmlFor="iht-rnrb-transfer" className="block text-sm font-medium mb-2">Late Spouse's Unused Residence Band (%)</label>
           <input id="iht-rnrb-transfer" type="number" min="0" max="100" step="1" value={rnrbTransfer} onChange={(e) => setRnrbTransfer(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Late Spouse's Unused Residence Band (%)" />
         </div>
-        <p className="text-xs text-muted-foreground sm:col-span-2 -mt-2">For a widow, widower or surviving civil partner: the percentage of each band the first estate did not use (100% if everything went to you). Leave at 0 otherwise.</p>
+        <p className="text-xs text-muted-foreground sm:col-span-2 -mt-2">For a widow, widower or surviving civil partner: the percentage of each band the first estate did not use (100% if everything went to you, but less for the residence band if their estate was over £2 million). Leave at 0 otherwise.</p>
       </div>
 
       <div className="space-y-3">

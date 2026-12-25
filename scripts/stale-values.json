@@ -4059,7 +4059,8 @@
   {
    "was": "£15,725",
    "now": "Corporation Tax with marginal relief on seventy-five thousand",
-   "what": "ct_75k_example (round 13)"
+   "what": "ct_75k_example (round 13)",
+      "ctx": "corporation|marginal|75,000"
   },
   {
    "was": "£34,225",
@@ -11583,6 +11584,336 @@
    "was": "and claimants with a housing element keep a work allowance",
    "now": "only with children or limited capability for work",
    "what": "work allowance (round thirty-six)"
+  },
+  {
+   "was": "is usually excluded. In a long marriage of 15 years or more",
+   "now": "no set number of years decides a pension share",
+   "what": "divorce pension share (round thirty-seven)"
+  },
+  {
+   "was": "After a short marriage of under 5 years, pension built up beforehand",
+   "now": "no set number of years decides a pension share",
+   "what": "divorce pension share, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "are frequently worth two or three times the transfer value quoted",
+   "now": "the transfer value is a poor guide, with no fixed multiple",
+   "what": "public sector transfer value (round thirty-seven)"
+  },
+  {
+   "was": "since those can be worth two or three times the transfer value",
+   "now": "the transfer value is a poor guide, with no fixed multiple",
+   "what": "public sector transfer value, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "Hargreaves Lansdown best-buy table of 29 October 2026",
+   "now": "use the latest table and its date",
+   "what": "annuity rates (round thirty-seven)"
+  },
+  {
+   "was": "On Hargreaves Lansdown's best-buy table of 29 October 2026",
+   "now": "use the latest table and its date",
+   "what": "annuity rates, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "against 0.1 to 0.3% inside a workplace scheme",
+   "now": "the survey average is higher and the charge cap applies",
+   "what": "workplace pension charges (round thirty-seven)"
+  },
+  {
+   "was": "rather than the 0.1 to 0.3% a workplace scheme charges",
+   "now": "the survey average is higher and the charge cap applies",
+   "what": "workplace pension charges, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "taking £30k in March and another £30k in April puts the same money",
+   "now": "the second payment must fall in the new tax year",
+   "what": "pension withdrawals over two tax years (round thirty-seven)"
+  },
+  {
+   "was": "in one lump or in phases, dates from the 2015 Pension Freedoms",
+   "now": "tax-free cash is older than the pension freedoms",
+   "what": "origin of tax-free cash (round thirty-seven)"
+  },
+  {
+   "was": "All three can be claimed free online through your Personal Tax Account",
+   "now": "start from the pension tax refund tool on GOV.UK",
+   "what": "pension tax refund (round thirty-seven)"
+  },
+  {
+   "was": "All three are free to file online through your Personal Tax Account",
+   "now": "start from the pension tax refund tool on GOV.UK",
+   "what": "pension tax refund, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "It does not model a transferred nil-rate band from an earlier spouse",
+   "now": "the calculator asks for the unused bands",
+   "what": "pension inheritance tax, late spouse (round thirty-seven)"
+  },
+  {
+   "was": "Inflation-linked annuities start 30-50% below a level annuity",
+   "now": "the gap on the current table is smaller",
+   "what": "inflation-linked annuity (round thirty-seven)"
+  },
+  {
+   "was": "starting 30-50% below a level one and catching up",
+   "now": "the gap on the current table is smaller",
+   "what": "inflation-linked annuity, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "with a sustainable withdrawal rate of 3.5-4% over a 30-year retirement on UK historic data",
+   "now": "no safe rate is given",
+   "what": "safe withdrawal rate (round thirty-seven)"
+  },
+  {
+   "was": "has averaged approximately 2.5-3% over the past two decades",
+   "now": "use the ONS index averages",
+   "what": "average inflation (round thirty-seven)"
+  },
+  {
+   "was": "averaging roughly 2.5-3% over the past two decades",
+   "now": "use the ONS index averages",
+   "what": "average inflation, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "Earn £1,500 from a side hustle in 2025/26 and you register by 5 Oct 2026",
+   "now": "that deadline has passed, say what to do now",
+   "what": "registration deadline (round thirty-seven)"
+  },
+  {
+   "was": "would need to register by 5 Oct 2026",
+   "now": "that deadline has passed, say what to do now",
+   "what": "registration deadline, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "issues a Unique Taxpayer Reference within 2-4 weeks",
+   "now": "GOV.UK gives about fifteen days",
+   "what": "UTR wait (round thirty-seven)"
+  },
+  {
+   "was": "incorporation costs £200 to £500",
+   "now": "Companies House charges a fixed online fee",
+   "what": "incorporation cost (round thirty-seven)"
+  },
+  {
+   "was": "bill exceeds £1,000 and less than 80% of your tax",
+   "now": "the test includes the exact thresholds",
+   "what": "payments on account test (round thirty-seven)"
+  },
+  {
+   "was": "typically ends up 40% to 50% better off than leasing the same vehicle",
+   "now": "use the net cost from the calculator",
+   "what": "EV salary sacrifice saving (round thirty-seven)"
+  },
+  {
+   "was": "is usually a saving of 40% to 50% against leasing",
+   "now": "use the net cost from the calculator",
+   "what": "EV salary sacrifice saving, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "would take about £86,000 of gross pay at a 42% marginal rate",
+   "now": "the comparison leaves out the salary given up",
+   "what": "EV salary sacrifice comparison (round thirty-seven)"
+  },
+  {
+   "was": "leaving normally means paying off what remains on the lease",
+   "now": "schemes differ and some cover it",
+   "what": "EV scheme early exit (round thirty-seven)"
+  },
+  {
+   "was": "Financing a £50k EV yourself costs roughly £800 a month",
+   "now": "compare like-for-like quotes",
+   "what": "EV personal lease comparison (round thirty-seven)"
+  },
+  {
+   "was": "Cars over £40k attract the £440 a year expensive car supplement",
+   "now": "electric cars have a higher limit",
+   "what": "expensive car supplement (round thirty-seven)"
+  },
+  {
+   "was": "Untick the allowance if your business cannot claim it",
+   "now": "choose the type of employer",
+   "what": "Employment Allowance (round thirty-seven)"
+  },
+  {
+   "was": "Employers have responded in fairly predictable ways over 2025 and 2026",
+   "now": "use the Bank of England survey",
+   "what": "employer response to the NI rise (round thirty-seven)"
+  },
+  {
+   "was": "with a right to have it assessed by the court if you dispute it",
+   "now": "say the right lasts only a month",
+   "what": "solicitor bill assessment (round thirty-seven)"
+  },
+  {
+   "was": "very roughly from £150 to over £500 an hour in provincial firms",
+   "now": "use the official guideline rates",
+   "what": "solicitor hourly rates (round thirty-seven)"
+  },
+  {
+   "was": "provincial firms charge from £150 to over £500 an hour",
+   "now": "use the official guideline rates",
+   "what": "solicitor hourly rates, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "Family work under the Children Act is billed hourly at £200 to £500",
+   "now": "no source for the range",
+   "what": "Children Act rates (round thirty-seven)"
+  },
+  {
+   "was": "First Homes offers a 30-50% discount on new builds, with an income cap",
+   "now": "say the scheme covers England only",
+   "what": "First Homes (round thirty-seven)"
+  },
+  {
+   "was": "water £30-£50 and broadband £25-£40",
+   "now": "the average water bill is higher",
+   "what": "monthly water cost (round thirty-seven)"
+  },
+  {
+   "was": "a 5% auto-enrolment pension on yearly pay between",
+   "now": "tax relief pays part of the minimum",
+   "what": "pension in zero-hours pay (round thirty-seven)"
+  },
+  {
+   "was": "the government\\'s 22 October 2026 timeline update gives no date",
+   "now": "use the latest timeline update",
+   "what": "zero-hours rights timeline (round thirty-seven)"
+  },
+  {
+   "was": "the government's 22 October 2026 timeline update gives no date",
+   "now": "use the latest timeline update",
+   "what": "zero-hours rights timeline, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "which try to stop you taking work elsewhere, have been unenforceable since May 2015",
+   "now": "the ban covers Great Britain only",
+   "what": "exclusivity clauses (round thirty-seven)"
+  },
+  {
+   "was": "No. Exclusivity clauses in zero-hours contracts have been unenforceable since May 2015",
+   "now": "the ban covers Great Britain only",
+   "what": "exclusivity clauses, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "pays roughly £580 of fuel duty, plus the VAT charged on it",
+   "now": "that figure already includes VAT",
+   "what": "fuel duty comparison (round thirty-seven)"
+  },
+  {
+   "was": "the rate that will apply when eVED starts, with VED",
+   "now": "it is only the latest rate announced",
+   "what": "fuel duty in 2028 (round thirty-seven)"
+  },
+  {
+   "was": "choose the battery electric option for one",
+   "now": "the option is now electric or hydrogen",
+   "what": "hydrogen cars (round thirty-seven)"
+  },
+  {
+   "was": "works out holiday pay by the 52-week average",
+   "now": "the calculator adds a percentage, not an average",
+   "what": "zero-hours link (round thirty-seven)"
+  },
+  {
+   "was": "You buy a share of between 25% and 75% of a property and pay rent",
+   "now": "some homes start lower",
+   "what": "shared ownership share (round thirty-seven)"
+  },
+  {
+   "was": "Net earnings of £205 in a single week cost you the whole",
+   "now": "pay that varies can be averaged",
+   "what": "carer earnings limit (round thirty-seven)"
+  },
+  {
+   "was": "so a week in which you net £205 pays no",
+   "now": "pay that varies can be averaged",
+   "what": "carer earnings limit, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "Check first, because the person you care for will usually lose any severe disability amount",
+   "now": "only an allowance actually paid has that effect",
+   "what": "carer underlying entitlement (round thirty-seven)"
+  },
+  {
+   "was": "which is £1,928 a month for 35 hours at £12.71",
+   "now": "the thresholds drop the pence",
+   "what": "earnings threshold (round thirty-seven)"
+  },
+  {
+   "was": "so those hours cliff edges no longer apply",
+   "now": "sixteen hours still decides childcare help",
+   "what": "hours cliff edges (round thirty-seven)"
+  },
+  {
+   "was": "and complaints about underpayment go to HMRC",
+   "now": "use the pay and work rights complaint form",
+   "what": "minimum wage complaints (round thirty-seven)"
+  },
+  {
+   "was": "Complaints about underpayment go to HMRC",
+   "now": "use the pay and work rights complaint form",
+   "what": "minimum wage complaints, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "opting out for 2027/28 opens on 21 December 2026",
+   "now": "opting out is open and has a deadline",
+   "what": "winter fuel opt-out (round thirty-seven)"
+  },
+  {
+   "was": "You can opt out for winter 2027/28 from 21 December 2026",
+   "now": "opting out is open and has a deadline",
+   "what": "winter fuel opt-out, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "It is purely administrative convenience, because the financial outcome is identical",
+   "now": "the timing differs, HMRC collects in advance",
+   "what": "winter fuel opt-out timing (round thirty-seven)"
+  },
+  {
+   "was": "most mortgage lenders disregard the balance itself",
+   "now": "lenders may count the repayments",
+   "what": "student loan and mortgages (round thirty-seven)"
+  },
+  {
+   "was": "and most mortgage lenders ignore the outstanding balance",
+   "now": "lenders may count the repayments",
+   "what": "student loan and mortgages, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "your Personal Tax Account on gov.uk shows what has been recorded",
+   "now": "the plan letter is in the student loan account",
+   "what": "student loan plan check (round thirty-seven)"
+  },
+  {
+   "was": "The self-employed pay through Self Assessment, based on profits above the threshold",
+   "now": "total income counts",
+   "what": "student loan in Self Assessment (round thirty-seven)"
+  },
+  {
+   "was": "any such clause is now void and equal pay applies",
+   "now": "these contracts are still legal in Northern Ireland",
+   "what": "pay between assignments (round thirty-seven)"
+  },
+  {
+   "was": "Claim the refund online through your Personal Tax Account, or by post",
+   "now": "use the pension tax refund tool on GOV.UK",
+   "what": "emergency tax refund (round thirty-seven)"
+  },
+  {
+   "was": "You do not need to claim if you receive the State Pension or another listed benefit, because payment is automatic",
+   "now": "some couples in Scotland must apply",
+   "what": "winter heating payment claims (round thirty-seven)"
+  },
+  {
+   "was": "Paying someone other than a close relative to look after the person you care for",
+   "now": "relatives of the cared-for person do not count either",
+   "what": "carer paid care (round thirty-seven)"
+  },
+  {
+   "was": "plus up to half your net earnings if you pay someone other than a close relative",
+   "now": "relatives of the cared-for person do not count either",
+   "what": "carer paid care, FAQ (round thirty-seven)"
   }
  ]
 }

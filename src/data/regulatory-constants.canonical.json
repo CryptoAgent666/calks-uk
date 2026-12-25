@@ -33812,9 +33812,9 @@
     },
     {
       "key": "annuity_best_buy_level_single_65_per_100k",
-      "value": 8211,
+      "value": 8086,
       "unit": "GBP/year per £100k",
-      "law": "market (HL best-buy table 17 Sep 2026)",
+      "law": "market (HL best-buy table 24 Dec 2026)",
       "theme": "pensions",
       "surfaces": [
         "prose"
@@ -33826,10 +33826,10 @@
       "source_url": "https://www.hl.co.uk/retirement/annuities/best-buy-rates",
       "status": "current",
       "change_frequency": "",
-      "note": "Hargreaves Lansdown best-buy table dated 29 October 2026.",
-      "official_value": 8211,
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r19",
+      "note": "Hargreaves Lansdown best-buy table dated 24 December 2026.",
+      "official_value": 8086,
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37",
       "confidence": "medium"
     },
     {
@@ -39345,10 +39345,10 @@
       "changes_next_fy": "Moves if limits or rates change."
     },
     {
-      "key": "annuity_hl_table_per_100k_29_oct_2026",
-      "value": "single level 7078/7476/8211/9002/10212 at 55/60/65/70/75; joint 50% level 6696/7144/7658/8361/9146; RPI 5yr 4486/4922/5618/6417/7648; 3% 5yr 4956/5350/6094/6915/8095",
+      "key": "annuity_hl_table_per_100k",
+      "value": "single level 6978/7331/8086/8755/10046 at 55/60/65/70/75; single level 5yr 6957/7304/8023/8644/9791; joint 50% level 6620/7001/7539/8195/9047; joint 50% 3% 4532/4933/5523/6199/7185; RPI 5yr 4516/4959/5695/6477/7629; 3% 5yr 4881/5277/6023/6839/8007; smoker 65 level 8545",
       "unit": "GBP",
-      "law": "Hargreaves Lansdown best-buy, 29 October 2026",
+      "law": "Hargreaves Lansdown best-buy, 24 December 2026",
       "theme": "pension",
       "surfaces": [
         "computed"
@@ -39361,10 +39361,10 @@
       "source_url": "https://www.hl.co.uk/retirement/annuities/best-buy-rates",
       "status": "current",
       "change_frequency": "",
-      "note": "Best of market, not typical quotes.",
-      "official_value": "single level 7078/7476/8211/9002/10212 at 55/60/65/70/75; joint 50% level 6696/7144/7658/8361/9146; RPI 5yr 4486/4922/5618/6417/7648; 3% 5yr 4956/5350/6094/6915/8095",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r19",
+      "note": "Best of market, not typical quotes. Also in the rate tables on the annuity page, the consolidation, drawdown and real return pages.",
+      "official_value": "single level 6978/7331/8086/8755/10046 at 55/60/65/70/75; single level 5yr 6957/7304/8023/8644/9791; joint 50% level 6620/7001/7539/8195/9047; joint 50% 3% 4532/4933/5523/6199/7185; RPI 5yr 4516/4959/5695/6477/7629; 3% 5yr 4881/5277/6023/6839/8007; smoker 65 level 8545",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37",
       "confidence": "high",
       "changes_next_fy": "Market; refresh each cycle."
     },
@@ -39847,7 +39847,7 @@
     },
     {
       "key": "ev_sacrifice_nlw_check",
-      "value": 12.71,
+      "value": "12.71; 13.21 from 1 April 2027",
       "unit": "GBP/hour",
       "law": "NMW rates",
       "theme": "pay",
@@ -39860,10 +39860,10 @@
       "source_url": "https://www.gov.uk/national-minimum-wage-rates",
       "status": "current",
       "change_frequency": "",
-      "note": "£13.21 from April 2027 in prose.",
-      "official_value": 12.71,
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r19",
+      "note": "Both rates come from src/data/minimum-wage.ts.",
+      "official_value": "12.71; 13.21 from 1 April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37",
       "confidence": "high",
       "changes_next_fy": "Update April 2027, with the widget start date."
     },
@@ -52615,6 +52615,1349 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-26",
       "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "iht_pension_component_charity_test",
+      "value": "own 10% test from 6 April 2027 (Finance Bill 2026-27)",
+      "unit": "",
+      "law": "HMRC technical note 3 s12.9",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/inheritance-tax-on-pensions-technical-note-3/technical-note-3-further-information-on-inheritance-tax-and-pensions",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Not law yet. Personal representatives can merge the components.",
+      "official_value": "own 10% test from 6 April 2027 (Finance Bill 2026-27)",
+      "confidence": "high",
+      "changes_next_fy": "Check Royal Assent of the Finance Bill",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "iht_spouse_exemption_not_long_term_resident",
+      "value": "325000",
+      "unit": "£",
+      "law": "IHTA 1984 s18(2), s267ZA; HMRC technical note 3 s12.1",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/inheritance-tax-on-pensions-technical-note-3/technical-note-3-further-information-on-inheritance-tax-and-pensions",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Long-term UK resident leaving to a spouse who is not. No exemption for a bypass trust (s12.4).",
+      "official_value": "325000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "iht_pension_guarantee_payments",
+      "value": "continuing guarantee payments count from 6 April 2027",
+      "unit": "",
+      "law": "HMRC technical note 3 s9.1",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/inheritance-tax-on-pensions-technical-note-3/technical-note-3-further-information-on-inheritance-tax-and-pensions",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Value protection is not mentioned.",
+      "official_value": "continuing guarantee payments count from 6 April 2027",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "iht_due_date",
+      "value": "end of the sixth month after the death",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/InheritanceTaxPensionCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/paying-inheritance-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Same for pensions (technical note 1 s2.3).",
+      "official_value": "end of the sixth month after the death",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "pension_tax_refund_tool",
+      "value": "one GOV.UK tool picks form P55, P50Z or P53Z",
+      "unit": "",
+      "law": "Pension schemes newsletter 186, October 2026",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionLumpSumCalculator.tsx",
+        "src/components/calculators/PensionEmergencyTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/claim-pension-tax-refund",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "one GOV.UK tool picks form P55, P50Z or P53Z",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "small_pot_outside_lump_sum_allowance",
+      "value": "small pot payments use none of the £268,275 and do not trigger the £10,000 limit",
+      "unit": "",
+      "law": "HMRC PTM063700, PTM056520",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm063700",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "small pot payments use none of the £268,275 and do not trigger the £10,000 limit",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "db_max_tax_free_lump_sum",
+      "value": "20 x f x pension / (20 + 3f)",
+      "unit": "f = commutation factor",
+      "law": "HMRC PTM063240",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm063240",
+      "status": "current",
+      "change_frequency": "",
+      "note": "LGPS factor 12.",
+      "official_value": "20 x f x pension / (20 + 3f)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "workplace_pension_average_charge_2020",
+      "value": "0.48",
+      "unit": "% a year, all bundled schemes",
+      "law": "Pension Charges Survey 2020",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/pension-charges-survey-2020-charges-in-defined-contribution-pension-schemes/pension-charges-survey-2020-charges-in-defined-contribution-pension-schemes",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Charge cap on default funds 0.75%.",
+      "official_value": "0.48",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "vanguard_pension_minimum_fee",
+      "value": "4",
+      "unit": "£ a month under £32,000",
+      "law": "Vanguard",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.vanguardinvestor.co.uk/what-we-offer/fees-explained",
+      "status": "current",
+      "change_frequency": "",
+      "note": "0.15% from £32,000.",
+      "official_value": "4",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "standish_pre_marital_assets",
+      "value": "non-matrimonial property is not shared automatically",
+      "unit": "",
+      "law": "Standish v Standish [2025] UKSC 26",
+      "theme": "law",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://caselaw.nationalarchives.gov.uk/uksc/2025/26",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Can still be used to meet needs.",
+      "official_value": "non-matrimonial property is not shared automatically",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "class4_state_pension_age",
+      "value": "no Class 4 from the 6 April after State Pension age",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SideHustleTaxCalculator.tsx",
+        "src/components/calculators/FreelanceTaxCalculator.tsx",
+        "src/components/calculators/SoleTraderTaxCalculator.tsx",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-national-insurance-after-state-pension-age",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "no Class 4 from the 6 April after State Pension age",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "employment_allowance_household_staff",
+      "value": "not for a nanny, cleaner or gardener; yes for a care or support worker",
+      "unit": "",
+      "law": "National Insurance Contributions Act 2014 s2(3)",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EmployerNIRiseCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/claim-employment-allowance/eligibility",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "not for a nanny, cleaner or gardener; yes for a care or support worker",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "boe_dmp_employer_ni_response",
+      "value": "64 lower margins, 44 lower employment, 37 higher prices, 17 lower pay",
+      "unit": "% of firms, August to October 2025",
+      "law": "Bank of England Decision Maker Panel",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.bankofengland.co.uk/decision-maker-panel/2025/october-2025",
+      "status": "current",
+      "change_frequency": "",
+      "note": "More than one answer allowed.",
+      "official_value": "64 lower margins, 44 lower employment, 37 higher prices, 17 lower pay",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "uc_trading_allowance_ignored",
+      "value": "the £1,000 tax allowance does not count for Universal Credit",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "the £1,000 tax allowance does not count for Universal Credit",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "company_online_registration_fee",
+      "value": "100",
+      "unit": "£; confirmation statement £50 a year online",
+      "law": "Companies House",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/limited-company-formation/register-your-company",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "100",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "cpi_average_to_nov_2026",
+      "value": "2.9 over 20 years, 3.6 over 10",
+      "unit": "% a year",
+      "law": "ONS D7BT",
+      "theme": "economy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "",
+      "official_value": "2.9 over 20 years, 3.6 over 10",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "pfau_four_percent_rule_2010",
+      "value": "held in 4 of 17 countries; a half shares half bonds mix failed in all 17",
+      "unit": "",
+      "law": "Journal of Financial Planning, December 2010",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.financialplanningassociation.org/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Abstract only.",
+      "official_value": "held in 4 of 17 countries; a half shares half bonds mix failed in all 17",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "rpi_reform_date",
+      "value": "February 2030",
+      "unit": "",
+      "law": "UK Statistics Authority and HM Treasury consultation response",
+      "theme": "economy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/a-consultation-on-the-reform-to-retail-prices-index-rpi-methodology",
+      "status": "current",
+      "change_frequency": "",
+      "note": "RPI takes the CPIH method.",
+      "official_value": "February 2030",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "scotland_divorce_fees_2026",
+      "value": "156 simplified / 191 ordinary",
+      "unit": "£, sheriff court, from 1 April 2026",
+      "law": "Scottish Courts and Tribunals Service",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SolicitorFeeCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.scotcourts.gov.uk/taking-action/court-fees/sheriff-court-fees/",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "",
+      "official_value": "156 simplified / 191 ordinary",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "scotland_confirmation_fees_2026",
+      "value": "free to 50,000; 351 to 250,000; 705 above",
+      "unit": "£, from 1 April 2026",
+      "law": "Scottish Courts and Tribunals Service",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SolicitorFeeCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.scotcourts.gov.uk/taking-action/court-fees/sheriff-court-fees/",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "",
+      "official_value": "free to 50,000; 351 to 250,000; 705 above",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "ni_divorce_fees_2026",
+      "value": "petition 326; setting down 407 county court or 488 High Court; final certificate 123",
+      "unit": "£, from 1 April 2026",
+      "law": "Department of Justice NI court fees",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SolicitorFeeCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.justice-ni.gov.uk/publications/court-fees-1-april-2026",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "",
+      "official_value": "petition 326; setting down 407 county court or 488 High Court; final certificate 123",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "ni_probate_fee_2026",
+      "value": "free to 10,000; 326 above; personal applicant 81 more",
+      "unit": "£, from 1 April 2026",
+      "law": "Department of Justice NI court fees",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SolicitorFeeCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.justice-ni.gov.uk/publications/court-fees-1-april-2026",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "",
+      "official_value": "free to 10,000; 326 above; personal applicant 81 more",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "solicitor_guideline_hourly_rates_2026",
+      "value": "National 142 to 295; London 2 and 3 146 to 422; London 1 210 to 579",
+      "unit": "£ an hour, from 1 January 2026",
+      "law": "GOV.UK guideline hourly rates",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/solicitors-guideline-hourly-rates",
+      "status": "current",
+      "change_frequency": "annual (January)",
+      "note": "England and Wales. National band A 295 and 288.",
+      "official_value": "National 142 to 295; London 2 and 3 146 to 422; London 1 210 to 579",
+      "confidence": "high",
+      "changes_next_fy": "Check for 2027 rates in January",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "solicitor_bill_assessment_deadline",
+      "value": "1",
+      "unit": "month from delivery of the bill",
+      "law": "Solicitors Act 1974 s70",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1974/47/section/70",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England and Wales.",
+      "official_value": "1",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "sdlt_non_resident_surcharge_home_buying",
+      "value": "2",
+      "unit": "percentage points, from £40,000",
+      "law": "SDLT non-UK resident rates",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HomeBuyingTotalCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England and Northern Ireland.",
+      "official_value": "2",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "zero_hours_pension_from_pay",
+      "value": "4",
+      "unit": "% of qualifying earnings leaves pay; tax relief adds 1%",
+      "law": "GOV.UK",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ZeroHoursCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "4",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "ni_rolled_up_holiday_pay",
+      "value": "unlawful; average of the last 12 paid weeks",
+      "unit": "",
+      "law": "NI Business Info",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ZeroHoursCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nibusinessinfo.co.uk/content/paying-workers-holiday-pay",
+      "status": "current",
+      "change_frequency": "",
+      "note": "A 52-week average is planned, no date.",
+      "official_value": "unlawful; average of the last 12 paid weeks",
+      "confidence": "high",
+      "changes_next_fy": "Check for a start date",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "ni_exclusivity_clause_ban",
+      "value": "not fully in force",
+      "unit": "",
+      "law": "NI Business Info",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ZeroHoursCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nibusinessinfo.co.uk/content/zero-hours-contracts",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Great Britain: since May 2015.",
+      "official_value": "not fully in force",
+      "confidence": "high",
+      "changes_next_fy": "Check for a start date",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "eved_range_extender_rate",
+      "value": "1.5",
+      "unit": "pence a mile",
+      "law": "eVED consultation response Annex B",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PayPerMileCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/consultation-on-the-introduction-of-electric-vehicle-excise-duty-eved/outcome/the-introduction-of-electric-vehicle-excise-duty-eved-consultation-response",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Campervans, hearses and cars converted to electric are out of scope.",
+      "official_value": "1.5",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "eved_monthly_direct_debit_surcharge",
+      "value": "5",
+      "unit": "%",
+      "law": "eVED consultation response Annex C",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PayPerMileCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/consultation-on-the-introduction-of-electric-vehicle-excise-duty-eved/outcome/the-introduction-of-electric-vehicle-excise-duty-eved-consultation-response",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "5",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "ved_electric_pre_april_2017",
+      "value": "20",
+      "unit": "£ a year, registered 1 March 2001 to 31 March 2017",
+      "law": "GOV.UK",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PayPerMileCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/vehicle-tax-for-electric-and-low-emissions-vehicles",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "",
+      "official_value": "20",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "mot_first_test_van_ni",
+      "value": "3",
+      "unit": "years, goods vehicles up to 3,500 kg",
+      "law": "DVA",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MOTDateCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/how-mot-scheme-works",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "3",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "ni_land_registry_fees_change",
+      "value": "28 June 2028",
+      "unit": "",
+      "law": "SR 2026/224",
+      "theme": "property",
+      "surfaces": [],
+      "used_by": [
+        "src/data/moving-costs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/nisr/2026/224/made",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Site uses the 2014 paper column; electronic lodgement is cheaper.",
+      "official_value": "28 June 2028",
+      "confidence": "high",
+      "changes_next_fy": "New scale from 28 June 2028",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "carers_allowance_earnings_averaging",
+      "value": "one cycle of work, or five weeks or another period",
+      "unit": "",
+      "law": "SSB (Computation of Earnings) Regs 1996 reg 8(3)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CarerAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/1996/2745/regulation/8",
+      "status": "current",
+      "change_frequency": "",
+      "note": "DWP decides. Monthly pay x 12 / 52, so £204 a week = £884 a month.",
+      "official_value": "one cycle of work, or five weeks or another period",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "carers_allowance_overpayment_reassessment",
+      "value": "10 April 2015 to 2 September 2025",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/carers-allowance",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No need to contact DWP.",
+      "official_value": "10 April 2015 to 2 September 2025",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "carers_allowance_2027_28_proposed",
+      "value": "89.50; earnings limit 212; Pension Credit carer amount 49.85",
+      "unit": "£ a week",
+      "law": "Proposed benefit and pension rates 2027 to 2028",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CarerAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "Mainly from 12 April 2027.",
+      "official_value": "89.50; earnings limit 212; Pension Credit carer amount 49.85",
+      "confidence": "high",
+      "changes_next_fy": "Apply in April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "carers_allowance_backdating",
+      "value": "3",
+      "unit": "months",
+      "law": "GOV.UK",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CarerAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/carers-allowance/how-to-claim",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England, Wales and Northern Ireland.",
+      "official_value": "3",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "uc_work_groups_hours",
+      "value": "35; main carer of a child 3 to 12: 30; interviews or preparation only: 16; child under 1, LCWRA, carers 35+ hours: none",
+      "unit": "hours a week",
+      "law": "UC Regs 2013 reg 90; ADM J2051, J2082",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WorkingTaxCreditHoursCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/universal-credit-if-you-have-children",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Thresholds drop the pence (reg 6(1A)): £1,927 at 35 hours, £881 at 16.",
+      "official_value": "35; main carer of a child 3 to 12: 30; interviews or preparation only: 16; child under 1, LCWRA, carers 35+ hours: none",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "uc_aet_from_april_2027_derived",
+      "value": "1030 / 1660",
+      "unit": "£ a month, 18 and 29 hours at £13.21",
+      "law": "UC Regs 2013 reg 99(6)",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2013/376/regulation/99",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "Our calculation, not published by DWP yet.",
+      "official_value": "1030 / 1660",
+      "confidence": "medium",
+      "changes_next_fy": "Confirm in April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "childcare_minimum_earnings_3_months",
+      "value": "2643.68 / 2256.80 / 1664",
+      "unit": "£ over 3 months (21+, 18 to 20, under 18 or apprentice)",
+      "law": "GOV.UK",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/check-eligible-free-childcare-if-youre-working",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "16 hours a week at the minimum wage.",
+      "official_value": "2643.68 / 2256.80 / 1664",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "winter_fuel_opt_out_deadline_2027_28",
+      "value": "19 September 2027 online; 17 September 2027 by phone or post",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WinterFuelPaymentCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/winter-fuel-payment/opt-out-of-winter-fuel-payment",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Opted out once is enough. Opt back in before 31 March 2027 for winter 2026/27.",
+      "official_value": "19 September 2027 online; 17 September 2027 by phone or post",
+      "confidence": "high",
+      "changes_next_fy": "New dates after September 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "winter_fuel_missing_payment_date",
+      "value": "27 January 2027; Scotland start of March 2027",
+      "unit": "",
+      "law": "GOV.UK; mygov.scot",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WinterFuelPaymentCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/winter-fuel-payment/when-youll-get-paid",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "27 January 2027; Scotland start of March 2027",
+      "confidence": "high",
+      "changes_next_fy": "Remove after March 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "winter_fuel_charge_exemption",
+      "value": "entitled to an income-related benefit in the qualifying week",
+      "unit": "",
+      "law": "ITEPA 2003 s681I(4)",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WinterFuelPaymentCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/1/section/681I",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "entitled to an income-related benefit in the qualifying week",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "adoption_leave_notice",
+      "value": "7 days after matching; 28 days for pay; surrogacy 15 weeks",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AdoptionPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/adoption-pay-leave/how-to-claim",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "7 days after matching; 28 days for pay; surrogacy 15 weeks",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "adoption_court_order_fee",
+      "value": "212",
+      "unit": "£ per application; certificate £11; overseas DfE fee £2,500",
+      "law": "GOV.UK",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/child-adoption/applying-for-an-adoption-court-order",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "England and Wales.",
+      "official_value": "212",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "student_loan_bonus_refund",
+      "value": "refund after the tax year if income was under the yearly threshold",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentLoanCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/repaying-your-student-loan/getting-a-refund",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "refund after the tax year if income was under the yearly threshold",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "small_pot_lump_sum_tax",
+      "value": "20% flat (BR, week 1 or month 1)",
+      "unit": "",
+      "law": "HMRC CWG2 2026 to 2027, 2.2.5",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionLumpSumCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/cwg2-further-guide-to-paye-and-national-insurance-contributions/2026-to-2027-employer-further-guide-to-paye-and-national-insurance-contributions",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "On the taxable 75%. No cut to the annual allowance.",
+      "official_value": "20% flat (BR, week 1 or month 1)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "sa_bill_through_tax_code",
+      "value": "under £3,000, online return by 30 December, PAYE income",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SideHustleTaxCalculator.tsx",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/components/calculators/SoleTraderTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/pay-self-assessment-tax-bill/through-your-tax-code",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No payments on account then (TMA 1970 s59A(8)(b)).",
+      "official_value": "under £3,000, online return by 30 December, PAYE income",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "trade_loss_claim_deadline_2025_26",
+      "value": "31 January 2028 (ITA 2007 s64(5)); HS227 for 2026 says 31 January 2027",
+      "unit": "",
+      "law": "ITA 2007 s64(5)",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/SideHustleTaxCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2007/3/section/64",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "HMRC helpsheet looks unchanged from the year before; the page gives both dates.",
+      "official_value": "31 January 2028 (ITA 2007 s64(5)); HS227 for 2026 says 31 January 2027",
+      "confidence": "medium",
+      "changes_next_fy": "Recheck HS227 in April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "sdlt_non_resident_refund",
+      "value": "183 days in a 365-day period; claim within 2 years",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Married couples: one resident is enough.",
+      "official_value": "183 days in a 365-day period; claim within 2 years",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "solicitor_bill_assessment_final_cutoff",
+      "value": "12 months from payment",
+      "unit": "",
+      "law": "Solicitors Act 1974 s70(4)",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1974/47/section/70",
+      "status": "current",
+      "change_frequency": "",
+      "note": "England and Wales.",
+      "official_value": "12 months from payment",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "ni_pay_between_assignments",
+      "value": "still allowed",
+      "unit": "",
+      "law": "Agency Workers Regulations (NI) 2011 reg 10",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/nisr/2011/350/regulation/10",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Abolished in Great Britain on 6 April 2020.",
+      "official_value": "still allowed",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "carers_allowance_pay_period_conversion",
+      "value": "month x 12 / 52; any other period x 7 / its days",
+      "unit": "",
+      "law": "SI 1996/2745 reg 8(1)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/CarerAllowanceCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/1996/2745/regulation/8",
+      "status": "current",
+      "change_frequency": "",
+      "note": "£850 every 4 weeks is £212.50 a week, over the limit.",
+      "official_value": "month x 12 / 52; any other period x 7 / its days",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "carers_allowance_claim_after_award",
+      "value": "3 months from the disability benefit decision",
+      "unit": "",
+      "law": "SI 1987/1968 reg 6(33)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CarerAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/1987/1968/regulation/6",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Goes back to the start of the award. Scotland: 13 weeks.",
+      "official_value": "3 months from the disability benefit decision",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "scottish_winter_heating_must_apply",
+      "value": "couples with a joint award whose main claimant is under State Pension age; people who deferred",
+      "unit": "",
+      "law": "mygov.scot",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WinterFuelPaymentCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.mygov.scot/pension-age-winter-heating-payment/check-if-you-need-to-apply",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Closing date for 2026/27 not published on 26 December 2026.",
+      "official_value": "couples with a joint award whose main claimant is under State Pension age; people who deferred",
+      "confidence": "high",
+      "changes_next_fy": "Check the closing date",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "student_loan_plan1_pre_sept_2006_write_off",
+      "value": "65",
+      "unit": "age",
+      "law": "GOV.UK",
+      "theme": "education",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentLoanEarlyRepayCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "The early repayment tool has an age box; the years limit (19 on Plan 1, 13 on Plan 2, 0 on Plan 5) goes up each April.",
+      "official_value": "65",
+      "confidence": "high",
+      "changes_next_fy": "Raise MAX_YEARS_REPAID in April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "wca_earnings_limit",
+      "value": "881",
+      "unit": "£ a month",
+      "law": "UC Regs 2013 reg 41(2) and (3)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WorkingTaxCreditHoursCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2013/376/regulation/41",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "No assessment at 16 hours at the NLW or more, unless on PIP, DLA, ADP or AA.",
+      "official_value": "881",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r37"
     }
   ],
   "status_summary": {
