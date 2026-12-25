@@ -85,7 +85,7 @@ export default function CurrencyConverter() {
       {a > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">{a.toLocaleString()} {from} =</p>
+            <p className="text-sm text-muted-foreground">{a.toLocaleString('en-GB')} {from} =</p>
             <p className="text-3xl font-bold text-primary mt-1">{converted.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {to}</p>
             <p className="text-sm text-muted-foreground mt-2">1 {from} = {rate.toFixed(4)} {to}</p>
           </div>

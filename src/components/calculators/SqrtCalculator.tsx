@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { parseMath } from '@/utils'
 
 // Ten significant figures with trailing zeros dropped from the decimals only,
 // leaving the zeros of 1000000000 and the exponent of 1e+10 alone
@@ -54,12 +55,10 @@ function ordinal(k: number) {
   return `${k}${['th', 'st', 'nd', 'rd'][k % 10] ?? 'th'}`
 }
 
-function parse(s: string) {
-  const v = parseFloat(s)
-  return Number.isFinite(v) ? v : null
-}
+// Long decimals such as 1/3 are shortened in the labels only
+const short = (n: number) => (Number.isInteger(n) ? n : Number(n.toPrecision(10)))
 
-const inBrackets = (n: number) => (n < 0 ? `(${n})` : `${n}`)
+const inBrackets = (n: number) => (n < 0 ? `(${short(n)})` : `${short(n)}`)
 
 export default function SqrtCalculator() {
   const [number, setNumber] = useState('144')
@@ -68,10 +67,10 @@ export default function SqrtCalculator() {
   const [log, setLog] = useState('100')
 
   // An empty box is null, so a typed 0 still gets its answer
-  const n = parse(number)
-  const k = parse(degree)
-  const p = parse(customPower)
-  const lg = parse(log)
+  const n = parseMath(number)
+  const k = parseMath(degree)
+  const p = parseMath(customPower)
+  const lg = parseMath(log)
   const degreeOk = k !== null && Number.isInteger(k) && k >= 2
 
   const log10Result = lg !== null && lg > 0 ? Math.log10(lg) : NaN
@@ -84,15 +83,15 @@ export default function SqrtCalculator() {
         <h3 className="font-semibold">Roots & Powers</h3>
         <div>
           <label className="block text-sm font-medium mb-2">Number</label>
-          <input type="number" step="any" value={number} onChange={(e) => setNumber(e.target.value)} placeholder="144" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number" />
+          <input type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} value={number} onChange={(e) => setNumber(e.target.value)} placeholder="144" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number" />
         </div>
         {number.trim() !== '' && n === null && (
-          <p role="alert" className="text-sm text-destructive">That number is too large to compute.</p>
+          <p role="alert" className="text-sm text-destructive">Enter a number, such as 144, 1,000, 0.25, 1/2 or √2.</p>
         )}
         {n !== null && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up">
-            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">&radic;{n}</p><p className="text-lg font-bold text-primary break-all">{rootText(n, 2)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">&#8731;{n}</p><p className="text-lg font-bold break-all">{rootText(n, 3)}</p></div>
+            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">&radic;{short(n)}</p><p className="text-lg font-bold text-primary break-all">{rootText(n, 2)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">&#8731;{short(n)}</p><p className="text-lg font-bold break-all">{rootText(n, 3)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">{inBrackets(n)}&sup2;</p><p className="text-lg font-bold break-all">{powerText(n, 2)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">{inBrackets(n)}&sup3;</p><p className="text-lg font-bold break-all">{powerText(n, 3)}</p></div>
           </div>
@@ -105,7 +104,7 @@ export default function SqrtCalculator() {
             <label className="block text-sm font-medium mb-2">Root degree (n)</label>
             <input type="number" step="1" min="2" value={degree} onChange={(e) => setDegree(e.target.value)} placeholder="4" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Root degree (n)" />
           </div>
-          {n !== null && degreeOk && k !== null && <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">{ordinal(k)} root of {n}</p><p className="text-lg font-bold text-primary break-all">{rootText(n, k)}</p></div>}
+          {n !== null && degreeOk && k !== null && <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">{ordinal(k)} root of {short(n)}</p><p className="text-lg font-bold text-primary break-all">{rootText(n, k)}</p></div>}
         </div>
         {degree.trim() !== '' && !degreeOk && (
           <p role="alert" className="text-sm text-destructive">The root degree must be a whole number of 2 or more.</p>
@@ -113,10 +112,13 @@ export default function SqrtCalculator() {
         <div className="grid grid-cols-2 gap-4 items-end">
           <div>
             <label className="block text-sm font-medium mb-2">Custom power (n^x)</label>
-            <input type="number" step="any" value={customPower} onChange={(e) => setPower(e.target.value)} placeholder="0.5" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Custom power (n^x)" />
+            <input type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} value={customPower} onChange={(e) => setPower(e.target.value)} placeholder="0.5" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Custom power (n^x)" />
           </div>
-          {n !== null && p !== null && <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">{inBrackets(n)}^{p}</p><p className="text-lg font-bold text-primary break-all">{powerText(n, p)}</p></div>}
+          {n !== null && p !== null && <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground break-words">{inBrackets(n)}^{short(p)}</p><p className="text-lg font-bold text-primary break-all">{powerText(n, p)}</p></div>}
         </div>
+        {customPower.trim() !== '' && p === null && (
+          <p role="alert" className="text-sm text-destructive">Enter the power as a number, such as 0.5, 1/3 or -2.</p>
+        )}
         {n === 0 && p === 0 && (
           <p className="text-sm text-muted-foreground">0^0 is undefined in some contexts and taken as 1 by convention in others.</p>
         )}
@@ -130,20 +132,20 @@ export default function SqrtCalculator() {
         <h3 className="font-semibold">Logarithms</h3>
         <div>
           <label className="block text-sm font-medium mb-2">Number</label>
-          <input type="number" step="any" min="0" value={log} onChange={(e) => setLog(e.target.value)} placeholder="100" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number" />
+          <input type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} value={log} onChange={(e) => setLog(e.target.value)} placeholder="100" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number" />
         </div>
         {lg !== null && lg > 0 && (
           <div className="grid grid-cols-3 gap-3 animate-fade-in-up">
-            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">log&#x2081;&#x2080;({lg})</p><p className="text-lg font-bold text-primary break-all">{fmt(log10Result)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">ln({lg})</p><p className="text-lg font-bold break-all">{fmt(lnResult)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">log&#x2082;({lg})</p><p className="text-lg font-bold break-all">{fmt(log2Result)}</p></div>
+            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">log&#x2081;&#x2080;({short(lg)})</p><p className="text-lg font-bold text-primary break-all">{fmt(log10Result)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">ln({short(lg)})</p><p className="text-lg font-bold break-all">{fmt(lnResult)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">log&#x2082;({short(lg)})</p><p className="text-lg font-bold break-all">{fmt(log2Result)}</p></div>
           </div>
         )}
         {lg !== null && lg <= 0 && (
           <p role="alert" className="text-sm text-destructive">Logarithms are only defined for numbers above 0.</p>
         )}
         {log.trim() !== '' && lg === null && (
-          <p role="alert" className="text-sm text-destructive">That number is too large to compute.</p>
+          <p role="alert" className="text-sm text-destructive">Enter a number, such as 144, 1,000, 0.25, 1/2 or √2.</p>
         )}
       </div>
     </div>

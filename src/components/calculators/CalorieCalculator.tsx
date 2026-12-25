@@ -76,8 +76,8 @@ export default function CalorieCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Daily Calories to Maintain Weight</p>
-            <p className="text-3xl font-bold text-primary mt-1">{result.tdee.toLocaleString()} kcal</p>
-            <p className="text-sm text-muted-foreground mt-1">BMR: {result.bmr.toLocaleString()} kcal</p>
+            <p className="text-3xl font-bold text-primary mt-1">{result.tdee.toLocaleString('en-GB')} kcal</p>
+            <p className="text-sm text-muted-foreground mt-1">BMR: {result.bmr.toLocaleString('en-GB')} kcal</p>
           </div>
           {result.under18 ? (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="alert">

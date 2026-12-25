@@ -2,15 +2,15 @@ import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
 // Rates per m² of total floor area, before VAT. Checkatrade house extension cost guide, table last
-// updated June 2026: £1,800-£3,000 per m² for single-storey and side extensions, and £108,000-£180,000
+// updated December 2026: £1,800-£3,000 per m² for single-storey and side extensions, and £108,000-£180,000
 // for a 60 m² two-storey (so the double-storey rate here is at the low end). Wrap-around: BestBuilders
 // cost per m² guide, 12 December 2026, £2,300-£2,900 per m² for a standard build, without kitchen or fees.
 // Its older wrap-around guide (£2,800-£3,500) already includes VAT, so it must not be used here. Kitchen and bathroom sit in Checkatrade's
-// add-on ranges (£15k-£35k and £5.5k-£9k, June 2026).
+// add-on ranges (£15k-£35k and £5.5k-£9k, December 2026).
 // Fees and contingency: BestBuilders extension cost per m² guide, 2026: fees commonly 8-15% of build
 // cost, contingency 10-15% for a straightforward extension.
-// The value uplift is the reader's assumption: Checkatrade cites about 5-8% for a single-storey and up
-// to about 12% for a double-storey.
+// The value uplift is the reader's assumption: Checkatrade (December 2026)
+// quotes Nationwide: about 6% for a bathroom, 12% for a double bedroom, 23% for one with an en-suite.
 const PROFESSIONAL_FEES = 0.12
 const CONTINGENCY = 0.10
 const VAT_OPTIONS: Record<string, { rate: number; label: string }> = {
@@ -90,7 +90,7 @@ export default function ExtensionCostCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">Value Uplift You Assume (%)</label>
           <input type="number" min="0" max="100" value={uplift} onChange={(e) => setUplift(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Value uplift you assume (%)" />
-          <p className="text-xs text-muted-foreground mt-1">An assumption, not a valuation. Checkatrade cites about 5-8% for a single-storey and up to about 12% for a double-storey; ask a local agent.</p>
+          <p className="text-xs text-muted-foreground mt-1">An assumption, not a valuation. Nationwide research quoted by Checkatrade gives about 6% for an extra bathroom, 12% for a double bedroom and 23% for one with an en-suite. Ask a local agent.</p>
         </div>
       </div>
       <div className="space-y-2">
@@ -128,7 +128,7 @@ export default function ExtensionCostCalculator() {
             </div>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Rates are mid-market guides before VAT, with no regional adjustment. Checkatrade's range is £1,800 to £3,000 per m² (June 2026), so the double-storey rate is at the low end; BestBuilders puts a standard wrap-around at £2,300 to £2,900 (December 2026). Get quotes before relying on these.</p>
+            <p>Rates are mid-market guides before VAT, with no regional adjustment. Checkatrade's range is £1,800 to £3,000 per m² (December 2026), so the double-storey rate is at the low end; BestBuilders puts a standard wrap-around at £2,300 to £2,900 (December 2026). Get quotes before relying on these.</p>
             <p className="mt-2"><strong className="text-foreground">{NATIONS[nation].name}:</strong> {NATIONS[nation].rule} These limits have other conditions and do not cover flats, listed buildings or conservation areas in the same way, so check with the council.</p>
           </div>
         </div>

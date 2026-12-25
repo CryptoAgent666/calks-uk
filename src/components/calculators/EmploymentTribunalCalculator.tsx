@@ -135,7 +135,7 @@ export default function EmploymentTribunalCalculator() {
             </p>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-            <p>The basic award uses gross pay capped at £{WEEKLY_PAY_CAP}/week and at most 20 years' service, so it tops out at {formatCurrency(BASIC_AWARD_MAX)}. Lost earnings are compensated net of tax and NI. Where the effective date of termination is before 1 January 2027 the compensatory award is capped at the lower of £{COMPENSATORY_AWARD_CAP.toLocaleString()} and 52 weeks' gross pay; on or after that date there is no cap (Employment Rights Act 2025 s.25). A tribunal can cut the award for contributory fault or a Polkey finding, and raise or reduce it by up to 25% where either side unreasonably failed to follow the Acas Code.</p>
+            <p>The basic award uses gross pay capped at £{WEEKLY_PAY_CAP}/week and at most 20 years' service, so it tops out at {formatCurrency(BASIC_AWARD_MAX)}. Lost earnings are compensated net of tax and NI. Where the effective date of termination is before 1 January 2027 the compensatory award is capped at the lower of £{COMPENSATORY_AWARD_CAP.toLocaleString('en-GB')} and 52 weeks' gross pay; on or after that date there is no cap (Employment Rights Act 2025 s.25). A tribunal can cut the award for contributory fault or a Polkey finding, and raise or reduce it by up to 25% where either side unreasonably failed to follow the Acas Code.</p>
             <p>England, Scotland and Wales. In Northern Ireland the qualifying period is 1 year, the week's pay limit £783 and the compensatory award cap £123,785.</p>
           </div>
         </div>

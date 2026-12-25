@@ -206,8 +206,8 @@ export default function PensionAnnualAllowanceCalculator() {
         <table className="w-full text-sm">
           <tbody>
             <tr className="border-b border-border/50"><td className="py-2">Net income</td><td className="text-right tabular-nums">{formatCurrency(result.netIncome)}</td></tr>
-            <tr className="border-b border-border/50"><td className="py-2">Threshold income (taper needs over £{THRESHOLD_INCOME_LIMIT.toLocaleString()})</td><td className="text-right tabular-nums">{formatCurrency(result.thresholdIncome)}</td></tr>
-            <tr className="border-b border-border/50"><td className="py-2">Adjusted income (taper starts over £{TAPER_START.toLocaleString()})</td><td className="text-right tabular-nums">{formatCurrency(result.adjustedIncome)}</td></tr>
+            <tr className="border-b border-border/50"><td className="py-2">Threshold income (taper needs over £{THRESHOLD_INCOME_LIMIT.toLocaleString('en-GB')})</td><td className="text-right tabular-nums">{formatCurrency(result.thresholdIncome)}</td></tr>
+            <tr className="border-b border-border/50"><td className="py-2">Adjusted income (taper starts over £{TAPER_START.toLocaleString('en-GB')})</td><td className="text-right tabular-nums">{formatCurrency(result.adjustedIncome)}</td></tr>
             <tr className="border-b border-border/50"><td className="py-2">Taxable income the excess is added to</td><td className="text-right tabular-nums">{formatCurrency(result.taxable)}</td></tr>
           </tbody>
         </table>
@@ -218,8 +218,8 @@ export default function PensionAnnualAllowanceCalculator() {
           <p className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">Tax relief on your own contributions is limited to 100% of your relevant UK earnings (or £3,600 gross with no earnings). Contributions above that get no relief, and carry forward does not change the limit.</p>
         )}
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
-          <p>Standard allowance £{ANNUAL_ALLOWANCE.toLocaleString()}. It tapers by £1 for every £2 of adjusted income over £{TAPER_START.toLocaleString()}, to a minimum of £{MIN_ALLOWANCE.toLocaleString()} at £{TAPER_END.toLocaleString()}, but only when threshold income is also over £{THRESHOLD_INCOME_LIMIT.toLocaleString()}. Threshold income adds back salary sacrificed since 9 July 2015.</p>
-          <p>The charge taxes the excess as the top slice of your income at your own rates. MPAA £{MONEY_PURCHASE_AA.toLocaleString()} applies once you have flexibly accessed a defined contribution pension; if you have defined benefit savings as well, this tool cannot work out an MPAA charge. It treats all income as non-savings income.</p>
+          <p>Standard allowance £{ANNUAL_ALLOWANCE.toLocaleString('en-GB')}. It tapers by £1 for every £2 of adjusted income over £{TAPER_START.toLocaleString('en-GB')}, to a minimum of £{MIN_ALLOWANCE.toLocaleString('en-GB')} at £{TAPER_END.toLocaleString('en-GB')}, but only when threshold income is also over £{THRESHOLD_INCOME_LIMIT.toLocaleString('en-GB')}. Threshold income adds back salary sacrificed since 9 July 2015.</p>
+          <p>The charge taxes the excess as the top slice of your income at your own rates. MPAA £{MONEY_PURCHASE_AA.toLocaleString('en-GB')} applies once you have flexibly accessed a defined contribution pension; if you have defined benefit savings as well, this tool cannot work out an MPAA charge. It treats all income as non-savings income.</p>
         </div>
       </div>
     </div>

@@ -77,7 +77,7 @@ export default function StampDutyAdditionalCalculator() {
           <input id="sdlt-add-price" type="text" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="300,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Property Price" /></div>
         <div className="flex flex-wrap gap-2 mt-3">
           {[200_000, 300_000, 500_000, 750_000, 1_000_000].map(a => (
-            <button key={a} onClick={() => setPrice(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a >= 1e6 ? `${a/1e6}M` : `${a/1000}K`}</button>
+            <button key={a} onClick={() => setPrice(a.toLocaleString('en-GB'))} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a >= 1e6 ? `${a/1e6}M` : `${a/1000}K`}</button>
           ))}
         </div>
       </div>

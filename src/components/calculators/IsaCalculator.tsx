@@ -61,7 +61,7 @@ export default function IsaCalculator() {
           <label className="block text-sm font-medium mb-2">Monthly Contribution</label>
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
             <input type="text" inputMode="numeric" value={monthly} onChange={(e) => setMonthly(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Contribution" /></div>
-          <p className="text-xs text-muted-foreground mt-1">Max £{(ISA_ALLOWANCE / 12).toFixed(0)}/month (£{ISA_ALLOWANCE.toLocaleString()}/year).</p>
+          <p className="text-xs text-muted-foreground mt-1">Max £{(ISA_ALLOWANCE / 12).toFixed(0)}/month (£{ISA_ALLOWANCE.toLocaleString('en-GB')}/year).</p>
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Annual Interest Rate (%)</label>
@@ -96,7 +96,7 @@ export default function IsaCalculator() {
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Tax-Free Interest</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.interestEarned)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Tax Saved (vs taxed account)</p><p className="text-lg font-bold">{formatCurrency(result.taxSaved)}</p></div>
           </div>
-          <p className="text-xs text-muted-foreground">Tax saved assumes this is your only savings interest: each year's interest above your Personal Savings Allowance (£{TAX_BANDS[band].psa.toLocaleString()}) would be taxed at your savings rate, including the planned 4-point rise from 6 April 2027 (to 24%, 44% or 49%, not yet law).</p>
+          <p className="text-xs text-muted-foreground">Tax saved assumes this is your only savings interest: each year's interest above your Personal Savings Allowance (£{TAX_BANDS[band].psa.toLocaleString('en-GB')}) would be taxed at your savings rate, including the planned 4-point rise from 6 April 2027 (to 24%, 44% or 49%, not yet law).</p>
         </div>
       )}
     </div>

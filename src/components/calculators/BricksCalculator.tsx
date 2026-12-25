@@ -10,6 +10,12 @@ const SIZES: Record<BrickSize, { w: number; h: number; name: string }> = {
 
 type WallThickness = 'half' | 'full'
 const SKINS: Record<WallThickness, number> = { half: 1, full: 2 }
+// Tallest free-standing wall without piers, in mm, in the windiest zone and in the calmest one.
+// GOV.UK, "Your garden walls: better to be safe", 1/2 brick and 1 brick columns.
+const SAFE_WALL: Record<WallThickness, { name: string; windy: number; calm: number }> = {
+  half: { name: 'half-brick', windy: 375, calm: 525 },
+  full: { name: 'one-brick (215 mm)', windy: 1075, calm: 1450 },
+}
 
 function calculate(wallLength: number, wallHeight: number, openings: number, brickSize: BrickSize, thickness: WallThickness, mortar: number, wastePct: number, pricePerBrick: number) {
   const brick = SIZES[brickSize]
@@ -28,6 +34,9 @@ function calculate(wallLength: number, wallHeight: number, openings: number, bri
   return { wallArea, bricksPerM2: Math.round(bricksPerM2), bricksNeeded, cost, sandKg, cementBags }
 }
 
+const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const toNumber = (v: string) => Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')) || 0)
+
 export default function BricksCalculator() {
   const [length, setLength] = useState('5')
   const [height, setHeight] = useState('2.4')
@@ -35,33 +44,52 @@ export default function BricksCalculator() {
   const [size, setSize] = useState<BrickSize>('standard')
   const [thickness, setThickness] = useState<WallThickness>('half')
   const [waste, setWaste] = useState('5')
-  const [price, setPrice] = useState('0.50')
+  const [price, setPrice] = useState('1.00')
 
-  const result = useMemo(() => calculate(parseFloat(length)||0, parseFloat(height)||0, parseFloat(openings)||0, size, thickness, 10, parseFloat(waste)||0, parseFloat(price)||0), [length, height, openings, size, thickness, waste, price])
+  const l = toNumber(length)
+  const h = toNumber(height)
+  const gaps = toNumber(openings)
+  const wastePct = toNumber(waste)
+  const problem = !(l > 0 && l <= 500 && h > 0 && h <= 20) ? 'Enter the wall length and height in metres, up to 500 m long and 20 m high.'
+    : gaps >= l * h ? 'The openings are as big as the wall. Check the sizes.'
+    : wastePct > 50 ? 'Enter wastage between 0% and 50%.' : ''
+  const result = useMemo(() => (problem ? null : calculate(l, h, gaps, size, thickness, 10, wastePct, toNumber(price))), [problem, l, h, gaps, size, thickness, wastePct, price])
+  const safe = SAFE_WALL[thickness]
+  const heightMm = Math.round(h * 1000)
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Wall Length (m)</label><input type="number" min="0" step="0.1" value={length} onChange={(e) => setLength(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Wall Length (m)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Wall Height (m)</label><input type="number" min="0" step="0.1" value={height} onChange={(e) => setHeight(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Wall Height (m)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Openings Area (m²)</label><input type="number" min="0" step="0.1" value={openings} onChange={(e) => setOpenings(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Openings Area (m²)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Brick Type</label><select value={size} onChange={(e) => setSize(e.target.value as BrickSize)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Brick Type">{Object.entries(SIZES).map(([k,v]) => <option key={k} value={k}>{v.name}</option>)}</select></div>
-        <div><label className="block text-sm font-medium mb-2">Wall Thickness</label><select value={thickness} onChange={(e) => setThickness(e.target.value as WallThickness)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Wall Thickness"><option value="half">Half-brick (single skin)</option><option value="full">Full-brick (double skin)</option></select></div>
-        <div><label className="block text-sm font-medium mb-2">Wastage (%)</label><input type="number" min="0" max="20" value={waste} onChange={(e) => setWaste(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Wastage (%)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Price/Brick (£)</label><input type="number" min="0" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Price/Brick (£)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Wall Length (m)</label><input type="text" inputMode="decimal" value={length} onChange={(e) => setLength(e.target.value)} className={inputClass} aria-label="Wall Length (m)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Wall Height (m)</label><input type="text" inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} className={inputClass} aria-label="Wall Height (m)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Openings Area (m²)</label><input type="text" inputMode="decimal" value={openings} onChange={(e) => setOpenings(e.target.value)} className={inputClass} aria-label="Openings Area (m²)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Brick Type</label><select value={size} onChange={(e) => setSize(e.target.value as BrickSize)} className={inputClass} aria-label="Brick Type">{Object.entries(SIZES).map(([k,v]) => <option key={k} value={k}>{v.name}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Wall Thickness</label><select value={thickness} onChange={(e) => setThickness(e.target.value as WallThickness)} className={inputClass} aria-label="Wall Thickness"><option value="half">Half-brick (single skin)</option><option value="full">Full-brick (double skin)</option></select></div>
+        <div><label className="block text-sm font-medium mb-2">Wastage (%)</label><input type="text" inputMode="decimal" value={waste} onChange={(e) => setWaste(e.target.value)} className={inputClass} aria-label="Wastage (%)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Price/Brick (£)</label><input type="text" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} className={inputClass} aria-label="Price/Brick (£)" /></div>
       </div>
 
-      {result.bricksNeeded > 0 && (
+      {problem && <p className="text-sm text-destructive" role="alert">{problem}</p>}
+
+      {result && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Bricks Needed</p><p className="text-xl font-bold text-primary">{result.bricksNeeded.toLocaleString()}</p></div>
+            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Bricks Needed</p><p className="text-xl font-bold text-primary">{result.bricksNeeded.toLocaleString('en-GB')}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Brick Cost</p><p className="text-lg font-bold">{formatCurrency(result.cost)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Wall Area</p><p className="text-lg font-bold">{result.wallArea.toFixed(1)} m²</p></div>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">Sand</p><p className="text-lg font-bold">{result.sandKg} kg</p></div>
+            <div className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">Sand</p><p className="text-lg font-bold">{result.sandKg.toLocaleString('en-GB')} kg</p></div>
             <div className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">Cement (25kg bags)</p><p className="text-lg font-bold">{result.cementBags}</p></div>
           </div>
+          <div className="rounded-xl border border-border p-4 text-sm">
+            <p className="font-medium">If this is a free-standing garden wall</p>
+            <p className="mt-1 text-muted-foreground">
+              {heightMm <= safe.calm && size === 'modular' ? 'Modular bricks make a thinner wall than the government table covers, so keep it lower than the limits here. ' : heightMm > safe.calm ? `Do not build it ${h} m high at this thickness. ` : heightMm > safe.windy ? `At ${h} m it may be too high for its thickness, depending on how windy your area is. ` : `At ${h} m it is within the government's safe height for this thickness. `}
+              Without piers, the limit for a {safe.name} wall is {safe.windy.toLocaleString('en-GB')} mm in the windiest parts of the UK and {safe.calm.toLocaleString('en-GB')} mm in the calmest. Get expert advice for a taller wall, or one that holds back soil or carries a heavy gate.
+            </p>
+          </div>
+          <p className="text-xs text-muted-foreground">Wet mortar can burn: wear waterproof gloves and wash off splashes straight away. Cutting bricks makes silica dust that damages the lungs, so use a saw with a water feed and wear a mask with a protection factor of 20 (FFP3).</p>
         </div>
       )}
     </div>

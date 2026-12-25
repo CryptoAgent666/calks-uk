@@ -62,9 +62,12 @@ export default function MeanMedianModeCalculator() {
           Ignored because they are not plain numbers: {parsed.ignored.join(', ')}
         </div>
       )}
+      {parsed.grouped.length > 0 && (
+        <p className="text-xs text-muted-foreground">Read as one number each, with a thousands comma: {parsed.grouped.slice(0, 3).join('; ')}{parsed.grouped.length > 3 ? ` and ${parsed.grouped.length - 3} more` : ''}. For separate values, put a space after every comma.</p>
+      )}
       {parsed.commaInNumber && (
         <div role="alert" className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950 p-4 text-sm">
-          Commas separate values here, so 1,000 counts as 1 and 0, and 2,5 as 2 and 5. Remove thousands commas and use a point for decimals.
+          Commas and spaces separate values here, so 2,5 counts as 2 and 5, and 1 000 as 1 and 0. Remove thousands separators and use a point for decimals.
         </div>
       )}
       {!result && (
@@ -75,7 +78,7 @@ export default function MeanMedianModeCalculator() {
 
       {result && (
         <div className="space-y-4 animate-fade-in-up">
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Mean</p><p className="text-xl font-bold text-primary">{fmt(result.mean)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Median</p><p className="text-xl font-bold">{fmt(result.median)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Mode</p><p className="text-xl font-bold">{result.modes.length > 0 ? result.modes.map(fmt).join(', ') : 'No mode'}</p></div>

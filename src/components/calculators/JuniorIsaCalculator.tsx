@@ -36,7 +36,7 @@ export default function JuniorIsaCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Monthly Deposit</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={monthly} onChange={(e) => setMonthly(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Deposit" /></div><p className="text-xs text-muted-foreground mt-1">Max £{JISA_LIMIT.toLocaleString()}/year</p></div>
+        <div><label className="block text-sm font-medium mb-2">Monthly Deposit</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={monthly} onChange={(e) => setMonthly(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Deposit" /></div><p className="text-xs text-muted-foreground mt-1">Max £{JISA_LIMIT.toLocaleString('en-GB')}/year</p></div>
         <div><label className="block text-sm font-medium mb-2">Child's Age</label><input type="number" min="0" max="17" value={age} onChange={(e) => setAge(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Child's Age" /></div>
         <div><label className="block text-sm font-medium mb-2">Current Balance</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={current} onChange={(e) => setCurrent(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Current Balance" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Growth Rate (%)</label><input type="number" min="0" max="10" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Growth Rate (%)" /></div>
@@ -55,7 +55,7 @@ export default function JuniorIsaCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Annual Deposit</p><p className="text-lg font-bold">{formatCurrency(result.yearlyDeposit)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Junior ISA: tax-free savings for under 18s. £{JISA_LIMIT.toLocaleString()}/year limit. Child gains access at 18. Available as Cash or Stocks & Shares JISA. Cannot be withdrawn before 18 (except terminal illness).</p>
+            <p>Junior ISA: tax-free savings for under 18s. £{JISA_LIMIT.toLocaleString('en-GB')}/year limit. Child gains access at 18. Available as Cash or Stocks & Shares JISA. Cannot be withdrawn before 18 (except terminal illness).</p>
           </div>
         </div>
       )}

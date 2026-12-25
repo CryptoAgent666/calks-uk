@@ -91,11 +91,11 @@ export default function MarriageAllowanceCalculator() {
             <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center">
               <p className="text-sm text-muted-foreground">You are eligible. Annual saving for the couple:</p>
               <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.saving)}</p>
-              <p className="text-sm text-muted-foreground mt-2">The lower earner transfers £{TRANSFER_AMOUNT.toLocaleString()} of their Personal Allowance to the higher earner.</p>
+              <p className="text-sm text-muted-foreground mt-2">The lower earner transfers £{TRANSFER_AMOUNT.toLocaleString('en-GB')} of their Personal Allowance to the higher earner.</p>
               <div className="text-sm text-muted-foreground mt-2 space-y-1">
                 <p>Recipient's tax falls by {formatCurrency(result.recipientSaving)}{result.recipientSaving < MAX_SAVING ? ` (capped at their tax bill, the maximum is ${formatCurrency(MAX_SAVING)})` : ''}.</p>
                 {result.transferorExtraTax > 0 && (
-                  <p>The lower earner's allowance drops to £{TRANSFEROR_PA.toLocaleString()}, so they pay {formatCurrency(result.transferorExtraTax)} more tax.</p>
+                  <p>The lower earner's allowance drops to £{TRANSFEROR_PA.toLocaleString('en-GB')}, so they pay {formatCurrency(result.transferorExtraTax)} more tax.</p>
                 )}
               </div>
             </div>
@@ -104,8 +104,8 @@ export default function MarriageAllowanceCalculator() {
               <p className="text-lg font-bold">No gain</p>
               <div className="text-sm text-muted-foreground mt-2 space-y-1">
                 <p>{result.lowerEarnerBelowPA
-                  ? `The lower earner uses all but ${formatCurrency(Math.max(0, PA - result.lowerEarner))} of their allowance, so transferring £${TRANSFER_AMOUNT.toLocaleString()} raises their tax by ${formatCurrency(result.transferorExtraTax)}, at least as much as the ${formatCurrency(result.recipientSaving)} their partner saves.`
-                  : `Both of you earn more than £${PA.toLocaleString()}. The lower earner could still transfer £${TRANSFER_AMOUNT.toLocaleString()}, but their tax would rise by ${formatCurrency(result.transferorExtraTax)}, at least as much as the ${formatCurrency(result.recipientSaving)} their partner saves.`}</p>
+                  ? `The lower earner uses all but ${formatCurrency(Math.max(0, PA - result.lowerEarner))} of their allowance, so transferring £${TRANSFER_AMOUNT.toLocaleString('en-GB')} raises their tax by ${formatCurrency(result.transferorExtraTax)}, at least as much as the ${formatCurrency(result.recipientSaving)} their partner saves.`
+                  : `Both of you earn more than £${PA.toLocaleString('en-GB')}. The lower earner could still transfer £${TRANSFER_AMOUNT.toLocaleString('en-GB')}, but their tax would rise by ${formatCurrency(result.transferorExtraTax)}, at least as much as the ${formatCurrency(result.recipientSaving)} their partner saves.`}</p>
               </div>
             </div>
           ) : (
@@ -113,12 +113,12 @@ export default function MarriageAllowanceCalculator() {
               <p className="text-lg font-bold text-destructive">Not Eligible</p>
               <div className="text-sm text-muted-foreground mt-2 space-y-1">
                 {result.higherEarnerEligible && !result.lowerEarnerEligible && (
-                  <p>{`The lower earner would pay ${region === 'scotland' ? '42%' : 'higher-rate'} tax once their allowance fell to £${TRANSFEROR_PA.toLocaleString()}, so they cannot make the transfer.`}</p>
+                  <p>{`The lower earner would pay ${region === 'scotland' ? '42%' : 'higher-rate'} tax once their allowance fell to £${TRANSFEROR_PA.toLocaleString('en-GB')}, so they cannot make the transfer.`}</p>
                 )}
                 {!result.higherEarnerEligible && (
                   <p>{region === 'scotland'
-                    ? `The higher earner must pay the starter, basic or intermediate rate (earn between £${(PA + 1).toLocaleString()} and £${result.limit.toLocaleString()}).`
-                    : `The higher earner must be a basic rate taxpayer (earn between £${(PA + 1).toLocaleString()} and £${result.limit.toLocaleString()}).`}</p>
+                    ? `The higher earner must pay the starter, basic or intermediate rate (earn between £${(PA + 1).toLocaleString('en-GB')} and £${result.limit.toLocaleString('en-GB')}).`
+                    : `The higher earner must be a basic rate taxpayer (earn between £${(PA + 1).toLocaleString('en-GB')} and £${result.limit.toLocaleString('en-GB')}).`}</p>
                 )}
               </div>
             </div>
@@ -127,9 +127,9 @@ export default function MarriageAllowanceCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p className="font-medium text-foreground">Marriage Allowance conditions:</p>
             <p>You must be married or in a civil partnership.</p>
-            <p>One partner normally earns less than £{PA.toLocaleString()} (Personal Allowance); above that the transfer usually gains nothing.</p>
-            <p>The other partner pays basic rate (earns up to £{RECIPIENT_LIMIT.ruk.toLocaleString()}), or in Scotland the starter, basic or intermediate rate (up to £{RECIPIENT_LIMIT.scotland.toLocaleString()}).</p>
-            <p>Enter income after any pension contributions taken from pay before tax. Pension contributions paid under relief at source and Gift Aid donations extend the basic-rate band by their gross amount, so a partner earning a little over £{RECIPIENT_LIMIT.ruk.toLocaleString()} can still count as a basic-rate taxpayer.</p>
+            <p>One partner normally earns less than £{PA.toLocaleString('en-GB')} (Personal Allowance); above that the transfer usually gains nothing.</p>
+            <p>The other partner pays basic rate (earns up to £{RECIPIENT_LIMIT.ruk.toLocaleString('en-GB')}), or in Scotland the starter, basic or intermediate rate (up to £{RECIPIENT_LIMIT.scotland.toLocaleString('en-GB')}).</p>
+            <p>Enter income after any pension contributions taken from pay before tax. Pension contributions paid under relief at source and Gift Aid donations extend the basic-rate band by their gross amount, so a partner earning a little over £{RECIPIENT_LIMIT.ruk.toLocaleString('en-GB')} can still count as a basic-rate taxpayer.</p>
             <p>You can backdate a claim to 6 April 2022: four earlier tax years worth up to £1,008, on top of £252 for this year.</p>
           </div>
         </div>

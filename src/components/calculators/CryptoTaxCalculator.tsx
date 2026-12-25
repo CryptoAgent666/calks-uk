@@ -79,9 +79,9 @@ export default function CryptoTaxCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p className="font-medium text-foreground">UK Crypto Tax Rules:</p>
             <p>Crypto is treated as a capital asset: CGT applies when you sell, swap, gift or spend it.</p>
-            <p>Annual exempt amount: <span className="font-medium text-foreground">£{CGT_ALLOWANCE.toLocaleString()}</span> (2026/27)</p>
+            <p>Annual exempt amount: <span className="font-medium text-foreground">£{CGT_ALLOWANCE.toLocaleString('en-GB')}</span> (2026/27)</p>
             <p>Basic rate: <span className="font-medium text-foreground">18%</span> | Higher rate: <span className="font-medium text-foreground">24%</span> (from Oct 2024)</p>
-            <p>Losses in the same tax year are set off in full. Losses brought forward only reduce gains down to the £{CGT_ALLOWANCE.toLocaleString()} exempt amount, and the rest carries on to later years.</p>
+            <p>Losses in the same tax year are set off in full. Losses brought forward only reduce gains down to the £{CGT_ALLOWANCE.toLocaleString('en-GB')} exempt amount, and the rest carries on to later years.</p>
             {result.bfUsed > 0 && <p>Brought-forward losses used this year: <span className="font-medium text-foreground">{formatCurrency(result.bfUsed)}</span></p>}
             {result.lossesCarriedForward > 0 && <p>Losses left to carry forward: <span className="font-medium text-foreground">{formatCurrency(result.lossesCarriedForward)}</span></p>}
           </div>

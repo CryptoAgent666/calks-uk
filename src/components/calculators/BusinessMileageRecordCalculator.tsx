@@ -134,7 +134,7 @@ export default function BusinessMileageRecordCalculator() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 animate-fade-in-up">
-        <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Total Miles</p><p className="text-xl font-bold text-primary">{totalMiles.toLocaleString()}</p></div>
+        <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Total Miles</p><p className="text-xl font-bold text-primary">{totalMiles.toLocaleString('en-GB')}</p></div>
         <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">HMRC Claim</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(totalClaim)}</p></div>
         <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Trips Logged</p><p className="text-xl font-bold">{trips.length}</p></div>
       </div>
@@ -143,7 +143,7 @@ export default function BusinessMileageRecordCalculator() {
         <table className="w-full text-sm">
           <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Tax year</th><th className="text-right py-2 font-medium text-muted-foreground">First 10,000</th><th className="text-right py-2 font-medium text-muted-foreground">Above 10,000</th><th className="text-right py-2 font-medium text-muted-foreground">Claim</th></tr></thead>
           <tbody>{years.map((y) => (
-            <tr key={y.year} className="border-b border-border/50"><td className="py-1.5">{taxYearLabel(y.year)}</td><td className="text-right tabular-nums">{y.firstMiles.toLocaleString()} at {y.rates.first}p</td><td className="text-right tabular-nums">{y.overMiles.toLocaleString()} at {y.rates.over}p</td><td className="text-right tabular-nums">{formatCurrency(y.claim)}</td></tr>
+            <tr key={y.year} className="border-b border-border/50"><td className="py-1.5">{taxYearLabel(y.year)}</td><td className="text-right tabular-nums">{y.firstMiles.toLocaleString('en-GB')} at {y.rates.first}p</td><td className="text-right tabular-nums">{y.overMiles.toLocaleString('en-GB')} at {y.rates.over}p</td><td className="text-right tabular-nums">{formatCurrency(y.claim)}</td></tr>
           ))}</tbody>
         </table>
       )}

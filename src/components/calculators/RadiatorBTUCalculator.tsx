@@ -89,15 +89,15 @@ export default function RadiatorBTUCalculator() {
       {result.btu > 0 && (
         <div className="space-y-3 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">BTU Required</p><p className="text-xl font-bold text-primary">{result.btu.toLocaleString()}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Watts Required</p><p className="text-lg font-bold">{result.watts.toLocaleString()} W</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">BTU With 15% Margin</p><p className="text-lg font-bold">{result.marginBtu.toLocaleString()}</p></div>
+            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">BTU Required</p><p className="text-xl font-bold text-primary">{result.btu.toLocaleString('en-GB')}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Watts Required</p><p className="text-lg font-bold">{result.watts.toLocaleString('en-GB')} W</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">BTU With 15% Margin</p><p className="text-lg font-bold">{result.marginBtu.toLocaleString('en-GB')}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Room Volume</p><p className="text-lg font-bold">{result.volume.toFixed(1)} m³</p></div>
           </div>
           <p className="text-sm text-muted-foreground">
             {result.factor === 1
               ? 'Catalogue ratings are at ΔT50, so compare these figures with them directly. If your radiators run cooler than that, choose a lower water temperature above.'
-              : `At ΔT${result.deltaT} a radiator gives about ${Math.round(result.factor * 100)}% of its ΔT50 rating, so look for a catalogue rating of about ${result.ratedBtu.toLocaleString()} BTU/h (${result.ratedWatts.toLocaleString()} W) at ΔT50, or ${result.ratedMarginBtu.toLocaleString()} BTU/h with the margin.`}
+              : `At ΔT${result.deltaT} a radiator gives about ${Math.round(result.factor * 100)}% of its ΔT50 rating, so look for a catalogue rating of about ${result.ratedBtu.toLocaleString('en-GB')} BTU/h (${result.ratedWatts.toLocaleString('en-GB')} W) at ΔT50, or ${result.ratedMarginBtu.toLocaleString('en-GB')} BTU/h with the margin.`}
             {result.ratedMarginBtu > TWO_RADIATORS_BTU && ' Above about 8,000 BTU/h, two radiators are usually more practical than one.'}
           </p>
           <p className="text-xs text-muted-foreground">A rule of thumb for choosing a radiator, not a heat-loss survey. Size an open-plan kitchen as a living room. A new heating system or a heat pump needs a proper room-by-room calculation from the installer.</p>

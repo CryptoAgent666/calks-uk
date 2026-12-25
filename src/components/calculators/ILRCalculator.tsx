@@ -84,7 +84,7 @@ export default function ILRCalculator() {
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Required</p><p className="text-lg font-bold">{result.info.yearsRequired} years</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">ILR Fee</p><p className="text-lg font-bold">£{ILR_FEE.toLocaleString()}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">ILR Fee</p><p className="text-lg font-bold">£{ILR_FEE.toLocaleString('en-GB')}</p></div>
             {result.info.continuousResidenceAppendix ? (
               <div className={`rounded-xl p-4 text-center ${result.absenceOk ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Absence Limit (any 12 months)</p><p className={`text-lg font-bold ${result.absenceOk ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{absenceDays}/{MAX_ABSENCE_12M} days</p></div>
             ) : (

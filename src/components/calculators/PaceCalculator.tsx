@@ -1,92 +1,146 @@
-import { useState, useMemo } from 'react'
+import { useState } from 'react'
 
 type Mode = 'pace' | 'time' | 'distance'
+type Unit = 'km' | 'mile'
 
-function calculate(mode: Mode, distanceKm: number, hours: number, minutes: number, seconds: number, paceMin: number, paceSec: number) {
-  const totalSeconds = hours * 3600 + minutes * 60 + seconds
-  const paceSeconds = paceMin * 60 + paceSec
+const KM_PER_MILE = 1.609344
+const MARATHON_KM = 42.195
+const HALF_KM = 21.0975
 
-  if (mode === 'pace' && distanceKm > 0 && totalSeconds > 0) {
-    const pacePerKm = totalSeconds / distanceKm
-    const pacePerMile = pacePerKm * 1.60934
-    const speedKmh = (distanceKm / totalSeconds) * 3600
-    return { pacePerKm, pacePerMile, speedKmh, totalSeconds, distanceKm }
-  }
-  if (mode === 'time' && distanceKm > 0 && paceSeconds > 0) {
-    const total = distanceKm * paceSeconds
-    const speedKmh = (distanceKm / total) * 3600
-    return { pacePerKm: paceSeconds, pacePerMile: paceSeconds * 1.60934, speedKmh, totalSeconds: total, distanceKm }
-  }
-  if (mode === 'distance' && totalSeconds > 0 && paceSeconds > 0) {
-    const dist = totalSeconds / paceSeconds
-    return { pacePerKm: paceSeconds, pacePerMile: paceSeconds * 1.60934, speedKmh: (dist / totalSeconds) * 3600, totalSeconds, distanceKm: dist }
-  }
-  return null
+const RACES = [
+  { label: '5K', km: 5 },
+  { label: '10K', km: 10 },
+  { label: 'Half marathon', km: HALF_KM },
+  { label: 'Marathon', km: MARATHON_KM },
+]
+
+const num = (v: string) => Math.max(0, parseFloat(v.replace(/[,\s]/g, '')) || 0)
+const seconds = (h: string, m: string, s: string) => num(h) * 3600 + num(m) * 60 + num(s)
+
+function calculate(mode: Mode, distanceKm: number, timeSec: number, pacePerKm: number) {
+  if (mode === 'pace') return distanceKm > 0 && timeSec > 0 ? { km: distanceKm, time: timeSec, perKm: timeSec / distanceKm } : null
+  if (mode === 'time') return distanceKm > 0 && pacePerKm > 0 ? { km: distanceKm, time: distanceKm * pacePerKm, perKm: pacePerKm } : null
+  return timeSec > 0 && pacePerKm > 0 ? { km: timeSec / pacePerKm, time: timeSec, perKm: pacePerKm } : null
 }
 
-const fmtTime = (secs: number) => {
-  const h = Math.floor(secs / 3600)
-  const m = Math.floor((secs % 3600) / 60)
-  const s = Math.floor(secs % 60)
-  return h > 0 ? `${h}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}` : `${m}:${s.toString().padStart(2,'0')}`
+/** To the nearest second: 5:00 per km is 8:03 per mile, not 8:02. */
+const clock = (secs: number) => {
+  const t = Math.round(secs)
+  const h = Math.floor(t / 3600)
+  const m = Math.floor((t % 3600) / 60)
+  const s = String(t % 60).padStart(2, '0')
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
 }
 
-const PRESETS = [{l:'5K',v:5},{l:'10K',v:10},{l:'Half Marathon',v:21.0975},{l:'Marathon',v:42.195}]
+/** Riegel: a time over one distance predicts another by the ratio of the distances to the power 1.06. */
+const riegel = (time: number, fromKm: number, toKm: number) => time * Math.pow(toKm / fromKm, 1.06)
+
+const decimal = (n: number, places: number) => n.toLocaleString('en-GB', { maximumFractionDigits: places })
+const button = (on: boolean) => `px-3 py-2.5 rounded-xl text-sm font-medium transition-colors border ${on ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`
+const field = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const tile = 'rounded-xl bg-muted/50 p-4 text-center'
 
 export default function PaceCalculator() {
   const [mode, setMode] = useState<Mode>('pace')
+  const [unit, setUnit] = useState<Unit>('km')
   const [dist, setDist] = useState('10')
-  const [h, setH] = useState('0')
-  const [m, setM] = useState('50')
-  const [s, setS] = useState('0')
-  const [pm, setPm] = useState('5')
-  const [ps, setPs] = useState('0')
+  const [time, setTime] = useState(['0', '50', '0'])
+  const [pace, setPace] = useState(['5', '0'])
 
-  const result = useMemo(() => calculate(mode, parseFloat(dist)||0, parseInt(h)||0, parseInt(m)||0, parseInt(s)||0, parseInt(pm)||0, parseInt(ps)||0), [mode, dist, h, m, s, pm, ps])
+  const perUnit = unit === 'km' ? 1 : KM_PER_MILE
+  const result = calculate(mode, num(dist) * perUnit, seconds(time[0], time[1], time[2]), seconds('0', pace[0], pace[1]) / perUnit)
+
+  const pickUnit = (next: Unit) => {
+    if (next === unit) return
+    const factor = next === 'mile' ? KM_PER_MILE : 1 / KM_PER_MILE
+    if (num(dist) > 0) setDist(String(+(num(dist) / factor).toFixed(4)))
+    const p = Math.round(seconds('0', pace[0], pace[1]) * factor)
+    if (p > 0) setPace([String(Math.floor(p / 60)), String(p % 60)])
+    setUnit(next)
+  }
+
+  const units = result ? result.km / perUnit : 0
+  const splits = result && units >= 1 && units <= 100 ? Array.from({ length: Math.ceil(units - 1e-6) }, (_, i) => Math.min(i + 1, units)) : []
+  // The formula suits races of a mile or so up to a marathon
+  const predictions = result && mode !== 'distance' && result.km >= 1.5 && result.km <= MARATHON_KM + 0.01 ? RACES.filter((r) => Math.abs(r.km - result.km) > 0.05) : []
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-2">
-        {([{v:'pace' as Mode,l:'Calculate Pace'},{v:'time' as Mode,l:'Calculate Time'},{v:'distance' as Mode,l:'Calculate Distance'}]).map(o => (
-          <button key={o.v} onClick={() => setMode(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
+        {([['pace', 'Calculate Pace'], ['time', 'Calculate Time'], ['distance', 'Calculate Distance']] as [Mode, string][]).map(([v, l]) => (
+          <button key={v} onClick={() => setMode(v)} aria-pressed={mode === v} className={button(mode === v)}>{l}</button>
         ))}
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <button onClick={() => pickUnit('km')} aria-pressed={unit === 'km'} className={button(unit === 'km')}>Kilometres</button>
+        <button onClick={() => pickUnit('mile')} aria-pressed={unit === 'mile'} className={button(unit === 'mile')}>Miles</button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {mode !== 'distance' && (
           <div>
-            <label className="block text-sm font-medium mb-2">Distance (km)</label>
-            <input type="number" min="0" step="0.01" value={dist} onChange={(e) => setDist(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Distance (km)" />
-            <div className="flex gap-2 mt-2">{PRESETS.map(p => <button key={p.l} onClick={() => setDist(p.v.toString())} className="px-2 py-1 rounded-lg bg-muted text-xs font-medium hover:bg-accent transition-colors">{p.l}</button>)}</div>
+            <label className="block text-sm font-medium mb-2" htmlFor="pace-distance">Distance ({unit === 'km' ? 'km' : 'miles'})</label>
+            <input id="pace-distance" type="number" min="0" step="any" value={dist} onChange={(e) => setDist(e.target.value)} className={field} />
+            <div className="flex flex-wrap gap-2 mt-2">
+              {RACES.map((r) => <button key={r.label} onClick={() => setDist(String(+(r.km / perUnit).toFixed(4)))} className="px-3 py-2 rounded-lg bg-muted text-xs font-medium hover:bg-accent transition-colors">{r.label}</button>)}
+            </div>
           </div>
         )}
         {mode !== 'time' && (
-          <div>
-            <label className="block text-sm font-medium mb-2">Time</label>
+          <fieldset>
+            <legend className="block text-sm font-medium mb-2">Time</legend>
             <div className="grid grid-cols-3 gap-2">
-              <div><label className="block text-xs text-muted-foreground mb-1">Hours</label><input type="number" min="0" max="24" value={h} onChange={(e) => setH(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 font-medium text-center focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Hours" /></div>
-              <div><label className="block text-xs text-muted-foreground mb-1">Minutes</label><input type="number" min="0" max="59" value={m} onChange={(e) => setM(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 font-medium text-center focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Minutes" /></div>
-              <div><label className="block text-xs text-muted-foreground mb-1">Seconds</label><input type="number" min="0" max="59" value={s} onChange={(e) => setS(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 font-medium text-center focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Seconds" /></div>
+              {['Hours', 'Minutes', 'Seconds'].map((l, i) => (
+                <div key={l}><label className="block text-xs text-muted-foreground mb-1" htmlFor={`pace-time-${i}`}>{l}</label><input id={`pace-time-${i}`} type="number" min="0" value={time[i]} onChange={(e) => setTime(time.map((t, j) => (j === i ? e.target.value : t)))} className={field} /></div>
+              ))}
             </div>
-          </div>
+          </fieldset>
         )}
         {mode !== 'pace' && (
-          <div>
-            <label className="block text-sm font-medium mb-2">Pace (per km)</label>
+          <fieldset>
+            <legend className="block text-sm font-medium mb-2">Pace per {unit}</legend>
             <div className="grid grid-cols-2 gap-2">
-              <div><label className="block text-xs text-muted-foreground mb-1">Minutes</label><input type="number" min="0" max="30" value={pm} onChange={(e) => setPm(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 font-medium text-center focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Minutes" /></div>
-              <div><label className="block text-xs text-muted-foreground mb-1">Seconds</label><input type="number" min="0" max="59" value={ps} onChange={(e) => setPs(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 font-medium text-center focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Seconds" /></div>
+              {['Minutes', 'Seconds'].map((l, i) => (
+                <div key={l}><label className="block text-xs text-muted-foreground mb-1" htmlFor={`pace-pace-${i}`}>{l}</label><input id={`pace-pace-${i}`} type="number" min="0" value={pace[i]} onChange={(e) => setPace(pace.map((t, j) => (j === i ? e.target.value : t)))} className={field} /></div>
+              ))}
             </div>
-          </div>
+          </fieldset>
         )}
       </div>
 
       {result && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up">
-          <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Pace /km</p><p className="text-xl font-bold text-primary">{fmtTime(result.pacePerKm)}</p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pace /mile</p><p className="text-lg font-bold">{fmtTime(result.pacePerMile)}</p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Total Time</p><p className="text-lg font-bold">{fmtTime(result.totalSeconds)}</p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Speed</p><p className="text-lg font-bold">{result.speedKmh.toFixed(1)} km/h</p></div>
+        <div className="space-y-4 animate-fade-in-up">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Pace /km</p><p className="text-xl font-bold text-primary">{clock(result.perKm)}</p></div>
+            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Pace /mile</p><p className="text-xl font-bold text-primary">{clock(result.perKm * KM_PER_MILE)}</p></div>
+            {mode === 'distance'
+              ? <div className={tile}><p className="text-xs text-muted-foreground">Distance</p><p className="text-lg font-bold">{decimal(result.km, 2)} km</p><p className="text-xs text-muted-foreground">{decimal(result.km / KM_PER_MILE, 2)} miles</p></div>
+              : <div className={tile}><p className="text-xs text-muted-foreground">Total time</p><p className="text-lg font-bold">{clock(result.time)}</p></div>}
+            <div className={tile}><p className="text-xs text-muted-foreground">Speed</p><p className="text-lg font-bold">{(3600 / result.perKm).toFixed(1)} km/h</p><p className="text-xs text-muted-foreground">{(3600 / result.perKm / KM_PER_MILE).toFixed(1)} mph</p></div>
+          </div>
+
+          {predictions.length > 0 && (
+            <div className="rounded-xl border border-border p-4 text-sm">
+              <p className="font-medium mb-2">Predicted times at other distances</p>
+              <table className="w-full"><tbody>
+                {predictions.map((r) => (
+                  <tr key={r.label} className="border-b border-border/50 last:border-0"><td className="py-2">{r.label}</td><td className="py-2 text-right tabular-nums font-medium">{clock(riegel(result.time, result.km, r.km))}</td></tr>
+                ))}
+              </tbody></table>
+              <p className="text-xs text-muted-foreground mt-2">Riegel formula. It assumes you have trained for the longer distance.</p>
+            </div>
+          )}
+
+          {splits.length > 0 && (
+            <details className="rounded-xl border border-border p-4 text-sm">
+              <summary className="cursor-pointer font-medium">Split times for each {unit}</summary>
+              <table className="w-full mt-3"><tbody>
+                {splits.map((d) => (
+                  <tr key={d} className="border-b border-border/50 last:border-0"><td className="py-1.5">{decimal(d, 2)} {unit === 'mile' && d !== 1 ? 'miles' : unit}</td><td className="py-1.5 text-right tabular-nums">{clock(d * perUnit * result.perKm)}</td></tr>
+                ))}
+              </tbody></table>
+            </details>
+          )}
         </div>
       )}
     </div>

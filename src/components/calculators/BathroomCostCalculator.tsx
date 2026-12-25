@@ -26,7 +26,7 @@ function calculate(type: BathroomType, hasShower: boolean, hasUnderfloor: boolea
 
   const total = suite + labour + tiling + plumbing + electrical + shower + underfloor
 
-  return { suite, labour, tiling, plumbing, electrical, shower, underfloor, total, days: Math.round(info.days * scale), info }
+  return { suite, labour, tiling, plumbing, electrical, shower, underfloor, total, days: info.days * scale, info }
 }
 
 export default function BathroomCostCalculator() {
@@ -41,23 +41,23 @@ export default function BathroomCostCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-2">
         {(Object.entries(TYPES) as [BathroomType, typeof TYPES[BathroomType]][]).map(([k, v]) => (
-          <button key={k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+          <button key={k} type="button" aria-pressed={type === k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
             <div className="font-medium">{v.name}</div>
             <div className={`text-xs ${type === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>Suite ~{formatCurrency(v.suiteCost)}</div>
           </button>
         ))}
       </div>
       <div className="space-y-2">
-        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={shower} onChange={(e) => setShower(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Walk-in shower or shower enclosure</span></label>
+        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={shower} onChange={(e) => setShower(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">New shower in a standard enclosure</span></label>
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={underfloor} onChange={(e) => setUnderfloor(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Underfloor heating (+~£600 for about 6 m²)</span></label>
-        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={enSuite} onChange={(e) => setEnSuite(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">En-suite (smaller room, ~25% less on every line)</span></label>
+        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={enSuite} onChange={(e) => setEnSuite(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Refit of an existing en-suite (~25% less on every line)</span></label>
       </div>
 
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Estimated Total Cost ({result.info.name})</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.total)}</p>
-          <p className="text-sm text-muted-foreground mt-1">~{result.days} days work</p>
+          <p className="text-sm text-muted-foreground mt-1">about {result.days} days of work</p>
         </div>
         <table className="w-full text-sm">
           <tbody>
@@ -70,7 +70,8 @@ export default function BathroomCostCalculator() {
             {result.underfloor > 0 && <tr className="border-b border-border/50"><td className="py-2">Underfloor Heating</td><td className="text-right tabular-nums">{formatCurrency(result.underfloor)}</td></tr>}
           </tbody>
         </table>
-        <p className="text-xs text-muted-foreground">Totals with a shower follow Checkatrade&rsquo;s March 2026 ballpark figures: about £4,000 for a basic refresh, £7,000 on average and £14,000 or more for a luxury job. The split across lines is our own estimate.</p>
+        <p className="text-xs text-muted-foreground">Totals with a shower follow Checkatrade&rsquo;s March 2026 ballpark figures: about £4,000 for a basic refresh, £7,000 on average and £14,000 or more for a luxury job. The split across lines is our own estimate. A walk-in shower costs more than the shower line here, about £2,100 plus VAT supplied and fitted, and a whole wet room averages about £9,000. A new en-suite where there is none averages about £7,000. Ask whether each quote includes VAT.</p>
+        <p className="text-xs text-muted-foreground">If the house was built or refurbished before 2000, have old floor tiles, textured ceilings, boxing and cisterns checked for asbestos before anyone rips them out. Leave electrical work in a bathroom to a registered electrician.</p>
       </div>
     </div>
   )

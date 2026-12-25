@@ -18,6 +18,7 @@ export function initScrollRegions(): void {
   }
   later()
   window.addEventListener('resize', later)
+  document.addEventListener('toggle', later, true) // a table inside <details> has no width until it opens
   // Tabs, options and new figures can add a table or make one wider
   document.querySelector('[data-calc-root]')?.addEventListener('input', later)
   document.querySelector('[data-calc-root]')?.addEventListener('click', later)

@@ -63,7 +63,7 @@ export default function CorporationTaxCalculator() {
         </div>
         <div className="flex flex-wrap gap-2 mt-3">
           {[30_000, 50_000, 100_000, 150_000, 250_000, 500_000].map((a) => (
-            <button key={a} onClick={() => setProfit(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a / 1000}K</button>
+            <button key={a} onClick={() => setProfit(a.toLocaleString('en-GB'))} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a / 1000}K</button>
           ))}
         </div>
       </div>

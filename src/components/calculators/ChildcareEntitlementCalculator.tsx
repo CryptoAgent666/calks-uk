@@ -113,7 +113,7 @@ export default function ChildcareEntitlementCalculator() {
         <table className="w-full text-sm">
           <tbody>
             <tr className="border-b border-border/50"><td className="py-2">Annual childcare cost</td><td className="text-right tabular-nums">{formatCurrency(result.annualCost)}</td></tr>
-            <tr className="border-b border-border/50"><td className="py-2 text-green-600">Funded hours ({result.maxFundedHours > 0 ? `${result.fundedHours.toLocaleString()} of ${result.maxFundedHours.toLocaleString()} a year` : 'none on this route'})</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.freeValue)}</td></tr>
+            <tr className="border-b border-border/50"><td className="py-2 text-green-600">Funded hours ({result.maxFundedHours > 0 ? `${result.fundedHours.toLocaleString('en-GB')} of ${result.maxFundedHours.toLocaleString('en-GB')} a year` : 'none on this route'})</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.freeValue)}</td></tr>
             <tr className="border-b border-border/50"><td className="py-2 text-green-600">Tax-Free Childcare ({result.tfcEligible ? '20%, max £2,000' : 'working households only'})</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.tfcTopUp)}</td></tr>
             <tr className="font-semibold"><td className="py-2">You Pay</td><td className="text-right tabular-nums">{formatCurrency(result.finalCost)}</td></tr>
           </tbody>

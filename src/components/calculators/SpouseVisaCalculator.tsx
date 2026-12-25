@@ -98,18 +98,18 @@ export default function SpouseVisaCalculator() {
       <div className="space-y-4 animate-fade-in-up">
         <div className={`rounded-2xl p-6 text-center ${result.meetsWithSavings ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>
           {result.meetsWithSavings ? (
-            <><p className="text-lg font-bold text-green-700 dark:text-green-400">You meet the income requirement!</p><p className="text-sm text-muted-foreground mt-1">Effective income: {formatCurrency(result.effectiveIncome)} (min: £{result.required.toLocaleString()})</p></>
+            <><p className="text-lg font-bold text-green-700 dark:text-green-400">You meet the income requirement!</p><p className="text-sm text-muted-foreground mt-1">Effective income: {formatCurrency(result.effectiveIncome)} (min: £{result.required.toLocaleString('en-GB')})</p></>
           ) : (
-            <><p className="text-lg font-bold text-destructive">Income requirement not met</p><p className="text-sm text-muted-foreground mt-1">Minimum: £{result.required.toLocaleString()}. Shortfall: {formatCurrency(result.shortfall)}/year. You would need {formatCurrency(result.savingsNeeded)} in savings in total, {formatCurrency(result.extraSavings)} more than you have.</p></>
+            <><p className="text-lg font-bold text-destructive">Income requirement not met</p><p className="text-sm text-muted-foreground mt-1">Minimum: £{result.required.toLocaleString('en-GB')}. Shortfall: {formatCurrency(result.shortfall)}/year. You would need {formatCurrency(result.savingsNeeded)} in savings in total, {formatCurrency(result.extraSavings)} more than you have.</p></>
           )}
         </div>
         <div className="rounded-2xl bg-destructive/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Total Visa Cost</p>
           <p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(result.grandTotal)}</p>
-          <p className="text-sm text-muted-foreground mt-1">Visa fee: £{result.fee.toLocaleString()} + IHS: {formatCurrency(result.ihsTotal)}{result.dependantFees > 0 ? ` + dependants: ${formatCurrency(result.dependantFees)}` : ''}</p>
+          <p className="text-sm text-muted-foreground mt-1">Visa fee: £{result.fee.toLocaleString('en-GB')} + IHS: {formatCurrency(result.ihsTotal)}{result.dependantFees > 0 ? ` + dependants: ${formatCurrency(result.dependantFees)}` : ''}</p>
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>Minimum income: <span className="font-medium text-foreground">£{MIN_INCOME.toLocaleString()}</span> (from April 2024). The Migration Advisory Committee reported in June 2025 and advised against the planned rise to £38,700; the Immigration Rules have not changed, so £29,000 still applies.</p>
+          <p>Minimum income: <span className="font-medium text-foreground">£{MIN_INCOME.toLocaleString('en-GB')}</span> (from April 2024). The Migration Advisory Committee reported in June 2025 and advised against the planned rise to £38,700; the Immigration Rules have not changed, so £29,000 still applies.</p>
           {route === 'inside' && transitional && <p className="mt-1">Old threshold: £18,600, plus £3,800 for the first child and £2,400 for each further child who is not British or settled, capped at £29,000. It applies only if your first partner (or fiancé) application was made before 11 April 2024 and you are extending with the same partner.</p>}
           <p className="mt-1">Savings over £16,000 can supplement income (excess ÷ 2.5 added to income); they must have been held for at least 6 months. Your own earnings count only when you apply from inside the UK.</p>
           <p className="mt-1">If your UK partner gets Carer's Allowance, PIP, Disability Living Allowance, Attendance Allowance or certain other disability or carer benefits, the minimum income figure does not apply; you instead show adequate maintenance without relying on further public funds. This calculator does not model that test.</p>

@@ -106,20 +106,20 @@ export default function MileageAllowanceCalculator() {
           {vehicle === 'car' && m > 0 && (
             <div className="rounded-xl border border-border p-4 text-sm space-y-1">
               {m <= 10_000 ? (
-                <p>{m.toLocaleString()} miles x 55p = {formatCurrency(result.mileagePayment)}</p>
+                <p>{m.toLocaleString('en-GB')} miles x 55p = {formatCurrency(result.mileagePayment)}</p>
               ) : (
                 <>
                   <p>First 10,000 miles x 55p = {formatCurrency(10_000 * CAR_FIRST_10K)}</p>
-                  <p>Remaining {(m - 10_000).toLocaleString()} miles x 25p = {formatCurrency((m - 10_000) * CAR_OVER_10K)}</p>
+                  <p>Remaining {(m - 10_000).toLocaleString('en-GB')} miles x 25p = {formatCurrency((m - 10_000) * CAR_OVER_10K)}</p>
                 </>
               )}
-              {result.passengerPayment > 0 && <p>Passenger allowance: {pm.toLocaleString()} passenger miles x 5p = {formatCurrency(result.passengerPayment)} (only if your employer pays it; no tax relief otherwise)</p>}
+              {result.passengerPayment > 0 && <p>Passenger allowance: {pm.toLocaleString('en-GB')} passenger miles x 5p = {formatCurrency(result.passengerPayment)} (only if your employer pays it; no tax relief otherwise)</p>}
             </div>
           )}
 
           {cmp && (
             <div className="rounded-xl border border-border p-4 text-sm space-y-1" role="status">
-              <p>Your employer pays {formatCurrency(cmp.paid)} ({m.toLocaleString()} miles x {ep}p) against the approved amount of {formatCurrency(result.mileagePayment)}.</p>
+              <p>Your employer pays {formatCurrency(cmp.paid)} ({m.toLocaleString('en-GB')} miles x {ep}p) against the approved amount of {formatCurrency(result.mileagePayment)}.</p>
               {cmp.relief > 0 && (
                 <p>You can claim <strong>{formatCurrency(cmp.relief)}</strong> of Mileage Allowance Relief. It comes off your taxable pay, so it saves {formatCurrency(cmp.relief * 0.2)} at the 20% basic rate or {formatCurrency(cmp.relief * 0.4)} at 40%. Claim through HMRC&apos;s online service, or on your Self Assessment return if you file one. Passenger miles do not count towards it.</p>
               )}
@@ -135,7 +135,7 @@ export default function MileageAllowanceCalculator() {
       {vehicle === 'car' && (
         <p className="text-xs text-muted-foreground">
           Rates shown are for 2026/27. The 55p rate is now permanent, and Budget 2026 plans to raise the rate above 10,000 miles from 25p to 35p from 6 April 2027.
-          {m > 10_000 && ` The same ${m.toLocaleString()} miles in 2027/28 would come to ${formatCurrency(result.total2027)}.`}
+          {m > 10_000 && ` The same ${m.toLocaleString('en-GB')} miles in 2027/28 would come to ${formatCurrency(result.total2027)}.`}
         </p>
       )}
     </div>

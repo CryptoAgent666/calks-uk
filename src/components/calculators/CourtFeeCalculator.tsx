@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
 // Civil court fees England & Wales (EX50; issue fees checked against gov.uk/make-court-claim-for-money/court-fees, 27 Sep 2026)
-const MONEY_CLAIM_FEES = [
+const MONEY_CLAIM_FEES: ({ upTo: number; fee: number } | { upTo: number; feePct: number })[] = [
   { upTo: 300, fee: 35 },
   { upTo: 500, fee: 50 },
   { upTo: 1_000, fee: 70 },
@@ -61,7 +61,7 @@ export default function CourtFeeCalculator() {
           <input type="text" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="5,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Claim Amount" /></div>
         <div className="flex flex-wrap gap-2 mt-3">
           {[1_000, 5_000, 10_000, 25_000, 50_000, 100_000].map(a => (
-            <button key={a} onClick={() => setAmount(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a >= 1000 ? `${a/1000}K` : a}</button>
+            <button key={a} onClick={() => setAmount(a.toLocaleString('en-GB'))} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a >= 1000 ? `${a/1000}K` : a}</button>
           ))}
         </div>
         <p className="text-xs text-muted-foreground mt-2">Money Claim Online takes claims up to £99,999.99. A claim of £100,000 or more is issued on paper form N1, at the same fee.</p>

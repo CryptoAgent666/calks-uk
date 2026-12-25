@@ -86,9 +86,9 @@ export default function VATThresholdCalculator() {
       <div className="space-y-4 animate-fade-in-up">
         <div className={`rounded-2xl p-6 text-center ${result.mustRegister || result.forwardLook ? 'bg-destructive/10' : result.pctOfThreshold > 80 ? 'bg-orange-100 dark:bg-orange-950' : 'bg-green-100 dark:bg-green-950'}`}>
           {result.mustRegister ? (
-            <><p className="text-lg font-bold text-destructive">You must register for VAT</p><p className="text-sm text-muted-foreground mt-1">Your rolling 12-month turnover ({formatCurrency(result.rolling12)}) is over the £{VAT_THRESHOLD.toLocaleString()} threshold. Register within 30 days of the end of the month you went over; VAT applies from the first day of the second month after it. If you went over only temporarily, you can apply to HMRC for a registration exception instead.</p></>
+            <><p className="text-lg font-bold text-destructive">You must register for VAT</p><p className="text-sm text-muted-foreground mt-1">Your rolling 12-month turnover ({formatCurrency(result.rolling12)}) is over the £{VAT_THRESHOLD.toLocaleString('en-GB')} threshold. Register within 30 days of the end of the month you went over; VAT applies from the first day of the second month after it. If you went over only temporarily, you can apply to HMRC for a registration exception instead.</p></>
           ) : result.forwardLook ? (
-            <><p className="text-lg font-bold text-destructive">Register now: forward-look test</p><p className="text-sm text-muted-foreground mt-1">You expect more than £{VAT_THRESHOLD.toLocaleString()} of taxable sales in the next 30 days alone. Register by the end of that 30-day period; VAT applies from the date you realised.</p></>
+            <><p className="text-lg font-bold text-destructive">Register now: forward-look test</p><p className="text-sm text-muted-foreground mt-1">You expect more than £{VAT_THRESHOLD.toLocaleString('en-GB')} of taxable sales in the next 30 days alone. Register by the end of that 30-day period; VAT applies from the date you realised.</p></>
           ) : (
             <><p className="text-sm text-muted-foreground">Rolling 12-Month Turnover</p><p className="text-3xl font-bold mt-1">{formatCurrency(result.rolling12)}</p><p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.headroom)} headroom before VAT registration</p></>
           )}
@@ -97,7 +97,7 @@ export default function VATThresholdCalculator() {
         <div className="w-full bg-muted rounded-full h-4 overflow-hidden">
           <div className={`h-4 rounded-full transition-all ${result.mustRegister ? 'bg-red-500' : result.pctOfThreshold > 80 ? 'bg-orange-500' : 'bg-green-500'}`} style={{ width: `${Math.min(result.pctOfThreshold, 100)}%` }} />
         </div>
-        <div className="flex justify-between text-xs text-muted-foreground"><span>£0</span><span className="font-medium">£{VAT_THRESHOLD.toLocaleString()} threshold</span></div>
+        <div className="flex justify-between text-xs text-muted-foreground"><span>£0</span><span className="font-medium">£{VAT_THRESHOLD.toLocaleString('en-GB')} threshold</span></div>
 
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">% of Threshold</p><p className="text-lg font-bold">{result.pctOfThreshold.toFixed(0)}%</p></div>
@@ -108,7 +108,7 @@ export default function VATThresholdCalculator() {
         </div>
         {!result.mustRegister && (
           <p className="text-xs text-muted-foreground">
-            Projection assumes each future month brings in {formatCurrency(simpleMode ? sm : result.avgMonthly)}{simpleMode ? '' : ', your average since you started trading'}. The rolling total is always the latest 12 months, so a steady business only goes over if it averages more than £{(VAT_THRESHOLD / 12).toLocaleString()} a month.
+            Projection assumes each future month brings in {formatCurrency(simpleMode ? sm : result.avgMonthly)}{simpleMode ? '' : ', your average since you started trading'}. The rolling total is always the latest 12 months, so a steady business only goes over if it averages more than £{(VAT_THRESHOLD / 12).toLocaleString('en-GB')} a month.
           </p>
         )}
       </div>

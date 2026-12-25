@@ -79,7 +79,7 @@ export default function CapitalGainsTaxCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4"><p className="text-xs text-muted-foreground">Total Gain</p><p className="text-lg font-bold">{formatCurrency(result.gain)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4"><p className="text-xs text-muted-foreground">Annual Exempt (£{ANNUAL_EXEMPT.toLocaleString()})</p><p className="text-lg font-bold text-green-600">-{formatCurrency(Math.min(g, ANNUAL_EXEMPT))}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4"><p className="text-xs text-muted-foreground">Annual Exempt (£{ANNUAL_EXEMPT.toLocaleString('en-GB')})</p><p className="text-lg font-bold text-green-600">-{formatCurrency(Math.min(g, ANNUAL_EXEMPT))}</p></div>
             <div className="rounded-xl bg-destructive/10 p-4"><p className="text-xs text-muted-foreground">CGT to Pay</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.cgt)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4"><p className="text-xs text-muted-foreground">Effective Rate</p><p className="text-lg font-bold">{formatPercent(result.effectiveRate)}</p></div>
           </div>

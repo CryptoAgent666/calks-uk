@@ -49,7 +49,7 @@ export default function BreakEvenCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Break-Even Point</p>
-            <p className="text-3xl font-bold text-primary mt-1">{result.breakEvenUnits.toLocaleString()} units per {period}</p>
+            <p className="text-3xl font-bold text-primary mt-1">{result.breakEvenUnits.toLocaleString('en-GB')} units per {period}</p>
             <p className="text-sm text-muted-foreground mt-1">Revenue at that many whole units: {formatCurrency(result.breakEvenRevenue)} per {period}</p>
           </div>
           <div className="grid grid-cols-2 gap-3">

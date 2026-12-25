@@ -74,7 +74,7 @@ export default function InheritanceTaxCalculator() {
         </div>
         <div className="flex flex-wrap gap-2 mt-3">
           {[325_000, 500_000, 750_000, 1_000_000, 2_000_000].map((a) => (
-            <button key={a} onClick={() => setEstate(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a >= 1_000_000 ? `${a / 1_000_000}M` : `${a / 1000}K`}</button>
+            <button key={a} onClick={() => setEstate(a.toLocaleString('en-GB'))} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a >= 1_000_000 ? `${a / 1_000_000}M` : `${a / 1000}K`}</button>
           ))}
         </div>
         <p className="text-xs text-muted-foreground mt-2">Everything owned less debts, before any spouse, charity or other exemptions.</p>

@@ -34211,8 +34211,8 @@
       "change_frequency": "",
       "note": "Upward caps 2026/27: RV up to £20,000 (£28,000 London) 5%; to £100,000 15%; above 30%. 2027/28: 10%/25%/25% + inflation; 2028/29: 25%/40%/25% + inflation. Page previously quoted 2023-list caps (5%/7.5%/10%).",
       "official_value": "5% / 15% / 30%",
-      "verified_date": "2026-09-28",
-      "verify_method": "site-improvement-2026-09-28",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35",
       "confidence": "high",
       "changes_next_fy": "Year-2 caps apply from April 2027"
     },
@@ -34326,9 +34326,10 @@
       "change_frequency": "",
       "note": "Wales 2026/27: retail 35.0p (shops, kiosks, pharmacies, post offices below £51,000), standard 50.2p, higher 51.5p above £100,000.",
       "official_value": "35.0p retail / 50.2p / 51.5p",
-      "verified_date": "2026-09-28",
-      "verify_method": "site-improvement-2026-09-28",
-      "confidence": "high"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35",
+      "confidence": "high",
+      "changes_next_fy": "2027/28: 36.2p / 51.9p / 54.1p (written statement of 16 December 2026)"
     },
     {
       "key": "wales_sbrr_thresholds_2026_27",
@@ -34347,11 +34348,12 @@
       "source_url": "https://businesswales.gov.wales/non-domestic-rates-small-business-rates-relief",
       "status": "current",
       "change_frequency": "",
-      "note": "Taper (12,000 − RV)/6,000; post offices 100% to £9,000 and 50% £9,001-£12,000; childcare 100%.",
+      "note": "At most two properties per business in each council area; registered childcare 100%; post offices 100% to £9,000, 50% to £12,000.",
       "official_value": "100% to £6,000, nil at £12,000",
-      "verified_date": "2026-09-28",
-      "verify_method": "site-improvement-2026-09-28",
-      "confidence": "high"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35",
+      "confidence": "high",
+      "changes_next_fy": "2027/28: 100% to £8,000, part relief to £14,000"
     },
     {
       "key": "wales_food_drink_hospitality_relief_2026_27",
@@ -34417,10 +34419,10 @@
       "source_url": "https://www.gov.scot/publications/local-government-finance-circular-7-2026-non-domestic-rates-relief-guidance/",
       "status": "current",
       "change_frequency": "",
-      "note": "Single property: £12,001-£15,000 relief % = 100 − 75 × (1 − (15,000 − RV)/3,000); £15,001-£20,000: 25 × (20,000 − RV)/5,000. Multiple properties: combined RV to £35,000 rules.",
+      "note": "Several properties: 100% if they total £12,000 or less, up to 25% on each if they total £35,000 or less.",
       "official_value": "100% to £12,000; 25% at £15,000; nil at £20,000",
-      "verified_date": "2026-09-28",
-      "verify_method": "site-improvement-2026-09-28",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35",
       "confidence": "high"
     },
     {
@@ -34437,14 +34439,14 @@
         "src/components/calculators/BusinessRatesCalculator.tsx",
         "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.gov.scot/publications/local-government-finance-circular-7-2026-non-domestic-rates-relief-guidance/",
+      "source_url": "https://www.legislation.gov.uk/ssi/2026/135/made",
       "status": "current",
       "change_frequency": "",
-      "note": "RV up to £100,000: 15% retail/hospitality/leisure; 40% licensed premises and music venues; 100% islands and remote areas; cap £110,000. Order vs SBBS not stated in guidance: calculator applies it to the bill after SBBS.",
+      "note": "RV up to £100,000: 15% retail, leisure, guest houses, licensed holiday lets; 40% hotels, pubs, restaurants, cafés (no alcohol licence needed), nightclubs, live music venues. Worked out on the daily gross rates and added to the Small Business Bonus: circular 7/2026 example £14,800 shop pays £3,915.34. Cap £110,000.",
       "official_value": "15% / 40%",
-      "verified_date": "2026-09-28",
-      "verify_method": "site-improvement-2026-09-28",
-      "confidence": "medium",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35",
+      "confidence": "high",
       "changes_next_fy": "Legislated for 2026/27 only (intended to 2029)"
     },
     {
@@ -34463,10 +34465,10 @@
       "source_url": "https://www.gov.uk/introduction-to-business-rates/self-catering-and-holiday-let-accommodation",
       "status": "current",
       "change_frequency": "",
-      "note": "England also requires 140 nights available in the coming year; Scotland needs a short-term let licence; SI 2026/692 (24 Jul 2026) removes the previous-year tests for sites with 5+ units.",
+      "note": "England also requires 140 nights available in the coming year. Scotland: licence, proof to the assessor usually by 26 May. Wales: from 1 April 2026 the 182 can be an average over two or three years, and up to 14 charity nights count.",
       "official_value": "England/Scotland 140 available + 70 let; Wales 252 + 182",
-      "verified_date": "2026-09-28",
-      "verify_method": "site-improvement-2026-09-28",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35",
       "confidence": "high"
     },
     {
@@ -38977,13 +38979,13 @@
         "src/components/calculators/BusinessRatesCalculator.tsx",
         "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.mygov.scot/non-domestic-rates-relief/reliefs-available",
+      "source_url": "https://www.legislation.gov.uk/ssi/2026/135/made",
       "status": "current",
       "change_frequency": "",
-      "note": "",
+      "note": "Covers every use in schedules 1 and 1A (retail, hospitality and leisure), at any rateable value.",
       "official_value": "100%, maximum £110,000",
-      "verified_date": "2026-11-01",
-      "verify_method": "calkcheck 2026-11-01 r17",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35",
       "confidence": "high",
       "changes_next_fy": ""
     },
@@ -50078,7 +50080,7 @@
     },
     {
       "key": "clothing_charts_ms_next_dec_2026",
-      "value": "UK 4 to 26",
+      "value": "UK 4 to 32",
       "unit": "cm",
       "law": "M&S and Next size guides",
       "theme": "consumer",
@@ -50094,12 +50096,12 @@
       "source_url": "https://www.marksandspencer.com/us/sizeguides/sizeguidewomens/sizeguidewomens-dresses.html",
       "status": "current",
       "change_frequency": "reviewed yearly",
-      "note": "Smallest size that covers the measurement, shown for both shops.",
-      "official_value": "UK 4 to 26",
+      "note": "EU = UK + 28 and US = UK - 4 for women; men: EU jacket = chest in inches + 10, EU trousers = waist in inches + 16 (Hugo Boss, Lands' End; Nike one size higher).",
+      "official_value": "UK 4 to 32",
       "confidence": "high",
       "changes_next_fy": "",
       "verified_date": "2026-12-25",
-      "verify_method": "calkcheck 2026-12-25 r32"
+      "verify_method": "calkcheck 2026-12-25 r35"
     },
     {
       "key": "shared_ownership_gradual_staircasing",
@@ -51294,7 +51296,7 @@
       "confidence": "high",
       "changes_next_fy": "",
       "verified_date": "2026-12-25",
-      "verify_method": "calkcheck 2026-12-25 r34"
+      "verify_method": "calkcheck 2026-12-25 r35"
     },
     {
       "key": "ofs_firsts_2023_24",
@@ -51439,6 +51441,555 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-25",
       "verify_method": "calkcheck 2026-12-25 r34"
+    },
+    {
+      "key": "ni_rates_poundages_2026_27",
+      "value": "Belfast 0.650288; Fermanagh and Omagh 0.578402; Derry City and Strabane 0.721635; 11 councils",
+      "unit": "£ per £1 of net annual value",
+      "law": "Rates (Northern Ireland) Order 1977",
+      "theme": "business",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BusinessRatesCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.finance-ni.gov.uk/articles/rate-poundages",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Regional 0.307900 plus the district rate. All 11 figures are in the calculator.",
+      "official_value": "Belfast 0.650288; Fermanagh and Omagh 0.578402; Derry City and Strabane 0.721635; 11 councils",
+      "confidence": "high",
+      "changes_next_fy": "New figures each April",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "ni_small_business_rate_relief",
+      "value": "50% to £2,000; 25% to £5,000; 20% to £15,000",
+      "unit": "percent by net annual value",
+      "law": "NI Small Business Rate Relief",
+      "theme": "business",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BusinessRatesCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nibusinessinfo.co.uk/content/small-business-rate-relief",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "At most three properties. Automatic.",
+      "official_value": "50% to £2,000; 25% to £5,000; 20% to £15,000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "ni_revaluation_2026_stopped",
+      "value": "2023 list still applies (rents at 1 October 2021)",
+      "unit": "rule",
+      "law": "Department of Finance announcement, 29 January 2026",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BusinessRatesCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.finance-ni.gov.uk/news/finance-minister-halts-reval-2026-process",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "2023 list still applies (rents at 1 October 2021)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "scotland_small_business_transitional_relief",
+      "value": "25% / 50% / 75% of the increase in 2026/27, 2027/28, 2028/29",
+      "unit": "percent",
+      "law": "SSI 2026/70 reg 14 and 15",
+      "theme": "business",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BusinessRatesCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ssi/2026/70/made",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Only on application. Official example: RV £11,900 to £14,000 pays £841.75.",
+      "official_value": "25% / 50% / 75% of the increase in 2026/27, 2027/28, 2028/29",
+      "confidence": "high",
+      "changes_next_fy": "50% in 2027/28",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "wales_ndr_transitional_relief_2026",
+      "value": "67% of the increase in 2026/27; 34% in 2027/28",
+      "unit": "percent",
+      "law": "Welsh NDR transitional relief 2026",
+      "theme": "business",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BusinessRatesCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://businesswales.gov.wales/non-domestic-rates-transitional-rates-relief-2026-revaluation",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Where the bill rises by more than £300.",
+      "official_value": "67% of the increase in 2026/27; 34% in 2027/28",
+      "confidence": "high",
+      "changes_next_fy": "34% in 2027/28",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "rateable_value_challenge_deadlines",
+      "value": "England and Wales: 4 months from the Check decision, 16 months from the Check for a change in the area",
+      "unit": "months",
+      "law": "Non-domestic Rating (Alteration of Lists and Appeals) Regulations",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/challenge-the-valuation",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Can go ahead if there is no Check decision after 12 months.",
+      "official_value": "England and Wales: 4 months from the Check decision, 16 months from the Check for a change in the area",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "scotland_rates_proposal_deadlines",
+      "value": "31 July 2026 general; 4 months for a new owner or tenant; 31 July 2029 material change; 31 March 2029 error",
+      "unit": "date",
+      "law": "Scottish non-domestic rates proposals",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.mygov.scot/non-domestic-rates-appeals/challenge-rateable-value",
+      "status": "current",
+      "change_frequency": "at each revaluation",
+      "note": "",
+      "official_value": "31 July 2026 general; 4 months for a new owner or tenant; 31 July 2029 material change; 31 March 2029 error",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "england_sbrr_second_property_total_2027",
+      "value": "29999",
+      "unit": "GBP",
+      "law": "Business rates information letter 8/2026",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/82026-details-of-the-budget-package-and-the-multipliers-for-20272028/82026-details-of-the-budget-package-and-the-multipliers-for-20272028",
+      "status": "current",
+      "change_frequency": "",
+      "note": "From 1 April 2027 replaces £19,999 and £27,999. Regulations due early in 2027.",
+      "official_value": "29999",
+      "confidence": "high",
+      "changes_next_fy": "In force 1 April 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "mtd_income_tax_measuring_years",
+      "value": "£50,000 in 2024/25; £30,000 in 2025/26 (from 6 April 2027); £20,000 in 2026/27 (from 6 April 2028)",
+      "unit": "GBP by tax year",
+      "law": "Income Tax (Digital Obligations) Regulations 2026",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Qualifying income is turnover from self-employment and property.",
+      "official_value": "£50,000 in 2024/25; £30,000 in 2025/26 (from 6 April 2027); £20,000 in 2026/27 (from 6 April 2028)",
+      "confidence": "high",
+      "changes_next_fy": "£30,000 group joins 6 April 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "working_from_home_flat_rate_self_employed",
+      "value": "£10 for 25 to 50 hours; £18 for 51 to 100; £26 for 101 or more",
+      "unit": "GBP a month",
+      "law": "ITTOIA 2005 s94H",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/simpler-income-tax-simplified-expenses/working-from-home",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Nothing below 25 hours a month.",
+      "official_value": "£10 for 25 to 50 hours; £18 for 51 to 100; £26 for 101 or more",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "tipping_policy_duties_2027",
+      "value": "consult workers before creating, changing or reviewing a policy; review at least every 3 years",
+      "unit": "rule",
+      "law": "Employment Rights Act 2025",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.acas.org.uk/tips-and-service-charges/january-2027-law-changes",
+      "status": "current",
+      "change_frequency": "",
+      "note": "From 1 January 2027. Tax and National Insurance can still be taken from tips.",
+      "official_value": "consult workers before creating, changing or reviewing a policy; review at least every 3 years",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "walking_met_100_steps",
+      "value": "3 METs at about 100 steps a minute; 1 MET is 1 kcal per kg an hour",
+      "unit": "MET",
+      "law": "2024 Compendium of Physical Activities",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StepsToMilesCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://pacompendium.com/walking/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "10,000 steps at 70 kg: 100 minutes, 350 kcal.",
+      "official_value": "3 METs at about 100 steps a minute; 1 MET is 1 kcal per kg an hour",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "garden_wall_safe_heights",
+      "value": "half brick 525 / 450 / 400 / 375 mm by wind zone",
+      "unit": "mm",
+      "law": "Your garden walls: better to be safe",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BricksCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/your-garden-walls-better-to-be-safe",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Without piers. The one-brick limits are in the calculator.",
+      "official_value": "half brick 525 / 450 / 400 / 375 mm by wind zone",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "dft_average_speeds_2026",
+      "value": "trunk roads 56.7; urban local A roads 17.3; rural 34.2; Greater London 15.1; inner London 11.1",
+      "unit": "mph",
+      "law": "DfT travel time measures",
+      "theme": "transport",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/journey-times.ts",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/travel-time-measures-for-local-a-roads-in-great-britain-october-2025-to-september-2026",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "Trunk roads: year to June 2026. Local A roads: year to September 2026. London: 2025.",
+      "official_value": "trunk roads 56.7; urban local A roads 17.3; rural 34.2; Greater London 15.1; inner London 11.1",
+      "confidence": "high",
+      "changes_next_fy": "Local A roads release about March 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "scotland_hgv_speed_limits_2027",
+      "value": "50 single and 60 dual carriageway for HGVs over 7.5 tonnes",
+      "unit": "mph",
+      "law": "SSI 2026/366",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ssi/2026/366/made",
+      "status": "current",
+      "change_frequency": "",
+      "note": "From 1 April 2027.",
+      "official_value": "50 single and 60 dual carriageway for HGVs over 7.5 tonnes",
+      "confidence": "high",
+      "changes_next_fy": "In force 1 April 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "nhbc_deck_timber_use_class",
+      "value": "Use Class 4 for posts, joists and beams; Use Class 3 for boards",
+      "unit": "use class",
+      "law": "NHBC Standards 2026, chapter 3.3",
+      "theme": "building",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.airflow.com/assets/pdf/knowledge%20center/nhbc-standards-2026-complete.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "15-year desired service life.",
+      "official_value": "Use Class 4 for posts, joists and beams; Use Class 3 for boards",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "ground_level_below_dpc",
+      "value": "150",
+      "unit": "mm",
+      "law": "NHBC Standards 2026, 5.1.5",
+      "theme": "building",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PavingCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.airflow.com/assets/pdf/knowledge%20center/nhbc-standards-2026-complete.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Paths and ground next to a home.",
+      "official_value": "150",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "rhs_greenhouse_crop_spacing",
+      "value": "aubergine 60 cm; cucumber 30 cm; tomato 45 to 60 cm",
+      "unit": "cm",
+      "law": "RHS grow your own",
+      "theme": "garden",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/GreenhouseSizeCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.rhs.org.uk/vegetables/aubergines/grow-your-own",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Cucumber: growing sites 30cm (1ft) apart, https://www.rhs.org.uk/vegetables/cucumbers/grow-your-own",
+      "official_value": "aubergine 60 cm; cucumber 30 cm; tomato 45 to 60 cm",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "checkatrade_bathroom_guides_2026",
+      "value": "walk-in shower £1,500 + £600 labour plus VAT (March); wet room £5,000 to £13,000 (June); en-suite £4,000 to £10,000 (June)",
+      "unit": "GBP",
+      "law": "Checkatrade cost guides",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BathroomCostCalculator.tsx",
+        "src/components/calculators/LoftConversionCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.checkatrade.com/blog/cost-guides/new-bathroom-cost/",
+      "status": "current",
+      "change_frequency": "yearly",
+      "note": "Read in a browser.",
+      "official_value": "walk-in shower £1,500 + £600 labour plus VAT (March); wet room £5,000 to £13,000 (June); en-suite £4,000 to £10,000 (June)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "checkatrade_value_uplift_2026",
+      "value": "loft up to 20%; bathroom 6%, double bedroom 12%, with en-suite 23% (Nationwide, quoted by Checkatrade)",
+      "unit": "percent",
+      "law": "Checkatrade cost guides",
+      "theme": "property",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.checkatrade.com/blog/cost-guides/",
+      "status": "current",
+      "change_frequency": "yearly",
+      "note": "The Nationwide report itself was not found on its site.",
+      "official_value": "loft up to 20%; bathroom 6%, double bedroom 12%, with en-suite 23% (Nationwide, quoted by Checkatrade)",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "lha_rates_2026_27",
+      "value": "192 areas; two bedrooms from £92.05 to £412.86 a week",
+      "unit": "GBP a week",
+      "law": "Rent Officers (Housing Benefit and Universal Credit Functions) (Modification) Order 2026 (SI 2026/5)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/lha-rates.ts",
+        "src/components/LhaPicker.tsx",
+        "src/components/calculators/HousingBenefitCalculator.tsx",
+        "src/components/calculators/UniversalCreditCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Monthly rates in src/data/lha-rates.ts for England 152, Scotland 18, Wales 22. Weekly = monthly x 12 x 7 / 365, compared with the VOA, Welsh and Scottish weekly tables: all agree. Frozen since April 2024.",
+      "official_value": "192 areas; two bedrooms from £92.05 to £412.86 a week",
+      "confidence": "high",
+      "changes_next_fy": "2027/28 rates due about 30 January 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "marathon_world_record_men",
+      "value": "1:59:30 (Sabastian Sawe, London, 26 April 2026)",
+      "unit": "h:mm:ss",
+      "law": "World Athletics",
+      "theme": "sport",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Marathon_world_record_progression",
+      "status": "current",
+      "change_frequency": "",
+      "note": "First official marathon under two hours.",
+      "official_value": "1:59:30 (Sabastian Sawe, London, 26 April 2026)",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "london_marathon_2027_entry",
+      "value": "1,338,544 ballot applications; Good For Age 40 to 44 under 2:57 men, under 3:43 women",
+      "unit": "count / time",
+      "law": "London Marathon Events",
+      "theme": "sport",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.londonmarathonevents.co.uk/london-marathon/good-age-entry",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Two days, 24 and 25 April 2027. Applications: BBC Sport.",
+      "official_value": "1,338,544 ballot applications; Good For Age 40 to 44 under 2:57 men, under 3:43 women",
+      "confidence": "high",
+      "changes_next_fy": "2028 times in autumn 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r35"
     }
   ],
   "status_summary": {

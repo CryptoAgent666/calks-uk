@@ -1,5 +1,25 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-25 (round 35) — business rates in four nations, clothing sizes, safer building advice, typed values kept
+
+Thirty-fifth `/calkcheck` pass (report: `AUDIT-2026-12-25-f.md`): the 20 pages from round 17, plus growth work and sitewide input fixes. 93 defects, 14 HIGH, 51 MED, 28 LOW, and 15 growth items.
+
+**HIGH:** Scottish business rates reliefs worked out in the wrong way, and transitional relief and challenge deadlines missing; a shower pump advised for mains water; too few deck boards; fence runs short with slotted concrete posts; roof tiles on roofs too shallow for them; garden walls above the safe height; sanding old walls without an asbestos warning; wrong treatment class for deck timber; no damp-proof course rule for patios; "1/2", "√2" and "pi/2" misread in the maths tools; thousands commas splitting numbers in the averages tool.
+
+**New:** Northern Ireland and transitional relief in business rates; size-to-size clothing conversion; salary field, trading allowance and payment dates for sole traders; leaving a person out of an item in a split bill; stud wall tab; patio cost with sub-base, bed and labour; hipped and lean-to roofs; seconds, metres and m/s in speed distance time; realistic drive times from DfT speeds; bulk bags and soil weight for raised beds.
+
+**Local Housing Allowance:** `lha-rates.ts` and `LhaPicker.tsx` look up the 2026/27 rate for 192 areas in the Housing Benefit and Universal Credit calculators; full table on the Housing Benefit page.
+
+**Second look at our own fixes:** Three fresh reviewers found 24 more defects (2 HIGH, 8 MED, 14 LOW), all fixed. The two HIGH ones were ours from this round: keys typed while a calculator loaded could lose a digit, and "0,125" was read as 125. The pace page had a beaten marathon record and old London Marathon entry times.
+
+**Pace and age tools rebuilt:** both pages promised features the tool did not have. Pace: miles, splits, race predictions (Riegel), mph, rounding to the nearest second. Age: `Age on this date`, total hours, weekday of birth, 29 February on 1 March (as in Scottish law). The old age code gave minus days (born 31 January, seen on 1 March: "1 month, -2 days").
+
+**Shared code:** `KeepInputs.astro` (values typed before loading or restored by the browser), `parseMath` in `utils`, DfT average speeds in `journey-times.ts`, `scripts/check-locale.mjs` in `check:stale`.
+
+**Sitewide:** British number and date format whatever the browser language; Firefox accepts "1,000" in number fields; embeds fit on phones.
+
+Ledger now 2,317 entries; 2,153 guards.
+
 ## 2026-12-25 (round 34) — landlord registration, Your First Home, radiators, nutrition safety, shared legal fees
 
 Thirty-fourth `/calkcheck` pass (report: `AUDIT-2026-12-25-e.md`): the 20 pages from round 16, plus growth work and a layout and accessibility sweep of every calculator. 80 defects, 15 HIGH, 43 MED, 22 LOW, and 15 growth items.

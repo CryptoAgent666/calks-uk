@@ -139,7 +139,7 @@ export default function EmployerCostCalculator() {
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Salary</td><td className="text-right tabular-nums">{formatCurrency(s)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2">Employer NI (15% above £{cat.from.toLocaleString()})</td><td className="text-right tabular-nums">{formatCurrency(result.employerNI)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2">Employer NI (15% above £{cat.from.toLocaleString('en-GB')})</td><td className="text-right tabular-nums">{formatCurrency(result.employerNI)}</td></tr>
               {result.employmentAllowance > 0 && <tr className="border-b border-border/50"><td className="py-2">Employment Allowance</td><td className="text-right tabular-nums text-green-600">{formatCurrency(-result.employmentAllowance)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2">Employer pension ({pensionPct}% of {pensionBasis === 'qualifying' ? `${formatCurrency(result.qualifyingEarnings)} qualifying earnings` : 'salary'})</td><td className="text-right tabular-nums">{formatCurrency(result.pension)}</td></tr>
               {result.apprenticeshipLevy > 0 && <tr className="border-b border-border/50"><td className="py-2">Apprenticeship Levy (0.5%)</td><td className="text-right tabular-nums">{formatCurrency(result.apprenticeshipLevy)}</td></tr>}
@@ -156,7 +156,7 @@ export default function EmployerCostCalculator() {
             <p>The Employment Allowance applies once to the whole business, so tick it only if your other staff have not used it up. You cannot claim if more than half your work is in the public sector (charities excepted), if your company&rsquo;s sole director is its only employee liable for employer NI, or for household staff other than care or support workers. It covers NI on pay, not the Class 1A on benefits.</p>
             {cat.note && <p>{cat.note}</p>}
             {s < AE_TRIGGER && result.pension > 0 && (
-              <p>Below the £10,000 auto-enrolment earnings trigger the worker is not enrolled automatically. {s > QE_LOWER ? 'The employer pension is due only if they opt in.' : `At £${QE_LOWER.toLocaleString()} or less you do not have to contribute even if they join.`} Without it the total is {formatCurrency(result.totalCost - result.pension)}.</p>
+              <p>Below the £10,000 auto-enrolment earnings trigger the worker is not enrolled automatically. {s > QE_LOWER ? 'The employer pension is due only if they opt in.' : `At £${QE_LOWER.toLocaleString('en-GB')} or less you do not have to contribute even if they join.`} Without it the total is {formatCurrency(result.totalCost - result.pension)}.</p>
             )}
             <p>On {d} day{d === 1 ? '' : 's'} a week, a year has {Math.round(result.daysWorked * 10) / 10} days worked after {Math.round(result.holidayDays * 10) / 10} days of statutory holiday. A paid hour is the cost over {h} hours a week for 52 weeks.</p>
           </div>
