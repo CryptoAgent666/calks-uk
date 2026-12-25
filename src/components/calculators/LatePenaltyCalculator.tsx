@@ -21,9 +21,9 @@ import {
 type DebtKind = 'business' | 'court' | 'contract' | 'hmrc'
 
 const KINDS: { id: DebtKind; label: string }[] = [
-  { id: 'business', label: 'Unpaid business invoice (statutory interest)' },
-  { id: 'court', label: 'Court claim against a person or business (8%)' },
-  { id: 'contract', label: 'Debt with its own interest rate in the contract' },
+  { id: 'business', label: 'Unpaid business invoice' },
+  { id: 'court', label: 'Court claim (8%)' },
+  { id: 'contract', label: 'Contract sets its own rate' },
   { id: 'hmrc', label: 'Tax owed to HMRC' },
 ]
 const COURT_RATE = 8 // gov.uk/make-court-claim-for-money/interest: "The rate is usually 8%"

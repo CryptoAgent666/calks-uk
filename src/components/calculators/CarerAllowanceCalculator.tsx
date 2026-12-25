@@ -8,17 +8,17 @@ const SCOTTISH_SUPPLEMENT = 11.70 // Scottish Carer Supplement, paid on top of C
 const SCOTTISH_ADDITIONAL_PERSON = 10.40 // Carer Additional Person Payment
 
 // gov.uk/carers-allowance/eligibility
-const BENEFITS = [
-  { label: 'PIP daily living component (either rate)', qualifies: true },
-  { label: 'DLA care component, middle or highest rate', qualifies: true },
+const BENEFITS: { label: string; qualifies: boolean; note?: string }[] = [
+  { label: 'PIP daily living, either rate', qualifies: true },
+  { label: 'DLA care, middle or highest rate', qualifies: true },
   { label: 'Attendance Allowance', qualifies: true },
   { label: 'Armed Forces Independence Payment', qualifies: true },
-  { label: 'Constant Attendance Allowance (Industrial Injuries at or above the normal maximum rate, or War Pension at the basic full day rate)', qualifies: true },
+  { label: 'Constant Attendance Allowance', qualifies: true, note: 'It counts only at or above the normal maximum rate with an Industrial Injuries award, or at the basic full day rate with a War Disablement Pension.' },
   { label: 'Pension Age Disability Payment', qualifies: true },
-  { label: 'Adult Disability Payment daily living component (standard or enhanced)', qualifies: true },
-  { label: 'Child Disability Payment care component, middle or highest rate', qualifies: true },
-  { label: 'Scottish Adult DLA care, middle or highest rate', qualifies: true },
-  { label: 'DLA lowest care rate or mobility only', qualifies: false },
+  { label: 'Adult Disability Payment, daily living', qualifies: true },
+  { label: 'Child Disability Payment, mid/high care', qualifies: true },
+  { label: 'Scottish Adult DLA, mid/high care', qualifies: true },
+  { label: 'DLA low care or mobility only', qualifies: false },
   { label: 'PIP mobility component only', qualifies: false },
   { label: 'None of these', qualifies: false },
 ]
@@ -65,6 +65,7 @@ export default function CarerAllowanceCalculator() {
         <div><label className="block text-sm font-medium mb-2">Your Weekly State Pension</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" value={pension} onChange={(e) => setPension(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Your Weekly State Pension" /></div><p className="text-xs text-muted-foreground mt-1">Enter 0 if you do not get one</p></div>
       </div>
       <div><label className="block text-sm font-medium mb-2">What does the person you care for get?</label><select value={benefit} onChange={(e) => setBenefit(parseInt(e.target.value))} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="What does the person you care for get?">{BENEFITS.map((b, idx) => <option key={b.label} value={idx}>{b.label}</option>)}</select></div>
+      {BENEFITS[benefit].note && <p className="text-xs text-muted-foreground">{BENEFITS[benefit].note}</p>}
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={studying} onChange={(e) => setStudying(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I am in full-time education, or study 21 hours a week or more</span></label>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(e) => setScotland(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I live in Scotland</span></label>
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { atLeastOnce, fmtOneIn, fmtPercent } from '@/data/chance'
+import { atLeastOnce, fmtOneIn, fmtPercent, inARow, parseChance, type ChanceMode } from '@/data/chance'
 
 type Relation = 'independent' | 'exclusive'
 
@@ -53,14 +53,16 @@ function countingResults(n: number, r: number) {
   return { valid, comb: valid ? combination(n, r) : null, perm: valid ? permutation(n, r) : null }
 }
 
-type ChanceMode = 'oneIn' | 'percent'
-
-// Turns "1 in N" or a percentage into a probability; null when it is not a possible chance
-function parseChance(value: string, mode: ChanceMode): number | null {
-  const n = parseFloat(value.replace(/[,%\s]/g, ''))
-  if (!isFinite(n)) return null
-  if (mode === 'oneIn') return n >= 1 ? 1 / n : null
-  return n > 0 && n <= 100 ? n / 100 : null
+// The same chance rewritten for the input box when the reader switches between the three forms
+function chanceText(p: number, mode: ChanceMode) {
+  const n = mode === 'oneIn' ? 1 / p : mode === 'percent' ? p * 100 : p
+  return n.toLocaleString('en-GB', { maximumSignificantDigits: 6, useGrouping: mode === 'oneIn' })
+}
+const CHANCE_LABEL: Record<ChanceMode, string> = { oneIn: 'Chance: 1 in', percent: 'Chance (%)', decimal: 'Chance (0 to 1)' }
+const CHANCE_ERROR: Record<ChanceMode, string> = {
+  oneIn: 'Enter a number of 1 or more, such as 500 for a 1 in 500 chance.',
+  percent: 'Enter a percentage above 0 and up to 100.',
+  decimal: 'Enter a probability above 0 and up to 1, such as 0.05 for 5%.',
 }
 
 export default function ProbabilityCalculator() {
@@ -77,6 +79,7 @@ export default function ProbabilityCalculator() {
   const triesN = Number(tries.replace(/[,\s]/g, ''))
   const triesOk = Number.isInteger(triesN) && triesN >= 1
   const once = p !== null && triesOk ? (p === 1 ? 1 : atLeastOnce(p, triesN)) : null
+  const triesText = triesOk ? triesN.toLocaleString('en-GB') : 'N'
 
   const a = parseFloat(eventA) || 0
   const b = parseFloat(eventB) || 0
@@ -92,22 +95,24 @@ export default function ProbabilityCalculator() {
     <div className="space-y-8">
       <div className="rounded-xl border border-border p-5 space-y-4">
         <h3 className="font-semibold">1 in N Chance to Percentage</h3>
-        <div className="grid grid-cols-2 gap-2">
-          {([{ v: 'oneIn' as ChanceMode, l: '1 in N' }, { v: 'percent' as ChanceMode, l: 'Percentage' }]).map((o) => (
-            <button key={o.v} aria-pressed={mode === o.v} onClick={() => { if (o.v === mode) return; setMode(o.v); if (p !== null) setChance(o.v === 'oneIn' ? String(Number((1 / p).toPrecision(6))) : fmtPercent(p).replace('%', '')) }} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
+        <div className="grid grid-cols-3 gap-2">
+          {([{ v: 'oneIn' as ChanceMode, l: '1 in N' }, { v: 'percent' as ChanceMode, l: 'Percent' }, { v: 'decimal' as ChanceMode, l: 'Decimal' }]).map((o) => (
+            <button key={o.v} aria-pressed={mode === o.v} onClick={() => { if (o.v === mode) return; setMode(o.v); if (p !== null) setChance(chanceText(p, o.v)) }} className={`px-2 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
           ))}
         </div>
         <div className="grid grid-cols-2 gap-4 items-end">
-          <div><label htmlFor="chance-value" className="block text-sm font-medium mb-2">{mode === 'oneIn' ? 'Chance: 1 in' : 'Chance (%)'}</label><input id="chance-value" type="text" inputMode="decimal" value={chance} onChange={(e) => setChance(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+          <div><label htmlFor="chance-value" className="block text-sm font-medium mb-2">{CHANCE_LABEL[mode]}</label><input id="chance-value" type="text" inputMode="decimal" value={chance} onChange={(e) => setChance(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
           <div><label htmlFor="chance-tries" className="block text-sm font-medium mb-2">Number of tries</label><input id="chance-tries" type="text" inputMode="numeric" value={tries} onChange={(e) => setTries(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-xl bg-primary/10 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">{mode === 'oneIn' ? 'As a percentage' : 'As 1 in N'}</p><p className="text-lg sm:text-xl font-bold text-primary break-words">{p === null ? '—' : mode === 'oneIn' ? fmtPercent(p) : fmtOneIn(p)}</p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">At least once in {triesOk ? triesN.toLocaleString('en-GB') : 'N'} {triesN === 1 ? 'try' : 'tries'}</p><p className="text-lg sm:text-xl font-bold break-words">{once === null ? '—' : once > 0.9999 && p !== 1 ? 'over 99.99%' : fmtPercent(once)}</p></div>
+          <div className="rounded-xl bg-primary/10 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">As a percentage</p><p className="text-lg sm:text-xl font-bold text-primary break-words">{p === null ? '—' : fmtPercent(p)}</p></div>
+          <div className="rounded-xl bg-primary/10 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">As 1 in N</p><p className="text-lg sm:text-xl font-bold text-primary break-words">{p === null ? '—' : fmtOneIn(p)}</p></div>
+          <div className="rounded-xl bg-muted/50 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">At least once in {triesText} {triesN === 1 ? 'try' : 'tries'}</p><p className="text-lg sm:text-xl font-bold break-words">{once === null ? '—' : once > 0.9999 && p !== 1 ? 'over 99.99%' : fmtPercent(once)}</p></div>
+          <div className="rounded-xl bg-muted/50 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">Every time, {triesText} in a row</p><p className="text-lg sm:text-xl font-bold break-words">{p === null || !triesOk ? '—' : inARow(p, triesN)}</p></div>
         </div>
-        {p === null && <p role="alert" className="text-sm text-destructive">{mode === 'oneIn' ? 'Enter a number of 1 or more, such as 500 for a 1 in 500 chance.' : 'Enter a percentage above 0 and up to 100.'}</p>}
+        {p === null && <p role="alert" className="text-sm text-destructive">{CHANCE_ERROR[mode]}</p>}
         {!triesOk && <p role="alert" className="text-sm text-destructive">Enter the number of tries as a whole number of 1 or more.</p>}
-        <p className="text-xs text-muted-foreground">Assumes each try is independent with the same chance.</p>
+        <p className="text-xs text-muted-foreground">Assumes each try is independent with the same chance. You can also type 1 in 13,000, 13k or 1:13,000, which is read as 1 in 13,000.</p>
       </div>
 
       <div className="rounded-xl border border-border p-5 space-y-4">
@@ -127,7 +132,7 @@ export default function ProbabilityCalculator() {
           <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">P(not A)</p><p className="text-lg font-bold">{fmt(pNotA)}</p></div>
           <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">P(A|B)</p><p className="text-lg font-bold">{fmt(pAgivenB)}</p></div>
         </div>
-        {!inRange && <p className="text-sm text-destructive">Probabilities must be between 0 and 1.</p>}
+        {!inRange && <p className="text-sm text-destructive">Probabilities must be between 0 and 1, so enter 50% as 0.5.</p>}
         {inRange && !possible && <p className="text-sm text-destructive">Mutually exclusive events cannot add up to more than 1.</p>}
         {validP && pAgivenB === null && <p className="text-sm text-muted-foreground">P(A|B) is undefined when P(B) is 0, because B never happens.</p>}
         <p className="text-xs text-muted-foreground">{relation === 'independent'

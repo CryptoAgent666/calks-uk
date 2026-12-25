@@ -11,12 +11,16 @@ export function formatNumber(num: number): string {
   }).format(num)
 }
 
+/** Whole pounds without pence (£1,500), anything else with two decimals (£1,500.50), as in the GOV.UK style guide. */
 export function formatCurrency(amount: number): string {
+  const pence = Math.round(amount * 100)
+  const wholePounds = pence % 100 === 0
   return new Intl.NumberFormat('en-GB', {
     style: 'currency',
     currency: 'GBP',
-    maximumFractionDigits: 2,
-  }).format(amount)
+    minimumFractionDigits: wholePounds ? 0 : 2,
+    maximumFractionDigits: wholePounds ? 0 : 2,
+  }).format(pence === 0 ? 0 : amount) // no "-£0"
 }
 
 export function formatCurrencyCompact(amount: number): string {

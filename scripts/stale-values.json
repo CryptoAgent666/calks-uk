@@ -10378,6 +10378,461 @@
    "was": "a pat of butter 25g",
    "now": "US stick of butter",
    "what": "butter measure (round thirty-three)"
+  },
+  {
+   "was": "roughly 13-16% on top of salaries between £20,000 and £60,000",
+   "now": "recomputed",
+   "what": "employer cost share (round thirty-four)"
+  },
+  {
+   "was": "Private medical insurance averages £1,000 to £2,000 per employee",
+   "now": "your own quote",
+   "what": "employer extras (round thirty-four)"
+  },
+  {
+   "was": "Training and development typically absorbs 1% to 3% of salary",
+   "now": "your own budget",
+   "what": "employer extras (round thirty-four)"
+  },
+  {
+   "was": "Recruitment through an agency costs 15% to 25% of the salary",
+   "now": "your own quote",
+   "what": "employer extras (round thirty-four)"
+  },
+  {
+   "was": "A desk costs £500 to £1,500 a month per employee in London",
+   "now": "your own quote",
+   "what": "employer extras (round thirty-four)"
+  },
+  {
+   "was": "A permanent hire on £75,000 costs £93,722.40",
+   "now": "tax on medical cover included",
+   "what": "employer cost example (round thirty-four)"
+  },
+  {
+   "was": "A permanent hire on £75,000 comes to £93,722.40",
+   "now": "tax on medical cover included",
+   "what": "employer cost example (round thirty-four)"
+  },
+  {
+   "was": "push the overall overhead to 15-25%",
+   "now": "recomputed",
+   "what": "employer cost share (round thirty-four)"
+  },
+  {
+   "was": "125mm for a driveway carrying cars",
+   "now": "at least a hundred millimetres",
+   "what": "concrete slab thickness (round thirty-four)"
+  },
+  {
+   "was": "with A193 where vehicles load the slab",
+   "now": "by slab thickness",
+   "what": "concrete mesh (round thirty-four)"
+  },
+  {
+   "was": "It reaches 70% of its strength at 7 days and 95% at 28 days",
+   "now": "full strength after four weeks",
+   "what": "concrete curing (round thirty-four)"
+  },
+  {
+   "was": "Concrete reaches 70% of its strength at 7 days",
+   "now": "full strength after four weeks",
+   "what": "concrete curing (round thirty-four)"
+  },
+  {
+   "was": "Light foot traffic is fine after 24-48 hours",
+   "now": "after two days, ideally five",
+   "what": "concrete curing (round thirty-four)"
+  },
+  {
+   "was": "You can walk on it after 24-48 hours",
+   "now": "after two days, ideally five",
+   "what": "concrete curing (round thirty-four)"
+  },
+  {
+   "was": "with 10-25°C and 60-90% humidity being ideal",
+   "now": "removed",
+   "what": "concrete curing (round thirty-four)"
+  },
+  {
+   "was": "Ideal conditions are 10-25°C with 60-90% humidity",
+   "now": "removed",
+   "what": "concrete curing (round thirty-four)"
+  },
+  {
+   "was": "mist the surface with water for the first 3 days",
+   "now": "cover with polythene",
+   "what": "concrete curing (round thirty-four)"
+  },
+  {
+   "was": "Slabs larger than 4m², or any slab that will carry weight",
+   "now": "optional in a small slab",
+   "what": "concrete mesh (round thirty-four)"
+  },
+  {
+   "was": "A142 is the standard choice for driveways",
+   "now": "by slab thickness",
+   "what": "concrete mesh (round thirty-four)"
+  },
+  {
+   "was": "A driveway of 50 m² at 125mm takes 6.25 m³",
+   "now": "finished drive price per square metre",
+   "what": "concrete driveway cost (round thirty-four)"
+  },
+  {
+   "was": "mainly used for short-term sleep problems in people aged 55 and over",
+   "now": "prescription only, several uses",
+   "what": "melatonin (round thirty-four)"
+  },
+  {
+   "was": "153 BTU per m³ for a living room or kitchen",
+   "now": "watts per cubic metre by room",
+   "what": "radiator heat rate (round thirty-four)"
+  },
+  {
+   "was": "The calculator adds 15% for each external wall",
+   "now": "two outside walls are the base",
+   "what": "radiator wall factor (round thirty-four)"
+  },
+  {
+   "was": "to give 9,547 BTU/h",
+   "now": "recomputed",
+   "what": "radiator example (round thirty-four)"
+  },
+  {
+   "was": "a Type 11 produces 920W",
+   "now": "Stelrad catalogue outputs",
+   "what": "radiator outputs (round thirty-four)"
+  },
+  {
+   "was": "single panel rated at 920W",
+   "now": "Stelrad catalogue outputs",
+   "what": "radiator outputs (round thirty-four)"
+  },
+  {
+   "was": "The Boiler Upgrade Scheme grant of £7,500 requires sufficient heat emission",
+   "now": "England and Wales only",
+   "what": "heat pump grant (round thirty-four)"
+  },
+  {
+   "was": "The £7,500 Boiler Upgrade Scheme grant depends on",
+   "now": "England and Wales only",
+   "what": "heat pump grant (round thirty-four)"
+  },
+  {
+   "was": "a 4 m² bathroom needs about 2,500 BTU",
+   "now": "recomputed",
+   "what": "radiator quick estimates (round thirty-four)"
+  },
+  {
+   "was": "(TRV) on every radiator",
+   "now": "not in the room with the thermostat",
+   "what": "thermostatic valves (round thirty-four)"
+  },
+  {
+   "was": "covers adult sizes from UK 3 to 13",
+   "now": "up to fourteen",
+   "what": "shoe size range (round thirty-four)"
+  },
+  {
+   "was": "a foot of about 25.0 cm",
+   "now": "Clarks foot lengths",
+   "what": "shoe size foot length (round thirty-four)"
+  },
+  {
+   "was": "and about 26.7 cm",
+   "now": "Clarks foot lengths",
+   "what": "shoe size foot length (round thirty-four)"
+  },
+  {
+   "was": "(length mm ÷ 8.47) − 23.5",
+   "now": "minus twenty-three",
+   "what": "shoe size formula (round thirty-four)"
+  },
+  {
+   "was": "the length in centimetres × 1.575",
+   "now": "one and a half times plus two",
+   "what": "shoe size formula (round thirty-four)"
+  },
+  {
+   "was": "around EU 31-32",
+   "now": "Clarks children's chart",
+   "what": "children's shoe sizes (round thirty-four)"
+  },
+  {
+   "was": "Running shoes want about 1cm of toe clearance",
+   "now": "start from foot length",
+   "what": "trainer sizing (round thirty-four)"
+  },
+  {
+   "was": "Trainers fit smaller than formal shoes",
+   "now": "start from foot length",
+   "what": "trainer sizing (round thirty-four)"
+  },
+  {
+   "was": "Every 8-12 weeks once a child is at school",
+   "now": "NHS trust intervals by age",
+   "what": "children's shoe checks (round thirty-four)"
+  },
+  {
+   "was": "a one-year-old is often a UK 4",
+   "now": "measure the foot",
+   "what": "children's shoe sizes (round thirty-four)"
+  },
+  {
+   "was": "Feet grow by about 2 shoe sizes a year up to three",
+   "now": "Clarks growth figures",
+   "what": "children's shoe growth (round thirty-four)"
+  },
+  {
+   "was": "treats a First as 4.0 points",
+   "now": "Higher Education Academy scale",
+   "what": "GPA scale (round thirty-four)"
+  },
+  {
+   "was": "London typically returns 4-5% gross and the South East 5-6%",
+   "now": "ONS rent over average price",
+   "what": "rental yields (round thirty-four)"
+  },
+  {
+   "was": "Some properties in deprived areas yield 10%+",
+   "now": "removed",
+   "what": "rental yields (round thirty-four)"
+  },
+  {
+   "was": "together with realistic capital growth of 3-5% a year",
+   "now": "no growth forecast",
+   "what": "rental yields (round thirty-four)"
+  },
+  {
+   "was": "needs a gross yield of 7%+ to be cash-flow positive",
+   "now": "break-even worked out from the inputs",
+   "what": "rental yield break-even (round thirty-four)"
+  },
+  {
+   "was": "Buy-to-let mortgages in 2026 typically charge 5.5-6.5%",
+   "now": "dated Moneyfacts averages",
+   "what": "buy-to-let rates (round thirty-four)"
+  },
+  {
+   "was": "Gross yields average 4-5% in London",
+   "now": "ONS rent over average price",
+   "what": "rental yields (round thirty-four)"
+  },
+  {
+   "was": "Net yield is typically 50-70% of gross",
+   "now": "removed",
+   "what": "rental yields (round thirty-four)"
+  },
+  {
+   "was": "Manchester offers 6-7% yields with 4-5% growth",
+   "now": "no growth forecast",
+   "what": "rental yields by city (round thirty-four)"
+  },
+  {
+   "was": "give very high gross yields of 10-12% but slow growth",
+   "now": "no growth forecast",
+   "what": "rental yields by city (round thirty-four)"
+  },
+  {
+   "was": "are growth plays with lower yields",
+   "now": "no growth forecast",
+   "what": "rental yields by city (round thirty-four)"
+  },
+  {
+   "was": "Chicken supplies 31 g per 100 g, eggs 13 g, Greek yoghurt 10 g",
+   "now": "government food tables",
+   "what": "protein in foods (round thirty-four)"
+  },
+  {
+   "was": "above the RNI but often short of a training target",
+   "now": "most people already eat enough",
+   "what": "protein intake (round thirty-four)"
+  },
+  {
+   "was": "The sedentary setting starts at the UK RNI",
+   "now": "general health setting, higher over sixty-five",
+   "what": "protein intake (round thirty-four)"
+  },
+  {
+   "was": "at 20 to 40 g per meal",
+   "now": "British Nutrition Foundation dose",
+   "what": "protein per meal (round thirty-four)"
+  },
+  {
+   "was": "chicken breast at about 31 g per 100 g",
+   "now": "government food tables",
+   "what": "protein in foods (round thirty-four)"
+  },
+  {
+   "was": "cottage cheese 12 g, chickpeas 9 g",
+   "now": "government food tables",
+   "what": "protein in foods (round thirty-four)"
+  },
+  {
+   "was": "diets under 800 or 1,200 calories as very low calorie diets",
+   "now": "NICE low-energy diet rule",
+   "what": "low calorie limit (round thirty-four)"
+  },
+  {
+   "was": "Chicken breast carries 31 g of protein per 100 g",
+   "now": "government food tables",
+   "what": "protein in foods (round thirty-four)"
+  },
+  {
+   "was": "The maximum rise per step is 220 mm and the minimum going",
+   "now": "limits by nation",
+   "what": "stair limits (round thirty-four)"
+  },
+  {
+   "was": "the FSB reported that 65.8% of small firms",
+   "now": "removed",
+   "what": "late payment share (round thirty-four)"
+  },
+  {
+   "was": "Offering a 1-2% discount for payment within 7 days often nets more",
+   "now": "yearly cost of the discount",
+   "what": "early payment discount (round thirty-four)"
+  },
+  {
+   "was": "Negotiating longer supplier terms of 60-90 days improves",
+   "now": "legal limits on long terms",
+   "what": "supplier terms (round thirty-four)"
+  },
+  {
+   "was": "costs roughly 0.67% of the lifetime outcome",
+   "now": "monthly rate from the yearly return",
+   "what": "cost of a month's delay (round thirty-four)"
+  },
+  {
+   "was": "costs around 0.67% of the eventual lifetime outcome",
+   "now": "monthly rate from the yearly return",
+   "what": "cost of a month's delay (round thirty-four)"
+  },
+  {
+   "was": "between 27.3% and 53.1% of graduates",
+   "now": "later Office for Students figures",
+   "what": "share of firsts (round thirty-four)"
+  },
+  {
+   "was": "often costs £850 to £1,800 plus VAT",
+   "now": "HomeOwners Alliance averages",
+   "what": "conveyancing fees (round thirty-four)"
+  },
+  {
+   "was": "often charge £850 to £1,800",
+   "now": "HomeOwners Alliance averages",
+   "what": "conveyancing fees (round thirty-four)"
+  },
+  {
+   "was": "Total conveyancing cost estimate: £1,630–£2,350",
+   "now": "shared scale by price",
+   "what": "conveyancing fees (round thirty-four)"
+  },
+  {
+   "was": "at £2,800 to £3,500 per m²",
+   "now": "standard build before kitchen and fees",
+   "what": "wrap-around rate (round thirty-four)"
+  },
+  {
+   "was": "puts a wrap-around at £2,800 to £3,500",
+   "now": "standard build before kitchen and fees",
+   "what": "wrap-around rate (round thirty-four)"
+  },
+  {
+   "was": "costs £548 from 1 April 2026",
+   "now": "raised in December",
+   "what": "householder planning fee (round thirty-four)"
+  },
+  {
+   "was": "between 2 months and a year before work starts",
+   "now": "one or two months by type of work",
+   "what": "party wall notice (round thirty-four)"
+  },
+  {
+   "was": "about £5,250 for a small budget kitchen",
+   "now": "December guide",
+   "what": "kitchen cost (round thirty-four)"
+  },
+  {
+   "was": "£2,200 to £4,600 of those totals",
+   "now": "December guide",
+   "what": "kitchen fitting (round thirty-four)"
+  },
+  {
+   "was": "In the average £10,550 kitchen",
+   "now": "December guide",
+   "what": "kitchen cost (round thirty-four)"
+  },
+  {
+   "was": "a March 2025 survey of 541 members",
+   "now": "updated in December",
+   "what": "Which? kitchen guide (round thirty-four)"
+  },
+  {
+   "was": "LVT flooring at £15 to £60 per m²",
+   "now": "vinyl range from the guide",
+   "what": "kitchen flooring (round thirty-four)"
+  },
+  {
+   "was": "Painting a room is around £450",
+   "now": "December guide",
+   "what": "kitchen painting (round thirty-four)"
+  },
+  {
+   "was": "On Checkatrade's March 2026 figures, plumbing",
+   "now": "December guide",
+   "what": "kitchen cost (round thirty-four)"
+  },
+  {
+   "was": "NHS Agenda for Change staff in England get time plus 30%",
+   "now": "rates by nation",
+   "what": "NHS unsocial hours (round thirty-four)"
+  },
+  {
+   "was": "Legal fees run £800-£1,500",
+   "now": "shared scale by price",
+   "what": "first-time buyer costs (round thirty-four)"
+  },
+  {
+   "was": "Deposit (5%): £14,000 + £6,000 for costs",
+   "now": "itemised costs",
+   "what": "first-time buyer costs (round thirty-four)"
+  },
+  {
+   "was": "The total upfront comes to £34,649",
+   "now": "recomputed",
+   "what": "home buying total (round thirty-four)"
+  },
+  {
+   "was": "Around £4,649 for a first-time buyer",
+   "now": "recomputed",
+   "what": "home buying total (round thirty-four)"
+  },
+  {
+   "was": "adds a 20% government equity loan",
+   "now": "a tenth, fifteen per cent or a fifth",
+   "what": "Your First Home loan (round thirty-four)"
+  },
+  {
+   "was": "a government equity loan of 20% of the price",
+   "now": "a tenth, fifteen per cent or a fifth",
+   "what": "Your First Home loan (round thirty-four)"
+  },
+  {
+   "was": "Total cash needed: £38,639",
+   "now": "recomputed",
+   "what": "home buying total (round thirty-four)"
+  },
+  {
+   "was": "Solicitor fees: £1,700 + £340 VAT",
+   "now": "shared scale by price",
+   "what": "home buying total (round thirty-four)"
+  },
+  {
+   "was": "costPerSqm: 3150",
+   "now": "standard build before kitchen and fees",
+   "what": "wrap-around rate (round thirty-four)"
   }
  ]
 }

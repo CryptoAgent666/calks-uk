@@ -84,9 +84,9 @@ export default function CalorieCalculator() {
               Weight-loss and weight-gain targets are for adults, so none are shown under 18. The Mifflin-St Jeor equation was built on adults, so even the maintenance figure is only a rough guide for a young person, and NICE (NG246) advises against diet-only approaches for children and young people. Check a child&apos;s weight with the <a href="/calculator/bmi-children-calculator/" className="underline">BMI Calculator for Children</a>, which uses age-adjusted centiles, and talk to your GP or school nurse before changing what they eat.
             </div>
           ) : (
-          <div className={`grid ${result.underweight ? 'grid-cols-1' : 'grid-cols-3'} gap-3`}>
-            {!result.underweight && <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Mild Loss (about 0.25kg/wk)</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{result.loseSlow.toLocaleString('en-GB')}</p></div>}
-            {!result.underweight && <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Loss (about 0.5kg/wk)</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{result.loseFast.toLocaleString('en-GB')}</p></div>}
+          <div className={`grid ${result.underweight || result.loseSlow < 1200 ? 'grid-cols-1' : result.loseFast < 1200 ? 'grid-cols-2' : 'grid-cols-3'} gap-3`}>
+            {!result.underweight && result.loseSlow >= 1200 && <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Mild Loss (about 0.25kg/wk)</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{result.loseSlow.toLocaleString('en-GB')}</p></div>}
+            {!result.underweight && result.loseFast >= 1200 && <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Loss (about 0.5kg/wk)</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{result.loseFast.toLocaleString('en-GB')}</p></div>}
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Lean Gain (+500 kcal)</p><p className="text-lg font-bold">{result.gain.toLocaleString('en-GB')}</p></div>
           </div>
           )}
@@ -95,12 +95,10 @@ export default function CalorieCalculator() {
               Your BMI is {result.bmi.toFixed(1)}, which is under 18.5, the NHS underweight threshold, so no weight-loss targets are shown. Being underweight carries its own health risks: talk to your GP before trying to lose weight.
             </div>
           )}
-          <p className="text-xs text-muted-foreground">Not for use in pregnancy or while breastfeeding, when energy needs change: ask your midwife, health visitor or GP.</p>
+          <p className="text-xs text-muted-foreground">Not for use in pregnancy or while breastfeeding, when energy needs change: ask your midwife, health visitor or GP. Do not use it if you have or have had an eating disorder. If you take medicine for diabetes or blood pressure, talk to a GP before cutting calories, as your dose may need to change.</p>
           {!result.under18 && !result.underweight && result.warning !== 'none' && (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="alert">
-              {result.warning === 'veryLow'
-                ? 'A loss target under 800 kcal a day is a very-low-calorie diet. NICE says these should only be used within a specialist weight management service, so do not follow one without medical supervision.'
-                : 'A loss target under 1,200 kcal a day counts as a low-calorie diet. NICE advises these only with support from a specialist weight management service, so speak to your GP before eating this little.'}
+              {result.loseSlow >= 1200 ? 'Losing about 0.5 kg a week' : 'Losing weight at either rate'} would leave you under 1,200 kcal a day, so no target is shown for that. NICE says diets of 800 to 1,200 kcal should only be used with support from a specialist weight management service, and diets under 800 kcal only when there is a clinically assessed need. A GP can help you find a safe way to lose weight.
             </div>
           )}
         </div>

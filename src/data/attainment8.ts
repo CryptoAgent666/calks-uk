@@ -24,12 +24,12 @@ export const SUBJECTS: { v: SubjectType; l: string }[] = [
   { v: 'englang', l: 'English Language' },
   { v: 'englit', l: 'English Literature' },
   { v: 'maths', l: 'Maths' },
-  { v: 'combined', l: 'Combined Science (double)' },
+  { v: 'combined', l: 'Combined Science' },
   { v: 'science', l: 'Biology, Chemistry or Physics' },
   { v: 'computing', l: 'Computer Science' },
-  { v: 'humanity', l: 'History or Geography' },
-  { v: 'language', l: 'Language (French, Spanish, Latin…)' },
-  { v: 'other', l: 'Other GCSE or technical award' },
+  { v: 'humanity', l: 'History/Geography' },
+  { v: 'language', l: 'Languages' },
+  { v: 'other', l: 'Other subject' },
 ]
 export const EBACC_TYPES: SubjectType[] = ['combined', 'science', 'computing', 'humanity', 'language']
 

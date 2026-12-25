@@ -12,22 +12,29 @@ type Use =
   | 'sco-licensed' | 'sco-rhl' | 'sco-other'
 type Special = 'none' | 'charity' | 'rural-shop' | 'rural-pub'
 
+// The dropdown texts are short so that they fit on a phone; this says where the less obvious uses belong
+const USE_HINT: Record<Nation, string> = {
+  england: 'The first group is all retail, hospitality and leisure, including holiday lets. Banks, surgeries, workshops and professional offices are other use.',
+  wales: 'Offices, salons, hotels, gyms, workshops and holiday lets are all other use.',
+  scotland: 'Licensed means a pub, restaurant, nightclub, licensed hotel or licensed café. The second group covers shops, salons, gyms and self-catering lets.',
+}
+
 const USES: Record<Nation, { v: Use; l: string }[]> = {
   england: [
-    { v: 'eng-rhl', l: 'Retail, hospitality or leisure (shop, café, salon, gym, hotel, holiday let)' },
+    { v: 'eng-rhl', l: 'Shop, café, salon, gym or hotel' },
     { v: 'eng-pub', l: 'Pub or live music venue' },
-    { v: 'eng-other', l: 'Office, workshop, warehouse, bank, surgery, professional or other use' },
+    { v: 'eng-other', l: 'Office, warehouse or other use' },
   ],
   wales: [
-    { v: 'wal-shop', l: 'Small or medium-sized retail shop' },
+    { v: 'wal-shop', l: 'Small or medium-sized shop' },
     { v: 'wal-po', l: 'Post office' },
-    { v: 'wal-food', l: 'Pub, restaurant, café, bar or live music venue' },
-    { v: 'wal-other', l: 'Other (office, salon, hotel, gym, workshop, holiday let…)' },
+    { v: 'wal-food', l: 'Pub, restaurant, café or venue' },
+    { v: 'wal-other', l: 'Other (office, salon, hotel…)' },
   ],
   scotland: [
-    { v: 'sco-licensed', l: 'Licensed hospitality (pub, restaurant, nightclub, licensed hotel or café) or music venue' },
-    { v: 'sco-rhl', l: 'Shop, salon, gym, self-catering or other retail, hospitality or leisure' },
-    { v: 'sco-other', l: 'Office, workshop, warehouse or other use' },
+    { v: 'sco-licensed', l: 'Licensed venue or music venue' },
+    { v: 'sco-rhl', l: 'Other retail or leisure' },
+    { v: 'sco-other', l: 'Office, warehouse or other use' },
   ],
 }
 
@@ -214,6 +221,7 @@ export default function BusinessRatesCalculator() {
           <select id="br-use" value={use} onChange={(e) => setUse(e.target.value as Use)} className={inputCls}>
             {USES[nation].map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
           </select>
+          <p className="text-xs text-muted-foreground mt-1">{USE_HINT[nation]}</p>
         </div>
       </div>
 
@@ -223,10 +231,11 @@ export default function BusinessRatesCalculator() {
           <label htmlFor="br-special" className="sr-only">Other relief</label>
           <select id="br-special" value={special} onChange={(e) => setSpecial(e.target.value as Special)} className={inputCls}>
             <option value="none">No other relief</option>
-            <option value="charity">Charity or community amateur sports club (80%)</option>
-            {nation === 'england' && <option value="rural-shop">Only general store, food shop or post office in a village under 3,000 people</option>}
-            {nation === 'england' && <option value="rural-pub">Only pub or petrol station in a village under 3,000 people</option>}
+            <option value="charity">Charity or sports club (80%)</option>
+            {nation === 'england' && <option value="rural-shop">Village food shop or post office</option>}
+            {nation === 'england' && <option value="rural-pub">Village pub or petrol station</option>}
           </select>
+          {nation === 'england' && <p className="text-xs text-muted-foreground mt-1">Village relief needs a population under 3,000 and the property must be the only general store, food shop or post office there, or the only pub or petrol station.</p>}
         </div>
       </div>
 

@@ -103,7 +103,7 @@ export default function SelfAssessmentPenaltyCalculator() {
           <label htmlFor="sap-year" className="block text-sm font-medium mb-2">Tax return for</label>
           <select id="sap-year" value={year.id} onChange={(e) => changeYear(e.target.value)} className={selectCls} aria-label="Tax return year">
             {PENALTY_RETURN_YEARS.map((y) => (
-              <option key={y.id} value={y.id}>{y.label} (online deadline {fmtDate(y.onlineDeadline)})</option>
+              <option key={y.id} value={y.id}>{y.label} (due {fmtDate(y.onlineDeadline)})</option>
             ))}
           </select>
         </div>

@@ -120,7 +120,7 @@ export default function IR35Calculator() {
       <div>
         <label className="block text-sm font-medium mb-2">Income Tax Rates</label>
         <select value={region} onChange={(e) => setRegion(e.target.value as Region)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Income tax rates">
-          <option value="ruk">England, Wales and Northern Ireland</option>
+          <option value="ruk">England, Wales or N. Ireland</option>
           <option value="scotland">Scotland</option>
         </select>
       </div>

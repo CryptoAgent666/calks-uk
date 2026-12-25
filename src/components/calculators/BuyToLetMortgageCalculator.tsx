@@ -8,8 +8,8 @@ const MIN_STRESS_RATE = 5.5
 const STRESS_BUFFER = 2
 const BORROWERS: Record<string, { icr: number; label: string }> = {
   company: { icr: 125, label: 'Limited company' },
-  basic: { icr: 125, label: 'Individual, 20% taxpayer' },
-  higher: { icr: 145, label: 'Individual, 40% or 45% taxpayer' },
+  basic: { icr: 125, label: 'Individual, 20% tax' },
+  higher: { icr: 145, label: 'Individual, 40%/45%' },
 }
 
 function calculate(propertyPrice: number, deposit: number, interestRate: number, monthlyRent: number, term: number, fixFiveYears = false, borrower = 'higher') {

@@ -3,6 +3,21 @@
 ## 2027-01-01 — Ofgem price cap 1 January to 31 March 2027
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
+
+## 2026-12-25 (round 34) — landlord registration, Your First Home, radiators, nutrition safety, shared legal fees
+
+Thirty-fourth `/calkcheck` pass (report: `AUDIT-2026-12-25-e.md`): the 20 pages from round 16, plus growth work and a layout and accessibility sweep of every calculator. 80 defects, 15 HIGH, 43 MED, 22 LOW, and 15 growth items.
+
+**HIGH:** no Class 1A National Insurance on benefits in the employer cost calculator; early payment discount advice that costs money; landlord registration missing (compulsory in England since 15 December 2026); VAT charged twice on wrap-around extensions; English planning and building rules given for the whole UK; protein targets for children; macro plans for underweight adults, no medicine or eating disorder warnings, no caution at a healthy weight; a green result for a raised waist or a very low one; driving rule that waited for a sleep apnoea diagnosis; radiator output about 45% too high; no warning about wet cement; foot length half a size out; "1 in 13000" read as 100%.
+
+**New:** Your First Home tab with the price cap for all 296 councils; schemes by nation; rental yield after tax and by nation, with ONS yields by area; night premium in pounds; planning fees and rules by nation; stair limits by nation and stairwell opening; radiator size chart and Delta T table; cement, ballast and ready-mix cost; children's shoe sizes; chances in a row; three ways of paying workplace pension contributions; quarterly bills in cash flow.
+
+**Shared data:** legal fees for the moving cost, home buying, solicitor and first-time buyer pages now come from `moving-costs.ts`; area rents and yields in `ons-rents.ts`; chance parsing in `chance.ts`; short minimum wage names in `minimum-wage.ts`.
+
+**Sitewide:** whole pounds shown without ".00"; drop-down texts shortened on about 20 pages so that they fit on phones.
+
+Ledger now 2,294 entries; 2,048 guards.
+
 ## 2026-12-25 (round 33) — late payment interest, moving costs by nation, safer weight loss, accessibility
 
 Thirty-third `/calkcheck` pass (report: `AUDIT-2026-12-25-d.md`): the 20 pages from round 15, plus growth work and an accessibility and phone sweep of every calculator. 106 defects, 12 HIGH, 59 MED, 35 LOW, and 10 growth items.

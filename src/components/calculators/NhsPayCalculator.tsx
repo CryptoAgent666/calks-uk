@@ -6,16 +6,16 @@ import { formatCurrency, ukIncomeTax } from '@/utils'
 // not a continuous range: entry, an intermediate point for Bands 5-9, and top.
 type PayPoint = { label: string; salary: number }
 const NHS_BANDS: Record<string, { points: PayPoint[]; description: string }> = {
-  '1': { points: [{ label: 'Single point', salary: 25_272 }], description: 'Support staff (closed to new entrants)' },
-  '2': { points: [{ label: 'Single point', salary: 25_272 }], description: 'Healthcare assistants, porters' },
+  '1': { points: [{ label: 'Single point', salary: 25_272 }], description: 'Support staff (closed)' },
+  '2': { points: [{ label: 'Single point', salary: 25_272 }], description: 'Care assistants, porters' },
   '3': { points: [{ label: 'Entry (0-2 years)', salary: 25_760 }, { label: 'Top (2+ years)', salary: 27_476 }], description: 'Senior HCA, admin' },
   '4': { points: [{ label: 'Entry (0-3 years)', salary: 28_392 }, { label: 'Top (3+ years)', salary: 31_157 }], description: 'Associate practitioners' },
-  '5': { points: [{ label: 'Entry (0-2 years)', salary: 32_073 }, { label: 'Intermediate (2-4 years)', salary: 34_592 }, { label: 'Top (4+ years)', salary: 39_043 }], description: 'Newly qualified nurses, therapists' },
+  '5': { points: [{ label: 'Entry (0-2 years)', salary: 32_073 }, { label: 'Intermediate (2-4 years)', salary: 34_592 }, { label: 'Top (4+ years)', salary: 39_043 }], description: 'New nurses, therapists' },
   '6': { points: [{ label: 'Entry (0-2 years)', salary: 39_959 }, { label: 'Intermediate (2-5 years)', salary: 42_170 }, { label: 'Top (5+ years)', salary: 48_117 }], description: 'Senior nurses, specialists' },
-  '7': { points: [{ label: 'Entry (0-2 years)', salary: 49_387 }, { label: 'Intermediate (2-5 years)', salary: 51_932 }, { label: 'Top (5+ years)', salary: 56_515 }], description: 'Advanced practitioners, team leaders' },
-  '8a': { points: [{ label: 'Entry (0-2 years)', salary: 57_528 }, { label: 'Intermediate (2-5 years)', salary: 60_417 }, { label: 'Top (5+ years)', salary: 64_750 }], description: 'Consultant therapists, senior managers' },
+  '7': { points: [{ label: 'Entry (0-2 years)', salary: 49_387 }, { label: 'Intermediate (2-5 years)', salary: 51_932 }, { label: 'Top (5+ years)', salary: 56_515 }], description: 'Advanced staff, team leads' },
+  '8a': { points: [{ label: 'Entry (0-2 years)', salary: 57_528 }, { label: 'Intermediate (2-5 years)', salary: 60_417 }, { label: 'Top (5+ years)', salary: 64_750 }], description: 'Senior managers' },
   '8b': { points: [{ label: 'Entry (0-2 years)', salary: 66_582 }, { label: 'Intermediate (2-5 years)', salary: 70_896 }, { label: 'Top (5+ years)', salary: 77_368 }], description: 'Principal specialists' },
-  '8c': { points: [{ label: 'Entry (0-2 years)', salary: 79_504 }, { label: 'Intermediate (2-5 years)', salary: 84_346 }, { label: 'Top (5+ years)', salary: 91_609 }], description: 'Senior managers' },
+  '8c': { points: [{ label: 'Entry (0-2 years)', salary: 79_504 }, { label: 'Intermediate (2-5 years)', salary: 84_346 }, { label: 'Top (5+ years)', salary: 91_609 }], description: 'Heads of service' },
   '8d': { points: [{ label: 'Entry (0-2 years)', salary: 94_356 }, { label: 'Intermediate (2-5 years)', salary: 100_140 }, { label: 'Top (5+ years)', salary: 108_814 }], description: 'Director level' },
   '9': { points: [{ label: 'Entry (0-2 years)', salary: 112_782 }, { label: 'Intermediate (2-5 years)', salary: 119_583 }, { label: 'Top (5+ years)', salary: 129_783 }], description: 'Executive level' },
 }

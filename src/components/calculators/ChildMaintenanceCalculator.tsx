@@ -108,11 +108,11 @@ export default function ChildMaintenanceCalculator() {
         <div><label className="block text-sm font-medium mb-2">Gross Weekly Income</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" max="3000" value={income} onChange={(e) => setIncome(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Gross Weekly Income" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Children to Pay For</label><input type="number" min="1" max="10" value={children} onChange={(e) => setChildren(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Children to Pay For" /></div>
         <div><label className="block text-sm font-medium mb-2">Shared Care (nights with you)</label><select value={nights} onChange={(e) => setNights(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Shared Care (nights with you)">
-          <option value="0">Fewer than 52 nights a year (no reduction)</option>
-          <option value="1">1 night a week (52–103 a year, 1/7)</option>
-          <option value="2">2 nights (104–155, 2/7)</option>
-          <option value="3">3 nights (156–174, 3/7)</option>
-          <option value="4">Equal care, 175 or more nights a year (50% plus £7 a week per child)</option>
+          <option value="0">Fewer than 52 nights a year</option>
+          <option value="1">52–103 nights a year (1/7 off)</option>
+          <option value="2">104–155 nights (2/7 off)</option>
+          <option value="3">156–174 nights (3/7 off)</option>
+          <option value="4">175 nights or more (half, less £7)</option>
         </select></div>
         <div><label className="block text-sm font-medium mb-2">Other Children in Household</label><input type="number" min="0" max="10" value={otherChildren} onChange={(e) => setOtherChildren(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Other Children in Household" /></div>
       </div>

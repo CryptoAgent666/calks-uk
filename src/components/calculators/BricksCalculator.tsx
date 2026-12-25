@@ -3,8 +3,8 @@ import { formatCurrency } from '@/utils'
 
 type BrickSize = 'standard' | 'engineering73' | 'modular'
 const SIZES: Record<BrickSize, { w: number; h: number; name: string }> = {
-  standard: { w: 215, h: 65, name: 'Standard 65mm (215x102.5x65mm)' },
-  engineering73: { w: 215, h: 73, name: 'Engineering 73mm (215x102.5x73mm)' },
+  standard: { w: 215, h: 65, name: 'Standard (215x102.5x65mm)' },
+  engineering73: { w: 215, h: 73, name: '73mm (215x102.5x73mm)' },
   modular: { w: 190, h: 90, name: 'Modular (190x90x90mm)' },
 }
 
