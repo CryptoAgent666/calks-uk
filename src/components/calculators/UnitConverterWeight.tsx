@@ -1,16 +1,18 @@
 import { useState, useMemo } from 'react'
+import { KG_PER_LB, KG_PER_ST, fmtStLb, kgToStLb } from '@/data/weight-units'
+import { formatConverted } from '@/utils'
 
 const UNITS = [
   { id: 'kg', name: 'Kilograms (kg)', toKg: 1 },
   { id: 'g', name: 'Grams (g)', toKg: 0.001 },
-  { id: 'lb', name: 'Pounds (lb)', toKg: 0.453592 },
-  { id: 'oz', name: 'Ounces (oz)', toKg: 0.0283495 },
-  { id: 'st', name: 'Stone (st)', toKg: 6.35029 },
+  { id: 'lb', name: 'Pounds (lb)', toKg: KG_PER_LB },
+  { id: 'oz', name: 'Ounces (oz)', toKg: KG_PER_LB / 16 },
+  { id: 'st', name: 'Stone (st)', toKg: KG_PER_ST },
   { id: 'st_lb', name: 'Stone & Pounds', toKg: 1 }, // special
   { id: 'mg', name: 'Milligrams (mg)', toKg: 0.000001 },
   { id: 'tonne', name: 'Tonnes (t)', toKg: 1000 },
-  { id: 'us_ton', name: 'US Tons', toKg: 907.185 },
-  { id: 'uk_ton', name: 'Imperial Tons', toKg: 1016.05 },
+  { id: 'us_ton', name: 'US Tons', toKg: KG_PER_LB * 2000 },
+  { id: 'uk_ton', name: 'Imperial Tons', toKg: KG_PER_LB * 2240 },
 ]
 
 function convert(value: number, fromId: string) {
@@ -31,9 +33,6 @@ export default function UnitConverterWeight() {
 
   // Stone & pounds special display
   const kg = v * (UNITS.find(u => u.id === from)?.toKg || 1)
-  const totalLbs = kg / 0.453592
-  const stone = Math.floor(totalLbs / 14)
-  const lbs = (totalLbs % 14).toFixed(1)
 
   return (
     <div className="space-y-6">
@@ -55,14 +54,14 @@ export default function UnitConverterWeight() {
           {/* Special: stone & pounds */}
           <div className="rounded-xl bg-primary/10 p-4 text-center">
             <p className="text-sm text-muted-foreground">Stone & Pounds</p>
-            <p className="text-2xl font-bold text-primary">{stone} st {lbs} lb</p>
+            <p className="text-2xl font-bold text-primary break-words">{fmtStLb(kgToStLb(kg))}</p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {results.filter(r => r.id !== from).map(r => (
               <div key={r.id} className="rounded-xl border border-border p-3 text-center">
                 <p className="text-xs text-muted-foreground">{r.name}</p>
-                <p className="text-sm font-bold">{r.value < 0.01 ? r.value.toExponential(2) : r.value < 100 ? r.value.toFixed(2) : r.value.toLocaleString('en-GB', { maximumFractionDigits: 2 })}</p>
+                <p className="text-sm font-bold break-all">{formatConverted(r.value)}</p>
               </div>
             ))}
           </div>

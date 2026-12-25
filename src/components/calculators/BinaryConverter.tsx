@@ -15,7 +15,7 @@ const withArticle = (name: string) => `${name === 'octal' ? 'an' : 'a'} ${name}`
 
 // BigInt keeps every digit, so 64-bit values and beyond stay exact
 function parseInput(raw: string, from: Base): { value: bigint } | { error: string } {
-  const compact = raw.replace(/\s+/g, '')
+  const compact = raw.replace(/\s+/g, '').replace(/^[\u2212\u2013]/, '-') // a minus sign copied from a page or a document
   const negative = compact.startsWith('-')
   let body = compact.replace(/^[-+]/, '')
 

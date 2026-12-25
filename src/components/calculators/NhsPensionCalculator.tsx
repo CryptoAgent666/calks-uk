@@ -74,7 +74,8 @@ export default function NhsPensionCalculator() {
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const ys = parseFloat(years) || 0
   const yr = parseFloat(toGo) || 0
-  const result = useMemo(() => calculate(s, ys, yr), [s, ys, yr])
+  const tooLong = yr > 100 // each year is a pass of the loop, so a huge number would freeze the page
+  const result = useMemo(() => (tooLong ? null : calculate(s, ys, yr)), [s, ys, yr, tooLong])
 
   return (
     <div className="space-y-6">
@@ -96,6 +97,8 @@ export default function NhsPensionCalculator() {
           <input type="number" min="0" max="50" step="0.5" value={toGo} onChange={(e) => setToGo(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Years until State Pension age" />
         </div>
       </div>
+
+      {tooLong && <p className="text-sm text-destructive" role="alert">Enter 100 years or fewer.</p>}
 
       {result && (
         <div className="space-y-4 animate-fade-in-up">

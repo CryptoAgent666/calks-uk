@@ -43,7 +43,7 @@ function draw(min: string, max: string, count: string, unique: boolean): { resul
     return { results: [], message: 'Enter a whole number for both the minimum and the maximum.' }
   }
   if (count.trim() === '' || !Number.isInteger(cnt) || cnt < 1) {
-    return { results: [], message: 'Ask for at least 1 number.' }
+    return { results: [], message: 'Ask for a whole number of results, 1 or more.' }
   }
   if (cnt > MAX_COUNT) {
     return { results: [], message: `You can generate up to ${MAX_COUNT.toLocaleString('en-GB')} numbers at a time.` }

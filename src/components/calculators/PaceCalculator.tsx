@@ -54,13 +54,13 @@ export default function PaceCalculator() {
     if (next === unit) return
     const factor = next === 'mile' ? KM_PER_MILE : 1 / KM_PER_MILE
     if (num(dist) > 0) setDist(String(+(num(dist) / factor).toFixed(4)))
-    const p = Math.round(seconds('0', pace[0], pace[1]) * factor)
-    if (p > 0) setPace([String(Math.floor(p / 60)), String(p % 60)])
+    const p = Math.round(seconds('0', pace[0], pace[1]) * factor * 10) / 10 // whole seconds would move a marathon by up to 20 s
+    if (p > 0) setPace([String(Math.floor(p / 60)), String(+(p % 60).toFixed(1))])
     setUnit(next)
   }
 
   const units = result ? result.km / perUnit : 0
-  const splits = result && units >= 1 && units <= 100 ? Array.from({ length: Math.ceil(units - 1e-6) }, (_, i) => Math.min(i + 1, units)) : []
+  const splits = result && units >= 1 && units <= 200 ? Array.from({ length: Math.ceil(units - 1e-6) }, (_, i) => Math.min(i + 1, units)) : []
   // The formula suits races of a mile or so up to a marathon
   const predictions = result && mode !== 'distance' && result.km >= 1.5 && result.km <= MARATHON_KM + 0.01 ? RACES.filter((r) => Math.abs(r.km - result.km) > 0.05) : []
 
@@ -108,6 +108,8 @@ export default function PaceCalculator() {
         )}
       </div>
 
+      {result && result.perKm < 80 && <p role="status" className="text-sm text-muted-foreground">That is over 45 km/h. Check the distance and the time.</p>}
+
       {result && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -127,7 +129,7 @@ export default function PaceCalculator() {
                   <tr key={r.label} className="border-b border-border/50 last:border-0"><td className="py-2">{r.label}</td><td className="py-2 text-right tabular-nums font-medium">{clock(riegel(result.time, result.km, r.km))}</td></tr>
                 ))}
               </tbody></table>
-              <p className="text-xs text-muted-foreground mt-2">Riegel formula. It assumes you have trained for the longer distance.</p>
+              <p className="text-xs text-muted-foreground mt-2">Riegel formula. It assumes you have trained for the longer distance.{predictions.some((r) => r.km === MARATHON_KM) && ' Treat the marathon time as a best case: in a study of 2,303 runners it was at least 10 minutes too fast for half of them.'}</p>
             </div>
           )}
 

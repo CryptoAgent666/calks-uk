@@ -68,6 +68,7 @@ export default function AgeCalculator() {
         </div>
       </div>
 
+      {((dob && !birth) || (on && !target)) && <p role="status" className="text-sm text-muted-foreground">Check the year: use four figures, for example 1990.</p>}
       {birth && target && !result && <p role="alert" className="text-sm text-destructive">The date of birth is after {on ? 'the date you chose' : 'today'}.</p>}
 
       {result && (

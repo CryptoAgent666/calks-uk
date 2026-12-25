@@ -68,7 +68,7 @@ export default function DeckingCalculator() {
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Board Cost</p><p className="text-lg font-bold">{formatCurrency(result.cost)}</p></div>
         </div>
         <p className="text-xs text-muted-foreground">Rows of boards along the deck length: {result.rows}, with 5 mm gaps. Boards before wastage: {result.boardsLaid.toLocaleString('en-GB')}, with short pieces cut from whole boards. Try other board lengths, because one that fits the deck wastes less. {result.hasJoins ? 'Where two boards meet end to end, fix an extra joist or batten under the join. These are not counted, and nor are the 2 extra screws at each join. ' : ''}Screws are 2 at every joist crossing. The cost covers boards only: joists, bearers, fixings and footings are extra.</p>
-        <p className="text-xs text-muted-foreground">Brush end-grain preservative on every cut end of treated timber, and never burn the offcuts. Wear a dust mask when sawing. Planning permission can be needed once a deck is more than 30 cm above the ground (50 cm in Scotland), and a deck more than 60 cm up needs guarding 1.1 m high.</p>
+        <p className="text-xs text-muted-foreground">Brush end-grain preservative on every cut end of treated timber, and never burn the offcuts. Wear an FFP3 mask when sawing. Planning permission can be needed once a deck is more than 30 cm above the ground (50 cm in Scotland), and a deck more than 60 cm up needs guarding 1.1 m high.</p>
         </div>
       )}
     </div>

@@ -4,6 +4,20 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-26 (round 36) — Housing Benefit and Universal Credit rules, MOT dates, cheque words, decorating and garden safety
+
+Thirty-sixth `/calkcheck` pass (report: `AUDIT-2026-12-26.md`): the 20 pages from round 18, plus the calculators added in round 35. 82 defects, 14 HIGH, 40 MED, 28 LOW, and 15 growth items.
+
+**HIGH:** Housing Benefit still paid to working-age tenants after it ended on 1 July 2026; the award cut for people on Universal Credit in supported housing; no earnings ignored; no savings question in Universal Credit; the minimum income floor said to start after 12 months of trading; asbestos, lead and electricity missing from the flooring and wallpaper pages; English planning rules given for the whole UK on the gravel page, and no word on dropped kerbs; 25 to 50 mm of soil advised over living grass; 25 L bags of topsoil counted as 25 kg; words dropped silently by the words-to-number tool; a joint annuity said to pay more with a younger spouse; long runs allowed to grow by 25% a week.
+
+**New:** Northern Ireland in the Local Housing Allowance lookup (200 areas); social rent, spare bedrooms and other adults in Universal Credit; first MOT, taxis, Northern Ireland and 40-year-old vehicles in the MOT calculator; whole room, one wall, tin mixes, half-drop patterns, underlay and fitting costs in the decorating calculators; feet and inches in the length converter; Roman numerals to 3,999,999; tables for cheque amounts, paint and fence paint coverage, bags per m², goal paces and Universal Credit awards.
+
+**Rebuilt:** `MOTDateCalculator`, `LengthConverter`, `PaintCalculator`, `FlooringCalculator`, `WallpaperCalculator`, `FencePaintCalculator`. **New data:** `src/data/mot.ts`, `src/data/length-units.ts`.
+
+**Second look:** three fresh reviewers read the changes and found 36 more points (6 HIGH, 18 MED, 12 LOW), all fixed. In Universal Credit: no work allowance for limited capability for work only, bedrooms not counted for other adults, and tenants in sheltered housing without care sent to Housing Benefit. In Housing Benefit: pensioners in charity-run supported housing, hostels and mobile homes held to the LHA limit, and mixed-age couples who had lost their protection shown an award. In the words-to-number tool: "five and a half" read as 5.
+
+**Freezes:** a new check types extreme values into every field of all 342 calculators. A very large number of years froze the browser on six older pages (depreciation, ISA, SIPP, workplace pension, NHS pension, wealth growth); they now show a message above 100 years.
+
 ## 2026-12-25 (round 35) — business rates in four nations, clothing sizes, safer building advice, typed values kept
 
 Thirty-fifth `/calkcheck` pass (report: `AUDIT-2026-12-25-f.md`): the 20 pages from round 17, plus growth work and sitewide input fixes. 93 defects, 14 HIGH, 51 MED, 28 LOW, and 15 growth items.

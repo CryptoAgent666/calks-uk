@@ -75,7 +75,8 @@ export default function WorkplacePensionCalculator() {
   const ep = parseFloat(employeePct) || 0
   const erp = parseFloat(employerPct) || 0
   const cp = parseFloat(currentPot.replace(/[£,\s]/g, '')) || 0
-  const y = parseInt(years) || 0
+  const tooLong = (parseInt(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
+  const y = tooLong ? 0 : parseInt(years) || 0
   const g = parseFloat(growth) || 0
   const taxRate = (TAX_RATES.find((t) => t.value === taxBand) ?? TAX_RATES[0]).rate
   const result = useMemo(() => calculate(s, ep, erp, cp, y, g, qualifyingOnly, taxRate), [s, ep, erp, cp, y, g, qualifyingOnly, taxRate])
@@ -115,6 +116,8 @@ export default function WorkplacePensionCalculator() {
         </div>
       </div>
       <label className="flex items-start gap-3 cursor-pointer"><input type="checkbox" checked={qualifyingOnly} onChange={(e) => setQualifyingOnly(e.target.checked)} className="h-5 w-5 mt-0.5 rounded border-border" /><span className="text-sm">Contributions on qualifying earnings only (£6,240 to £50,270, the auto-enrolment basis) <span className="text-muted-foreground">— untick if your scheme uses your full salary</span></span></label>
+
+      {tooLong && <p className="text-sm text-destructive" role="alert">Enter 100 years or fewer.</p>}
 
       {s > 0 && y > 0 && (
         <div className="space-y-4 animate-fade-in-up">

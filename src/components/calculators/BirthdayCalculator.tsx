@@ -79,7 +79,7 @@ function calculate(dob: string) {
   const now = new Date()
   const thisYear = now.getFullYear()
   const today = dayNumber(thisYear, now.getMonth() + 1, now.getDate())
-  if (birthNumber > today) return null
+  if (year < 1000 || birthNumber > today) return null
 
   const dayOfWeek = DAYS[((birthNumber + 4) % 7 + 7) % 7]
 
@@ -117,10 +117,14 @@ function calculate(dob: string) {
 export default function BirthdayCalculator() {
   const [dob, setDob] = useState('')
   const result = useMemo(() => calculate(dob), [dob])
+  const year = Number(dob.split('-')[0])
+  const problem = !dob || result ? '' : year < 1000 || year > 9999 ? 'Check the year: use four figures, for example 1995.' : 'That date is in the future. Enter a date up to today.'
 
   return (
     <div className="space-y-6">
       <div><label className="block text-sm font-medium mb-2">Date of Birth</label><input type="date" value={dob} onChange={(e) => setDob(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Date of Birth" /></div>
+
+      {problem && <p role="status" className="text-sm text-muted-foreground">{problem}</p>}
 
       {result && (
         <div className="space-y-4 animate-fade-in-up">
