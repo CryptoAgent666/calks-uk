@@ -39,7 +39,7 @@ export default function CostOfLivingComparisonCalculator() {
               <p className="text-xs text-muted-foreground">Food: {formatCurrency(result.c1.food)}</p>
               <p className="text-xs text-muted-foreground">Transport: {formatCurrency(result.c1.transport)}</p>
               <p className="text-xs text-muted-foreground">Utilities: {formatCurrency(result.c1.utilities)}</p>
-              <p className="text-sm font-bold mt-2">{formatCurrency(result.monthly1)}/month</p>
+              <p className="text-sm font-bold mt-2">{formatCurrency(result.monthly1)}/mo</p>
             </div>
             <div className="rounded-xl border border-border p-4">
               <p className="font-semibold text-sm mb-2">{city2}</p>
@@ -47,7 +47,7 @@ export default function CostOfLivingComparisonCalculator() {
               <p className="text-xs text-muted-foreground">Food: {formatCurrency(result.c2.food)}</p>
               <p className="text-xs text-muted-foreground">Transport: {formatCurrency(result.c2.transport)}</p>
               <p className="text-xs text-muted-foreground">Utilities: {formatCurrency(result.c2.utilities)}</p>
-              <p className="text-sm font-bold mt-2">{formatCurrency(result.monthly2)}/month</p>
+              <p className="text-sm font-bold mt-2">{formatCurrency(result.monthly2)}/mo</p>
             </div>
           </div>
 

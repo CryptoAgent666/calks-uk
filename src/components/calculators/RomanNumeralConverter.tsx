@@ -1,17 +1,8 @@
 import { useState } from 'react'
+import { dateToRoman, toRoman } from '@/data/roman-numerals'
 
-const ROMAN_MAP: [string, number][] = [['M',1000],['CM',900],['D',500],['CD',400],['C',100],['XC',90],['L',50],['XL',40],['X',10],['IX',9],['V',5],['IV',4],['I',1]]
 const SYMBOLS: Record<string, number> = { I:1, V:5, X:10, L:50, C:100, D:500, M:1000 }
 const RANGE_MESSAGE = 'Roman numerals here run from 1 to 3,999.'
-
-function toRoman(num: number): string {
-  let result = ''
-  let n = num
-  for (const [roman, value] of ROMAN_MAP) {
-    while (n >= value) { result += roman; n -= value }
-  }
-  return result
-}
 
 function total(values: number[]): number {
   return values.reduce((sum, curr, i) => sum + (curr < (values[i + 1] ?? 0) ? -curr : curr), 0)
@@ -48,6 +39,7 @@ function fromRoman(s: string): { value: number } | { error: string } | null {
 export default function RomanNumeralConverter() {
   const [decimal, setDecimal] = useState('2026')
   const [roman, setRoman] = useState('MMXXVI')
+  const [date, setDate] = useState('2026-12-25')
 
   const d = Number(decimal)
   const decimalEntered = decimal.trim() !== ''
@@ -55,25 +47,35 @@ export default function RomanNumeralConverter() {
   const decimalMessage = !decimalEntered || inRange ? '' : Number.isInteger(d) ? RANGE_MESSAGE : 'Enter a whole number from 1 to 3,999.'
   const romanResult = inRange ? toRoman(d) : ''
   const decimalResult = fromRoman(roman)
+  const dateResult = dateToRoman(date)
 
   return (
     <div className="space-y-8">
       <div className="rounded-xl border border-border p-5 space-y-4">
         <h3 className="font-semibold">Decimal to Roman</h3>
-        <div className="grid grid-cols-2 gap-4 items-end">
+        <div className="grid sm:grid-cols-2 gap-4 items-end">
           <div><label className="block text-sm font-medium mb-2">Number (1-3999)</label><input type="number" min="1" max="3999" value={decimal} onChange={(e) => setDecimal(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number (1-3999)" /></div>
-          <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-2xl font-bold text-primary font-serif tracking-widest">{romanResult || '—'}</p></div>
+          <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xl sm:text-2xl font-bold text-primary font-serif tracking-wider break-all">{romanResult || '—'}</p></div>
         </div>
         {decimalMessage && <p role="alert" className="text-sm text-destructive">{decimalMessage}</p>}
       </div>
 
       <div className="rounded-xl border border-border p-5 space-y-4">
         <h3 className="font-semibold">Roman to Decimal</h3>
-        <div className="grid grid-cols-2 gap-4 items-end">
+        <div className="grid sm:grid-cols-2 gap-4 items-end">
           <div><label className="block text-sm font-medium mb-2">Roman Numeral</label><input type="text" value={roman} onChange={(e) => setRoman(e.target.value.toUpperCase())} placeholder="MMXXVI" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-bold uppercase tracking-widest font-serif focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Roman Numeral" /></div>
           <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-2xl font-bold text-primary">{decimalResult && 'value' in decimalResult ? decimalResult.value : '—'}</p></div>
         </div>
         {decimalResult && 'error' in decimalResult && <p role="alert" className="text-sm text-destructive">{decimalResult.error}</p>}
+      </div>
+
+      <div className="rounded-xl border border-border p-5 space-y-4">
+        <h3 className="font-semibold">Date in Roman Numerals</h3>
+        <div className="grid sm:grid-cols-2 gap-4 items-end">
+          <div><label htmlFor="roman-date" className="block text-sm font-medium mb-2">Birthday, wedding or any date</label><input id="roman-date" type="date" min="0001-01-01" max="3999-12-31" value={date} onChange={(e) => setDate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+          <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xl font-bold text-primary font-serif tracking-wide break-words">{dateResult ? `${dateResult.day} . ${dateResult.month} . ${dateResult.year}` : '—'}</p></div>
+        </div>
+        <p className="text-sm text-muted-foreground">Day, month, year, as dates are written in the UK. For the American order, put the month first.</p>
       </div>
 
       <div className="flex flex-wrap gap-2 justify-center">

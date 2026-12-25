@@ -4,6 +4,20 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-25 (round 32) — EV running costs, Plan 2 interest, solar and insulation, used imports
+
+Thirty-second `/calkcheck` pass (report: `AUDIT-2026-12-25-c.md`): the 20 pages from round 14, plus growth work and a phone layout sweep of every calculator. 118 defects, 23 HIGH, 75 MED, 20 LOW.
+
+**HIGH:** Plan 2 interest scale worked out with the wrong formula (£35,000: 4.82%, was 4.55%); State Pension age for births in 1960, early 1961 and 1977-78, contracted-out years, deferral break-even; reverse take-home with a bonus; accommodation benefit valued on market price; Lifetime ISA projection past the purchase date; £900 of interest "inside" a £500 allowance; staircasing Stamp Duty and rent; crypto 30-day rule stated backwards, 0.05 of a coin read as 5; EV saving without eVED and with old public prices (five years: £2,185, was £4,402); Cycle to Work end price (25% after a year, page said 7%); solar and battery payback, end of 0% VAT; insulation savings that ignored the area and a top-up saving about 20 times too high; Boiler Upgrade Scheme said to need insulation; wheat priced at £1.50 a kilo.
+
+**New:** used import car tax by original registration date; Roman numeral dates; "1 in X" as a percentage; increase, decrease and reverse percentage; half days, parking and Flexi Season in the commute calculator; return journey and pounds in fuel cost; region and roof direction for solar; seven insulation jobs with Northern Ireland figures; M&S and Next size charts; days between readings and m³ for gas.
+
+**Data modules:** `vehicle-tax.ts`, `roman-numerals.ts`, `chance.ts`; public charging prices, losses and eVED constants in `fuel-prices.ts`.
+
+**Sitewide:** result tiles on phones are two in a row and long figures wrap inside them (63 calculators had figures running over the edge). Student loan plan labels corrected in five calculators. Old public charging prices and "30 to 50%" salary sacrifice claims removed from five more pages.
+
+Ledger now 2,243 entries; 1,872 guards.
+
 ## 2026-12-25 (round 31) — GCSE to A-level data, Scottish switch, health and farm rules
 
 Thirty-first `/calkcheck` pass (report: `AUDIT-2026-12-25-b.md`): the 20 pages from round 13, plus growth work. 96 defects, 19 HIGH, 45 MED, 32 LOW.

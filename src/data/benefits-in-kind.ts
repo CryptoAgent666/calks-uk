@@ -18,7 +18,10 @@
  *   interest paid (s.175(3)); no charge while all such loans stay at £10,000 or less (s.180).
  * - Living accommodation: rental value (annual value, or rent paid by the provider if higher) less
  *   rent paid by the employee (s.105); if it cost more than £75,000, plus (cost - £75,000) x the
- *   official rate on 6 April, less rent paid above the rental value (s.106).
+ *   official rate on 6 April, less rent paid above the rental value (s.106). Market value on the day
+ *   the employee moved in replaces the cost only if the actual cost with improvements is over £75,000
+ *   and the employer had owned the property for 6 years by then (s.107(1)); the page tells people to
+ *   enter that value, so accommodationBenefit() takes the figure as given.
  * - Medical insurance and other benefits: cost to the employer (gov.uk expenses and benefits:
  *   medical treatment, work out the value).
  * - Trivial benefits £50 (£300 a year for directors of close companies), annual events £150 a head,
@@ -265,6 +268,26 @@ export function bikSalaryTableHtml(benefit = 10_000): string {
     return `<tr><td>${gbp0(salary)}</td><td>${gbp0(r.tax)}</td><td>${ratePct(r.averageRate)}</td><td>${gbp0(s.tax)}</td><td>${ratePct(s.averageRate)}</td></tr>`
   }).join('')
   return `<table><thead><tr><th>Salary</th><th>Tax on ${gbp0(benefit)} of benefits (England, Wales, NI)</th><th>Average rate</th><th>Tax in Scotland</th><th>Average rate</th></tr></thead><tbody>${rows}</tbody></table>`
+}
+
+/** What everyday benefits cost at common salaries: health insurance, a gym and a rented home. */
+export function bikCommonTableHtml(): string {
+  const benefits: [string, Omit<BikInputs, 'salary'>][] = [
+    [`Health insurance, ${gbp0(1_200)} a year`, { medical: 1_200 }],
+    [`Gym membership, ${gbp0(600)} a year`, { gym: 600 }],
+    [`Home your employer rents for ${gbp0(1_000)} a month`, { accommodationValue: 12_000 }],
+  ]
+  const cols: [string, number, TaxRegion][] = [
+    [`${gbp0(30_000)} salary`, 30_000, 'ruk'],
+    [`${gbp0(60_000)} salary`, 60_000, 'ruk'],
+    [`${gbp0(110_000)} salary`, 110_000, 'ruk'],
+    [`${gbp0(30_000)}, Scotland`, 30_000, 'scotland'],
+    [`${gbp0(60_000)}, Scotland`, 60_000, 'scotland'],
+  ]
+  const rows = benefits
+    .map(([label, b]) => `<tr><td>${label}</td>${cols.map(([, salary, region]) => `<td>${gbp0(benefitsInKind({ ...b, salary, region }).tax)}</td>`).join('')}<td>${gbp0(benefitsInKind({ ...b, salary: 30_000 }).employerNI)}</td></tr>`)
+    .join('')
+  return `<table><thead><tr><th>Benefit</th>${cols.map(([h]) => `<th>${h}</th>`).join('')}<th>Employer NI</th></tr></thead><tbody>${rows}</tbody></table>`
 }
 
 /** The 2026/27 values and limits, for the page's rate table. */

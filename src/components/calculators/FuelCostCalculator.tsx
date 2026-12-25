@@ -37,10 +37,20 @@ export default function FuelCostCalculator() {
   const [efficiency, setEfficiency] = useState('40')
   const [efficiencyUnit, setEfficiencyUnit] = useState<Efficiency>('mpg')
 
-  const d = parseFloat(distance) || 0
-  const fp = parseFloat(fuelPrice) || 0
+  const [returnTrip, setReturnTrip] = useState(false)
+
+  const d = (parseFloat(distance) || 0) * (returnTrip ? 2 : 1)
+  // Pumps show pence but receipts show pounds: read 1.48 or £1.48 as 148p.
+  const typedPrice = parseFloat(fuelPrice.replace(/[£,\s]/g, '')) || 0
+  const fp = typedPrice > 0 && typedPrice < 10 ? typedPrice * 100 : typedPrice
   const eff = parseFloat(efficiency) || 0
   const result = useMemo(() => calculate(d, distanceUnit, fp, eff, efficiencyUnit), [d, distanceUnit, fp, eff, efficiencyUnit])
+
+  // 40 mpg is 7.1 L/100km: convert the figure with the unit, or the cost jumps more than fivefold.
+  const changeEfficiencyUnit = (unit: Efficiency) => {
+    if (unit !== efficiencyUnit && eff > 0) setEfficiency(String(Math.round((282.481 / eff) * 10) / 10))
+    setEfficiencyUnit(unit)
+  }
 
   return (
     <div className="space-y-6">
@@ -54,6 +64,7 @@ export default function FuelCostCalculator() {
               <option value="km">Km</option>
             </select>
           </div>
+          <label className="flex items-center gap-2 text-sm mt-2"><input type="checkbox" checked={returnTrip} onChange={(e) => setReturnTrip(e.target.checked)} className="h-5 w-5" />Return journey (double the distance)</label>
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Fuel Price (pence per litre)</label>
@@ -72,7 +83,7 @@ export default function FuelCostCalculator() {
           <label className="block text-sm font-medium mb-2">Fuel Efficiency</label>
           <div className="flex gap-2">
             <input type="number" min="0" value={efficiency} onChange={(e) => setEfficiency(e.target.value)} className="flex-1 min-w-0 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Fuel Efficiency" />
-            <select value={efficiencyUnit} onChange={(e) => setEfficiencyUnit(e.target.value as Efficiency)} aria-label="Fuel efficiency unit" className="shrink-0 rounded-xl border border-input bg-background px-3 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
+            <select value={efficiencyUnit} onChange={(e) => changeEfficiencyUnit(e.target.value as Efficiency)} aria-label="Fuel efficiency unit" className="shrink-0 rounded-xl border border-input bg-background px-3 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
               <option value="mpg">MPG</option>
               <option value="lper100km">L/100km</option>
             </select>
@@ -92,7 +103,7 @@ export default function FuelCostCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Distance</p><p className="text-lg font-bold">{result.distanceMiles.toFixed(0)} mi</p></div>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">HMRC Mileage Allowance</p><p className="text-lg font-bold">{formatCurrency(result.hmrcAllowance)}</p><p className="text-xs text-muted-foreground">55p/mile, first 10,000 business miles</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">HMRC Mileage Allowance</p><p className="text-lg font-bold">{formatCurrency(result.hmrcAllowance)}</p><p className="text-xs text-muted-foreground">55p/mile, first 10,000 business miles, not commuting</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Allowance Minus Fuel</p><p className="text-lg font-bold">{formatCurrency(result.allowanceMinusFuel)}</p><p className="text-xs text-muted-foreground">left for wear, insurance and depreciation</p></div>
           </div>
         </div>

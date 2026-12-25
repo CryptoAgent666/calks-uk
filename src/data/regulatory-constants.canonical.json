@@ -1439,8 +1439,8 @@
       "official_value": "75000",
       "freshness_note": "legislation.gov.uk s.106 (up to date to 1 Dec 2026): additional charge if the cost of providing exceeds £75,000, at the official rate in force on 6 April; gov.uk accommodation \"work out the value\" agrees.",
       "confidence": "high",
-      "verified_date": "2026-12-04",
-      "verify_method": "benefits-in-kind rewrite 2026-12-04, checked at source"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
     },
     {
       "key": "bik_diesel_surcharge",
@@ -1646,8 +1646,8 @@
       "status": "current",
       "change_frequency": "",
       "note": "BUS: £7,500 ASHP/GSHP, £2,500 air-to-air, £5,000 biomass; +£1,500 off-gas uplift to Mar 2027; England and Wales; no insulation or EPC condition since 2024 (boiler-replacement, gas-cost and insulation prose said otherwise until 2026-09-27).",
-      "verified_date": "2026-12-01",
-      "verify_method": "monitor alert 2026-12-01"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
     },
     {
       "key": "bps_phase_out_year",
@@ -12401,8 +12401,8 @@
       "confidence": "high",
       "freshness_note": "Duplicate of lifetime_isa_property_price_cap. GBP 450,000. Unchanged.",
       "changes_next_fy": "First Time Buyer ISA replaces the LISA for new savers from 6 April 2029: £4,000 a year, 25% bonus on withdrawal, home up to £450,000, bonus cap £20,000, no upper age limit (OOTLAR 2.3).",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
     },
     {
       "key": "lisa_government_bonus_rate",
@@ -12605,8 +12605,8 @@
       "official_value": "25",
       "confidence": "high",
       "freshness_note": "Duplicate of lisa_early_withdrawal_penalty_rate. 25% withdrawal charge. Unchanged.",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
     },
     {
       "key": "loft_conversion_pd_limit_terraced",
@@ -18445,8 +18445,8 @@
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-09-10",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
     },
     {
       "key": "plan2_interest_income_threshold_low",
@@ -18467,8 +18467,8 @@
       "official_value": "29385",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
-      "verified_date": "2026-09-10",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
     },
     {
       "key": "plan2_interest_rate",
@@ -18540,8 +18540,8 @@
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27-r5",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32",
       "changes_next_fy": "RPI-based rates reset each 1 September; the 6% cap is confirmed only to 31 Aug 2027"
     },
     {
@@ -25107,8 +25107,8 @@
       "official_value": "35",
       "confidence": "high",
       "freshness_note": "Usually 35 qualifying years needed for the full new State Pension. Unchanged. Current.",
-      "verified_date": "2026-10-13",
-      "verify_method": "voluntary-ni-calculator build 2026-10-13: re-read gov.uk live page"
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
     },
     {
       "key": "state_pension_qualifying_years_min",
@@ -29126,7 +29126,9 @@
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "0% VAT on residential solar installs since April 2022 (solar-panel-calculator)"
+      "note": "0% VAT on residential solar installs since April 2022 (solar-panel-calculator)",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
     },
     {
       "key": "vat_standard_rate",
@@ -31677,8 +31679,8 @@
       "official_value": "3",
       "confidence": "high",
       "freshness_note": "Added by calkcheck round 2 (2026-09-26) after a stale or missing value was found; verified at the source URL.",
-      "verified_date": "2026-09-26",
-      "verify_method": "calkcheck-2026-09-26-r2",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32",
       "changes_next_fy": "April 2028: eVED starts; from 2029-30 uprated by CPI (update pay-per-mile, ev-savings, EV running-cost prose)."
     },
     {
@@ -33577,8 +33579,8 @@
       "change_frequency": "",
       "note": "Without a market value election, no SDLT on staircasing until the share goes above 80%. 1% staircasing (2021 model) priced by the House Price Index for 15 years, no admin fee; 10-year initial repair period; 990-year leases.",
       "official_value": "80",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r6",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32",
       "confidence": "medium"
     },
     {
@@ -34026,8 +34028,8 @@
       "change_frequency": "",
       "note": "Old CO2 bands A-M for 2026/27: A £20, B £20, C £35, D £170, E £200, F £225, G £275, H £325, I £360, J £410, K £445, L £760, M £790; pre-2001 £230 / £375. Zero-emission cars registered 2001-2017 are Band A (£20) since 1 Apr 2025.",
       "official_value": "790",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r7",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32",
       "confidence": "high",
       "changes_next_fy": "Uprated with RPI each April"
     },
@@ -37264,8 +37266,8 @@
       "note": "No VAT on household electricity in Great Britain 1 Oct 2026 - 31 Mar 2027 (gov.uk 26 Aug 2026; Ofgem cap figures already exclude it); Northern Ireland stays 5%; gas 5%. NB the gov.uk rates-by-goods page still shows 5% (not updated, 19 Oct 2026). Extended to 30 June 2027 at Budget 2026 (OOTLAR 2.20).",
       "official_value": "0",
       "confidence": "high",
-      "verified_date": "2026-10-31",
-      "verify_method": "Budget 2026 primary documents, calkcheck 2026-10-31",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32",
       "changes_next_fy": "0% extended to 30 June 2027 (OOTLAR 2.20); 5% from 1 July 2027 unless extended: vat-calculator table and energy pages. Budget says relief expected to apply in NI from April 2027 via the Executive."
     },
     {
@@ -38158,8 +38160,8 @@
       "change_frequency": "",
       "note": "£2 single fare on participating services, England outside London, 1 Jan-31 Dec 2027, replacing the £3 cap. Announced by DfT written statement 22 Jul 2026 (not a Budget 2026 measure).",
       "official_value": "2",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 27 2026-12-04, checked at source",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32",
       "confidence": "high",
       "changes_next_fy": "Review 1 January 2028."
     },
@@ -49650,6 +49652,571 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-25",
       "verify_method": "calkcheck 2026-12-25 r31"
+    },
+    {
+      "key": "ved_2001_2017_bands_a_to_m",
+      "value": "20/20/35/170/200/225/275/325/360/410/445/760/790",
+      "unit": "£ a year",
+      "law": "Vehicle Excise and Registration Act 1994 Sch. 1 para 1B",
+      "theme": "vehicles",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/vehicle-tax.ts",
+        "src/components/calculators/CarTaxCalculator.tsx",
+        "src/components/calculators/CarImportDutyCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/vehicle-tax-rate-tables",
+      "status": "current",
+      "change_frequency": "annual (1 April)",
+      "note": "Bands A to M by CO2, first registered 1 March 2001 to 31 March 2017, 2026/27. Electric cars pay band A.",
+      "official_value": "20/20/35/170/200/225/275/325/360/410/445/760/790",
+      "confidence": "high",
+      "changes_next_fy": "Uprated each April with the Finance Act",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "ved_engine_size_rates_2026_27",
+      "value": "230/375",
+      "unit": "£ a year (up to 1549cc / over)",
+      "law": "Vehicle Excise and Registration Act 1994 Sch. 1 para 1",
+      "theme": "vehicles",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/vehicle-tax.ts",
+        "src/components/calculators/CarTaxCalculator.tsx",
+        "src/components/calculators/CarImportDutyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/vehicle-tax-rate-tables",
+      "status": "current",
+      "change_frequency": "annual (1 April)",
+      "note": "First registered before 1 March 2001, or without a recorded CO2 figure (many Japanese-market imports).",
+      "official_value": "230/375",
+      "confidence": "high",
+      "changes_next_fy": "Uprated each April with the Finance Act",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "ved_used_import_registration_date",
+      "value": "first registration anywhere",
+      "unit": "",
+      "law": "Vehicle Excise and Registration Act 1994 Sch. 1 paras 1A and 1GA",
+      "theme": "vehicles",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/vehicle-tax.ts",
+        "src/components/calculators/CarImportDutyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1994/22/schedule/1",
+      "status": "current",
+      "change_frequency": "",
+      "note": "A used import is taxed by the date it was first registered in any country, not its UK registration.",
+      "official_value": "first registration anywhere",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "zapmap_public_charging_nov_2026",
+      "value": "54/83/79",
+      "unit": "p per kWh (standard / rapid / all)",
+      "law": "Zapmap Price Index, November 2026",
+      "theme": "vehicles",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/fuel-prices.ts",
+        "src/components/calculators/EVChargingCalculator.tsx",
+        "src/components/calculators/EVSavingsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.zapmap.com/ev-stats/charging-price-index",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "Weighted pay-as-you-go averages. Held in fuel-prices.ts as EV_PUBLIC_*_P.",
+      "official_value": "54/83/79",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "zapmap_charger_count_nov_2026",
+      "value": "128430/49090/30468",
+      "unit": "chargers / locations / rapid",
+      "law": "Zapmap, 30 November 2026",
+      "theme": "vehicles",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.zapmap.com/ev-stats/ev-charging-statistics",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "",
+      "official_value": "128430/49090/30468",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "ev_chargepoint_grant_2026",
+      "value": "500",
+      "unit": "£ (up to; also per workplace socket)",
+      "law": "OZEV electric vehicle chargepoint grants",
+      "theme": "vehicles",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/electric-vehicle-chargepoint-grants",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Renters, flat owners and on-street households with a cross-pavement solution. Workplace £500 a socket, up to 40.",
+      "official_value": "500",
+      "confidence": "high",
+      "changes_next_fy": "Closes 31 March 2027",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "electric_car_grant_2026",
+      "value": "3750/1500",
+      "unit": "£ (Band 1 / Band 2)",
+      "law": "Electric Car Grant",
+      "theme": "vehicles",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/zero-emission-vehicle-grants/cars",
+      "status": "current",
+      "change_frequency": "",
+      "note": "List price up to £37,000. Taken off by the seller.",
+      "official_value": "3750/1500",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "ev_charging_loss_assumption",
+      "value": "10",
+      "unit": "% of electricity paid for",
+      "law": "ADAC tests: 5 to 7% on an 11 kW wallbox, 13 to 24% on a socket",
+      "theme": "vehicles",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/fuel-prices.ts",
+        "src/components/calculators/EVChargingCalculator.tsx",
+        "src/components/calculators/EVSavingsCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://thenextweb.com/news/adac-ev-home-charging-losses-wallbox-socket",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Our default; the reader can change it.",
+      "official_value": "10",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "ev_servicing_saving_assumption",
+      "value": "150",
+      "unit": "£ a year",
+      "law": "No official source",
+      "theme": "vehicles",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/fuel-prices.ts",
+        "src/components/calculators/EVSavingsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Our assumption, labelled as one; the reader can change it.",
+      "official_value": "150",
+      "confidence": "low",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "hmrc_cycle_disposal_values",
+      "value": "25/21/17/12/7/2",
+      "unit": "% at 1, 1.5, 2, 3, 4, 5 years",
+      "law": "EIM21667a",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim21667a",
+      "status": "current",
+      "change_frequency": "",
+      "note": "For a cycle that cost £500 or more. Under £500: 18/16/13/8/3/negligible.",
+      "official_value": "25/21/17/12/7/2",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "dft_average_commute_england_2025",
+      "value": "29",
+      "unit": "minutes each way",
+      "law": "Department for Transport, TSGB0111",
+      "theme": "transport",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/transport-statistics-great-britain-2026",
+      "status": "current",
+      "change_frequency": "annual (December)",
+      "note": "",
+      "official_value": "29",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "est_insulation_gb_semi_dec_2026",
+      "value": "750-190/600-17/2200-200/12000-280/15000-280",
+      "unit": "£ cost - £ a year saved",
+      "law": "Energy Saving Trust",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/InsulationCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://energysavingtrust.org.uk/advice/insulation/",
+      "status": "current",
+      "change_frequency": "reviewed by EST",
+      "note": "Loft 0 to 270mm, loft top-up, cavity, internal and external solid wall. Three-bedroom semi, gas at 6.5p.",
+      "official_value": "750-190/600-17/2200-200/12000-280/15000-280",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "est_insulation_ni_semi_dec_2026",
+      "value": "1100-240/750-20/1000-260",
+      "unit": "£ cost - £ a year saved",
+      "law": "Energy Saving Trust (Northern Ireland, oil at 8p)",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/InsulationCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://energysavingtrust.org.uk/advice/insulation/",
+      "status": "current",
+      "change_frequency": "reviewed by EST",
+      "note": "Loft, loft top-up, cavity.",
+      "official_value": "1100-240/750-20/1000-260",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "desnz_solar_median_cost_2025_26",
+      "value": "1780/1697",
+      "unit": "£ per kW (0 to 4 kW / 4 to 10 kW)",
+      "law": "DESNZ solar PV cost data, 28 May 2026",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SolarPanelCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/solar-pv-cost-data",
+      "status": "current",
+      "change_frequency": "annual (May)",
+      "note": "Installed, without a battery.",
+      "official_value": "1780/1697",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "warm_homes_loan_max",
+      "value": "15000",
+      "unit": "£ interest-free",
+      "law": "Warm Homes loan scheme factsheet",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/news/warm-homes-loan-scheme-factsheet",
+      "status": "current",
+      "change_frequency": "",
+      "note": "UK-wide.",
+      "official_value": "15000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "eco4_end_date",
+      "value": "2026-12-31",
+      "unit": "",
+      "law": "Energy Company Obligation",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/energy-company-obligation",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "2026-12-31",
+      "confidence": "high",
+      "changes_next_fy": "Ended 31 December 2026: reword in January",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "defra_wheat_yield_uk_2026",
+      "value": "7.3",
+      "unit": "tonnes per hectare",
+      "law": "Defra cereal and oilseed rape production 2026",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CropYieldCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/cereal-and-oilseed-rape-production",
+      "status": "current",
+      "change_frequency": "annual (October)",
+      "note": "Winter barley 6.7, spring barley 5.2, oilseed rape 3.9; five-year wheat average 7.8.",
+      "official_value": "7.3",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "clothing_charts_ms_next_dec_2026",
+      "value": "UK 4 to 26",
+      "unit": "cm",
+      "law": "M&S and Next size guides",
+      "theme": "consumer",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ClothingSizeConverter.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.marksandspencer.com/us/sizeguides/sizeguidewomens/sizeguidewomens-dresses.html",
+      "status": "current",
+      "change_frequency": "reviewed yearly",
+      "note": "Smallest size that covers the measurement, shown for both shops.",
+      "official_value": "UK 4 to 26",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "shared_ownership_gradual_staircasing",
+      "value": "1",
+      "unit": "% a year for 15 years",
+      "law": "Shared ownership model lease (2021)",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/shared-ownership-scheme",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Priced on the UK House Price Index. Older leases: 10% steps; 5% where the lease allows.",
+      "official_value": "1",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "sdlt_staircasing_rule",
+      "value": "over 80% total share",
+      "unit": "",
+      "law": "Finance Act 2003 Sch. 9; GOV.UK SDLT guidance",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SharedOwnershipStaircasingCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/sdlt-shared-ownership-property",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Tax is worked out on the total paid for all shares so far, then split; nothing if tax was paid on the full value at the start.",
+      "official_value": "over 80% total share",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "crypto_30_day_rule",
+      "value": "sale matched to purchases in the next 30 days",
+      "unit": "",
+      "law": "TCGA 1992 s106A; CRYPTO22200",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CryptoTaxCARFCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22200",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Same-day purchases first, then 30 days, then the pool.",
+      "official_value": "sale matched to purchases in the next 30 days",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "state_pension_age_66_67_timetable",
+      "value": "66 and 1 to 11 months",
+      "unit": "",
+      "law": "Pensions Act 2014 s26",
+      "theme": "pensions",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StatePensionCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/state-pension-age-timetable/state-pension-age-timetable",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Born 6 April 1960 to 5 March 1961. 67 for births to 5 April 1977, then rising to 68.",
+      "official_value": "66 and 1 to 11 months",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
+    },
+    {
+      "key": "plan2_cap_income_2026_27",
+      "value": "44270",
+      "unit": "£",
+      "law": "Student loans interest: RPI + 0 to 3%, capped at 6%",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentLoanInterestCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/repaying-your-student-loan/what-you-pay",
+      "status": "current",
+      "change_frequency": "annual (1 September)",
+      "note": "Income at which RPI 4.1% plus the margin meets the 6% cap. Recalculate each September.",
+      "official_value": "44270",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-25",
+      "verify_method": "calkcheck 2026-12-25 r32"
     }
   ],
   "status_summary": {

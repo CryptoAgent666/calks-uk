@@ -92,3 +92,35 @@
   src: url('/fonts/inter-variable-subset.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Result tiles on phones. Three tiles in a row leave about 70px for a sum such as £226,407.27, so the
+   figure ran over the edge of its tile (63 calculators, December 2026). Two in a row, and a last odd tile
+   across the full width. Only grids of centred tiles: button groups and input rows keep their layout. */
+@media (max-width: 639px) {
+  [data-calc-root] .grid-cols-3:has(> .text-center),
+  [data-calc-root] .grid-cols-3.text-center {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-calc-root] .grid-cols-3:has(> .text-center) > :last-child:nth-child(odd),
+  [data-calc-root] .grid-cols-3.text-center > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  [data-calc-root] .grid-cols-2:has(> .text-center) > .text-center,
+  [data-calc-root] .grid-cols-3:has(> .text-center) > .text-center {
+    padding-inline: 0.5rem;
+  }
+  [data-calc-root] :is(.grid-cols-2, .grid-cols-3):has(> .text-center) > .text-center :is(.text-xl, .text-2xl, .text-3xl) {
+    font-size: clamp(1rem, 4.9vw, 1.5rem);
+  }
+  [data-calc-root] :is(.grid-cols-2, .grid-cols-3, .grid-cols-4) > button {
+    padding-inline: 0.25rem;
+  }
+  /* A very long figure breaks inside its tile instead of widening the page. */
+  [data-calc-root] .text-center :is(.text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl) {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 379px) {
+  [data-calc-root] .grid-cols-3 > button {
+    font-size: 0.8125rem;
+  }
+}

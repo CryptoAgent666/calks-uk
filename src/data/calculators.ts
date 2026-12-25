@@ -555,11 +555,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'fuel-cost-calculator',
     title: 'Fuel Cost Calculator',
-    description: 'Calculate the fuel cost of any journey based on distance, fuel price and your vehicle\'s MPG or L/100km.',
+    description: 'Work out what a journey costs in petrol or diesel from the distance, your mpg or L/100km and the pump price. Opens with the latest UK average prices.',
     category: 'auto',
     icon: 'Car',
     keywords: ['fuel cost', 'petrol cost', 'diesel cost', 'journey cost', 'MPG'],
-    metaTitle: 'Fuel Cost Calculator UK 2026 — Petrol & Diesel',
+    metaTitle: 'Fuel Cost Calculator UK: Petrol & Diesel Trips',
     priority: 2,
   },
   {
@@ -627,12 +627,12 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'percentage-calculator',
     title: 'Percentage Calculator',
-    description: 'Calculate percentages, percentage increase/decrease, and find what percentage one number is of another.',
+    description: 'Work out X% of a number, one number as a percentage of another, a rise or fall, the price before a percentage was added, or "1 in X" as a percentage.',
     category: 'tools',
     icon: 'Wrench',
     keywords: ['percentage', 'percent', 'percentage calculator', '% calculator'],
     priority: 1,
-    metaTitle: 'Percentage Calculator — Calculate Percentages Instantly',
+    metaTitle: 'Percentage Calculator: % Of, Change, Reverse, 1 in X',
   },
   {
     slug: 'age-calculator',
@@ -667,11 +667,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'tip-calculator',
     title: 'Tip Calculator — Restaurant & Service Tips',
-    description: 'Calculate tips and split bills between multiple people. Choose your tip percentage.',
+    description: 'Work out a tip or a 12.5% restaurant service charge and split the bill per person. In the UK a tip is optional and staff must get all of it.',
     category: 'tools',
     icon: 'Wrench',
     keywords: ['tip calculator', 'bill split', 'restaurant tip', 'gratuity'],
-    metaTitle: 'Tip Calculator UK 2026 — Restaurant Service',
+    metaTitle: 'Tip and Service Charge Calculator UK: Split the Bill',
     priority: 2,
   },
 
@@ -1017,18 +1017,18 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'auto',
     icon: 'Car',
     keywords: ['EV charging', 'electric car', 'charging cost', 'home charger', 'rapid charge'],
-    metaTitle: 'EV Charging Cost Calculator UK 2026',
+    metaTitle: 'EV Charging Cost Calculator UK: Home and Public',
     priority: 2,
     isTrending: true,
   },
   {
     slug: 'commute-cost-calculator',
     title: 'Commute Cost Calculator',
-    description: 'Compare a year of commuting by car, train, bus or bike from your distance, days a week, fuel price and mpg, with the cost per month and per day.',
+    description: 'Work out what your commute costs a year, a month and a day by car, train, bus or bike. Set your days in the office, parking, mpg and ticket type.',
     category: 'auto',
     icon: 'Car',
     keywords: ['commute cost', 'travel cost', 'commuting', 'transport cost'],
-    metaTitle: 'Commute Cost Calculator UK 2026 — Annual',
+    metaTitle: 'Commute Cost Calculator UK: Car vs Train vs Bus',
     priority: 2,
   },
 
@@ -1569,7 +1569,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'building',
     icon: 'Hammer',
     keywords: ['insulation', 'loft insulation', 'cavity wall', 'energy efficiency', 'EPC'],
-    metaTitle: 'Insulation Calculator UK — Loft U-Value',
+    metaTitle: 'Insulation Calculator UK: Cost, Saving and Payback',
     priority: 2,
   },
   // BUSINESS (additional)
@@ -1729,7 +1729,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'steps-to-miles-calculator', noindex: true, title: 'Steps to Miles/Km Calculator', description: 'Convert steps to distance, rough calories and walking time based on your height and gender.', category: 'health', icon: 'Heart', keywords: ['steps', 'steps to miles', 'walking distance', 'step counter', 'pedometer'], priority: 2 , metaTitle: 'Steps to Miles Calculator UK' },
   { slug: 'heart-rate-zone-calculator', title: 'Heart Rate Zone Calculator', description: 'Calculate your 5 heart rate training zones using the Karvonen formula with resting heart rate.', category: 'health', icon: 'Heart', keywords: ['heart rate zones', 'training zones', 'max heart rate', 'Karvonen', 'cardio zones'], priority: 2 , metaTitle: 'Heart Rate Zone Calculator — Training Zones' },
   // MATH (additional)
-  { slug: 'probability-calculator', title: 'Probability Calculator', description: 'Calculate event probabilities, combinations and permutations. P(A or B), P(A and B), nCr, nPr.', category: 'math', icon: 'Calculator', keywords: ['probability', 'combinations', 'permutations', 'nCr', 'nPr', 'odds'], priority: 2 , metaTitle: 'Probability Calculator — Free Online' },
+  { slug: 'probability-calculator', title: 'Probability Calculator', description: 'Turn a 1 in N chance into a percentage or back: 1 in 1,000 is 0.1%, 1 in 13,000 is 0.0077%. Also P(A or B), P(A and B), nCr and nPr.', category: 'math', icon: 'Calculator', keywords: ['probability', 'combinations', 'permutations', 'nCr', 'nPr', 'odds', '1 in 1000 chance', 'chance to percentage'], priority: 2 , metaTitle: 'Probability Calculator: 1 in N Chance to Percent' },
   // TAX
   { slug: 'annual-tax-summary-calculator', title: 'Annual Tax Summary Calculator', description: 'Calculate your total tax bill from all income sources — salary, dividends, self-employment, rental and capital gains.', category: 'tax', icon: 'Receipt', keywords: ['annual tax', 'tax summary', 'total tax', 'all income', 'tax bill'], priority: 1 , metaTitle: 'Annual Tax Summary Calculator UK 2026/27' },
   // BUSINESS
@@ -1762,7 +1762,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'plaster-calculator', title: 'Plaster Calculator — Bags & Coverage', description: 'Calculate plaster needed in 25kg bags for skim coat, bonding coat, hardwall or one-coat plaster.', category: 'building', icon: 'Hammer', keywords: ['plaster', 'plastering', 'skim coat', 'bonding', 'hardwall'], priority: 2 , metaTitle: 'Plaster Calculator UK — Bags Needed' },
   { slug: 'staircase-calculator', title: 'Staircase Calculator', description: 'Calculate risers, treads, pitch and going for a staircase. Checks Building Regulations Part K compliance.', category: 'building', icon: 'Hammer', keywords: ['staircase', 'stairs', 'risers', 'treads', 'building regs'], priority: 2 , metaTitle: 'Staircase Calculator UK — Building Regs' },
   // MATH
-  { slug: 'roman-numeral-converter', title: 'Roman Numeral Converter', description: 'Convert between decimal numbers and Roman numerals (I, V, X, L, C, D, M). Both directions.', category: 'math', icon: 'Calculator', keywords: ['roman numerals', 'roman numbers', 'numeral converter', 'MMXXV'], priority: 2 , metaTitle: 'Roman Numeral Converter — Free Online' },
+  { slug: 'roman-numeral-converter', title: 'Roman Numeral Converter', description: 'Turn numbers, years and dates into Roman numerals, or numerals back into numbers, with a chart from 1 to 100. 2027 is MMXXVII and 1999 is MCMXCIX.', category: 'math', icon: 'Calculator', keywords: ['roman numerals', 'roman numbers', 'numeral converter', 'roman numerals date', 'roman numerals chart', 'MMXXVII'], priority: 2 , metaTitle: 'Roman Numeral Converter: Numbers, Years and Dates' },
   // BUSINESS
   { slug: 'capital-allowances-calculator', title: 'Capital Allowances Calculator', description: 'Calculate AIA, Full Expensing or Writing Down Allowance on business assets by purchase date. See year-by-year tax relief.', category: 'business', icon: 'Briefcase', keywords: ['capital allowances', 'AIA', 'full expensing', 'writing down allowance', 'WDA'], priority: 2 , metaTitle: 'Capital Allowances Calculator UK 2026/27 (AIA £1m)' },
   { slug: 'cash-flow-calculator', title: 'Cash Flow Calculator', description: 'Project monthly cash flow with income and expenses. See closing balance and lowest point.', category: 'business', icon: 'Briefcase', keywords: ['cash flow', 'cash flow forecast', 'business planning', 'liquidity'], priority: 2 , metaTitle: 'Cash Flow Calculator UK 2026' },
@@ -1812,7 +1812,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'raised-bed-calculator', title: 'Raised Bed Soil Calculator', description: 'Calculate soil, bags and sleepers needed for raised garden beds with common size presets.', category: 'gardening', icon: 'Flower2', keywords: ['raised bed', 'garden bed', 'soil calculator', 'sleepers'], priority: 1 , metaTitle: 'Raised Bed Soil Calculator UK' },
   { slug: 'fence-paint-calculator', title: 'Fence Paint Calculator', description: 'Calculate fence paint or stain needed based on panels, height and number of coats.', category: 'gardening', icon: 'Flower2', keywords: ['fence paint', 'fence stain', 'garden fence', 'fence treatment'], priority: 2, metaTitle: 'Fence Paint Calculator UK — Litres for Garden Fencing' },
   // TOOLS
-  { slug: 'clothing-size-converter', title: 'Clothing Size Converter (UK/EU/US)', description: 'Compare clothing sizes between UK, EU and US for women and men in one table. Includes body measurements.', category: 'tools', icon: 'Wrench', keywords: ['clothing size', 'dress size', 'UK to EU', 'size chart', 'size converter'], priority: 2 , metaTitle: 'UK Clothing Size Converter (UK/EU/US)' },
+  { slug: 'clothing-size-converter', title: 'Clothing Size Converter (UK/EU/US)', description: 'Find your UK clothing size from a bust, waist, hip or chest measurement in cm or inches, and convert between UK, EU and US sizes.', category: 'tools', icon: 'Wrench', keywords: ['clothing size', 'dress size', 'UK to EU', 'size chart', 'size converter'], priority: 2 , metaTitle: 'UK Clothing Size Converter (UK/EU/US)' },
   { slug: 'volume-converter', noindex: true, title: 'Volume Converter — Litres, Gallons & More', description: 'Convert between ml, litres, pints, gallons, cups, tablespoons and cubic metres.', category: 'tools', icon: 'Wrench', keywords: ['volume converter', 'litres to pints', 'ml to cups', 'gallons'], priority: 2 , metaTitle: 'Volume Converter — Litres/Pints/Gallons' },
   { slug: 'birthday-calculator', noindex: true, title: 'Birthday Calculator', description: 'Find your day of birth, star sign, Chinese zodiac, days alive and upcoming milestone birthdays.', category: 'tools', icon: 'Wrench', keywords: ['birthday', 'star sign', 'zodiac', 'born on', 'days alive'], priority: 2 , metaTitle: 'Birthday Calculator — Next Birthday Countdown' },
   // INSURANCE
@@ -1821,7 +1821,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'home-insurance-calculator', title: 'Home Insurance Estimate Calculator', description: 'Estimate UK home insurance premiums for buildings, contents or combined cover by property type, rebuild cost and contents value, based on ABI averages.', category: 'insurance', icon: 'ShieldCheck', keywords: ['home insurance', 'buildings insurance', 'contents insurance', 'house insurance'], priority: 2 , metaTitle: 'Home Insurance Calculator UK 2026' },
   { slug: 'critical-illness-calculator', title: 'Critical Illness Cover Calculator', description: 'Estimate critical illness insurance premiums by age, cover amount, term and smoker status.', category: 'insurance', icon: 'ShieldCheck', keywords: ['critical illness', 'CI cover', 'serious illness', 'cancer cover'], priority: 2 , metaTitle: 'Critical Illness Cover Calculator UK 2026' },
   // AUTO
-  { slug: 'ev-savings-calculator', title: 'EV vs Petrol Running Cost Calculator', description: 'Compare annual running costs of an electric car vs petrol. See fuel, VED and servicing savings plus CO2 reduction.', category: 'auto', icon: 'Car', keywords: ['EV vs petrol', 'electric car savings', 'EV running cost', 'petrol vs electric'], priority: 1, isTrending: true , metaTitle: 'EV vs Petrol Running Cost Calculator UK 2026' },
+  { slug: 'ev-savings-calculator', title: 'EV vs Petrol Running Cost Calculator', description: 'Compare the yearly running cost of an electric car and a petrol one: home and public charging, fuel, servicing and eVED from April 2028, with a five-year total.', category: 'auto', icon: 'Car', keywords: ['EV vs petrol', 'electric car savings', 'EV running cost', 'petrol vs electric'], priority: 1, isTrending: true , metaTitle: 'EV vs Petrol Running Cost Calculator UK' },
   // TAX
   { slug: 'blind-persons-allowance-calculator', title: "Blind Person's Allowance Calculator", description: "Work out the tax saved by Blind Person's Allowance in 2026/27: £3,250 added to your Personal Allowance, for England, Wales, NI and Scottish taxpayers.", category: 'tax', icon: 'Receipt', keywords: ['blind person', 'BPA', 'sight impaired', 'disability allowance'], priority: 2 , metaTitle: 'Blind Person\'s Allowance Calculator UK 2026/27' },
   { slug: 'property-cgt-calculator', title: 'Capital Gains Tax on Property Calculator', description: 'Calculate CGT on residential property sales with PPR relief, costs and improvements deductions.', category: 'tax', icon: 'Receipt', keywords: ['property CGT', 'house sale tax', 'PPR relief', 'residential CGT'], priority: 1 , metaTitle: 'Property CGT Calculator UK 2026/27 (24% Higher Rate)' },
@@ -1864,12 +1864,12 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'benefits-in-kind-calculator',
     title: 'Benefits in Kind (P11D) Calculator',
-    description: 'Tax on company benefits for 2026/27 at your own marginal rate, including the £100k taper and Scotland: car, van, fuel, medical cover, loans at 3.75%, accommodation.',
+    description: 'P11D tax for 2026/27 on health insurance, gym membership, accommodation, a company car or van, fuel and cheap loans, at your own rate, with Scotland and the £100k taper.',
     category: 'pay',
     icon: 'Banknote',
-    keywords: ['benefits in kind', 'benefit in kind tax calculator', 'P11D', 'BiK tax', 'company benefits', 'perks tax', 'beneficial loan', 'van benefit', 'private medical insurance tax', 'Class 1A'],
+    keywords: ['benefits in kind', 'benefit in kind tax calculator', 'P11D', 'BiK tax', 'company benefits', 'perks tax', 'beneficial loan', 'van benefit', 'private medical insurance tax', 'health insurance benefit in kind', 'gym membership benefit in kind', 'accommodation benefit in kind', 'Class 1A'],
     priority: 2,
-    metaTitle: 'Benefits in Kind Tax Calculator 2026/27: Car, Van, Loans',
+    metaTitle: 'Benefit in Kind Calculator UK: Health Insurance, Gym, P11D',
     related: ['company-car-tax-calculator', 'sixty-percent-tax-trap-calculator', 'ev-salary-sacrifice-calculator', 'employer-ni-calculator', 'take-home-pay-calculator'],
     financialYear: '2026-27',
   },
@@ -1946,7 +1946,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'ev-salary-sacrifice-calculator', title: 'EV Salary Sacrifice Calculator', description: 'Calculate savings from EV salary sacrifice. See tax/NI savings, BiK at 4% and effective monthly cost.', category: 'pay', icon: 'Banknote', keywords: ['EV salary sacrifice', 'electric car scheme', 'BiK EV', 'salary sacrifice car'], priority: 1, isTrending: true, metaTitle: 'EV Salary Sacrifice Calculator UK 2026/27 — 4% BiK Rate' },
   // AUTO
   { slug: 'ulez-calculator', title: 'ULEZ Compliance Checker', description: 'Check ULEZ compliance and annual ULEZ and Congestion Charge costs: £12.50 a day for pre-Euro 4 petrol and pre-Euro 6 diesel cars, £180 penalty.', category: 'auto', icon: 'Car', keywords: ['ULEZ', 'ultra low emission', 'London', 'congestion charge', 'euro standard'], priority: 1, metaTitle: 'ULEZ Calculator UK 2026 — Charge & Compliance by Euro Standard' },
-  { slug: 'car-import-duty-calculator', title: 'Car Import Duty Calculator', description: 'Calculate total UK landing cost for imported cars — duty, VAT, VED and type approval.', category: 'auto', icon: 'Car', keywords: ['car import', 'import duty', 'vehicle import', 'customs duty'], priority: 2 , metaTitle: 'Car Import Duty Calculator UK 2026' },
+  { slug: 'car-import-duty-calculator', title: 'Car Import Duty Calculator', description: 'Import duty, VAT, vehicle tax and approval fees on a car brought into the UK. Duty is 10%, or 0% on cars made in the EU, Japan and others with proof.', category: 'auto', icon: 'Car', keywords: ['car import', 'import duty', 'vehicle import', 'customs duty', 'import car from Japan', 'car import tax'], priority: 2 , metaTitle: 'Car Import Duty Calculator UK: From Japan, the EU or USA' },
   { slug: 'road-trip-cost-calculator', noindex: true, title: 'Road Trip Cost Calculator', description: "Estimate the cost of a UK road trip from the distance, your car's MPG and the pump price, add tolls and parking, and split the total per person.", category: 'auto', icon: 'Car', keywords: ['road trip', 'journey cost', 'fuel cost trip', 'travel cost'], priority: 2 , metaTitle: 'Road Trip Cost Calculator UK 2026' },
   // TAX
   { slug: 'making-tax-digital-calculator', title: 'Making Tax Digital Readiness Calculator', description: 'Check when MTD for Income Tax applies to you, from each tax year\'s income. See your start date, quarterly updates and what you must do.', category: 'tax', icon: 'Receipt', keywords: ['MTD', 'making tax digital', 'digital records', 'quarterly returns'], priority: 1, isTrending: true , metaTitle: 'Making Tax Digital Calculator UK 2026' },
@@ -2000,7 +2000,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'standing-charge-savings-calculator', title: 'Standing Charge Savings Calculator', description: 'See what UK standing charges cost you a year and whether a lower standing charge tariff, with higher unit rates, would save money at your usage.', category: 'energy', icon: 'Zap', keywords: ['standing charge', 'zero standing', 'fixed charge', 'energy standing'], priority: 2 , metaTitle: 'Standing Charge Savings Calculator UK 2026' },
   { slug: 'gas-cost-calculator', title: 'Gas Cost Calculator', description: 'Work out a yearly and monthly gas bill from your kWh, unit rate and daily standing charge, starting from the current Ofgem price cap rates.', category: 'energy', icon: 'Zap', keywords: ['gas cost', 'gas bill', 'gas calculator', 'gas usage'], priority: 2 , metaTitle: 'Gas Cost Calculator UK 2026' },
   // MATH
-  { slug: 'exponent-calculator', title: 'Exponent / Power Calculator', description: 'Calculate any number raised to any power. See common powers of your base number.', category: 'math', icon: 'Calculator', keywords: ['exponent', 'power', 'raised to', 'indices', 'powers'], priority: 2 , metaTitle: 'Exponent Calculator — Powers and Roots' },
+  { slug: 'exponent-calculator', title: 'Exponent / Power Calculator', description: 'Work out any number to any power, including negative and fractional powers, with a list of common powers. 2^10 is 1,024 and 1.05^30 is 4.32.', category: 'math', icon: 'Calculator', keywords: ['exponent', 'power', 'raised to', 'indices', 'powers'], priority: 2 , metaTitle: 'Exponent Calculator: Powers, Roots and Negative Powers' },
   { slug: 'logarithm-calculator', title: 'Logarithm Calculator', description: 'Calculate log₁₀, ln, log₂ and custom base logarithms. Includes antilog and log rules.', category: 'math', icon: 'Calculator', keywords: ['logarithm', 'log', 'natural log', 'ln', 'log base'], priority: 2 , metaTitle: 'Logarithm Calculator — Free Online' },
   // BUSINESS
   // EDUCATION

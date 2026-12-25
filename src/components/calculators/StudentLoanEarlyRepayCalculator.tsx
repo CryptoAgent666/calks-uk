@@ -43,10 +43,9 @@ function thresholdsFor(plan: PlanId, year: number, rpiAssumption: number) {
 function interestRate(plan: PlanId, rpi: number, salary: number, lower: number, upper: number) {
   if (plan === 'plan1' || plan === 'plan4') return Math.min(rpi, BANK_RATE + 1)
   if (plan !== 'plan2') return rpi
-  const min = Math.min(rpi, PLAN2_CAP)
-  const max = Math.min(rpi + 3, PLAN2_CAP)
+  // gov.uk: RPI + 3% x the share of the way between the thresholds, and only then the cap
   const share = Math.min(1, Math.max(0, (salary - lower) / (upper - lower)))
-  return min + (max - min) * share
+  return Math.min(rpi + 3 * share, PLAN2_CAP)
 }
 
 // Month-by-month repayments until the balance clears or the loan is written off.
@@ -132,7 +131,7 @@ export default function StudentLoanEarlyRepayCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Loan Plan</label><select value={plan} onChange={(e) => setPlan(e.target.value)} className={inputClass} aria-label="Loan Plan"><option value="plan1">Plan 1</option><option value="plan2">Plan 2 (from Sept 2012)</option><option value="plan4">Plan 4 (Scotland)</option><option value="plan5">Plan 5 (England from Aug 2023)</option></select></div>
+        <div><label className="block text-sm font-medium mb-2">Loan Plan</label><select value={plan} onChange={(e) => setPlan(e.target.value)} className={inputClass} aria-label="Loan Plan"><option value="plan1">Plan 1 (NI, or before Sept 2012)</option><option value="plan2">Plan 2 (Wales, or England 2012-23)</option><option value="plan4">Plan 4 (Scotland)</option><option value="plan5">Plan 5 (England from Aug 2023)</option></select></div>
         <div><label className="block text-sm font-medium mb-2">Current Balance</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={balance} onChange={(e) => setBalance(e.target.value)} className={moneyClass} aria-label="Current Balance" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Annual Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className={moneyClass} aria-label="Annual Salary" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Lump Sum to Repay</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={lump} onChange={(e) => setLump(e.target.value)} className={moneyClass} aria-label="Lump Sum to Repay" /></div></div>
@@ -178,7 +177,7 @@ export default function StudentLoanEarlyRepayCalculator() {
           )}
 
           <p className="text-xs text-muted-foreground">
-            Rate in year 1: {result.firstYearRate.toFixed(2)}%. Plan 2 interest runs from RPI at {formatCurrency(29385)} to the 6% cap at {formatCurrency(52885)} (the cap is confirmed only to August 2027 and assumed to continue). Plan 5 charges RPI (4.1% from September 2026); Plans 1 and 4 charge the lower of RPI and Bank Rate + 1%, which is RPI at 4.1% with Bank Rate at 4%. Later years use your RPI assumption, with Bank Rate held at 4%. The Plan 2 threshold stays at {formatCurrency(29385)} until April 2030. From April 2027 the Plan 1 threshold is {formatCurrency(28005)} and Plan 5 is {formatCurrency(26025)}; Plan 4 and later years rise with your RPI assumption. Write-off: Plan 1 after 25 years (at 65 if your first loan was before September 2006), Plans 2 and 4 after 30 years (Plan 4 at 65 if sooner, where the first loan was before August 2007), Plan 5 after 40 years, counted from the April you were first due to repay. Figures are in cash terms and ignore any investment charges.
+            Rate in year 1: {result.firstYearRate.toFixed(2)}%. Plan 2 interest is RPI up to {formatCurrency(29385)}, rising to RPI + 3% at {formatCurrency(52885)}, and never more than 6% (the cap is confirmed only to August 2027 and assumed to continue). Plan 5 charges RPI (4.1% from September 2026); Plans 1 and 4 charge the lower of RPI and Bank Rate + 1%, which is RPI at 4.1% with Bank Rate at 4%. Later years use your RPI assumption, with Bank Rate held at 4%. The Plan 2 threshold stays at {formatCurrency(29385)} until April 2030. From April 2027 the Plan 1 threshold is {formatCurrency(28005)} and Plan 5 is {formatCurrency(26025)}; Plan 4 and later years rise with your RPI assumption. Write-off: Plan 1 after 25 years (at 65 if your first loan was before September 2006), Plans 2 and 4 after 30 years (Plan 4 at 65 if sooner, where the first loan was before August 2007), Plan 5 after 40 years, counted from the April you were first due to repay. Figures are in cash terms and ignore any investment charges.
           </p>
         </div>
       )}

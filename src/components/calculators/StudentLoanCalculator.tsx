@@ -10,11 +10,11 @@ import StudentLoanEarlyRepayCalculator from './StudentLoanEarlyRepayCalculator'
 // (student-loan-plan4), which now opens the monthly tab with Plan 4 selected via #plan-4.
 
 const PLANS = {
-  plan1: { name: 'Plan 1 (pre-2012)', threshold: 26_900, rate: 0.09 },
-  plan2: { name: 'Plan 2 (post-2012)', threshold: 29_385, rate: 0.09 },
-  plan4: { name: 'Plan 4 (Scotland)', threshold: 33_795, rate: 0.09 },
-  plan5: { name: 'Plan 5 (post-2023)', threshold: 25_000, rate: 0.09 },
-  postgrad: { name: 'Postgraduate Loan', threshold: 21_000, rate: 0.06 },
+  plan1: { name: 'Plan 1', who: 'Northern Ireland, or England and Wales before September 2012', threshold: 26_900, rate: 0.09 },
+  plan2: { name: 'Plan 2', who: 'Wales from September 2012, England from September 2012 to July 2023', threshold: 29_385, rate: 0.09 },
+  plan4: { name: 'Plan 4', who: 'Scotland', threshold: 33_795, rate: 0.09 },
+  plan5: { name: 'Plan 5', who: 'England from August 2023', threshold: 25_000, rate: 0.09 },
+  postgrad: { name: 'Postgraduate Loan', who: 'Master\'s and doctoral loans in England and Wales', threshold: 21_000, rate: 0.06 },
 }
 
 type PlanId = keyof typeof PLANS
@@ -97,6 +97,7 @@ function MonthlyRepayments() {
               }`}
             >
               <div className="font-medium">{plan.name}</div>
+              <div className={`text-xs ${selectedPlans.includes(id) ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}>{plan.who}</div>
               <div className={`text-xs ${selectedPlans.includes(id) ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
                 {(plan.rate * 100)}% above {formatCurrency(plan.threshold)}
               </div>

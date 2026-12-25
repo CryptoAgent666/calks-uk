@@ -65,7 +65,7 @@ export default function TrigCalculator() {
     <div className="space-y-8">
       <div className="rounded-xl border border-border p-5 space-y-4">
         <h3 className="font-semibold">Trigonometric Functions</h3>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div><label className="block text-sm font-medium mb-2">Angle</label><input type="number" step="any" value={angle} onChange={(e) => setAngle(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Angle" /></div>
           <div><label className="block text-sm font-medium mb-2">Unit</label><div className="grid grid-cols-2 gap-2"><button onClick={() => setUnit('degrees')} className={`px-4 py-3 rounded-xl text-sm font-medium border ${unit === 'degrees' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Degrees</button><button onClick={() => setUnit('radians')} className={`px-4 py-3 rounded-xl text-sm font-medium border ${unit === 'radians' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Radians</button></div></div>
         </div>

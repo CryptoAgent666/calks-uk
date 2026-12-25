@@ -1,55 +1,86 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
-type InsulationType = 'loft' | 'cavity' | 'solid' | 'floor'
+type InsulationType = 'loft' | 'topup' | 'cavity' | 'solidInternal' | 'solidExternal' | 'floor' | 'draught'
+type Nation = 'gb' | 'ni'
 
-const INSULATION: Record<InsulationType, { name: string; costPerSqm: number; savingPerYear: number; description: string }> = {
-  loft: { name: 'Loft Insulation (270mm)', costPerSqm: 8, savingPerYear: 355, description: 'Top up from 100mm to 270mm' },
-  cavity: { name: 'Cavity Wall Insulation', costPerSqm: 12, savingPerYear: 310, description: 'Fill empty cavity walls' },
-  solid: { name: 'Solid Wall (internal)', costPerSqm: 100, savingPerYear: 460, description: 'Internal insulation boards' },
-  floor: { name: 'Floor Insulation', costPerSqm: 25, savingPerYear: 110, description: 'Under suspended timber floor' },
+// Energy Saving Trust figures for a typical three-bedroom semi, read December 2026: [installed cost, saving a year].
+// The floor cost is the middle of its £1,400 to £3,200 range. Solid wall, floor and draught-proofing costs are not split by nation.
+const INSULATION: Record<InsulationType, { name: string; description: string; gb: [number, number]; ni: [number, number] }> = {
+  loft: { name: 'Loft, from nothing to 270mm', description: 'No insulation there now', gb: [750, 190], ni: [1100, 240] },
+  topup: { name: 'Loft top-up, 120mm to 270mm', description: 'Some insulation there already', gb: [600, 17], ni: [750, 20] },
+  cavity: { name: 'Cavity wall insulation', description: 'Unfilled cavity walls', gb: [2200, 200], ni: [1000, 260] },
+  solidInternal: { name: 'Solid wall, internal', description: 'Boards on the inside', gb: [12000, 280], ni: [12000, 350] },
+  solidExternal: { name: 'Solid wall, external', description: 'Render or cladding outside', gb: [15000, 280], ni: [15000, 350] },
+  floor: { name: 'Suspended timber floor', description: 'Insulation between the joists', gb: [2300, 55], ni: [2300, 70] },
+  draught: { name: 'Draught-proofing', description: 'Windows and doors, professional job', gb: [250, 55], ni: [250, 70] },
 }
 
-function calculate(type: InsulationType, area: number) {
-  const info = INSULATION[type]
-  const cost = area * info.costPerSqm
-  const annualSaving = info.savingPerYear
-  const payback = annualSaving > 0 ? cost / annualSaving : 0
-  const saving10yr = annualSaving * 10 - cost
+// Fuel price behind the savings above: gas in Great Britain, heating oil in Northern Ireland.
+const BASE_FUEL_P: Record<Nation, number> = { gb: 6.5, ni: 8 }
 
-  return { cost, annualSaving, payback, saving10yr, info }
+function calculate(type: InsulationType, nation: Nation, cost: number, fuelP: number) {
+  const annualSaving = INSULATION[type][nation][1] * (fuelP / BASE_FUEL_P[nation])
+  const payback = annualSaving > 0 && cost > 0 ? cost / annualSaving : null
+  return { annualSaving, payback, saving10yr: annualSaving * 10 - cost }
 }
+
+const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const toNumber = (v: string) => Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')) || 0)
 
 export default function InsulationCalculator() {
   const [type, setType] = useState<InsulationType>('loft')
-  const [area, setArea] = useState('50')
+  const [nation, setNation] = useState<Nation>('gb')
+  const [cost, setCost] = useState('750')
+  const [fuel, setFuel] = useState('6.5')
 
-  const a = parseFloat(area) || 0
-  const result = useMemo(() => calculate(type, a), [type, a])
+  const choose = (t: InsulationType, n: Nation) => {
+    if (n !== nation) setFuel(String(BASE_FUEL_P[n]))
+    setType(t)
+    setNation(n)
+    setCost(String(INSULATION[t][n][0]))
+  }
+
+  const c = toNumber(cost)
+  const result = useMemo(() => calculate(type, nation, c, toNumber(fuel)), [type, nation, c, fuel])
 
   return (
     <div className="space-y-6">
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Where you live">
+        {([['gb', 'England, Scotland or Wales'], ['ni', 'Northern Ireland']] as [Nation, string][]).map(([k, label]) => (
+          <button key={k} type="button" aria-pressed={nation === k} onClick={() => choose(type, k)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${nation === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{label}</button>
+        ))}
+      </div>
       <div>
-        <label className="block text-sm font-medium mb-2">Insulation Type</label>
-        <div className="grid grid-cols-2 gap-2">
+        <p className="block text-sm font-medium mb-2">Insulation Type</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {(Object.entries(INSULATION) as [InsulationType, typeof INSULATION[InsulationType]][]).map(([k, v]) => (
-            <button key={k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+            <button key={k} type="button" aria-pressed={type === k} onClick={() => choose(k, nation)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
               <div className="font-medium">{v.name}</div>
-              <div className={`text-xs ${type === k ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>~£{v.costPerSqm}/m² &middot; saves ~£{v.savingPerYear}/yr</div>
+              <div className={`text-xs ${type === k ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>{v.description}</div>
             </button>
           ))}
         </div>
       </div>
-      <div><label className="block text-sm font-medium mb-2">Area to Insulate (m²)</label><input type="number" min="0" max="500" value={area} onChange={(e) => setArea(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Area to Insulate (m²)" /></div>
-
-      {a > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up">
-          <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Installation Cost</p><p className="text-xl font-bold text-destructive">{formatCurrency(result.cost)}</p></div>
-          <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Annual Saving</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(result.annualSaving)}</p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Payback</p><p className="text-lg font-bold">{result.payback.toFixed(1)} years</p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">10yr Net Saving</p><p className={`text-lg font-bold ${result.saving10yr > 0 ? 'text-green-600' : 'text-destructive'}`}>{formatCurrency(result.saving10yr)}</p></div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="insulation-cost" className="block text-sm font-medium mb-2">Installed cost (£)</label>
+          <input id="insulation-cost" type="text" inputMode="decimal" value={cost} onChange={(e) => setCost(e.target.value)} className={inputClass} />
+          <p className="text-xs text-muted-foreground mt-1">Typical for a three-bedroom semi. Put in your own quote if you have one.</p>
         </div>
-      )}
+        <div>
+          <label htmlFor="insulation-fuel" className="block text-sm font-medium mb-2">Heating fuel price (p/kWh)</label>
+          <input id="insulation-fuel" type="text" inputMode="decimal" value={fuel} onChange={(e) => setFuel(e.target.value)} className={inputClass} />
+          <p className="text-xs text-muted-foreground mt-1">Starts at the {nation === 'gb' ? '6.5p for gas' : '8p for heating oil'} the Energy Saving Trust used. Change it to the unit rate on your bill.{nation === 'gb' ? ' The price cap for gas is 7.97p until 31 December 2026, then 10.96p until 31 March 2027.' : ''}</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 animate-fade-in-up">
+        <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Saving a Year</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(result.annualSaving)}</p></div>
+        <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Payback</p><p className="text-lg font-bold">{result.payback === null ? 'n/a' : `${result.payback.toFixed(1)} years`}</p></div>
+        <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Net After 10 Years</p><p className={`text-lg font-bold ${result.saving10yr >= 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(result.saving10yr)}</p></div>
+      </div>
+      <p className="text-xs text-muted-foreground">Savings are for a typical three-bedroom semi with a normal heating pattern. A flat or mid-terrace saves less, a detached house more.</p>
     </div>
   )
 }
