@@ -10,6 +10,8 @@ npm run deploy   # scripts/deploy.mjs: astro build -> zip dist as OTA bundle -> 
                  # -> npx wrangler pages deploy dist --project-name calks-uk --branch main
 ```
 Site + OTA bundle go live together; installed apps auto-update on next launch. No CI.
+The deploy also dates each sitemap page by its last real text change (`scripts/page-dates.mjs`, state at
+`/app/page-dates.json`). After it: `bash scripts/indexnow.sh`, which submits only the changed pages.
 
 ## Regulatory constants (tax rates, NI, student loans, benefits, SDLT, council tax…)
 

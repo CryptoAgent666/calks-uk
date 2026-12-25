@@ -1,56 +1,31 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
+import { incomeTaxFor } from '@/data/scottish-income-tax'
+import { class4 as class4On } from '@/data/self-assessment'
+import { STUDENT_LOAN_PLANS, type PlanId } from '@/data/second-job'
 
-// Scottish income tax 2026/27: band widths on TAXABLE income, so the total-income thresholds move
-// down when the Personal Allowance tapers. Same values as ScottishIncomeTaxCalculator.tsx.
-const SCOTTISH_BANDS = [
-  { rate: 0.19, width: 3_967 },
-  { rate: 0.20, width: 12_989 },
-  { rate: 0.21, width: 14_136 },
-  { rate: 0.42, width: 31_338 },
-  { rate: 0.45, width: 62_710 },
-  { rate: 0.48, width: Infinity },
-]
+const TRADING_ALLOWANCE = 1_000 // 2026/27; £3,000 announced from 6 April 2027 (Budget 2026)
 
-function scottishIncomeTax(taxable: number) {
-  let remaining = taxable
-  let tax = 0
-  for (const band of SCOTTISH_BANDS) {
-    const inBand = Math.min(remaining, band.width)
-    tax += inBand * band.rate
-    remaining -= inBand
-  }
-  return tax
-}
-
-function calculate(dayRate: number, daysPerMonth: number, monthsPerYear: number, expenses: number, accountancyFee: number, scottish: boolean) {
+function calculate(dayRate: number, daysPerMonth: number, monthsPerYear: number, expenses: number, accountancyFee: number, scottish: boolean, plan: PlanId = 'none', overPensionAge = false) {
   const grossRevenue = dayRate * daysPerMonth * monthsPerYear
-  const netProfit = grossRevenue - expenses - accountancyFee
+  const costs = expenses + accountancyFee
+  const netProfit = grossRevenue - costs
+  // The trading allowance replaces real costs when it is worth more. It cannot create a loss.
+  const usesAllowance = grossRevenue > 0 && costs < TRADING_ALLOWANCE
+  const taxableProfit = Math.max(0, grossRevenue - Math.max(costs, TRADING_ALLOWANCE))
 
-  let pa = 12_570
-  if (netProfit > 100_000) pa = Math.max(0, 12_570 - Math.floor((netProfit - 100_000) / 2))
-
-  let tax = 0
-  if (netProfit > pa) {
-    if (scottish) tax = scottishIncomeTax(netProfit - pa)
-    else if (netProfit <= 50_270) tax = (netProfit - pa) * 0.20
-    else if (netProfit <= 125_140) tax = 37_700 * 0.20 + (netProfit - pa - 37_700) * 0.40
-    else tax = 37_700 * 0.20 + (125_140 - 37_700) * 0.40 + (netProfit - 125_140) * 0.45
-  }
-
-  let class4 = 0
-  if (netProfit > 12_570) {
-    if (netProfit <= 50_270) class4 = (netProfit - 12_570) * 0.06
-    else class4 = (50_270 - 12_570) * 0.06 + (netProfit - 50_270) * 0.02
-  }
-  // Class 2 NI was abolished from 6 April 2024 — no longer payable.
+  const tax = incomeTaxFor(scottish ? 'scotland' : 'ruk', taxableProfit)
+  // Class 2 NI ended on 6 April 2024. Class 4 stops from the 6 April after State Pension age.
+  const class4 = overPensionAge ? 0 : class4On(taxableProfit)
+  const { threshold, rate } = STUDENT_LOAN_PLANS[plan]
+  const studentLoan = Math.floor(Math.max(0, taxableProfit - threshold) * rate) // HMRC rounds down to whole pounds
 
   const totalTax = tax + class4
-  const takeHome = netProfit - totalTax
+  const takeHome = netProfit - totalTax - studentLoan
   const effectiveRate = grossRevenue > 0 ? (totalTax / grossRevenue) * 100 : 0
   const needsVAT = grossRevenue > 90_000
 
-  return { grossRevenue, expenses, accountancyFee, netProfit, tax, class4, totalTax, takeHome, effectiveRate, needsVAT, hourlyTakeHome: takeHome / (daysPerMonth * monthsPerYear * 8) }
+  return { grossRevenue, expenses, accountancyFee, netProfit, usesAllowance, taxableProfit, tax, class4, studentLoan, totalTax, takeHome, effectiveRate, needsVAT, hourlyTakeHome: takeHome / (daysPerMonth * monthsPerYear * 8) }
 }
 
 export default function FreelanceTaxCalculator() {
@@ -60,13 +35,15 @@ export default function FreelanceTaxCalculator() {
   const [expenses, setExpenses] = useState('3000')
   const [accountancy, setAccountancy] = useState('500')
   const [scotland, setScotland] = useState(false)
+  const [plan, setPlan] = useState<PlanId>('none')
+  const [pensionAge, setPensionAge] = useState(false)
 
   const r = parseFloat(rate) || 0
   const d = parseFloat(days) || 0
   const m = parseInt(months) || 0
   const e = parseFloat(expenses.replace(/[£,\s]/g, '')) || 0
   const a = parseFloat(accountancy) || 0
-  const result = useMemo(() => calculate(r, d, m, e, a, scotland), [r, d, m, e, a, scotland])
+  const result = useMemo(() => calculate(r, d, m, e, a, scotland, plan, pensionAge), [r, d, m, e, a, scotland, plan, pensionAge])
 
   return (
     <div className="space-y-6">
@@ -76,9 +53,11 @@ export default function FreelanceTaxCalculator() {
         <div><label className="block text-sm font-medium mb-2">Months/Year</label><input type="number" min="1" max="12" value={months} onChange={(ev) => setMonths(ev.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Months/Year" /></div>
         <div><label className="block text-sm font-medium mb-2">Annual Expenses</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={expenses} onChange={(ev) => setExpenses(ev.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Expenses" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Accountancy Fee</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" value={accountancy} onChange={(ev) => setAccountancy(ev.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Accountancy Fee" /></div></div>
+        <div className="col-span-2 sm:col-span-1"><label htmlFor="fl-loan" className="block text-sm font-medium mb-2">Student Loan</label><select id="fl-loan" value={plan} onChange={(ev) => setPlan(ev.target.value as PlanId)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">{(Object.keys(STUDENT_LOAN_PLANS) as PlanId[]).map((id) => <option key={id} value={id}>{STUDENT_LOAN_PLANS[id].name}</option>)}</select></div>
       </div>
 
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(ev) => setScotland(ev.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I pay Scottish Income Tax (Class 4 NI is the same across the UK)</span></label>
+      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={pensionAge} onChange={(ev) => setPensionAge(ev.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I reached State Pension age before 6 April 2026 (no Class 4 NI)</span></label>
 
       {r > 0 && d > 0 && m > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -93,12 +72,17 @@ export default function FreelanceTaxCalculator() {
               <tr className="border-b border-border/50"><td className="py-2">Gross Revenue</td><td className="text-right tabular-nums font-medium">{formatCurrency(result.grossRevenue)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Expenses + Accountancy</td><td className="text-right tabular-nums">-{formatCurrency(result.expenses + result.accountancyFee)}</td></tr>
               <tr className="border-b border-border font-medium"><td className="py-2">Net Profit</td><td className="text-right tabular-nums">{formatCurrency(result.netProfit)}</td></tr>
+              {result.usesAllowance && <tr className="border-b border-border/50"><td className="py-2 text-muted-foreground">Taxable after the £1,000 trading allowance</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.taxableProfit)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income Tax</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.tax)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Class 4 NI (6%/2%)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.class4)}</td></tr>
+              {result.studentLoan > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Student loan</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.studentLoan)}</td></tr>}
               <tr className="font-semibold"><td className="py-2 text-primary">Take-Home</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.takeHome)}</td></tr>
             </tbody>
           </table>
-          <p className="text-xs text-center text-muted-foreground">Effective tax rate: {formatPercent(result.effectiveRate)} of gross revenue</p>
+          <p className="text-xs text-center text-muted-foreground">Income Tax and NI: {formatPercent(result.effectiveRate)} of gross revenue</p>
+          {result.usesAllowance && <p className="text-xs text-muted-foreground">Your costs are below £1,000, so this uses the £1,000 trading allowance instead. You cannot use it on income from your own company, your partnership or your employer.</p>}
+          {result.grossRevenue > 20_000 && <p className="text-xs text-muted-foreground">Making Tax Digital: turnover over £20,000 in 2026/27 means quarterly updates to HMRC from 6 April 2028. They start on 6 April 2027 if your turnover was over £30,000 in 2025/26, and you should already be sending them if it was over £50,000 in 2024/25.</p>}
+          <p className="text-xs text-muted-foreground">This assumes freelance profit is your only income. If you also have a job, use the <a href="/calculator/side-hustle-tax-calculator/" className="text-primary underline">side hustle tax calculator</a>, because your salary uses the Personal Allowance first.</p>
         </div>
       )}
     </div>

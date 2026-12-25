@@ -23,9 +23,23 @@ function spaDate(y: number, m: number, d: number): Date {
   if (birth < 19610306) {
     // months elapsed since the 6 Apr 1960 band start → SPA = 66y + (band+1) months
     const monthsIn = (y - 1960) * 12 + (m - 3) - (d < 6 ? 1 : 0)
-    return new Date(y + 66, m + monthsIn + 1, d)
+    const month = m + monthsIn + 1
+    // Born on the 31st: the last day of a shorter month (gov.uk State Pension age timetable, notes)
+    const lastDay = new Date(y + 66, month + 1, 0).getDate()
+    return new Date(y + 66, month, Math.min(d, lastDay))
   }
   return new Date(y + 67, m, d)
+}
+
+// First winter paid: State Pension age must come by the end of the week that starts on the third Monday of
+// September (Social Fund Winter Fuel Payment Regulations 2025, reg 2)
+function firstWinter(spa: Date) {
+  let year = 2026
+  for (; year < 2060; year++) {
+    const thirdMonday = 15 + ((8 - new Date(year, 8, 1).getDay()) % 7)
+    if (spa <= new Date(year, 8, thirdMonday + 6)) break
+  }
+  return `${year}/${String((year + 1) % 100).padStart(2, '0')}`
 }
 
 type Household = 'alone' | 'couple' | 'pension-credit'
@@ -64,7 +78,8 @@ function calculate(dobStr: string, household: Household, income: number, partner
   }
 
   // The £35,000 test is per person, on your own total income — no taper.
-  const recovered = income > INCOME_LIMIT
+  // No charge if you were entitled to one of the income-related benefits in the qualifying week (ITEPA 2003 s.681I(4))
+  const recovered = income > INCOME_LIMIT && household !== 'pension-credit'
   return { eligible, spa, is80, careHomeBar, careHomeRate, yourShare, partnerShare, recovered }
 }
 
@@ -78,6 +93,7 @@ export default function WinterFuelPaymentCalculator() {
   const [inHomeSinceJune, setInHomeSinceJune] = useState(false)
 
   const inc = parseFloat(income.replace(/[£,\s]/g, '')) || 0
+  const badIncome = !/^[\d.]*$/.test(income.replace(/[£,\s]/g, ''))
   const result = useMemo(() => calculate(dob, household, inc, partner80, scotland, careHome, inHomeSinceJune), [dob, household, inc, partner80, scotland, careHome, inHomeSinceJune])
   const paymentName = scotland ? 'Pension Age Winter Heating Payment' : 'Winter Fuel Payment'
 
@@ -104,19 +120,21 @@ export default function WinterFuelPaymentCalculator() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-        <button onClick={() => setHousehold('alone')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'alone' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Only I qualify</button>
-        <button onClick={() => setHousehold('couple')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'couple' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Partner qualifies too</button>
-        <button onClick={() => setHousehold('pension-credit')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'pension-credit' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>We get Pension Credit, UC or income-related ESA</button>
+        <button onClick={() => setHousehold('alone')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'alone' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>No one else at home qualifies</button>
+        <button onClick={() => setHousehold('couple')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'couple' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>I live with someone who qualifies</button>
+        <button onClick={() => setHousehold('pension-credit')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'pension-credit' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>I get Pension Credit, UC or income-related ESA</button>
       </div>
       {household !== 'alone' && (
-        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={partner80} onChange={(e) => setPartner80(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">My partner was born before 28 September 1946 (80 or over)</span></label>
+        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={partner80} onChange={(e) => setPartner80(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">{household === 'pension-credit' ? 'It is a joint claim, and my partner was born before 28 September 1946 (80 or over)' : 'They were born before 28 September 1946 (80 or over)'}</span></label>
       )}
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={careHome} onChange={(e) => setCareHome(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I lived in a care home during the qualifying week</span></label>
       {careHome && (
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={inHomeSinceJune} onChange={(e) => setInHomeSinceJune(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">{scotland ? 'I went into care before 29 June 2026' : 'I had lived there the whole time from 29 June 2026 or earlier'}</span></label>
       )}
 
-      {result && (
+      {badIncome && <p className="text-sm text-destructive" role="alert">Enter your income in figures, such as 41,000.</p>}
+
+      {result && !badIncome && (
         <div className="space-y-4 animate-fade-in-up">
           {!result.eligible ? (
             <div className="rounded-2xl bg-muted/50 border border-border p-6 text-center">
@@ -125,7 +143,7 @@ export default function WinterFuelPaymentCalculator() {
                 You reach State Pension age on {result.spa.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
               </p>
               <p className="text-sm text-muted-foreground mt-1">
-                You must reach State Pension age by the end of the qualifying week (27 September 2026). Your first payment will be the first winter after that date.
+                You must reach State Pension age by the end of the qualifying week (27 September 2026). Your first payment should be for winter {firstWinter(result.spa)}, if the rules stay the same.
               </p>
             </div>
           ) : result.careHomeBar ? (
@@ -144,12 +162,13 @@ export default function WinterFuelPaymentCalculator() {
                   {result.careHomeRate
                     ? 'Care home rate'
                     : household === 'pension-credit'
-                      ? 'Paid as a single amount if you claim jointly'
+                      ? 'Paid as a single amount to one of you if you claim jointly'
                       : household === 'couple'
-                        ? `Your own share; your partner gets ${formatCurrency(result.partnerShare)}`
+                        ? `Your own share; the other person gets ${formatCurrency(result.partnerShare)}`
                         : `Full household payment${result.is80 ? ' (higher rate, 80+)' : ''}`}
                   {!scotland && ' · most people are paid in November–December 2026'}
                 </p>
+                <p className="text-sm text-muted-foreground mt-1">{scotland ? 'Not paid by the start of March 2027? Contact Social Security Scotland.' : 'Not paid by 27 January 2027? Call the Winter Fuel Payment Centre on 0800 731 0160.'}</p>
               </div>
 
               {result.recovered ? (
@@ -162,14 +181,14 @@ export default function WinterFuelPaymentCalculator() {
                   <p className="mt-1">
                     {scotland
                       ? 'You can opt out by calling Social Security Scotland. If a decision has already been made on your award, you can cancel it and return the payment instead.'
-                      : <>It is too late to opt out for winter 2026/27. Opting out for 2027/28 opens on <strong>21 December 2026</strong>.</>}
+                      : <>It is too late to opt out for winter 2026/27, but you can opt out of 2027/28 now: online <strong>before 11:59pm on 19 September 2027</strong>, or by phone or post by 17 September. If HMRC collects through your tax code, do it before April 2027, when it starts taking back the 2027 payment in advance from people who have not opted out. You only need to opt out once.</>}
                   </p>
                 </div>
               ) : (
                 <div className="rounded-xl bg-green-100/60 dark:bg-green-950/60 p-4 text-sm text-green-800 dark:text-green-300">
-                  <p className="font-semibold">You keep it — your income is at or below {formatCurrency(INCOME_LIMIT)}</p>
+                  <p className="font-semibold">{household === 'pension-credit' ? 'You keep it: the income test does not apply if you were entitled to one of these benefits in the qualifying week' : `You keep it: your income is at or below ${formatCurrency(INCOME_LIMIT)}`}</p>
                   <p className="mt-1">
-                    The £35,000 test applies to each person separately{household === 'couple' ? ' — your partner’s share is assessed against their own income' : ''}. Most people are paid automatically and do not need to claim.
+                    {household === 'pension-credit' ? 'For everyone else, the' : 'The'} £35,000 test applies to each person separately{household === 'couple' ? ', so the other share is tested against that person’s own income' : ''}. {scotland ? 'Most people are paid automatically. You may need to apply if you have a joint benefit claim and the main person on it is under State Pension age, or if you have deferred your State Pension since you were last paid. Check with Social Security Scotland.' : 'Most people are paid automatically and do not need to claim.'}
                   </p>
                 </div>
               )}

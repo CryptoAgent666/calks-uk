@@ -39,9 +39,9 @@ function getDisbursements(matter: MatterType, propertyValue: number, estateValue
     case 'conveyancing_sell':
       return [{ label: 'Title copies and bank transfer (rough estimate)', amount: SALE_DISBURSEMENTS_ESTIMATE }]
     case 'divorce':
-      return [{ label: 'Court fee', amount: DIVORCE_COURT_FEE }]
+      return [{ label: 'Court fee (England and Wales)', amount: DIVORCE_COURT_FEE }]
     case 'probate':
-      return [{ label: 'Probate application fee', amount: estateValue > PROBATE_FEE_THRESHOLD ? PROBATE_FEE : 0 }]
+      return [{ label: 'Probate fee (England and Wales)', amount: estateValue > PROBATE_FEE_THRESHOLD ? PROBATE_FEE : 0 }]
     case 'employment':
       return [{ label: 'Witness and other expenses (rough allowance)', amount: TRIBUNAL_EXPENSES_ESTIMATE }]
     default:
@@ -61,11 +61,11 @@ function calculate(matter: MatterType, propertyValue: number, estateValue: numbe
 }
 
 const NOTES: Record<MatterType, string> = {
-  conveyancing_buy: 'Solicitor fee, searches and bank transfer fee are estimates. The HomeOwners Alliance puts the average buyer at £1,509 with VAT, searches and registration (December 2026), so this leaves some room. The Land Registry fee is the HM Land Registry online rate for a transfer of a whole registered title in England and Wales. Stamp Duty is separate.',
-  conveyancing_sell: 'One flat estimate at any price, close to the averages published for sellers: £929 (HomeOwners Alliance) and £1,023 (Compare My Move), VAT and disbursements included. A leasehold seller also pays the managing agent £300 to £800 for an information pack, which is not in the total.',
-  divorce: 'Solicitor fee is a rough estimate, not an official or survey figure. The court fee is the GOV.UK divorce application fee.',
+  conveyancing_buy: 'Solicitor fee, searches and bank transfer fee are estimates. The HomeOwners Alliance puts the average buyer at £1,509 with VAT, searches and registration (December 2026), so this leaves some room. The Land Registry fee is the HM Land Registry online rate for a transfer of a whole registered title in England and Wales. Scotland and Northern Ireland have their own registration fees, which the home buying cost calculator uses. Stamp Duty is separate.',
+  conveyancing_sell: 'One flat estimate at any price, close to the averages published for sellers: £929 (HomeOwners Alliance) and £1,023 (Compare My Move), VAT and disbursements included. Above £500,000 expect more: the HomeOwners Alliance gives £1,150 to £1,800 or higher. A leasehold seller also pays the managing agent £300 to £800 for an information pack, which is not in the total.',
+  divorce: 'Solicitor fee is a rough estimate, not an official or survey figure. The court fee is the one for England and Wales. In Scotland a simplified divorce costs £156 in the sheriff court and an ordinary one £191 to start. In Northern Ireland the county court fees come to £856: £326 for the petition, £407 to set it down and £123 for the final certificate.',
   will: 'Solicitor fee is a rough estimate, not an official or survey figure.',
-  probate: 'The solicitor fee is one flat rough estimate for a simple estate and does not rise with the value you enter. Some firms charge a percentage of the estate instead, which can cost far more on a large estate. The estate value only decides the GOV.UK application fee: £526 over £5,000 and nothing at or below it.',
+  probate: 'The solicitor fee is one flat rough estimate for a simple estate and does not rise with the value you enter. Some firms charge a percentage of the estate instead, which can cost far more on a large estate. The estate value only decides the GOV.UK application fee: £526 over £5,000 and nothing at or below it, in England and Wales. Confirmation in Scotland is free up to £50,000, £351 up to £250,000 and £705 above. A Northern Ireland grant is free up to £10,000 and £326 above, plus £81 if you apply without a solicitor.',
   employment: 'Solicitor fee and expenses are rough estimates, not official or survey figures. There is no fee to make an employment tribunal claim.',
 }
 
@@ -75,8 +75,10 @@ export default function SolicitorFeeCalculator() {
   const [estate, setEstate] = useState('300000')
   const [leasehold, setLeasehold] = useState(false)
 
-  const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
-  const e = parseFloat(estate.replace(/[£,\s]/g, '')) || 0
+  // Figures only: "300k" gets the prompt below, not an estimate for a £300 home
+  const amount = (text: string) => { const plain = text.replace(/[£,\s]/g, ''); return /^\d+(\.\d*)?$/.test(plain) ? Number(plain) : 0 }
+  const v = amount(value)
+  const e = amount(estate)
   const result = useMemo(() => calculate(matter, v, e, leasehold), [matter, v, e, leasehold])
   const isConveyancing = matter.startsWith('conveyancing')
   const isProbate = matter === 'probate'
@@ -91,7 +93,7 @@ export default function SolicitorFeeCalculator() {
       </div>
       {isConveyancing && <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={leasehold} onChange={(ev) => setLeasehold(ev.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">The property is leasehold (about £{LEASEHOLD_EXTRA} more)</span></label>}
 
-      {!ready && <p className="text-sm text-muted-foreground">Enter a value above to see the estimate.</p>}
+      {!ready && <p className="text-sm text-muted-foreground">Enter the value in figures, such as 300,000, to see the estimate.</p>}
       {ready && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">

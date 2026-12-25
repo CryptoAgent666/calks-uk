@@ -13,6 +13,7 @@ const FIRST_TEST = [
   { id: 'gb', name: 'Car, van or motorcycle, GB', years: 3 },
   { id: 'gb1', name: 'Taxi, ambulance or minibus, GB', years: 1 },
   { id: 'ni', name: 'Car or motorcycle, N. Ireland', years: 4 },
+  { id: 'niv', name: 'Van up to 3.5 tonnes, N. Ireland', years: 3 },
 ]
 
 const DAY = 86400000
@@ -36,7 +37,7 @@ export default function MOTDateCalculator() {
   const overdue = left < 0
   const earliest = due && earliestMotDate(due)
   const open = !!earliest && today >= earliest && !overdue
-  const northern = !tested && vehicle === 'ni'
+  const northern = !tested && vehicle.startsWith('ni')
   const exempt = !tested && !!entered && vehicle !== 'gb1' && addYearsClamped(entered, 40) < today
   const futureReg = !tested && !!entered && entered > today
   // A pass today cannot run past 13 months, so a later date is a typing slip or a Northern Ireland exemption

@@ -11,8 +11,8 @@
  * Registration fees:
  *  - HM Land Registry Scale 1, portal, whole title (England and Wales, from 9 December 2024).
  *  - Registers of Scotland (Fees) Order 2014, Schedule 1, as amended by SSI 2021/139.
- *  - Land Registry (Fees) Order (Northern Ireland) 2014, Schedule 1. A new order for 2027 was
- *    consulted on in 2026: check it each April.
+ *  - Land Registry (Fees) Order (Northern Ireland) 2014, Schedule 1, paper column
+ *    (electronic lodgement is cheaper). SR 2026/224 replaces the scale on 28 June 2028.
  * The other lines are estimates a reader can overwrite with a quote.
  */
 

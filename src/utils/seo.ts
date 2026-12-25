@@ -5,9 +5,6 @@ const SITE_NAME = 'Calks.uk'
 
 const AUTHOR_ID = `${SITE_URL}/#author`
 
-// Today's ISO date — set at build time so dateModified stays fresh on every deploy
-const BUILD_DATE = new Date().toISOString().split('T')[0]
-
 /**
  * Person schema for the author (Konstantin Iakovlev) — emitted on every page
  * to fix broken @id references identified in the GSC audit.
@@ -118,7 +115,7 @@ export function getCollectionPageSchema(title: string, description: string, url:
     publisher: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'en-GB',
     datePublished: '2026-04-06',
-    dateModified: dateModified || BUILD_DATE,
+    ...(dateModified ? { dateModified } : {}),
   }
 }
 
@@ -135,8 +132,8 @@ export function getWebPageSchema(title: string, description: string, url: string
     author: { '@id': AUTHOR_ID },
     publisher: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'en-GB',
-    // Always emit dateModified — use the explicit one if given, otherwise build date
-    dateModified: dateModified || BUILD_DATE,
+    // Only a real date: a build date would claim a change on every deploy
+    ...(dateModified ? { dateModified } : {}),
   }
 }
 

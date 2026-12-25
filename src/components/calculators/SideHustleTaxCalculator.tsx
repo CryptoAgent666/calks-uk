@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 import { class4WithAnnualMaximum } from '@/utils/class4'
-import { SA_YEARS, SA_YEAR_IDS, incomeTaxOnTaxable, personalAllowance, type SaYearId } from '@/data/self-assessment'
+import { SA_YEARS, SA_YEAR_IDS, incomeTaxOnTaxable, paymentsOnAccount, personalAllowance, type SaYearId } from '@/data/self-assessment'
 import { STUDENT_LOAN_PLANS, type PlanId } from '@/data/second-job'
 
 const TRADING_ALLOWANCE = 1_000 // 2025/26 and 2026/27
@@ -31,7 +31,7 @@ function loanOnProfit(salary: number, profit: number, plan: PlanId, year: SaYear
   return due(salary + profit) - due(salary)
 }
 
-function calculate(income: number, employmentIncome: number, expenses: number, useAllowance: boolean, scottish: boolean, year: SaYearId = '2026-27', plan: PlanId = 'none') {
+function calculate(income: number, employmentIncome: number, expenses: number, useAllowance: boolean, scottish: boolean, year: SaYearId = '2026-27', plan: PlanId = 'none', overPensionAge = false) {
   const taxFree = useAllowance ? TRADING_ALLOWANCE : expenses
   // Gross trading income of £1,000 or less is fully relieved whichever option is picked
   const withinAllowance = income <= TRADING_ALLOWANCE
@@ -45,22 +45,25 @@ function calculate(income: number, employmentIncome: number, expenses: number, u
 
   const extraTax = totalTax - empTax
 
-  // Class 4 NI on side hustle profit, limited by the annual maximum for Class 1 paid on the salary
-  const { class4, uncapped: class4Uncapped, capped: class4Capped } = class4WithAnnualMaximum(taxableProfit, employmentIncome)
+  // Class 4 NI on side hustle profit, limited by the annual maximum for Class 1 paid on the salary.
+  // None from the 6 April after State Pension age.
+  const { class4, uncapped: class4Uncapped, capped: class4Capped } = class4WithAnnualMaximum(overPensionAge ? 0 : taxableProfit, employmentIncome)
 
   const studentLoan = loanOnProfit(employmentIncome, taxableProfit, plan, year)
   const totalOwed = extraTax + class4 + studentLoan
+  // Each payment on account towards next year. Student loan repayments are left out of the sum.
+  const onAccount = paymentsOnAccount(totalTax + class4, empTax).each
   // Money actually spent comes out whichever option sets the taxable profit; the allowance itself is not a cost
   const keepFromSideHustle = income - expenses - totalOwed
 
   // The reporting test looks at gross income, before any expenses
-  return { income, taxableProfit, totalIncome, extraTax, studentLoan, class4, class4Uncapped, class4Capped, totalOwed, keepFromSideHustle, taxFree, withinAllowance, needsSelfAssessment: !withinAllowance, effectiveRate: income > 0 ? (totalOwed / income) * 100 : 0 }
+  return { income, taxableProfit, totalIncome, payeTax: empTax, extraTax, studentLoan, class4, class4Uncapped, class4Capped, totalOwed, onAccount, keepFromSideHustle, taxFree, withinAllowance, needsSelfAssessment: !withinAllowance, effectiveRate: income > 0 ? (totalOwed / income) * 100 : 0 }
 }
 
 // Which option leaves less to pay on these figures, and by how much
-function compareOptions(income: number, employmentIncome: number, expenses: number, scottish: boolean, year: SaYearId = '2026-27', plan: PlanId = 'none') {
-  const allowance = calculate(income, employmentIncome, expenses, true, scottish, year, plan)
-  const actual = calculate(income, employmentIncome, expenses, false, scottish, year, plan)
+function compareOptions(income: number, employmentIncome: number, expenses: number, scottish: boolean, year: SaYearId = '2026-27', plan: PlanId = 'none', overPensionAge = false) {
+  const allowance = calculate(income, employmentIncome, expenses, true, scottish, year, plan, overPensionAge)
+  const actual = calculate(income, employmentIncome, expenses, false, scottish, year, plan, overPensionAge)
   return {
     allowanceProfit: allowance.taxableProfit,
     actualProfit: actual.taxableProfit,
@@ -77,13 +80,14 @@ export default function SideHustleTaxCalculator() {
   const [scotland, setScotland] = useState(false)
   const [yearId, setYearId] = useState<SaYearId>('2026-27')
   const [plan, setPlan] = useState<PlanId>('none')
+  const [pensionAge, setPensionAge] = useState(false)
 
   const i = Math.max(0, parseFloat(income.replace(/[£,\s]/g, '')) || 0)
   const e = Math.max(0, parseFloat(empIncome.replace(/[£,\s]/g, '')) || 0)
   const ex = Math.max(0, parseFloat(expenses.replace(/[£,\s]/g, '')) || 0)
   const year = SA_YEARS[yearId]
-  const result = useMemo(() => calculate(i, e, ex, useAllowance, scotland, yearId, plan), [i, e, ex, useAllowance, scotland, yearId, plan])
-  const options = useMemo(() => compareOptions(i, e, ex, scotland, yearId, plan), [i, e, ex, scotland, yearId, plan])
+  const result = useMemo(() => calculate(i, e, ex, useAllowance, scotland, yearId, plan, pensionAge), [i, e, ex, useAllowance, scotland, yearId, plan, pensionAge])
+  const options = useMemo(() => compareOptions(i, e, ex, scotland, yearId, plan, pensionAge), [i, e, ex, scotland, yearId, plan, pensionAge])
 
   return (
     <div className="space-y-6">
@@ -110,7 +114,14 @@ export default function SideHustleTaxCalculator() {
         </p>
       )}
 
+      {i > 0 && ex > i && (
+        <p className="text-sm">
+          Your expenses are {formatCurrency(ex - i)} more than your income, which is a loss. If you claim actual expenses and run the trade as a business, not a hobby, you may be able to set the loss against your salary for the same year or the year before and get tax back. Claim it on your tax return. The law gives you until {year.nextDeadline}{yearId === '2025-26' ? `, but HMRC's 2026 helpsheet says ${year.deadline}, so do not wait` : ''}. HMRC can limit the relief if you spend under 10 hours a week on the trade: see <a href="https://www.gov.uk/government/publications/losses-hs227-self-assessment-helpsheet" target="_blank" rel="noopener noreferrer" className="text-primary underline">helpsheet HS227</a>.
+        </p>
+      )}
+
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(e) => setScotland(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I pay Scottish Income Tax (Class 4 NI is the same across the UK)</span></label>
+      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={pensionAge} onChange={(e) => setPensionAge(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I reached State Pension age before 6 April {yearId.slice(0, 4)} (no Class 4 NI)</span></label>
 
       {i > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -137,6 +148,15 @@ export default function SideHustleTaxCalculator() {
                   <tr className="font-semibold"><td className="py-2 text-primary">You Keep</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.keepFromSideHustle)}</td></tr>
                 </tbody>
               </table>
+              {result.totalOwed > 0 && (
+                <p className="text-sm">
+                  Due by {year.deadline}: <strong>{formatCurrency(result.totalOwed + result.onAccount)}</strong>.{' '}
+                  {result.onAccount > 0
+                    ? `That is this bill plus a first payment on account of ${formatCurrency(result.onAccount)} towards ${year.nextLabel}, and another ${formatCurrency(result.onAccount)} is due by ${year.julyPayment}. Any payments on account you already made for ${year.label} come off the first figure.`
+                    : `There is no payment on account, because the ${result.studentLoan > 0 ? 'Income Tax and Class 4 NI in the bill come to less than' : 'bill is under'} £1,000 or more than 80% of your tax goes through PAYE.`}
+                </p>
+              )}
+              {result.totalOwed > 0 && result.totalOwed < 3_000 && result.totalOwed <= result.payeTax && <p className="text-sm">File online by 30 December {year.paperDeadline.slice(-4)} and HMRC normally collects a bill under £3,000 through your tax code over the following tax year instead. Then this bill is not due in January and does not lead to payments on account. If you would rather pay it directly, say so on the return.</p>}
               {result.class4Capped && <p className="text-xs text-muted-foreground">Class 4 is shown after the annual maximum, because you also pay Class 1 NI on your salary (assumed to be one job for the whole year). Without it the figure would be {formatCurrency(result.class4Uncapped)}. HMRC's manual says any Class 4 paid above the maximum is due back as a refund.</p>}
               {plan === 'plan5' && yearId === '2025-26' && <p className="text-xs text-muted-foreground">Plan 5 repayments only began on 6 April 2026, so nothing is due for 2025/26.</p>}
               {result.totalIncome > CHILD_BENEFIT_CHARGE_FROM && <p className="text-xs text-muted-foreground">Your income is over £60,000. If you or your partner gets Child Benefit, the profit can also add to the <a href="/calculator/high-income-child-benefit-calculator/" className="text-primary underline">High Income Child Benefit Charge</a>, which is not included here.</p>}

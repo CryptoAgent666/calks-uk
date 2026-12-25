@@ -31,11 +31,10 @@ export default defineConfig({
         !NOINDEX_PATHS.some((p) => page.endsWith(p)),
       // Segment sitemap into 200-URL chunks for better crawl monitoring per group
       entryLimit: 200,
-      // Add lastmod (current build time) and per-page-type priority/changefreq
+      // Per-page-type priority/changefreq. No lastmod here: scripts/deploy.mjs writes the
+      // date each page really changed (scripts/page-dates.mjs)
       serialize: (item) => {
         const url = item.url
-        // Default: today's date in YYYY-MM-DD
-        item.lastmod = new Date().toISOString()
         // Priority by page type
         if (url === 'https://calks.uk/') {
           item.priority = 1.0

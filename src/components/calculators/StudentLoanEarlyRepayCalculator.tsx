@@ -105,6 +105,11 @@ function calculate(planId: string, balance: number, salary: number, lumpSum: num
   }
 }
 
+// Full years since the first April any borrower on the plan could have been due to repay (Plan 4 2000,
+// Plan 2 2013, Plan 5 2026), and always less than the write-off term. Raise each April. Plan 1 stops at
+// April 2007: an earlier date means a first loan before 1 Sep 2006, written off at 65, so the age box is used.
+const MAX_YEARS_REPAID: Record<PlanId, number> = { plan1: 19, plan2: 13, plan4: 26, plan5: 0 }
+
 const moneyClass = 'w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 const span = (months: number) => `${Math.floor(months / 12)}y ${months % 12}m`
@@ -118,6 +123,7 @@ export default function StudentLoanEarlyRepayCalculator() {
   const [rpi, setRpi] = useState('3')
   const [invest, setInvest] = useState('5')
   const [repaid, setRepaid] = useState('0')
+  const [age, setAge] = useState('') // Plan 1 only, first loan before 1 Sep 2006
 
   const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
@@ -125,7 +131,12 @@ export default function StudentLoanEarlyRepayCalculator() {
   const g = parseFloat(growth) || 0
   const r = parseFloat(rpi) || 0
   const x = parseFloat(invest) || 0
-  const yr = parseInt(repaid) || 0
+  const byAge = plan === 'plan1' && age !== ''
+  const ageNum = parseInt(age) || 0
+  // Written off at 65: the same as having used all but (65 - age) of the 25 years
+  const yr = byAge ? PLANS.plan1.writeOff - (65 - ageNum) : parseInt(repaid) || 0
+  const maxRepaid = MAX_YEARS_REPAID[plan as PlanId]
+  const yearsValid = byAge ? ageNum >= 36 && ageNum <= 64 : yr >= 0 && yr <= maxRepaid
   const result = useMemo(() => calculate(plan, b, s, l, g, r, x, yr), [plan, b, s, l, g, r, x, yr])
 
   return (
@@ -138,10 +149,17 @@ export default function StudentLoanEarlyRepayCalculator() {
         <div><label className="block text-sm font-medium mb-2">Salary Growth (%/yr)</label><input type="number" min="0" max="10" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className={inputClass} aria-label="Salary Growth (%/yr)" /></div>
         <div><label className="block text-sm font-medium mb-2">RPI Assumption (%/yr)</label><input type="number" min="0" max="10" step="0.1" value={rpi} onChange={(e) => setRpi(e.target.value)} className={inputClass} aria-label="RPI Assumption (%/yr)" /></div>
         <div><label className="block text-sm font-medium mb-2">Investment Return (%/yr)</label><input type="number" min="0" max="12" step="0.5" value={invest} onChange={(e) => setInvest(e.target.value)} className={inputClass} aria-label="Investment Return (%/yr)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Years Already Repaying</label><input type="number" min="0" max="39" value={repaid} onChange={(e) => setRepaid(e.target.value)} className={inputClass} aria-label="Years Already Repaying" /></div>
+        <div><label className="block text-sm font-medium mb-2">Years Already Repaying</label><input type="number" min="0" max={maxRepaid} value={repaid} disabled={byAge} onChange={(e) => setRepaid(e.target.value)} className={`${inputClass} disabled:opacity-50`} aria-label="Years Already Repaying" /></div>
+        {plan === 'plan1' && <div className="col-span-2"><label className="block text-sm font-medium mb-2">Your Age, if Your First Loan Was Before Sept 2006</label><input type="number" min="36" max="64" value={age} onChange={(e) => setAge(e.target.value)} className={inputClass} aria-label="Your age, if your first loan was before September 2006" /><p className="text-xs text-muted-foreground mt-1">These loans are written off when you turn 65, not after 25 years. Leave blank if yours was paid later.</p></div>}
       </div>
 
-      {b > 0 && s > 0 && (
+      {!yearsValid && (
+        <p className="text-sm text-orange-600">
+          {byAge ? 'Enter an age from 36 to 64. At 65 a loan first paid before September 2006 is written off.' : plan === 'plan1' && yr > maxRepaid ? `Enter 0 to ${maxRepaid} full years since the first April you were due to repay. If it is longer, your first loan was paid before September 2006 and is written off at 65, so enter your age instead.` : plan === 'plan5' ? 'Plan 5 repayments started in April 2026, so enter 0 years.' : `Enter full years since the first April you were due to repay: 0 to ${maxRepaid} on ${plan.replace('plan', 'Plan ')}.`}
+        </p>
+      )}
+
+      {b > 0 && s > 0 && yearsValid && (
         <div className="space-y-4 animate-fade-in-up">
           <div className={`rounded-2xl p-6 text-center ${result.worthIt ? 'bg-green-100 dark:bg-green-950' : 'bg-orange-100 dark:bg-orange-950'}`}>
             {result.worthIt ? (

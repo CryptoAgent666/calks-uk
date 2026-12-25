@@ -31,9 +31,25 @@ function incomeTax(income: number, scotland: boolean) {
 
 const LUMP_SUM_ALLOWANCE = 268_275
 
-function calculate(pot: number, lumpSumPct: number, otherIncome: number, scotland: boolean) {
-  const maxTaxFree = Math.min(pot * 0.25, LUMP_SUM_ALLOWANCE)
+// Emergency code 1257L M1 on a first taxable payment: one month of free pay, (1257 x 10 + 9) / 12 = £1,048.25, and one
+// twelfth of every band. Same method as the pension emergency tax calculator.
+function emergencyTax(taxablePayment: number, scotland: boolean) {
+  const pay = Math.max(0, taxablePayment - 1_048.25)
+  let tax = 0
+  let lower = 0
+  for (const b of scotland ? SCOT_BANDS : RUK_BANDS) {
+    const upper = b.upTo / 12
+    if (pay > lower) tax += (Math.min(pay, upper) - lower) * b.rate
+    lower = upper
+  }
+  return tax
+}
+
+// ufpls false: up to 25% of the whole pot comes out tax-free first, and anything more is taxable drawdown.
+// ufpls true: uncrystallised funds pension lump sum, where 25% of each payment is tax-free and 75% is taxable.
+function calculate(pot: number, lumpSumPct: number, otherIncome: number, scotland: boolean, ufpls = false) {
   const lumpSum = pot * (lumpSumPct / 100)
+  const maxTaxFree = Math.min((ufpls ? lumpSum : pot) * 0.25, LUMP_SUM_ALLOWANCE)
   const taxFree = Math.min(lumpSum, maxTaxFree)
   const taxable = Math.max(0, lumpSum - maxTaxFree)
 
@@ -53,12 +69,14 @@ export default function PensionLumpSumCalculator() {
   const [pct, setPct] = useState('25')
   const [other, setOther] = useState('0')
   const [region, setRegion] = useState('ruk')
+  const [method, setMethod] = useState('pcls')
 
   const p = parseFloat(pot.replace(/[£,\s]/g, '')) || 0
   const pc = Number.isNaN(parseFloat(pct)) ? 25 : parseFloat(pct)
-  const o = parseFloat(other.replace(/[£,\s]/g, '')) || 0
+  const o = Math.max(0, parseFloat(other.replace(/[£,\s]/g, '')) || 0)
   const scotland = region === 'scotland'
-  const result = useMemo(() => calculate(p, pc, o, scotland), [p, pc, o, scotland])
+  const ufpls = method === 'ufpls'
+  const result = useMemo(() => calculate(p, pc, o, scotland, ufpls), [p, pc, o, scotland, ufpls])
 
   return (
     <div className="space-y-6">
@@ -67,6 +85,7 @@ export default function PensionLumpSumCalculator() {
         <div><label className="block text-sm font-medium mb-2">Lump Sum (%)</label><input type="range" min="0" max="100" value={pct} onChange={(e) => setPct(e.target.value)} className="w-full mt-3"  aria-label="Lump Sum (%)" /><div className="flex justify-between text-xs text-muted-foreground"><span>0% (no lump sum)</span><span className="font-bold text-foreground">{pct}%</span><span>100% (all cash)</span></div></div>
         <div><label className="block text-sm font-medium mb-2">Other Taxable Income This Year</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={other} onChange={(e) => setOther(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Other Taxable Income This Year" /></div><p className="text-xs text-muted-foreground mt-1">Salary, State Pension, other pensions</p></div>
         <div><label className="block text-sm font-medium mb-2">Where You Pay Income Tax</label><select value={region} onChange={(e) => setRegion(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where You Pay Income Tax"><option value="ruk">England, Wales or NI</option><option value="scotland">Scotland</option></select></div>
+        <div className="sm:col-span-2"><label htmlFor="pls-method" className="block text-sm font-medium mb-2">How You Take It</label><select id="pls-method" value={method} onChange={(e) => setMethod(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"><option value="pcls">25% tax-free first, rest taxable</option><option value="ufpls">UFPLS: each payment 25% tax-free</option></select></div>
       </div>
 
       {p > 0 && (
@@ -77,13 +96,13 @@ export default function PensionLumpSumCalculator() {
           </div>
           {result.taxable > 0 && (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-center text-sm text-orange-800 dark:text-orange-300">
-              This is above your tax-free amount of {formatCurrency(result.maxTaxFree)} (25% of the pot, capped at £268,275), so {formatCurrency(result.taxable)} is taxable. Tax: {formatCurrency(result.tax)}, worked out on top of your other income through the 2026/27 {scotland ? 'Scottish ' : ''}bands. The first flexible withdrawal is often taxed on an emergency code; reclaim any overpayment with form P55, P50Z or P53Z. Taking taxable cash from flexi-access drawdown, or a UFPLS, also cuts your annual allowance for money purchase pensions to £10,000.
+              {ufpls ? <>With a UFPLS, 25% of each payment is tax-free (up to £268,275 in total)</> : <>This is above your tax-free amount of {formatCurrency(result.maxTaxFree)} (25% of the pot, capped at £268,275)</>}, so {formatCurrency(result.taxable)} is taxable. Tax: {formatCurrency(result.tax)}, worked out on top of your other income through the 2026/27 {scotland ? 'Scottish ' : ''}bands. The first taxable payment is usually taxed on an emergency code, which would take about {formatCurrency(Math.round(emergencyTax(result.taxable, scotland)))} here. If that is less than the tax due, HMRC collects the rest later. If it is too much, the <a href="https://www.gov.uk/claim-pension-tax-refund" target="_blank" rel="noopener noreferrer" className="underline">GOV.UK refund tool</a> finds the right claim, and the <a href="/calculator/pension-emergency-tax-calculator/" className="underline">emergency tax calculator</a> shows the working. Taking taxable cash from flexi-access drawdown, or a UFPLS, also cuts your annual allowance for money purchase pensions to £10,000.{p <= 10_000 && pc === 100 ? ' If the provider pays this as a small pot lump sum, the taxable part normally has a flat 20% taken off instead, and your annual allowance is not cut.' : ''}
             </div>
           )}
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Total Lump Sum ({pct}%)</td><td className="text-right tabular-nums">{formatCurrency(result.lumpSum)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2 text-green-600">Tax-Free (25% of pot, max £268,275)</td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.taxFree)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2 text-green-600">Tax-Free (25% of {ufpls ? 'this payment' : 'pot'}, max £268,275)</td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.taxFree)}</td></tr>
               {result.taxable > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Taxable Amount</td><td className="text-right tabular-nums text-destructive">{formatCurrency(result.taxable)}</td></tr>}
               {result.tax > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Tax</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.tax)}</td></tr>}
               <tr className="font-semibold"><td className="py-2">Net Lump Sum</td><td className="text-right tabular-nums">{formatCurrency(result.netLumpSum)}</td></tr>

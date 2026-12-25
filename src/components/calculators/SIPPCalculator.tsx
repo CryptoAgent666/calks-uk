@@ -18,6 +18,14 @@ const SCOT_BANDS = [
 const ANNUAL_ALLOWANCE = 60_000
 const NO_EARNINGS_LIMIT = 3_600 // FA 2004 s190: gross relief available with earnings below this
 
+// Tapered annual allowance: £1 less for every £2 of adjusted income (earnings plus employer money) over £260,000, down
+// to £10,000, but only if threshold income (earnings less your own gross contributions) is over £200,000 as well
+function annualAllowance(earnings: number, ownGross: number, employerAnnual: number) {
+  const adjusted = earnings + employerAnnual
+  if (earnings - ownGross <= 200_000 || adjusted <= 260_000) return ANNUAL_ALLOWANCE
+  return Math.max(10_000, ANNUAL_ALLOWANCE - Math.floor((adjusted - 260_000) / 2))
+}
+
 function personalAllowance(adjustedNetIncome: number) {
   if (adjustedNetIncome <= 100_000) return 12_570
   return Math.max(0, 12_570 - Math.floor((adjustedNetIncome - 100_000) / 2))
@@ -67,9 +75,10 @@ function calculate(monthlyContrib: number, employerContrib: number, currentPot: 
   const drawdownMonthly = remainingPot / (25 * 12) // even withdrawals over 25 years, no further growth, before tax
 
   const annualInput = grossAnnual + employerContrib * 12
+  const allowance = annualAllowance(earnings, relievableGross, employerContrib * 12)
   return {
     pot, totalGovtRelief, taxFreeLump, remainingPot, drawdownMonthly, grossMonthly, extraReclaim,
-    annualInput, overAllowance: annualInput > ANNUAL_ALLOWANCE, overReliefLimit: requestedGross > reliefLimit, reliefLimit,
+    annualInput, allowance, overAllowance: annualInput > allowance, overReliefLimit: requestedGross > reliefLimit, reliefLimit,
   }
 }
 
@@ -82,13 +91,13 @@ export default function SIPPCalculator() {
   const [income, setIncome] = useState('40000')
   const [region, setRegion] = useState('ruk')
 
-  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
-  const e = parseFloat(employer.replace(/[£,\s]/g, '')) || 0
-  const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
+  const m = Math.max(0, parseFloat(monthly.replace(/[£,\s]/g, '')) || 0)
+  const e = Math.max(0, parseFloat(employer.replace(/[£,\s]/g, '')) || 0)
+  const c = Math.max(0, parseFloat(current.replace(/[£,\s]/g, '')) || 0)
   const tooLong = (parseInt(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
   const y = tooLong ? 0 : parseInt(years) || 0
   const g = parseFloat(growth) || 0
-  const earn = parseFloat(income.replace(/[£,\s]/g, '')) || 0
+  const earn = Math.max(0, parseFloat(income.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(m, e, c, y, g, earn, region === 'scotland'), [m, e, c, y, g, earn, region])
 
   return (
@@ -110,12 +119,13 @@ export default function SIPPCalculator() {
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">SIPP Value at Retirement (future pounds, not adjusted for inflation)</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.pot)}</p>
+            <p className="text-sm text-muted-foreground mt-1">About {formatCurrency(Math.round(result.pot / Math.pow(1.02, y)))} in today&apos;s money if prices rise 2% a year</p>
             <p className="text-sm text-muted-foreground mt-1">Tax-free lump sum (25%, max £268,275): {formatCurrency(result.taxFreeLump)}</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-3 text-center"><p className="text-xs text-muted-foreground">Total Tax Relief</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.totalGovtRelief)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Gross Monthly (yours)</p><p className="text-lg font-bold">{formatCurrency(result.grossMonthly)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Drawdown over 25 yrs, before tax</p><p className="text-lg font-bold">{formatCurrency(result.drawdownMonthly)}/mo</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Drawdown a month over 25 yrs, before tax</p><p className="text-lg font-bold">{formatCurrency(result.drawdownMonthly)}</p></div>
             {result.extraReclaim > 0 && <div className="rounded-xl bg-green-100 dark:bg-green-950 p-3 text-center"><p className="text-xs text-muted-foreground">Extra Reclaim/Year</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.extraReclaim)}</p></div>}
           </div>
           {result.overReliefLimit && (
@@ -127,12 +137,12 @@ export default function SIPPCalculator() {
           )}
           {result.overAllowance && (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-sm text-orange-800 dark:text-orange-300">
-              {formatCurrency(result.annualInput)} a year including employer money and tax relief is above the £60,000 annual allowance. Unless carry forward covers the excess, an annual allowance charge applies, and the figures above do not deduct it.
+              {formatCurrency(result.annualInput)} a year including employer money and tax relief is above {result.allowance < 60_000 ? `the ${formatCurrency(result.allowance)} tapered annual allowance for these earnings` : 'the £60,000 annual allowance'}. Unless carry forward covers the excess, an annual allowance charge applies, and the figures above do not deduct it.
             </div>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>Growth compounds at your annual rate, with contributions added at each month end. Drawdown divides the pot after the lump sum evenly over 25 years, with no further growth. Any extra reclaim comes back to you rather than into the SIPP, and relief assumes earnings, rates and allowances stay as they are in 2026/27.</p>
-            <p className="mt-1">The £60,000 allowance can be lower: it tapers if threshold income is over £200,000 and adjusted income is over £260,000, and it falls to a £10,000 money purchase annual allowance once you have flexibly accessed a pension. Carry forward can use unused allowance from the previous 3 tax years, though not against the money purchase limit.</p>
+            <p className="mt-1">The £60,000 allowance can be lower: it tapers if threshold income is over £200,000 and adjusted income is over £260,000, which the warning works out from the earnings you enter and not from other income, and it falls to a £10,000 money purchase annual allowance once you have flexibly accessed a pension. Carry forward can use unused allowance from the previous 3 tax years, though not against the money purchase limit.</p>
           </div>
         </div>
       )}

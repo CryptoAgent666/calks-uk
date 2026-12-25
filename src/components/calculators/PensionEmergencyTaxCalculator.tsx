@@ -157,7 +157,7 @@ export default function PensionEmergencyTaxCalculator() {
                 {result.form === 'P55' && 'P55 — you took part of the pot and are not taking regular payments. '}
                 {result.form === 'P53Z' && 'P53Z — you emptied the pot and have other taxable income. '}
                 {result.form === 'P50Z' && 'P50Z — you emptied the pot and have no other taxable income this year. '}
-                Claim online through your Personal Tax Account or by post; HMRC works out the repayment and pays it into your bank account. If you do nothing,
+                Claim through the pension tax refund tool on GOV.UK, which confirms the form, or by post; HMRC works out the repayment and pays it into your bank account. If you do nothing,
                 HMRC reconciles automatically after the tax year ends (P800 letter) — you get the money either way, just later.
               </p>
               <p className="mt-1">Taking a second withdrawal in the same tax year usually moves you onto a cumulative code, which self-corrects the overpayment through that payment instead.</p>

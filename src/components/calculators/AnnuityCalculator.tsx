@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
-// Hargreaves Lansdown best-buy table, 29 October 2026: best annual income per £100,000 at each
+// Hargreaves Lansdown best-buy table, 24 December 2026: best annual income per £100,000 at each
 // listed age (https://www.hl.co.uk/retirement/annuities/best-buy-rates). Best of market, average
 // postcode, paid monthly in advance; joint life assumes a spouse three years younger.
 const QUOTE_AGES = [55, 60, 65, 70, 75]
@@ -10,12 +10,12 @@ const MIN_AGE = 55
 type AnnuityType = 'single-level' | 'single-level-5' | 'single-rpi-5' | 'single-3-5' | 'joint-level' | 'joint-3'
 
 const ANNUITIES: Record<AnnuityType, { label: string; quotes: number[]; comparedWith?: AnnuityType; lowerThan?: string }> = {
-  'single-level': { label: 'Single life, level, no guarantee', quotes: [7_078, 7_476, 8_211, 9_002, 10_212] },
-  'single-level-5': { label: 'Single life, level, 5-year guarantee', quotes: [7_070, 7_461, 8_146, 8_886, 9_950] },
-  'single-rpi-5': { label: 'Single life, RPI-linked, 5-year guarantee', quotes: [4_486, 4_922, 5_618, 6_417, 7_648], comparedWith: 'single-level-5', lowerThan: 'the level version with the same guarantee' },
-  'single-3-5': { label: 'Single life, rising 3% a year, 5-year guarantee', quotes: [4_956, 5_350, 6_094, 6_915, 8_095], comparedWith: 'single-level-5', lowerThan: 'the level version with the same guarantee' },
-  'joint-level': { label: 'Joint life 50%, level, no guarantee', quotes: [6_696, 7_144, 7_658, 8_361, 9_146], comparedWith: 'single-level', lowerThan: 'single life, level, no guarantee' },
-  'joint-3': { label: 'Joint life 50%, rising 3% a year, no guarantee', quotes: [4_595, 5_034, 5_609, 6_312, 7_266], comparedWith: 'joint-level', lowerThan: 'the level joint-life version' },
+  'single-level': { label: 'Single, level, no guarantee', quotes: [6_978, 7_331, 8_086, 8_755, 10_046] },
+  'single-level-5': { label: 'Single, level, 5-year guarantee', quotes: [6_957, 7_304, 8_023, 8_644, 9_791] },
+  'single-rpi-5': { label: 'Single, RPI, 5-year guarantee', quotes: [4_516, 4_959, 5_695, 6_477, 7_629], comparedWith: 'single-level-5', lowerThan: 'the level version with the same guarantee' },
+  'single-3-5': { label: 'Single, +3%/yr, 5-yr guarantee', quotes: [4_881, 5_277, 6_023, 6_839, 8_007], comparedWith: 'single-level-5', lowerThan: 'the level version with the same guarantee' },
+  'joint-level': { label: 'Joint 50%, level, no guarantee', quotes: [6_620, 7_001, 7_539, 8_195, 9_047], comparedWith: 'single-level', lowerThan: 'single life, level, no guarantee' },
+  'joint-3': { label: 'Joint 50%, +3%/yr, no guarantee', quotes: [4_532, 4_933, 5_523, 6_199, 7_185], comparedWith: 'joint-level', lowerThan: 'the level joint-life version' },
 }
 
 // Straight line between listed ages. Past 75 the table stops, so this holds the age-75 quote
@@ -86,7 +86,7 @@ export default function AnnuityCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Type</p><p className="text-lg font-bold">{type.startsWith('joint') ? 'Joint Life' : 'Single Life'}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Rates are the best quotes per £100,000 in the <a href="https://www.hl.co.uk/retirement/annuities/best-buy-rates" target="_blank" rel="noopener" className="text-primary underline">Hargreaves Lansdown best-buy table of 29 October 2026</a>, scaled to your pot. They are best of market, not typical, and quotes for other pot sizes and health or lifestyle details will differ. Ages between 55, 60, 65, 70 and 75 are straight-line estimates, and the table stops at 75. Joint-life quotes assume a spouse three years younger.</p>
+            <p>Rates are the best quotes per £100,000 in the <a href="https://www.hl.co.uk/retirement/annuities/best-buy-rates" target="_blank" rel="noopener" className="text-primary underline">Hargreaves Lansdown best-buy table of 24 December 2026</a>, scaled to your pot. They are best of market, not typical, and quotes for other pot sizes and health or lifestyle details will differ. Ages between 55, 60, 65, 70 and 75 are straight-line estimates, and the table stops at 75. Joint-life quotes assume a spouse three years younger.</p>
             <p className="mt-1">The income is taxable through PAYE alongside your other income. Shop around using the Open Market Option.</p>
           </div>
         </div>

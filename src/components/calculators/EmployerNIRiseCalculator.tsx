@@ -1,6 +1,16 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
+// Who can claim the Employment Allowance: gov.uk/claim-employment-allowance/eligibility and s.2 NICs Act 2014
+const EMPLOYERS = {
+  business: { name: 'Business or charity', canClaim: true, note: '' },
+  household: { name: 'Household (nanny, cleaner)', canClaim: false, note: 'No Employment Allowance for household staff' },
+  director: { name: 'Company with one director only', canClaim: false, note: 'No Employment Allowance when the only employee is the sole director' },
+  public: { name: 'Mostly public sector work', canClaim: false, note: 'No Employment Allowance for mostly public sector work' },
+  used: { name: 'Allowance already used', canClaim: false, note: 'Allowance used on another payroll or company in the group' },
+} as const
+type EmployerId = keyof typeof EMPLOYERS
+
 // Employer NI rise April 2025: 13.8% → 15%, threshold £9,100 → £5,000
 function calculate(employees: number, avgSalary: number, canClaimAllowance: boolean) {
   // Old rates (pre-April 2025)
@@ -34,7 +44,8 @@ function calculate(employees: number, avgSalary: number, canClaimAllowance: bool
 export default function EmployerNIRiseCalculator() {
   const [employees, setEmployees] = useState('10')
   const [salary, setSalary] = useState('30000')
-  const [canClaim, setCanClaim] = useState(true)
+  const [employer, setEmployer] = useState<EmployerId>('business')
+  const { canClaim, note } = EMPLOYERS[employer]
 
   const e = parseInt(employees) || 0
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
@@ -47,7 +58,11 @@ export default function EmployerNIRiseCalculator() {
         <div><label className="block text-sm font-medium mb-2">Average Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salary} onChange={(ev) => setSalary(ev.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Average Salary" /></div></div>
       </div>
 
-      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={canClaim} onChange={(ev) => setCanClaim(ev.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">We can claim Employment Allowance (untick for a company whose sole director is its only employee, or a business doing more than half its work in the public sector)</span></label>
+      <div>
+        <label htmlFor="ni-employer" className="block text-sm font-medium mb-2">Type of Employer</label>
+        <select id="ni-employer" value={employer} onChange={(ev) => setEmployer(ev.target.value as EmployerId)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">{(Object.keys(EMPLOYERS) as EmployerId[]).map((id) => <option key={id} value={id}>{EMPLOYERS[id].name}</option>)}</select>
+        <p className="text-xs text-muted-foreground mt-1">Decides whether the Employment Allowance applies. If you employ a care or support worker at home, you can claim it: choose Business or charity.</p>
+      </div>
 
       {e > 0 && s > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -61,12 +76,12 @@ export default function EmployerNIRiseCalculator() {
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-sm font-medium">After (15%, £5,000 threshold)</p><p className="text-xl font-bold text-destructive mt-1">{formatCurrency(result.newTotal)}/yr</p><p className="text-xs text-muted-foreground">{formatCurrency(result.newNIPerEmp)}/employee</p></div>
           </div>
           <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center">
-            <p className="text-xs text-muted-foreground">{canClaim ? 'After Employment Allowance (£5,000 then, £10,500 now)' : 'No Employment Allowance claimed'}</p>
+            <p className="text-xs text-muted-foreground">{canClaim ? 'After Employment Allowance (£5,000 then, £10,500 now)' : note}</p>
             <p className="text-lg font-bold text-green-700 dark:text-green-400">Net increase: {formatCurrency(result.netIncreaseAfterEA)}/year</p>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>From April 2025: Employer NI rose from 13.8% to 15%. The threshold dropped from £9,100 to £5,000. Employment Allowance increased to £10,500 for most employers.</p>
-            <p className="mt-2">This uses one average salary for everyone, so a payroll with staff near or below the threshold will differ. It also ignores the 0% rate on earnings up to £50,270 for under-21s and apprentices under 25.</p>
+            <p className="mt-2">This uses one average salary for everyone, so a payroll with staff near or below the threshold will differ. It also ignores the 0% rate on earnings up to £50,270 for under-21s, apprentices under 25 and veterans in their first year of civilian work.</p>
           </div>
         </div>
       )}

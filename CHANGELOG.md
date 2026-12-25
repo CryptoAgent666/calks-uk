@@ -1,5 +1,19 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-26 (round 37) — Carer's Allowance, winter fuel, working hours, adoption, pensions, side income, sitemap dates
+
+Thirty-seventh `/calkcheck` pass (report: `AUDIT-2026-12-26-b.md`): the 19 pages from round 19, plus fresh checks of round 36's late changes. 114 defects, 8 HIGH, 64 MED, 42 LOW, and 12 growth items.
+
+**HIGH:** one busy week said to lose Carer's Allowance, although DWP can average pay that varies; pensioners warned off a claim that can add £48.15 a week; parents, carers and people too ill to work told to look for work; an opt-out date for the Winter Fuel Payment that had passed, with no closing date; no notice deadlines for adoption leave and pay; the home allowance given for a home that goes to the spouse, up to £70,000 too little Inheritance Tax; households with a nanny told that the National Insurance rise costs them nothing; the whole 5% pension taken from zero-hours pay, with no tax relief.
+
+**New:** net earnings helper and Scottish supplement in Carer's Allowance; "Your situation" and an extra hours panel in the working hours tool; payslip check for student loans; late spouse's allowances in pension Inheritance Tax; UFPLS and emergency tax in the lump sum tool; annuity table by age (24 December 2026); State Pension age tick (no Class 4) in four self-employed tools; student loans and the trading allowance for freelancers; April 2027 start, minimum wage check and pay-per-mile charge in EV salary sacrifice; 2% Stamp Duty surcharge for buyers who live abroad; notice table for adoption; tables for side income, employer National Insurance and zero-hours pay.
+
+**Sitemap dates:** every deploy used to give all pages the same `lastmod`. `scripts/page-dates.mjs` now compares the text of each page with the live state (`/app/page-dates.json`) and dates only the pages that changed. `scripts/indexnow.sh` sends only those pages. The build time is gone from the structured data.
+
+**Second look at our own fixes:** three fresh reviewers found 33 more points (3 HIGH, 14 MED, 16 LOW), all fixed. The HIGH ones: the new net earnings helper had no 4-weekly pay, so £850 every 4 weeks passed as within the Carer's Allowance limit; couples in Scotland who must apply for the winter heating payment were told that they need not; the early repayment tool wrote off old Plan 1 loans after 25 years instead of at 65. IndexNow no longer loses pages when there are two deploys in a row.
+
+Ledger now 2,400 entries; 2,264 guards.
+
 ## 2026-12-26 (round 36) — Housing Benefit and Universal Credit rules, MOT dates, cheque words, decorating and garden safety
 
 Thirty-sixth `/calkcheck` pass (report: `AUDIT-2026-12-26.md`): the 20 pages from round 18, plus the calculators added in round 35. 82 defects, 14 HIGH, 40 MED, 28 LOW, and 15 growth items.

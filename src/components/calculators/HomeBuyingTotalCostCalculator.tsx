@@ -10,12 +10,12 @@ function taxLabel(nation: Nation, additional: boolean) {
   return additional ? 'Stamp Duty (with 5% surcharge)' : 'Stamp Duty'
 }
 
-function calculate(price: number, deposit: number, country: Nation, buyer: Buyer, rate: number, term: number, includeSurvey: boolean, includeRemovals: boolean) {
+function calculate(price: number, deposit: number, country: Nation, buyer: Buyer, rate: number, term: number, includeSurvey: boolean, includeRemovals: boolean, nonResident: boolean) {
   const depositPaid = Math.min(deposit, price)
   const mortgage = price - depositPaid
 
-  const tax = propertyTax(country, price, { ftb: buyer === 'ftb', additional: buyer === 'additional', nonResident: false })
-  const taxName = taxLabel(country, buyer === 'additional' && price >= ADDITIONAL_MIN_PRICE)
+  const tax = propertyTax(country, price, { ftb: buyer === 'ftb', additional: buyer === 'additional', nonResident })
+  const taxName = taxLabel(country, buyer === 'additional' && price >= ADDITIONAL_MIN_PRICE) + (nonResident && price >= ADDITIONAL_MIN_PRICE ? ' + 2% non-UK resident' : '')
 
   // The same estimates as the moving cost calculator, VAT included
   const typical = defaultCosts(country, price, mortgage > 0)
@@ -50,12 +50,21 @@ export default function HomeBuyingTotalCostCalculator() {
   const [term, setTerm] = useState('25')
   const [includeSurvey, setIncludeSurvey] = useState(true)
   const [includeRemovals, setIncludeRemovals] = useState(true)
+  const [nonResidentTick, setNonResidentTick] = useState(false)
+  const isSdlt = country === 'england' || country === 'ni'
+  const nonResident = isSdlt && nonResidentTick // Scotland and Wales have no such surcharge
 
-  const p = Math.max(0, parseFloat(price.replace(/[£,\s]/g, '')) || 0)
-  const d = Math.max(0, parseFloat(deposit.replace(/[£,\s]/g, '')) || 0)
+  // Blank is 0; text that is not an amount ("300k") is null, so it gets a message and not a wrong answer
+  const money = (text: string) => { const plain = text.replace(/[£,\s]/g, ''); return plain === '' ? 0 : /^\d+(\.\d*)?$/.test(plain) ? Number(plain) : null }
+  const p = money(price) ?? 0
+  const d = money(deposit) ?? 0
+  const termYears = parseInt(term) || 0
+  const problem = money(price) === null || money(deposit) === null ? 'Enter the price and the deposit in figures, such as 350,000.'
+    : p <= 0 ? 'Enter the property price.'
+    : p > d && (rate.trim() === '' || termYears < 1 || termYears > 60) ? 'Enter the mortgage rate and a term from 1 to 60 years.' : ''
   const r = Math.min(100, Math.max(0, parseFloat(rate) || 0))
   const t = Math.min(60, Math.max(1, parseInt(term) || 25))
-  const result = useMemo(() => calculate(p, d, country, buyer, r, t, includeSurvey, includeRemovals), [p, d, country, buyer, r, t, includeSurvey, includeRemovals])
+  const result = useMemo(() => calculate(p, d, country, buyer, r, t, includeSurvey, includeRemovals, nonResident), [p, d, country, buyer, r, t, includeSurvey, includeRemovals, nonResident])
 
   return (
     <div className="space-y-6">
@@ -70,10 +79,13 @@ export default function HomeBuyingTotalCostCalculator() {
       <div className="flex flex-wrap gap-x-6 gap-y-2">
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={includeSurvey} onChange={(e) => setIncludeSurvey(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Include a survey</span></label>
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={includeRemovals} onChange={(e) => setIncludeRemovals(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Include removals</span></label>
+        {isSdlt && <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={nonResidentTick} onChange={(e) => setNonResidentTick(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Non-UK resident (+2% Stamp Duty)</span></label>}
       </div>
       {d > p && p > 0 && <p className="text-sm text-destructive">Your deposit is more than the price, so the total below counts only the price. Check the two figures.</p>}
 
-      {p > 0 && (
+      {problem && <p className="text-sm text-destructive" role="alert">{problem}</p>}
+
+      {p > 0 && !problem && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-destructive/10 p-5 text-center"><p className="text-sm text-muted-foreground">Total Cash Needed</p><p className="text-2xl font-bold text-destructive">{formatCurrency(result.totalUpfront)}</p></div>
