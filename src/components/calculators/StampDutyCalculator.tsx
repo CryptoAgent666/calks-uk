@@ -133,7 +133,7 @@ export default function StampDutyCalculator() {
           {[200_000, 300_000, 400_000, 500_000, 750_000, 1_000_000].map((amount) => (
             <button
               key={amount}
-              onClick={() => setPrice(amount.toLocaleString())}
+              onClick={() => setPrice(amount.toLocaleString('en-GB'))}
               className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors"
             >
               £{(amount / 1000)}K

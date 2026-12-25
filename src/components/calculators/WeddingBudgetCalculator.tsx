@@ -45,7 +45,7 @@ function SplitBudget() {
             <input type="text" inputMode="numeric" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="20,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total Budget" /></div>
           <div className="flex flex-wrap gap-2 mt-2">
             {[10_000, 15_000, 20_000, 30_000, 50_000].map(a => (
-              <button key={a} onClick={() => setBudget(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a/1000}K</button>
+              <button key={a} onClick={() => setBudget(a.toLocaleString('en-GB'))} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a/1000}K</button>
             ))}
           </div>
         </div>

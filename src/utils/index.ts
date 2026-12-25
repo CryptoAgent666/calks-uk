@@ -42,6 +42,61 @@ export function parseNumericInput(value: string): number {
   return parseFloat(cleaned) || 0
 }
 
+/**
+ * Reads a number the way people write it in maths: "1,000", "1 000", "-5", "1/2", "1 1/2", "√2", "√3/2", "pi/2", "2π", "3e-4".
+ * Returns null for anything else, so a mistyped entry gets a message and never a wrong answer.
+ */
+export function parseMath(text: string): number | null {
+  if (text.length > 200) return null // a long run of brackets would overflow the stack
+  let s = text.trim().toLowerCase().replace(/[\u2212\u2013]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/π/g, 'pi').replace(/√/g, 'sqrt')
+  // "1 1/2" is one and a half
+  const mixed = /^(-?)(\d+)\s+(\d{1,2})\s*\/\s*(\d{1,2})$/.exec(s)
+  if (mixed && Number(mixed[4]) > 0) return (mixed[1] ? -1 : 1) * (Number(mixed[2]) + Number(mixed[3]) / Number(mixed[4]))
+  // Thousands separators, only where the groups of three are complete. No such number starts with 0: "0,125" is a decimal
+  s = s.replace(/(^|[^\d.,])([1-9]\d{0,2}(?:[, ]\d{3})+)(?![\d,])/g, (_, before: string, n: string) => before + n.replace(/[, ]/g, ''))
+  if (s === '' || s.includes(',') || /[\d.]\s+[\d.]/.test(s)) return null
+  s = s.replace(/\s+/g, '')
+  let i = 0
+  const take = (t: string) => s.startsWith(t, i) && ((i += t.length), true)
+  const primary = (): number => {
+    const n = /^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/.exec(s.slice(i))
+    if (n) { i += n[0].length; return Number(n[0]) }
+    if (take('pi')) return Math.PI
+    if (take('sqrt')) return Math.sqrt(primary())
+    if (take('e')) return Math.E
+    if (take('(')) { const v = sum(); if (take(')')) return v }
+    i = s.length + 1 // not a number: skip to the end, so every loop stops and the check below fails
+    return NaN
+  }
+  const power = (): number => { const b = primary(); return take('^') ? Math.pow(b, signed()) : b }
+  const signed = (): number => (take('-') ? -signed() : take('+') ? signed() : power())
+  const fail = () => { i = s.length + 1; return NaN }
+  const implied = () => /^[(a-z]/.test(s.slice(i)) // 2pi, 2√3, 3(4)
+  const product = (): number => {
+    let v = signed()
+    for (;;) {
+      if (take('*')) v *= signed()
+      else if (take('/')) {
+        const by = signed()
+        // "1/2√3" is half of √3 to one reader and 1/(2√3) on a school calculator, so it needs brackets or a *
+        if (by === 0 || implied()) return fail()
+        v /= by
+      } else if (implied()) v *= power()
+      else return v
+    }
+  }
+  const sum = (): number => {
+    let v = product()
+    for (;;) {
+      if (take('+')) v += product()
+      else if (take('-')) v -= product()
+      else return v
+    }
+  }
+  const value = sum()
+  return i === s.length && Number.isFinite(value) ? value : null
+}
+
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('en-GB', {
     day: '2-digit',

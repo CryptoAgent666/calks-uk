@@ -80,14 +80,14 @@ export default function BlindPersonsAllowanceCalculator() {
             <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.saving)}</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Total Allowance</p><p className="text-lg font-bold">{formatCurrency(result.totalAllowance)}</p><p className="text-xs text-muted-foreground">PA £{result.basePA.toLocaleString()}{registered ? ` + BPA £${BPA.toLocaleString()}` : ''}{result.basePA < PA ? ' (tapered above £100,000)' : ''}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Total Allowance</p><p className="text-lg font-bold">{formatCurrency(result.totalAllowance)}</p><p className="text-xs text-muted-foreground">PA £{result.basePA.toLocaleString('en-GB')}{registered ? ` + BPA £${BPA.toLocaleString('en-GB')}` : ''}{result.basePA < PA ? ' (tapered above £100,000)' : ''}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Tax With BPA</p><p className="text-lg font-bold">{formatCurrency(result.taxWithBPA)}</p><p className="text-xs text-muted-foreground">vs {formatCurrency(result.taxWithout)} without</p></div>
           </div>
           {result.unusedBPA > 0 && (
             <p className="rounded-xl bg-primary/10 p-4 text-sm">You cannot use {formatCurrency(result.unusedBPA)} of the allowance yourself. If you are married or in a civil partnership and live together, form 575 moves it to your partner. It saves them up to {formatCurrency(result.unusedBPA * 0.2)} a year at the 20% rate or {formatCurrency(result.unusedBPA * 0.4)} at the 40% rate.</p>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Blind Person's Allowance (£{BPA.toLocaleString()}) is added to your Personal Allowance. In England and Wales you must be registered as blind or severely sight impaired with your local council. In Scotland and Northern Ireland you qualify if you cannot do work for which eyesight is essential. Unused BPA can be transferred to a spouse or civil partner you live with.</p>
+            <p>Blind Person's Allowance (£{BPA.toLocaleString('en-GB')}) is added to your Personal Allowance. In England and Wales you must be registered as blind or severely sight impaired with your local council. In Scotland and Northern Ireland you qualify if you cannot do work for which eyesight is essential. Unused BPA can be transferred to a spouse or civil partner you live with.</p>
           </div>
         </div>
       )}

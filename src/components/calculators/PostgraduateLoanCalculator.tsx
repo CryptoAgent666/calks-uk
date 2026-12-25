@@ -65,12 +65,12 @@ export default function PostgraduateLoanCalculator() {
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Monthly Repayment</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.monthlyRepayment)}</p>
-            <p className="text-sm text-muted-foreground mt-1">6% of income above £{PG_THRESHOLD.toLocaleString()}</p>
+            <p className="text-sm text-muted-foreground mt-1">6% of income above £{PG_THRESHOLD.toLocaleString('en-GB')}</p>
           </div>
           {ug && (
             <div className="grid grid-cols-3 gap-3">
               <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Postgraduate loan</p><p className="text-lg font-bold">{formatCurrency(result.monthlyRepayment)}/mo</p></div>
-              <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">{ug.name} (9% over £{ug.threshold.toLocaleString()})</p><p className="text-lg font-bold">{formatCurrency(result.ugMonthlyRepayment)}/mo</p></div>
+              <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">{ug.name} (9% over £{ug.threshold.toLocaleString('en-GB')})</p><p className="text-lg font-bold">{formatCurrency(result.ugMonthlyRepayment)}/mo</p></div>
               <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Total student loan deductions</p><p className="text-lg font-bold text-primary">{formatCurrency(result.combinedMonthly)}/mo</p></div>
             </div>
           )}
@@ -82,7 +82,7 @@ export default function PostgraduateLoanCalculator() {
           </div>
           {result.growingBalance && <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-sm text-orange-800 dark:text-orange-300 text-center">Your balance is growing — interest ({formatCurrency(result.annualInterest)}/yr) exceeds repayments ({formatCurrency(result.annualRepayment)}/yr)</div>}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Postgraduate loan: 6% above £{PG_THRESHOLD.toLocaleString()}, interest at RPI + 3% (7.1% from 1 September 2026), temporarily capped at {PG_INTEREST}% until 31 August 2027. Any balance left is written off 30 years after repayments start, which is the April after you finish or leave the course; the repayment time above assumes repayments start now at this salary. Repaid alongside Plan 1/2/4/5 (not instead of). Covers Student Finance England loans.</p>
+            <p>Postgraduate loan: 6% above £{PG_THRESHOLD.toLocaleString('en-GB')}, interest at RPI + 3% (7.1% from 1 September 2026), temporarily capped at {PG_INTEREST}% until 31 August 2027. Any balance left is written off 30 years after repayments start, which is the April after you finish or leave the course; the repayment time above assumes repayments start now at this salary. Repaid alongside Plan 1/2/4/5 (not instead of). Covers Student Finance England loans.</p>
           </div>
         </div>
       )}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { parseMath } from '@/utils'
 
 // A negative base only has a real power when the exponent reduces to an odd
 // denominator, so (-32)^0.2 = -2 while (-8)^0.5 has no real result
@@ -51,23 +52,21 @@ function note(b: number, e: number, text: string) {
   return ''
 }
 
-function parse(s: string) {
-  const v = parseFloat(s)
-  return Number.isFinite(v) ? v : null
-}
+// Long decimals such as 1/3 are shortened in the labels only
+const short = (n: number) => (Number.isInteger(n) ? n : Number(n.toPrecision(10)))
 
 export default function ExponentialCalculator() {
   const [base, setBase] = useState('2')
   const [exp, setExp] = useState('10')
 
   // An empty box is null, so it is not treated as a typed 0
-  const b = parse(base)
-  const e = parse(exp)
+  const b = parseMath(base)
+  const e = parseMath(exp)
   const result = b !== null && e !== null ? show(b, e) : '—'
   const message = b !== null && e !== null ? note(b, e, result)
-    : (base.trim() !== '' && b === null) || (exp.trim() !== '' && e === null) ? 'That number is too large to compute.'
+    : (base.trim() !== '' && b === null) || (exp.trim() !== '' && e === null) ? 'Enter numbers such as 2, 1,000, 0.5, 1/3 or √2.'
     : 'Enter a base and an exponent.'
-  const baseLabel = b !== null && b < 0 ? `(${b})` : `${b}`
+  const baseLabel = b === null ? '' : b < 0 ? `(${short(b)})` : `${short(b)}`
 
   // Common powers
   const commons = [2, 3, 4, 5, 10, -1, -2, 0.5]
@@ -75,9 +74,9 @@ export default function ExponentialCalculator() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3 justify-center flex-wrap">
-        <input type="number" step="any" value={base} onChange={(ev) => setBase(ev.target.value)} placeholder="base" aria-label="Base" className="w-24 rounded-xl border border-input bg-background px-4 py-3 text-2xl font-bold text-center focus:outline-none focus:ring-2 focus:ring-ring" />
+        <input type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} value={base} onChange={(ev) => setBase(ev.target.value)} placeholder="base" aria-label="Base" className="w-24 rounded-xl border border-input bg-background px-4 py-3 text-2xl font-bold text-center focus:outline-none focus:ring-2 focus:ring-ring" />
         <span className="text-xl text-muted-foreground">^</span>
-        <input type="number" step="any" value={exp} onChange={(ev) => setExp(ev.target.value)} placeholder="exp" aria-label="Exponent" className="w-24 rounded-xl border border-input bg-background px-4 py-3 text-2xl font-bold text-center focus:outline-none focus:ring-2 focus:ring-ring" />
+        <input type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} value={exp} onChange={(ev) => setExp(ev.target.value)} placeholder="exp" aria-label="Exponent" className="w-24 rounded-xl border border-input bg-background px-4 py-3 text-2xl font-bold text-center focus:outline-none focus:ring-2 focus:ring-ring" />
         <span className="text-xl">=</span>
         <span className="text-2xl font-bold text-primary break-all">{result}</span>
       </div>
@@ -86,7 +85,7 @@ export default function ExponentialCalculator() {
 
       {b !== null && b !== 0 && (
         <div className="space-y-4 animate-fade-in-up">
-          <h3 className="text-sm font-semibold">Powers of {b}</h3>
+          <h3 className="text-sm font-semibold">Powers of {short(b)}</h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {commons.map(p => (
               <div key={p} className={`rounded-xl p-3 text-center ${p === e ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}>

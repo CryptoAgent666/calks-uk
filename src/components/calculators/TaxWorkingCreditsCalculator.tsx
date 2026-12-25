@@ -89,7 +89,7 @@ export default function TaxWorkingCreditsCalculator() {
             {result.maxCTC > 0 && <tr className="border-b border-border/50"><td className="py-2">Child Tax Credit ({result.childElements} child element{result.childElements === 1 ? '' : 's'})</td><td className="text-right tabular-nums">{formatCurrency(result.maxCTC)}</td></tr>}
             {result.childcareElement > 0 && <tr className="border-b border-border/50"><td className="py-2">Childcare Element (70%)</td><td className="text-right tabular-nums">{formatCurrency(result.childcareElement)}</td></tr>}
             <tr className="border-b border-border font-medium"><td className="py-2">Maximum Award</td><td className="text-right tabular-nums">{formatCurrency(result.maxTotal)}</td></tr>
-            {result.taper > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income Taper (41% above £{result.threshold.toLocaleString()})</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.taper)}</td></tr>}
+            {result.taper > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income Taper (41% above £{result.threshold.toLocaleString('en-GB')})</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.taper)}</td></tr>}
             <tr className="font-semibold"><td className="py-2 text-primary">Your Award</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.award)}</td></tr>
           </tbody>
         </table>

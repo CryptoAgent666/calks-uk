@@ -9,10 +9,10 @@ const FINAL_PERIOD_MONTHS = 9
 
 function calculate(purchasePrice: number, salePrice: number, costs: number, improvements: number, otherIncome: number, isMainHome: boolean, yearsOwned: number, yearsLived: number, livedUntilSale: boolean) {
   const lived = isMainHome ? Math.min(Math.max(0, yearsLived), Math.max(0, yearsOwned)) : 0
-  if (isMainHome && yearsLived > 0 && yearsLived >= yearsOwned) return { exempt: true, reason: 'Private Residence Relief: fully exempt' }
+  if (isMainHome && yearsLived > 0 && yearsLived >= yearsOwned) return { exempt: true as const, reason: 'Private Residence Relief: fully exempt' }
 
   const gain = salePrice - purchasePrice - costs - improvements
-  if (gain <= 0) return { exempt: true, reason: `No gain (${formatCurrency(gain)})` }
+  if (gain <= 0) return { exempt: true as const, reason: `No gain (${formatCurrency(gain)})` }
 
   // Partial Private Residence Relief. The final 9 months always count once the
   // property has been your main home. If you lived there up to the sale they
@@ -41,7 +41,7 @@ function calculate(purchasePrice: number, salePrice: number, costs: number, impr
   const gainAtHigher = taxableGain - gainAtBasic
   const cgt = gainAtBasic * RESIDENTIAL_BASIC + gainAtHigher * RESIDENTIAL_HIGHER
 
-  return { exempt: false, gain, pprRelief, pprMonths, totalMonths, allowanceUsed, taxableGain, gainAtBasic, gainAtHigher, cgt, effectiveRate: gain > 0 ? (cgt / gain) * 100 : 0 }
+  return { exempt: false as const, gain, pprRelief, pprMonths, totalMonths, allowanceUsed, taxableGain, gainAtBasic, gainAtHigher, cgt, effectiveRate: gain > 0 ? (cgt / gain) * 100 : 0 }
 }
 
 export default function PropertyCGTCalculator() {
@@ -86,9 +86,9 @@ export default function PropertyCGTCalculator() {
 
       {p > 0 && s > 0 && (
         <div className="space-y-4 animate-fade-in-up">
-          {'exempt' in result && result.exempt ? (
+          {result.exempt ? (
             <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center"><p className="text-lg font-bold text-green-700 dark:text-green-400">{result.reason}</p></div>
-          ) : 'cgt' in result && (
+          ) : (
             <>
               <div className="rounded-2xl bg-destructive/10 p-6 text-center">
                 <p className="text-sm text-muted-foreground">Capital Gains Tax on Property</p>
@@ -98,8 +98,8 @@ export default function PropertyCGTCalculator() {
               <table className="w-full text-sm">
                 <tbody>
                   <tr className="border-b border-border/50"><td className="py-2">Total Gain</td><td className="text-right tabular-nums">{formatCurrency(result.gain)}</td></tr>
-                  {'pprRelief' in result && result.pprRelief > 0 && <tr className="border-b border-border/50"><td className="py-2 text-green-600">Private Residence Relief ({result.pprMonths} of {result.totalMonths} months)</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.pprRelief)}</td></tr>}
-                  <tr className="border-b border-border/50"><td className="py-2 text-green-600">Annual Exempt (£{CGT_ALLOWANCE.toLocaleString()})</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.allowanceUsed)}</td></tr>
+                  {result.pprRelief > 0 && <tr className="border-b border-border/50"><td className="py-2 text-green-600">Private Residence Relief ({result.pprMonths} of {result.totalMonths} months)</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.pprRelief)}</td></tr>}
+                  <tr className="border-b border-border/50"><td className="py-2 text-green-600">Annual Exempt (£{CGT_ALLOWANCE.toLocaleString('en-GB')})</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.allowanceUsed)}</td></tr>
                   <tr className="border-b border-border/50"><td className="py-2">Taxable Gain</td><td className="text-right tabular-nums">{formatCurrency(result.taxableGain)}</td></tr>
                   {result.gainAtBasic > 0 && <tr className="border-b border-border/50"><td className="py-2">At 18% ({formatCurrency(result.gainAtBasic)})</td><td className="text-right tabular-nums">{formatCurrency(result.gainAtBasic * RESIDENTIAL_BASIC)}</td></tr>}
                   {result.gainAtHigher > 0 && <tr className="border-b border-border/50"><td className="py-2">At 24% ({formatCurrency(result.gainAtHigher)})</td><td className="text-right tabular-nums">{formatCurrency(result.gainAtHigher * RESIDENTIAL_HIGHER)}</td></tr>}

@@ -3,24 +3,43 @@ import { useState, useMemo } from 'react'
 // Strict parse: a token is either a whole number or it is reported as ignored,
 // so "12abc" is never quietly read as 12. A leading £ or $, a trailing % and the
 // typographic minus that web pages and Word use are accepted.
+// A comma followed by exactly three digits belongs to the number ("27,500") when the entry has a
+// currency sign or the values are separated by spaces; those are listed in `grouped` for a note.
 export function parseValues(input: string) {
-  const tokens = input.replace(/[\u2212\u2013](?=[\d.])/g, '-').split(/[,;\s]+/).filter(Boolean)
+  // A comma before a currency sign always separates two values
+  const text = input.replace(/[\u2212\u2013](?=[\d.£$€])/g, '-').replace(/[,;](?=\s*-?[£$€])/g, ' ')
+  const spaced = /\s/.test(text.trim())
   const numbers: number[] = []
   const ignored: string[] = []
-  for (const t of tokens) {
-    const plain = t.replace(/^(-?)[£$€]/, '$1').replace(/%$/, '')
-    const n = plain === '' ? NaN : Number(plain)
-    if (Number.isFinite(n)) numbers.push(n)
-    else ignored.push(t)
+  const grouped: string[] = []
+  const split: string[] = []
+  const plain = (t: string) => t.replace(/^(-?)[£$€]/, '$1').replace(/%$/, '')
+  const tokens = text.split(/[;\s]+/).map((t) => t.replace(/^,+|,+$/g, '')).filter(Boolean)
+  const thousands = (t: string) => /^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(plain(t))
+  // A row such as "105,98,130" or "120,135,150" shows that commas alone separate the values in this entry
+  const rows = tokens.some((t) => t.includes(',') && !/[£$€]/.test(t) && (!thousands(t) || /^\d{3}(,\d{3}){2,}$/.test(t)))
+  for (const token of tokens) {
+    if (((spaced && !rows) || /[£$€]/.test(token)) && thousands(token)) {
+      numbers.push(Number(plain(token).replace(/,/g, '')))
+      grouped.push(token)
+      continue
+    }
+    split.push(token)
+    for (const t of token.split(',').filter(Boolean)) {
+      const n = plain(t) === '' ? NaN : Number(plain(t))
+      if (Number.isFinite(n)) numbers.push(n)
+      else ignored.push(t)
+    }
   }
-  // "1,000 2,000", "1,200, 1,500" and "1,5 2,5" split on the comma, which is a separator here.
+  // What is left may still hold a comma or space that was meant as part of a number: "1,5 2,5", "1,000,2,000", "1 000".
   // A plain "100,200,300" is a list, so without spaces or a leading 1,0 it shows no warning.
-  const spaced = /\s/.test(input.trim())
-  const commaInNumber = (spaced && (/\d,\d{3}(?!\d)/.test(input) || (!/,\s/.test(input) && /\d,\d/.test(input))))
-    || /^\s*\d{1,3},0\d{2}(?!\d)/.test(input)
-  return { numbers, ignored, commaInNumber }
+  const rest = split.join(' ')
+  const commaInNumber = (spaced && (/\d,\d{3}(?!\d)/.test(rest) || (!/,\s/.test(input) && /\d,\d/.test(rest))))
+    || /(^|[\s,])\d{1,3},0\d{2}(?!\d)/.test(rest)
+    || /[£$€]\d{1,3},\d{3}(?!\d)/.test(rest)
+    || /(^|[\s,])\d{1,3}[ \u00a0\u202f]0\d{2}(?!\d)/.test(text)
+  return { numbers, ignored, grouped, commaInNumber }
 }
-
 /** Frequencies must be whole numbers of zero or more, one for each value. */
 export function parseFrequencies(input: string, count: number): { freqs: number[] | null; error: string | null } {
   if (input.trim() === '') return { freqs: null, error: null }
@@ -91,9 +110,12 @@ export default function StdDevCalculator() {
           Ignored because they are not plain numbers: {parsed.ignored.join(', ')}
         </div>
       )}
+      {parsed.grouped.length > 0 && (
+        <p className="text-xs text-muted-foreground">Read as one number each, with a thousands comma: {parsed.grouped.slice(0, 3).join('; ')}{parsed.grouped.length > 3 ? ` and ${parsed.grouped.length - 3} more` : ''}. For separate values, put a space after every comma.</p>
+      )}
       {parsed.commaInNumber && (
         <div role="alert" className={warnCls}>
-          Commas separate values here, so 1,000 counts as 1 and 0, and 2,5 as 2 and 5. Remove thousands commas and use a point for decimals.
+          Commas and spaces separate values here, so 2,5 counts as 2 and 5, and 1 000 as 1 and 0. Remove thousands separators and use a point for decimals.
         </div>
       )}
       {freqError && <div role="alert" className={warnCls}>{freqError}</div>}

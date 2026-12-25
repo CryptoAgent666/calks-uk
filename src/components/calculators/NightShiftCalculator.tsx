@@ -75,7 +75,7 @@ export default function NightShiftCalculator() {
           <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center">
             <p className="text-sm text-muted-foreground">Night Shift Premium</p>
             <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">+{formatCurrency(result.nightPremium)}/year</p>
-            <p className="text-sm text-muted-foreground mt-1">+{formatCurrency(result.monthlyExtra)}/month gross &middot; about +{formatCurrency(result.extraNet / 12)}/month after income tax and NI</p>
+            <p className="text-sm text-muted-foreground mt-1"><span className="whitespace-nowrap">+{formatCurrency(result.monthlyExtra)}/month</span> gross &middot; about <span className="whitespace-nowrap">+{formatCurrency(result.extraNet / 12)}/month</span> after income tax and NI</p>
             <p className="text-sm text-muted-foreground mt-1">+{formatCurrency(result.perShift)} for each {h}-hour night shift</p>
           </div>
           {result.hourlyBase < NMW_RATES['21plus'].rate && (

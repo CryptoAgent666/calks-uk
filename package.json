@@ -15,7 +15,7 @@
     "update:fuel": "node scripts/update-fuel.mjs",
     "update:rpi": "node scripts/update-rpi.mjs",
     "update:hpi": "node scripts/update-hpi.mjs",
-    "check:stale": "node scripts/check-stale-values.mjs && node scripts/check-ledger-consistency.mjs",
+    "check:stale": "node scripts/check-stale-values.mjs && node scripts/check-ledger-consistency.mjs && node scripts/check-locale.mjs",
     "predeploy": "npm run check:stale",
     "deploy": "node scripts/deploy.mjs",
     "postinstall": "patch-package"

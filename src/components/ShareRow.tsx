@@ -59,7 +59,8 @@ function buildUrl(params: Record<string, string>): string {
 }
 
 export default function ShareRow({ params }: { params: Record<string, string> }) {
-  const [copied, setCopied] = useState(false)
+  // 'bar': the browser refused the clipboard, so the link is only in the address bar
+  const [copied, setCopied] = useState<'' | 'link' | 'bar'>('')
   // navigator.share is client-only; reveal the Share button after mount so the
   // first client render matches the SSR HTML (see docblock — avoids React #418).
   const [mounted, setMounted] = useState(false)
@@ -71,13 +72,11 @@ export default function ShareRow({ params }: { params: Record<string, string> })
     replaceUrlQuietly(link)
     try {
       await navigator.clipboard.writeText(link)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      setCopied('link')
     } catch {
-      /* clipboard unavailable (http/permissions) — URL bar now holds the link */
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      setCopied('bar')
     }
+    setTimeout(() => setCopied(''), 4000)
   }
 
   const share = async () => {
@@ -118,7 +117,7 @@ export default function ShareRow({ params }: { params: Record<string, string> })
         {copied ? (
           <>
             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-            Copied
+            {copied === 'link' ? 'Copied' : 'The link is in the address bar'}
           </>
         ) : (
           <>

@@ -1,0 +1,148 @@
+---
+/**
+ * Keeps what the visitor entered before the calculator finished loading.
+ *
+ * The HTML shows working-looking fields before React attaches to them. A number typed in that gap,
+ * or a drop-down the browser restores after Back or a discarded tab, stayed in the field while the
+ * result was still worked out from the defaults. This script notes such fields and clicks, waits
+ * until React owns them, then repeats them as real changes, one at a time.
+ *
+ * Repeated events are not trusted events, so analytics.ts does not count them as a use.
+ */
+---
+
+<script is:inline>
+  ;(function () {
+    var root = document.querySelector('[data-calc-root]') || document.querySelector('astro-island')
+    if (!root) return
+    // Firefox empties a number field that holds "1,000" or "£1,000"; other browsers drop the extra characters.
+    if (navigator.userAgent.indexOf('Firefox/') > -1) {
+      root.addEventListener('beforeinput', function (e) {
+        if (e.target.type !== 'number' || !e.data || !/[£,\s]/.test(e.data)) return
+        e.preventDefault()
+        var plain = e.data.replace(/[£,\s]/g, '')
+        if (plain) document.execCommand('insertText', false, plain)
+      })
+    }
+    var ALL = 'input,select,textarea,button'
+    var kept = []
+    var done = false
+
+    // What React last rendered for this field, or undefined while React does not own it.
+    function props(el) {
+      return el[Object.keys(el).filter(function (k) { return k.indexOf('__reactProps') === 0 })[0]]
+    }
+    function owned(el) {
+      return !!props(el)
+    }
+    function isToggle(el) {
+      return el.type === 'checkbox' || el.type === 'radio'
+    }
+    function keep(el, last) {
+      var old = kept.filter(function (k) { return k.el === el })[0]
+      if (old && last) kept.splice(kept.indexOf(old), 1)
+      var item = last || !old ? { el: el, at: [].indexOf.call(root.querySelectorAll(ALL), el) } : old
+      item.want = isToggle(el) ? el.checked : el.value
+      if (item !== old || last) kept.push(item)
+    }
+    function changed(el) {
+      if (isToggle(el)) return el.checked !== el.defaultChecked
+      if (el.tagName !== 'SELECT') return el.type !== 'range' && el.value !== el.defaultValue
+      var first = [].findIndex.call(el.options, function (o) { return o.defaultSelected })
+      return el.selectedIndex !== (first < 0 ? 0 : first)
+    }
+    function scan() {
+      root.querySelectorAll('input,select,textarea').forEach(function (el) {
+        if (owned(el) || !changed(el)) return
+        if (!mixed || kept.some(function (k) { return k.el === el })) return keep(el, false)
+        if (isToggle(el)) el.checked = el.defaultChecked
+        else if (el.tagName !== 'SELECT') el.value = el.defaultValue
+        else el.selectedIndex = Math.max(0, [].findIndex.call(el.options, function (o) { return o.defaultSelected }))
+      })
+    }
+    // After Back the browser fills the starting fields by position. If a button or a drop-down had changed
+    // which fields there were, feet would come back as centimetres. Remember that, and start afresh then.
+    var MIXED = 'calc-fields-changed:' + location.pathname
+    var mixed = false
+    try { mixed = !!sessionStorage.getItem(MIXED); sessionStorage.removeItem(MIXED) } catch (e) {}
+    function shape() {
+      return [].map.call(root.querySelectorAll('input,select,textarea'), function (el) {
+        return el.type + (el.getAttribute('aria-label') || el.id)
+      }).join()
+    }
+    var firstShape = shape()
+    var pressed = false
+    addEventListener('pagehide', function () {
+      if (!pressed && shape() === firstShape) return
+      try { sessionStorage.setItem(MIXED, '1') } catch (e) {}
+      // Chrome can fill the fields after this script has looked, but it does not save a field marked like this.
+      root.querySelectorAll('input,select,textarea').forEach(function (el) { el.autocomplete = 'off' })
+    })
+    function onEvent(e) {
+      var el = e.target
+      if (!el || !el.closest) return
+      if (e.type === 'click') el = el.closest('button')
+      else if (!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el = null
+      if (!el || !root.contains(el)) return
+      // While the queue is being repeated, only a field still waiting in it can go out of date.
+      if (!done || kept.some(function (k) { return k.el === el })) keep(el, true)
+    }
+    // React stops a click it cannot handle yet, so a click that gets this far on its own button is done.
+    function onHandled(e) {
+      var el = e.target.closest && e.target.closest('button')
+      if (el && root.contains(el) && !el.closest('[data-ga-ignore]')) pressed = true
+      if (el && (owned(el) || !el.isConnected)) kept = kept.filter(function (k) { return k.el !== el })
+    }
+    function repeat(item) {
+      var el = item.el
+      // An earlier change can take a field away: Wales has no London rate to choose.
+      if (!el.isConnected) return
+      if (el.tagName === 'BUTTON') return el.click()
+      // React may have read this value itself while it was starting up.
+      var now = props(el) || {}
+      if (isToggle(el)) {
+        if (!!now.checked === item.want || (el.type === 'radio' && !item.want)) return
+        el.checked = !item.want
+        return el.click()
+      }
+      if (String(now.value) === item.want) return
+      if (el.tagName === 'SELECT') {
+        if (![].some.call(el.options, function (o) { return o.value === item.want })) return
+        el.value = item.want
+        return el.dispatchEvent(new Event('change', { bubbles: true }))
+      }
+      // React ignores an input event when the value equals the one it last saw, so show it the
+      // default first and set the wanted value past its own setter.
+      el.value = el.defaultValue
+      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(el, item.want)
+      el.dispatchEvent(new Event('input', { bubbles: true }))
+    }
+    function wait(left) {
+      var el = root.querySelector(ALL)
+      // React takes the fields over one by one, so the first one alone does not show it has finished.
+      if (el && [].every.call(root.querySelectorAll(ALL), owned)) {
+        done = true
+        // React replaces the fields when its first render differs from the HTML: find them by place.
+        kept.forEach(function (item) {
+          var now = item.el.isConnected ? item.el : root.querySelectorAll(ALL)[item.at]
+          if (now && now.tagName === item.el.tagName && now.type === item.el.type) item.el = now
+        })
+        ;(function next() {
+          var item = kept.shift()
+          if (!item) return
+          repeat(item)
+          setTimeout(next, 0)
+        })()
+      } else if (left) {
+        if (el) scan()
+        setTimeout(function () { wait(left - 1) }, 50)
+      }
+    }
+
+    // Capture phase: React hides events it is not ready for from every later listener.
+    ;['input', 'change', 'click'].forEach(function (t) { document.addEventListener(t, onEvent, true) })
+    document.addEventListener('click', onHandled)
+    addEventListener('pageshow', function () { if (!done) scan() })
+    root.addEventListener('astro:hydrate', function () { wait(400) }, true)
+  })()
+</script>

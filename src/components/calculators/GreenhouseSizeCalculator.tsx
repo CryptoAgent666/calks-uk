@@ -1,11 +1,12 @@
 import { useState, useMemo } from 'react'
 
-// Same allowances as the page text: 3, 4 and 2.5 sq ft for tomato, cucumber and pepper/aubergine, 0.9 sq ft for a seed tray
+// RHS spacing in the row times 60cm between rows: tomato 46cm, cucumber 30cm, pepper 38cm, aubergine 60cm.
+// A seed tray is 14 x 9 inches.
 const PLANTS: Record<string, { sqmPerPlant: number; name: string }> = {
   tomato: { sqmPerPlant: 0.28, name: 'Tomato Plants' },
-  cucumber: { sqmPerPlant: 0.37, name: 'Cucumber Plants' },
+  cucumber: { sqmPerPlant: 0.18, name: 'Cucumber Plants' },
   pepper: { sqmPerPlant: 0.23, name: 'Pepper Plants' },
-  aubergine: { sqmPerPlant: 0.23, name: 'Aubergine Plants' },
+  aubergine: { sqmPerPlant: 0.36, name: 'Aubergine Plants' },
   lettuce: { sqmPerPlant: 0.06, name: 'Lettuce' },
   herbs: { sqmPerPlant: 0.04, name: 'Herb Pots' },
   seedTrays: { sqmPerPlant: 0.084, name: 'Seed Trays' },
@@ -28,22 +29,26 @@ export default function GreenhouseSizeCalculator() {
   const [length, setLength] = useState('3')
   const [width, setWidth] = useState('2')
 
-  const l = parseFloat(length) || 0
-  const w = parseFloat(width) || 0
+  const l = Math.min(100, parseFloat(length) || 0)
+  const w = Math.min(100, parseFloat(width) || 0)
   const result = useMemo(() => calculate(l, w), [l, w])
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Length (m)</label><input type="number" min="1" max="20" step="0.5" value={length} onChange={(e) => setLength(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Length (m)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Width (m)</label><input type="number" min="1" max="10" step="0.5" value={width} onChange={(e) => setWidth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Width (m)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Length (m)</label><input type="number" min="0.5" max="100" step="0.01" value={length} onChange={(e) => setLength(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Length (m)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Width (m)</label><input type="number" min="0.5" max="100" step="0.01" value={width} onChange={(e) => setWidth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Width (m)" /></div>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {[{l:'6x4ft',lm:1.8,wm:1.2},{l:'8x6ft',lm:2.4,wm:1.8},{l:'10x8ft',lm:3,wm:2.4},{l:'12x8ft',lm:3.6,wm:2.4}].map(p => (
+        {[{l:'6x4ft',lm:1.83,wm:1.22},{l:'6x6ft',lm:1.83,wm:1.83},{l:'8x6ft',lm:2.44,wm:1.83},{l:'10x8ft',lm:3.05,wm:2.44},{l:'12x8ft',lm:3.66,wm:2.44}].map(p => (
           <button key={p.l} onClick={() => {setLength(p.lm.toString()); setWidth(p.wm.toString())}} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">{p.l}</button>
         ))}
       </div>
+
+      {!(l > 0 && w > 0) && (
+        <p className="text-sm text-destructive" role="alert">Enter the length and width of the greenhouse in metres.</p>
+      )}
 
       {l > 0 && w > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -59,7 +64,7 @@ export default function GreenhouseSizeCalculator() {
                 <div key={p.key} className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">{p.name}</p><p className="text-lg font-bold">{p.count}</p></div>
               ))}
             </div>
-            <p className="text-xs text-muted-foreground mt-3">Each count assumes all the usable area goes to that one crop. Usable area is 70% of the floor. Volume assumes an average height of 1.8m, midway between the RHS minimum of 1.5m at the eaves and 2.1m at the ridge.</p>
+            <p className="text-xs text-muted-foreground mt-3">Each count assumes all the usable area goes to that one crop. Usable area is 70% of the floor. Staging stands on that same area, so take its footprint off before you count tall crops. Volume assumes an average height of 1.8m, midway between the RHS minimum of 1.5m at the eaves and 2.1m at the ridge.</p>
           </div>
         </div>
       )}

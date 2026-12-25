@@ -2,6 +2,7 @@
 import Layout from '@/layouts/Layout.astro'
 import Disclaimer from '@/components/Disclaimer.astro'
 import CalculatorRenderer from '@/components/CalculatorRenderer'
+import KeepInputs from '@/components/KeepInputs.astro'
 import FavoriteButton from '@/components/FavoriteButton'
 import AuthorByline from '@/components/AuthorByline.astro'
 import QuickAnswer from '@/components/QuickAnswer.astro'
@@ -45,6 +46,9 @@ function toIsoDate(s?: string): string | undefined {
   return `${m[2]}-${MONTH_MAP[m[1]] ?? '01'}-01`
 }
 const dateModified = toIsoDate(content?.lastUpdated) ?? '2025-04-06'
+
+// Each table scrolls in its own box, so the text around a wide one stays put on a phone.
+const scrollTables = (html: string) => html.replace(/<table/g, '<div class="overflow-x-auto table-scroll"><table').replace(/<\/table>/g, '</table></div>')
 
 const schemas = [
   getWebPageSchema(calc.title, calc.description, `/calculator/${calc.slug}/`, dateModified),
@@ -113,6 +117,7 @@ const schemas = [
         <div class="rounded-2xl border border-border bg-card p-6 shadow-sm" data-calc-root={calc.slug}>
           <CalculatorRenderer client:visible slug={slug as string} />
         </div>
+        <KeepInputs />
 
         {/* Next calculation: 2-3 follow-on calculators straight under the result (src/data/next-calcs.ts).
             Card text is <span>, not <p>: AdSense auto ads insert in-page units between consecutive <p>s. */}
@@ -148,7 +153,7 @@ const schemas = [
         {content?.rateTable && (
           <section class="rounded-2xl border border-border bg-card p-6 shadow-sm">
             <h2 id="rate-table" class="text-xl font-semibold mb-3 scroll-mt-20">{content.rateTable.title}</h2>
-            <div class="overflow-x-auto rate-table-wrapper" set:html={content.rateTable.html} />
+            <div class="rate-table-wrapper" set:html={scrollTables(content.rateTable.html)} />
           </section>
         )}
 
@@ -189,7 +194,7 @@ const schemas = [
         {content?.sections?.map((s) => (
           <section class="rounded-2xl border border-border bg-card p-6 shadow-sm scroll-mt-24">
             <h3 id={s.id} class="text-xl font-semibold mb-3">{s.title}</h3>
-            <div class="space-y-3 text-sm text-muted-foreground leading-relaxed overflow-x-auto rate-table-wrapper" set:html={s.html} />
+            <div class="space-y-3 text-sm text-muted-foreground leading-relaxed rate-table-wrapper" set:html={scrollTables(s.html)} />
           </section>
         ))}
 

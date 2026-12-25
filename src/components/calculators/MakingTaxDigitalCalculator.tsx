@@ -59,7 +59,7 @@ export default function MakingTaxDigitalCalculator() {
       <div className="space-y-4 animate-fade-in-up">
         <div className={`rounded-2xl p-6 text-center ${phase ? (phase.startYear === 2026 ? 'bg-orange-100 dark:bg-orange-950' : 'bg-yellow-100 dark:bg-yellow-950') : 'bg-green-100 dark:bg-green-950'}`}>
           {phase ? (
-            <><p className={`text-lg font-bold ${phase.startYear === 2026 ? 'text-orange-700 dark:text-orange-400' : 'text-yellow-700 dark:text-yellow-400'}`}>MTD for Income Tax applies from 6 April {phase.startYear}</p><p className="text-sm text-muted-foreground mt-1">{phase.year} qualifying income of {formatCurrency(phase.total)} is over the £{phase.threshold.toLocaleString()} threshold for that year</p></>
+            <><p className={`text-lg font-bold ${phase.startYear === 2026 ? 'text-orange-700 dark:text-orange-400' : 'text-yellow-700 dark:text-yellow-400'}`}>MTD for Income Tax applies from 6 April {phase.startYear}</p><p className="text-sm text-muted-foreground mt-1">{phase.year} qualifying income of {formatCurrency(phase.total)} is over the £{phase.threshold.toLocaleString('en-GB')} threshold for that year</p></>
           ) : (
             <><p className="text-lg font-bold text-green-700 dark:text-green-400">Not required on these figures</p><p className="text-sm text-muted-foreground mt-1">None of the three tax years is over its threshold, and no start date has been set for qualifying income of £20,000 or less</p></>
           )}
@@ -68,7 +68,7 @@ export default function MakingTaxDigitalCalculator() {
         <table className="w-full text-sm">
           <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Tax year's return</th><th className="text-right py-2 font-medium text-muted-foreground">Qualifying income</th><th className="text-right py-2 font-medium text-muted-foreground">Must be over</th><th className="text-right py-2 font-medium text-muted-foreground">Start date if so</th></tr></thead>
           <tbody>{result.rows.map((r) => (
-            <tr key={r.year} className="border-b border-border/50"><td className="py-1.5">{r.year}</td><td className={`text-right tabular-nums ${r.over ? 'font-medium' : ''}`}>{formatCurrency(r.total)}</td><td className="text-right tabular-nums">£{r.threshold.toLocaleString()}</td><td className="text-right">6 April {r.startYear}</td></tr>
+            <tr key={r.year} className="border-b border-border/50"><td className="py-1.5">{r.year}</td><td className={`text-right tabular-nums ${r.over ? 'font-medium' : ''}`}>{formatCurrency(r.total)}</td><td className="text-right tabular-nums">£{r.threshold.toLocaleString('en-GB')}</td><td className="text-right">6 April {r.startYear}</td></tr>
           ))}</tbody>
         </table>
         <p className="text-sm text-muted-foreground">Only that tax year's return decides each phase. HMRC checks the return and writes to you, but it is still your responsibility to check if no letter comes. You also need to be registered for Self Assessment and to have submitted a return.</p>

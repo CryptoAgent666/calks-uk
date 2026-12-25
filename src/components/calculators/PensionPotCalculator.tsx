@@ -7,7 +7,7 @@ const BASIC_RATE_RELIEF = 0.20
 
 function calculate(targetIncome: number, yearsInRetirement: number, statePension: number, growthInRetirement: number, incomeRise = 0) {
   const annualShortfall = targetIncome - statePension * 52
-  if (annualShortfall <= 0) return { potNeeded: 0, using4pct: 0, usingAnnuity: 0, annualShortfall: 0 }
+  if (annualShortfall <= 0) return { annualShortfall: 0, potFor4pct: 0, potForAnnuity: 0, potDrawdown: 0, monthlyNeed: 0 }
 
   // 4% rule
   const potFor4pct = annualShortfall / 0.04

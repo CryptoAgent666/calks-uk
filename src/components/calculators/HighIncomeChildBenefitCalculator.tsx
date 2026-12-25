@@ -64,9 +64,9 @@ export default function HighIncomeChildBenefitCalculator() {
                 <div className="bg-destructive h-3 rounded-full transition-all" style={{ width: `${Math.min(result.clawbackPct, 100)}%` }} />
               </div>
               <div className="flex justify-between text-xs text-muted-foreground">
-                <span>£{HICBC_START.toLocaleString()} (0%)</span>
+                <span>£{HICBC_START.toLocaleString('en-GB')} (0%)</span>
                 <span>{formatPercent(result.clawbackPct)} clawback</span>
-                <span>£{HICBC_END.toLocaleString()} (100%)</span>
+                <span>£{HICBC_END.toLocaleString('en-GB')} (100%)</span>
               </div>
             </>
           )}

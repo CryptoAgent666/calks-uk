@@ -50,10 +50,10 @@ export default function PremiumBondsCalculator() {
           <input type="text" inputMode="numeric" value={holding} onChange={(e) => setHolding(e.target.value)} placeholder="10,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="How Much Do You Hold?" /></div>
         <div className="flex flex-wrap gap-2 mt-3">
           {[1_000, 5_000, 10_000, 20_000, 25_000, 30_000, 40_000, 50_000].map(a => (
-            <button key={a} onClick={() => setHolding(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a >= 1000 ? `${a/1000}K` : a}</button>
+            <button key={a} onClick={() => setHolding(a.toLocaleString('en-GB'))} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a >= 1000 ? `${a/1000}K` : a}</button>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground mt-1">Min £{MIN_HOLDING}, Max £{MAX_HOLDING.toLocaleString()}</p>
+        <p className="text-xs text-muted-foreground mt-1">Min £{MIN_HOLDING}, Max £{MAX_HOLDING.toLocaleString('en-GB')}</p>
       </div>
 
       {belowMin && (
@@ -79,7 +79,7 @@ export default function PremiumBondsCalculator() {
           </div>
           <p className="text-xs text-muted-foreground">{result.medianAnnual > 0 ? `About half of holders with £${clamped.toLocaleString('en-GB')} win more than the typical figure in a year and about half win less.` : `${(100 - result.chanceYear).toFixed(0)}% of holders with £${clamped.toLocaleString('en-GB')} win nothing in a year, so the typical figure is £0.`} The average is higher because it includes rare large prizes. Figures use the {AS_OF} rate and odds.</p>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Prize fund rate: {(PRIZE_RATE * 100)}% (tax-free). Odds of winning per £1 bond per month: 1 in {ODDS.toLocaleString()}. The most common prizes are £50 and £100 (about {prizeShare(50).toFixed(0)}% of prizes each), then £25 (about {prizeShare(25).toFixed(0)}%).</p>
+            <p>Prize fund rate: {(PRIZE_RATE * 100)}% (tax-free). Odds of winning per £1 bond per month: 1 in {ODDS.toLocaleString('en-GB')}. The most common prizes are £50 and £100 (about {prizeShare(50).toFixed(0)}% of prizes each), then £25 (about {prizeShare(25).toFixed(0)}%).</p>
             <p className="mt-1">Prizes are tax-free and do not use your Personal Savings Allowance. If your savings interest already uses up that allowance, {(PRIZE_RATE * 100)}% tax-free matches {GROSS_EQUIVALENT.basic.toFixed(2)}% in a taxable account for a basic-rate taxpayer, {GROSS_EQUIVALENT.higher.toFixed(2)}% for a higher-rate taxpayer and {GROSS_EQUIVALENT.additional.toFixed(2)}% for an additional-rate taxpayer. Interest that still fits inside the allowance is tax-free anyway, so compare headline rates.</p>
             <p className="mt-1">At the planned savings income tax rates of 24%, 44% and 49% from 6 April 2027 (not yet law), the same prize fund rate would match {GROSS_EQUIVALENT_2027.basic.toFixed(2)}%, {GROSS_EQUIVALENT_2027.higher.toFixed(2)}% and {GROSS_EQUIVALENT_2027.additional.toFixed(2)}%.</p>
           </div>

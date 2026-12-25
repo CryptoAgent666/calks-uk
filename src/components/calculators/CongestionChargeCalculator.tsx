@@ -5,7 +5,7 @@ const CC_DAILY = 18.00 // standard daily charge (advance/same-day), from 2 Janua
 const CC_DAILY_EV_AUTOPAY = 13.50 // EV Cleaner Vehicle Discount on Auto Pay (the 100% EV exemption ended 25 December 2025)
 
 function calculate(daysPerWeek: number, weeksPerYear: number, hasAutoPay: boolean, isEV: boolean, isDisabled: boolean) {
-  if (isDisabled) return { annualCost: 0, dailyRate: 0, exempt: true, reason: 'Blue Badge holders get a 100% discount after a £10 registration with TfL' }
+  if (isDisabled) return { annualCost: 0, dailyRate: 0, exempt: true as const, reason: 'Blue Badge holders get a 100% discount after a £10 registration with TfL' }
 
   // Auto Pay is billed at the standard £18/day; EVs on Auto Pay get the discounted Cleaner Vehicle rate
   const dailyRate = (isEV && hasAutoPay) ? CC_DAILY_EV_AUTOPAY : CC_DAILY
@@ -13,7 +13,7 @@ function calculate(daysPerWeek: number, weeksPerYear: number, hasAutoPay: boolea
   const annualCost = annualDays * dailyRate
   const monthlyCost = annualCost / 12
 
-  return { annualCost, monthlyCost, dailyRate, annualDays, exempt: false }
+  return { annualCost, monthlyCost, dailyRate, annualDays, exempt: false as const }
 }
 
 export default function CongestionChargeCalculator() {
@@ -42,9 +42,9 @@ export default function CongestionChargeCalculator() {
 
       <div className={`rounded-2xl p-6 text-center ${result.exempt ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>
         {result.exempt ? (
-          <><p className="text-lg font-bold text-green-700 dark:text-green-400">No charge</p><p className="text-sm text-muted-foreground mt-1">{'reason' in result ? result.reason : ''}</p></>
+          <><p className="text-lg font-bold text-green-700 dark:text-green-400">No charge</p><p className="text-sm text-muted-foreground mt-1">{result.reason}</p></>
         ) : (
-          <><p className="text-sm text-muted-foreground">Annual Congestion Charge</p><p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(result.annualCost)}</p><p className="text-sm text-muted-foreground mt-1">{formatCurrency('monthlyCost' in result ? result.monthlyCost : 0)}/month &middot; £{result.dailyRate % 1 ? result.dailyRate.toFixed(2) : result.dailyRate}/day</p></>
+          <><p className="text-sm text-muted-foreground">Annual Congestion Charge</p><p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(result.annualCost)}</p><p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyCost)}/month &middot; £{result.dailyRate % 1 ? result.dailyRate.toFixed(2) : result.dailyRate}/day</p></>
         )}
       </div>
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">

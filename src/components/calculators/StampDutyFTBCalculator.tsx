@@ -58,7 +58,7 @@ export default function StampDutyFTBCalculator() {
         </div>
         <div className="flex flex-wrap gap-2 mt-3">
           {[200_000, 300_000, 350_000, 425_000, 500_000, 600_000].map((a) => (
-            <button key={a} onClick={() => setPrice(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a / 1000}K</button>
+            <button key={a} onClick={() => setPrice(a.toLocaleString('en-GB'))} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a / 1000}K</button>
           ))}
         </div>
       </div>

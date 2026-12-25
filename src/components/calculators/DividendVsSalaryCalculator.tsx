@@ -78,8 +78,8 @@ function calculate(profit: number, scottish = false) {
 
   return {
     options: [
-      { name: `Salary £${Math.round(optSalary).toLocaleString()} + Dividends`, salary: optSalary, dividends: availableDividends, takeHome: optTakeHome, tax: profit - optTakeHome },
-      { name: `Salary £${Math.round(highSalary).toLocaleString()} + Dividends`, salary: highSalary, dividends: highDividends, takeHome: highTakeHome, tax: profit - highTakeHome },
+      { name: `Salary £${Math.round(optSalary).toLocaleString('en-GB')} + Dividends`, salary: optSalary, dividends: availableDividends, takeHome: optTakeHome, tax: profit - optTakeHome },
+      { name: `Salary £${Math.round(highSalary).toLocaleString('en-GB')} + Dividends`, salary: highSalary, dividends: highDividends, takeHome: highTakeHome, tax: profit - highTakeHome },
       { name: 'All Salary (PAYE)', salary: allSalaryGross, dividends: 0, takeHome: salaryTakeHome, tax: profit - salaryTakeHome },
     ]
       // On a small profit the two salary-plus-dividend options collapse into one
@@ -110,7 +110,7 @@ export default function DividendVsSalaryCalculator() {
           <input type="text" inputMode="numeric" value={profit} onChange={(e) => setProfit(e.target.value)} placeholder="80,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Company Profit Available (before salary & tax)" /></div>
         <div className="flex flex-wrap gap-2 mt-3">
           {[50_000, 75_000, 100_000, 150_000].map((a) => (
-            <button key={a} onClick={() => setProfit(a.toLocaleString())} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a / 1000}K</button>
+            <button key={a} onClick={() => setProfit(a.toLocaleString('en-GB'))} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors">£{a / 1000}K</button>
           ))}
         </div>
         <label className="flex items-center gap-3 cursor-pointer mt-4">

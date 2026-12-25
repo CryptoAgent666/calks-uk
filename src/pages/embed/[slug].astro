@@ -6,6 +6,7 @@
 // /embed/* drops X-Frame-Options in public/_headers so it can be framed.
 import '@/styles/global.css'
 import CalculatorRenderer from '@/components/CalculatorRenderer'
+import KeepInputs from '@/components/KeepInputs.astro'
 import { CALCULATORS, getCalculatorBySlug } from '@/data/calculators'
 import type { GetStaticPaths } from 'astro'
 
@@ -45,7 +46,11 @@ const calc = getCalculatorBySlug(slug as string)!
         )}
       </div>
 
-      <CalculatorRenderer client:load slug={slug as string} />
+      {/* data-calc-root: the phone layout rules in global.css apply inside it */}
+      <div data-calc-root={calc.slug}>
+        <CalculatorRenderer client:load slug={slug as string} />
+      </div>
+      <KeepInputs />
 
       <p class="pt-1 text-xs text-muted-foreground border-t border-border">
         Powered by

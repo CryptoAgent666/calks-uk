@@ -3,7 +3,7 @@ import { formatCurrency } from '@/utils'
 
 // Costs: Checkatrade loft conversion price guide, 30 m² loft, table last updated March 2026.
 // Extras of 10-15% (drawings, structural calculations, finishes) are from the same guide.
-// The value uplift is the reader's assumption: Checkatrade's estimate is 15-25%.
+// The value uplift is the reader's assumption: Checkatrade says up to 20%.
 // Planning: GPDO 2015 Sch 2 Pt 1, Class B (roof enlargement) and Class C (roof lights), England.
 type ConversionType = 'velux' | 'dormer' | 'hip_to_gable' | 'mansard'
 const TYPES: Record<ConversionType, { name: string; typical: number; costRange: [number, number]; planningNeeded: boolean; planning: string }> = {
@@ -55,7 +55,7 @@ export default function LoftConversionCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">Value Uplift You Assume (%)</label>
           <input type="number" min="0" max="100" value={uplift} onChange={(e) => setUplift(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Value Uplift You Assume (%)" />
-          <p className="text-xs text-muted-foreground mt-1">An assumption, not a valuation. Checkatrade estimates 15% to 25%; ask a local agent.</p>
+          <p className="text-xs text-muted-foreground mt-1">An assumption, not a valuation. Checkatrade says a loft conversion can add up to 20%; ask a local agent.</p>
         </div>
       </div>
 

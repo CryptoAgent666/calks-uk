@@ -44,7 +44,7 @@ function fmtProb(n: number | null) {
     const [mantissa, exponent] = n.toExponential(2).split('e')
     return `${mantissa} × 10^${Number(exponent)}`
   }
-  return n < 1 && n > 0 ? n.toFixed(4) : n.toLocaleString()
+  return n < 1 && n > 0 ? n.toFixed(4) : n.toLocaleString('en-GB')
 }
 
 // Whole numbers only: Number() rejects 10.7 as an integer, where parseInt would quietly use 10

@@ -72,10 +72,10 @@ export default function SixtyPercentTaxTrapCalculator() {
             {[100_000, 105_000, 110_000, 115_000, 120_000, PA_TAPER_END].map((amount) => (
               <button
                 key={amount}
-                onClick={() => setSalary(amount.toLocaleString())}
+                onClick={() => setSalary(amount.toLocaleString('en-GB'))}
                 className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent transition-colors"
               >
-                £{amount.toLocaleString()}
+                £{amount.toLocaleString('en-GB')}
               </button>
             ))}
           </div>
@@ -269,7 +269,7 @@ export default function SixtyPercentTaxTrapCalculator() {
                   ? 'Salary sacrifice: the saving includes 2% employee NI on the sacrificed pay. Your employer also saves 15% NI and may share it.'
                   : 'Relief at source or net pay: no NI saving. With relief at source the provider adds 20% and you claim the rest through Self Assessment or a tax code change.'}
                 {result.escape.overAnnualAllowance &&
-                  ` Total contributions would exceed the £${PENSION_ANNUAL_ALLOWANCE.toLocaleString()} annual allowance; unused allowance from the previous three years can be carried forward.`}
+                  ` Total contributions would exceed the £${PENSION_ANNUAL_ALLOWANCE.toLocaleString('en-GB')} annual allowance; unused allowance from the previous three years can be carried forward.`}
               </p>
             </div>
           ) : (

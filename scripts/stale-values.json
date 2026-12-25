@@ -10833,6 +10833,531 @@
    "was": "costPerSqm: 3150",
    "now": "standard build before kitchen and fees",
    "what": "wrap-around rate (round thirty-four)"
+  },
+  {
+   "was": "for licensed hospitalit",
+   "now": "every restaurant and cafe, licensed or not",
+   "what": "Scottish hospitality relief (round thirty-five)"
+  },
+  {
+   "was": "Hospitality properties on the islands and in Cape Wrath",
+   "now": "shops and leisure too",
+   "what": "Scottish island relief (round thirty-five)"
+  },
+  {
+   "was": "its own valuation date",
+   "now": "a year after the English one",
+   "what": "Scottish valuation date (round thirty-five)"
+  },
+  {
+   "was": "Scotland has its own tests, so check with your council",
+   "now": "nights test, licence and yearly proof",
+   "what": "Scottish holiday let test (round thirty-five)"
+  },
+  {
+   "was": "within the time limit the Valuation Office gives you",
+   "now": "four months from the Check decision",
+   "what": "rates challenge deadline (round thirty-five)"
+  },
+  {
+   "was": "Wales and Scotland set their own rates.",
+   "now": "Northern Ireland too",
+   "what": "business rates nations (round thirty-five)"
+  },
+  {
+   "was": "SCO_ISLAND_RELIEF_MAX",
+   "now": "one limit for every sector relief",
+   "what": "Scottish relief limit (round thirty-five)"
+  },
+  {
+   "was": "assumes the business is your only income",
+   "now": "salary or pension field added",
+   "what": "sole trader tax (round thirty-five)"
+  },
+  {
+   "was": "The threshold falls to £30,000 from April 2027 and £20,000 from April 2028",
+   "now": "say which tax year is measured",
+   "what": "Making Tax Digital (round thirty-five)"
+  },
+  {
+   "was": "(£30,000 from April 2027)",
+   "now": "say which tax year is measured",
+   "what": "Making Tax Digital (round thirty-five)"
+  },
+  {
+   "was": "a rare simplification of UK tax",
+   "now": "drop the comment",
+   "what": "Class 2 (round thirty-five)"
+  },
+  {
+   "was": "0.045 kcal per step for men",
+   "now": "three METs times body weight",
+   "what": "steps calories (round thirty-five)"
+  },
+  {
+   "was": "steps * (gender === 'male' ? 0.045 : 0.04)",
+   "now": "three METs times body weight",
+   "what": "steps calories (round thirty-five)"
+  },
+  {
+   "was": "and a 22% lower risk of depression",
+   "now": "compared with two thousand steps; depressive symptoms",
+   "what": "steps study (round thirty-five)"
+  },
+  {
+   "was": "roughly 41 to 45% of height as step length",
+   "now": "the rule the tool uses",
+   "what": "step length (round thirty-five)"
+  },
+  {
+   "was": "Some brands label a UK 4 as US 1",
+   "now": "zero on every chart read",
+   "what": "clothing sizes (round thirty-five)"
+  },
+  {
+   "was": "Heights start appearing on the label from around age 5",
+   "now": "every size has a height",
+   "what": "children's clothing (round thirty-five)"
+  },
+  {
+   "was": "to workers without deductions",
+   "now": "except tax and National Insurance",
+   "what": "tips law (round thirty-five)"
+  },
+  {
+   "was": "An even split stops being fair once drinks",
+   "now": "no fixed share",
+   "what": "split bill (round thirty-five)"
+  },
+  {
+   "was": "Apple Pay and Google Pay transfers settle instantly",
+   "now": "not a UK service",
+   "what": "split bill (round thirty-five)"
+  },
+  {
+   "was": "Splitwise is the most widely used",
+   "now": "no ranking",
+   "what": "split bill (round thirty-five)"
+  },
+  {
+   "was": "typically from 8 diners and sometimes from 6",
+   "now": "see the menu",
+   "what": "service charge (round thirty-five)"
+  },
+  {
+   "was": "Nobody tips for drinks bought at a pub bar",
+   "now": "not expected",
+   "what": "tipping (round thirty-five)"
+  },
+  {
+   "was": "so a low-pressure property needs a pump",
+   "now": "a pump cannot go on the mains",
+   "what": "shower pump (round thirty-five)"
+  },
+  {
+   "was": "a doorless walk-in shower £500 to £3,000 fitted",
+   "now": "from the March guide plus VAT",
+   "what": "walk-in shower (round thirty-five)"
+  },
+  {
+   "was": "must be tiled in full with water-resistant adhesive and epoxy grout",
+   "now": "tanked; cement grout is fine",
+   "what": "shower tiling (round thirty-five)"
+  },
+  {
+   "was": "adds £3,000 to £8,000 on top of everything else",
+   "now": "from the June guide",
+   "what": "wet room cost (round thirty-five)"
+  },
+  {
+   "was": "Adding a kitchenette or a wet room costs £3,000 to £8,000 more",
+   "now": "from the June guide",
+   "what": "loft wet room (round thirty-five)"
+  },
+  {
+   "was": "about 38 per m² with 145 mm boards",
+   "now": "recomputed with the gap",
+   "what": "decking screws (round thirty-five)"
+  },
+  {
+   "was": "which is our assumption rather than a manufacturer figure",
+   "now": "trade association guide",
+   "what": "decking screws (round thirty-five)"
+  },
+  {
+   "was": "which is 26 boards at the standard 3.6m length as a minimum",
+   "now": "counted by rows",
+   "what": "decking boards (round thirty-five)"
+  },
+  {
+   "was": "Leave 3-5mm gaps between boards",
+   "now": "five to eight by the trade guide",
+   "what": "decking gap (round thirty-five)"
+  },
+  {
+   "was": "100×47mm (4×2) suits shorter spans",
+   "now": "span limits given",
+   "what": "decking joists (round thirty-five)"
+  },
+  {
+   "was": "Post-fix concrete (1–2 bags per post)",
+   "now": "two to three a post",
+   "what": "postcrete (round thirty-five)"
+  },
+  {
+   "was": "and you need 1-2 bags per post",
+   "now": "two to three a post",
+   "what": "postcrete (round thirty-five)"
+  },
+  {
+   "was": "allow from about £1,300 fitted for 12m",
+   "now": "VAT added",
+   "what": "fence fitting (round thirty-five)"
+  },
+  {
+   "was": "postcrete £80-£128 for 16 bags",
+   "now": "two to three a post",
+   "what": "postcrete (round thirty-five)"
+  },
+  {
+   "was": "most plants need 45cm or more",
+   "now": "benefit from",
+   "what": "raised bed depth (round thirty-five)"
+  },
+  {
+   "was": "small trees, need 45cm or more",
+   "now": "benefit from",
+   "what": "raised bed depth (round thirty-five)"
+  },
+  {
+   "was": "small trees, need 450 mm or more",
+   "now": "benefit from",
+   "what": "raised bed depth (round thirty-five)"
+  },
+  {
+   "was": "Beds can sink and decompose by 25 to 50 mm a year",
+   "now": "no published figure",
+   "what": "raised bed settling (round thirty-five)"
+  },
+  {
+   "was": "climbing French beans give 3 to 5 kg per plant",
+   "now": "no published figure",
+   "what": "bean yield (round thirty-five)"
+  },
+  {
+   "was": "Basic concrete slabs cost £8 to £20 per m²",
+   "now": "December listings with VAT",
+   "what": "paving prices (round thirty-five)"
+  },
+  {
+   "was": "so a typical UK patio lands at £80 to £180 per m² installed",
+   "now": "higher fitted range",
+   "what": "patio cost (round thirty-five)"
+  },
+  {
+   "was": "because the calculator does not include them",
+   "now": "sub-base and bed are in the tool",
+   "what": "paving sub-base (round thirty-five)"
+  },
+  {
+   "was": "so back garden patios generally need no permission",
+   "now": "nations differ",
+   "what": "patio planning (round thirty-five)"
+  },
+  {
+   "was": "Slabs then bed on 25 to 40mm of sharp sand or mortar",
+   "now": "full mortar bed for large slabs",
+   "what": "paving bed (round thirty-five)"
+  },
+  {
+   "was": "For block paving, set the joint width to 0",
+   "now": "two or three millimetre joint",
+   "what": "block paving (round thirty-five)"
+  },
+  {
+   "was": "drainage-and-waste-disposal-approved-document-h",
+   "now": "front garden paving guidance",
+   "what": "paving source (round thirty-five)"
+  },
+  {
+   "was": "Common stock bricks cost £400-£700 per 1,000",
+   "now": "price list with VAT",
+   "what": "brick prices (round thirty-five)"
+  },
+  {
+   "was": "1:5 cement to sand for above-ground walls",
+   "now": "stronger mix in a garden wall",
+   "what": "mortar mix (round thirty-five)"
+  },
+  {
+   "was": "6 m long \\u00D7 1.2 m high, half-brick",
+   "now": "one-brick wall at a safe height",
+   "what": "garden wall example (round thirty-five)"
+  },
+  {
+   "was": "The average parkrun 5km takes 28:30",
+   "now": "a sourced average",
+   "what": "parkrun average (round thirty-five)"
+  },
+  {
+   "was": "average UK Parkrun finish of 28:30",
+   "now": "a sourced average",
+   "what": "parkrun average (round thirty-five)"
+  },
+  {
+   "was": "0.23 m² (2.5 sq ft) for a pepper or aubergine",
+   "now": "aubergines need more room",
+   "what": "plant spacing (round thirty-five)"
+  },
+  {
+   "was": "It allows 0.37 m² (4 sq ft) for a cucumber",
+   "now": "RHS spacing",
+   "what": "plant spacing (round thirty-five)"
+  },
+  {
+   "was": "another 20 to 24 sq ft of shelf space",
+   "now": "staging stands on the growing area",
+   "what": "greenhouse staging (round thirty-five)"
+  },
+  {
+   "was": "any bench space comes on top of the plant counts shown",
+   "now": "staging stands on the growing area",
+   "what": "greenhouse staging (round thirty-five)"
+  },
+  {
+   "was": "the classic 6 by 8ft, at £200 to £500",
+   "now": "prices on sale in December",
+   "what": "greenhouse prices (round thirty-five)"
+  },
+  {
+   "was": "An aluminium frame is the cheapest at £200 to £800",
+   "now": "prices on sale in December",
+   "what": "greenhouse prices (round thirty-five)"
+  },
+  {
+   "was": "need ventilation, which reduces their heating effect",
+   "now": "carbon monoxide alarm",
+   "what": "greenhouse heaters (round thirty-five)"
+  },
+  {
+   "was": "cost £0.80-£1.80 each, or £8-£18/m²",
+   "now": "price list with VAT",
+   "what": "concrete tile price (round thirty-five)"
+  },
+  {
+   "was": "Hips and valleys are not calculated",
+   "now": "hipped roofs are in the tool",
+   "what": "roof tiles (round thirty-five)"
+  },
+  {
+   "was": "work out a small-format tile such as Redland 49 from its own data sheet",
+   "now": "in the tool",
+   "what": "roof tiles (round thirty-five)"
+  },
+  {
+   "was": "was settled at the Royal Observatory Greenwich",
+   "now": "agreed in Washington",
+   "what": "prime meridian (round thirty-five)"
+  },
+  {
+   "was": "Antarctic bases generally adopt New Zealand or Chilean time",
+   "now": "by supply route",
+   "what": "Antarctic time (round thirty-five)"
+  },
+  {
+   "was": "lists no bill on it as of November 2026",
+   "now": "latest check",
+   "what": "clock change bill (round thirty-five)"
+  },
+  {
+   "was": "its base 3m from a wall",
+   "now": "one out for four up",
+   "what": "ladder example (round thirty-five)"
+  },
+  {
+   "was": "sets two lighthouses 1km apart with bearings",
+   "now": "a triangle that can be solved",
+   "what": "sine rule example (round thirty-five)"
+  },
+  {
+   "was": "The mean suits exam scores",
+   "now": "depends on the shape",
+   "what": "averages (round thirty-five)"
+  },
+  {
+   "was": "London manages about 12 mph",
+   "now": "DfT local A road speeds",
+   "what": "average speeds (round thirty-five)"
+  },
+  {
+   "was": "motorway driving realistically averages 60-65 mph",
+   "now": "DfT trunk road speeds",
+   "what": "average speeds (round thirty-five)"
+  },
+  {
+   "was": "rural A-roads come out at 35-45 mph",
+   "now": "DfT local A road speeds",
+   "what": "average speeds (round thirty-five)"
+  },
+  {
+   "was": "takes roughly 3.5 hours of motorway driving plus breaks",
+   "now": "at the DfT average",
+   "what": "London to Manchester (round thirty-five)"
+  },
+  {
+   "was": "a London to Manchester service averaging 80 mph",
+   "now": "real timetable",
+   "what": "train example (round thirty-five)"
+  },
+  {
+   "was": "For a stud wall, count the studs and plates first",
+   "now": "stud wall tab",
+   "what": "timber (round thirty-five)"
+  },
+  {
+   "was": "a 2.4 m length of 38 by 89 mm CLS costs £4 to £8",
+   "now": "December listings with VAT",
+   "what": "timber prices (round thirty-five)"
+  },
+  {
+   "was": "Prices rose 30 to 50% through the supply crisis",
+   "now": "no source",
+   "what": "timber prices (round thirty-five)"
+  },
+  {
+   "was": "Use Class 3 above ground and Use Class 4 where it sits in ground contact",
+   "now": "deck posts, joists and beams too",
+   "what": "timber treatment (round thirty-five)"
+  },
+  {
+   "was": "run it once for each coat",
+   "now": "finish coat added by the tool",
+   "what": "plaster coats (round thirty-five)"
+  },
+  {
+   "was": "work out a ceiling as a separate sum",
+   "now": "ceiling field",
+   "what": "plaster ceiling (round thirty-five)"
+  },
+  {
+   "was": "against about £920 for a professional at £24/m²",
+   "now": "range from two guides",
+   "what": "plasterer cost (round thirty-five)"
+  },
+  {
+   "was": "moisture-resistant (green core, for bathrooms) boards cost £15-£25 a sheet",
+   "now": "December listing with VAT",
+   "what": "plasterboard price (round thirty-five)"
+  },
+  {
+   "was": "Checkatrade estimates that a loft conversion adds 15 to 25%",
+   "now": "up to a fifth",
+   "what": "loft value (round thirty-five)"
+  },
+  {
+   "was": "10 to 12% for adding a double bedroom with en-suite",
+   "now": "Nationwide figures quoted by Checkatrade",
+   "what": "extension value (round thirty-five)"
+  },
+  {
+   "was": "Logarithms are not in the GCSE Maths content, which stops at exponential graphs, so these methods belong to A-Level",
+   "now": "Higher in Scotland",
+   "what": "logarithms (round thirty-five)"
+  },
+  {
+   "was": "set by Kelvin Kiptum",
+   "now": "a later record stands",
+   "what": "marathon record (round thirty-five)"
+  },
+  {
+   "was": "a ballot with roughly a 1-in-15 chance",
+   "now": "over a million applications",
+   "what": "London Marathon ballot (round thirty-five)"
+  },
+  {
+   "was": "such as sub-3:15 for M40",
+   "now": "see the published qualifying table",
+   "what": "Good For Age time (round thirty-five)"
+  },
+  {
+   "was": "Parkrun is free and starts at 9am every Saturday",
+   "now": "half an hour later in Scotland and Northern Ireland",
+   "what": "parkrun start time (round thirty-five)"
+  },
+  {
+   "was": "The parkrun average across the UK is around 30 minutes",
+   "now": "a sourced average",
+   "what": "parkrun average (round thirty-five)"
+  },
+  {
+   "was": "threshold falls to £30,000 from April 2027 and £20,000 from April 2028",
+   "now": "say which tax year is measured",
+   "what": "Making Tax Digital (round thirty-five)"
+  },
+  {
+   "was": "(over £30,000 from April 2027 and £20,000 from April 2028)",
+   "now": "say which tax year is measured",
+   "what": "Making Tax Digital (round thirty-five)"
+  },
+  {
+   "was": "Check at lha-direct.voa.gov.uk",
+   "now": "area picker",
+   "what": "LHA lookup (round thirty-five)"
+  },
+  {
+   "was": "so enter the lower of your rent and your LHA rate",
+   "now": "area picker applies the limit",
+   "what": "LHA lookup (round thirty-five)"
+  },
+  {
+   "was": "Checkatrade estimates 15% to 25%",
+   "now": "up to a fifth",
+   "what": "loft value (round thirty-five)"
+  },
+  {
+   "was": "works out your exact age in years, months, days, hours and minutes",
+   "now": "years, months and days, plus totals",
+   "what": "age tool promise (round thirty-five)"
+  },
+  {
+   "was": "most insurers use 23:59 on the day before it",
+   "now": "no single rule",
+   "what": "age for insurance (round thirty-five)"
+  },
+  {
+   "was": "Most insurers treat you as a year older from 23:59",
+   "now": "no single rule",
+   "what": "age for insurance (round thirty-five)"
+  },
+  {
+   "was": "because the age legislation does not spell out which day applies",
+   "now": "Scottish law names a day",
+   "what": "leap day birthday (round thirty-five)"
+  },
+  {
+   "was": "or 9:40/mile",
+   "now": "rounded to the nearest second",
+   "what": "pace conversion (round thirty-five)"
+  },
+  {
+   "was": "with fractions entered as decimals such as 0.5",
+   "now": "a fraction can be typed as it is",
+   "what": "fraction entry (round thirty-five)"
+  },
+  {
+   "was": "with bigger steps in the next two years",
+   "now": "larger properties have smaller steps",
+   "what": "rates transitional cap (round thirty-five)"
+  },
+  {
+   "was": "UK suppliers quote from about 0.7 to 1 m³ per bulk bag",
+   "now": "smaller bulk bags are sold too",
+   "what": "bulk bag size (round thirty-five)"
+  },
+  {
+   "was": "with time in hours and minutes or decimal hours, and the results show both sets of units",
+   "now": "metres and seconds too",
+   "what": "speed tool units (round thirty-five)"
   }
  ]
 }

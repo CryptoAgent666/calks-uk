@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { lhaMonthly } from '@/data/lha-rates'
+import LhaPicker from '../LhaPicker'
 
 // UC rates 2026/27 (monthly, from 6 April 2026; standard allowances got an above-CPI rise, elements uprated 3.8%)
 const STANDARD_SINGLE_UNDER25 = 338.58  // was £316.98 in 2025/26
@@ -9,7 +11,7 @@ const STANDARD_COUPLE_25PLUS = 666.97   // was £628.10 in 2025/26
 const CHILD_FIRST = 351.88       // first child born before 6 Apr 2017 (was £339.00 in 2025/26)
 const CHILD_ADDITIONAL = 303.94  // born on/after 6 Apr 2017 + subsequent (was £292.81 in 2025/26)
 // No flat cap on the housing element: private renters are limited to the Local Housing
-// Allowance for their area and bedroom entitlement, so the rent entered is taken as eligible rent.
+// Allowance for their area and bedroom entitlement. Without an area the rent entered is taken as eligible rent.
 const TAPER_RATE = 0.55
 const WORK_ALLOWANCE_HOUSING = 427   // lower, with housing help (was £411 in 2025/26)
 const WORK_ALLOWANCE_NO_HOUSING = 710 // higher, no housing help (was £684 in 2025/26)
@@ -103,6 +105,8 @@ export default function UniversalCreditCalculator() {
   const [earnings, setEarnings] = useState('')
   const [rent, setRent] = useState('700')
   const [housing, setHousing] = useState(true)
+  const [lhaArea, setLhaArea] = useState('')
+  const [lhaSize, setLhaSize] = useState(1)
   const [health, setHealth] = useState<Health>('none')
   const [eldestPre2017, setEldestPre2017] = useState(false)
   const [london, setLondon] = useState(false)
@@ -111,9 +115,11 @@ export default function UniversalCreditCalculator() {
   const e = parseFloat(earnings.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(rent.replace(/[£,\s]/g, '')) || 0
   const c = parseInt(children) || 0
+  const lha = lhaArea ? lhaMonthly(lhaArea, lhaSize) : Infinity
+  const eligibleRent = Math.min(r, lha)
   const result = useMemo(
-    () => calculate(status, c, e, r, housing, health, eldestPre2017, london, otherExempt),
-    [status, c, e, r, housing, health, eldestPre2017, london, otherExempt],
+    () => calculate(status, c, e, eligibleRent, housing, health, eldestPre2017, london, otherExempt),
+    [status, c, e, eligibleRent, housing, health, eldestPre2017, london, otherExempt],
   )
 
   return (
@@ -150,7 +156,11 @@ export default function UniversalCreditCalculator() {
           <span className="text-sm">Include housing costs element</span>
         </label>
         {housing && (
-          <p className="text-xs text-muted-foreground mt-1">Private renters' housing element is limited to the Local Housing Allowance rate for their area and the number of bedrooms they are entitled to, so enter the lower of your rent and your LHA rate. Social tenants with a spare bedroom lose 14% or 25%.</p>
+          <div className="mt-3 space-y-2">
+            <LhaPicker area={lhaArea} size={lhaSize} onChange={(area, size) => { setLhaArea(area); setLhaSize(size) }} />
+            {r > lha && <p className="text-sm text-destructive">Your rent is {formatCurrency(r - lha)} a month more than the LHA. Universal Credit does not cover that part.</p>}
+            <p className="text-xs text-muted-foreground">Private renters get their rent or the Local Housing Allowance, whichever is lower. Choose your area to apply the limit. Leave it blank if you rent from a council or housing association, where one spare bedroom takes 14% off and two or more take 25%.</p>
+          </div>
         )}
       </div>
       {c > 0 && (

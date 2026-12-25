@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { lhaWeekly } from '@/data/lha-rates'
+import LhaPicker from '../LhaPicker'
 
 // Simplified Housing Benefit estimate, 2026/27 (DWP benefit and pension rates 2026 to 2027).
 // New claims: gov.uk/housing-benefit. Premiums and earnings disregards are left out on purpose.
@@ -94,6 +96,8 @@ const buttonClass = (active: boolean) => `px-4 py-2.5 rounded-xl text-sm font-me
 export default function HousingBenefitCalculator() {
   const [rent, setRent] = useState('150')
   const [lha, setLha] = useState('160')
+  const [lhaArea, setLhaArea] = useState('')
+  const [lhaSize, setLhaSize] = useState(1)
   const [income, setIncome] = useState('280')
   const [savings, setSavings] = useState('12000')
   const [tenancy, setTenancy] = useState<Tenancy>('private')
@@ -144,10 +148,18 @@ export default function HousingBenefitCalculator() {
         <button onClick={() => setTenancy('social')} className={buttonClass(tenancy === 'social')}>Council or social tenant</button>
       </div>
 
+      {tenancy === 'private' && (
+        <LhaPicker area={lhaArea} size={lhaSize} onChange={(area, size) => {
+          setLhaArea(area)
+          setLhaSize(size)
+          if (area) setLha(lhaWeekly(area, size).toFixed(2))
+        }} />
+      )}
+
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">Weekly Rent</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" value={rent} onChange={(e) => setRent(e.target.value)} className={inputClass} aria-label="Weekly Rent" /></div></div>
         {tenancy === 'private' && (
-          <div><label className="block text-sm font-medium mb-2">LHA Rate (weekly)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" value={lha} onChange={(e) => setLha(e.target.value)} className={inputClass} aria-label="LHA Rate (weekly)" /></div><p className="text-xs text-muted-foreground mt-1">Check at lha-direct.voa.gov.uk</p></div>
+          <div><label className="block text-sm font-medium mb-2">LHA Rate (weekly)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" value={lha} onChange={(e) => { setLha(e.target.value); setLhaArea('') }} className={inputClass} aria-label="LHA Rate (weekly)" /></div><p className="text-xs text-muted-foreground mt-1">Filled in when you choose an area</p></div>
         )}
         <div><label className="block text-sm font-medium mb-2">Weekly Income</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" value={income} onChange={(e) => setIncome(e.target.value)} className={inputClass} aria-label="Weekly Income" /></div><p className="text-xs text-muted-foreground mt-1">Household income, with earnings after tax and NI. Leave out savings.</p></div>
         <div><label className="block text-sm font-medium mb-2">Savings</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" value={savings} onChange={(e) => setSavings(e.target.value)} className={inputClass} aria-label="Savings" /></div></div>
