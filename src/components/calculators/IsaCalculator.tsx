@@ -50,7 +50,8 @@ export default function IsaCalculator() {
 
   const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(rate) || 0
-  const y = parseInt(years) || 0
+  const tooLong = (parseInt(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
+  const y = tooLong ? 0 : parseInt(years) || 0
   const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(m, r, y, c, band), [m, r, y, c, band])
 
@@ -83,6 +84,8 @@ export default function IsaCalculator() {
           </select>
         </div>
       </div>
+
+      {tooLong && <p className="text-sm text-destructive" role="alert">Enter 100 years or fewer.</p>}
 
       {y > 0 && (m > 0 || c > 0) && (
         <div className="space-y-4 animate-fade-in-up">

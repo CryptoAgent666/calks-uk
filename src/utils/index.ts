@@ -42,6 +42,18 @@ export function parseNumericInput(value: string): number {
   return parseFloat(cleaned) || 0
 }
 
+/** A converted value as people write it: "0.0024", "7.874", "1,609.34", and "1 × 10⁻¹⁰" only where the zeros could not be counted. */
+export function formatConverted(n: number): string {
+  if (!Number.isFinite(n)) return '-'
+  const a = Math.abs(n)
+  if (a > 0 && a < 1e-6) {
+    const [mantissa, exponent] = n.toExponential(3).split('e')
+    return `${Number(mantissa)} × 10${[...String(Number(exponent))].map((c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)])).join('')}`
+  }
+  if (a < 1) return n.toLocaleString('en-GB', { maximumSignificantDigits: 4 })
+  return n.toLocaleString('en-GB', { maximumFractionDigits: a < 100 ? 4 : 2 })
+}
+
 /**
  * Reads a number the way people write it in maths: "1,000", "1 000", "-5", "1/2", "1 1/2", "√2", "√3/2", "pi/2", "2π", "3e-4".
  * Returns null for anything else, so a mistyped entry gets a message and never a wrong answer.

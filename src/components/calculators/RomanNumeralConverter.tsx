@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { dateToRoman, toRoman } from '@/data/roman-numerals'
+import { dateToRoman, MAX_ROMAN, toRoman } from '@/data/roman-numerals'
 
 const SYMBOLS: Record<string, number> = { I:1, V:5, X:10, L:50, C:100, D:500, M:1000 }
-const RANGE_MESSAGE = 'Roman numerals here run from 1 to 3,999.'
+const RANGE_MESSAGE = 'Enter a whole number from 1 to 3,999,999.'
 
 function total(values: number[]): number {
   return values.reduce((sum, curr, i) => sum + (curr < (values[i + 1] ?? 0) ? -curr : curr), 0)
@@ -24,8 +24,13 @@ function hasClearReading(values: number[]): boolean {
 }
 
 function fromRoman(s: string): { value: number } | { error: string } | null {
-  const upper = s.toUpperCase().trim()
+  const upper = s.toUpperCase().replace(/\s+/g, '')
   if (!upper) return null
+  if (/[\u0304\u0305]/.test(upper)) return { error: 'This box reads standard numerals up to 3,999, without lines over the letters.' }
+  if (upper.includes('1')) {
+    const fixed = fromRoman(upper.replace(/1/g, 'I'))
+    return { error: `Roman numerals use the letter I, not the figure 1.${fixed && 'value' in fixed ? ` ${upper.replace(/1/g, 'I')} is ${fixed.value}.` : ''}` }
+  }
   if (!/^[IVXLCDM]+$/.test(upper)) return { error: 'Use only the letters I, V, X, L, C, D and M.' }
   const values = [...upper].map((c) => SYMBOLS[c])
   const value = total(values)
@@ -43,8 +48,8 @@ export default function RomanNumeralConverter() {
 
   const d = Number(decimal)
   const decimalEntered = decimal.trim() !== ''
-  const inRange = decimalEntered && Number.isInteger(d) && d >= 1 && d <= 3999
-  const decimalMessage = !decimalEntered || inRange ? '' : Number.isInteger(d) ? RANGE_MESSAGE : 'Enter a whole number from 1 to 3,999.'
+  const inRange = decimalEntered && Number.isInteger(d) && d >= 1 && d <= MAX_ROMAN
+  const decimalMessage = !decimalEntered || inRange ? '' : RANGE_MESSAGE
   const romanResult = inRange ? toRoman(d) : ''
   const decimalResult = fromRoman(roman)
   const dateResult = dateToRoman(date)
@@ -54,10 +59,11 @@ export default function RomanNumeralConverter() {
       <div className="rounded-xl border border-border p-5 space-y-4">
         <h3 className="font-semibold">Decimal to Roman</h3>
         <div className="grid sm:grid-cols-2 gap-4 items-end">
-          <div><label className="block text-sm font-medium mb-2">Number (1-3999)</label><input type="number" min="1" max="3999" value={decimal} onChange={(e) => setDecimal(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number (1-3999)" /></div>
+          <div><label className="block text-sm font-medium mb-2">Number (1 to 3,999,999)</label><input type="number" min="1" max={MAX_ROMAN} value={decimal} onChange={(e) => setDecimal(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number (1 to 3,999,999)" /></div>
           <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xl sm:text-2xl font-bold text-primary font-serif tracking-wider break-all">{romanResult || '—'}</p></div>
         </div>
         {decimalMessage && <p role="alert" className="text-sm text-destructive">{decimalMessage}</p>}
+        {inRange && d > 3999 && <p className="text-sm text-muted-foreground">The line over {romanResult.replace(/[IVXLCDM](?!\u0305)|\u0305/g, '')} multiplies it by 1,000. Standard numerals stop at 3,999, and this is the usual way to go higher.</p>}
       </div>
 
       <div className="rounded-xl border border-border p-5 space-y-4">

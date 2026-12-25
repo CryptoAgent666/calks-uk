@@ -11297,6 +11297,231 @@
    "was": "with time in hours and minutes or decimal hours, and the results show both sets of units",
    "now": "metres and seconds too",
    "what": "speed tool units (round thirty-five)"
+  },
+  {
+   "was": "the country holds 50,000 miles of public road",
+   "now": "use the DfT road length statistics",
+   "what": "UK road length (round thirty-six)"
+  },
+  {
+   "was": "Nationally there are 50,000 miles of public road",
+   "now": "use the DfT road length statistics",
+   "what": "UK road length, FAQ (round thirty-six)"
+  },
+  {
+   "was": "Motorway driver location signs mark every 1/10 mile",
+   "now": "the signs show kilometres",
+   "what": "driver location signs (round thirty-six)"
+  },
+  {
+   "was": "needs no permission at any size, and the government guidance expects the layers",
+   "now": "rules differ by nation",
+   "what": "gravel planning (round thirty-six)"
+  },
+  {
+   "was": "so a gravel drive needs no permission at any size, and government guidance",
+   "now": "rules differ by nation",
+   "what": "gravel planning, FAQ (round thirty-six)"
+  },
+  {
+   "was": "Levelling an established lawn takes far less, at 25 to 50mm as a top dressing",
+   "now": "the RHS rate is by weight and far lighter",
+   "what": "lawn top dressing (round thirty-six)"
+  },
+  {
+   "was": "Levelling an existing lawn takes only 25 to 50mm of top dressing",
+   "now": "the RHS rate is by weight and far lighter",
+   "what": "lawn top dressing, FAQ (round thirty-six)"
+  },
+  {
+   "was": "Bark weighs roughly 300 to 400 kg per m³ loose",
+   "now": "suppliers list lower weights",
+   "what": "bark weight (round thirty-six)"
+  },
+  {
+   "was": "gives about 21 g per m² for Johnsons, 25 g for Verve and 40 g for Gro-Sure",
+   "now": "use the maker's sowing rate, not pack coverage",
+   "what": "lawn seed rate (round thirty-six)"
+  },
+  {
+   "was": "glyphosate where that is still permitted",
+   "now": "HSE has extended the approval",
+   "what": "glyphosate (round thirty-six)"
+  },
+  {
+   "was": "Wildflower meadow seed is better sown in autumn",
+   "now": "spring suits heavy soil",
+   "what": "wildflower sowing (round thirty-six)"
+  },
+  {
+   "was": "tends to produce higher annuity rates, because a younger surviving spouse",
+   "now": "a younger partner lowers the income",
+   "what": "joint annuity (round thirty-six)"
+  },
+  {
+   "was": "to a spouse usually attracts higher annuity rates",
+   "now": "a younger partner lowers the income",
+   "what": "joint annuity, FAQ (round thirty-six)"
+  },
+  {
+   "was": "and is 67 for anyone born on or after 6 March 1961",
+   "now": "people born later wait longer",
+   "what": "State Pension age by birth date (round thirty-six)"
+  },
+  {
+   "was": "ONS figures for 2023 put life expectancy at birth at 79.0 years",
+   "now": "use the latest national life tables",
+   "what": "life expectancy (round thirty-six)"
+  },
+  {
+   "was": "The average year runs 365.2425 days, so 18 years is roughly 6,575 days",
+   "now": "the count depends on leap days",
+   "what": "days in a span of years (round thirty-six)"
+  },
+  {
+   "was": "Light part-time work is permitted from 13",
+   "now": "from fourteen, or thirteen in some council areas",
+   "what": "child employment age (round thirty-six)"
+  },
+  {
+   "was": "The State Pension follows at 66 to 67, depending on your date of birth",
+   "now": "up to sixty-eight for people born later",
+   "what": "State Pension age range (round thirty-six)"
+  },
+  {
+   "was": "recorded 591,072 live births in 2023",
+   "now": "use the latest ONS births release",
+   "what": "births (round thirty-six)"
+  },
+  {
+   "was": "never jump more than 25% in one week",
+   "now": "watch the length of the longest single run",
+   "what": "long run growth (round thirty-six)"
+  },
+  {
+   "was": "Marathon pace sits at the top of Zone 2 or the bottom of Zone 3",
+   "now": "around the bottom of Zone four",
+   "what": "marathon heart rate zone (round thirty-six)"
+  },
+  {
+   "was": "sits at the top of Zone 2 or the bottom of Zone 3, 10K pace lands",
+   "now": "around the bottom of Zone four",
+   "what": "marathon heart rate zone, zones page (round thirty-six)"
+  },
+  {
+   "was": "most amateurs come in 5 to 15% slower over a marathon",
+   "now": "the study found half were ten minutes or more out",
+   "what": "marathon prediction (round thirty-six)"
+  },
+  {
+   "was": "most amateurs finish 5 to 15% slower over the marathon",
+   "now": "the study found half were ten minutes or more out",
+   "what": "marathon prediction, FAQ (round thirty-six)"
+  },
+  {
+   "was": "Dulux gives 2 to 4 hours between coats of its matt emulsions",
+   "now": "the wait differs by paint range",
+   "what": "Dulux recoat time (round thirty-six)"
+  },
+  {
+   "was": "Dulux lists Dulux Matt from £21.50 and Easycare from £28",
+   "now": "quote the price with the tin size",
+   "what": "Dulux price (round thirty-six)"
+  },
+  {
+   "was": "LVT (luxury vinyl tile) £20-£60/m² including fitting",
+   "now": "material and fitting are priced apart",
+   "what": "LVT price (round thirty-six)"
+  },
+  {
+   "was": "underlay with a tog value under 1.0",
+   "now": "the limit covers floor and underlay together",
+   "what": "underfloor heating tog (round thirty-six)"
+  },
+  {
+   "was": "and laminate should be avoided because it swells with moisture",
+   "now": "water-resistant laminate exists for bathrooms",
+   "what": "bathroom laminate (round thirty-six)"
+  },
+  {
+   "was": "For wide-width wallpapers such as 0.70 m, enter that roll width",
+   "now": "the field is in centimetres",
+   "what": "wallpaper roll width (round thirty-six)"
+  },
+  {
+   "was": "and a single feature wall is usually 1-2 rolls",
+   "now": "patterned paper needs more, plus a spare",
+   "what": "feature wall rolls (round thirty-six)"
+  },
+  {
+   "was": "Smooth wood does not automatically mean less paint",
+   "now": "smooth wood takes less per coat but more coats",
+   "what": "fence paint on smooth wood (round thirty-six)"
+  },
+  {
+   "was": "8 hours for Garden Shades",
+   "now": "the maker gives no such recoat time",
+   "what": "Garden Shades recoat (round thirty-six)"
+  },
+  {
+   "was": "A 30m² fence painted on both sides takes one person 3 to 5 hours",
+   "now": "use the Checkatrade time",
+   "what": "fence painting time (round thirty-six)"
+  },
+  {
+   "was": "a mist coat on new plaster is paint and water at 1:1",
+   "now": "the maker allows far less water",
+   "what": "mist coat ratio (round thirty-six)"
+  },
+  {
+   "was": "which cuts the eligible rent by 14% for one spare bedroom and 25% for two or more, so a £100 eligible rent",
+   "now": "the bedroom tax now works through Universal Credit",
+   "what": "bedroom tax in Housing Benefit (round thirty-six)"
+  },
+  {
+   "was": "It leaves out premiums and earnings disregards, so treat",
+   "now": "part of any earnings is now ignored",
+   "what": "Housing Benefit earnings (round thirty-six)"
+  },
+  {
+   "was": "Once you have been trading for 12 months or more, the minimum income floor",
+   "now": "the start-up period runs from the DWP decision",
+   "what": "minimum income floor (round thirty-six)"
+  },
+  {
+   "was": "Once you have been trading for 12 months or more, Universal Credit treats you",
+   "now": "the start-up period runs from the DWP decision",
+   "what": "minimum income floor, FAQ (round thirty-six)"
+  },
+  {
+   "was": "until the end of summer 2026 to move",
+   "now": "working-age Housing Benefit has ended",
+   "what": "move to Universal Credit (round thirty-six)"
+  },
+  {
+   "was": "Households earning £881.23 or more a month after tax",
+   "now": "the pence are dropped in the cap test",
+   "what": "benefit cap earnings test (round thirty-six)"
+  },
+  {
+   "was": "a UKCA mark and an M mark in Great Britain or a CE mark",
+   "now": "CE is recognised in Great Britain too",
+   "what": "pint glass marking (round thirty-six)"
+  },
+  {
+   "was": "The largest known prime as of 2024",
+   "now": "say when the record was checked",
+   "what": "largest prime (round thirty-six)"
+  },
+  {
+   "was": "although Francis takes no number at all",
+   "now": "the pope is Leo XIV",
+   "what": "pope (round thirty-six)"
+  },
+  {
+   "was": "and claimants with a housing element keep a work allowance",
+   "now": "only with children or limited capability for work",
+   "what": "work allowance (round thirty-six)"
   }
  ]
 }

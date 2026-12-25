@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 import { lhaMonthly } from '@/data/lha-rates'
-import LhaPicker from '../LhaPicker'
+import LhaPicker, { usualLhaSize } from '../LhaPicker'
 
 // UC rates 2026/27 (monthly, from 6 April 2026; standard allowances got an above-CPI rise, elements uprated 3.8%)
 const STANDARD_SINGLE_UNDER25 = 338.58  // was £316.98 in 2025/26
@@ -24,6 +24,15 @@ const WORK_ALLOWANCE_NO_HOUSING = 710 // higher, no housing help (was £684 in 2
 const HEALTH_ELEMENT_NEW = 217.26      // new determinations from 6 Apr 2026
 const HEALTH_ELEMENT_PROTECTED = 429.80 // pre-2026, severe conditions, terminally ill
 
+// Savings (UC Regs 2013 regs 18 and 72): nothing over £16,000, and £4.35 a month off for each £250, or part, above £6,000
+const SAVINGS_LIMIT = 16_000
+const SAVINGS_IGNORED = 6_000
+const SAVINGS_INCOME = 4.35
+// Council and housing association rent: cut for spare bedrooms (Sch 4 para 36). Each other adult aged 21 or over
+// in the home takes a housing cost contribution off any renter's housing element (Sch 4 paras 13 to 16).
+const SPARE_ROOM_CUT = [0, 0.14, 0.25]
+const OTHER_ADULT = 96.55
+
 // Benefit cap 2026/27 (monthly; UC Regs 2013 regs 78-83). Couples and lone parents share
 // the family rate; single adults without children get the lower rate.
 const BENEFIT_CAP = {
@@ -32,9 +41,9 @@ const BENEFIT_CAP = {
   family_london: 2_110.25,
   single_london: 1_413.92,
 }
-// Net monthly earnings at or above 16 hrs × NLW £12.71 × 52 ÷ 12 = £881.2267 (UC Regs 2013
-// reg 82(1)(a); no rounding in the regulation, so in whole pence the test is £881.23 or more)
-const CAP_EARNINGS_EXEMPTION = 16 * 12.71 * 52 / 12
+// Net monthly earnings of 16 hrs × NLW £12.71 × 52 ÷ 12 = £881.23, with the pence dropped, so £881
+// or more (UC Regs 2013 reg 82(1)(a), and reg 6(1A)(za) for the rounding; gov.uk/benefit-cap gives £881)
+const CAP_EARNINGS_EXEMPTION = Math.floor(16 * 12.71 * 52 / 12)
 // Child Benefit counts towards the cap (2026/27 weekly rates, converted to monthly)
 const CB_FIRST_WEEKLY = 27.05
 const CB_ADDITIONAL_WEEKLY = 17.90
@@ -46,11 +55,12 @@ function monthlyChildBenefit(children: number) {
 }
 
 type Status = 'single_under25' | 'single_25plus' | 'couple_under25' | 'couple_25plus'
-type Health = 'none' | 'new' | 'protected'
+// 'lcw': limited capability for work without the health element. No extra money, but a work allowance (UC Regs 2013 reg 22)
+type Health = 'none' | 'lcw' | 'new' | 'protected'
 
 function calculate(
   status: Status, children: number, earnings: number, rent: number, hasHousingCosts: boolean, health: Health,
-  eldestBornBefore2017 = false, inLondon = false, otherCapExemption = false,
+  eldestBornBefore2017 = false, inLondon = false, otherCapExemption = false, savings = 0, otherAdults = 0,
 ) {
   const standardRates: Record<Status, number> = {
     single_under25: STANDARD_SINGLE_UNDER25, single_25plus: STANDARD_SINGLE_25PLUS,
@@ -64,8 +74,10 @@ function calculate(
   // Health element
   const healthElement = health === 'protected' ? HEALTH_ELEMENT_PROTECTED : health === 'new' ? HEALTH_ELEMENT_NEW : 0
   maxUC += healthElement
-  // Housing element
-  const housingElement = hasHousingCosts ? Math.max(0, rent) : 0
+  // Housing element: eligible rent, less the contribution for each other adult
+  const rentsHome = hasHousingCosts && rent > 0
+  const adultsDeduction = rentsHome ? Math.min(rent, otherAdults * OTHER_ADULT) : 0
+  const housingElement = rentsHome ? rent - adultsDeduction : 0
   maxUC += housingElement
 
   // Work allowance & taper. A work allowance is only available to claimants with
@@ -73,15 +85,19 @@ function calculate(
   // also covers housing costs.
   const qualifiesForWorkAllowance = children > 0 || health !== 'none'
   const workAllowance = qualifiesForWorkAllowance
-    ? (hasHousingCosts ? WORK_ALLOWANCE_HOUSING : WORK_ALLOWANCE_NO_HOUSING)
+    ? (rentsHome ? WORK_ALLOWANCE_HOUSING : WORK_ALLOWANCE_NO_HOUSING)
     : 0
   const excessEarnings = Math.max(0, earnings - workAllowance)
   const deduction = excessEarnings * TAPER_RATE
 
-  const ucBeforeCap = Math.max(0, maxUC - deduction)
+  // Savings: over £16,000 there is no award; between the limits they count as monthly income
+  const overSavingsLimit = savings > SAVINGS_LIMIT
+  const savingsDeduction = overSavingsLimit ? 0 : Math.ceil(Math.max(0, savings - SAVINGS_IGNORED) / 250) * SAVINGS_INCOME
+
+  const ucBeforeCap = overSavingsLimit ? 0 : Math.max(0, maxUC - deduction - savingsDeduction)
 
   // Benefit cap: UC award plus Child Benefit, compared with the cap for the household.
-  // Exempt if net earnings reach £881.23 a month, the health (LCWRA) element is included,
+  // Exempt if net earnings reach £881 a month, the health (LCWRA) element is included,
   // or another exemption applies (PIP, DLA, Carer's Allowance, carer element and so on).
   // No childcare costs element is modelled here, so the reduction is the full excess.
   const isSingleNoChildren = status.startsWith('single') && children === 0
@@ -95,32 +111,51 @@ function calculate(
 
   return {
     maxUC, workAllowance, deduction, ucBeforeCap, ucPayment, housingElement, healthElement, annualUC: ucPayment * 12,
-    benefitCap, childBenefit, totalBenefits, capExempt, capReduction,
+    benefitCap, childBenefit, totalBenefits, capExempt, capReduction, adultsDeduction, overSavingsLimit, savingsDeduction,
   }
 }
+
+/** Pounds as people type them. Blank is 0; anything that is not an amount is null, so it gets a message and not a wrong answer. */
+function money(text: string): number | null {
+  const plain = text.replace(/[£,\s]/g, '')
+  if (/\..*,/.test(text)) return null // 1.200,50
+  return plain === '' ? 0 : /^(\d+\.?\d*|\.\d+)$/.test(plain) ? Number(plain) : null
+}
+
+const selectClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
 export default function UniversalCreditCalculator() {
   const [status, setStatus] = useState<Status>('single_25plus')
   const [children, setChildren] = useState('1')
   const [earnings, setEarnings] = useState('')
   const [rent, setRent] = useState('700')
+  const [savings, setSavings] = useState('')
   const [housing, setHousing] = useState(true)
+  const [social, setSocial] = useState(false)
+  const [spareRooms, setSpareRooms] = useState(0)
+  const [otherAdults, setOtherAdults] = useState(0)
   const [lhaArea, setLhaArea] = useState('')
-  const [lhaSize, setLhaSize] = useState(1)
+  const [lhaSize, setLhaSize] = useState<number | null>(null) // null until the visitor picks one
   const [health, setHealth] = useState<Health>('none')
   const [eldestPre2017, setEldestPre2017] = useState(false)
   const [london, setLondon] = useState(false)
   const [otherExempt, setOtherExempt] = useState(false)
 
-  const e = parseFloat(earnings.replace(/[£,\s]/g, '')) || 0
-  const r = parseFloat(rent.replace(/[£,\s]/g, '')) || 0
-  const c = parseInt(children) || 0
-  const lha = lhaArea ? lhaMonthly(lhaArea, lhaSize) : Infinity
-  const eligibleRent = Math.min(r, lha)
+  const e = money(earnings) ?? 0
+  const r = money(rent) ?? 0
+  const s = money(savings) ?? 0
+  const c = Math.max(0, parseInt(children) || 0)
+  // The shared room rate does not apply when another adult lives with the renter (Sch 4 para 28(4))
+  const size = lhaSize ?? (c === 0 && otherAdults === 0 && status === 'single_under25' ? 0 : usualLhaSize(c, otherAdults))
+  const lha = !social && lhaArea ? lhaMonthly(lhaArea, size) : Infinity
+  const spareRoomCut = social ? r * SPARE_ROOM_CUT[spareRooms] : 0
+  const eligibleRent = Math.min(r - spareRoomCut, lha)
   const result = useMemo(
-    () => calculate(status, c, e, eligibleRent, housing, health, eldestPre2017, london, otherExempt),
-    [status, c, e, eligibleRent, housing, health, eldestPre2017, london, otherExempt],
+    () => calculate(status, c, e, eligibleRent, housing, health, eldestPre2017, london, otherExempt, s, otherAdults),
+    [status, c, e, eligibleRent, housing, health, eldestPre2017, london, otherExempt, s, otherAdults],
   )
+  const unreadable = [['Monthly Net Earnings', earnings], ['Monthly Rent', housing ? rent : ''], ['Savings', savings]]
+    .filter(([, text]) => money(text) === null).map(([label]) => label)
 
   return (
     <div className="space-y-6">
@@ -136,19 +171,26 @@ export default function UniversalCreditCalculator() {
           <input type="number" min="0" max="10" value={children} onChange={(e) => setChildren(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number of Children" /></div>
         <div><label className="block text-sm font-medium mb-2">Monthly Net Earnings</label>
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input type="text" inputMode="numeric" value={earnings} onChange={(e) => setEarnings(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Net Earnings" /></div></div>
+            <input type="text" inputMode="numeric" value={earnings} onChange={(e) => setEarnings(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Net Earnings" /></div>
+          <p className="text-xs text-muted-foreground mt-1">After tax and National Insurance, for both of you if a couple</p></div>
         <div><label className="block text-sm font-medium mb-2">Monthly Rent</label>
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input type="text" inputMode="numeric" value={rent} onChange={(e) => setRent(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Rent" /></div></div>
+            <input type="text" inputMode="numeric" value={rent} onChange={(e) => setRent(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Rent" /></div>
+          <p className="text-xs text-muted-foreground mt-1">Only your share if you are a joint tenant with someone other than your partner</p></div>
+        <div><label className="block text-sm font-medium mb-2">Savings</label>
+          <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
+            <input type="text" inputMode="numeric" value={savings} onChange={(e) => setSavings(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Savings" /></div>
+          <p className="text-xs text-muted-foreground mt-1">Savings, ISAs and investments, for both of you if a couple</p></div>
       </div>
       <div>
         <label className="block text-sm font-medium mb-2">Health element (limited capability for work)</label>
         <select value={health} onChange={(e) => setHealth(e.target.value as Health)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Health element">
           <option value="none">Not applicable</option>
-          <option value="new">New award from 6 April 2026 (£217.26/month)</option>
-          <option value="protected">Protected rate: award before April 2026, severe conditions or terminally ill (£429.80/month)</option>
+          <option value="lcw">Limited capability for work only</option>
+          <option value="new">New award: £217.26 a month</option>
+          <option value="protected">Protected rate: £429.80 a month</option>
         </select>
-        <p className="text-xs text-muted-foreground mt-1">The Universal Credit Act 2025 split this element into two rates from 6 April 2026. Qualifying for it also unlocks a work allowance.</p>
+        <p className="text-xs text-muted-foreground mt-1">New awards from 6 April 2026 get the lower rate. The protected rate is for awards made before then, severe conditions and people who are terminally ill. Either one also gives you a work allowance. So does limited capability for work only, which adds no money to a new award.</p>
       </div>
       <div>
         <label className="flex items-center gap-3 cursor-pointer">
@@ -157,9 +199,34 @@ export default function UniversalCreditCalculator() {
         </label>
         {housing && (
           <div className="mt-3 space-y-2">
-            <LhaPicker area={lhaArea} size={lhaSize} onChange={(area, size) => { setLhaArea(area); setLhaSize(size) }} />
-            {r > lha && <p className="text-sm text-destructive">Your rent is {formatCurrency(r - lha)} a month more than the LHA. Universal Credit does not cover that part.</p>}
-            <p className="text-xs text-muted-foreground">Private renters get their rent or the Local Housing Allowance, whichever is lower. Choose your area to apply the limit. Leave it blank if you rent from a council or housing association, where one spare bedroom takes 14% off and two or more take 25%.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label className="block text-sm font-medium mb-2">Your landlord</label>
+                <select value={social ? 'social' : 'private'} onChange={(e) => setSocial(e.target.value === 'social')} className={selectClass} aria-label="Your landlord">
+                  <option value="private">Private landlord</option>
+                  <option value="social">Council or housing association</option>
+                </select></div>
+              <div><label className="block text-sm font-medium mb-2">Other adults aged 21+ in the home</label>
+                <select value={otherAdults} onChange={(e) => setOtherAdults(parseInt(e.target.value))} className={selectClass} aria-label="Other adults aged 21 or over in the home">
+                  {[0, 1, 2, 3, 4].map((n) => <option key={n} value={n}>{n === 0 ? 'None' : n}</option>)}
+                </select></div>
+              {social && <div><label className="block text-sm font-medium mb-2">Spare bedrooms</label>
+                <select value={spareRooms} onChange={(e) => setSpareRooms(parseInt(e.target.value))} className={selectClass} aria-label="Spare bedrooms">
+                  <option value={0}>None</option>
+                  <option value={1}>1 (14% off the rent)</option>
+                  <option value={2}>2 or more (25% off the rent)</option>
+                </select></div>}
+            </div>
+            <p className="text-xs text-muted-foreground">Other adults means people such as a grown-up child, not your partner, a lodger or a joint tenant. Each one takes £96.55 a month off the help with rent. Choose None if you or your partner are blind or get PIP daily living, the DLA care component at the middle or highest rate or Attendance Allowance, and leave out anyone who gets one of those, Pension Credit or Carer&apos;s Allowance, or who looks after a child under 5. The Scottish versions count too: Adult Disability Payment, Pension Age Disability Payment and Carer Support Payment.</p>
+            {social ? (
+              spareRooms > 0 && <p className="text-xs text-muted-foreground">In Scotland, ask your council for a Discretionary Housing Payment to cover this cut. In Northern Ireland a Welfare Supplementary Payment covers it for eligible tenants.</p>
+            ) : (
+              <>
+                <LhaPicker area={lhaArea} size={size} onChange={(area, picked) => { setLhaArea(area); if (picked !== size) setLhaSize(picked) }} />
+                {r > lha && <p className="text-sm text-destructive">Your rent is {formatCurrency(r - lha)} a month more than the LHA. Universal Credit does not cover that part.</p>}
+                <p className="text-xs text-muted-foreground">Private renters get their rent or the Local Housing Allowance, whichever is lower. Choose your area to apply the limit.</p>
+              </>
+            )}
+            <p className="text-xs text-muted-foreground">In temporary housing, or supported or sheltered housing that gives you care, support or supervision, claim <a href="/calculator/housing-benefit-calculator/" className="text-primary underline">Housing Benefit</a> for the rent and leave the housing costs box unticked. If your sheltered housing gives you none of these, Universal Credit covers the rent.</p>
           </div>
         )}
       </div>
@@ -175,9 +242,17 @@ export default function UniversalCreditCalculator() {
       </label>
       <label className="flex items-center gap-3 cursor-pointer">
         <input type="checkbox" checked={otherExempt} onChange={(e) => setOtherExempt(e.target.checked)} className="h-5 w-5 rounded border-border" />
-        <span className="text-sm">Exempt from the benefit cap for another reason (e.g. PIP, DLA, Carer's Allowance or the UC carer element in the household)</span>
+        <span className="text-sm">Exempt from the benefit cap for another reason (e.g. PIP, DLA, Carer's Allowance, their Scottish versions or the UC carer element in the household)</span>
       </label>
 
+      {unreadable.length > 0 ? (
+        <div role="alert" className="rounded-2xl bg-muted/50 border border-border p-6 text-center text-sm">Check {unreadable.join(' and ')}: type an amount in pounds, such as 700 or 700.50.</div>
+      ) : result.overSavingsLimit ? (
+        <div className="rounded-2xl bg-destructive/10 p-6 text-sm">
+          <p className="text-lg font-bold text-destructive">Savings over £16,000</p>
+          <p className="mt-2">You cannot usually get Universal Credit with savings above £16,000, counting both partners if you are a couple.</p>
+        </div>
+      ) : (
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Estimated Monthly Universal Credit</p>
@@ -191,19 +266,21 @@ export default function UniversalCreditCalculator() {
             {result.housingElement > 0 && <tr className="border-b border-border/50"><td className="py-2 text-muted-foreground">(includes housing element)</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.housingElement)}</td></tr>}
             {e > 0 && <tr className="border-b border-border/50"><td className="py-2">Work allowance</td><td className="text-right tabular-nums">{formatCurrency(result.workAllowance)}</td></tr>}
             {result.deduction > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Earnings deduction (55%)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.deduction)}</td></tr>}
+            {result.savingsDeduction > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income from savings</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.savingsDeduction)}</td></tr>}
             {result.capReduction > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Benefit cap reduction (UC {formatCurrency(result.ucBeforeCap)} + Child Benefit {formatCurrency(result.childBenefit)} over the {formatCurrency(result.benefitCap)} cap)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.capReduction)}</td></tr>}
             <tr className="font-semibold"><td className="py-2 text-primary">UC Payment</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.ucPayment)}</td></tr>
           </tbody>
         </table>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>{result.capExempt
-            ? 'The benefit cap does not apply: net earnings of £881.23 or more a month, the health element or another exemption takes the household out of it.'
+            ? 'The benefit cap does not apply: net earnings of £881 or more a month, the health element or another exemption takes the household out of it.'
             : result.capReduction > 0
-              ? `The benefit cap applies: UC plus Child Benefit comes to ${formatCurrency(result.totalBenefits)} a month against a cap of ${formatCurrency(result.benefitCap)}.`
+              ? `The benefit cap applies: UC plus Child Benefit comes to ${formatCurrency(result.totalBenefits)} a month against a cap of ${formatCurrency(result.benefitCap)}. If your pay stopped or fell below £881 a month in the last 9 months, and you took home at least that much in each of the 12 months before (£846 up to March 2026), the cap has not started yet, so tick the exemption box.`
               : `Under the benefit cap: UC plus Child Benefit comes to ${formatCurrency(result.totalBenefits)} a month against a cap of ${formatCurrency(result.benefitCap)}.`}</p>
-          <p className="mt-2">This is a simplified estimate. Actual UC depends on your full circumstances including savings, disability, caring responsibilities, childcare costs and local housing allowance rates.</p>
+          <p className="mt-2">This is an estimate. It leaves out the carer element (£209.34 a month), the childcare element (85% of what you pay, up to a limit), extra amounts for a disabled child, other income such as a pension or Carer&apos;s Allowance, and the minimum income floor for the self-employed.</p>
         </div>
       </div>
+      )}
     </div>
   )
 }

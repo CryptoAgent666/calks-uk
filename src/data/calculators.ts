@@ -613,11 +613,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'paint-calculator',
     title: 'Paint Calculator — Litres & Coverage',
-    description: 'Calculate how much paint you need based on wall area, number of coats and paint coverage rate.',
+    description: 'Work out how much paint you need for a room, one wall or an area in m², and which tins to buy. With Dulux and Dulux Trade coverage per litre.',
     category: 'building',
     icon: 'Hammer',
     keywords: ['paint calculator', 'wall paint', 'paint coverage'],
-    metaTitle: 'Paint Calculator UK — Litres Needed by Wall Area',
+    metaTitle: 'Paint Calculator UK: Litres for a Room, Wall or Area',
     priority: 2,
   },
 
@@ -720,11 +720,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'flooring-calculator',
     title: 'Flooring Calculator',
-    description: 'Calculate how much laminate, engineered wood or vinyl plank you need including wastage. Get pack and cost estimates.',
+    description: 'Work out how much laminate, LVT or wood flooring you need, with wastage, whole packs and the cost with underlay and fitting.',
     category: 'building',
     icon: 'Hammer',
     keywords: ['flooring', 'laminate', 'vinyl plank', 'engineered wood', 'floor area'],
-    metaTitle: 'Flooring Calculator UK — m² + Wastage',
+    metaTitle: 'Flooring Calculator UK: Packs, Wastage and Fitted Cost',
     priority: 2,
   },
   {
@@ -740,21 +740,21 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'gravel-calculator',
     title: 'Gravel Calculator — Tonnes & Cost',
-    description: 'Calculate gravel needed in cubic metres, tonnes or bags for driveways, paths and landscaping.',
+    description: 'How much gravel you need in tonnes, bulk bags and 25 kg or 20 kg bags for a drive or path, with cost, bags per m² by depth and sub-base.',
     category: 'building',
     icon: 'Hammer',
     keywords: ['gravel', 'aggregate', 'driveway', 'landscaping'],
-    metaTitle: 'Gravel Calculator UK — Tonnes Needed',
+    metaTitle: 'Gravel Calculator UK: Tonnes and Bags per m²',
     priority: 2,
   },
   {
     slug: 'wallpaper-calculator',
     title: 'Wallpaper Calculator',
-    description: 'Calculate how many rolls of wallpaper you need. Accounts for pattern repeat and doors/windows.',
+    description: 'Work out how many rolls of wallpaper you need for a room or one wall, with pattern repeat, half-drop match, spare rolls and cost.',
     category: 'building',
     icon: 'Hammer',
     keywords: ['wallpaper', 'wallpaper rolls', 'wallpaper calculator', 'pattern repeat'],
-    metaTitle: 'Wallpaper Calculator UK — Rolls Needed',
+    metaTitle: 'Wallpaper Calculator UK: Rolls for a Room or One Wall',
     priority: 2,
   },
   {
@@ -979,21 +979,21 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'lawn-seed-calculator',
     title: 'Lawn Seed Calculator',
-    description: 'Calculate grass seed needed for new lawns, overseeding or repair. Get bag counts and cost estimates.',
+    description: 'How much grass seed you need for a new lawn, overseeding or a bare patch, in grams per m², with whole packs to buy and the cost.',
     category: 'gardening',
     icon: 'Flower2',
     keywords: ['lawn seed', 'grass seed', 'new lawn', 'overseeding'],
-    metaTitle: 'Lawn Seed Calculator UK — Kg per m²',
+    metaTitle: 'Lawn Seed Calculator UK: Grams per m² and Packs',
     priority: 1,
   },
   {
     slug: 'topsoil-calculator',
-    title: 'Topsoil Calculator — Tonnes & Cost',
-    description: 'Calculate topsoil needed in cubic metres, tonnes or bags for garden beds and landscaping.',
+    title: 'Topsoil Calculator: Tonnes & Cost',
+    description: 'How much topsoil you need in cubic metres, litres and tonnes for a lawn, border or raised bed, with bags to buy and the cost.',
     category: 'gardening',
     icon: 'Flower2',
     keywords: ['topsoil', 'garden soil', 'compost', 'raised bed'],
-    metaTitle: 'Topsoil Calculator UK — Cubic Metres',
+    metaTitle: 'Topsoil Calculator UK: Cubic Metres, Litres and Bags',
     priority: 2,
   },
   {
@@ -1151,11 +1151,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'number-to-words-calculator',
     title: 'Number to Words Converter',
-    description: 'Any number in words, British style (50,705 is fifty thousand, seven hundred and five), plus the pounds and pence line for a cheque. Or type the words to get the number.',
+    description: 'Write any number in words, British style: 50,705 is fifty thousand, seven hundred and five. Plus the cheque line in pounds and pence, and words to numbers.',
     category: 'tools',
     icon: 'Wrench',
     keywords: ['number to words', 'number in words', 'cheque format', 'spell number', 'amount in words', 'cheque amount in words', 'words to numbers', 'number in figures'],
-    metaTitle: 'Number to Words Converter: Cheque Amounts & Words to Numbers',
+    metaTitle: 'Number to Words: Cheque Amounts & Words to Numbers',
     priority: 2,
   },
   {
@@ -1250,7 +1250,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'gardening',
     icon: 'Flower2',
     keywords: ['mulch', 'bark mulch', 'garden mulch', 'wood chip'],
-    metaTitle: 'Mulch Calculator UK — Volume Needed',
+    metaTitle: 'Mulch Calculator UK: Bags, Coverage, Weight, Cost',
     priority: 2,
   },
   {
@@ -1330,11 +1330,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'universal-credit-calculator',
     title: 'Universal Credit Calculator',
-    description: 'Estimate your Universal Credit entitlement including standard allowance, child element, housing and earnings taper.',
+    description: 'Estimate your monthly Universal Credit for 2026/27 from your household, rent, LHA area, savings and pay, with the benefit cap checked.',
     category: 'benefits',
     icon: 'Shield',
     keywords: ['universal credit', 'UC', 'benefits calculator', 'DWP'],
-    metaTitle: 'Universal Credit Calculator UK 2026/27 — Standard + Elements',
+    metaTitle: 'Universal Credit Calculator 2026/27: How Much Will I Get?',
     priority: 1,
   },
   // EDUCATION (additional)
@@ -1639,11 +1639,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'mot-date-calculator',
     title: 'MOT Date Calculator',
-    description: 'Find when your next MOT is due and the earliest test date that keeps your renewal date. First MOT at three years in Great Britain, then every year.',
+    description: 'Enter your MOT expiry date to see the earliest day you can test and keep the same renewal date, plus the days left. First MOTs at 3 years, 4 in N. Ireland.',
     category: 'auto',
     icon: 'Car',
     keywords: ['MOT', 'MOT date', 'MOT due', 'car MOT', 'vehicle test'],
-    metaTitle: 'MOT Date Calculator UK — When Is My MOT Due?',
+    metaTitle: 'Earliest MOT Date Calculator: When Is My MOT Due?',
     priority: 2,
   },
   {
@@ -1719,7 +1719,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // PENSION (additional)
   // TOOLS (additional)
   { slug: 'temperature-converter', noindex: true, title: 'Temperature Converter', description: 'Convert between Celsius, Fahrenheit and Kelvin instantly. Includes common temperature reference points and conversion formulas.', category: 'tools', icon: 'Wrench', keywords: ['temperature', 'celsius', 'fahrenheit', 'kelvin', 'convert temperature'], priority: 2 , metaTitle: 'Temperature Converter — Celsius/Fahrenheit' },
-  { slug: 'length-converter', title: 'Length Converter — Metric & Imperial', description: 'Convert between mm, cm, metres, km, inches, feet, yards and miles. Includes feet & inches display.', category: 'tools', icon: 'Wrench', keywords: ['length converter', 'feet to metres', 'inches to cm', 'miles to km'], priority: 2 , metaTitle: 'Length Converter — Metres/Feet/Inches' },
+  { slug: 'length-converter', title: 'Length Converter — Metric & Imperial', description: 'Convert metres to feet and inches, cm to inches, mm, km, yards and miles. Type 2.4 m or 5\'10" and get every unit, with a chart from 1 m to 100 m.', category: 'tools', icon: 'Wrench', keywords: ['length converter', 'feet to metres', 'inches to cm', 'miles to km'], priority: 2 , metaTitle: 'Length Converter: Metres to Feet and Inches, cm, mm' },
   { slug: 'area-converter', noindex: true, title: 'Area Converter (m² / ft² / acres)', description: 'Convert between square metres, square feet, acres, hectares and more. Includes all common UK area units with instant results.', category: 'tools', icon: 'Wrench', keywords: ['area converter', 'square feet', 'acres', 'hectares', 'square metres'], priority: 2 , metaTitle: 'Area Converter UK — m²/Sq Ft/Acres' },
   { slug: 'cooking-converter', noindex: true, title: 'Cooking Measurement Converter', description: 'Convert between ml, cups, tablespoons, pints and ounces. Includes gas mark to °C/°F chart.', category: 'tools', icon: 'Wrench', keywords: ['cooking converter', 'cups to ml', 'tablespoon', 'gas mark', 'recipe converter'], priority: 2 , metaTitle: 'UK Cooking Converter — Imperial/Metric' },
   { slug: 'timezone-converter', noindex: true, title: 'Time Zone Converter', description: 'Convert a time on any date between 22 world time zones, with daylight saving applied. See all zones at a glance.', category: 'tools', icon: 'Wrench', keywords: ['timezone', 'time zone', 'world clock', 'time difference'], priority: 2 , metaTitle: 'UK Time Zone Converter — GMT/BST' },
@@ -1754,7 +1754,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // BENEFITS
   { slug: 'carer-allowance-calculator', title: "Carer's Allowance Calculator", description: "Check if you qualify for Carer's Allowance at £86.45 a week in 2026/27, with the 35-hour caring test and the £204 weekly net earnings limit.", category: 'benefits', icon: 'Shield', keywords: ['carer allowance', 'caring', 'disability benefit', 'carer'], priority: 2, metaTitle: "Carer's Allowance Calculator 2026/27" },
   { slug: 'pension-credit-calculator', title: 'Pension Credit Calculator', description: 'Estimate Pension Credit, both Guarantee Credit and Savings Credit, based on income, pension and savings.', category: 'benefits', icon: 'Shield', keywords: ['pension credit', 'guarantee credit', 'retirement benefit', 'over 66'], priority: 2, metaTitle: 'Pension Credit Calculator 2026/27: £238 or £363.25 a Week' },
-  { slug: 'housing-benefit-calculator', title: 'Housing Benefit Calculator', description: 'Estimate Housing Benefit and look up your Local Housing Allowance: 2026/27 LHA rates by bedroom for 192 areas in England, Scotland and Wales.', category: 'benefits', icon: 'Shield', keywords: ['housing benefit', 'LHA', 'LHA calculator', 'local housing allowance', 'rent help', 'housing element'], priority: 2, metaTitle: 'Housing Benefit and LHA Rates Calculator 2026/27' },
+  { slug: 'housing-benefit-calculator', title: 'Housing Benefit Calculator', description: 'Estimate Housing Benefit and look up your Local Housing Allowance: 2026/27 LHA rates by bedroom for all 200 areas of the UK.', category: 'benefits', icon: 'Shield', keywords: ['housing benefit', 'LHA', 'LHA calculator', 'local housing allowance', 'rent help', 'housing element'], priority: 2, metaTitle: 'Housing Benefit and LHA Rates Calculator 2026/27' },
   // BUSINESS
   { slug: 'vat-threshold-calculator', title: 'VAT Threshold Monitor', description: 'Track your rolling 12-month turnover against the £90,000 VAT registration threshold. See headroom remaining.', category: 'business', icon: 'Briefcase', keywords: ['VAT threshold', 'VAT registration', '£90000', 'turnover monitor'], priority: 2 , metaTitle: 'VAT Threshold Calculator UK (£90,000)' },
   { slug: 'umbrella-company-calculator', title: 'Umbrella Company Calculator', description: 'Calculate take-home pay through an umbrella company. See full payslip breakdown with employer NI and fees.', category: 'pay', icon: 'Banknote', keywords: ['umbrella company', 'umbrella pay', 'contractor umbrella', 'PAYE umbrella'], priority: 2 , metaTitle: 'Umbrella Company Calculator UK 2026/27' },
@@ -1810,7 +1810,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'waist-hip-ratio-calculator', title: 'Waist-to-Hip Ratio Calculator', description: 'Calculate your waist-to-hip ratio against the WHO cut-offs, and add your height for the NICE waist-to-height class.', category: 'health', icon: 'Heart', keywords: ['waist hip ratio', 'WHR', 'body shape', 'cardiovascular risk'], priority: 2 , metaTitle: 'Waist-Hip Ratio Calculator UK — WHO Cut-offs' },
   // GARDENING
   { slug: 'raised-bed-calculator', title: 'Raised Bed Soil Calculator', description: 'Work out the litres, bags and weight of soil for a raised bed, the RHS soil mix and the sleepers for the frame. Common bed sizes included.', category: 'gardening', icon: 'Flower2', keywords: ['raised bed', 'garden bed', 'soil calculator', 'sleepers'], priority: 1 , metaTitle: 'Raised Bed Soil Calculator UK' },
-  { slug: 'fence-paint-calculator', title: 'Fence Paint Calculator', description: 'Calculate fence paint or stain needed based on panels, height and number of coats.', category: 'gardening', icon: 'Flower2', keywords: ['fence paint', 'fence stain', 'garden fence', 'fence treatment'], priority: 2, metaTitle: 'Fence Paint Calculator UK — Litres for Garden Fencing' },
+  { slug: 'fence-paint-calculator', title: 'Fence Paint Calculator', description: 'Work out the litres and tins of fence paint you need, how many panels 5 or 9 litres will cover, and what it costs to have a fence painted.', category: 'gardening', icon: 'Flower2', keywords: ['fence paint', 'fence stain', 'garden fence', 'fence treatment'], priority: 2, metaTitle: 'Fence Paint Calculator UK: Litres, Panels and Cost' },
   // TOOLS
   { slug: 'clothing-size-converter', title: 'Clothing Size Converter (UK/EU/US)', description: 'Convert EU, US and Italian clothing sizes to UK sizes for women and men, or find your UK size from a bust, waist, hip or chest measurement.', category: 'tools', icon: 'Wrench', keywords: ['clothing size', 'dress size', 'UK to EU', 'size chart', 'size converter'], priority: 2 , metaTitle: 'EU and US to UK Clothing Size Converter, Women and Men' },
   { slug: 'volume-converter', noindex: true, title: 'Volume Converter — Litres, Gallons & More', description: 'Convert between ml, litres, pints, gallons, cups, tablespoons and cubic metres.', category: 'tools', icon: 'Wrench', keywords: ['volume converter', 'litres to pints', 'ml to cups', 'gallons'], priority: 2 , metaTitle: 'Volume Converter — Litres/Pints/Gallons' },

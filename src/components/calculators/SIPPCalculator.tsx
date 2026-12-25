@@ -85,7 +85,8 @@ export default function SIPPCalculator() {
   const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const e = parseFloat(employer.replace(/[£,\s]/g, '')) || 0
   const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
-  const y = parseInt(years) || 0
+  const tooLong = (parseInt(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
+  const y = tooLong ? 0 : parseInt(years) || 0
   const g = parseFloat(growth) || 0
   const earn = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(m, e, c, y, g, earn, region === 'scotland'), [m, e, c, y, g, earn, region])
@@ -101,6 +102,8 @@ export default function SIPPCalculator() {
         <div><label className="block text-sm font-medium mb-2">Annual Earnings (before tax)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Earnings (before tax)" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Where You Pay Income Tax</label><select value={region} onChange={(e) => setRegion(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where You Pay Income Tax"><option value="ruk">England, Wales or NI</option><option value="scotland">Scotland</option></select></div>
       </div>
+
+      {tooLong && <p className="text-sm text-destructive" role="alert">Enter 100 years or fewer.</p>}
 
       {y > 0 && (m > 0 || e > 0 || c > 0) && (
         <div className="space-y-4 animate-fade-in-up">

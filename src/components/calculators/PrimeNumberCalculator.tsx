@@ -100,8 +100,8 @@ export default function PrimeNumberCalculator() {
           )}
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Previous Prime</p><p className="text-xl font-bold">{result.prev ?? 'None'}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Next Prime</p><p className="text-xl font-bold">{result.next}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Previous Prime</p><p className="text-xl font-bold break-all">{result.prev ?? 'None'}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Next Prime</p><p className="text-xl font-bold break-all">{result.next}</p></div>
           </div>
 
           {primesUpTo.length > 0 && (

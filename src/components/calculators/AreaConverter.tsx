@@ -1,13 +1,14 @@
 import { useState, useMemo } from 'react'
+import { formatConverted } from '@/utils'
 
 const UNITS = [
   { id: 'sqm', name: 'Square Metres (m²)', toSqm: 1 },
-  { id: 'sqft', name: 'Square Feet (ft²)', toSqm: 0.092903 },
-  { id: 'sqyd', name: 'Square Yards (yd²)', toSqm: 0.836127 },
-  { id: 'acre', name: 'Acres', toSqm: 4046.86 },
+  { id: 'sqft', name: 'Square Feet (ft²)', toSqm: 0.09290304 },
+  { id: 'sqyd', name: 'Square Yards (yd²)', toSqm: 0.83612736 },
+  { id: 'acre', name: 'Acres', toSqm: 4046.8564224 },
   { id: 'hectare', name: 'Hectares', toSqm: 10000 },
   { id: 'sqkm', name: 'Square Kilometres (km²)', toSqm: 1000000 },
-  { id: 'sqmi', name: 'Square Miles (mi²)', toSqm: 2589988 },
+  { id: 'sqmi', name: 'Square Miles (mi²)', toSqm: 2589988.110336 },
   { id: 'sqcm', name: 'Square Centimetres (cm²)', toSqm: 0.0001 },
 ]
 
@@ -36,7 +37,7 @@ export default function AreaConverter() {
           {results.filter(r => r.id !== from).map(r => (
             <div key={r.id} className="rounded-xl border border-border p-3 text-center">
               <p className="text-xs text-muted-foreground">{r.name}</p>
-              <p className="text-sm font-bold">{r.value < 0.01 ? r.value.toExponential(2) : r.value < 100 ? r.value.toFixed(4) : r.value.toLocaleString('en-GB', { maximumFractionDigits: 2 })}</p>
+              <p className="text-sm font-bold break-all">{formatConverted(r.value)}</p>
             </div>
           ))}
         </div>

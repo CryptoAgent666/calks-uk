@@ -9866,12 +9866,16 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/components/calculators/UniversalCreditCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/housing-benefit",
       "status": "current",
       "change_frequency": "",
-      "note": "housing-benefit-calculator: bedroom tax -14% (1 spare room), -25% (2+ rooms), social housing working-age only"
+      "note": "Works through Universal Credit since 1 July 2026: 14% for one spare room, 25% for two or more. Never applied to pensioners.",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
     },
     {
       "key": "housing_benefit_capital_upper_limit",
@@ -12142,7 +12146,9 @@
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "Housing Benefit calculator: single claimants under 35 are restricted to the LHA shared accommodation rate (age < 35 test)"
+      "note": "Universal Credit rule. In Housing Benefit the shared rate depends on the home, at any age (SI 2006/214 reg 13D(2)).",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
     },
     {
       "key": "life_in_uk_test_fee",
@@ -33661,7 +33667,7 @@
     },
     {
       "key": "benefit_cap_uc_earnings_exemption_monthly",
-      "value": "881.23",
+      "value": "881",
       "unit": "GBP/month net",
       "law": "Benefit Cap regulations; UC Regs 2013 reg 82 (16 x NLW x 52/12)",
       "theme": "benefits",
@@ -33678,10 +33684,10 @@
       "source_url": "https://www.legislation.gov.uk/uksi/2013/376/regulation/82",
       "status": "current",
       "change_frequency": "",
-      "note": "Exact threshold 16 x £12.71 x 52/12 = £881.2267 (UC Regs reg 82(1)(a), no rounding); gov.uk rounds to £881. UniversalCreditCalculator uses the exact figure, BenefitCapCalculator prose says £881 as gov.uk does. £846 before 1 Apr 2026.",
-      "official_value": "881.23",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 25 2026-12-03, checked at source",
+      "note": "16 x £12.71 x 52/12 = £881.23 with the pence dropped: UC Regs reg 82(1)(a) and reg 6(1A)(za). gov.uk/benefit-cap gives £881. The earlier note (no rounding) was wrong.",
+      "official_value": "881",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36",
       "confidence": "high",
       "changes_next_fy": "From April 2027 NLW £13.21: 16 x 13.21 x 52/12 = £915.89."
     },
@@ -51921,7 +51927,7 @@
     },
     {
       "key": "lha_rates_2026_27",
-      "value": "192 areas; two bedrooms from £92.05 to £412.86 a week",
+      "value": "200 areas; two bedrooms from £92.05 to £412.86 a week",
       "unit": "GBP a week",
       "law": "Rent Officers (Housing Benefit and Universal Credit Functions) (Modification) Order 2026 (SI 2026/5)",
       "theme": "benefits",
@@ -51940,12 +51946,12 @@
       "source_url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027",
       "status": "current",
       "change_frequency": "annual",
-      "note": "Monthly rates in src/data/lha-rates.ts for England 152, Scotland 18, Wales 22. Weekly = monthly x 12 x 7 / 365, compared with the VOA, Welsh and Scottish weekly tables: all agree. Frozen since April 2024.",
-      "official_value": "192 areas; two bedrooms from £92.05 to £412.86 a week",
+      "note": "Monthly rates in src/data/lha-rates.ts: England 152, Scotland 18, Wales 22, Northern Ireland 8 (nidirect).",
+      "official_value": "200 areas; two bedrooms from £92.05 to £412.86 a week",
       "confidence": "high",
       "changes_next_fy": "2027/28 rates due about 30 January 2027",
-      "verified_date": "2026-12-25",
-      "verify_method": "calkcheck 2026-12-25 r35"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
     },
     {
       "key": "marathon_world_record_men",
@@ -51990,6 +51996,621 @@
       "changes_next_fy": "2028 times in autumn 2027",
       "verified_date": "2026-12-25",
       "verify_method": "calkcheck 2026-12-25 r35"
+    },
+    {
+      "key": "mot_first_test_age_ni",
+      "value": "4",
+      "unit": "years (cars and motorcycles)",
+      "law": "DVA",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MOTDateCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/how-mot-scheme-works",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Light goods vehicles 3 years; buses and taxis from first use.",
+      "official_value": "4",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "mot_first_test_taxi_ambulance",
+      "value": "1",
+      "unit": "year",
+      "law": "GOV.UK MOT fees table",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MOTDateCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/getting-an-mot/mot-test-fees",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Great Britain.",
+      "official_value": "1",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "mot_ni_temporary_exemption",
+      "value": "first registered 1 June 2019 to 31 May 2020 or 1 June 2021 to 31 May 2022",
+      "unit": "12 months",
+      "law": "DVA Temporary Exemption Certificates",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MOTDateCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/guide-booking-your-mot-vehicle-test",
+      "status": "current",
+      "change_frequency": "annual (June)",
+      "note": "Private cars with a valid Northern Ireland MOT. The dates roll on when the DVA extends the scheme.",
+      "official_value": "first registered 1 June 2019 to 31 May 2020 or 1 June 2021 to 31 May 2022",
+      "confidence": "high",
+      "changes_next_fy": "Check for new registration dates by June 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "mot_keep_date_rule_ni_to_gb",
+      "value": "does not apply when the last MOT was in Northern Ireland",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MOTDateCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/getting-an-mot/when-to-get-an-mot",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The renewal date then follows the date of the test in Great Britain.",
+      "official_value": "does not apply when the last MOT was in Northern Ireland",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "gb_road_length",
+      "value": "246500",
+      "unit": "miles (2024)",
+      "law": "DfT road lengths",
+      "theme": "transport",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/road-lengths-in-great-britain-2024/road-lengths-in-great-britain-2024",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "246500",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "uk_life_expectancy_at_birth",
+      "value": "79.4 / 83.3",
+      "unit": "years (males / females), 2023 to 2025",
+      "law": "ONS national life tables",
+      "theme": "statistics",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/bulletins/nationallifetablesunitedkingdom/latest",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "At 65: 18.9 and 21.3 more years.",
+      "official_value": "79.4 / 83.3",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "ew_live_births",
+      "value": "585396",
+      "unit": "births in 2025; fertility rate 1.39",
+      "law": "ONS births in England and Wales",
+      "theme": "statistics",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/bulletins/birthsummarytablesenglandandwales/latest",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "585396",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "tobacco_sale_birth_date",
+      "value": "born on or after 1 January 2009",
+      "unit": "",
+      "law": "Tobacco and Vapes Act 2026 ss1, 52, 72, 175(3)",
+      "theme": "law",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/18/section/1",
+      "status": "current",
+      "change_frequency": "",
+      "note": "UK-wide from 1 January 2027. Vapes and nicotine products: 18.",
+      "official_value": "born on or after 1 January 2009",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "child_part_time_work_age",
+      "value": "14, or 13 in some council areas",
+      "unit": "years",
+      "law": "GOV.UK",
+      "theme": "law",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/child-employment/minimum-ages-children-can-work",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "14, or 13 in some council areas",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "glyphosate_gb_approval_end",
+      "value": "29 December 2027",
+      "unit": "",
+      "law": "HSE",
+      "theme": "garden",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.hse.gov.uk/pesticides/active-substances/glyphosate-renewal.htm",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Northern Ireland follows EU rules.",
+      "official_value": "29 December 2027",
+      "confidence": "high",
+      "changes_next_fy": "December 2027: renewal decision",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "rhs_lawn_top_dressing_rate",
+      "value": "2 to 3",
+      "unit": "kg per m²",
+      "law": "RHS",
+      "theme": "garden",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TopsoilCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.rhs.org.uk/lawns/autumn-care",
+      "status": "current",
+      "change_frequency": "",
+      "note": "About 2 mm deep.",
+      "official_value": "2 to 3",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "lawn_seed_new_lawn_rates",
+      "value": "35 to 50 (Johnsons); 25 to 35 (Barenbrug)",
+      "unit": "g per m²",
+      "law": "makers",
+      "theme": "garden",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/LawnSeedCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://johnsonslawnseed.com/help/lawn/repair",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Overseeding 25 g. RHS repairs 15 to 25 g.",
+      "official_value": "35 to 50 (Johnsons); 25 to 35 (Barenbrug)",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "front_garden_paving_rules_by_nation",
+      "value": "England and NI over 5 m²; Wales and Scotland any size; Scotland no automatic right in conservation areas or listed grounds",
+      "unit": "",
+      "law": "GPDO 2015 Sch. 2 Pt 1 Class F; SI 1992/223 class 3C; SR 2015/70 class E",
+      "theme": "planning",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/1992/223/schedule/1/part/1",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "England and NI over 5 m²; Wales and Scotland any size; Scotland no automatic right in conservation areas or listed grounds",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "dropped_kerb_required",
+      "value": "consent needed before driving over a pavement",
+      "unit": "",
+      "law": "Highways Act 1980 s184; Roads (Scotland) Act 1984 s56",
+      "theme": "planning",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.planningportal.co.uk/permission/common-projects/dropped-kerbs/what-is-a-dropped-kerb/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "consent needed before driving over a pavement",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "single_run_spike_injury",
+      "value": "64",
+      "unit": "% more overuse injuries after a run 10 to 30% longer than the longest in 30 days",
+      "law": "BJSM 2025;59:1203",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://blogs.bmj.com/bjsm/2025/10/06/how-much-running-is-too-much-a-new-take-on-injury-risk-for-runners/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "64",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "hb_working_age_closed",
+      "value": "1 July 2026",
+      "unit": "",
+      "law": "Welfare Reform Act 2012 (Commencement No. 35) Order 2025 art. 7, as amended 2026; circular HB A6/2026",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HousingBenefitCalculator.tsx",
+        "src/components/calculators/UniversalCreditCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/housing-benefit-adjudication-circulars-2026/a62026-closure-of-working-age-housing-benefit",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Great Britain. Still paid: pension age, protected mixed-age couples, supported or temporary housing, a few income-related ESA cases with an appointee.",
+      "official_value": "1 July 2026",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "hb_extra_earnings_ignored_oct_2026",
+      "value": "61.41/77.73/61.53/119.70",
+      "unit": "£ a week (single under 25 / single 25+ / couple under 25 / couple 25+)",
+      "law": "Housing Benefit (Earned Income Disregards) (Amendment) Regulations 2026; circular HB A9/2026",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HousingBenefitCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/housing-benefit-adjudication-circulars-2026/hb-a92026-new-earned-income-disregards-in-housing-benefit-for-working-age-residents",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "Working age in specified or temporary accommodation, from 5 October 2026, on top of the standard amounts. £97.33 for couples both under 18 is not modelled.",
+      "official_value": "61.41/77.73/61.53/119.70",
+      "confidence": "high",
+      "changes_next_fy": "Reviewed with UC uprating in April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "hb_standard_earnings_ignored",
+      "value": "5/10/25",
+      "unit": "£ a week (single / couple / lone parent)",
+      "law": "SI 2006/213 Sch. 4; SI 2006/214 Sch. 4",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HousingBenefitCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2006/213/schedule/4",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "5/10/25",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "uc_other_adult_contribution",
+      "value": "96.55",
+      "unit": "£ a month for each other adult aged 21 or over",
+      "law": "UC Regs 2013 Sch. 4 paras 13 to 16",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/UniversalCreditCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/housing-and-universal-credit",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "",
+      "official_value": "96.55",
+      "confidence": "high",
+      "changes_next_fy": "New figure in April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "uc_start_up_period",
+      "value": "12",
+      "unit": "months from the DWP decision on gainful self-employment",
+      "law": "UC Regs 2013 reg 63",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2013/376/regulation/63",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Length of trading does not matter.",
+      "official_value": "12",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "uc_rates_2027_28_proposed",
+      "value": "353.87/443.21/551.11/695.71; child 314.58, first child before 6 April 2017 364.20; work allowance 442/735",
+      "unit": "£ a month",
+      "law": "Proposed benefit and pension rates 2027 to 2028",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "Published 11 November 2026; needs approval by Parliament.",
+      "official_value": "353.87/443.21/551.11/695.71; child 314.58, first child before 6 April 2017 364.20; work allowance 442/735",
+      "confidence": "high",
+      "changes_next_fy": "Becomes current in April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "asbestos_floor_tiles_textured_coatings",
+      "value": "homes built or refurbished before 2000",
+      "unit": "",
+      "law": "HSE asbestos FAQ, task sheets a23 and a28",
+      "theme": "home",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PaintCalculator.tsx",
+        "src/components/calculators/FlooringCalculator.tsx",
+        "src/components/calculators/WallpaperCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.hse.gov.uk/asbestos/faq.htm",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Never sand or scrape.",
+      "official_value": "homes built or refurbished before 2000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "paint_coverage_dulux",
+      "value": "14 (Matt), 13 (Easycare), 17 (Trade Vinyl Matt), 16 (Trade Diamond Matt, Vinyl Silk)",
+      "unit": "m² per litre, maximum",
+      "law": "Dulux product pages",
+      "theme": "home",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.dulux.co.uk/en/products/dulux-matt",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "14 (Matt), 13 (Easycare), 17 (Trade Vinyl Matt), 16 (Trade Diamond Matt, Vinyl Silk)",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "fence_paint_coverage_ducksback",
+      "value": "4.8",
+      "unit": "m² per litre (5 L covers 24 m², 9 L covers 43 m²)",
+      "law": "Cuprinol",
+      "theme": "home",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FencePaintCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.cuprinol.co.uk/en/products/cuprinol-5-year-ducksback",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "4.8",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "checkatrade_flooring_2026",
+      "value": "laminate 30+30; LVT 35+45; engineered 50+45; hardwood 80+ and 35 to 60; ceramic 45+50",
+      "unit": "£ per m², material + fitting",
+      "law": "Checkatrade 2026 guides",
+      "theme": "home",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.checkatrade.com/blog/cost-guides/laminate-flooring-fitting-cost/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "VAT not stated.",
+      "official_value": "laminate 30+30; LVT 35+45; engineered 50+45; hardwood 80+ and 35 to 60; ceramic 45+50",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
+    },
+    {
+      "key": "checkatrade_fence_painting_2026",
+      "value": "26 paint / 30 stain",
+      "unit": "£ per panel with labour",
+      "law": "Checkatrade, June 2026",
+      "theme": "home",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FencePaintCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.checkatrade.com/blog/cost-guides/fence-painting-cost/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "26 paint / 30 stain",
+      "confidence": "medium",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r36"
     }
   ],
   "status_summary": {

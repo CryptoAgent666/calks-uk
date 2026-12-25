@@ -4,6 +4,7 @@
  * Source (monthly, Universal Credit): gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027
  * Weekly Housing Benefit rates are the monthly ones x 12 x 7 / 365. Checked against the VOA, Rent
  * Officers Wales and Scottish Government weekly tables on 25 December 2026: all 192 areas agree.
+ * Northern Ireland, 8 areas: nidirect.gov.uk/articles/universal-credit-payments-housing, read 25 December 2026.
  * New rates are published at the end of January and start in April.
  */
 export const LHA_YEAR = '2026/27'
@@ -202,6 +203,14 @@ Taff Rhondda:300,375,450,495,650
 Torfaen:300,500,564.88,650,750
 Vale of Glamorgan:300,525.77,666,725,1025
 Wrexham:391.31,475,525,600,750`,
+  'Northern Ireland': `Belfast:329.15,605.47,676.86,752.07,954.91
+Lough Neagh Lower:362.78,422.97,526.43,596.64,652.87
+Lough Neagh Upper:308.86,421.1,515.17,581.22,615.37
+North:322.5,520.52,535.85,580,641.44
+North West:383.29,431.18,513.61,579.39,667.86
+South:284.57,478.32,541.46,601.64,716.14
+South East:346.32,476.33,626.71,706.01,865.22
+South West:309.73,385.34,456.95,492.92,579.09`,
 }
 
 type Nation = keyof typeof RAW

@@ -38,7 +38,8 @@ export default function DepreciationCalculator() {
 
   const c = parseFloat(cost.replace(/[£,\s]/g, '')) || 0
   const s = parseFloat(salvage.replace(/[£,\s]/g, '')) || 0
-  const y = parseInt(years) || 0
+  const tooLong = (parseInt(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
+  const y = tooLong ? 0 : parseInt(years) || 0
   const result = useMemo(() => calculate(c, s, y, method), [c, s, y, method])
   const needsResidual = method === 'reducing' && c > 0 && s <= 0
 
@@ -54,6 +55,8 @@ export default function DepreciationCalculator() {
         <div><label className="block text-sm font-medium mb-2">Salvage Value</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salvage} onChange={(e) => setSalvage(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Salvage Value" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Useful Life (years)</label><input type="number" min="1" max="50" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Useful Life (years)" /></div>
       </div>
+
+      {tooLong && <p className="text-sm text-destructive" role="alert">Enter 100 years or fewer.</p>}
 
       {needsResidual && (
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">

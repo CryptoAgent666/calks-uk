@@ -46,7 +46,8 @@ export default function WealthGrowthCalculator() {
   const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
   const a = parseFloat(annual.replace(/[£,\s]/g, '')) || 0
   const g = parseFloat(growth) || 0
-  const y = parseInt(years) || 0
+  const tooLong = (parseInt(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
+  const y = tooLong ? 0 : parseInt(years) || 0
   const result = useMemo(() => calculate(c, a, g, y), [c, a, g, y])
 
   return (
@@ -57,6 +58,8 @@ export default function WealthGrowthCalculator() {
         <div><label className="block text-sm font-medium mb-2">Growth Rate (%)</label><input type="number" min="0" max="15" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Growth Rate (%)" /></div>
         <div><label className="block text-sm font-medium mb-2">Years</label><input type="number" min="1" max="50" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years" /></div>
       </div>
+
+      {tooLong && <p className="text-sm text-destructive" role="alert">Enter 100 years or fewer.</p>}
 
       {y > 0 && (
         <div className="space-y-4 animate-fade-in-up">
