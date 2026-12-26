@@ -151,5 +151,5 @@ export const FUEL = {
   tank40Mile: `${((PETROL_P * 40) / 350).toFixed(1)}p`,
   miles8000: gbp(near(fuelCost(8_000, 45), 10)),
   miles7400: gbp(fuelCost(7_400, 45)),
-  miles7400Gap: gbp(near(fuelCost(7_400, 45) - 148, 10)),
+  miles7400Gap: gbp(near(fuelCost(7_400, 45) - evCharge(7_400, 4, 1, 8), 10)),
 }

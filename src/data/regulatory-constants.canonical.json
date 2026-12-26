@@ -55946,15 +55946,557 @@
       "changes_next_fy": "monthly series",
       "verified_date": "2026-12-26",
       "verify_method": "calkcheck 2026-12-26 r39, second look"
+    },
+    {
+      "key": "nhs_afc_scotland_2026_27",
+      "value": "Band 5 £34,544 / £36,911 / £43,039; Band 1 £26,557 to Band 9 £133,044",
+      "unit": "GBP a year",
+      "law": "PCS(AFC)2026/1",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NhsPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.publications.scot.nhs.uk/files/pcs2026-afc-01.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "36-hour week. An inflation guarantee of about 0.4% is payable in March 2027.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "Band 5 £34,544 / £36,911 / £43,039; Band 1 £26,557 to Band 9 £133,044",
+      "changes_next_fy": "March 2027 guarantee; 1 April 2027 scales"
+    },
+    {
+      "key": "nhs_afc_wales_2026_27",
+      "value": "Band 5 £32,557 / £35,114 / £39,631; Band 1 £26,300 to Band 9 £131,732",
+      "unit": "GBP a year",
+      "law": "AfC(W) 02/2026",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NhsPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhs.wales/files/pc-resources/afc-w-02-2026-payroll-correction-band-3-pdf/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Reform offer of 9 December 2026 out to union votes until mid-January 2027.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "Band 5 £32,557 / £35,114 / £39,631; Band 1 £26,300 to Band 9 £131,732",
+      "changes_next_fy": "Union votes January 2027; 1 April 2027"
+    },
+    {
+      "key": "nhs_afc_ni_2025_26",
+      "value": "Band 5 £31,049 / £33,487 / £37,796; Bands 1 and 2 £24,853 from 1 April 2026; Band 9 £125,637",
+      "unit": "GBP a year",
+      "law": "HSC (AfC) 6/2025",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NhsPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://nipsa.org.uk/images/attachments/2025-Attachments/afc-6-2025.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Scales from 1 April 2025, Bands 1 and 2 raised to the minimum wage by the Department of Health letter of 20 May 2026. The 3.3% award for 2026/27 was unpaid on 26 December 2026.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "Band 5 £31,049 / £33,487 / £37,796; Bands 1 and 2 £24,853 from 1 April 2026; Band 9 £125,637",
+      "changes_next_fy": "2026/27 circular when published"
+    },
+    {
+      "key": "nhs_pension_tiers_scotland_2026_27",
+      "value": "5.7 / 6.4 / 7.0 / 8.7 / 9.8 / 10.5 / 11.2 / 11.6 / 12.7",
+      "unit": "% up to £13,330 / £28,987 / £34,302 / £43,038 / £45,134 / £54,862 / £59,369 / £83,026 / above",
+      "law": "SPPA circular 2026/03 table 2",
+      "theme": "pensions",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NhsPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://pensions.gov.scot/sites/default/files/2026-03/2026_03_-_NHS_Employee_contribution_tier_bandings_from_1_April_2026.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "5.7 / 6.4 / 7.0 / 8.7 / 9.8 / 10.5 / 11.2 / 11.6 / 12.7",
+      "changes_next_fy": "1 April 2027"
+    },
+    {
+      "key": "hsc_pension_tiers_ni_2026_27",
+      "value": "5.2 / 6.7 / 8.5 / 10.0 / 10.9 / 12.7",
+      "unit": "% up to £13,259 / £28,854 / £35,155 / £52,778 / £67,668 / above",
+      "law": "HSC Pension Service",
+      "theme": "pensions",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NhsPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://hscpensions.hscni.net/hsc-pension-scheme/hsc-pension-members-section/membership-contributions-pay/",
+      "status": "current",
+      "change_frequency": "annual",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "5.2 / 6.7 / 8.5 / 10.0 / 10.9 / 12.7",
+      "changes_next_fy": "1 April 2027"
+    },
+    {
+      "key": "nhs_reform_offer_england_2026",
+      "value": "offer of 8 December 2026, first phase backdated to 1 April 2026",
+      "law": "NHS Employers",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NhsPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhsemployers.org/articles/agenda-change-pay-structure-reform-offer-england",
+      "status": "current",
+      "note": "Not applied to the scales. Union votes to mid-January 2027.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "offer of 8 December 2026, first phase backdated to 1 April 2026",
+      "changes_next_fy": "January 2027: vote results"
+    },
+    {
+      "key": "marriage_allowance_past_years_route",
+      "value": "form MATCF; 2022/23 closes 5 April 2027",
+      "law": "GOV.UK",
+      "theme": "income tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MarriageAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/marriage-allowance/how-to-apply",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "A claim for past years does not renew itself.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "form MATCF; 2022/23 closes 5 April 2027",
+      "changes_next_fy": "6 April 2027: 2023/24 becomes the oldest year"
+    },
+    {
+      "key": "hicbc_paye_deadline_2025_26",
+      "value": "31 January 2027",
+      "law": "GOV.UK",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/child-benefit-tax-charge/pay-the-charge",
+      "status": "current",
+      "change_frequency": "annual",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "31 January 2027",
+      "changes_next_fy": "1 February 2027"
+    },
+    {
+      "key": "low_earners_pension_payment_accept",
+      "value": "accept online or by phone within 4 years",
+      "law": "HMRC",
+      "theme": "pensions",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/low-earners-pension-payment/low-earners-pension-payment-what-you-need-to-know",
+      "status": "current",
+      "note": "Not paid automatically.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "accept online or by phone within 4 years"
+    },
+    {
+      "key": "paternity_after_shared_leave_ni",
+      "value": "not allowed",
+      "law": "nidirect",
+      "theme": "family",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/paternity-leave",
+      "status": "current",
+      "note": "Allowed in Great Britain since 6 April 2026.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "not allowed"
+    },
+    {
+      "key": "off_payroll_employer_ni_on_top",
+      "value": "employer NI and Apprenticeship Levy may not be deducted from the fee to the worker's company",
+      "law": "HMRC deemed employer responsibilities",
+      "theme": "income tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/IR35Calculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/fee-payer-responsibilities-under-the-off-payroll-working-rules",
+      "status": "current",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "employer NI and Apprenticeship Levy may not be deducted from the fee to the worker's company"
+    },
+    {
+      "key": "landlord_registration_england_regions",
+      "value": "West Midlands 15 December 2026 (deadline 14 March 2027) to South West 15 August 2027 (14 November 2027)",
+      "law": "GOV.UK",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/register-your-rental-property",
+      "status": "current",
+      "note": "£65 a property a year.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "West Midlands 15 December 2026 (deadline 14 March 2027) to South West 15 August 2027 (14 November 2027)",
+      "changes_next_fy": "Each region opens one month after the last until August 2027"
+    },
+    {
+      "key": "btl_average_fixed_rates",
+      "value": "5.63 / 6.01",
+      "unit": "% two-year / five-year, mid-October 2026",
+      "law": "Moneyfacts, reported by a broker",
+      "theme": "mortgages",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.foxdavidson.co.uk/finance-guide/buy-to-let-mortgage-rates/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "confidence": "medium",
+      "verified_date": "2026-12-26",
+      "official_value": "5.63 / 6.01",
+      "changes_next_fy": "January 2027"
+    },
+    {
+      "key": "overdraft_ear_santander_monzo",
+      "value": "39.94 / 19, 29 or 39",
+      "unit": "% EAR",
+      "law": "bank tariffs",
+      "theme": "banking",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://monzo.com/overdrafts",
+      "status": "current",
+      "note": "Checked 26 December 2026.",
+      "confidence": "medium",
+      "verified_date": "2026-12-26",
+      "official_value": "39.94 / 19, 29 or 39"
+    },
+    {
+      "key": "hcstc_daily_cap",
+      "value": "0.8",
+      "unit": "% of the amount borrowed a day",
+      "law": "FCA price cap",
+      "theme": "credit",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.fca.org.uk/news/press-releases/fca-confirms-price-cap-rules-payday-lenders",
+      "status": "current",
+      "note": "Total cost cap 100%.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "0.8"
+    },
+    {
+      "key": "money_transfer_card_longest",
+      "value": "15",
+      "unit": "months at 0% for a fee of about 4%",
+      "law": "MoneySavingExpert, 10 November 2026",
+      "theme": "credit",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.moneysavingexpert.com/credit-cards/money-transfers/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "confidence": "medium",
+      "verified_date": "2026-12-26",
+      "official_value": "15"
+    },
+    {
+      "key": "bus_ashp_install_cost_q3_2026",
+      "value": "12826 (10717 to 15461)",
+      "unit": "GBP median (middle half), July to September 2026",
+      "law": "DESNZ Boiler Upgrade Scheme statistics table Q1.1A",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/boiler-upgrade-scheme-statistics-november-2026",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "Ground source 34630 (22348 to 53345).",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "12826 (10717 to 15461)",
+      "changes_next_fy": "March 2027 release"
+    },
+    {
+      "key": "home_energy_scotland_heat_pump_grant",
+      "value": "7500 grant + 7500 interest-free loan; 1500 rural and island uplift",
+      "unit": "GBP",
+      "law": "Home Energy Scotland",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HeatPumpCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.homeenergyscotland.org/home-energy-scotland-grant-loan",
+      "status": "current",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "7500 grant + 7500 interest-free loan; 1500 rural and island uplift"
+    },
+    {
+      "key": "octopus_cosy_typical_saving",
+      "value": "82",
+      "unit": "GBP a year",
+      "law": "Octopus Energy",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://octopus.energy/smart/cosy-octopus/",
+      "status": "current",
+      "confidence": "medium",
+      "verified_date": "2026-12-26",
+      "official_value": "82"
+    },
+    {
+      "key": "court_fee_includes_interest",
+      "value": "issue fee is worked out on the claim plus interest",
+      "law": "Civil Proceedings Fees Order 2008, note to fee 1.1",
+      "theme": "courts",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CourtFeeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2008/1053/schedule/1",
+      "status": "current",
+      "note": "The track ignores interest (CPR 26.13).",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "issue fee is worked out on the claim plus interest"
+    },
+    {
+      "key": "court_application_fees_ew",
+      "value": "321 on notice / 126 by consent or without notice / 16 to vary a judgment / 19 certificate",
+      "unit": "GBP",
+      "law": "EX50",
+      "theme": "courts",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/civil-court-fees-ex50",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Warrant of control 96, attachment of earnings 139.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "321 on notice / 126 by consent or without notice / 16 to vary a judgment / 19 certificate"
+    },
+    {
+      "key": "simple_procedure_fee_scotland",
+      "value": "23 up to £300, 127 above",
+      "unit": "GBP from 1 April 2026",
+      "law": "Sheriff Court Fees Order 2026, item 16",
+      "theme": "courts",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ssi/2026/74/schedules",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "131 from 1 April 2027.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "23 up to £300, 127 above",
+      "changes_next_fy": "1 April 2027: £131"
+    },
+    {
+      "key": "small_claims_fees_ni",
+      "value": "49 / 81 / 113 / 163 / 244",
+      "unit": "GBP up to £300 / £500 / £1,000 / £3,000 / £5,000",
+      "law": "County Court fees NI from 1 April 2026",
+      "theme": "courts",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.justice-ni.gov.uk/publications/court-fees-1-april-2026",
+      "status": "current",
+      "change_frequency": "annual",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "49 / 81 / 113 / 163 / 244",
+      "changes_next_fy": "1 April 2027"
+    },
+    {
+      "key": "small_claims_median_wait",
+      "value": "39.4",
+      "unit": "weeks, July to September 2026",
+      "law": "Civil justice statistics quarterly",
+      "theme": "courts",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/civil-justice-statistics-quarterly-july-to-september-2026/civil-justice-statistics-quarterly-july-to-september-2026",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "39.4",
+      "changes_next_fy": "March 2027 release"
+    },
+    {
+      "key": "small_claims_mediation_compulsory",
+      "value": "claims up to £10,000",
+      "law": "GOV.UK",
+      "theme": "courts",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/make-court-claim-for-money/mediation",
+      "status": "current",
+      "note": "Free, by phone. Missing it can lead to the case being struck out.",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "claims up to £10,000"
+    },
+    {
+      "key": "wltp_real_world_gap",
+      "value": "21.1 petrol / 17.1 diesel",
+      "unit": "% more fuel than WLTP, cars registered in 2022",
+      "law": "European Commission",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://climate.ec.europa.eu/news-other-reads/news/publication-real-world-co2-emissions-and-fuel-consumption-cars-and-vans-collected-2022-2024-07-26_en",
+      "status": "current",
+      "change_frequency": "annual",
+      "confidence": "high",
+      "verified_date": "2026-12-26",
+      "official_value": "21.1 petrol / 17.1 diesel"
     }
   ],
   "status_summary": {
-    "current": 1782,
-    "retired": 24,
-    "historical": 24,
+    "current": 2420,
+    "retired": 27,
+    "historical": 33,
     "superseded_by_component": 4,
-    "superseded": 17,
-    "uncertain": 8
+    "superseded": 20,
+    "uncertain": 5
   },
   "theme_counts": {
     "minimum_wage": 18,

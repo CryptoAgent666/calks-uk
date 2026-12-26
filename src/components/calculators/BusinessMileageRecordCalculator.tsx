@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react'
+import NumberInput from '@/components/NumberInput'
 import { formatCurrency } from '@/utils'
 
 const MILEAGE_THRESHOLD = 10_000 // per tax year
@@ -117,7 +118,7 @@ export default function BusinessMileageRecordCalculator() {
   const totalClaim = years.reduce((s, y) => s + y.claim, 0)
 
   return (
-    <div className="space-y-6">
+    <div data-saves-itself className="space-y-6">
       <div className="flex items-center justify-between gap-2 flex-wrap"><h3 className="text-sm font-semibold">Mileage Log</h3><div className="flex items-center gap-2"><button onClick={downloadCsv} disabled={trips.length === 0} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium disabled:opacity-50">Download CSV</button><button onClick={addTrip} className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium">+ Add Trip</button></div></div>
       <div className="space-y-2">
         {trips.map((trip, i) => (
@@ -127,7 +128,7 @@ export default function BusinessMileageRecordCalculator() {
             <span className="text-xs">→</span>
             <input type="text" value={trip.to} onChange={(e) => updateTrip(i, 'to', e.target.value)} placeholder="To postcode" aria-label="End postcode" className="w-28 rounded-lg border border-input bg-background px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
             <input type="text" value={trip.purpose} onChange={(e) => updateTrip(i, 'purpose', e.target.value)} placeholder="Business purpose" aria-label="Business purpose" className="w-40 rounded-lg border border-input bg-background px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
-            <input type="number" min="0" value={trip.miles || ''} onChange={(e) => updateTrip(i, 'miles', parseMiles(e.target.value, trip.miles))} placeholder="Mi" aria-label="Miles each way" className="w-16 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-ring" />
+            <NumberInput min="0" value={trip.miles} onValue={(v) => updateTrip(i, 'miles', parseMiles(v, trip.miles))} placeholder="Mi" aria-label="Miles each way" className="w-16 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-ring" />
             <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={trip.return_trip} onChange={(e) => updateTrip(i, 'return_trip', e.target.checked)} className="h-4 w-4 rounded" />Return</label>
             <button type="button" aria-label={`Remove trip ${i + 1}`} onClick={() => removeTrip(i)} className="min-h-8 min-w-8 rounded-lg bg-muted hover:bg-destructive/10 text-xs">x</button>
           </div>

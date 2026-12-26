@@ -1,13 +1,14 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, ukCorporationTax, ukDividendTax, ukPersonalAllowance } from '@/utils'
 import { incomeTaxFor, type TaxRegion } from '@/data/scottish-income-tax'
+import { STUDENT_LOANS, loanDeduction, type StudentLoanPlan } from '@/data/uk-paye'
 
 // Profit levels for the side-by-side table under the calculator (#by-profit). The table was a
 // separate page, sole-trader-vs-ltd-comparison-calculator, until December 2026; it now uses the
 // same calculate() as the interactive part, so the two cannot disagree.
 const TABLE_PROFITS = [20_000, 30_000, 40_000, 50_000, 60_000, 75_000, 100_000]
 
-function calculate(profit: number, region: TaxRegion) {
+function calculate(profit: number, region: TaxRegion, plan: StudentLoanPlan = 'none') {
   // SOLE TRADER
   const stTax = incomeTaxFor(region, profit)
   let stClass4 = 0
@@ -17,7 +18,11 @@ function calculate(profit: number, region: TaxRegion) {
   // charge applies; voluntary Class 2 (£3.65/wk) is opt-in and not modelled here.
   const stClass2 = 0
   const stTotal = stTax + stClass4 + stClass2
-  const stTakeHome = profit - stTotal
+  // Student loan through Self Assessment (SI 2009/470 reg 29): a sole trader repays on the whole profit, a director
+  // on salary plus dividends, which count only when unearned income is over £2,000 a year.
+  const loan = STUDENT_LOANS[plan]
+  const stLoan = loanDeduction(profit, loan, 'annual')
+  const stTakeHome = profit - stTotal - stLoan
 
   // LIMITED COMPANY (optimal salary £12,570 + dividends)
   // Below about £14,900 of profit the company cannot cover £12,570, employer NI and its running
@@ -38,20 +43,22 @@ function calculate(profit: number, region: TaxRegion) {
   // (above £125,140, all) of the £12,570 salary becomes taxable.
   const ltdSalaryTax = incomeTaxFor(region, ltdSalary, ukPersonalAllowance(ltdSalary + ltdDividends))
   const ltdTotal = ltdCorpTax + ltdDivTax + ltdSalaryTax + ltdEmployerNI + ltdAccountancy
-  const ltdTakeHome = profit - ltdTotal
+  const ltdLoan = loanDeduction(ltdSalary + (ltdDividends > 2_000 ? ltdDividends : 0), loan, 'annual')
+  const ltdTakeHome = profit - ltdTotal - ltdLoan
 
   const saving = ltdTakeHome - stTakeHome
   const ltdBetter = saving > 0
 
-  return { stTax, stClass4, stClass2, stTotal, stTakeHome, ltdSalary, ltdEmployerNI, ltdCorpTax, ltdDividends, ltdDivTax, ltdSalaryTax, ltdAccountancy, ltdTotal, ltdTakeHome, saving, ltdBetter }
+  return { stTax, stClass4, stClass2, stTotal, stTakeHome, ltdSalary, ltdEmployerNI, ltdCorpTax, ltdDividends, ltdDivTax, ltdSalaryTax, ltdAccountancy, ltdTotal, ltdTakeHome, saving, ltdBetter, stLoan, ltdLoan }
 }
 
 export default function SoleTraderVsLtdCalculator() {
   const [profit, setProfit] = useState('60,000')
   const [region, setRegion] = useState<TaxRegion>('ruk')
+  const [plan, setPlan] = useState<StudentLoanPlan>('none')
 
   const p = parseFloat(profit.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(p, region), [p, region])
+  const result = useMemo(() => calculate(p, region, plan), [p, region, plan])
   const table = useMemo(() => TABLE_PROFITS.map((profit) => ({ profit, ...calculate(profit, region) })), [region])
 
   return (
@@ -67,6 +74,12 @@ export default function SoleTraderVsLtdCalculator() {
         <select value={region} onChange={(e) => setRegion(e.target.value as TaxRegion)} aria-label="Where you pay Income Tax" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
           <option value="ruk">England, Wales or NI</option>
           <option value="scotland">Scotland</option>
+        </select>
+      </div>
+      <div>
+        <label className="block text-sm font-medium mb-2">Student loan</label>
+        <select value={plan} onChange={(e) => setPlan(e.target.value as StudentLoanPlan)} aria-label="Student loan" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
+          {(Object.keys(STUDENT_LOANS) as StudentLoanPlan[]).map((k) => <option key={k} value={k}>{STUDENT_LOANS[k].label}</option>)}
         </select>
       </div>
 
@@ -87,12 +100,13 @@ export default function SoleTraderVsLtdCalculator() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div className="rounded-xl border border-border p-4 space-y-1">
               <p className="font-semibold mb-2">Sole Trader Breakdown</p>
               <p>Income Tax: <span className="float-right">{formatCurrency(result.stTax)}</span></p>
               <p>Class 4 NI: <span className="float-right">{formatCurrency(result.stClass4)}</span></p>
               <p>Class 2 NI: <span className="float-right">{formatCurrency(result.stClass2)}</span></p>
+              {plan !== 'none' && <p>Student loan: <span className="float-right">{formatCurrency(result.stLoan)}</span></p>}
             </div>
             <div className="rounded-xl border border-border p-4 space-y-1">
               <p className="font-semibold mb-2">Ltd Company Breakdown</p>
@@ -101,11 +115,12 @@ export default function SoleTraderVsLtdCalculator() {
               {result.ltdSalaryTax > 0 && <p>Income Tax on salary: <span className="float-right">{formatCurrency(result.ltdSalaryTax)}</span></p>}
               <p>Employer NI: <span className="float-right">{formatCurrency(result.ltdEmployerNI)}</span></p>
               <p>Accountancy: <span className="float-right">{formatCurrency(result.ltdAccountancy)}</span></p>
+              {plan !== 'none' && <p>Student loan: <span className="float-right">{formatCurrency(result.ltdLoan)}</span></p>}
             </div>
           </div>
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Ltd assumes: {formatCurrency(result.ltdSalary)} salary + dividends, ~£1,200 accountancy, and that you draw all the profit each year. {region === 'scotland' ? 'Scottish rates apply to a sole trader’s profits but not to dividends, so on 2026/27 rates the company comes out ahead between about £55,000 and £76,000 of profit and again between about £108,000 and £143,000. Elsewhere the sole trader keeps more.' : 'On 2026/27 rates that leaves the sole trader ahead at every level of profit: dividend tax, 15% employer NI from £5,000 and the accountancy fee outweigh the National Insurance and Income Tax saved.'} Beyond the tax, a company still wins on limited liability, retained profits, timing dividends across tax years, splitting shares with a spouse and employer pension contributions. Consider IR35, admin burden and mortgage implications.</p>
+            <p>Ltd assumes: {formatCurrency(result.ltdSalary)} salary + dividends, ~£1,200 accountancy, and that you draw all the profit each year. {plan !== 'none' ? 'A sole trader repays a student loan on the whole profit, a director only on salary and dividends, so a loan moves the result towards the company. Lower repayments are not all gain, because the debt lasts longer.' : region === 'scotland' ? 'Scottish rates apply to a sole trader’s profits but not to dividends, so on 2026/27 rates the company comes out ahead between about £55,000 and £76,000 of profit and again between about £108,000 and £143,000. Elsewhere the sole trader keeps more.' : 'On 2026/27 rates that leaves the sole trader ahead at every level of profit: dividend tax, 15% employer NI from £5,000 and the accountancy fee outweigh the National Insurance and Income Tax saved.'} Beyond the tax, a company still wins on limited liability, retained profits, timing dividends across tax years, splitting shares with a spouse and employer pension contributions. Consider IR35, admin burden and mortgage implications.</p>
           </div>
         </div>
       )}
@@ -127,7 +142,7 @@ export default function SoleTraderVsLtdCalculator() {
             ))}</tbody>
           </table>
         </div>
-        <p className="text-xs text-muted-foreground">Same assumptions as above, with all profit drawn each year. Ltd tax &amp; costs = Corporation Tax + dividend tax + employer NI + £1,200 accountancy. The £1,135.50 of employer NI on the £12,570 salary is due because the £10,500 Employment Allowance cannot be claimed when the director is the company&apos;s only employee paid above the £5,000 secondary threshold. The sole trader column carries no accountancy cost, although a sole trader who uses an accountant pays for that too. The last column is the Ltd take-home minus the sole trader take-home.</p>
+        <p className="text-xs text-muted-foreground">Same assumptions as above, with all profit drawn each year and no student loan. Ltd tax &amp; costs = Corporation Tax + dividend tax + employer NI + £1,200 accountancy. The £1,135.50 of employer NI on the £12,570 salary is due because the £10,500 Employment Allowance cannot be claimed when the director is the company&apos;s only employee paid above the £5,000 secondary threshold. The sole trader column carries no accountancy cost, although a sole trader who uses an accountant pays for that too. The last column is the Ltd take-home minus the sole trader take-home.</p>
       </section>
     </div>
   )

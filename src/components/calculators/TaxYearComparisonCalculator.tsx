@@ -206,13 +206,13 @@ export default function TaxYearComparisonCalculator() {
           <div className={`rounded-2xl p-6 text-center ${result.delta >= 0 ? 'bg-green-100/60 dark:bg-green-950/60' : 'bg-destructive/10'}`}>
             <p className="text-sm text-muted-foreground">Take-home change in 2026/27 vs 2025/26</p>
             <p className={`text-3xl font-bold mt-1 ${result.delta >= 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>
-              {result.delta >= 0 ? '+' : '−'}{formatCurrency(Math.abs(result.delta))}
+              {Math.abs(result.delta) < 0.005 ? '' : result.delta > 0 ? '+' : '−'}{formatCurrency(Math.abs(result.delta))}
             </p>
             <p className="text-sm text-muted-foreground mt-1">
               {Math.abs(result.delta) < 0.01
                 ? (region === 'scotland'
                   ? 'No change at this income: the Scottish band changes only reach salaries above £15,397'
-                  : 'No change: rUK thresholds are frozen until April 2031')
+                  : 'No change: the thresholds are frozen until April 2031')
                 : `${formatCurrency(Math.abs(result.delta) / 12)}/month ${result.delta >= 0 ? 'better' : 'worse'} off`}
             </p>
           </div>
@@ -246,7 +246,7 @@ export default function TaxYearComparisonCalculator() {
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p className="font-medium text-foreground">What actually changed in April 2026:</p>
-            <p>• rUK income tax and NI thresholds frozen until April 2031, so inflation quietly raises your real tax burden ("fiscal drag")</p>
+            <p>• NI thresholds, and income tax thresholds in England, Wales and Northern Ireland, frozen until April 2031, so inflation quietly raises your real tax burden ("fiscal drag")</p>
             <p>• Scottish starter and basic bands raised: £1,140 more taxed at 19% instead of 20% and £2,035 more at 20% instead of 21%, worth up to £31.75 a year</p>
             <p>• Student loan thresholds up: Plan 1 → £26,900, Plan 2 → £29,385, Plan 4 → £33,795 (repayments fall slightly)</p>
             <p>• Dividend tax +2pp: basic 10.75%, higher 35.75% (Budget 2025)</p>

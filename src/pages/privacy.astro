@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getWebPageSchema, getBreadcrumbSchema } from '@/utils/seo'
 
 const schemas = [
-  getWebPageSchema('Privacy Policy', 'How Calks.uk handles your data. All calculations run in your browser, and the figures you enter are not collected.', '/privacy/', '2026-12-25'),
+  getWebPageSchema('Privacy Policy', 'How Calks.uk handles your data. All calculations run in your browser, and the figures you enter are not collected.', '/privacy/', '2026-12-26'),
   getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Privacy Policy', url: '/privacy/' },
@@ -26,7 +26,7 @@ const schemas = [
     <div class="prose prose-neutral dark:prose-invert max-w-none space-y-6">
       <section>
         <h2 class="text-xl font-semibold mt-8 mb-3">Summary</h2>
-        <p><strong>All calculations run entirely in your browser.</strong> We do not collect, store, process or transmit any of the numbers you enter into our calculators. Your financial data never leaves your device.</p>
+        <p><strong>All calculations run entirely in your browser.</strong> We do not collect, store, process or transmit any of the numbers you enter into our calculators. Your browser keeps them in the open tab only, so that Back does not lose them. Your financial data never leaves your device.</p>
       </section>
 
       <section>
@@ -87,6 +87,7 @@ const schemas = [
         <h2 class="text-xl font-semibold mt-8 mb-3">Data Retention</h2>
         <p>Since we do not collect personal data from calculator usage, there is nothing to retain or delete. For analytics data collected by Google Analytics, data is retained according to Google's standard retention policy (14 months by default). Advertising data is managed by Google AdSense under their own data retention policies.</p>
         <p>Your light or dark theme, your favourite and recently viewed calculators and any trips you save in the business mileage record are stored in your browser's localStorage on your device. You can clear them at any time through your browser settings. They are never sent to our servers.</p>
+        <p>What you enter in a calculator is also kept in that browser tab (sessionStorage), so that your figures are still there when you press Back. It stays on your device and goes when you close the tab.</p>
       </section>
 
       <section>

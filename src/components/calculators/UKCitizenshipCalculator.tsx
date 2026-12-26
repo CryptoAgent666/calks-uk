@@ -132,7 +132,7 @@ export default function UKCitizenshipCalculator() {
             {result.characterRisk ? (
               <><p className="text-lg font-bold text-primary">Get legal advice before you pay</p><p className="text-sm text-muted-foreground mt-1">{illegalEntry ? 'The Home Office normally refuses citizenship after illegal entry, however long ago it was. There are exceptions, for example for people who were trafficked.' : 'The Home Office weighs this under its good character rules and may refuse.'} The time rules are met from {result.eligibleDate}.</p></>
             ) : result.eligible ? (
-              <><p className="text-lg font-bold text-green-700 dark:text-green-400">You meet the time rules checked here</p><p className="text-sm text-muted-foreground mt-1">Since {result.eligibleDate}. The Home Office decides.</p></>
+              <><p className="text-lg font-bold text-green-800 dark:text-green-400">You meet the time rules checked here</p><p className="text-sm text-muted-foreground mt-1">Since {result.eligibleDate}. The Home Office decides.</p></>
             ) : result.waitOver ? (
               <><p className="text-lg font-bold text-primary">Not ready yet</p><p className="text-sm text-muted-foreground mt-1">The waiting time is over, but {result.blockers.join(', and ')}.</p></>
             ) : (

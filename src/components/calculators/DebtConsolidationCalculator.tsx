@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import NumberInput from '@/components/NumberInput'
 import { formatCurrency } from '@/utils'
 
 type Debt = { balance: number; apr: number; monthly: number }
@@ -92,9 +93,9 @@ export default function DebtConsolidationCalculator() {
         {debts.map((d, i) => (
           <div key={i} className="flex items-center gap-2">
             <span className="hidden sm:inline w-12 text-xs text-muted-foreground">#{i + 1}</span>
-            <div className="relative flex-1"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><input type="number" min="0" value={d.balance || ''} onChange={(e) => updateDebt(i, 'balance', parseFloat(e.target.value)||0)} placeholder="Balance" aria-label={`Debt ${i + 1} balance`} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
-            <input type="number" min="0" max="50" step="0.1" value={d.apr || ''} onChange={(e) => updateDebt(i, 'apr', parseFloat(e.target.value)||0)} placeholder="APR%" aria-label={`Debt ${i + 1} APR %`} className="w-16 sm:w-20 rounded-lg border border-input bg-background px-2 py-2 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
-            <div className="relative w-20 sm:w-24"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><input type="number" min="0" value={d.monthly || ''} onChange={(e) => updateDebt(i, 'monthly', parseFloat(e.target.value)||0)} placeholder="Monthly" aria-label={`Debt ${i + 1} monthly payment`} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+            <div className="relative flex-1"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><NumberInput min="0" value={d.balance} onValue={(v) => updateDebt(i, 'balance', parseFloat(v) || 0)} placeholder="Balance" aria-label={`Debt ${i + 1} balance`} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+            <NumberInput min="0" max="50" step="0.1" value={d.apr} onValue={(v) => updateDebt(i, 'apr', parseFloat(v) || 0)} placeholder="APR%" aria-label={`Debt ${i + 1} APR %`} className="w-16 sm:w-20 rounded-lg border border-input bg-background px-2 py-2 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+            <div className="relative w-20 sm:w-24"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><NumberInput min="0" value={d.monthly} onValue={(v) => updateDebt(i, 'monthly', parseFloat(v) || 0)} placeholder="Monthly" aria-label={`Debt ${i + 1} monthly payment`} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
             <button onClick={() => removeDebt(i)} aria-label={`Remove debt ${i + 1}`} className="w-7 px-2 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
           </div>
         ))}

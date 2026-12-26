@@ -1,11 +1,19 @@
 ---
 /**
- * Keeps what the visitor entered before the calculator finished loading.
+ * Keeps what the visitor entered: before the calculator finished loading, and after Back.
  *
  * The HTML shows working-looking fields before React attaches to them. A number typed in that gap,
  * or a drop-down the browser restores after Back or a discarded tab, stayed in the field while the
  * result was still worked out from the defaults. This script notes such fields and clicks, waits
  * until React owns them, then repeats them as real changes, one at a time.
+ *
+ * Back: a browser that kept the page in memory shows it unchanged. Otherwise it loads the page again and
+ * fills the fields itself, which fails here: Chrome does not save a field whose value equals its value
+ * attribute, and React keeps the two equal. The same goes for a tab that a phone closed in the background.
+ * So the visitor's steps (this field to 300, that button) are noted in order, kept in sessionStorage for
+ * this tab, and repeated in the same way, from the address the visitor started at: Copy link and the tabs
+ * put later choices in the address.
+ * A calculator that saves its own data is left out with data-saves-itself, a random draw with data-once.
  *
  * Repeated events are not trusted events, so analytics.ts does not count them as a use.
  */
@@ -22,6 +30,21 @@
         e.preventDefault()
         var plain = e.data.replace(/[£,\s]/g, '')
         if (plain) document.execCommand('insertText', false, plain)
+      })
+    }
+    // An iPhone opens its full keyboard for a number field. Large digit keys do, unless a minus sign may be needed: they have none.
+    root.addEventListener('focusin', function (e) {
+      var el = e.target
+      if (el.type === 'number' && !el.hasAttribute('inputmode') && el.min !== '' && +el.min >= 0) el.inputMode = 'decimal'
+    })
+    // Those keys have one mark for the decimals, and in many regions it is a comma. The page is in English, so Safari
+    // drops the comma from a number field before any input event shows it, and in a text field the calculator reads it
+    // as a thousands mark: "22,5" became 225.
+    if (/iPhone/.test(navigator.userAgent)) {
+      root.addEventListener('keydown', function (e) {
+        if (e.key !== ',' || e.target.inputMode !== 'decimal') return
+        e.preventDefault()
+        if (e.target.value.indexOf('.') < 0) document.execCommand('insertText', false, '.')
       })
     }
     // "300k" and "1.2m" in a field with a £ sign or a £ in its label become the full amount at once. Otherwise they were read as £300 and £1.20.
@@ -66,12 +89,19 @@
     function isToggle(el) {
       return el.type === 'checkbox' || el.type === 'radio'
     }
+    function placeOf(el) {
+      return [].indexOf.call(root.querySelectorAll(ALL), el)
+    }
+    function nameOf(el) {
+      return (el.getAttribute('aria-label') || el.id || (el.tagName === 'BUTTON' ? el.textContent : '')).trim().slice(0, 40)
+    }
     function keep(el, last) {
       var old = kept.filter(function (k) { return k.el === el })[0]
       if (old && last) kept.splice(kept.indexOf(old), 1)
-      var item = last || !old ? { el: el, at: [].indexOf.call(root.querySelectorAll(ALL), el) } : old
+      var item = last || !old ? { el: el, at: placeOf(el), name: nameOf(el) } : old
       item.want = isToggle(el) ? el.checked : el.value
       if (item !== old || last) kept.push(item)
+      return item
     }
     function changed(el) {
       if (isToggle(el)) return el.checked !== el.defaultChecked
@@ -82,47 +112,99 @@
     function scan() {
       root.querySelectorAll('input,select,textarea').forEach(function (el) {
         if (owned(el) || !changed(el)) return
-        if (!mixed || kept.some(function (k) { return k.el === el })) return keep(el, false)
+        if (!back || kept.some(function (k) { return k.el === el })) return keep(el, false)
         if (isToggle(el)) el.checked = el.defaultChecked
         else if (el.tagName !== 'SELECT') el.value = el.defaultValue
         else el.selectedIndex = Math.max(0, [].findIndex.call(el.options, function (o) { return o.defaultSelected }))
       })
     }
-    // After Back the browser fills the starting fields by position. If a button or a drop-down had changed
-    // which fields there were, feet would come back as centimetres. Remember that, and start afresh then.
-    var MIXED = 'calc-fields-changed:' + location.pathname
-    var mixed = false
-    try { mixed = !!sessionStorage.getItem(MIXED); sessionStorage.removeItem(MIXED) } catch (e) {}
-    function shape() {
-      return [].map.call(root.querySelectorAll('input,select,textarea'), function (el) {
-        return el.type + (el.getAttribute('aria-label') || el.id)
-      }).join()
+    // The visitor's steps, in order. Too many to repeat: none, so that Back starts afresh.
+    var STORE = 'calc-steps:' + location.pathname
+    var steps = []
+    var tooMany = false
+    var back = null
+    var start = location.search + location.hash
+    try {
+      var visit = performance.getEntriesByType('navigation')[0]
+      var saved = JSON.parse(sessionStorage.getItem(STORE))
+      // Not left: the phone closed the tab while the visitor was in another app. Reloading the page starts afresh.
+      // The query it was left with must be the one we are on: ?salary=72000 is another calculation.
+      if (saved && saved.address === location.search && ((visit && visit.type === 'back_forward') || !saved.left)) {
+        back = saved.steps
+        start = saved.start
+        // The prototype's method, so that gtag does not count a page view.
+        if (start !== location.search + location.hash) History.prototype.replaceState.call(history, history.state, '', location.pathname + start)
+      } else sessionStorage.removeItem(STORE)
+    } catch (e) {}
+    if (back) { kept = back; steps = back.slice() }
+    // A step is noted when it is made, so repeating it must not note it again.
+    var quiet = false
+    function note(el) {
+      if (quiet || tooMany || root.querySelector('[data-saves-itself]') || el.closest('[data-once]')) return
+      var last = steps[steps.length - 1]
+      var step = { at: placeOf(el), name: nameOf(el) }
+      if (el.tagName !== 'BUTTON') {
+        step.want = isToggle(el) ? el.checked : el.value
+        // Typing is one step. A choice is not: Scotland and then England again has reset other fields on the way.
+        if (el.tagName !== 'SELECT' && !isToggle(el) && last && last.at === step.at && last.name === step.name) steps.pop()
+      }
+      steps.push(step)
+      if (steps.length > 200) { tooMany = true; steps = [] }
+      // Safari sends no pagehide when a page is left before it has finished loading.
+      if (document.readyState !== 'complete') save(true)
     }
-    var firstShape = shape()
-    var pressed = false
+    function save(left) {
+      try {
+        if (!steps.length && !tooMany) return sessionStorage.removeItem(STORE)
+        sessionStorage.setItem(STORE, JSON.stringify({ left: left, address: location.search, start: start, steps: steps }))
+        return true
+      } catch (e) {}
+    }
+    // A link in the text can open a tab of the calculator too.
+    addEventListener('hashchange', function () {
+      var tab = document.getElementById('tab-' + location.hash.slice(1))
+      if (tab && root.contains(tab)) note(tab)
+    })
+    // A phone can close a tab in the background without a pagehide. A page that is left is hidden after its pagehide.
+    var gone = false
+    document.addEventListener('visibilitychange', function () { if (document.hidden && !gone) save(false) })
     addEventListener('pagehide', function () {
-      if (!pressed && shape() === firstShape) return
-      try { sessionStorage.setItem(MIXED, '1') } catch (e) {}
-      // Chrome can fill the fields after this script has looked, but it does not save a field marked like this.
+      gone = true
+      if (!save(true)) return
+      // Only one of us should fill the fields: a browser does not save a field marked like this. Not in Safari: it sets
+      // such a field back to its default when it shows the page from memory again. It fills fields early enough for scan().
+      if (navigator.vendor.indexOf('Apple') === 0) return
       root.querySelectorAll('input,select,textarea').forEach(function (el) { el.autocomplete = 'off' })
     })
     function onEvent(e) {
       var el = e.target
       if (!el || !el.closest) return
+      // React acts on the click of a tick box and on the change of a drop-down: note the step just before.
+      if (root.contains(el) && !el.closest('[data-ga-ignore]')) {
+        var button = e.type === 'click' && el.closest('button')
+        if (button || (el.type !== 'hidden' && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && e.type === (isToggle(el) ? 'click' : el.tagName === 'SELECT' ? 'change' : 'input'))) note(button || el)
+      }
       if (e.type === 'click') el = el.closest('button')
       else if (!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el = null
       if (!el || !root.contains(el)) return
       // While the queue is being repeated, only a field still waiting in it can go out of date.
-      if (!done || kept.some(function (k) { return k.el === el })) keep(el, true)
+      // A saved step being repeated is not the visitor: it must not replace a newer figure that waits for the same field.
+      if (!quiet && (!done || kept.some(function (k) { return k.el === el }))) keep(el, true).noted = true
     }
     // React stops a click it cannot handle yet, so a click that gets this far on its own button is done.
     function onHandled(e) {
       var el = e.target.closest && e.target.closest('button')
-      if (el && root.contains(el) && !el.closest('[data-ga-ignore]')) pressed = true
       if (el && (owned(el) || !el.isConnected)) kept = kept.filter(function (k) { return k.el !== el })
     }
     function repeat(item) {
       var el = item.el
+      if (!el) {
+        var all = [].slice.call(root.querySelectorAll(ALL))
+        el = all[item.at]
+        if (!el || nameOf(el) !== item.name) el = item.name && all.filter(function (x) { return nameOf(x) === item.name })[0]
+        // Not the form it was: stop here. The fields and the result still agree.
+        if (!el) { kept = []; steps = []; tooMany = true; return }
+      }
       // An earlier change can take a field away: Wales has no London rate to choose.
       if (!el.isConnected) return
       if (el.tagName === 'BUTTON') return el.click()
@@ -145,20 +227,37 @@
       setValue(el, item.want)
       el.dispatchEvent(new Event('input', { bubbles: true }))
     }
+    // React owns a field a moment before it can act on it, and stops an event that comes in between.
+    // So an event nobody uses shows whether it is ready: does it get out again?
+    function answers(el) {
+      var heard = false
+      function hear() { heard = true }
+      document.addEventListener('contextmenu', hear)
+      el.dispatchEvent(new Event('contextmenu', { bubbles: true }))
+      document.removeEventListener('contextmenu', hear)
+      return heard
+    }
+    var settled = false
     function wait(left) {
       var el = root.querySelector(ALL)
       // React takes the fields over one by one, so the first one alone does not show it has finished.
-      if (el && [].every.call(root.querySelectorAll(ALL), owned)) {
+      if (el && [].every.call(root.querySelectorAll(ALL), owned) && answers(el)) {
+        // A calculator reads its link (?salary=72000) just after it has started. Repeat the steps after that, or the link wins.
+        if (!settled) { settled = true; return setTimeout(function () { wait(left) }, 50) }
         done = true
-        // React replaces the fields when its first render differs from the HTML: find them by place.
+        // React replaces the fields when its first render differs from the HTML: find them by place. The name must match too:
+        // after a quick tap on another tab, a field of that tab is in the same place.
         kept.forEach(function (item) {
+          if (!item.el) return
           var now = item.el.isConnected ? item.el : root.querySelectorAll(ALL)[item.at]
-          if (now && now.tagName === item.el.tagName && now.type === item.el.type) item.el = now
+          if (now && now.tagName === item.el.tagName && now.type === item.el.type && nameOf(now) === item.name) item.el = now
         })
         ;(function next() {
           var item = kept.shift()
           if (!item) return
+          quiet = item.noted || !item.el
           repeat(item)
+          quiet = false
           setTimeout(next, 0)
         })()
       } else if (left) {
@@ -170,7 +269,15 @@
     // Capture phase: React hides events it is not ready for from every later listener.
     ;['input', 'change', 'click'].forEach(function (t) { document.addEventListener(t, onEvent, true) })
     document.addEventListener('click', onHandled)
-    addEventListener('pageshow', function () { if (!done) scan() })
+    addEventListener('pageshow', function () {
+      gone = false
+      if (!done) return scan()
+      // Without storage the browser fills the fields, sometimes after React has read them.
+      root.querySelectorAll('input:not([type=checkbox]):not([type=radio]),select,textarea').forEach(function (el) {
+        var now = props(el)
+        if (now && now.value !== undefined && String(now.value) !== el.value) repeat({ el: el, want: el.value })
+      })
+    })
     root.addEventListener('astro:hydrate', function () { wait(400) }, true)
   })()
 </script>

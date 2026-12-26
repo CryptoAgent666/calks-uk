@@ -82,7 +82,7 @@ export default function WaistHipRatioCalculator() {
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Waist-to-Hip Ratio</p>
             <p className="text-4xl font-bold text-primary mt-1">{result.ratio.toFixed(2)}</p>
-            <p className={`text-lg font-semibold mt-1 ${result.atOrAbove ? 'text-destructive' : result.whtr !== null && !result.waistFlag && !result.lowWaist ? 'text-green-700 dark:text-green-400' : 'text-foreground'}`}>{result.atOrAbove ? 'At or above the WHO cut-off' : 'Below the WHO cut-off'}</p>
+            <p className={`text-lg font-semibold mt-1 ${result.atOrAbove ? 'text-destructive' : result.whtr !== null && !result.waistFlag && !result.lowWaist ? 'text-green-800 dark:text-green-400' : 'text-foreground'}`}>{result.atOrAbove ? 'At or above the WHO cut-off' : 'Below the WHO cut-off'}</p>
             {!result.atOrAbove && result.waistFlag && <p className="text-sm text-destructive mt-1">But your waist measurement is in a raised range, so do not read this ratio on its own.</p>}
           </div>
           {result.lowWaist && (

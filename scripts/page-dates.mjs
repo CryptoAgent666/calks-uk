@@ -38,30 +38,24 @@ export function fingerprint(html) {
 }
 
 /** Fingerprint of every page in the built sitemaps: { 'https://…/': hash } */
-export function fingerprints(root, read = fingerprint) {
+export function fingerprints(root) {
   const dist = resolve(root, 'dist')
   const out = {}
   for (const f of readdirSync(dist).filter((n) => /^sitemap-\d+\.xml$/.test(n)).sort()) {
     for (const [, url] of readFileSync(resolve(dist, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
-      out[url] = read(readFileSync(resolve(dist, `.${new URL(url).pathname}index.html`), 'utf8'))
+      out[url] = fingerprint(readFileSync(resolve(dist, `.${new URL(url).pathname}index.html`), 'utf8'))
     }
   }
   return out
 }
 
-/** The same page with the "Trending" badge that 26 pages carried until 26 December 2026. Taking the
- *  badge off is not a change to the page. Delete this and its use once that deploy is live. */
-export const withOldBadge = (html) =>
-  fingerprint(html.replace(/<h1[^>]*>[^<]*<\/h1>(\s*<span[^>]*text-primary[^>]*>[^<]*<\/span>)?/, '$& <span>Trending</span> '))
-
 /** Keep the date of unchanged pages, date the others today. */
-export function datePages(now, previous, today, alike = {}) {
+export function datePages(now, previous, today) {
   const pages = {}
   const changed = []
   for (const [url, h] of Object.entries(now)) {
     const old = previous[url]
     if (old?.h === h) pages[url] = old
-    else if (old && old.h === alike[url]) pages[url] = { h, d: old.d }
     else {
       pages[url] = { h, d: today }
       changed.push(url)

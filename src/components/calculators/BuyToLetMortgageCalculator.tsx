@@ -28,7 +28,7 @@ function calculate(propertyPrice: number, deposit: number, interestRate: number,
   const requiredICR = (BORROWERS[borrower] ?? BORROWERS.higher).icr
   const stressedInterest = (mortgage * stressRate / 100) / 12
   const stressedICR = stressedInterest > 0 ? (monthlyRent / stressedInterest) * 100 : 0
-  const meetsStressTest = stressedInterest > 0 && stressedICR >= requiredICR
+  const meetsStressTest = mortgage <= 0 || (stressedInterest > 0 && stressedICR >= requiredICR)
   const rentNeeded = stressedInterest * requiredICR / 100
   const maxLoanFromRent = stressRate > 0 ? (monthlyRent * 12) / (requiredICR / 100) / (stressRate / 100) : 0
 
@@ -82,7 +82,7 @@ export default function BuyToLetMortgageCalculator() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">LTV</p><p className="text-lg font-bold">{formatPercent(result.ltv)}</p></div>
-            <div className={`rounded-xl p-3 text-center ${result.meetsStressTest ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Rental Cover at {result.stressRate.toFixed(2)}%</p><p className={`text-lg font-bold ${result.meetsStressTest ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatPercent(result.stressedICR)}</p><p className="text-xs text-muted-foreground">{result.meetsStressTest ? 'Meets' : 'Below'} {result.requiredICR}%</p></div>
+            <div className={`rounded-xl p-3 text-center ${result.meetsStressTest ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Rental Cover at {result.stressRate.toFixed(2)}%</p><p className={`text-lg font-bold ${result.meetsStressTest ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{result.mortgage > 0 ? formatPercent(result.stressedICR) : 'No loan'}</p><p className="text-xs text-muted-foreground">{result.mortgage > 0 ? `${result.meetsStressTest ? 'Meets' : 'Below'} ${result.requiredICR}%` : 'Nothing to test'}</p></div>
             <div className={`rounded-xl p-3 text-center ${result.monthlyProfit > 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Monthly Cashflow (before costs and tax)</p><p className={`text-lg font-bold ${result.monthlyProfit > 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(result.monthlyProfit)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Mortgage</p><p className="text-lg font-bold">{formatCurrency(result.mortgage)}</p></div>
           </div>
@@ -91,7 +91,7 @@ export default function BuyToLetMortgageCalculator() {
               <tr className="border-b border-border/50"><td className="py-2">Stressed interest ({result.stressRate.toFixed(2)}%)</td><td className="text-right tabular-nums">{formatCurrency(result.stressedInterest)}/month</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Rent needed for {result.requiredICR}% cover</td><td className="text-right tabular-nums">{formatCurrency(result.rentNeeded)}/month</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Maximum loan the rent supports (lenders also cap the LTV, typically at 75%)</td><td className="text-right tabular-nums font-semibold">{formatCurrency(result.maxLoanFromRent)}</td></tr>
-              <tr><td className="py-2">Cover at your pay rate ({r.toFixed(2)}%)</td><td className="text-right tabular-nums">{formatPercent(result.payRateCover)}</td></tr>
+              <tr><td className="py-2">Cover at your pay rate ({r.toFixed(2)}%)</td><td className="text-right tabular-nums">{result.mortgage > 0 ? formatPercent(result.payRateCover) : 'No loan'}</td></tr>
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">

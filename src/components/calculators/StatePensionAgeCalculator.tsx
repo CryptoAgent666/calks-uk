@@ -130,7 +130,7 @@ export default function StatePensionAgeCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className={`rounded-2xl p-6 text-center ${result.reached ? 'bg-green-100 dark:bg-green-950' : 'bg-primary/10'}`}>
             {result.reached ? (
-              <><p className="text-lg font-bold text-green-700 dark:text-green-400">You've reached State Pension age!</p><p className="text-sm text-muted-foreground mt-1">You reached it on {result.spaDate}, at {result.spaAge}</p></>
+              <><p className="text-lg font-bold text-green-800 dark:text-green-400">You've reached State Pension age!</p><p className="text-sm text-muted-foreground mt-1">You reached it on {result.spaDate}, at {result.spaAge}</p></>
             ) : (
               <><p className="text-sm text-muted-foreground">Your State Pension Age</p><p className="text-4xl font-bold text-primary mt-1">{result.spaAge}</p><p className="text-sm text-muted-foreground mt-1">{result.spaDate}</p><p className="text-sm text-muted-foreground">{result.daysUntil.toLocaleString('en-GB')} days ({result.yearsUntil} years) to go</p></>
             )}

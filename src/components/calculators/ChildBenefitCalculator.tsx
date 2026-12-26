@@ -60,7 +60,7 @@ export default function ChildBenefitCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p>First child: <span className="font-medium text-foreground">{formatCurrency(CHILD_BENEFIT_ELDEST)}/week</span></p>
             <p>Each additional child: <span className="font-medium text-foreground">{formatCurrency(CHILD_BENEFIT_OTHER)}/week</span></p>
-            <p>2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), so the year&apos;s total and the charge cover 53 weeks; a usual year has 52. The last week may be paid at the April 2027 rate, so the total can be pennies higher.</p>
+            <p>2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), so the year&apos;s total and the charge cover 53 weeks; a usual year has 52. All 53 are paid at the 2026/27 rates, because the next rise starts on 12 April 2027.</p>
             <p>HICBC: 1% of the benefit for every whole £{HICBC_STEP} of adjusted net income over £{HICBC_START.toLocaleString('en-GB')}, so all of it at £{HICBC_END.toLocaleString('en-GB')} or more. The percentage and the charge are rounded down.</p>
           </div>
         </div>

@@ -44,7 +44,7 @@ const NMW_18_20 = 10.85
 const NMW_UNDER_18_APPRENTICE = 8.0
 
 const MAX_HOURS = 80
-const MAX_WEEKS = 52.14 // 365 ÷ 7
+const MAX_WEEKS = 52.3 // 366 ÷ 7 = 52.29 in a leap year
 
 type Region = 'ruk' | 'scotland'
 
@@ -91,7 +91,7 @@ export default function HourlyToSalaryCalculator() {
   const error =
     hw <= 0 || hw > MAX_HOURS ? `Enter hours per week between 1 and ${MAX_HOURS}.`
     : dw <= 0 || dw > 7 ? 'Enter days per week between 1 and 7.'
-    : wk <= 0 || wk > MAX_WEEKS ? `Enter paid weeks per year between 1 and ${MAX_WEEKS} (365 days ÷ 7).`
+    : wk <= 0 || wk > MAX_WEEKS ? `Enter paid weeks per year between 1 and ${MAX_WEEKS}. A full year is 52.14 (365 days ÷ 7).`
     : null
 
   const result = useMemo(() => {
@@ -137,6 +137,7 @@ export default function HourlyToSalaryCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">Paid Weeks per Year</label>
           <input type="number" min="1" max={MAX_WEEKS} step="any" value={weeks} onChange={(e) => setWeeks(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Paid Weeks per Year" />
+          <p className="text-xs text-muted-foreground mt-1">Term-time job: weeks worked plus paid holiday, about 44.6</p>
         </div>
       </div>
 

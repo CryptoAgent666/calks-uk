@@ -278,7 +278,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'hourly-to-salary-calculator',
     title: 'Hourly to Annual Salary Calculator',
-    description: 'Convert an hourly rate to an annual salary, or a salary to an hourly rate, with 2026/27 income tax, NI and take-home pay for the UK or Scotland.',
+    description: 'Convert an hourly rate to an annual salary, or a salary to an hourly rate, with 2026/27 income tax, NI and take-home pay, including Scottish rates.',
     category: 'pay',
     icon: 'Banknote',
     keywords: ['hourly rate', 'annual salary', 'salary conversion', 'hourly to annual'],
@@ -913,7 +913,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'legal',
     icon: 'Scale',
     keywords: ['court fees', 'money claim', 'small claims', 'court costs'],
-    metaTitle: 'UK Court Fee Calculator 2026 — Claim Value',
+    metaTitle: 'Court Fee Calculator 2026: Money Claims, England and Wales',
     priority: 1,
   },
   {
@@ -1606,7 +1606,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'nhs-pay-calculator',
     title: 'NHS Pay Calculator (Agenda for Change)',
-    description: 'Calculate NHS salary, take-home pay and hourly rate by Agenda for Change pay band.',
+    description: 'NHS salary, take-home pay and hourly rate by Agenda for Change band and pay point, full or part time, in England, Scotland, Wales and Northern Ireland.',
     category: 'pay',
     icon: 'Banknote',
     keywords: ['NHS pay', 'agenda for change', 'AFC band', 'nurse salary', 'NHS salary'],
@@ -1808,7 +1808,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'employers-liability-calculator', title: "Employers' Liability Insurance Calculator", description: "Estimate employers' liability insurance premiums by industry and annual wages. A legal requirement for employers in Great Britain, with an equivalent law in Northern Ireland.", category: 'insurance', icon: 'ShieldCheck', keywords: ['employers liability', 'EL insurance', 'business insurance', 'employee insurance'], priority: 2 , metaTitle: 'Employers\' Liability Insurance Calculator UK 2026' },
   { slug: 'car-insurance-estimate-calculator', title: 'Car Insurance Estimate Calculator', description: 'How much will my car insurance be? A free UK estimate by age, area, no-claims years, insurance group, cover and mileage, with no personal details needed.', category: 'insurance', icon: 'ShieldCheck', keywords: ['car insurance', 'motor insurance', 'NCB', 'insurance group', 'insurance quote', 'average car insurance', 'young driver insurance'], priority: 1 , metaTitle: 'Car Insurance Estimate Calculator UK: No Personal Details', related: ['driving-test-cost-calculator', 'car-tax-calculator', 'car-finance-calculator', 'fuel-cost-calculator'] },
   { slug: 'home-insurance-calculator', title: 'Home Insurance Estimate Calculator', description: 'Estimate UK home insurance premiums for buildings, contents or combined cover by property type, rebuild cost and contents value, based on ABI averages.', category: 'insurance', icon: 'ShieldCheck', keywords: ['home insurance', 'buildings insurance', 'contents insurance', 'house insurance'], priority: 2 , metaTitle: 'Home Insurance Calculator UK 2026' },
-  { slug: 'critical-illness-calculator', title: 'Critical Illness Cover Calculator', description: 'Estimate critical illness insurance premiums by age, cover amount, term and smoker status.', category: 'insurance', icon: 'ShieldCheck', keywords: ['critical illness', 'CI cover', 'serious illness', 'cancer cover'], priority: 2 , metaTitle: 'Critical Illness Cover Calculator UK 2026' },
+  { slug: 'critical-illness-calculator', title: 'Critical Illness Cover Calculator', description: 'Estimate critical illness insurance premiums over 25 years by age, cover amount, type of cover and smoker status.', category: 'insurance', icon: 'ShieldCheck', keywords: ['critical illness', 'CI cover', 'serious illness', 'cancer cover'], priority: 2 , metaTitle: 'Critical Illness Cover Calculator UK 2026' },
   // AUTO
   { slug: 'ev-savings-calculator', title: 'EV vs Petrol Running Cost Calculator', description: 'Compare the yearly running cost of an electric car and a petrol one: home and public charging, fuel, servicing and eVED from April 2028, with a five-year total.', category: 'auto', icon: 'Car', keywords: ['EV vs petrol', 'electric car savings', 'EV running cost', 'petrol vs electric'], priority: 1, metaTitle: 'EV vs Petrol Running Cost Calculator UK' },
   // TAX

@@ -4,6 +4,22 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-26 (round 40) — Back button, NHS pay in four nations, critical illness, overdraft, court fees, heat pumps, IR35
+
+Fortieth `/calkcheck` pass (report: `AUDIT-2026-12-26-e.md`): the Back button defect, then the 20 pages from round 22. 61 defects, 4 HIGH, 36 MED, 21 LOW.
+
+**Back button:** `KeepInputs.astro` records the visitor's steps in the tab and repeats them after Back, or when a phone closed the tab in the background. Checked on 342 calculators in three browser engines.
+
+**HIGH:** a claim for past years of Marriage Allowance said to renew itself; England's NHS pay shown to every nation; a short-term loan advised as a way out of an overdraft; invented price factors for the length of critical illness cover.
+
+**New:** nation and contracted hours in NHS pay; interest in court fees, with fees for Scotland and Northern Ireland and the cost of removing a judgment; two own-company routes in IR35; interest-free amount in overdraft cost; bill energy use, standing charge and an oil boiler table in heat pump; hourly rate table; student loan plans in sole trader or limited company; `NumberInput.tsx`.
+
+**Phone:** a shorter page top, so 18 more calculators start on the first screen; large digit keys for number boxes on an iPhone, where a decimal comma is no longer dropped.
+
+**Removed:** `withOldBadge` in `page-dates.mjs`; the term box in critical illness.
+
+**Second look:** Three new reviewers read the changed code and text: 20 defects, 2 HIGH, 8 MED, 10 LOW. A fourth reviewer, a test on an iPhone simulator and a last repeat of the Back test then found 6 more, 1 HIGH, 4 MED, 1 LOW. All are fixed. The three HIGH ones were in code written or widened this round.
+
 ## 2026-12-26 (round 39) — car insurance, care homes, estates, pensions, car import, water, students, citizenship, search
 
 Thirty-ninth `/calkcheck` pass (report: `AUDIT-2026-12-26-d.md`): the 20 pages from round 21. 103 defects, 25 HIGH, 56 MED, 22 LOW, and 15 growth items.

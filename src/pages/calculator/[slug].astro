@@ -69,26 +69,27 @@ const schemas = [
   ogImage={`/og/${calc.slug}.svg`}
   noindex={calc.noindex}
 >
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
     <!-- Breadcrumbs -->
-    <nav class="flex items-center gap-2 text-sm text-muted-foreground mb-6 print:hidden" aria-label="Breadcrumb">
+    <nav class="flex items-center gap-2 text-sm text-muted-foreground mb-2 sm:mb-6 print:hidden" aria-label="Breadcrumb">
       <a href="/" class="hover:text-foreground transition-colors py-2 inline-block">Home</a>
       <span>/</span>
       <a href={`/category/${calc.category}/`} class="hover:text-foreground transition-colors py-2 inline-block">{category.name}</a>
-      <span>/</span>
-      <span class="text-foreground font-medium">{calc.title}</span>
+      {/* On a phone the title stands right below, so the last crumb would only push the calculator down */}
+      <span class="hidden sm:inline">/</span>
+      <span class="hidden sm:inline text-foreground font-medium">{calc.title}</span>
     </nav>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <!-- Main Content -->
-      <div class="lg:col-span-2 space-y-6">
+      <div class="lg:col-span-2 space-y-4 sm:space-y-6">
         <!-- Title -->
         <div>
           <div class="flex items-start gap-3">
             <FavoriteButton client:load slug={calc.slug} />
             {/* The badges sit outside the h1 and wrap under it, so a long title fits a 320px screen */}
             <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
-              <h1 class="text-3xl font-bold tracking-tight">{calc.title}</h1>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">{calc.title}</h1>
               {calc.financialYear && (
                 <span class="inline-flex items-center rounded-lg bg-primary/10 px-2.5 py-1 text-sm font-medium text-primary">
                   {calc.financialYear}

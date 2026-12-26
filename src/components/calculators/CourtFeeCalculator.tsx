@@ -28,30 +28,43 @@ const HEARING_FEES = [
   { upTo: Infinity, fee: 1_334 },
 ]
 
-function calculate(claimAmount: number) {
+// The issue fee is worked out on the claim plus any interest asked for (Civil Proceedings Fees Order 2008,
+// note to fee 1.1). The track ignores interest (CPR 26.13(2)(b)), so a debt of up to £10,000 stays on the
+// small claims track whatever interest is added.
+const SMALL_CLAIMS_LIMIT = 10_000
+const INTEREST_RATE = 0.08
+
+function calculate(debt: number, daysOverdue: number) {
+  const interest = Math.round(((debt * INTEREST_RATE * daysOverdue) / 365) * 100) / 100
+  const claimAmount = Math.round((debt + interest) * 100) / 100
+  const hearingValue = debt <= SMALL_CLAIMS_LIMIT ? Math.min(claimAmount, SMALL_CLAIMS_LIMIT) : debt
+
   let issueFee = 0
   for (const band of MONEY_CLAIM_FEES) {
     if (claimAmount <= band.upTo) {
-      issueFee = 'feePct' in band ? claimAmount * (band.feePct / 100) : band.fee
+      // GOV.UK: 5% of the claim, rounded down to the nearest penny
+      issueFee = 'feePct' in band ? Math.floor(claimAmount * band.feePct + 1e-6) / 100 : band.fee
       break
     }
   }
 
   let hearingFee = 0
   for (const band of HEARING_FEES) {
-    if (claimAmount <= band.upTo) {
+    if (hearingValue <= band.upTo) {
       hearingFee = band.fee
       break
     }
   }
 
-  return { claimAmount, issueFee, hearingFee, totalFees: issueFee + hearingFee }
+  return { claimAmount, interest, issueFee, hearingFee, totalFees: issueFee + hearingFee }
 }
 
 export default function CourtFeeCalculator() {
   const [amount, setAmount] = useState('5,000')
   const val = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(val), [val])
+  const [days, setDays] = useState('')
+  const overdue = Math.max(parseInt(days.replace(/[,\s]/g, '')) || 0, 0)
+  const result = useMemo(() => calculate(val, overdue), [val, overdue])
 
   return (
     <div className="space-y-6">
@@ -66,15 +79,22 @@ export default function CourtFeeCalculator() {
         </div>
         <p className="text-xs text-muted-foreground mt-2">Money Claim Online takes claims up to £99,999.99. A claim of £100,000 or more is issued on paper form N1, at the same fee.</p>
       </div>
+      <div>
+        <label htmlFor="cf-days" className="block text-sm font-medium mb-2">Days overdue, to add interest (optional)</label>
+        <input id="cf-days" type="text" inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+        <p className="text-xs text-muted-foreground mt-2">Interest you claim counts towards the issue fee. This adds it at 8% a year, the usual rate. Late commercial payments between businesses have a different rate.</p>
+      </div>
 
       {val > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Issue Fee</p><p className="text-xl font-bold text-destructive">{formatCurrency(result.issueFee)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Hearing Fee</p><p className="text-lg font-bold">{formatCurrency(result.hearingFee)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Hearing Fee, If Defended</p><p className="text-lg font-bold">{formatCurrency(result.hearingFee)}</p></div>
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Total Fees</p><p className="text-xl font-bold text-primary">{formatCurrency(result.totalFees)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
+            {result.interest > 0 && <p className="mb-1">Interest at 8% for {overdue.toLocaleString('en-GB')} {overdue === 1 ? 'day' : 'days'}: {formatCurrency(result.interest)}. The issue fee is worked out on {formatCurrency(result.claimAmount)}, the debt plus the interest.</p>}
+            <p className="mb-1">The hearing fee is due only if the claim is defended and gets a hearing date. An injury claim can leave the small claims track below £10,000, and its hearing fee is then £619.</p>
             <p>Court fees for money claims in England & Wales. The same fees apply online (Money Claim Online) and on paper. Fees differ for other claim types.</p>
             <p className="mt-1">Help with Fees may reduce or waive the fee on benefits or a low income: full help with gross monthly income up to £1,420 single or £2,130 for a couple, plus allowances for children, some help above that depending on the fee, and savings under the limit for your fee (£4,250 for fees up to £1,420). If you win, the court can order the other side to repay your fees. This calculator does not check eligibility.</p>
           </div>
