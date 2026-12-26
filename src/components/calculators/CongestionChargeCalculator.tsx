@@ -24,8 +24,8 @@ export default function CongestionChargeCalculator() {
   const [disabled, setDisabled] = useState(false)
 
   // Empty or 0 means 0 (no silent fallback to 48 weeks); clamp to the input ranges
-  const d = Math.min(7, Math.max(0, parseInt(days) || 0))
-  const w = Math.min(52, Math.max(0, parseInt(weeks) || 0))
+  const d = Math.min(7, Math.max(0, parseFloat(days) || 0))
+  const w = Math.min(52, Math.max(0, parseFloat(weeks) || 0))
   const result = useMemo(() => calculate(d, w, autopay, ev, disabled), [d, w, autopay, ev, disabled])
 
   return (

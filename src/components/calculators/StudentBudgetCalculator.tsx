@@ -31,9 +31,9 @@ const WEEKS_PER_MONTH = 52 / 12
 const DEFAULT_RENT_WEEKS = 51
 const DEFAULT_TERM_WEEKS = 39
 
-// Whole number of weeks in [min, 52]; a blank or non-numeric entry falls back to the default
+// Weeks in [min, 52]; a blank or non-numeric entry falls back to the default
 function clampWeeks(raw: string, min: number, fallback: number) {
-  const n = parseInt(raw, 10)
+  const n = parseFloat(raw)
   return Number.isFinite(n) ? Math.min(52, Math.max(min, n)) : fallback
 }
 
@@ -63,8 +63,8 @@ export default function StudentBudgetCalculator() {
 
   const rentWeeks = clampWeeks(rentWeeksInput, 0, DEFAULT_RENT_WEEKS)
   const termWeeks = clampWeeks(termWeeksInput, 1, DEFAULT_TERM_WEEKS)
-  const rentWeeksAdjusted = rentWeeksInput.trim() !== '' && parseInt(rentWeeksInput, 10) !== rentWeeks
-  const termWeeksAdjusted = termWeeksInput.trim() !== '' && parseInt(termWeeksInput, 10) !== termWeeks
+  const rentWeeksAdjusted = rentWeeksInput.trim() !== '' && parseFloat(rentWeeksInput) !== rentWeeks
+  const termWeeksAdjusted = termWeeksInput.trim() !== '' && parseFloat(termWeeksInput) !== termWeeks
 
   const totalIncome = income.reduce((s, i) => s + i.amount, 0)
   const monthlyRent = expenses.find(e => e.id === 'rent')?.amount ?? 0
@@ -117,13 +117,13 @@ export default function StudentBudgetCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="sb-rent-weeks" className="block text-sm font-medium mb-1">Rent paid for (weeks)</label>
-          <input id="sb-rent-weeks" type="number" inputMode="numeric" min={0} max={52} step={1} value={rentWeeksInput} onChange={(e) => setRentWeeksInput(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+          <input id="sb-rent-weeks" type="number" inputMode="decimal" min={0} max={52} step={1} value={rentWeeksInput} onChange={(e) => setRentWeeksInput(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
           <p className="text-xs text-muted-foreground mt-1">{rentWeeksAdjusted ? `Using ${rentWeeks} weeks (0 to 52). ` : ''}Halls contracts often run 40 to 51 weeks. A private let in England rolls on until your two months' notice ends, so count the weeks up to then, or use 52 if you keep the room all year.</p>
         </div>
         <div>
           <label htmlFor="sb-term-weeks" className="block text-sm font-medium mb-1">Weeks at university (all other costs)</label>
-          <input id="sb-term-weeks" type="number" inputMode="numeric" min={1} max={52} step={1} value={termWeeksInput} onChange={(e) => setTermWeeksInput(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
-          <p className="text-xs text-muted-foreground mt-1">{termWeeksAdjusted ? `Using ${termWeeks} weeks (1 to 52). ` : ''}Food, bills and other costs are counted for these weeks. Use 52 if you stay all year.</p>
+          <input id="sb-term-weeks" type="number" inputMode="decimal" min={1} max={52} step={1} value={termWeeksInput} onChange={(e) => setTermWeeksInput(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+          <p className="text-xs text-muted-foreground mt-1">{termWeeksAdjusted ? `Using ${termWeeks} ${termWeeks === 1 ? 'week' : 'weeks'} (1 to 52). ` : ''}Food, bills and other costs are counted for these weeks. Use 52 if you stay all year.</p>
         </div>
       </div>
 
@@ -131,14 +131,14 @@ export default function StudentBudgetCalculator() {
         <p className="text-sm text-muted-foreground">{surplus >= 0 ? 'Surplus' : 'Shortfall'} for the year</p>
         <p className={`text-3xl font-bold mt-1 ${surplus >= 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(Math.abs(surplus))}</p>
         <p className="text-sm text-muted-foreground mt-1">Left over per week at university: {formatCurrency(Math.max(0, weeklyBudget))}</p>
-        {shortfall > 0 && <p className="text-sm text-muted-foreground mt-1">To close the gap from part-time work: {formatCurrency(weeklyEarningsNeeded)} a week over {termWeeks} weeks, about {hours21.toFixed(1)} hours a week at the £{NLW_21_PLUS.toFixed(2)} National Living Wage (21 and over) or {hours18.toFixed(1)} hours at the £{NMW_18_20.toFixed(2)} rate for 18 to 20 year olds. These are gross pay; employee National Insurance of 8% applies to pay above £{NI_WEEKLY_PT} a week.</p>}
+        {shortfall > 0 && <p className="text-sm text-muted-foreground mt-1">To close the gap from part-time work: {formatCurrency(weeklyEarningsNeeded)} a week over {termWeeks} {termWeeks === 1 ? 'week' : 'weeks'}, about {hours21.toFixed(1)} hours a week at the £{NLW_21_PLUS.toFixed(2)} National Living Wage (21 and over) or {hours18.toFixed(1)} hours at the £{NMW_18_20.toFixed(2)} rate for 18 to 20 year olds. These are gross pay; employee National Insurance of 8% applies to pay above £{NI_WEEKLY_PT} a week.</p>}
       </div>
 
       <div className="rounded-xl border border-border overflow-hidden">
         <table className="w-full text-sm">
           <tbody>
-            <tr className="border-b border-border/50"><td className="p-3">Rent: {formatCurrency(monthlyRent)} a month for {rentWeeks} weeks</td><td className="p-3 text-right tabular-nums font-medium">{formatCurrency(rentCost)}</td></tr>
-            <tr className="border-b border-border/50"><td className="p-3">Other costs: {formatCurrency(monthlyOther)} a month for {termWeeks} weeks</td><td className="p-3 text-right tabular-nums font-medium">{formatCurrency(otherCost)}</td></tr>
+            <tr className="border-b border-border/50"><td className="p-3">Rent: {formatCurrency(monthlyRent)} a month for {rentWeeks} {rentWeeks === 1 ? 'week' : 'weeks'}</td><td className="p-3 text-right tabular-nums font-medium">{formatCurrency(rentCost)}</td></tr>
+            <tr className="border-b border-border/50"><td className="p-3">Other costs: {formatCurrency(monthlyOther)} a month for {termWeeks} {termWeeks === 1 ? 'week' : 'weeks'}</td><td className="p-3 text-right tabular-nums font-medium">{formatCurrency(otherCost)}</td></tr>
             <tr className="bg-muted/30"><td className="p-3 font-semibold">Total costs for the year</td><td className="p-3 text-right tabular-nums font-bold">{formatCurrency(annualExpenses)}</td></tr>
           </tbody>
         </table>

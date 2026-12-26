@@ -18,14 +18,14 @@ type PlanId = 'plan1' | 'plan2' | 'plan4' | 'plan5'
 // when-your-student-loan-gets-written-off-or-cancelled). Plan 1 loans first taken before 1 Sep 2006
 // are written off at 65 instead, and Plan 4 loans first taken before 1 Aug 2007 at 65 or after 30
 // years, whichever is first; neither age rule is modelled. known = published thresholds by model year
-// (year 1 = 2026/27): Plan 2 is frozen at £29,385 to April 2030; Plan 1 is £28,005 and Plan 5 £26,025
-// in 2027/28; Plan 4's 2027/28 figure is not yet published. After the last known year each threshold
+// (year 1 = 2026/27): Plan 2 is frozen at £29,385 to April 2030; Plan 1 is £28,005, Plan 4 £35,185 and
+// Plan 5 £26,025 in 2027/28. After the last known year each threshold
 // rises with the RPI assumption. upper = Plan 2 income at which interest reaches the maximum (frozen
 // alongside the threshold).
 const PLANS: Record<PlanId, { known: number[]; upper?: number; writeOff: number }> = {
   plan1: { known: [26_900, 28_005], writeOff: 25 },
   plan2: { known: [29_385, 29_385, 29_385, 29_385], upper: 52_885, writeOff: 30 },
-  plan4: { known: [33_795], writeOff: 30 },
+  plan4: { known: [33_795, 35_185], writeOff: 30 },
   plan5: { known: [25_000, 26_025], writeOff: 40 },
 }
 
@@ -195,7 +195,7 @@ export default function StudentLoanEarlyRepayCalculator() {
           )}
 
           <p className="text-xs text-muted-foreground">
-            Rate in year 1: {result.firstYearRate.toFixed(2)}%. Plan 2 interest is RPI up to {formatCurrency(29385)}, rising to RPI + 3% at {formatCurrency(52885)}, and never more than 6% (the cap is confirmed only to August 2027 and assumed to continue). Plan 5 charges RPI (4.1% from September 2026); Plans 1 and 4 charge the lower of RPI and Bank Rate + 1%, which is RPI at 4.1% with Bank Rate at 4%. Later years use your RPI assumption, with Bank Rate held at 4%. The Plan 2 threshold stays at {formatCurrency(29385)} until April 2030. From April 2027 the Plan 1 threshold is {formatCurrency(28005)} and Plan 5 is {formatCurrency(26025)}; Plan 4 and later years rise with your RPI assumption. Write-off: Plan 1 after 25 years (at 65 if your first loan was before September 2006), Plans 2 and 4 after 30 years (Plan 4 at 65 if sooner, where the first loan was before August 2007), Plan 5 after 40 years, counted from the April you were first due to repay. Figures are in cash terms and ignore any investment charges.
+            Rate in year 1: {result.firstYearRate.toFixed(2)}%. Plan 2 interest is RPI up to {formatCurrency(29385)}, rising to RPI + 3% at {formatCurrency(52885)}, and never more than 6% (the cap is confirmed only to August 2027 and assumed to continue). Plan 5 charges RPI (4.1% from September 2026); Plans 1 and 4 charge the lower of RPI and Bank Rate + 1%, which is RPI at 4.1% with Bank Rate at 4%. Later years use your RPI assumption, with Bank Rate held at 4%. The Plan 2 threshold stays at {formatCurrency(29385)} until April 2030. From April 2027 the threshold is {formatCurrency(28005)} on Plan 1, {formatCurrency(35185)} on Plan 4 and {formatCurrency(26025)} on Plan 5; later years rise with your RPI assumption. Write-off: Plan 1 after 25 years (at 65 if your first loan was before September 2006), Plans 2 and 4 after 30 years (Plan 4 at 65 if sooner, where the first loan was before August 2007), Plan 5 after 40 years, counted from the April you were first due to repay. Figures are in cash terms and ignore any investment charges.
           </p>
         </div>
       )}

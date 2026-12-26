@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 
 const ISA_ALLOWANCE = 20_000
 
@@ -50,8 +50,8 @@ export default function IsaCalculator() {
 
   const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(rate) || 0
-  const tooLong = (parseInt(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
-  const y = tooLong ? 0 : parseInt(years) || 0
+  const tooLong = (yearsInput(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
+  const y = tooLong ? 0 : yearsInput(years) || 0
   const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(m, r, y, c, band), [m, r, y, c, band])
 
@@ -90,7 +90,7 @@ export default function IsaCalculator() {
       {y > 0 && (m > 0 || c > 0) && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">ISA Balance after {y} year{y === 1 ? '' : 's'}</p>
+            <p className="text-sm text-muted-foreground">ISA Balance after {+y.toFixed(2)} year{y === 1 ? '' : 's'}</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.balance)}</p>
             <p className="text-sm text-muted-foreground mt-1">All growth is tax-free</p>
           </div>

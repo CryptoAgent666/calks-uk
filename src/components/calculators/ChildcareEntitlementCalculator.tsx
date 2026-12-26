@@ -76,7 +76,7 @@ export default function ChildcareEntitlementCalculator() {
 
   const c = parseFloat(cost) || 0
   const h = parseFloat(hours) || 0
-  const w = Math.min(52, parseInt(weeks) || 50)
+  const w = Math.min(52, parseFloat(weeks) || 50)
   const result = useMemo(() => calculate(household, age, c, h, w), [household, age, c, h, w])
 
   return (

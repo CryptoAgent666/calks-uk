@@ -55,7 +55,7 @@ export default function AgencyWorkerCalculator() {
   const region: TaxRegion = regionRaw === 'scotland' ? 'scotland' : 'ruk'
   const r = parseFloat(rate) || 0
   const h = parseFloat(hours) || 0
-  const w = parseInt(weeks) || 0
+  const w = parseFloat(weeks) || 0
   const m = parseFloat(margin) || 0
   const cmp = parseFloat(comparator) || 0
   const result = useMemo(() => calculate(r, h, w, m, cmp, region), [r, h, w, m, cmp, region])

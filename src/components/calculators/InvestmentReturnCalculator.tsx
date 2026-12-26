@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, formatPercent } from '@/utils'
+import { formatCurrency, formatPercent, yearsInput } from '@/utils'
 
 function calculate(initial: number, monthly: number, years: number, returnRate: number, inflationRate: number) {
   const monthlyReturn = returnRate / 100 / 12
@@ -36,7 +36,7 @@ export default function InvestmentReturnCalculator() {
 
   const i = parseFloat(initial.replace(/[£,\s]/g, '')) || 0
   const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
-  const y = Math.max(0, Math.min(70, parseInt(years) || 0))
+  const y = Math.max(0, Math.min(70, yearsInput(years) || 0))
   const r = Math.max(-50, Math.min(50, parseFloat(returnRate) || 0))
   const inf = Math.max(-50, Math.min(50, parseFloat(inflation) || 0))
   const result = useMemo(() => calculate(i, m, y, r, inf), [i, m, y, r, inf])

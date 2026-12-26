@@ -83,7 +83,8 @@ export default function SpeedFineCalculator() {
 
   const l = parseInt(limit) || 0
   const s = parseInt(speed) || 0
-  const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
+  // No income given: courts assume £440 a week
+  const i = income.trim() === '' ? 440 : parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(l, s, i, motorway), [l, s, i, motorway])
 
   const routeText = (() => {
@@ -92,7 +93,7 @@ export default function SpeedFineCalculator() {
     if (nation === 'scotland') {
       return {
         title: 'Scotland: conditional offer or court',
-        detail: `Speed awareness courses are not offered in Scotland. The usual outcome is a conditional offer of a fixed penalty of ${formatCurrency(FIXED_PENALTY)} and 3 points, unless the speed was excessive, when the offence is reported to the procurator fiscal and goes to court. Scottish courts do not use the Sentencing Council guideline, so the band and fine above are only indicative.`,
+        detail: `Speed awareness courses are not offered in Scotland, and Police Scotland does not publish the speeds at which it acts. The usual outcome is a conditional offer of a fixed penalty of ${formatCurrency(FIXED_PENALTY)} and 3 points, unless the speed was excessive, when the offence is reported to the procurator fiscal and goes to court. Scottish courts do not use the Sentencing Council guideline, so the band and fine above are only indicative.`,
       }
     }
     if (nation === 'ni') {
@@ -204,6 +205,8 @@ export default function SpeedFineCalculator() {
             <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
               <p>{result.over} mph over the limit ({result.pctOver.toFixed(0)}% above). Band {result.band} starting point: {FINE_BANDS[result.band].start * 100}% of relevant weekly income (range {FINE_BANDS[result.band].min * 100} to {FINE_BANDS[result.band].max * 100}%).</p>
               <p className="mt-1">Relevant weekly income is take-home pay after tax and NI. Courts treat anything at or below {formatCurrency(LOW_INCOME_WEEKLY)} a week, or income mainly from benefits, as {formatCurrency(LOW_INCOME_WEEKLY)}, and assume {formatCurrency(440)} if you give no information. Income used: {formatCurrency(result.relevantIncome)} a week.</p>
+              {nation === 'ew' && <p className="mt-1">The fine is before any reduction for a guilty plea, which is normally one third if you plead guilty at the first chance.</p>}
+              {nation !== 'ni' && <p className="mt-1">If you passed your test less than 2 years ago, reaching 6 points cancels your licence.</p>}
             </div>
           )}
         </div>

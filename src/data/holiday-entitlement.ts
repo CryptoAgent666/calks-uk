@@ -65,11 +65,14 @@ function leaveYearAround(leaveYearStartIso: string, dateIso: string) {
  * start date counts). 'leave': share of the leave year that has passed by the leaving date (the
  * leaving date counts).
  */
-export function leaveYearShare(leaveYearStartIso: string, dateIso: string, mode: 'start' | 'leave') {
+export function leaveYearShare(leaveYearStartIso: string, dateIso: string, mode: 'start' | 'leave', startedIso = '') {
   const ly = leaveYearAround(leaveYearStartIso, dateIso)
   const date = parseIso(dateIso)
   const dayIndex = Math.round((date - ly.from) / DAY_MS) // 0 on the first day of the leave year
-  const counted = mode === 'start' ? ly.days - dayIndex : dayIndex + 1
+  // A leaver who joined during this same leave year only counts from the day they started (gov.uk
+  // calculator, "starting and leaving part way through a leave year": leaving date - start date + 1).
+  const startIndex = startedIso ? Math.max(0, Math.round((parseIso(startedIso) - ly.from) / DAY_MS)) : 0
+  const counted = mode === 'start' ? ly.days - dayIndex : Math.max(0, dayIndex + 1 - startIndex)
   return { share: counted / ly.days, counted, yearDays: ly.days, from: new Date(ly.from), to: new Date(ly.to - DAY_MS) }
 }
 
@@ -77,6 +80,19 @@ export function leaveYearShare(leaveYearStartIso: string, dateIso: string, mode:
 export function starterEntitlement(fullYearDays: number, share: number) {
   const days = fullYearDays * share
   return { days, rounded: roundToHalfDayUp(days) }
+}
+
+/**
+ * Starter, the way the gov.uk calculator counts it: whole months left in the leave year, with the
+ * month of starting as a full one, rounded up to the half day.
+ */
+export function starterByMonths(fullYearDays: number, leaveYearStartIso: string, startIso: string) {
+  const ly = leaveYearAround(leaveYearStartIso, startIso)
+  const end = new Date(ly.to - DAY_MS)
+  const start = new Date(parseIso(startIso))
+  const diff = 12 * (end.getUTCFullYear() - start.getUTCFullYear()) + end.getUTCMonth() - start.getUTCMonth()
+  const months = Math.min(12, end.getUTCDate() >= start.getUTCDate() ? diff + 1 : diff)
+  return { months, days: roundToHalfDayUp((fullYearDays * months) / 12) }
 }
 
 /** Leaver: reg 14(3) formula (A x B) - C, in days; negative means more leave was taken than built up. */
@@ -118,6 +134,20 @@ export function irregularAccrual(hoursPerPeriod: number, periods: number, dayHou
     capped: dayHours > 0 && roundedYear > capHours,
     days: dayHours > 0 ? year / dayHours : 0,
   }
+}
+
+/**
+ * Northern Ireland, irregular hours: 5.6 weeks a year (Working Time Regulations (NI) 2016 regs 15 and
+ * 16, at most 28 days), in hours at the average working week. No 12.07% accrual, no rolled-up pay
+ * (nidirect "Taking your holidays", read 27 December 2026).
+ */
+export function niIrregularEntitlement(hoursPerPeriod: number, weeksPerPeriod: number, dayHours: number) {
+  const weekHours = weeksPerPeriod > 0 ? Math.max(0, hoursPerPeriod) / weeksPerPeriod : 0
+  const uncapped = weekHours * STATUTORY_WEEKS
+  const capHours = MAX_DAYS * Math.max(0, dayHours)
+  const capped = dayHours > 0 && uncapped > capHours + 1e-9
+  const hours = capped ? capHours : uncapped
+  return { weekHours, hours, capped, days: dayHours > 0 ? hours / dayHours : 0 }
 }
 
 /** Reg 16A rolled-up holiday pay: 12.07% on top of the pay for work done in the period. */

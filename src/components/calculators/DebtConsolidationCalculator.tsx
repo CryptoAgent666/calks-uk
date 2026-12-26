@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import NumberInput from '@/components/NumberInput'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 
 type Debt = { balance: number; apr: number; monthly: number }
 
@@ -74,7 +74,7 @@ export default function DebtConsolidationCalculator() {
   const updateDebt = (i: number, field: string, value: number) => setDebts(debts.map((d, idx) => idx === i ? { ...d, [field]: value } : d))
 
   const a = Math.min(100, parseFloat(consApr) || 0)
-  const t = Math.min(60, parseInt(consTerm) || 5)
+  const t = Math.min(60, yearsInput(consTerm) || 5)
   const f = parseFloat(fee.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(debts.filter(d => d.balance > 0), a, t, f), [debts, a, t, f])
   const neverRepaid = debts.map((d, i) => ({ ...d, n: i + 1, ...payOffDebt(d.balance, d.apr, d.monthly) })).filter(d => d.balance > 0 && d.neverRepays)

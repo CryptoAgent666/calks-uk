@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 import { ADDITIONAL_MIN_PRICE, defaultCosts, NATION_LABEL, propertyTax, registrationFee, type Nation } from '@/data/moving-costs'
 
@@ -59,12 +59,12 @@ export default function HomeBuyingTotalCostCalculator() {
   const money = (text: string) => { const plain = text.replace(/[£,\s]/g, ''); return plain === '' ? 0 : /^\d+(\.\d*)?$/.test(plain) ? Number(plain) : null }
   const p = money(price) ?? 0
   const d = money(deposit) ?? 0
-  const termYears = parseInt(term) || 0
+  const termYears = yearsInput(term) || 0
   const problem = money(price) === null || money(deposit) === null ? 'Enter the price and the deposit in figures, such as 350,000.'
     : p <= 0 ? 'Enter the property price.'
     : p > d && (rate.trim() === '' || termYears < 1 || termYears > 60) ? 'Enter the mortgage rate and a term from 1 to 60 years.' : ''
   const r = Math.min(100, Math.max(0, parseFloat(rate) || 0))
-  const t = Math.min(60, Math.max(1, parseInt(term) || 25))
+  const t = Math.min(60, Math.max(1, yearsInput(term) || 25))
   const result = useMemo(() => calculate(p, d, country, buyer, r, t, includeSurvey, includeRemovals, nonResident), [p, d, country, buyer, r, t, includeSurvey, includeRemovals, nonResident])
 
   return (
@@ -90,7 +90,7 @@ export default function HomeBuyingTotalCostCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-destructive/10 p-5 text-center"><p className="text-sm text-muted-foreground">Total Cash Needed</p><p className="text-2xl font-bold text-destructive">{formatCurrency(result.totalUpfront)}</p></div>
-            <div className="rounded-2xl bg-primary/10 p-5 text-center"><p className="text-sm text-muted-foreground">Monthly Mortgage</p><p className="text-2xl font-bold text-primary">{formatCurrency(result.monthlyMortgage)}</p><p className="text-xs text-muted-foreground mt-1">{result.mortgage > 0 ? `Repayment over ${t} years` : 'Cash purchase, no mortgage'}</p></div>
+            <div className="rounded-2xl bg-primary/10 p-5 text-center"><p className="text-sm text-muted-foreground">Monthly Mortgage</p><p className="text-2xl font-bold text-primary">{formatCurrency(result.monthlyMortgage)}</p><p className="text-xs text-muted-foreground mt-1">{result.mortgage > 0 ? `Repayment over ${+t.toFixed(2)} ${t === 1 ? 'year' : 'years'}` : 'Cash purchase, no mortgage'}</p></div>
           </div>
           <table className="w-full text-sm">
             <tbody>

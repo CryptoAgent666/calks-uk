@@ -74,7 +74,7 @@ export default function UmbrellaCompanyCalculator() {
   const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const r = parseFloat(rate.replace(/[£,\s]/g, '')) || 0
-  const d = parseInt(days) || 220
+  const d = parseFloat(days) || 220
   const m = parseFloat(margin.replace(/[£,\s]/g, '')) || 0
   const p = parseFloat(pensionPct) || 0
   const result = useMemo(() => calculate(r, d, m, p, levy, region), [r, d, m, p, levy, region])
@@ -99,7 +99,7 @@ export default function UmbrellaCompanyCalculator() {
           </div>
           <table className="w-full text-sm">
             <tbody>
-              <tr className="border-b border-border/50"><td className="py-2">Assignment income ({d} days x £{r})</td><td className="text-right tabular-nums font-medium">{formatCurrency(result.grossRevenue)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2">Assignment income ({d} {d === 1 ? 'day' : 'days'} x £{r})</td><td className="text-right tabular-nums font-medium">{formatCurrency(result.grossRevenue)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Umbrella margin ({formatCurrency(m)} x {result.weeksWorked.toFixed(1)} weeks)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.umbrellaFee)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Employer NI (15% above £5,000)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.employerNI)}</td></tr>
               {levy && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Apprenticeship Levy (0.5%)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.levy)}</td></tr>}

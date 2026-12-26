@@ -1,3 +1,4 @@
+import WholeYears from '@/components/WholeYears'
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 
@@ -77,7 +78,7 @@ export default function PensionConsolidationCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label className="block text-sm font-medium mb-2">New Provider Fee (%)</label><input type="number" min="0" max="2" step="0.05" value={newFee} onChange={(e) => setNewFee(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="New Provider Fee (%)" /></div>
         <div><label htmlFor="pcon-flat" className="block text-sm font-medium mb-2">New Provider Flat Fee (£ a month)</label><input id="pcon-flat" type="text" inputMode="decimal" value={flatFee} onChange={(e) => setFlatFee(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /><p className="text-xs text-muted-foreground mt-1">Leave at 0 if the provider charges a percentage only. Put fund charges in the % box.</p></div>
-        <div><label className="block text-sm font-medium mb-2">Years to Retirement</label><input type="number" min="1" max="40" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years to Retirement" /></div>
+        <div><label className="block text-sm font-medium mb-2">Years to Retirement</label><input type="number" min="1" max="40" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years to Retirement" /><WholeYears value={years} used={y} /></div>
         <div><label className="block text-sm font-medium mb-2">Expected Growth (%)</label><input type="number" min="0" max="10" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Expected Growth (%)" /></div>
       </div>
 
@@ -90,7 +91,7 @@ export default function PensionConsolidationCalculator() {
           <div className={`rounded-2xl p-6 text-center ${result.saving > 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-muted/50'}`}>
             <p className="text-sm text-muted-foreground">{result.saving > 0 ? 'Consolidation Saves You' : result.saving < -0.005 ? 'Consolidation Costs You' : 'No saving from consolidation'}</p>
             <p className={`text-3xl font-bold mt-1 ${result.saving > 0 ? 'text-green-700 dark:text-green-400' : ''}`}>{formatCurrency(Math.abs(result.saving))}</p>
-            <p className="text-sm text-muted-foreground mt-1">over {y} years ({result.numPots} pots → 1)</p>
+            <p className="text-sm text-muted-foreground mt-1">over {y} {y === 1 ? 'year' : 'years'} ({result.numPots} pots → 1)</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Keep Separate ({formatPercent(result.weightedOldFee)} avg fee)</p><p className="text-lg font-bold">{formatCurrency(result.oldTotal)}</p></div>

@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 
 function monthlyPayment(bal: number, monthlyRate: number, payments: number) {
   return monthlyRate > 0 ? bal * (monthlyRate * Math.pow(1 + monthlyRate, payments)) / (Math.pow(1 + monthlyRate, payments) - 1) : bal / payments
@@ -116,8 +116,8 @@ export default function RemortgageCalculator() {
   const termValid = Number.isFinite(remainingYears) && remainingYears > 0 && remainingYears <= 40
   const ercPct = parseFloat(erc) || 0
   const left = Math.max(0, parseInt(monthsLeft) || 0)
-  const result = useMemo(() => calculate(b, rateNow ?? 0, rateNew ?? 0, termValid ? remainingYears : 20, ercPct, parseFloat(arrangement)||0, parseFloat(valuation)||0, parseFloat(legal)||0, Math.max(1, parseInt(deal)||2), left, feeOnLoan), [b, rateNow, rateNew, termValid, remainingYears, ercPct, arrangement, valuation, legal, deal, left, feeOnLoan])
-  const period = result.newDealEndsFirst ? `${result.comparedMonths} Months, until the New Deal Ends` : result.stillInDeal ? `the ${result.comparedMonths} ${result.comparedMonths === 1 ? 'Month' : 'Months'} Left` : `${result.dealMonths / 12}-yr Deal`
+  const result = useMemo(() => calculate(b, rateNow ?? 0, rateNew ?? 0, termValid ? remainingYears : 20, ercPct, parseFloat(arrangement)||0, parseFloat(valuation)||0, parseFloat(legal)||0, Math.max(1, yearsInput(deal)||2), left, feeOnLoan), [b, rateNow, rateNew, termValid, remainingYears, ercPct, arrangement, valuation, legal, deal, left, feeOnLoan])
+  const period = result.newDealEndsFirst ? `${result.comparedMonths} Months, until the New Deal Ends` : result.stillInDeal ? `the ${result.comparedMonths} ${result.comparedMonths === 1 ? 'Month' : 'Months'} Left` : `${+(result.dealMonths / 12).toFixed(2)}-yr Deal`
 
   const home = homeValue.trim() === '' ? 0 : parseMoney(homeValue)
   const extraLoan = extra.trim() === '' ? 0 : parseMoney(extra)
@@ -148,7 +148,7 @@ export default function RemortgageCalculator() {
           <h3 className="font-semibold">Loan-to-value and extra borrowing</h3>
           {!!home && <p>Loan-to-value: <span className="font-medium">{(b / home * 100).toFixed(1)}%</span> today{owed > b ? <>, <span className="font-medium">{(owed / home * 100).toFixed(1)}%</span> on a new loan of {formatCurrency(owed)}</> : null}.{owed > home ? ' That is more than the home is worth, so a new lender is unlikely to accept it.' : ''}</p>}
           {!!home && <ul className="space-y-1">{[75, 80, 85, 90].map(ltv => <li key={ltv} className="flex justify-between gap-3"><span className="text-muted-foreground">Extra you could borrow at {ltv}% loan-to-value</span><span className="font-medium tabular-nums">{formatCurrency(roomToBorrow(home, b, ltv))}</span></li>)}</ul>}
-          {extraMonthly > 0 && rateNew !== null && <p>The extra {formatCurrency(extraLoan ?? 0)} at {rateNew}% would add {formatCurrency(extraMonthly)} a month and cost {formatCurrency(extraMonthly * extraPayments - (extraLoan ?? 0))} in interest over {extraPayments / 12} years. It is not in the saving below.</p>}
+          {extraMonthly > 0 && rateNew !== null && <p>The extra {formatCurrency(extraLoan ?? 0)} at {rateNew}% would add {formatCurrency(extraMonthly)} a month and cost {formatCurrency(extraMonthly * extraPayments - (extraLoan ?? 0))} in interest over {+(extraPayments / 12).toFixed(2)} {extraPayments === 12 ? 'year' : 'years'}. It is not in the saving below.</p>}
           <p className="text-xs text-muted-foreground">These are limits on the home, not on your income. In criteria read on 26 December 2026, Nationwide allowed up to 90% with extra borrowing for home improvements and Barclays 85%, and Nationwide, Barclays and NatWest all stopped at 80% for paying off other debts.</p>
         </div>
       )}

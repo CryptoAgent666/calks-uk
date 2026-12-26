@@ -61,7 +61,7 @@ export default function PensionCreditCalculator() {
   const [income, setIncome] = useState('50')
   const [pension, setPension] = useState('150')
   const [hasSavings, setHasSavings] = useState(false)
-  const [savings, setSavings] = useState('5000')
+  const [savings, setSavings] = useState('')
   const [disabled, setDisabled] = useState(0)
   // Couple: 'none' and 'oneOnly' pay nothing; 'lower' pays one amount; 'both' pays two
   const [sdaCouple, setSdaCouple] = useState('none')
@@ -105,7 +105,7 @@ export default function PensionCreditCalculator() {
         ) : (
           <div className="flex flex-wrap items-center gap-3"><label htmlFor="pc-carer" className="text-sm">Carer amount</label><select id="pc-carer" value={carers} onChange={(e) => setCarers(parseInt(e.target.value) || 0)} className="max-w-full rounded-xl border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Carer amount"><option value={0}>Neither of us</option><option value={1}>One of us (+£48.15/week)</option><option value={2}>Both of us (+£96.30/week)</option></select></div>
         )}
-        {carers > 0 && <p className="ml-8 text-xs text-muted-foreground">Carer&apos;s Allowance counts as income, so if it is paid to you, include it in Other Weekly Income.</p>}
+        {carers > 0 && <p className="ml-8 text-xs text-muted-foreground">You get this only if you get Carer&apos;s Allowance (Carer Support Payment in Scotland), or have claimed it and are not paid it because another benefit, such as your State Pension, is higher. If you have not claimed it, claim it first. If it is paid to you, it counts as income, so include it in Other Weekly Income.</p>}
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={savingsCreditAge} onChange={(e) => setSavingsCreditAge(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">{single ? 'Reached State Pension age before 6 April 2016 (Savings Credit)' : 'We both reached State Pension age before 6 April 2016, or one of us did and we have had Savings Credit without a break since before then (Savings Credit)'}</span></label>
       </div>
 

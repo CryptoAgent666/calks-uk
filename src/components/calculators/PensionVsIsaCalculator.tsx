@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 
 const LUMP_SUM_ALLOWANCE = 268_275 // cap on tax-free cash (25% of the pot up to this)
 const ISA_ALLOWANCE = 20_000 // per tax year, across all ISAs
@@ -85,7 +85,7 @@ export default function PensionVsIsaCalculator() {
 
   const a = Math.max(0, parseFloat(amount.replace(/[£,\s]/g, '')) || 0)
   const em = Math.max(0, parseFloat(employer.replace(/[£,\s]/g, '')) || 0)
-  const y = Math.min(60, Math.max(0, parseInt(years) || 0))
+  const y = Math.min(60, Math.max(0, yearsInput(years) || 0))
   const g = Math.min(100, Math.max(0, parseFloat(growth) || 0))
   const rt = Math.min(60, Math.max(0, parseFloat(retirementRate) || 0)) / 100
   const result = useMemo(() => calculate(a, y, g, bandDef.relief, rt, em), [a, y, g, bandDef.relief, rt, em])

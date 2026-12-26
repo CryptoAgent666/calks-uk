@@ -111,7 +111,7 @@ export default function IR35Calculator() {
   const ownCompany = route !== 'umbrella'
 
   const dr = parseFloat(dayRate) || 0
-  const d = parseInt(days) || 0
+  const d = parseFloat(days) || 0
   const ex = Math.max(0, parseFloat(expenses.replace(/[£,\s]/g, '')) || 0)
 
   const outside = useMemo(() => calculateOutside(dr, d, ex, region), [dr, d, ex, region])

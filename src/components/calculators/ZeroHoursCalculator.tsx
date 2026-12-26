@@ -66,7 +66,7 @@ export default function ZeroHoursCalculator() {
 
   const r = parseFloat(rate) || 0
   const h = parseFloat(hours) || 0
-  const w = Math.max(0, parseInt(weeks) || 0)
+  const w = Math.max(0, parseFloat(weeks) || 0)
   const problem = !(r > 0 && h > 0) ? 'Enter your hourly rate and the hours you work in a week.' : h > 100 ? 'Enter the hours you work in one week, up to 100.' : w < 1 || w > 52 ? 'Enter the weeks you work in a year, from 1 to 52.' : ''
   const result = useMemo(() => calculate(r, h, w, mode, pensionOn, region, overSpa), [r, h, w, mode, pensionOn, region, overSpa])
 

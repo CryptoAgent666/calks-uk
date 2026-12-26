@@ -30,8 +30,8 @@ export default function TrainSeasonTicketCalculator() {
   const [weeks, setWeeks] = useState('48')
 
   const f = parseFloat(fare) || 0
-  const d = Math.min(7, Math.max(0, parseInt(days) || 0))
-  const w = Math.min(52, Math.max(0, parseInt(weeks) || 0))
+  const d = Math.min(7, Math.max(0, parseFloat(days) || 0))
+  const w = Math.min(52, Math.max(0, parseFloat(weeks) || 0))
   const result = useMemo(() => calculate(f, d, w), [f, d, w])
 
   return (

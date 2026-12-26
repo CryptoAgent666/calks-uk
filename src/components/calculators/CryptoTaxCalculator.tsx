@@ -48,6 +48,7 @@ export default function CryptoTaxCalculator() {
           <label className="block text-sm font-medium mb-2">Total Crypto Gains</label>
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
             <input type="text" inputMode="numeric" value={gains} onChange={(e) => setGains(e.target.value)} placeholder="10,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total Crypto Gains" /></div>
+          <p className="text-xs text-muted-foreground mt-1">Sold shares or property this year too? Add those gains: one £{CGT_ALLOWANCE.toLocaleString('en-GB')} allowance covers everything</p>
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Losses This Tax Year</label>
@@ -67,7 +68,7 @@ export default function CryptoTaxCalculator() {
         </div>
       </div>
 
-      {g > 0 && (
+      {(g > 0 || l > 0) && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Net Gain</p><p className="text-lg font-bold">{formatCurrency(result.netGain)}</p></div>

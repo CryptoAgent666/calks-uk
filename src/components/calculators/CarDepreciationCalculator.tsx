@@ -1,3 +1,4 @@
+import WholeYears from '@/components/WholeYears'
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
@@ -50,15 +51,17 @@ export default function CarDepreciationCalculator() {
 
   const p = Math.max(0, parseFloat(price.replace(/[£,\s]/g, '')) || 0)
   const a = Math.min(20, Math.max(0, parseInt(age) || 0))
-  const pr = Math.min(15, Math.max(1, parseInt(project) || 5))
+  const typedYears = parseInt(project)
+  const wantedYears = Number.isNaN(typedYears) ? 5 : typedYears // only a blank box falls back to 5
+  const pr = Math.min(15, Math.max(1, wantedYears))
   const result = useMemo(() => calculate(p, a, pr, hold, basis), [p, a, pr, hold, basis])
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">{basis === 'new' ? 'Price When New' : 'Price Today'}</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label={basis === 'new' ? 'Price When New' : 'Price Today'} /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Current Age (years)</label><input type="number" min="0" max="20" value={age} onChange={(e) => setAge(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Current Age (years)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Project Forward (years)</label><input type="number" min="1" max="15" value={project} onChange={(e) => setProject(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Project Forward (years)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Current Age (years)</label><input type="number" min="0" max="20" value={age} onChange={(e) => setAge(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Current Age (years)" /><WholeYears value={age} used={a} /></div>
+        <div><label className="block text-sm font-medium mb-2">Project Forward (years)</label><input type="number" min="1" max="15" value={project} onChange={(e) => setProject(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Project Forward (years)" /><WholeYears value={project} used={pr} /></div>
         <div><label htmlFor="cd-basis" className="block text-sm font-medium mb-2">The Price Is</label><select id="cd-basis" value={basis} onChange={(e) => setBasis(e.target.value as Basis)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"><option value="new">What it cost new</option><option value="today">What it costs today (used)</option></select></div>
         <div><label htmlFor="cd-hold" className="block text-sm font-medium mb-2">How the Model Holds Its Value</label><select id="cd-hold" value={hold} onChange={(e) => setHold(e.target.value as Hold)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"><option value="average">Average</option><option value="strong">Well (about 63% left at 3 years)</option><option value="weak">Badly (about 31% left at 3 years)</option></select></div>
       </div>
@@ -69,7 +72,7 @@ export default function CarDepreciationCalculator() {
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Current Value</p><p className="text-xl font-bold text-primary">{formatCurrency(result.currentValue)}</p></div>
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Total Depreciation</p><p className="text-xl font-bold text-destructive">{formatCurrency(result.totalDepreciation)}</p></div>
           </div>
-          <p className="text-xs text-muted-foreground">Projecting {pr} {pr === 1 ? 'year' : 'years'} forward from age {a}{(parseInt(project) || 5) !== pr || (parseInt(age) || 0) !== a ? ' (ages are limited to 0-20 and projections to 1-15 years)' : ''}. Each year the car loses a declining share of its value: {FIRST_THREE[hold].map((r) => `${Math.round(r * 100)}%`).join(', ')}, 12% and 10% in years 1 to 5, then 8%, 7%, 6%, 5% and 5%, and 4% a year after that. This is a model, not a valuation. Some electric cars lose about 70% in three years while others keep 60%, so look up the exact model before you buy.</p>
+          <p className="text-xs text-muted-foreground">Projecting {pr} {pr === 1 ? 'year' : 'years'} forward from age {a}{wantedYears !== pr || (parseInt(age) || 0) !== a ? ' (ages are limited to 0-20 and projections to 1-15 years)' : ''}. Each year the car loses a declining share of its value: {FIRST_THREE[hold].map((r) => `${Math.round(r * 100)}%`).join(', ')}, 12% and 10% in years 1 to 5, then 8%, 7%, 6%, 5% and 5%, and 4% a year after that. This is a model, not a valuation. Some electric cars lose about 70% in three years while others keep 60%, so look up the exact model before you buy.</p>
           <div className="overflow-x-auto"><table className="w-full text-xs sm:text-sm">
             <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Age</th><th className="pl-2 text-right py-2 font-medium text-muted-foreground">Value</th><th className="pl-2 text-right py-2 font-medium text-muted-foreground">Year's Loss</th><th className="pl-2 text-right py-2 font-medium text-muted-foreground">Total Lost</th></tr></thead>
             <tbody>

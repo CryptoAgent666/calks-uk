@@ -18810,7 +18810,9 @@
       "confidence": "high",
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
       "verified_date": "2026-09-10",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verify_method": "tier2 monitor-alert re-verify (official source read in full)",
+      "next_change": "35185 from 6 April 2027 (CIPP, PAYadvice; not yet on a gov.uk page)",
+      "verified": "2026-12-27"
     },
     {
       "key": "plan4_student_loan_rate",
@@ -18860,7 +18862,9 @@
       "confidence": "high",
       "freshness_note": "Re-verified 2026-09-10 against gov.uk 'Repaying your student loan: what you pay'. The applicable RPI rate for 1 September 2026 to 31 August 2027 is 4.1% (Plan 1, Plan 4 and Plan 5 charge it flat; Plan 2 runs 4.1% at or below GBP 29,385 to the capped 6% at GBP 52,885 and above; Postgraduate loans sit at the capped 6%). Thresholds 26,900 / 29,385 / 33,795 / 25,000 / 21,000 unchanged. The Tier-1 alert fired because saas.gov.uk moved 3.2% -> 4.1%; the ledger and the calculators already held 4.1%, but prose across 9 calculators still quoted the old rate and was corrected in this pass.",
       "verified_date": "2026-12-04",
-      "verify_method": "employment page rewrite 2026-12-04, checked at source"
+      "verify_method": "employment page rewrite 2026-12-04, checked at source",
+      "next_change": "35185 from 6 April 2027 (CIPP, PAYadvice; not yet on a gov.uk page)",
+      "verified": "2026-12-27"
     },
     {
       "key": "plan4_student_loan_writeoff_years",
@@ -20856,7 +20860,9 @@
       "confidence": "high",
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
       "verified_date": "2026-10-06",
-      "verify_method": "tier2 monitor-alert re-verify (official source read in full)"
+      "verify_method": "tier2 monitor-alert re-verify (official source read in full)",
+      "next_change": "35185 from 6 April 2027 (CIPP, PAYadvice; not yet on a gov.uk page)",
+      "verified": "2026-12-27"
     },
     {
       "key": "scotland_plan4_writeoff_years",
@@ -56488,10 +56494,491 @@
       "confidence": "high",
       "verified_date": "2026-12-26",
       "official_value": "21.1 petrol / 17.1 diesel"
+    },
+    {
+      "key": "nsi_gross_and_aer_rates",
+      "value": "Direct Saver 4.00 / Income Bonds 3.93 gross, 4.00 AER / Guaranteed Growth Bonds and Income Bonds 1, 2, 3, 5 years: 5.09, 5.13, 5.15, 5.23 gross on income bonds",
+      "unit": "%",
+      "law": "NS&I",
+      "theme": "savings",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SavingsInterestCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nsandi.com/interest-rates",
+      "status": "current",
+      "change_frequency": "irregular",
+      "next_change": "fixed bonds were repriced on 6 January last year",
+      "note": "Lives in PRODUCTS in SavingsInterestCalculator.tsx and in the text. Read 27 December 2026.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "best_buy_savings_dec_2026",
+      "value": "easy access 5.00 (Chase, with a 12-month bonus of 2.42 points); fixed 5.50 / 5.45 / 5.40 / 5.45 for 1 / 2 / 3 / 5 years",
+      "unit": "% AER",
+      "law": "Moneyfacts, 23 December 2026",
+      "theme": "savings",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://moneyfactsgroup.co.uk/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "next_change": "January 2027",
+      "verified": "2026-12-27",
+      "confidence": "medium"
+    },
+    {
+      "key": "savings_starting_rate",
+      "value": "5000 at 0% while other taxable income is below 17570",
+      "unit": "GBP",
+      "law": "ITA 2007 s12",
+      "theme": "income tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SavingsInterestCalculator.tsx",
+        "src/components/calculators/OffsetMortgageCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/apply-tax-free-interest-on-savings",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Each £1 of other income above £12,570 cuts it by £1. Scottish taxpayers use the UK bands for savings.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "offset_mortgage_rates_coventry",
+      "value": "offset 5.43, ordinary 4.99 (two-year), 5.38",
+      "unit": "%",
+      "law": "Coventry Building Society",
+      "theme": "mortgages",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/OffsetMortgageCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.coventrybuildingsociety.co.uk/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "next_change": "January 2027",
+      "note": "Lenders still taking new offset customers: Yorkshire, Coventry, Barclays. first direct has stopped.",
+      "verified": "2026-12-27",
+      "confidence": "medium"
+    },
+    {
+      "key": "property_income_rates_finance_act_2026",
+      "value": "22 / 42 / 47 from 6 April 2027",
+      "unit": "%",
+      "law": "Finance Act 2026 s7",
+      "theme": "income tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/LandlordTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2026/11/section/7",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "6 April 2027",
+      "note": "Already law. Budget 2026 plans 24 / 44 / 49 instead (Finance Bill 2026-27).",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "crypto_defi_lending_disposal",
+      "value": "lending or staking tokens can be a disposal if beneficial ownership passes",
+      "law": "HMRC CRYPTO61214 to 61620",
+      "theme": "capital gains",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CryptoTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto61200",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "hmrc_failure_to_notify_penalty_12_months",
+      "value": "not deliberate 10 to 30 if you come forward, 20 to 30 once HMRC asks; deliberate from 20 or 35, up to 100 if hidden",
+      "unit": "% of the tax, tax due a year or more ago",
+      "law": "CC/FS11",
+      "theme": "penalties",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/compliance-checks-penalties-for-failure-to-notify-ccfs11",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "fig_regime_claim_deadline",
+      "value": "31 January after the tax year that follows the claim year",
+      "law": "RFIG42300, RFIG43000",
+      "theme": "income tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NonDomTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/residence-and-fig-regime-manual/rfig42300",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "lbtt_ads_rate_and_refund",
+      "value": "8, refund if the old home is sold within 36 months; price 40000 or more",
+      "unit": "%",
+      "law": "Revenue Scotland",
+      "theme": "property tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/LandTransactionTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://revenue.scot/taxes/land-buildings-transaction-tax/additional-dwelling-supplement-ads",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "A home owned by a spouse, civil partner or cohabitant counts.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "childcare_scotland_hours",
+      "value": "1140",
+      "unit": "hours a year, every 3 and 4-year-old",
+      "law": "mygov.scot",
+      "theme": "childcare",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ChildcareCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.mygov.scot/childcare-costs-help/funded-early-learning-and-childcare",
+      "status": "current",
+      "note": "No work test.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "childcare_offer_wales",
+      "value": "up to 30 hours, up to 48 weeks",
+      "law": "gov.wales",
+      "theme": "childcare",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ChildcareCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.wales/childcare-offer-for-wales-campaign",
+      "status": "current",
+      "note": "At least 10 hours are early education. Working parents of 3 and 4-year-olds.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "ni_childcare_subsidy_scheme",
+      "value": "15% off, up to 203 / 406 / 680 a month",
+      "unit": "%",
+      "law": "NICSS",
+      "theme": "childcare",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ChildcareCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.early-years.org/nicss",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "new caps when published",
+      "note": "Published for the 2025/26 scheme year; read 27 December 2026.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "tax_free_childcare_age_end",
+      "value": "1 September after the 11th birthday (16th if disabled)",
+      "law": "GOV.UK",
+      "theme": "childcare",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ChildcareCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-free-childcare",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "coram_nursery_price_wales_under2",
+      "value": "163.33",
+      "unit": "GBP a week, 25 hours",
+      "law": "Coram Childcare Survey 2026",
+      "theme": "childcare",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.coram.org.uk/resource/coram-childcare-survey-2026/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "March 2027",
+      "note": "Not opened directly; it agrees with the published 23% gap to England.",
+      "verified": "2026-12-27",
+      "confidence": "medium"
+    },
+    {
+      "key": "notice_of_intended_prosecution_days",
+      "value": "14 to send, 28 to reply",
+      "unit": "days",
+      "law": "RTOA 1988 s1, RTA 1988 s172",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SpeedFineCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/speeding-penalties",
+      "status": "current",
+      "note": "No reply to Section 172: 6 points and a fine up to £1,000.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "guilty_plea_reduction_first_stage",
+      "value": "one third",
+      "law": "Sentencing Council",
+      "theme": "courts",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SpeedFineCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://sentencingcouncil.org.uk/guidelines/reduction-in-sentence-for-a-guilty-plea-first-hearing-on-or-after-1-june-2017/",
+      "status": "current",
+      "note": "England and Wales.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "gas_emergency_numbers",
+      "value": "0800 111 999 (Great Britain), 0800 002 001 (Northern Ireland)",
+      "law": "HSE, NI Gas Emergency Service",
+      "theme": "safety",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "holiday_ni_irregular_hours",
+      "value": "5.6 weeks, 12-week pay average, no rolled-up pay",
+      "law": "Working Time Regulations (NI) 2016 regs 15, 16; nidirect",
+      "theme": "work",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HolidayEntitlementCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/taking-your-holidays",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "holiday_notice_worker",
+      "value": "twice the length of the leave plus 1 day",
+      "law": "GOV.UK",
+      "theme": "work",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/holiday-entitlement-rights",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "paternity_earnings_threshold_2025_26",
+      "value": "125",
+      "unit": "GBP a week, qualifying week before 6 April 2026",
+      "law": "SSCBA 1992 s171ZA(2)(c)",
+      "theme": "family",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/data/paternity-pay.ts",
+        "src/components/calculators/PaternityPayCalculator.tsx",
+        "src/components/calculators/SharedParentalPayCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/guidance/statutory-paternity-pay-manually-calculate-your-employees-payments",
+      "status": "current",
+      "next_change": "July 2027: no longer needed",
+      "note": "Due week before 19 July 2026. Remove after July 2027.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "shared_parental_leave_end",
+      "value": "the day before the first birthday",
+      "law": "SI 2014/3050 reg 7(1)",
+      "theme": "family",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SharedParentalPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2014/3050/regulation/7",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "apprenticeship_levy_connected_employers",
+      "value": "one allowance shared by connected companies and charities",
+      "law": "GOV.UK",
+      "theme": "payroll",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ApprenticeshipLevyCalculator.tsx",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/pay-apprenticeship-levy",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "youth_jobs_grant",
+      "value": "3000",
+      "unit": "GBP, aged 18 to 24, on Universal Credit for 6 months or more",
+      "law": "GOV.UK",
+      "theme": "payroll",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/employing-an-apprentice",
+      "status": "current",
+      "note": "England, Scotland and Wales. The employer applies.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "lower_earnings_limit_2027_28",
+      "value": "133",
+      "unit": "GBP a week",
+      "law": "GOV.UK proposed rates",
+      "theme": "payroll",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "6 April 2027",
+      "verified": "2026-12-27",
+      "confidence": "high"
     }
   ],
   "status_summary": {
-    "current": 2420,
+    "current": 2444,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

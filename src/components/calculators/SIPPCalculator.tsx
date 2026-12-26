@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 
 // 2026/27 income tax bands as cumulative limits of TAXABLE income (after the Personal Allowance)
 const RUK_BANDS = [
@@ -94,8 +94,8 @@ export default function SIPPCalculator() {
   const m = Math.max(0, parseFloat(monthly.replace(/[£,\s]/g, '')) || 0)
   const e = Math.max(0, parseFloat(employer.replace(/[£,\s]/g, '')) || 0)
   const c = Math.max(0, parseFloat(current.replace(/[£,\s]/g, '')) || 0)
-  const tooLong = (parseInt(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
-  const y = tooLong ? 0 : parseInt(years) || 0
+  const tooLong = (yearsInput(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
+  const y = tooLong ? 0 : yearsInput(years) || 0
   const g = parseFloat(growth) || 0
   const earn = Math.max(0, parseFloat(income.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(m, e, c, y, g, earn, region === 'scotland'), [m, e, c, y, g, earn, region])

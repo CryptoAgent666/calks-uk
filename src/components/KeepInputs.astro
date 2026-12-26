@@ -12,7 +12,8 @@
  * attribute, and React keeps the two equal. The same goes for a tab that a phone closed in the background.
  * So the visitor's steps (this field to 300, that button) are noted in order, kept in sessionStorage for
  * this tab, and repeated in the same way, from the address the visitor started at: Copy link and the tabs
- * put later choices in the address.
+ * put later choices in the address. Android forgets sessionStorage when it closes the whole browser in the
+ * background, so the page's own history entry has a copy too.
  * A calculator that saves its own data is left out with data-saves-itself, a random draw with data-once.
  *
  * Repeated events are not trusted events, so analytics.ts does not count them as a use.
@@ -97,7 +98,8 @@
     }
     function keep(el, last) {
       var old = kept.filter(function (k) { return k.el === el })[0]
-      if (old && last) kept.splice(kept.indexOf(old), 1)
+      // Two clicks on "Add" are two steps.
+      if (old && last && el.tagName !== 'BUTTON') kept.splice(kept.indexOf(old), 1)
       var item = last || !old ? { el: el, at: placeOf(el), name: nameOf(el) } : old
       item.want = isToggle(el) ? el.checked : el.value
       if (item !== old || last) kept.push(item)
@@ -126,17 +128,21 @@
     var start = location.search + location.hash
     try {
       var visit = performance.getEntriesByType('navigation')[0]
-      var saved = JSON.parse(sessionStorage.getItem(STORE))
+      var returned = visit && visit.type === 'back_forward'
+      var saved = JSON.parse(sessionStorage.getItem(STORE)) || (returned && history.state && history.state.calcSteps)
       // Not left: the phone closed the tab while the visitor was in another app. Reloading the page starts afresh.
       // The query it was left with must be the one we are on: ?salary=72000 is another calculation.
-      if (saved && saved.address === location.search && ((visit && visit.type === 'back_forward') || !saved.left)) {
+      if (saved && saved.address === location.search && (returned || !saved.left)) {
         back = saved.steps
         start = saved.start
         // The prototype's method, so that gtag does not count a page view.
         if (start !== location.search + location.hash) History.prototype.replaceState.call(history, history.state, '', location.pathname + start)
-      } else sessionStorage.removeItem(STORE)
+      } else {
+        sessionStorage.removeItem(STORE)
+        toEntry()
+      }
     } catch (e) {}
-    if (back) { kept = back; steps = back.slice() }
+    if (back) { kept = back.slice(); steps = back.slice() }
     // A step is noted when it is made, so repeating it must not note it again.
     var quiet = false
     function note(el) {
@@ -150,15 +156,29 @@
       }
       steps.push(step)
       if (steps.length > 200) { tooMany = true; steps = [] }
+      copySoon()
       // Safari sends no pagehide when a page is left before it has finished loading.
       if (document.readyState !== 'complete') save(true)
     }
     function save(left) {
       try {
         if (!steps.length && !tooMany) return sessionStorage.removeItem(STORE)
-        sessionStorage.setItem(STORE, JSON.stringify({ left: left, address: location.search, start: start, steps: steps }))
+        sessionStorage.setItem(STORE, JSON.stringify(stepsNow(left)))
         return true
       } catch (e) {}
+    }
+    function stepsNow(left) {
+      return { left: left, address: location.search, start: start, steps: steps }
+    }
+    // Android saves the entry as the page goes to the background, too early for a copy made then: it is made after a pause in typing.
+    var copying
+    function copySoon() {
+      clearTimeout(copying)
+      copying = setTimeout(function () { try { toEntry(stepsNow(false)) } catch (e) {} }, 400)
+    }
+    // Nothing to keep and nothing kept before: leave the entry alone.
+    function toEntry(data) {
+      if (data || (history.state && history.state.calcSteps)) History.prototype.replaceState.call(history, Object.assign({}, history.state, { calcSteps: data }), '')
     }
     // A link in the text can open a tab of the calculator too.
     addEventListener('hashchange', function () {
@@ -189,10 +209,18 @@
       if (!el || !root.contains(el)) return
       // While the queue is being repeated, only a field still waiting in it can go out of date.
       // A saved step being repeated is not the visitor: it must not replace a newer figure that waits for the same field.
-      if (!quiet && (!done || kept.some(function (k) { return k.el === el }))) keep(el, true).noted = true
+      if (quiet) return
+      // React can be ready for a click while earlier steps still wait in the queue. The click goes behind them:
+      // when a row is removed the next one takes its place, and a figure repeated after that would land in the wrong row.
+      var behind = el.tagName === 'BUTTON' && owned(el) && !gaveUp && kept.length > 0
+      if (done && !behind && !kept.some(function (k) { return k.el === el })) return
+      if (behind) e.stopImmediatePropagation()
+      keep(el, true).noted = true
     }
     // React stops a click it cannot handle yet, so a click that gets this far on its own button is done.
     function onHandled(e) {
+      // A repeated click has left the queue already. The same button may wait there for a second click.
+      if (quiet) return
       var el = e.target.closest && e.target.closest('button')
       if (el && (owned(el) || !el.isConnected)) kept = kept.filter(function (k) { return k.el !== el })
     }
@@ -238,6 +266,7 @@
       return heard
     }
     var settled = false
+    var gaveUp = false
     function wait(left) {
       var el = root.querySelector(ALL)
       // React takes the fields over one by one, so the first one alone does not show it has finished.
@@ -263,7 +292,7 @@
       } else if (left) {
         if (el) scan()
         setTimeout(function () { wait(left - 1) }, 50)
-      }
+      } else gaveUp = true
     }
 
     // Capture phase: React hides events it is not ready for from every later listener.
