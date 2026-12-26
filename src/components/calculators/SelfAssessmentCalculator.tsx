@@ -141,9 +141,9 @@ export default function SelfAssessmentCalculator() {
             </p>
           )}
 
-          {r.balancing > 0 && r.balancing < 3_000 && r.balancing <= r.taxDeducted && (
+          {r.poaPaid === 0 && r.balancing > 0 && r.balancing < 3_000 && r.balancing <= r.taxDeducted && (
             <p className="text-sm">
-              You pay tax through PAYE and the bill is under £3,000. If you file online by 30 December {year.paperDeadline.slice(-4)}, HMRC normally collects it through your tax code over the following tax year. Then nothing is due in January and there are no payments on account. If you would rather pay it directly, say so on the return.
+              You pay tax through PAYE and the bill is under £3,000. HMRC normally collects a bill like this through your tax code if your online return is in by 30 December {year.paperDeadline.slice(-4)}. Then nothing is due in January and there are no payments on account. If you would rather pay it directly, say so on the return. File after that date and the whole amount is due by {year.deadline}.
             </p>
           )}
 

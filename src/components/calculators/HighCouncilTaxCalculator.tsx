@@ -42,7 +42,9 @@ function calculate(marketValue: number, baseCouncilTax: number) {
 export default function HighCouncilTaxCalculator() {
   const [value, setValue] = useState('2750000')
   const [baseTax, setBaseTax] = useState('4000')
-  const parsedValue = parseAmount(value)
+  const readValue = parseAmount(value)
+  // A home value under £10,000 is almost always a missing "m" or "k", so ask instead of saying no surcharge.
+  const parsedValue = readValue.value > 0 && readValue.value < 10_000 ? { value: 0, invalid: true } : readValue
   const parsedBase = parseAmount(baseTax)
   const v = parsedValue.value
   const b = parsedBase.value
@@ -55,7 +57,7 @@ export default function HighCouncilTaxCalculator() {
         <div><label className="block text-sm font-medium mb-2">Your Current Council Tax (£/yr)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="decimal" value={baseTax} onChange={(e) => setBaseTax(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Current Council Tax" /></div>{parsedBase.invalid && <p className="text-xs text-destructive mt-1">Enter an amount such as 4000. Counted as £0 until then.</p>}</div>
       </div>
 
-      <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-sm text-orange-800 dark:text-orange-300"><strong>High Value Council Tax Surcharge</strong>: an annual charge on the owner of an England home worth £2m or more in 2026, on top of normal Council Tax, from <strong>April 2028</strong>. Charges run from £2,500 (£2m or more) to £7,500 (£5m or more) and rise with CPI from 2029/30.</div>
+      <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-sm text-orange-800 dark:text-orange-300"><strong>High Value Council Tax Surcharge</strong>: an annual charge on the owner of an England home worth £2m or more in 2026, on top of normal Council Tax, from <strong>April 2028</strong>. For a flat held on a lease first granted for more than 21 years, the leaseholder pays. Charges run from £2,500 (£2m or more) to £7,500 (£5m or more) and rise with CPI from 2029/30.</div>
 
       {v > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -78,7 +80,7 @@ export default function HighCouncilTaxCalculator() {
             </table>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>The surcharge is separate from your Council Tax band (which is based on 1991 values). It is charged on the property owner. Properties will be valued as at April 2026, then revalued every five years from 2033. Budget 2026 confirmed a deferral scheme, which delays payment until ownership changes if you meet the eligibility criteria, plus discounts and exemptions for certain properties. A 100% premium will apply to homes left empty and unoccupied for 12 months or more; this calculator does not include deferral, discounts or the premium.</p>
+            <p>The surcharge is separate from your Council Tax band (which is based on 1991 values). It is planned, not yet law, and covers England only. Homes will be valued as at April 2026, then revalued every five years from 2033. Draft bands are due in autumn 2027 and first bills in March 2028, and the government has proposed 8 months to challenge a band. Budget 2026 confirmed a deferral scheme for people living in their only or main home, plus discounts and exemptions for certain properties. A 100% premium will apply to homes left substantially unfurnished and unoccupied for 12 months or more. This calculator does not include deferral, discounts or the premium, and it adds today's Council Tax to the surcharge.</p>
           </div>
         </div>
       )}

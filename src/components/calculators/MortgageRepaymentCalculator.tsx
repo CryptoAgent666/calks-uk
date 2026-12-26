@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { formatCurrency } from '@/utils'
 import ShareRow, { useUrlParam } from '@/components/ShareRow'
+import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 
 type MortgageType = 'repayment' | 'interest-only'
 
@@ -37,7 +38,7 @@ function calculateMortgage(principal: number, annualRate: number, termYears: num
 
 export default function MortgageRepaymentCalculator() {
   const [amount, setAmount] = useUrlParam('amount', '250000')
-  const [rate, setRate] = useUrlParam('rate', '5.97') // Moneyfacts average 2-year fix, start of November 2026
+  const [rate, setRate] = useUrlParam('rate', String(MORTGAGE_AVG.two))
   const [term, setTerm] = useUrlParam('term', '25')
   const [type, setType] = useState<MortgageType>('repayment')
 
@@ -102,7 +103,7 @@ export default function MortgageRepaymentCalculator() {
             onChange={(e) => setRate(e.target.value)}
             className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"
            aria-label="Interest Rate (%)" />
-          <p className="text-xs text-muted-foreground mt-1">5.97% = average 2-year fix, Moneyfacts, start of Nov 2026</p>
+          <p className="text-xs text-muted-foreground mt-1">{MORTGAGE_AVG.two}% = average 2-year fix, Moneyfacts, {MORTGAGE_AVG.month}</p>
         </div>
         <div>
           <label htmlFor="mortgage-term" className="block text-sm font-medium mb-2">Term (years)</label>

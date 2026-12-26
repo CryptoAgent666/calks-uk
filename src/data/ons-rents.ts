@@ -145,6 +145,8 @@ export const RENT = {
   manchesterCheaper: `${Math.round((1 - CITIES.Manchester.rent / CITIES.London.rent) * 100)}%`,
   basket: (city: string) => gbp(cityBasket(city)),
   basketYear: (city: string) => gbp(cityBasket(city) * 12),
+  // Example on the cost of living page: rent plus council tax £112, energy £110, food £250 and a bus pass £70.
+  manchesterSingle: gbp(CITIES.Manchester.rent + 112 + 110 + 250 + 70),
   londonOverLiverpool: `${Math.round((L / LIV - 1) * 100)}%`,
   saveManchester: gbp(L - M), saveManchesterYear: gbp((L - M) * 12), basketCheaper: `${Math.round((1 - M / L) * 100)}%`,
   saveLiverpool: gbp(L - LIV), saveLiverpoolYear: gbp((L - LIV) * 12),

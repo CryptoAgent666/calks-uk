@@ -10,8 +10,8 @@
  * (reading 2026 has no 80, 83, 115 or 119), which the STA guidance explains is a
  * consequence of the number of marks in the test.
  *
- * National figures: DfE, "Key stage 2 attainment (provisional): 2026", Explore Education
- * Statistics, published 10 September 2026 (updated 16 September 2026).
+ * National figures: DfE, "Key stage 2 attainment", 2025/26 revised (10 December 2026), Explore Education
+ * Statistics, published 10 December 2026 (updated 18 December 2026).
  */
 
 export const KS2_YEAR = 2026
@@ -35,7 +35,7 @@ export interface Ks2SubjectInfo {
   short: string
   maxRaw: number
   papers: string
-  /** Average scaled score, 2026 (DfE provisional) */
+  /** Average scaled score, 2026 (DfE revised) */
   nationalAverage: number
   /** % of pupils meeting the expected standard, 2026 */
   expectedPct: number
@@ -106,7 +106,7 @@ export function standardFor(scaled: number | null): { key: Ks2Standard; label: s
   return { key: 'below', label: 'Expected standard not met' }
 }
 
-/** DfE "Key stage 2 attainment (provisional): 2026", percentages of pupils in England. */
+/** DfE "Key stage 2 attainment" 2025/26, revised figures, percentages of pupils in England. */
 export const KS2_NATIONAL_2026 = {
   rwmExpected: 63,
   rwmExpectedPrior: 62,
@@ -122,9 +122,9 @@ export const KS2_NATIONAL_2026 = {
   writingGreaterDepth: 13,
   gpsExpected: 74,
   scienceExpected: 82,
-  pupilsNotMeetingRwm: 181_771,
-  published: '10 September 2026',
-  sourceUrl: 'https://explore-education-statistics.service.gov.uk/find-statistics/key-stage-2-attainment/2025-26-provisional',
+  pupilsNotMeetingRwm: 180_741,
+  published: '10 December 2026',
+  sourceUrl: 'https://explore-education-statistics.service.gov.uk/find-statistics/key-stage-2-attainment',
 }
 
 /** Test and results dates, all from gov.uk (STA "Primary assessments: future dates" and the KS2 ARA). */

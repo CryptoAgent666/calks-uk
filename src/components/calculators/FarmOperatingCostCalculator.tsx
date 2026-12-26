@@ -29,8 +29,9 @@ export default function FarmOperatingCostCalculator() {
   const [yld, setYld] = useState('8')
   const [price, setPrice] = useState('180')
 
-  const h = parseFloat(ha) || 0
-  const result = useMemo(() => calculate(h, parseFloat(rent)||0, parseFloat(seed)||0, parseFloat(fert)||0, parseFloat(spray)||0, parseFloat(fuel)||0, parseFloat(labour)||0, parseFloat(machinery)||0, parseFloat(ins)||0, parseFloat(other)||0, parseFloat(yld)||0, parseFloat(price)||0), [ha,rent,seed,fert,spray,fuel,labour,machinery,ins,other,yld,price])
+  const num = (v: string) => Math.max(0, parseFloat(v) || 0) // a minus sign would turn a cost into income
+  const h = num(ha)
+  const result = useMemo(() => calculate(h, num(rent), num(seed), num(fert), num(spray), num(fuel), num(labour), num(machinery), num(ins), num(other), num(yld), num(price)), [ha,rent,seed,fert,spray,fuel,labour,machinery,ins,other,yld,price])
 
   return (
     <div className="space-y-6">
@@ -46,6 +47,10 @@ export default function FarmOperatingCostCalculator() {
         ))}
       </div>
 
+      {[ha, rent, seed, fert, spray, fuel, labour, machinery, ins, other, yld, price].some((v) => parseFloat(v) < 0) && (
+        <p className="text-sm text-orange-600">A figure below zero is counted as 0 here. Add grants or other income to the result yourself.</p>
+      )}
+
       {h > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className={`rounded-2xl p-6 text-center ${result.profit >= 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>
@@ -58,6 +63,7 @@ export default function FarmOperatingCostCalculator() {
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Full Cost/Tonne (Break-Even Price)</p><p className="text-lg font-bold">{result.fullCostPerTonne === null ? 'n/a' : `${formatCurrency(result.fullCostPerTonne)}/t`}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Seed, Fertiliser and Sprays/Tonne</p><p className="text-lg font-bold">{result.variableCostPerTonne === null ? 'n/a' : `${formatCurrency(result.variableCostPerTonne)}/t`}</p></div>
           </div>
+          <p className="text-sm">Full cost: <span className="font-semibold">{formatCurrency(result.fullCostPerHa)} a hectare</span>, or {formatCurrency(result.fullCostPerHa / 2.47105)} an acre. {result.profit >= 0 ? 'Profit' : 'Loss'}: {formatCurrency(Math.abs(result.profit) / h)} a hectare, or {formatCurrency(Math.abs(result.profit) / h / 2.47105)} an acre.</p>
           {result.fullCostPerTonne === null && <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">Enter a yield above zero to see costs per tonne and a break-even price.</div>}
           <p className="text-xs text-muted-foreground">The figures filled in are illustrative. They exclude unpaid labour and overheads unless you add them under Labour and Other. For context, Defra's Farm Business Survey put the average winter wheat production cost at about £295 a tonne against a selling price of about £189 for the 2024 harvest, on its own enterprise costing.</p>
         </div>

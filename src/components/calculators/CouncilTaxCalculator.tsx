@@ -23,6 +23,9 @@ const REGIONS: Record<string, number> = {
 // Band 2026-27 (£1,653, excluding water and sewerage).
 const NATION_AVERAGE: Record<'Wales' | 'Scotland', number> = { Wales: 2_283, Scotland: 1_653 }
 
+// Scottish Water unmetered charges 2026/27, water and waste water together, before any discount.
+const SCOTTISH_WATER: Record<string, number> = { A: 434.88, B: 507.36, C: 579.84, D: 652.32, E: 797.28, F: 942.24, G: 1_087.2, H: 1_304.64 }
+
 // Share of Band D, as a fraction. England and Wales use ninths; Wales adds Band I.
 // Scotland uses 360ths and pays more from Band E up (Scottish Government, Council Tax by Band 2026-27).
 const BAND_RATIOS: Record<Nation, Record<string, [number, number]>> = {
@@ -56,15 +59,32 @@ function parseBandD(text: string): { value: number; invalid: boolean } {
   return Number.isFinite(value) && value > 0 ? { value, invalid: false } : { value: 0, invalid: true }
 }
 
-function calculate(nation: Nation, region: string, band: string, singlePerson: boolean, councilBandD: number) {
+// How many adults count for Council Tax: 25% off when one does, 50% off when none do, nothing to pay if exempt.
+type Counted = 'two' | 'one' | 'nobody' | 'exempt'
+const DISCOUNT_RATE: Record<Counted, number> = { two: 0, one: 0.25, nobody: 0.5, exempt: 1 }
+
+// The disabled band reduction bills the home one band lower. A Band A home drops to 5/9 of Band D in all three
+// nations (Scotland: SI 1999/756, regulation 4(1C) of the 1992 Regulations).
+function chargedBand(nation: Nation, band: string, disabledBand: boolean): { name: string; ratio: [number, number] } {
+  const ratios = BAND_RATIOS[nation]
+  const own = ratios[band] ? band : 'D'
+  if (!disabledBand) return { name: own, ratio: ratios[own] }
+  if (own === 'A') return { name: 'A, reduced', ratio: [5, 9] }
+  const names = Object.keys(ratios)
+  const lower = names[names.indexOf(own) - 1]
+  return { name: lower, ratio: ratios[lower] }
+}
+
+function calculate(nation: Nation, region: string, band: string, counted: Counted, disabledBand: boolean, councilBandD: number) {
   const averageBandD = nation === 'England' ? REGIONS[region] || 2_392 : NATION_AVERAGE[nation]
   const bandD = councilBandD > 0 ? councilBandD : averageBandD
-  const [top, bottom] = BAND_RATIOS[nation][band] || BAND_RATIOS[nation].D
+  const { name, ratio: [top, bottom] } = chargedBand(nation, band, disabledBand)
   const annual = bandD * top / bottom
-  const discount = singlePerson ? annual * 0.25 : 0
+  const discount = annual * DISCOUNT_RATE[counted]
   const finalBill = annual - discount
 
   return {
+    billedBand: name,
     bandD, annual, discount, finalBill, fraction: `${top}/${bottom}`, percent: top / bottom * 100,
     // Bills are usually split over 10 monthly payments; councils can spread them over 12
     monthly10: finalBill / 10, monthly12: finalBill / 12, weekly: finalBill / 52,
@@ -75,11 +95,12 @@ export default function CouncilTaxCalculator() {
   const [nation, setNation] = useState<Nation>('England')
   const [region, setRegion] = useState('England Average')
   const [band, setBand] = useState('D')
-  const [single, setSingle] = useState(false)
+  const [counted, setCounted] = useState<Counted>('two')
+  const [disabledBand, setDisabledBand] = useState(false)
   const [councilBandD, setCouncilBandD] = useState('')
 
   const parsedBandD = parseBandD(councilBandD)
-  const result = useMemo(() => calculate(nation, region, band, single, parsedBandD.value), [nation, region, band, single, parsedBandD.value])
+  const result = useMemo(() => calculate(nation, region, band, counted, disabledBand, parsedBandD.value), [nation, region, band, counted, disabledBand, parsedBandD.value])
   const usingOwnFigure = parsedBandD.value > 0
   const averageLabel = nation === 'England' ? region : `${nation} average`
 
@@ -122,9 +143,19 @@ export default function CouncilTaxCalculator() {
         </div>
       </div>
 
+      <div>
+        <label htmlFor="ct-counted" className="block text-sm font-medium mb-2">Adults who count</label>
+        <select id="ct-counted" value={counted} onChange={(e) => setCounted(e.target.value as Counted)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring">
+          <option value="two">Two or more: full bill</option>
+          <option value="one">One: 25% off</option>
+          <option value="nobody">None: 50% off</option>
+          <option value="exempt">Exempt home: nothing to pay</option>
+        </select>
+        <p className="text-xs text-muted-foreground mt-1">Full-time students, under-18s, people with a severe mental impairment and some live-in carers do not count. A home where everyone is a full-time student is exempt.</p>
+      </div>
       <label className="flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" checked={single} onChange={(e) => setSingle(e.target.checked)} className="h-5 w-5 rounded border-border" />
-        <span className="text-sm">25% off: you live alone, or every other adult is not counted (for example, a full-time student)</span>
+        <input type="checkbox" checked={disabledBand} onChange={(e) => setDisabledBand(e.target.checked)} className="h-5 w-5 rounded border-border" />
+        <span className="text-sm">Disabled band reduction: the home has a room, an extra bathroom or kitchen, or wheelchair space that a disabled resident needs</span>
       </label>
 
       <div className="space-y-4 animate-fade-in-up">
@@ -134,20 +165,20 @@ export default function CouncilTaxCalculator() {
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthly10)}/month over 10 instalments &middot; {formatCurrency(result.monthly12)} over 12 &middot; {formatCurrency(result.weekly)}/week</p>
         </div>
 
-        {single && result.discount > 0 && (
+        {result.discount > 0 && (
           <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center">
-            <p className="text-xs text-muted-foreground">Single Person Discount</p>
+            <p className="text-xs text-muted-foreground">{counted === 'exempt' ? 'Exemption' : `${DISCOUNT_RATE[counted] * 100}% Discount`}</p>
             <p className="text-lg font-bold text-green-700 dark:text-green-400">-{formatCurrency(result.discount)}</p>
           </div>
         )}
 
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
           <p>{usingOwnFigure ? 'Band D you entered' : `Band D average for ${averageLabel}`}: <span className="font-medium text-foreground">{formatCurrency(result.bandD)}</span></p>
-          <p>Band {band} ratio: <span className="font-medium text-foreground">{result.fraction} ({result.percent.toFixed(1)}%)</span> of Band D</p>
+          <p>{disabledBand ? `Billed as Band ${result.billedBand}` : `Band ${band} ratio`}: <span className="font-medium text-foreground">{result.fraction} ({result.percent.toFixed(1)}%)</span> of Band D</p>
           <p>Property value ({VALUATION_YEAR[nation]}): <span className="font-medium text-foreground">{BAND_VALUES[nation][band]}</span></p>
           {!usingOwnFigure && <p className="text-xs">An average, not your bill: Band D varies widely by council. Enter the figure from your bill or your council's website for your own estimate.</p>}
-          {nation === 'Scotland' && <p className="text-xs">Excludes water and sewerage charges, which are billed with Council Tax in Scotland.</p>}
-          {['A', 'B', 'C', 'D'].includes(band) && <p className="text-xs">Not deducted here: the one-off £100 energy payment for homes in Bands A to D in early 2027{nation === 'Scotland' ? ', which Scotland credits to your council tax account' : ''}.</p>}
+          {nation === 'Scotland' && <p className="text-xs">Scottish Water charges come on the same bill and are not included: {formatCurrency(SCOTTISH_WATER[band] ?? 0)} a year in Band {band} for unmetered water and waste water in 2026/27, before any discount or band reduction.</p>}
+          {(['A', 'B', 'C', 'D'].includes(band) || (disabledBand && nation === 'England' && band === 'E') || (disabledBand && nation === 'Wales')) && <p className="text-xs">Not deducted here: the one-off £100 energy payment for homes in Bands A to D in early 2027{nation === 'Scotland' ? ', which Scotland credits to your council tax account' : ''}.</p>}
         </div>
       </div>
     </div>

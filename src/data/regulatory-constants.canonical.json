@@ -6167,7 +6167,7 @@
     },
     {
       "key": "council_tax_disabled_band_reduction",
-      "value": "one band lower (1/9 of bill)",
+      "value": "billed one band lower; Band A at 5/9 of Band D",
       "unit": "fraction",
       "law": "Council Tax Disabled Band Reduction Scheme",
       "theme": "council_tax",
@@ -6175,17 +6175,20 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CouncilTaxReductionCalculator.tsx"
+        "src/components/calculators/CouncilTaxReductionCalculator.tsx",
+        "src/components/calculators/CouncilTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/council-tax/discounts-for-disabled-people",
       "status": "current",
       "change_frequency": "",
       "note": "Council Tax Reduction calculator: Disabled Band Reduction Scheme moves bill one band lower, modelled as annualCT * (1/9)",
-      "official_value": "Reduced to next lowest band (one band lower); Band A reduced by 17% (= 1/9 of Band D charge)",
+      "official_value": "billed one band lower; Band A at 5/9 of Band D",
       "confidence": "high",
       "freshness_note": "gov.uk confirms bill reduced to next lowest band; for Band A a 17% discount applies, which equals 1/9 of the Band D charge (Band A = 6/9 of D, so 1/9 of D = 1/6 of A ≈ 17%) — stored meaning is correct and current.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     },
     {
       "key": "council_tax_instalments_per_year",
@@ -10486,7 +10489,7 @@
     },
     {
       "key": "ilr_continuous_residence_years",
-      "value": "5",
+      "value": "5 for most routes; Skilled Worker 10 from 27 January 2027",
       "unit": "years",
       "law": "UKVI Indefinite Leave to Remain",
       "theme": "other",
@@ -10499,12 +10502,12 @@
       "source_url": "https://www.gov.uk/indefinite-leave-to-remain-tier-2-t2-skilled-worker-visa/time-uk",
       "status": "current",
       "change_frequency": "",
-      "note": "ILR after 5 continuous years (Skilled Worker etc.) (visa-points, ilr, uk-citizenship)",
-      "official_value": "5 years",
+      "note": "BN(O), ancestry, partner, parent, protection, Scale-up, Minister, Sportsperson 5; Global Talent 3 or 5; Innovator Founder 3; long residence 10.",
+      "official_value": "5 for most routes; Skilled Worker 10 from 27 January 2027",
       "confidence": "high",
       "freshness_note": "gov.uk confirms 5 continuous years for ILR (Skilled Worker etc.); proposed 10-year 'earned settlement' is NOT yet enacted (no rules laid before Parliament as of mid-2026), so 5 remains in force.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     },
     {
       "key": "ilr_long_residence_years_required",
@@ -10620,7 +10623,7 @@
     },
     {
       "key": "ilr_qualifying_years",
-      "value": "5",
+      "value": "5 for most routes; Skilled Worker 10 from 27 January 2027",
       "unit": "years",
       "law": "Indefinite Leave to Remain qualifying period",
       "theme": "other",
@@ -10633,12 +10636,12 @@
       "source_url": "https://www.gov.uk/indefinite-leave-to-remain-tier-2-t2-skilled-worker-visa/time-uk",
       "status": "current",
       "change_frequency": "",
-      "note": "ilr-calculator metaTitle: '5 Years' — standard ILR continuous residence requirement",
-      "official_value": "5 years",
+      "note": "See ilr_skilled_worker_years_required.",
+      "official_value": "5 for most routes; Skilled Worker 10 from 27 January 2027",
       "confidence": "high",
       "freshness_note": "Standard ILR continuous-residence qualifying period is 5 years; the proposed 10-year earned-settlement baseline is consultation-stage only and not in the Immigration Rules.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     },
     {
       "key": "ilr_skilled_worker_accelerated_salary_threshold",
@@ -10691,9 +10694,9 @@
     },
     {
       "key": "ilr_skilled_worker_years_required",
-      "value": "5",
-      "unit": "year",
-      "law": "Home Office ILR Skilled Worker",
+      "value": "10 from 27 January 2027 (5 if applied for by 26 January 2027 or if SW 23A.3 rows A to D apply)",
+      "unit": "years",
+      "law": "Appendix Skilled Worker SW 21.1 as changed by HC 791",
       "theme": "other",
       "surfaces": [
         "computed"
@@ -10701,15 +10704,16 @@
       "used_by": [
         "src/components/calculators/ILRCalculator.tsx"
       ],
-      "source_url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker",
+      "source_url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
       "status": "current",
       "change_frequency": "",
-      "note": "ILRCalculator: continuous years on Skilled Worker visa required for settlement",
-      "official_value": "5 years",
+      "note": "Exceptions: £50,271 and the going rate; RQF 6+ Table 3 jobs; care workers and other Table 3a jobs with £25,000.",
+      "official_value": "10 from 27 January 2027 (5 if applied for by 26 January 2027 or if SW 23A.3 rows A to D apply)",
       "confidence": "high",
       "freshness_note": "Appendix Skilled Worker SW 21.1: 'continuous period of 5 years in the UK' required for settlement; unchanged (10-year earned-settlement proposal not yet law).",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38",
+      "changes_next_fy": "Trim \"by 26 January 2027\" wording on 27 January 2027"
     },
     {
       "key": "ilr_spouse_partner_accelerated_years",
@@ -25474,7 +25478,9 @@
       "source_url": "https://www.gov.uk/capital-allowances/structures-and-buildings-allowance",
       "status": "current",
       "change_frequency": "",
-      "note": "annual-investment-allowance: SBA 3%/year for buildings"
+      "note": "3% a year for 33 1/3 years, from first use or payment if later; allowance statement needed.",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     },
     {
       "key": "student_loan_interest_max_premium",
@@ -32596,7 +32602,7 @@
     },
     {
       "key": "mortgage_avg_two_year_fix_moneyfacts",
-      "value": 5.97,
+      "value": "5.97",
       "unit": "%",
       "law": "Moneyfacts UK Mortgage Trends (market)",
       "theme": "mortgage",
@@ -32605,19 +32611,15 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/MortgageAffordabilityCalculator.tsx",
-        "src/components/calculators/RentVsBuyCalculator.tsx",
-        "src/components/calculators/SharedOwnershipMortgageAffordabilityCalculator.tsx",
-        "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/mortgage-rates.ts"
       ],
       "source_url": "https://www.moneyfactsgroup.co.uk/media-centre/group/low-deposit-mortgages-rise-as-buyers-borrow-more/",
       "status": "current",
       "change_frequency": "",
-      "note": "Start of November 2026.",
-      "official_value": 5.97,
-      "verified_date": "2026-11-17",
-      "verify_method": "calkcheck 2026-11-17 r21",
+      "note": "Start of December 2026, from src/data/mortgage-rates.ts.",
+      "official_value": "5.97",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38",
       "confidence": "medium",
       "volatile": true,
       "changes_next_fy": "Market figure - refresh each calkcheck cycle"
@@ -35658,8 +35660,8 @@
       "change_frequency": "annual (Sep provisional, Dec revised)",
       "note": "% meeting expected standard in reading, writing and maths combined, 2026 (62% in 2025); PROVISIONAL, revised release due December 2026",
       "official_value": "63",
-      "verified_date": "2026-10-13",
-      "verify_method": "web-verified (gov.uk content API) while building ks2-sats-scaled-score-calculator and minimum-wage-2027-calculator",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38",
       "confidence": "high",
       "changes_next_fy": "Revised figures December 2026; 2027 provisional September 2027"
     },
@@ -35684,8 +35686,8 @@
       "change_frequency": "annual (Sep provisional, Dec revised)",
       "note": "% reaching the higher standard in RWM combined, 2026 (8% in 2025); PROVISIONAL, revised release due December 2026",
       "official_value": "9",
-      "verified_date": "2026-10-13",
-      "verify_method": "web-verified (gov.uk content API) while building ks2-sats-scaled-score-calculator and minimum-wage-2027-calculator",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38",
       "confidence": "high",
       "changes_next_fy": "Revised figures December 2026; 2027 provisional September 2027"
     },
@@ -35977,7 +35979,7 @@
     },
     {
       "key": "ks2_2026_pupils_not_meeting_rwm",
-      "value": "182167",
+      "value": "180741",
       "unit": "pupils",
       "law": "DfE Key stage 2 attainment (provisional): 2026, published 10 Sep 2026",
       "theme": "education",
@@ -35994,12 +35996,12 @@
       "source_url": "https://explore-education-statistics.service.gov.uk/find-statistics/key-stage-2-attainment/2025-26-provisional",
       "status": "current",
       "change_frequency": "annual (Sep provisional, Dec revised)",
-      "note": "Pupils assessed as not meeting the expected standard in RWM, 2026; PROVISIONAL, revised release due December 2026",
-      "official_value": "182167",
-      "verified_date": "2026-10-13",
-      "verify_method": "web-verified (gov.uk content API) while building ks2-sats-scaled-score-calculator and minimum-wage-2027-calculator",
+      "note": "Revised figures published 10 December 2026.",
+      "official_value": "180741",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38",
       "confidence": "high",
-      "changes_next_fy": "Revised figures December 2026; 2027 provisional September 2027"
+      "changes_next_fy": "2027 provisional in September 2027"
     },
     {
       "key": "ks2_tests_2026_dates",
@@ -37152,7 +37154,7 @@
     },
     {
       "key": "mortgage_avg_five_year_fix_moneyfacts",
-      "value": 6,
+      "value": "5.98",
       "unit": "%",
       "law": "Moneyfacts UK Mortgage Trends (market)",
       "theme": "mortgage",
@@ -37160,21 +37162,20 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/mortgage-rates.ts"
       ],
       "source_url": "https://www.moneyfactsgroup.co.uk/media-centre/group/low-deposit-mortgages-rise-as-buyers-borrow-more/",
       "status": "current",
       "change_frequency": "",
-      "note": "Start of November 2026.",
-      "official_value": 6,
+      "note": "Start of December 2026, from src/data/mortgage-rates.ts.",
+      "official_value": "5.98",
       "confidence": "high",
-      "verified_date": "2026-11-17",
-      "verify_method": "calkcheck 2026-11-17 r21"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     },
     {
-      "key": "mortgage_avg_by_ltv_moneyfacts_oct_2026",
-      "value": "6.37/6.15/5.42",
+      "key": "mortgage_avg_by_ltv_moneyfacts",
+      "value": "two/five-year: 60% 5.42/5.60, 90% 6.20/6.10, 95% 6.36/6.30",
       "unit": "%",
       "law": "Moneyfacts UK Mortgage Trends (market)",
       "theme": "mortgage",
@@ -37182,17 +37183,16 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/mortgage-rates.ts"
       ],
       "source_url": "https://moneyfactsgroup.co.uk/media-centre/group/mortgage-deals-lasting-just-13-days-as-market-faces-sustained-volatility/",
       "status": "current",
       "change_frequency": "",
-      "note": "Average 2-year fix by LTV at the start of October 2026: 95% 6.37%, 90% 6.15%, 60% 5.42% (5-year 6.30/6.04/5.60). Used for LTV-tier gaps on ltv, mortgage-interest-rate, first-home-buyer pages and the deposit FAQ. Market rate.",
-      "official_value": "6.37/6.15/5.42",
+      "note": "Start of December 2026, from src/data/mortgage-rates.ts.",
+      "official_value": "two/five-year: 60% 5.42/5.60, 90% 6.20/6.10, 95% 6.36/6.30",
       "confidence": "high",
-      "verified_date": "2026-10-19",
-      "verify_method": "calkcheck-2026-10-19-r12"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     },
     {
       "key": "employer_ni_upper_secondary_threshold",
@@ -39887,31 +39887,6 @@
       "changes_next_fy": "Roll the start date each year."
     },
     {
-      "key": "moneyfacts_averages_2_nov_2026",
-      "value": "two-year 5.97%, five-year 6.00%; two-year by LTV 60% 5.44, 75% 5.84, 85% 6.06, 95% 6.37",
-      "unit": "percent",
-      "law": "Moneyfacts Compare, updated 2 November 2026",
-      "theme": "mortgage",
-      "surfaces": [
-        "computed"
-      ],
-      "used_by": [
-        "src/components/calculators/MortgageInterestRateCalculator.tsx",
-        "src/components/calculators/RemortgageCalculator.tsx",
-        "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
-      ],
-      "source_url": "https://moneyfactscompare.co.uk/mortgages/fixed-rate-mortgages/",
-      "status": "current",
-      "change_frequency": "",
-      "note": "Other pages still carry labelled start-of-October figures.",
-      "official_value": "two-year 5.97%, five-year 6.00%; two-year by LTV 60% 5.44, 75% 5.84, 85% 6.06, 95% 6.37",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r20",
-      "confidence": "high",
-      "changes_next_fy": "Roll after the 5 November 2026 Bank decision."
-    },
-    {
       "key": "skilled_worker_salary_options_2026",
       "value": "A £41,700; B £37,500 and 90%; C £33,400 and 80%; D £33,400 and 100%; E £33,400 and 70%; F-J pre-4 April 2024 from £31,300; K £25,000",
       "unit": "rule",
@@ -39928,10 +39903,10 @@
       "source_url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker",
       "status": "current",
       "change_frequency": "",
-      "note": "TSL certificate before 31 December 2026.",
+      "note": "Options F to J end 4 April 2030, or 4 April 2035 from 27 January 2027 (HC 791). Immigration Salary List closes 31 December 2026.",
       "official_value": "A £41,700; B £37,500 and 90%; C £33,400 and 80%; D £33,400 and 100%; E £33,400 and 70%; F-J pre-4 April 2024 from £31,300; K £25,000",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r20",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38",
       "confidence": "high",
       "changes_next_fy": "Check at each statement of changes."
     },
@@ -40305,8 +40280,8 @@
       "changes_next_fy": ""
     },
     {
-      "key": "smart_meter_rollout_june_2026",
-      "value": "75% of homes have a smart electricity meter, 71% in smart mode",
+      "key": "smart_meter_rollout_latest",
+      "value": "76% of homes have a smart electricity meter, 72% in smart mode, 57% a smart gas meter (end of September 2026)",
       "unit": "percent",
       "law": "DESNZ quarterly update June 2026",
       "theme": "energy",
@@ -40317,15 +40292,15 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-june-2026/smart-meters-in-great-britain-quarterly-update-june-2026-statistical-bulletin",
+      "source_url": "https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-september-2026/smart-meters-in-great-britain-quarterly-update-september-2026-statistical-bulletin",
       "status": "current",
       "change_frequency": "",
-      "note": "",
-      "official_value": "75% of homes have a smart electricity meter, 71% in smart mode",
-      "verified_date": "2026-11-03",
-      "verify_method": "calkcheck 2026-11-03 r20",
+      "note": "Great Britain. Northern Ireland rollout planned from 2028.",
+      "official_value": "76% of homes have a smart electricity meter, 72% in smart mode, 57% a smart gas meter (end of September 2026)",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38",
       "confidence": "high",
-      "changes_next_fy": ""
+      "changes_next_fy": "Next quarterly update about the end of February 2027"
     },
     {
       "key": "defra_cereal_cost_2024_harvest",
@@ -40508,33 +40483,6 @@
       "changes_next_fy": "23.75 from 6 April 2027 (provisional, HMRC 10 November 2026)",
       "verified_date": "2026-11-17",
       "verify_method": "monitor alert 2026-11-17"
-    },
-    {
-      "key": "moneyfacts_start_nov_2026",
-      "value": "two-year 5.97%, five-year 6.00%, SVR 7.13%; by LTV two/five-year: 60% 5.44/5.64, 90% 6.19/6.09, 95% 6.37/6.33",
-      "unit": "percent",
-      "law": "Moneyfacts UK Mortgage Trends, start of November 2026",
-      "theme": "mortgage",
-      "surfaces": [
-        "computed"
-      ],
-      "used_by": [
-        "src/components/calculators/MortgageAffordabilityCalculator.tsx",
-        "src/components/calculators/MortgageRepaymentCalculator.tsx",
-        "src/components/calculators/RentVsBuyCalculator.tsx",
-        "src/components/calculators/SharedOwnershipMortgageAffordabilityCalculator.tsx",
-        "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
-      ],
-      "source_url": "https://www.moneyfactsgroup.co.uk/media-centre/group/low-deposit-mortgages-rise-as-buyers-borrow-more/",
-      "status": "current",
-      "change_frequency": "",
-      "note": "Group release of 11 November 2026.",
-      "official_value": "two-year 5.97%, five-year 6.00%, SVR 7.13%; by LTV two/five-year: 60% 5.44/5.64, 90% 6.19/6.09, 95% 6.37/6.33",
-      "confidence": "high",
-      "changes_next_fy": "Monthly; roll at the next calkcheck.",
-      "verified_date": "2026-11-17",
-      "verify_method": "calkcheck 2026-11-17 r21"
     },
     {
       "key": "moneyfacts_card_purchase_apr_avg",
@@ -41886,31 +41834,6 @@
       "change_frequency": "rare",
       "note": "",
       "official_value": "£100; £300 or 5% at 6 and 12 months; no daily penalty",
-      "confidence": "high",
-      "changes_next_fy": "",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
-    },
-    {
-      "key": "moneyfacts_avg_2yr_fix_2026_11",
-      "value": 5.97,
-      "unit": "percent",
-      "law": "Moneyfacts (market, indicative)",
-      "theme": "mortgage",
-      "surfaces": [
-        "prose",
-        "code"
-      ],
-      "used_by": [
-        "src/data/calculator-content.ts",
-        "src/data/faqs.ts",
-        "src/components/calculators/OffsetMortgageCalculator.tsx"
-      ],
-      "source_url": "https://moneyfactscompare.co.uk/news/banking/bank-of-england-base-rate-november-2026/",
-      "status": "current",
-      "change_frequency": "monthly",
-      "note": "5-year fix 6.00%, 2-year tracker 4.68%, start of November 2026; offset default rate set to 6%.",
-      "official_value": 5.97,
       "confidence": "high",
       "changes_next_fy": "",
       "verified_date": "2026-12-02",
@@ -44040,11 +43963,11 @@
       "source_url": "https://www.gov.uk/guidance/penalties-for-income-tax-self-assessment-volunteers",
       "status": "current",
       "change_frequency": "",
-      "note": "3% of tax unpaid at day 15 and again at day 30, then 10% a year from day 31; no penalty in 2026/27 for paying within 30 days. 4% from 2027/28.",
+      "note": "3% at 15 days and 3% at 30 days, then 10% a year. Every Self Assessment return from April 2027.",
       "official_value": 3,
       "confidence": "high",
-      "verified_date": "2026-12-03",
-      "verify_method": "SA penalty + payments on account build 2026-12-03, checked at source"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     },
     {
       "key": "mtd_itsa_late_payment_annual_rate",
@@ -47762,7 +47685,7 @@
     },
     {
       "key": "earned_settlement_proposal",
-      "value": "proposed 10-year baseline route to settlement with earned reductions (CP 1707); income thresholds £12,571 / £25,142 discussed; not in force",
+      "value": "in force for Skilled Workers from 27 January 2027 (HC 791); other routes not yet changed",
       "unit": "status",
       "law": "Home Office consultation CP 1707",
       "theme": "immigration",
@@ -47773,15 +47696,15 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.gov.uk/government/consultations/earned-settlement",
+      "source_url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
       "status": "current",
       "change_frequency": "",
-      "note": "Policy only; spouse visa page notes the 5-year partner route continues until rules change.",
-      "official_value": "proposed 10-year baseline route to settlement with earned reductions (CP 1707); income thresholds £12,571 / £25,142 discussed; not in force",
+      "note": "Was a proposal in CP 1707. Spouse visa and long residence pages describe their own routes.",
+      "official_value": "in force for Skilled Workers from 27 January 2027 (HC 791); other routes not yet changed",
       "confidence": "medium",
       "changes_next_fy": "Watch for statement of changes.",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 28 2026-12-04, checked at source"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     },
     {
       "key": "bank_holidays_dataset",
@@ -47933,7 +47856,7 @@
     },
     {
       "key": "council_tax_referendum_limits_2027_28",
-      "value": "3% core + 2% adult social care; shire districts 3% or £5",
+      "value": "3% core + 2% adult social care; six authorities 5% + £150 on Band D; shire districts 3% or £5; police £15; no limit for parishes",
       "unit": "percent",
       "law": "Provisional local government finance settlement 2027-28, proposed",
       "theme": "council_tax",
@@ -47947,12 +47870,12 @@
       "source_url": "https://www.gov.uk/government/consultations/provisional-local-government-finance-settlement-2027-to-2028-consultation",
       "status": "current",
       "change_frequency": "annual",
-      "note": "Published 17 December 2026, consultation closes 14 January 2027. Same as 2026/27.",
-      "verified_date": "2026-12-24",
-      "verify_method": "December releases sweep 2026-12-24, checked at source",
+      "note": "Consultation closes 14 January 2027; final settlement in February 2027.",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38",
       "confidence": "high",
       "changes_next_fy": "Final settlement, February 2027",
-      "official_value": "3% core + 2% adult social care; shire districts 3% or £5"
+      "official_value": "3% core + 2% adult social care; six authorities 5% + £150 on Band D; shire districts 3% or £5; police £15; no limit for parishes"
     },
     {
       "key": "scotland_council_tax_bands_i_j_2028",
@@ -48293,7 +48216,9 @@
       ],
       "used_by": [
         "src/data/water-bills.ts",
-        "src/components/calculators/WaterBillCalculator.tsx"
+        "src/components/calculators/WaterBillCalculator.tsx",
+        "src/components/calculators/CouncilTaxCalculator.tsx",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.edinburgh.gov.uk/council-tax/council-tax-bands",
       "status": "current",
@@ -48302,8 +48227,8 @@
       "official_value": "2026/27 water + waste water: A 434.88, B 507.36, C 579.84, D 652.32, E 797.28, F 942.24, G 1087.20, H 1304.64",
       "confidence": "high",
       "changes_next_fy": "New charges from 1 April 2027.",
-      "verified_date": "2026-12-25",
-      "verify_method": "calkcheck 2026-12-25 r30"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     },
     {
       "key": "ons_rpi_index_monthly_latest",
@@ -48363,19 +48288,17 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/RemortgageCalculator.tsx",
-        "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/mortgage-rates.ts"
       ],
       "source_url": "https://moneyfactscompare.co.uk/news/banking/bank-of-england-base-rate-december-2026/",
       "status": "current",
       "change_frequency": "monthly",
-      "note": "Quoted 17 December 2026. Start of December: two-year fix 5.97%, five-year 5.98%. Before: 7.13%.",
+      "note": "Start of December 2026, SVR_AVG in src/data/mortgage-rates.ts.",
       "official_value": "7.34",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-25",
-      "verify_method": "calkcheck 2026-12-25 r30"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     },
     {
       "key": "blind_persons_allowance_2027_28",
@@ -53954,6 +53877,1341 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-26",
       "verify_method": "calkcheck 2026-12-26 r37"
+    },
+    {
+      "key": "ilr_skilled_worker_5yr_salary",
+      "value": "50271",
+      "unit": "£ a year and the going rate",
+      "law": "HC 791, SW 23A.3 rows C and D",
+      "theme": "immigration",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ILRCalculator.tsx",
+        "src/components/calculators/VisaPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
+      "status": "current",
+      "change_frequency": "",
+      "note": "One application only (SW 19.2(e)).",
+      "official_value": "50271",
+      "confidence": "high",
+      "changes_next_fy": "Starts 27 January 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "ilr_skilled_worker_5yr_one_application",
+      "value": "within 28 days after completing 5 years, or before the permission held on 27 January 2027 expires",
+      "unit": "",
+      "law": "HC 791, SW 19.2(e)",
+      "theme": "immigration",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ILRCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Does not apply to the RQF 6+ public service jobs in Table 3.",
+      "official_value": "within 28 days after completing 5 years, or before the permission held on 27 January 2027 expires",
+      "confidence": "high",
+      "changes_next_fy": "Starts 27 January 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "ilr_care_worker_5yr_earnings",
+      "value": "25000",
+      "unit": "£ earned in the 12 months before applying",
+      "law": "HC 791, SW 23A.3 row A and SW 23A.5",
+      "theme": "immigration",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ILRCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Care workers and senior care workers; absences of up to 3 months pro rata.",
+      "official_value": "25000",
+      "confidence": "high",
+      "changes_next_fy": "Starts 27 January 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "immigration_salary_list_closes",
+      "value": "31 December 2026",
+      "unit": "",
+      "law": "HC 791; HC 997",
+      "theme": "immigration",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/VisaPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Stays only for Skilled Workers already in a listed job.",
+      "official_value": "31 December 2026",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "temporary_shortage_list_certificates_until",
+      "value": "31 July 2028",
+      "unit": "certificate date",
+      "law": "HC 791, Appendix Temporary Shortage List",
+      "theme": "immigration",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/VisaPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
+      "status": "current",
+      "change_frequency": "",
+      "note": "New list from 1 January 2027 after the MAC review.",
+      "official_value": "31 July 2028",
+      "confidence": "high",
+      "changes_next_fy": "31 July 2028",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "skilled_worker_pre_april_2024_options_until",
+      "value": "4 April 2030; 4 April 2035 from 27 January 2027",
+      "unit": "application date",
+      "law": "HC 791, APP SO1",
+      "theme": "immigration",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/VisaPointsCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Salary options F to J.",
+      "official_value": "4 April 2030; 4 April 2035 from 27 January 2027",
+      "confidence": "high",
+      "changes_next_fy": "Trim the first date on 27 January 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "protection_ilr_fee",
+      "value": "0",
+      "unit": "£",
+      "law": "GOV.UK settlement for refugees",
+      "theme": "immigration",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/ILRCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/settlement-refugee-or-humanitarian-protection",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No fee with refugee status or humanitarian protection.",
+      "official_value": "0",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "teacher_main_scale_england_2027",
+      "value": "35092/37124/39552/42170/44835/48349",
+      "unit": "£ a year, M1 to M6 outside London",
+      "law": "STPCD 2026 Annex 5",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TeacherPayCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/school-teachers-pay-and-conditions",
+      "status": "current",
+      "change_frequency": "annual (September)",
+      "note": "London and heads in TeacherPayCalculator.",
+      "official_value": "35092/37124/39552/42170/44835/48349",
+      "confidence": "high",
+      "changes_next_fy": "1 September 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "teacher_core_scale_wales_2026",
+      "value": "34912/37717/40623/43821/48226/49995/51849/53760",
+      "unit": "£ a year, C1 to C8",
+      "law": "STPC(W)D 2026",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TeacherPayCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.wales/school-teachers-pay-and-conditions-wales-document-2026",
+      "status": "current",
+      "change_frequency": "annual (September)",
+      "note": "Formerly M2 to U3.",
+      "official_value": "34912/37717/40623/43821/48226/49995/51849/53760",
+      "confidence": "high",
+      "changes_next_fy": "1 September 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "teacher_main_grade_scotland_2026",
+      "value": "36159/43383/45843/48504/51582/54453",
+      "unit": "£ a year, point 0 to 5",
+      "law": "SNCT 25/106",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TeacherPayCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nasuwt.org.uk/advice/pay-pensions/pay-scales/scotland-pay-scales.html",
+      "status": "current",
+      "change_frequency": "annual (August)",
+      "note": "From 1 August 2026.",
+      "official_value": "36159/43383/45843/48504/51582/54453",
+      "confidence": "high",
+      "changes_next_fy": "1 August 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "teacher_main_scale_ni_2025",
+      "value": "32916/35185/37809/40700/43830",
+      "unit": "£ a year, M2 to M6",
+      "law": "DE Circular 2026/07",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TeacherPayCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.education-ni.gov.uk/publications/circular-202607-teachers-pay-and-allowances-1-september-2025",
+      "status": "current",
+      "change_frequency": "annual (September)",
+      "note": "From 1 September 2025; no 2026/27 award found.",
+      "official_value": "32916/35185/37809/40700/43830",
+      "confidence": "high",
+      "changes_next_fy": "Watch for the 2026/27 award",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "teachers_pension_tiers_scotland_2026",
+      "value": "7.35/8.88/9.9/10.61/11.73/12.14",
+      "unit": "% of pay",
+      "law": "SPPA circular 2026/03",
+      "theme": "pension",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/TeacherPayCalculator.tsx"
+      ],
+      "source_url": "https://pensions.gov.scot/teachers/your-membership/your-contributions",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "Upper limits £36,196, £48,725, £57,776, £67,976, £92,694.",
+      "official_value": "7.35/8.88/9.9/10.61/11.73/12.14",
+      "confidence": "high",
+      "changes_next_fy": "1 April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "teachers_pension_tiers_ni_2026",
+      "value": "7.4/8.87/9.9/10.52/11.65/12.06",
+      "unit": "% of pay",
+      "law": "DE Circular 2026/11 (its page refuses direct links)",
+      "theme": "pension",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/TeacherPayCalculator.tsx"
+      ],
+      "source_url": "https://www.education-ni.gov.uk/publications/circular-202607-teachers-pay-and-allowances-1-september-2025",
+      "status": "current",
+      "change_frequency": "annual (April)",
+      "note": "Upper limits £36,199, £48,728, £57,777, £76,573, £104,414.",
+      "official_value": "7.4/8.87/9.9/10.52/11.65/12.06",
+      "confidence": "high",
+      "changes_next_fy": "1 April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "beat_helplines",
+      "value": "0808 801 0677 England; 0432 Scotland; 0433 Wales; 0434 Northern Ireland",
+      "unit": "",
+      "law": "Beat",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NICEFIQCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.beateatingdisorders.org.uk/get-information-and-support/get-help-for-myself/i-need-support-now/helplines/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "3pm to 8pm, Monday to Friday.",
+      "official_value": "0808 801 0677 England; 0432 Scotland; 0433 Wales; 0434 Northern Ireland",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "ncmp_2025_26_living_with_obesity",
+      "value": "10.7 Reception; 22.8 Year 6",
+      "unit": "%",
+      "law": "National Child Measurement Programme 2025 to 2026",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/national-child-measurement-programme-ncmp-annual-report-academic-year-2025-to-2026-england",
+      "status": "current",
+      "change_frequency": "annual (autumn)",
+      "note": "England, 95th centile for statistics.",
+      "official_value": "10.7 Reception; 22.8 Year 6",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "ons_family_spending_weekly",
+      "value": "676.60",
+      "unit": "£ a week, household average",
+      "law": "ONS Family Spending FYE 2025",
+      "theme": "household",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/bulletins/familyspendingintheuk/latest",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Housing, fuel and power £118.40; transport £96.40.",
+      "official_value": "676.60",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "capital_allowances_hybrid_wda_formula",
+      "value": "(14 x days before + 12 x days after) / days in the period, rounded up to 2 decimal places",
+      "unit": "%",
+      "law": "Finance Bill 2026-27 clause 21",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CapitalAllowancesCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://publications.parliament.uk/pa/bills/cbill/59-02/0173/260173.xml",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Change date 1 April 2027 (CT), 6 April 2027 (IT). Year to 31 December 2027: 12.5%.",
+      "official_value": "(14 x days before + 12 x days after) / days in the period, rounded up to 2 decimal places",
+      "confidence": "high",
+      "changes_next_fy": "Royal Assent",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "main_rate_first_year_allowance_2027",
+      "value": "50",
+      "unit": "% from 1 January 2027 (40% before)",
+      "law": "Finance Bill 2026-27 clause 20",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CapitalAllowancesCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://publications.parliament.uk/pa/bills/cbill/59-02/0173/260173.xml",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Main-rate plant outside full expensing.",
+      "official_value": "50",
+      "confidence": "high",
+      "changes_next_fy": "Royal Assent",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "job_expenses_return_limit",
+      "value": "2500",
+      "unit": "£ a tax year",
+      "law": "GOV.UK tax relief for employees",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MileageCalculator.tsx",
+        "src/components/calculators/MileageAllowanceCalculator.tsx",
+        "src/components/calculators/BusinessMileageRecordCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-relief-for-employees",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Over this, claim on a Self Assessment return.",
+      "official_value": "2500",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "mtd_hmrc_signs_people_up",
+      "value": "from September 2026, in stages",
+      "unit": "",
+      "law": "GOV.UK",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MakingTaxDigitalCalculator.tsx",
+        "src/components/calculators/MTDReadinessCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Still your responsibility to check.",
+      "official_value": "from September 2026, in stages",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "mtd_part_year_income_annualised",
+      "value": "income / months x 12",
+      "unit": "",
+      "law": "GOV.UK qualifying income",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MakingTaxDigitalCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax",
+      "status": "current",
+      "change_frequency": "",
+      "note": "HMRC does this for sole traders; landlords do it themselves.",
+      "official_value": "income / months x 12",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "mortgage_avg_latest_17_dec_2026",
+      "value": "two-year 5.95; five-year 5.94; two-year tracker 4.88",
+      "unit": "%",
+      "law": "Moneyfacts",
+      "theme": "mortgage",
+      "surfaces": [],
+      "used_by": [
+        "src/data/mortgage-rates.ts"
+      ],
+      "source_url": "https://moneyfactsgroup.co.uk/media-centre/consumer/nine-in-10-lenders-hike-svrs-while-fixed-rates-fall/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "MORTGAGE_LATEST in src/data/mortgage-rates.ts.",
+      "official_value": "two-year 5.95; five-year 5.94; two-year tracker 4.88",
+      "confidence": "high",
+      "changes_next_fy": "4 to 12 January 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "council_tax_no_countable_adults_discount",
+      "value": "50",
+      "unit": "%",
+      "law": "LGFA 1992 s.11(2)",
+      "theme": "council-tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CouncilTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1992/14/section/11",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No adult who counts: two appropriate percentages of 25%. A home where everyone is a full-time student is exempt instead (Class N).",
+      "official_value": "50",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "welsh_council_tax_revaluation",
+      "value": "1 April 2032",
+      "unit": "",
+      "law": "WSI 2026/150",
+      "theme": "council-tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/wsi/2026/150/contents/made",
+      "status": "current",
+      "change_frequency": "",
+      "note": "In force 22 December 2026; every five years after that.",
+      "official_value": "1 April 2032",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "hvcts_timetable",
+      "value": "draft bands autumn 2027; first bills March 2028; 8 months then 6 months to challenge; 12 instalments",
+      "unit": "",
+      "law": "Consultation response, December 2026",
+      "theme": "council-tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HighCouncilTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/high-value-council-tax-surcharge",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Leaseholder pays if the lease was first granted for more than 21 years. Finance Bill 2026-27 (Bill 173) carries the charge.",
+      "official_value": "draft bands autumn 2027; first bills March 2028; 8 months then 6 months to challenge; 12 instalments",
+      "confidence": "high",
+      "changes_next_fy": "Royal Assent; regulations in 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "hvcts_empty_home_premium",
+      "value": "100",
+      "unit": "%",
+      "law": "Consultation response, December 2026",
+      "theme": "council-tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HighCouncilTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/high-value-council-tax-surcharge",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Substantially unfurnished and unoccupied for 12 months or more.",
+      "official_value": "100",
+      "confidence": "high",
+      "changes_next_fy": "Regulations in 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "scotland_high_value_bands_plan",
+      "value": "I £1m to £2m; J over £2m",
+      "unit": "from April 2028",
+      "law": "Scottish Budget 2026-27",
+      "theme": "council-tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/scottish-budget-2026-2027/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "A plan, not yet law.",
+      "official_value": "I £1m to £2m; J over £2m",
+      "confidence": "high",
+      "changes_next_fy": "Scottish Bill",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "fca_affordability_stress_minimum",
+      "value": "1",
+      "unit": "percentage point over the first five years",
+      "law": "MCOB 11.6.18R",
+      "theme": "mortgage",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://handbook.fca.org.uk/handbook/mcob11/mcob11s6",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Not needed if the rate is fixed for five years or more.",
+      "official_value": "1",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "fca_like_for_like_remortgage_rule",
+      "value": "new loan more affordable than the current mortgage or than the new deal its lender has offered",
+      "unit": "",
+      "law": "MCOB 11.9.5R, 17 December 2026",
+      "theme": "mortgage",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://handbook.fca.org.uk/handbook/mcob11/mcob11s9",
+      "status": "current",
+      "change_frequency": "",
+      "note": "No extra borrowing, same home, no missed payment now or in the last 12 months (MCOB 11.9.1R). Lender may choose to use it.",
+      "official_value": "new loan more affordable than the current mortgage or than the new deal its lender has offered",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "remortgage_lender_criteria_dec_2026",
+      "value": "Nationwide 95% like for like, 90% home improvements, 80% debts; Barclays 85% and 80%; both up to 6x income from £75,000",
+      "unit": "",
+      "law": "Lender criteria pages, read 26 December 2026",
+      "theme": "mortgage",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RemortgageCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nationwide-intermediary.co.uk/lending-criteria/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Market practice, date shown on the page.",
+      "official_value": "Nationwide 95% like for like, 90% home improvements, 80% debts; Barclays 85% and 80%; both up to 6x income from £75,000",
+      "confidence": "high",
+      "changes_next_fy": "Recheck with each mortgage update",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "epc_rdsap_prices",
+      "value": "gas 3.48p + £120; oil 7.64p; electricity and solar export 13.19p",
+      "unit": "per kWh",
+      "law": "RdSAP 10 specification, Table 32",
+      "theme": "energy",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/EPCCalculator.tsx"
+      ],
+      "source_url": "https://bregroup.com/documents/d/bre-group/rdsap-10-specification-2026-06-07",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Fixed prices in the method, not market prices.",
+      "official_value": "gas 3.48p + £120; oil 7.64p; electricity and solar export 13.19p",
+      "confidence": "high",
+      "changes_next_fy": "New certificates, second half of 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "epc_rdsap_rating_equation",
+      "value": "ECF = 0.42 x cost / (area + 45); 117 - 121 log10(ECF) at 3.5 or more, else 100 - 13.95 ECF",
+      "unit": "",
+      "law": "SAP 2012 section 13",
+      "theme": "energy",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/EPCCalculator.tsx"
+      ],
+      "source_url": "https://bregroup.com/documents/d/bre-group/rdsap-10-specification-2026-06-07",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "ECF = 0.42 x cost / (area + 45); 117 - 121 log10(ECF) at 3.5 or more, else 100 - 13.95 ECF",
+      "confidence": "high",
+      "changes_next_fy": "New certificates, second half of 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "epc_new_certificates_start",
+      "value": "second half of 2027, England and Wales",
+      "unit": "",
+      "law": "EPB reform government response, 16 December 2026",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/reforms-to-the-energy-performance-of-buildings-regime/outcome/reforms-to-the-energy-performance-of-buildings-regime-full-government-response",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Four ratings; the A to G rating stays until at least 2030.",
+      "official_value": "second half of 2027, England and Wales",
+      "confidence": "high",
+      "changes_next_fy": "Second half of 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "scottish_new_epc_start",
+      "value": "30 April 2028",
+      "unit": "",
+      "law": "Scottish EPC regulations",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.scot/policies/energy-efficiency/energy-performance-certificates/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "30 April 2028",
+      "confidence": "high",
+      "changes_next_fy": "30 April 2028",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "smart_meter_compensation",
+      "value": "40",
+      "unit": "£ for each failure, again after 10 working days if unpaid",
+      "law": "Guaranteed Standards, 23 February 2026",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.ofgem.gov.uk/press-release/ofgem-roll-out-tougher-smart-meter-rules-february",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Over 6 weeks for an appointment, failed visit, no repair plan in 5 working days.",
+      "official_value": "40",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "rts_meter_support",
+      "value": "ended",
+      "unit": "",
+      "law": "Ofgem",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/get-help-your-smart-meter",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Radio teleswitch meters: ask the supplier for a replacement.",
+      "official_value": "ended",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "blackwall_silvertown_car_charge",
+      "value": "4.20 (1.55 off-peak with Auto Pay)",
+      "unit": "£ each way, 6am to 10pm",
+      "law": "TfL",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://tfl.gov.uk/modes/driving/silvertown-blackwall-tunnels-charge/paying-blackwall-and-silvertown-tunnel-charges",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "£4.30 and £1.60 from 1 March 2027.",
+      "official_value": "4.20 (1.55 off-peak with Auto Pay)",
+      "confidence": "high",
+      "changes_next_fy": "1 March 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "blackwall_silvertown_penalty",
+      "value": "180 (90 within 14 days)",
+      "unit": "£",
+      "law": "TfL",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://tfl.gov.uk/modes/driving/silvertown-blackwall-tunnels-charge/penalty-charges-for-blackwall-and-silvertown-tunnels",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "180 (90 within 14 days)",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "durham_road_user_charge",
+      "value": "5",
+      "unit": "£ a day, 10am to 2am",
+      "law": "Durham County Council",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.durham.gov.uk/ruc",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Pay within 24 hours of entering or a £50 penalty. Not Christmas Day, Boxing Day or New Year's Day.",
+      "official_value": "5",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "national_trust_adult_membership",
+      "value": "100.80",
+      "unit": "£ a year",
+      "law": "National Trust",
+      "theme": "travel",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nationaltrust.org.uk/membership",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Over 500 places.",
+      "official_value": "100.80",
+      "confidence": "high",
+      "changes_next_fy": "Usually 1 March",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "english_heritage_adult_membership",
+      "value": "84",
+      "unit": "£ a year",
+      "law": "English Heritage",
+      "theme": "travel",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.english-heritage.org.uk/join/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Over 400 sites.",
+      "official_value": "84",
+      "confidence": "high",
+      "changes_next_fy": "Spring 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "fbs_farm_costs_2024_25",
+      "value": "cereals 285,700/220 ha; general cropping 376,000/248; mixed 350,300/184; dairy 844,000/167; lowland grazing 123,900/111; LFA grazing 107,400/162; all 354,700/166",
+      "unit": "£ a farm / average total area",
+      "law": "Defra Farm Accounts in England 2024/25, tables 5 and 6",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-accounts-in-england-data-sets",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Agricultural cost centre. Without unpaid farmer and family work.",
+      "official_value": "cereals 285,700/220 ha; general cropping 376,000/248; mixed 350,300/184; dairy 844,000/167; lowland grazing 123,900/111; LFA grazing 107,400/162; all 354,700/166",
+      "confidence": "high",
+      "changes_next_fy": "27 January 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "fbs_winter_wheat_costs_2024",
+      "value": "650 variable (fertiliser 262, sprays 244, seed 90); yield 7.6 t; price 189",
+      "unit": "£ a hectare",
+      "law": "Defra Farm Accounts in England 2024/25, table 14",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-accounts-in-england-data-sets",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "",
+      "official_value": "650 variable (fertiliser 262, sprays 244, seed 90); yield 7.6 t; price 189",
+      "confidence": "high",
+      "changes_next_fy": "27 January 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "defra_farm_business_income_2025_26",
+      "value": "all 79,400; cereals 48,900; dairy 204,700; lowland grazing 50,600; LFA grazing 47,300; horticulture 40,700",
+      "unit": "£ a farm",
+      "law": "Defra Farm Business Income 2025/26",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/farm-business-income/farm-business-income-by-farm-type-in-england-202526",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "36% from agri-environment work; 21% of farms made no profit.",
+      "official_value": "all 79,400; cereals 48,900; dairy 204,700; lowland grazing 50,600; LFA grazing 47,300; horticulture 40,700",
+      "confidence": "high",
+      "changes_next_fy": "December 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "delinked_payment_reduction_2026_2027",
+      "value": "98% up to £30,000, 100% above",
+      "unit": "",
+      "law": "Defra",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/delinked-payments-replacing-the-basic-payment-scheme",
+      "status": "current",
+      "change_frequency": "",
+      "note": "£600 at most. 2027 is the last year.",
+      "official_value": "98% up to £30,000, 100% above",
+      "confidence": "high",
+      "changes_next_fy": "Remove after 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "sfi26_status",
+      "value": "closed to new applications since 22 September 2026",
+      "unit": "",
+      "law": "Defra",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/sustainable-farming-incentive-2026-sfi26",
+      "status": "current",
+      "change_frequency": "",
+      "note": "2027 terms not published by 26 December 2026.",
+      "official_value": "closed to new applications since 22 September 2026",
+      "confidence": "high",
+      "changes_next_fy": "Recheck early 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "wales_bps_taper",
+      "value": "60 in 2026, 40 in 2027, 20 in 2028",
+      "unit": "% of 2025 rates",
+      "law": "Sustainable Farming Scheme 2026",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.wales/sustainable-farming-scheme-2026-scheme-description-html",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "No BPS in 2029.",
+      "official_value": "60 in 2026, 40 in 2027, 20 in 2028",
+      "confidence": "high",
+      "changes_next_fy": "2027 scheme year",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "rpi_long_run_index_cdko",
+      "value": "1948 to 1986 annual averages, January 1974 = 100, divided by 3.945",
+      "unit": "index",
+      "law": "ONS series CDKO",
+      "theme": "inflation",
+      "surfaces": [],
+      "used_by": [
+        "src/data/uk-inflation-index.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cdko/mm23",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Joined to CHAW at January 1987.",
+      "official_value": "1948 to 1986 annual averages, January 1974 = 100, divided by 3.945",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "plan1_pre_sept_2006_write_off_age",
+      "value": "65",
+      "unit": "years of age",
+      "law": "GOV.UK",
+      "theme": "student-loans",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentLoanTotalCostCalculator.tsx",
+        "src/components/calculators/StudentLoanEarlyRepayCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled",
+      "status": "current",
+      "change_frequency": "",
+      "note": "First loan paid before 1 September 2006.",
+      "official_value": "65",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "ilr_skilled_worker_salary_2026",
+      "value": "41,700 or the going rate; 33,400 Immigration Salary List; 31,300 sponsored since before 4 April 2024; 25,000 listed health and education",
+      "unit": "£ a year",
+      "law": "Immigration Rules, Appendix Skilled Worker",
+      "theme": "immigration",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ILRCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/indefinite-leave-to-remain-tier-2-t2-skilled-worker-visa/salary-requirements",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Whichever is higher.",
+      "official_value": "41,700 or the going rate; 33,400 Immigration Salary List; 31,300 sponsored since before 4 April 2024; 25,000 listed health and education",
+      "confidence": "high",
+      "changes_next_fy": "Recheck after 27 January 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "sap_solar_export_rule",
+      "value": "exported power counts only with an export-capable meter",
+      "unit": "",
+      "law": "SAP 10.2 Appendix M, step 4",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EPCCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://bregroup.com/documents/d/bre-group/sap-10-2-14-03-2025",
+      "status": "current",
+      "change_frequency": "",
+      "note": "4.5kWp: 5 to 7 points on gas without it, 16 to 22 with it, on our three houses.",
+      "official_value": "exported power counts only with an export-capable meter",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "lender_income_multiples_2026",
+      "value": "Nationwide 4.49x standard, 6x first-time buyers on a fix of 5 years or more; Barclays 5x from 35,000, 5.5x from 45,000, 6x from 75,000 up to 85% loan-to-value, 4x above 90% with 50,000 or less",
+      "unit": "x income",
+      "law": "Lender criteria for brokers",
+      "theme": "mortgages",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://intermediaries.uk.barclays/home/lending-criteria/residential/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Read 26 December 2026.",
+      "official_value": "Nationwide 4.49x standard, 6x first-time buyers on a fix of 5 years or more; Barclays 5x from 35,000, 5.5x from 45,000, 6x from 75,000 up to 85% loan-to-value, 4x above 90% with 50,000 or less",
+      "confidence": "high",
+      "changes_next_fy": "Recheck each quarter",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "council_tax_band_a_disabled_scotland",
+      "value": "5/9 of Band D",
+      "unit": "",
+      "law": "SI 1999/756",
+      "theme": "council-tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CouncilTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/1999/756/made",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Same fraction in England and Wales.",
+      "official_value": "5/9 of Band D",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "oxford_zez_charge",
+      "value": "2 under 75 g/km, 4 Euro 4 petrol or Euro 6 diesel, 10 other cars",
+      "unit": "£ a day",
+      "law": "Oxford Zero Emission Zone, 7am to 7pm",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.oxfordshire.gov.uk/transport-and-travel/oxford-zero-emission-zone-zez/charges-oxfords-zez",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The council site does not answer scripts; amounts agree in three 2026 guides.",
+      "official_value": "2 under 75 g/km, 4 Euro 4 petrol or Euro 6 diesel, 10 other cars",
+      "confidence": "medium",
+      "changes_next_fy": "Recheck yearly",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "oxford_traffic_filter_penalty",
+      "value": "70, or 35 within 21 days",
+      "unit": "£",
+      "law": "Oxfordshire traffic filters trial from 28 September 2026",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://blogs.oxfordshire.gov.uk/traffic-filters/",
+      "status": "current",
+      "change_frequency": "",
+      "note": "First time in the first six months brings a warning letter.",
+      "official_value": "70, or 35 within 21 days",
+      "confidence": "high",
+      "changes_next_fy": "Warning letters end about 28 March 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "dart_charge_penalty",
+      "value": "70; 35 within 14 days; 105 if unpaid",
+      "unit": "£",
+      "law": "GOV.UK",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/pay-dartford-crossing-charge/fines-penalty-charge-notices",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "70; 35 within 14 days; 105 if unpaid",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "birmingham_caz_penalty",
+      "value": "120, or 60 within 14 days",
+      "unit": "£",
+      "law": "Birmingham City Council",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.birmingham.gov.uk/info/20076/pollution/1763/a_clean_air_zone_for_birmingham/3",
+      "status": "current",
+      "change_frequency": "",
+      "note": "",
+      "official_value": "120, or 60 within 14 days",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r38"
     }
   ],
   "status_summary": {

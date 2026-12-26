@@ -61,7 +61,9 @@ export default function InflationCalculator() {
   const [targetYear, setTargetYear] = useState('2036')
   const [rate, setRate] = useState('2') // the Bank of England's CPI target, as a neutral starting assumption
 
-  const a = parseFloat(amount.replace(/[,£\s]/g, '')) || 0
+  // Text that is not an amount ("13k") counts as 0, so it gets the message below and not a wrong answer
+  const plainAmount = amount.replace(/[,£\s]/g, '')
+  const a = /^(\d+\.?\d*|\.\d+)$/.test(plainAmount) ? Number(plainAmount) : 0
   const yf = parseYear(yearFrom)
   const yt = parseYear(yearTo)
   const target = parseYear(targetYear)
@@ -127,10 +129,10 @@ export default function InflationCalculator() {
         )}
       </div>
 
-      {a <= 0 && <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">Enter an amount above zero.</div>}
+      {a <= 0 && <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">Enter an amount in figures, above zero.</div>}
 
       {mode === 'history' && a > 0 && !yearsCovered && (
-        <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">ONS {SERIES_LABEL[series]} data here runs from {firstIndexYear(series)} to {LAST_DATA_YEAR}. Enter both years in that range, or use Future projection for later years.</div>
+        <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">ONS {SERIES_LABEL[series]} data here runs from {firstIndexYear(series)} to {LAST_DATA_YEAR}. Enter both years in that range, or use Future projection for later years.{series !== 'rpi' && ` For ${firstIndexYear('rpi')} to ${firstIndexYear(series) - 1}, choose RPI.`}</div>
       )}
       {mode === 'history' && a > 0 && yearsCovered && yf === yt && (
         <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">Choose two different years to compare.</div>
@@ -148,7 +150,7 @@ export default function InflationCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Price Change, {yf} to {yt}</p><p className="text-lg font-bold">{history.priceChange > 0 ? '+' : ''}{history.priceChange.toFixed(1)}%</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Price Multiplier</p><p className="text-lg font-bold">{history.factor.toFixed(2)}x</p></div>
           </div>
-          <p className="text-xs text-muted-foreground">Uses ONS annual average index values{usesLatestMonth ? `; ${LAST_DATA_YEAR} has no annual average yet, so it uses ${LATEST_INDEX_MONTH.label}, the latest month published` : ''}.{series === 'rpi' ? ' RPI is no longer an accredited official statistic, though it is still used in contracts, index-linked gilts and student loan interest.' : ''}</p>
+          <p className="text-xs text-muted-foreground">Uses ONS annual average index values{usesLatestMonth ? `; for ${LAST_DATA_YEAR} it uses ${LATEST_INDEX_MONTH.label}, the latest month published` : ''}.{series === 'rpi' ? ' RPI is no longer an accredited official statistic, though it is still used in contracts, index-linked gilts and student loan interest.' : ''}</p>
         </div>
       )}
 

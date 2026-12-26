@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, typedNumber } from '@/utils'
 
 // HMRC Approved Mileage Allowance Payments (AMAP) 2026/27
 const CAR_FIRST_10K = 0.55 // 55p/mile — raised from 45p, announced 21 May 2026, backdated to 6 Apr 2026 (first change since 2011); made permanent at Budget 2026
@@ -57,8 +57,8 @@ export default function MileageAllowanceCalculator() {
   const [passengerMiles, setPassengerMiles] = useState('')
   const [employerPence, setEmployerPence] = useState('')
 
-  const m = Math.max(0, parseFloat(miles.replace(/[£,\s]/g, '')) || 0)
-  const pm = Math.max(0, parseFloat(passengerMiles.replace(/[£,\s]/g, '')) || 0)
+  const m = Math.max(0, typedNumber(miles, false))
+  const pm = Math.max(0, typedNumber(passengerMiles, false))
   // Blank means "not entered": no comparison is shown. 0 means the employer pays nothing.
   const ep = employerPence.trim() === '' ? null : Math.max(0, parseFloat(employerPence.replace(/[,p\s]/g, '')) || 0)
   const result = useMemo(() => calculate(m, vehicle, pm), [m, vehicle, pm])
@@ -121,7 +121,7 @@ export default function MileageAllowanceCalculator() {
             <div className="rounded-xl border border-border p-4 text-sm space-y-1" role="status">
               <p>Your employer pays {formatCurrency(cmp.paid)} ({m.toLocaleString('en-GB')} miles x {ep}p) against the approved amount of {formatCurrency(result.mileagePayment)}.</p>
               {cmp.relief > 0 && (
-                <p>You can claim <strong>{formatCurrency(cmp.relief)}</strong> of Mileage Allowance Relief. It comes off your taxable pay, so it saves {formatCurrency(cmp.relief * 0.2)} at the 20% basic rate or {formatCurrency(cmp.relief * 0.4)} at 40%. Claim through HMRC&apos;s online service, or on your Self Assessment return if you file one. Passenger miles do not count towards it.</p>
+                <p>You can claim <strong>{formatCurrency(cmp.relief)}</strong> of Mileage Allowance Relief. It comes off your taxable pay, so it saves {formatCurrency(cmp.relief * 0.2)} at the 20% basic rate or {formatCurrency(cmp.relief * 0.4)} at 40%. {cmp.relief > 2500 ? 'Job expenses of more than £2,500 in a tax year have to be claimed on a Self Assessment return.' : 'Claim through HMRC\'s online service, or on your Self Assessment return if you file one.'} You can go back 4 tax years. Passenger miles do not count towards it.</p>
               )}
               {cmp.taxableExcess > 0 && (
                 <p>The <strong>{formatCurrency(cmp.taxableExcess)}</strong> above the approved amount is taxable pay: your employer either adds it to your pay through payroll or reports it on a P11D. Class 1 National Insurance is due on {formatCurrency(cmp.niable)}, the part above {Math.round(NI_FREE_RATE[vehicle] * 100)}p for every business mile.</p>

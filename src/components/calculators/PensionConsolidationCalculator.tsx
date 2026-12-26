@@ -2,6 +2,9 @@ import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 
 type Pot = { value: number; fee: number; exit: number }
+// The boxes keep the typed text: turning it into a number on each key press made a 0.75% fee 10%
+type PotText = Record<keyof Pot, string>
+const num = (text: string, max: number) => Math.min(Math.max(parseFloat(text.replace(/[£,\s]/g, '')) || 0, 0), max)
 
 // Each year a pot grows by (growth − annual charge)%, i.e. the charge is taken off the
 // return. Any exit charge is deducted once from the value transferred into the new pot.
@@ -31,8 +34,8 @@ function calculate(pots: Pot[], newFee: number, years: number, growth: number, f
 }
 
 export default function PensionConsolidationCalculator() {
-  const [pots, setPots] = useState<Pot[]>([
-    { value: 15000, fee: 1.5, exit: 0 }, { value: 8000, fee: 1.2, exit: 0 }, { value: 5000, fee: 0.8, exit: 0 },
+  const [pots, setPots] = useState<PotText[]>([
+    { value: '15000', fee: '1.5', exit: '0' }, { value: '8000', fee: '1.2', exit: '0' }, { value: '5000', fee: '0.8', exit: '0' },
   ])
   const [newFee, setNewFee] = useState('0.5')
   const [flatFee, setFlatFee] = useState('0')
@@ -46,11 +49,16 @@ export default function PensionConsolidationCalculator() {
   const parsedGrowth = parseFloat(growth)
   const g = Number.isNaN(parsedGrowth) ? 5 : Math.min(Math.max(parsedGrowth, -10), 20) // 0% is a valid assumption, only a blank box falls back
 
-  const addPot = () => setPots([...pots, { value: 0, fee: 1.0, exit: 0 }])
+  const addPot = () => setPots([...pots, { value: '', fee: '1', exit: '0' }])
   const removePot = (i: number) => setPots(pots.filter((_, idx) => idx !== i))
-  const updatePot = (i: number, field: keyof Pot, val: number) => setPots(pots.map((p, idx) => idx === i ? { ...p, [field]: val } : p))
+  const updatePot = (i: number, field: keyof Pot, val: string) => setPots(pots.map((p, idx) => idx === i ? { ...p, [field]: val } : p))
 
-  const result = useMemo(() => calculate(pots.filter(p => p.value > 0), nf, y, g, flat), [pots, nf, y, g, flat])
+  const result = useMemo(() => {
+    const parsed = pots.map(p => ({ value: num(p.value, 1e9), fee: num(p.fee, 10), exit: num(p.exit, 100) }))
+    return calculate(parsed.filter(p => p.value > 0), nf, y, g, flat)
+  }, [pots, nf, y, g, flat])
+  // A blank fee is unknown, not free
+  const feeMissing = newFee.trim() === '' || pots.some((p) => num(p.value, 1e9) > 0 && p.fee.trim() === '')
 
   return (
     <div className="space-y-6">
@@ -59,9 +67,9 @@ export default function PensionConsolidationCalculator() {
         <div className="flex items-end gap-2 text-xs text-muted-foreground"><span className="flex-1">Pot value</span><span className="w-14 sm:w-20 text-center">Annual fee %</span><span className="w-14 sm:w-20 text-center">Exit charge %</span><span className="w-7 sm:w-8" /></div>
         {pots.map((p, i) => (
           <div key={i} className="flex items-center gap-2">
-            <div className="relative flex-1"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><input type="text" inputMode="numeric" value={p.value || ''} onChange={(e) => updatePot(i, 'value', parseFloat(e.target.value.replace(/[£,\s]/g, '')) || 0)} placeholder="Value" className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`Pot ${i + 1} value`} /></div>
-            <div className="w-14 sm:w-20"><input type="number" min="0" max="3" step="0.1" value={p.fee} onChange={(e) => updatePot(i, 'fee', Math.min(Math.max(parseFloat(e.target.value) || 0, 0), 10))} className="w-full rounded-lg border border-input bg-background px-2 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`Pot ${i + 1} annual fee (%)`} /></div>
-            <div className="w-14 sm:w-20"><input type="number" min="0" max="10" step="0.5" value={p.exit} onChange={(e) => updatePot(i, 'exit', Math.min(Math.max(parseFloat(e.target.value) || 0, 0), 100))} className="w-full rounded-lg border border-input bg-background px-2 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`Pot ${i + 1} exit charge (%)`} /></div>
+            <div className="relative flex-1"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><input type="text" inputMode="numeric" value={p.value} onChange={(e) => updatePot(i, 'value', e.target.value)} placeholder="Value" className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`Pot ${i + 1} value`} /></div>
+            <div className="w-14 sm:w-20"><input type="number" min="0" max="3" step="0.1" value={p.fee} onChange={(e) => updatePot(i, 'fee', e.target.value)} className="w-full rounded-lg border border-input bg-background px-2 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`Pot ${i + 1} annual fee (%)`} /></div>
+            <div className="w-14 sm:w-20"><input type="number" min="0" max="10" step="0.5" value={p.exit} onChange={(e) => updatePot(i, 'exit', e.target.value)} className="w-full rounded-lg border border-input bg-background px-2 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`Pot ${i + 1} exit charge (%)`} /></div>
             <button onClick={() => removePot(i)} className="w-7 sm:w-8 px-2 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm" aria-label={`Remove pot ${i + 1}`}>x</button>
           </div>
         ))}
@@ -73,7 +81,11 @@ export default function PensionConsolidationCalculator() {
         <div><label className="block text-sm font-medium mb-2">Expected Growth (%)</label><input type="number" min="0" max="10" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Expected Growth (%)" /></div>
       </div>
 
-      {result.totalValue > 0 && (
+      {result.totalValue > 0 && feeMissing && (
+        <p className="text-sm text-orange-600">Enter the annual fee for each pot and for the new provider. Your yearly statement or provider can tell you. Type 0 only if there is no charge.</p>
+      )}
+
+      {result.totalValue > 0 && !feeMissing && (
         <div className="space-y-4 animate-fade-in-up">
           <div className={`rounded-2xl p-6 text-center ${result.saving > 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-muted/50'}`}>
             <p className="text-sm text-muted-foreground">{result.saving > 0 ? 'Consolidation Saves You' : result.saving < -0.005 ? 'Consolidation Costs You' : 'No saving from consolidation'}</p>

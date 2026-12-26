@@ -46,6 +46,9 @@ function annualTakeHome(gross: number, scotland: boolean): number {
   return gross - tax - ni
 }
 
+// Typed money: "£1,200" and "1 200" read as 1200.
+const amount = (v: string) => Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')) || 0)
+
 export default function CostOfLivingCalculator() {
   // Held as typed text, so a 0 and part-typed decimals such as "0." stay in the field.
   const [costs, setCosts] = useState<Record<string, string>>(() => {
@@ -54,14 +57,15 @@ export default function CostOfLivingCalculator() {
     return init
   })
   const [salary, setSalary] = useState('35000')
+  const [partner, setPartner] = useState('')
   const [scotland, setScotland] = useState(false)
 
-  const totalMonthly = Object.values(costs).reduce((s, v) => s + Math.max(0, parseFloat(v) || 0), 0)
+  const totalMonthly = Object.values(costs).reduce((s, v) => s + amount(v), 0)
   const totalAnnual = totalMonthly * 12
 
-  const s = Math.max(0, parseFloat(salary.replace(/[£,\s]/g, '')) || 0)
   // Take-home after income tax and employee NI only (no pension, student loan or other deductions)
-  const monthlyTakeHome = annualTakeHome(s, scotland) / 12
+  // Each person is taxed on their own salary, so the second one is worked out separately and added.
+  const monthlyTakeHome = (annualTakeHome(amount(salary), scotland) + annualTakeHome(amount(partner), scotland)) / 12
   const surplus = monthlyTakeHome - totalMonthly
 
   const update = (key: string, value: string) => setCosts(prev => ({ ...prev, [key]: value }))
@@ -72,6 +76,10 @@ export default function CostOfLivingCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">Annual Gross Salary</label>
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Gross Salary" /></div>
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-2">Partner&apos;s Gross Salary (if any)</label>
+          <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={partner} onChange={(e) => setPartner(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Partner's Annual Gross Salary" /></div>
         </div>
         <div>
           <p id="col-tax-region" className="block text-sm font-medium mb-2">Where do you pay income tax?</p>
@@ -88,7 +96,7 @@ export default function CostOfLivingCalculator() {
           <div key={key} className="flex items-center gap-2">
             <label htmlFor={`col-${key}`} className="text-sm text-muted-foreground w-40 shrink-0">{info.label}</label>
             <div className="relative flex-1"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span>
-              <input id={`col-${key}`} type="number" min="0" step="any" value={costs[key]} onChange={(e) => update(key, e.target.value)} className="w-full rounded-lg border border-input bg-background pl-7 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`${info.label} (monthly £)`} /></div>
+              <input id={`col-${key}`} type="text" inputMode="decimal" value={costs[key]} onChange={(e) => update(key, e.target.value)} className="w-full rounded-lg border border-input bg-background pl-7 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`${info.label} (monthly £)`} /></div>
           </div>
         ))}
       </div>
@@ -99,6 +107,7 @@ export default function CostOfLivingCalculator() {
           <p className="text-sm text-muted-foreground">Monthly {surplus >= 0 ? 'Surplus' : 'Shortfall'}</p>
           <p className={`text-3xl font-bold mt-1 ${surplus >= 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(Math.abs(surplus))}</p>
           <p className="text-sm text-muted-foreground mt-1">Take-home{scotland ? ' (Scottish income tax)' : ''}: {formatCurrency(monthlyTakeHome)}/month &middot; Expenses: {formatCurrency(totalMonthly)}/month</p>
+          <p className="text-xs text-muted-foreground mt-2">Take-home is after income tax and National Insurance only. Pension and student loan payments also come out of most pay, so add yours to the Other line. Benefits are not included.</p>
         </div>
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Monthly Costs</p><p className="text-lg font-bold">{formatCurrency(totalMonthly)}</p></div>

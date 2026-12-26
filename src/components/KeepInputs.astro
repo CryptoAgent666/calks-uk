@@ -24,6 +24,34 @@
         if (plain) document.execCommand('insertText', false, plain)
       })
     }
+    // "300k" and "1.2m" in a field with a £ sign or a £ in its label become the full amount at once. Otherwise they were read as £300 and £1.20.
+    function setValue(el, value) {
+      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(el, value)
+    }
+    function inPounds(el) {
+      if (el.tagName !== 'INPUT') return false
+      var sign = el.previousElementSibling
+      if (sign && sign.textContent.trim() === '£') return true
+      return /£/.test([].map.call(el.labels || [], function (l) { return l.textContent }).join() + (el.getAttribute('aria-label') || ''))
+    }
+    function fullAmount(text) {
+      var m = /^£?(\d+\.?\d*|\.\d+)([km])$/i.exec(text.replace(/[,\s]/g, ''))
+      return m && String(Math.round(m[1] * (/k/i.test(m[2]) ? 1e3 : 1e6) * 100) / 100)
+    }
+    document.addEventListener('input', function (e) {
+      var full = root.contains(e.target) && inPounds(e.target) && fullAmount(e.target.value)
+      if (full) setValue(e.target, full)
+    }, true)
+    // A number field never shows the letter, so it is caught before it is dropped.
+    root.addEventListener('beforeinput', function (e) {
+      var el = e.target
+      if (el.type !== 'number' || !e.data || !inPounds(el)) return
+      var full = fullAmount((e.data.length === 1 ? el.value : '') + e.data)
+      if (!full) return
+      e.preventDefault()
+      setValue(el, full)
+      el.dispatchEvent(new Event('input', { bubbles: true }))
+    })
     var ALL = 'input,select,textarea,button'
     var kept = []
     var done = false
@@ -114,7 +142,7 @@
       // React ignores an input event when the value equals the one it last saw, so show it the
       // default first and set the wanted value past its own setter.
       el.value = el.defaultValue
-      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(el, item.want)
+      setValue(el, item.want)
       el.dispatchEvent(new Event('input', { bubbles: true }))
     }
     function wait(left) {

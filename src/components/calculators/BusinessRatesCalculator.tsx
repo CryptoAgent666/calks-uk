@@ -307,7 +307,7 @@ export default function BusinessRatesCalculator() {
             {nation === 'scotland'
               ? <>Find it on the <a href="https://www.saa.gov.uk/" target="_blank" rel="noopener" className="text-primary hover:underline">Scottish Assessors</a> site.</>
               : nation === 'ni' ? <>Find it with the <a href="https://valuationservices.finance-ni.gov.uk/Property/Search" target="_blank" rel="noopener" className="text-primary hover:underline">Land &amp; Property Services valuation search</a>.</>
-              : <>Find it with the <a href="https://www.gov.uk/find-business-rates" target="_blank" rel="noopener" className="text-primary hover:underline">VOA business rates search</a>.</>}
+              : <>Find it with the <a href="https://www.gov.uk/find-business-rates" target="_blank" rel="noopener" className="text-primary hover:underline">Valuation Office business rates search</a>.</>}
           </p>
           <label className="flex items-center gap-2 mt-2 cursor-pointer"><input type="checkbox" checked={unknownRv} onChange={(e) => setUnknownRv(e.target.checked)} className="h-4 w-4 rounded border-border" /><span className="text-xs">I don&rsquo;t know it: estimate from my rent</span></label>
         </div>

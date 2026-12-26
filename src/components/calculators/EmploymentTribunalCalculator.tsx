@@ -66,7 +66,7 @@ const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-
 export default function EmploymentTribunalCalculator() {
   const [edtRaw, setEdt] = useState('after')
   const [pay, setPay] = useState('600')
-  const [netPay, setNetPay] = useState('') // '' = use the estimate from gross pay
+  const [netPay, setNetPay] = useState<string | null>(null) // null = use the estimate from gross pay
   const [age, setAge] = useState('35')
   const [years, setYears] = useState('6')
   const [months, setMonths] = useState('0')
@@ -75,7 +75,7 @@ export default function EmploymentTribunalCalculator() {
   const edt: Edt = edtRaw === 'before' ? 'before' : 'after'
   const w = Math.max(0, parseFloat(pay) || 0)
   const netEstimate = estimateNetWeekly(w)
-  const net = netPay === '' ? netEstimate : Math.max(0, parseFloat(netPay) || 0)
+  const net = netPay === null || netPay === '' ? netEstimate : Math.max(0, parseFloat(netPay) || 0)
   const a = parseInt(age) || 0
   const y = Math.max(0, parseInt(years) || 0)
   const m = Math.min(11, Math.max(0, parseInt(months) || 0))
@@ -100,8 +100,8 @@ export default function EmploymentTribunalCalculator() {
         <div><label htmlFor="et-pay" className="block text-sm font-medium mb-2">Weekly pay (gross)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="et-pay" type="number" min="0" value={pay} onChange={(e) => setPay(e.target.value)} className={`${inputClass} px-8`} /></div></div>
         <div>
           <label htmlFor="et-net" className="block text-sm font-medium mb-2">Weekly take-home pay (net)</label>
-          <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="et-net" type="number" min="0" step="0.01" value={netPay === '' ? netEstimate.toFixed(2) : netPay} onChange={(e) => setNetPay(e.target.value)} className={`${inputClass} px-8`} /></div>
-          <p className="text-xs text-muted-foreground mt-1">{netPay === '' ? 'Estimated from gross pay (2026/27 tax and NI, England, Wales or NI rates); type your own figure, with any lost employer pension contributions.' : <>Your figure. <button type="button" onClick={() => setNetPay('')} className="underline">Use the estimate ({formatCurrency(netEstimate)})</button></>}</p>
+          <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="et-net" type="number" min="0" step="0.01" value={netPay ?? netEstimate.toFixed(2)} onChange={(e) => setNetPay(e.target.value)} className={`${inputClass} px-8`} /></div>
+          <p className="text-xs text-muted-foreground mt-1">{netPay === null || netPay === '' ? 'Estimated from gross pay (2026/27 tax and NI, England, Wales or NI rates); type your own figure, with any lost employer pension contributions.' : <>Your figure. <button type="button" onClick={() => setNetPay(null)} className="underline">Use the estimate ({formatCurrency(netEstimate)})</button></>}</p>
         </div>
         <div><label htmlFor="et-age" className="block text-sm font-medium mb-2">Age</label><input id="et-age" type="number" min="16" max="75" value={age} onChange={(e) => setAge(e.target.value)} className={inputClass} /></div>
         <div><label htmlFor="et-years" className="block text-sm font-medium mb-2">Service: years</label><input id="et-years" type="number" min="0" max="50" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} /></div>
