@@ -387,7 +387,7 @@ export default function BusinessRatesCalculator() {
             <p className="text-sm text-muted-foreground">Business rates for 2026/27</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.net)}</p>
             <p className="text-sm text-muted-foreground mt-1">{nation === 'ni' ? `${formatCurrency(r.twelveInstalments)} a month on average` : `10 monthly payments of ${formatCurrency(r.tenInstalments)}, or 12 of ${formatCurrency(r.twelveInstalments)} if you ask your council`}</p>
-            {r.net === 0 && <p className="text-sm text-green-700 dark:text-green-400 mt-1">Your reliefs cover the whole bill.</p>}
+            {r.net === 0 && <p className="text-sm text-green-800 dark:text-green-400 mt-1">Your reliefs cover the whole bill.</p>}
           </div>
           <table className="w-full text-sm">
             <tbody>

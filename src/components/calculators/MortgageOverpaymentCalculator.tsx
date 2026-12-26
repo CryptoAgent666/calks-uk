@@ -131,7 +131,7 @@ export default function MortgageOverpaymentCalculator() {
                 : <p>{formatCurrency(result.annualOverpayment)} in the first year is within 10% of today&apos;s balance ({formatCurrency(result.annualAllowance)}).{result.breachYear > 1 && result.breachYear <= 5 ? ` The balance falls as you repay, so if your lender resets the limit each year on the balance then, you would go over it in year ${result.breachYear}.` : ''} Lenders measure the limit differently, so check your mortgage offer.</p>}
             </div>
           )}
-          <p className="text-xs text-muted-foreground">Results assume a repayment mortgage and that each overpayment shortens the term, with your monthly payment unchanged. Some lenders lower your payment instead unless you tell them, which saves much less.</p>
+          <p className="text-xs text-muted-foreground">Results assume a repayment mortgage, a rate of {r}% for the whole remaining term, and that each overpayment shortens the term with your monthly payment unchanged. Some lenders lower your payment instead unless you tell them, which saves much less. Most of the saving comes in later years, so when your deal ends, enter the new rate and balance again. On an interest-only mortgage an overpayment cuts the balance and the monthly interest, not the term.</p>
         </div>
       )}
     </div>

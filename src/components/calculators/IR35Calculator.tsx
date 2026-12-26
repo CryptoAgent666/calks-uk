@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent, ukIncomeTax, ukPersonalAllowance, ukCorporationTax, ukDividendTax } from '@/utils'
 
 type Region = 'ruk' | 'scotland'
+type Route = 'umbrella' | 'company' | 'small'
 
 // Scottish Income Tax 2026/27 (non-savings income), same bands as the hourly-to-salary
 // and take-home pay calculators. Limits are gross pay for someone with the full
@@ -67,23 +68,38 @@ function calculateOutside(dayRate: number, daysPerYear: number, expenses: number
   return { revenue, profit, corpTax, salaryTax, dividendTax, takeHome, effectiveRate: revenue > 0 ? (taxAndNI / revenue) * 100 : 0 }
 }
 
-function calculateInside(dayRate: number, daysPerYear: number, region: Region = 'ruk') {
+function calculateInside(dayRate: number, daysPerYear: number, region: Region = 'ruk', route: Route = 'umbrella', expenses = 0) {
   const gross = dayRate * daysPerYear
   // Inside IR35 the fee-payer or umbrella settles employer NI out of the
   // assignment rate before paying the deemed salary, so it comes off the top:
   // salary + (salary − £5,000) × 15% = the rate. Computing employer NI but not
   // deducting it flattered the inside figure enough to make inside IR35 look
   // better paid than outside, which inverted the whole point of the page.
-  const salary = gross > 0 ? Math.min(gross, (gross + 5_000 * 0.15) / 1.15) : 0
+  // Paid to the contractor's own company by a public, medium or large client's fee-payer, employer NI
+  // goes on top of the fee and may not be deducted from it (GOV.UK, deemed employer responsibilities).
+  // The whole fee is then taxed as pay, and the company's own costs come out of what is left.
+  // With a small client the contractor's company works out a deemed payment itself: 95% of the fee
+  // less employer NI. The other 5% is there for its running costs (GOV.UK, how to calculate the
+  // deemed employment payment).
+  const allowance = route === 'small' ? gross * 0.05 : 0
+  const base = gross - allowance
+  const salary = route === 'company' ? base : base > 0 ? Math.min(base, (base + 5_000 * 0.15) / 1.15) : 0
   const employerNI = Math.max(0, (salary - 5_000) * 0.15)
-  const tax = salaryIncomeTax(salary, region)
+  // Running costs come out of the 5% first. What is left of it is company profit, drawn as a dividend
+  // like the profit outside IR35, so that the two figures can be compared.
+  const spare = allowance - (route === 'umbrella' ? 0 : expenses)
+  const corpTax = spare > 0 ? ukCorporationTax(spare) : 0
+  const dividend = Math.max(0, spare - corpTax)
+  const dividendTax = ukDividendTax(dividend, salary)
+  const tax = salaryIncomeTax(salary, region, ukPersonalAllowance(salary + dividend))
   let ni = 0
   if (salary > 12_570) {
     if (salary <= 50_270) ni = (salary - 12_570) * 0.08
     else ni = (50_270 - 12_570) * 0.08 + (salary - 50_270) * 0.02
   }
-  const takeHome = salary - tax - ni
-  return { gross, tax, ni, employerNI, takeHome, effectiveRate: gross > 0 ? ((gross - takeHome) / gross) * 100 : 0 }
+  const takeHome = Math.max(0, salary - tax - ni + spare - corpTax - dividendTax)
+  const taxAndNI = tax + ni + corpTax + dividendTax + (route === 'company' ? 0 : employerNI)
+  return { gross, tax, ni, employerNI, takeHome, effectiveRate: gross > 0 ? (taxAndNI / gross) * 100 : 0 }
 }
 
 export default function IR35Calculator() {
@@ -91,13 +107,15 @@ export default function IR35Calculator() {
   const [days, setDays] = useState('220')
   const [expenses, setExpenses] = useState('5000')
   const [region, setRegion] = useState<Region>('ruk')
+  const [route, setRoute] = useState<Route>('umbrella')
+  const ownCompany = route !== 'umbrella'
 
   const dr = parseFloat(dayRate) || 0
   const d = parseInt(days) || 0
-  const ex = parseFloat(expenses.replace(/[£,\s]/g, '')) || 0
+  const ex = Math.max(0, parseFloat(expenses.replace(/[£,\s]/g, '')) || 0)
 
   const outside = useMemo(() => calculateOutside(dr, d, ex, region), [dr, d, ex, region])
-  const inside = useMemo(() => calculateInside(dr, d, region), [dr, d, region])
+  const inside = useMemo(() => calculateInside(dr, d, region, route, ex), [dr, d, region, route, ex])
 
   return (
     <div className="space-y-6">
@@ -112,10 +130,18 @@ export default function IR35Calculator() {
           <input type="number" min="1" max="365" value={days} onChange={(e) => setDays(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Working Days/Year" />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">Annual Expenses (outside IR35)</label>
+          <label className="block text-sm font-medium mb-2">{ownCompany ? 'Annual Company Expenses' : 'Annual Expenses (outside IR35)'}</label>
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input type="text" inputMode="numeric" value={expenses} onChange={(e) => setExpenses(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Expenses (outside IR35)" /></div>
+            <input type="text" inputMode="numeric" value={expenses} onChange={(e) => setExpenses(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label={ownCompany ? 'Annual Company Expenses' : 'Annual Expenses (outside IR35)'} /></div>
         </div>
+      </div>
+      <div>
+        <label className="block text-sm font-medium mb-2">Inside IR35, Paid Through</label>
+        <select value={route} onChange={(e) => setRoute(e.target.value as Route)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Inside IR35, paid through">
+          <option value="umbrella">Umbrella company</option>
+          <option value="company">My own company, paid by a larger client or agency</option>
+          <option value="small">My own company, small client</option>
+        </select>
       </div>
       <div>
         <label className="block text-sm font-medium mb-2">Income Tax Rates</label>
@@ -149,7 +175,10 @@ export default function IR35Calculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p className="font-medium text-foreground">Note:</p>
             <p>Outside IR35: £12,570 salary plus all remaining profit paid out as dividends in the year, after Corporation Tax. Tax and NI percentages exclude your business expenses.</p>
-            <p>Inside IR35: umbrella-style pay, where employer NI (15%) comes out of the day rate, then PAYE income tax and employee NI. Apprenticeship Levy and umbrella margin are not included.</p>
+            {!ownCompany && <p>Enter only expenses that would stop if you moved to an umbrella, such as accountancy and insurance. Travel you would pay for either way also comes out of the inside figure.</p>}
+            {route === 'small' && <p>Inside IR35 with a small client: your company pays you 95% of the fee, less employer NI, as salary with PAYE income tax and employee NI. Your company expenses come out of the other 5%, and any above that come out of your pay after tax. If some of the 5% is left, it is paid to you as a dividend after Corporation Tax. Employer pension contributions, and costs that an employee could claim, would lower the tax here too.</p>}
+            {route === 'company' && <p>Inside IR35: the fee-payer takes PAYE income tax and employee NI off the whole fee to your company and pays employer NI on top of it. Your company expenses then come out of the rest.</p>}
+            {route === 'umbrella' && <p>Inside IR35: umbrella-style pay, where employer NI (15%) comes out of the day rate, then PAYE income tax and employee NI. Apprenticeship Levy and umbrella margin are not included.</p>}
             <p>Salary is taxed at {region === 'scotland' ? 'Scottish' : 'England, Wales and Northern Ireland'} income tax rates for 2026/27. Dividends are taxed at UK rates wherever you live.</p>
             <p>Leaving profit in the company or paying employer pension contributions would lower the tax outside IR35.</p>
             <p>This is a simplified estimate. Actual figures depend on individual circumstances.</p>

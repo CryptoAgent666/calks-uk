@@ -123,12 +123,12 @@ export default function PensionTaxReliefCalculator() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Basic Rate Relief (20%)</p><p className="text-lg font-bold text-green-600">{formatCurrency(result.basicRelief)}</p><p className="text-xs text-muted-foreground">Auto-added by provider</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Extra Relief</p><p className="text-lg font-bold text-green-600">{formatCurrency(result.extraRelief)}</p><p className="text-xs text-muted-foreground">Claim via Self Assessment</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Extra Relief</p><p className="text-lg font-bold text-green-600">{formatCurrency(result.extraRelief)}</p><p className="text-xs text-muted-foreground">{result.extraRelief > 0 ? 'Claim on your tax return or online, within 4 years' : 'Nothing extra to claim'}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Net Cost to You</p><p className="text-lg font-bold">{formatCurrency(result.netCost)}</p><p className="text-xs text-muted-foreground">{result.effectiveRate.toFixed(1)}% effective relief</p></div>
           </div>
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
-            <p>This works on relief at source (personal pensions, SIPPs and some workplace schemes). If your workplace scheme uses a net pay arrangement, the relief is already in your payslip and there is nothing to claim.</p>
+            <p>This works on relief at source (personal pensions, SIPPs and some workplace schemes). If your workplace scheme uses a net pay arrangement, the relief is already in your payslip and there is nothing to claim. If you earn below the Personal Allowance in such a scheme, look out for HMRC's letter about the low earner's pension payment, which you have to accept online.</p>
             <p>Extra relief covers higher, advanced and additional rate tax, plus any Personal Allowance restored when the gross contribution brings adjusted net income back towards £100,000.</p>
             {result.overEarnings && <p>Relief is limited to contributions of up to 100% of your UK earnings (or £3,600 gross if higher). The part above that gets no tax relief.</p>}
             {result.tapered && <p>Your threshold income (salary less your gross contribution) is over £200,000 and your adjusted income is over £260,000, so your annual allowance is tapered to {formatCurrency(result.allowance)}. Employer contributions count towards adjusted income and towards the allowance, so any your employer pays reduce it further.</p>}

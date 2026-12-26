@@ -40,23 +40,14 @@ function basePremium(age: number, isSmoker: boolean, decreasing = false) {
   return table[table.length - 1][1]
 }
 
-// The published quotes are all for a 25-year term, so this adjustment for other terms is
-// our own assumption, not a quoted figure: 0.85 up to 15 years, rising to 1.0 at 20 years,
-// level to 25 years, then rising to 1.2 at 40 years.
-function termAdjustment(termYears: number) {
-  if (termYears <= 15) return 0.85
-  if (termYears < 20) return 0.85 + ((termYears - 15) / 5) * 0.15
-  if (termYears <= 25) return 1
-  return 1 + ((Math.min(termYears, 40) - 25) / 15) * 0.2
-}
+// Every published quote is for a 25-year term and no source gives prices by term, so the tool
+// prices that term only. Do not scale it by an assumed factor.
+const TERM = 25
 
-function calculate(coverAmount: number, age: number, termYears: number, isSmoker: boolean, decreasing = false) {
-  const base = basePremium(age, isSmoker, decreasing)
-  const termFactor = termAdjustment(termYears)
-
-  const monthlyPremium = (coverAmount / 100_000) * base * termFactor
+function calculate(coverAmount: number, age: number, isSmoker: boolean, decreasing = false) {
+  const monthlyPremium = (coverAmount / 100_000) * basePremium(age, isSmoker, decreasing)
   const annualPremium = monthlyPremium * 12
-  const totalPremiums = annualPremium * termYears
+  const totalPremiums = annualPremium * TERM
 
   return { monthlyPremium, annualPremium, totalPremiums, coverAmount }
 }
@@ -64,23 +55,20 @@ function calculate(coverAmount: number, age: number, termYears: number, isSmoker
 export default function CriticalIllnessCalculator() {
   const [cover, setCover] = useState('200000')
   const [age, setAge] = useState('35')
-  const [term, setTerm] = useState('25')
+  // Published quotes cover ages 25 to 50, and the table is extended to 55
   const [smoker, setSmoker] = useState(false)
   const [decreasing, setDecreasing] = useState(false)
 
   const c = parseFloat(cover.replace(/[£,\s]/g, '')) || 0
-  const parsedAge = parseInt(age)
-  const parsedTerm = parseInt(term)
-  const a = Number.isNaN(parsedAge) ? 35 : Math.max(parsedAge, 0)
-  const t = Number.isNaN(parsedTerm) ? 25 : Math.min(Math.max(parsedTerm, 1), 40)
-  const result = useMemo(() => calculate(c, a, t, smoker, decreasing), [c, a, t, smoker, decreasing])
+  const a = parseInt(age) || 0
+  const ageOk = a >= 18 && a <= MAX_AGE
+  const result = useMemo(() => calculate(c, a, smoker, decreasing), [c, a, smoker, decreasing])
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <div><label className="block text-sm font-medium mb-2">Cover Amount</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={cover} onChange={(e) => setCover(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Cover Amount" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Your Age</label><input type="number" min="18" max="55" value={age} onChange={(e) => setAge(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Your Age" /></div>
-        <div><label className="block text-sm font-medium mb-2">Term (years)</label><input type="number" min="5" max="40" value={term} onChange={(e) => setTerm(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Term (years)" /></div>
       </div>
       <div>
         <label htmlFor="ci-type" className="block text-sm font-medium mb-2">Type of Cover</label>
@@ -91,20 +79,23 @@ export default function CriticalIllnessCalculator() {
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={smoker} onChange={(e) => setSmoker(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Smoker (uses the published smoker quotes, {decreasing ? '26-72' : '40-78'}% higher depending on age)</span></label>
 
-      {c > 0 && (
+      {!ageOk && <p className="text-sm text-destructive" role="alert">Enter an age from 18 to {MAX_AGE}. The published quotes stop at age 50, and we do not estimate past {MAX_AGE}: ask a broker for a quote.</p>}
+      {ageOk && c <= 0 && <p className="text-sm text-destructive" role="alert">Enter the cover amount in pounds.</p>}
+
+      {ageOk && c > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Estimated Monthly Premium</p>
+            <p className="text-sm text-muted-foreground">Estimated Monthly Premium, {TERM}-year term</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.monthlyPremium)}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.annualPremium)}/year for {formatCurrency(c)} cover</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Total Premiums ({t} years)</p><p className="text-lg font-bold">{formatCurrency(result.totalPremiums)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Total Premiums ({TERM} years)</p><p className="text-lg font-bold">{formatCurrency(result.totalPremiums)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Cover Amount</p><p className="text-lg font-bold">{formatCurrency(c)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>Critical illness cover pays a lump sum if diagnosed with a specified condition (cancer, heart attack, stroke etc.). Premiums increase significantly with age and for smokers. Compare quotes from multiple providers.</p>
-            <p className="mt-1">Estimates are based on published broker quotes for 25-year {decreasing ? 'decreasing' : 'level'} cover (iam insured, December 2026). {a > 50 ? 'Rates above age 50 are extrapolated and ages over 55 use the age-55 rate, so treat this figure as rough.' : a < MIN_AGE ? 'The youngest published quote is for age 25, so younger ages use that rate. Treat this figure as rough.' : 'Your own quote depends on your health, occupation and the insurer.'} The adjustment for terms other than 20 to 25 years (0.85 times up to 15 years, rising to 1.2 times at 40 years) is our own assumption, not a quoted figure. Each insurer sets a maximum age at which cover must end, so check that your age plus the term fits within it.</p>
+            <p className="mt-1">Estimates are based on published broker quotes for 25-year {decreasing ? 'decreasing' : 'level'} cover (iam insured, December 2026). {a > 50 ? 'Rates above age 50 are extrapolated, so treat this figure as rough.' : a < MIN_AGE ? 'The youngest published quote is for age 25, so younger ages use that rate. Treat this figure as rough.' : 'Your own quote depends on your health, occupation and the insurer.'} Every published quote is for {TERM} years, so we do not price other terms: a shorter one usually costs less a month and a longer one more. This cover would end at age {a + TERM}, and each insurer sets a maximum age, so check yours allows it.</p>
           </div>
         </div>
       )}

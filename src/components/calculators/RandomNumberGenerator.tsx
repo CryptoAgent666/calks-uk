@@ -96,7 +96,7 @@ export default function RandomNumberGenerator() {
         <span className="text-sm">No duplicates (unique numbers only)</span>
       </label>
 
-      <button onClick={generate} className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-colors">
+      <button data-once onClick={generate} className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-colors">
         Generate
       </button>
 

@@ -127,7 +127,7 @@ export default function ILRCalculator() {
             {!result.absenceOk ? (
               <><p className="text-lg font-bold text-destructive">Continuous residence looks broken</p><p className="text-sm text-muted-foreground mt-1">More than {MAX_ABSENCE_12M} days outside the UK in a 12-month period normally restarts the qualifying period, so no date is shown. Count again from a start date that avoids that period, unless an exception applies.</p></>
             ) : result.canApplyNow ? (
-              <><p className="text-lg font-bold text-green-700 dark:text-green-400">You have enough time to apply for ILR</p><p className="text-sm text-muted-foreground mt-1">Earliest application date: {result.earliestDate}. Qualifying period ends: {result.qualifyingDate}. {result.yearsOnRoute.toFixed(1)} years so far. The other requirements still apply.</p></>
+              <><p className="text-lg font-bold text-green-800 dark:text-green-400">You have enough time to apply for ILR</p><p className="text-sm text-muted-foreground mt-1">Earliest application date: {result.earliestDate}. Qualifying period ends: {result.qualifyingDate}. {result.yearsOnRoute.toFixed(1)} years so far. The other requirements still apply.</p></>
             ) : (
               <><p className="text-sm text-muted-foreground">Earliest Application Date</p><p className="text-2xl font-bold text-primary mt-1">{result.earliestDate}</p><p className="text-sm text-muted-foreground mt-1">Qualifying period ends: {result.qualifyingDate}. {remaining}.</p></>
             )}

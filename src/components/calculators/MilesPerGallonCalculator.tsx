@@ -21,7 +21,9 @@ export default function MilesPerGallonCalculator() {
 
   const m = parseFloat(miles) || 0
   const l = parseFloat(litres) || 0
-  const p = parseFloat(price) || 0
+  // The box is in pence. A price typed in pounds, such as 1.48 or £1.48, is read as 148p.
+  const typed = parseFloat(price.replace(/[£,\s]/g, '')) || 0
+  const p = typed > 0 && typed < 10 ? typed * 100 : typed
   const result = useMemo(() => calculate(m, l, p), [m, l, p])
 
   return (
@@ -40,6 +42,8 @@ export default function MilesPerGallonCalculator() {
         </div>
       </div>
 
+      {!result && <p className="text-sm text-destructive" role="alert">Enter the miles driven and the litres used, both above zero.</p>}
+
       {result && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up">
           <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">MPG (UK)</p><p className="text-2xl font-bold text-primary">{result.mpg.toFixed(1)}</p></div>
@@ -48,6 +52,7 @@ export default function MilesPerGallonCalculator() {
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Cost/Mile</p><p className="text-lg font-bold">{p > 0 ? `${(result.costPerMile * 100).toFixed(1)}p` : 'n/a'}</p></div>
         </div>
       )}
+      {result && <p className="text-sm text-muted-foreground">In US gallons that is {(m / (l / 3.785412)).toFixed(1)} MPG.{p > 0 ? ` The ${l} litres cost £${result.fuelCost.toFixed(2)}.` : ''}</p>}
 
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
         <p className="font-medium text-foreground">Typical real-world MPG by vehicle type (petrol cars):</p>

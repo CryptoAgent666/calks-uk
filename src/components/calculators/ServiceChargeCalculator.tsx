@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import NumberInput from '@/components/NumberInput'
 import { formatCurrency } from '@/utils'
 
 // Illustrative annual costs for the WHOLE building (a 12-flat block with a lift)
@@ -69,7 +70,7 @@ export default function ServiceChargeCalculator() {
         {ITEMS.map(item => (
           <div key={item.id} className="flex items-center gap-3">
             <label htmlFor={`sc-${item.id}`} className="text-sm text-muted-foreground w-44 shrink-0">{item.name}</label>
-            <div className="relative flex-1"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><input id={`sc-${item.id}`} type="number" min="0" value={costs[item.id] || ''} onChange={(e) => update(item.id, parseFloat(e.target.value) || 0)} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`${item.name}, annual cost for the building`} /></div>
+            <div className="relative flex-1"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><NumberInput id={`sc-${item.id}`} min="0" value={costs[item.id]} onValue={(v) => update(item.id, parseFloat(v) || 0)} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`${item.name}, annual cost for the building`} /></div>
           </div>
         ))}
       </div>
@@ -78,7 +79,7 @@ export default function ServiceChargeCalculator() {
         <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(Math.round(result.annual * 100) / 100)}</p>
         <p className="text-sm text-muted-foreground mt-1">{formatCurrency(Math.round(result.monthly * 100) / 100)}/month &middot; {(Math.round(share * 100) / 100).toFixed(2)}% of the building total of {formatCurrency(result.buildingTotal)}</p>
       </div>
-      <table className="w-full text-sm">
+      <table className="w-full text-xs min-[361px]:text-sm break-words">
         <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Cost</th><th className="text-right py-2 font-medium text-muted-foreground">Building</th><th className="text-right py-2 font-medium text-muted-foreground">Your share</th></tr></thead>
         <tbody>{result.breakdown.filter(b => b.building > 0).map(b => (
           <tr key={b.id} className="border-b border-border/50"><td className="py-1.5">{b.name}</td><td className="text-right tabular-nums">{formatCurrency(b.building)}</td><td className="text-right tabular-nums">{formatCurrency(Math.round(b.yours * 100) / 100)}</td></tr>

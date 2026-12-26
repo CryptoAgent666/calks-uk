@@ -131,7 +131,7 @@ export default function SharedParentalLeaveCalculator() {
           ) : (
             <p>Figures use 2026/27 rates. Add the due date to pay weeks after the April 2027 uprating at the proposed {formatCurrency(RATE_2027)} and to use the right earnings threshold.</p>
           )}
-          <p>The partner's 2 weeks of Paternity Leave and Pay are separate from this pool and can be taken before or after shared leave.</p>
+          <p>The partner's 2 weeks of Paternity Leave and Pay are separate from this pool. In England, Scotland and Wales they can be taken before or after shared leave. In Northern Ireland they must come first.</p>
         </div>
       </div>
     </div>

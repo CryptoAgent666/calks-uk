@@ -25,7 +25,8 @@
   {
    "was": "3070",
    "now": "3130",
-   "what": "blind_persons_allowance_prior_year"
+   "what": "blind_persons_allowance_prior_year",
+   "ctx": "^(?!.*£3,070 in 2024/25)"
   },
   {
    "was": "1902",
@@ -1540,7 +1541,8 @@
   {
    "was": "2,251.60",
    "now": "current-year child benefit total",
-   "what": "child benefit example total (calkcheck 2026-09-28 r7)"
+   "what": "child benefit example total (calkcheck 2026-09-28 r7)",
+   "ctx": "^(?!.*The charge for 2025/26 uses)"
   },
   {
    "was": "1,125.80",
@@ -2540,7 +2542,7 @@
    "was": "4875",
    "now": "3900",
    "what": "redundancy_example_41plus_band (round 10)",
-   "ctx": "redundan|£650|week"
+   "ctx": "redundan|£650"
   },
   {
    "was": "within 3 months",
@@ -12473,6 +12475,181 @@
    "was": "so the application would rest on Home Office discretion",
    "now": "the ceilings in the Form AN guidance",
    "what": "absences over the citizenship limit"
+  },
+  {
+   "was": "the allowance then continues automatically each year until cancelled, so there is nothing to renew each April",
+   "now": "a claim for past years ends there",
+   "what": "Marriage Allowance claim route"
+  },
+  {
+   "was": "Applying and backdating work identically, through gov.uk/marriage-allowance",
+   "now": "past years need form MATCF",
+   "what": "Marriage Allowance backdating"
+  },
+  {
+   "was": "The claim does not stop by itself, so the person who made it should cancel it",
+   "now": "HMRC can stop it when nothing was due",
+   "what": "Marriage Allowance end of claim"
+  },
+  {
+   "was": "the last week may be paid at the April 2027 rate, so the total can be pennies higher",
+   "now": "all weeks at the same rate",
+   "what": "Child Benefit last week of the year"
+  },
+  {
+   "was": "applies when either parent in a household has",
+   "now": "either partner, parent or not",
+   "what": "High Income Child Benefit Charge partner"
+  },
+  {
+   "was": "The charge begins once either parent's adjusted net income",
+   "now": "either partner, parent or not",
+   "what": "High Income Child Benefit Charge partner"
+  },
+  {
+   "was": "On-call availability is paid separately as a percentage of basic pay",
+   "now": "agreed locally, flat sums elsewhere",
+   "what": "NHS on-call pay"
+  },
+  {
+   "was": "Paternity Leave and Shared Parental Leave can be taken in either order, so",
+   "now": "not in Northern Ireland",
+   "what": "paternity leave after shared leave"
+  },
+  {
+   "was": "since 2024/25 HMRC pays them a top-up after the tax year ends instead",
+   "now": "the payment has to be accepted",
+   "what": "low earner's pension payment"
+  },
+  {
+   "was": "since 2024/25 HMRC pays them a top-up after the tax year instead",
+   "now": "the payment has to be accepted",
+   "what": "low earner's pension payment"
+  },
+  {
+   "was": "so cut the weeks if you take unpaid time off. Enter paid hours only",
+   "now": "paid holiday counts as paid weeks",
+   "what": "term-time weeks"
+  },
+  {
+   "was": "Take a £500-£1,000 short-term loan",
+   "now": "never a payday loan",
+   "what": "overdraft exit"
+  },
+  {
+   "was": "move cash into your current account interest-free for up to about two years",
+   "now": "shorter offers now",
+   "what": "money-transfer cards"
+  },
+  {
+   "was": "moves cash into your current account interest-free for 18-24 months",
+   "now": "shorter offers now",
+   "what": "money-transfer cards"
+  },
+  {
+   "was": "can knock 50 to 100 points off temporarily",
+   "now": "no such figure from credit agencies",
+   "what": "overdraft and credit record"
+  },
+  {
+   "was": "many banks pay £150-£200 to switch",
+   "now": "check current offers",
+   "what": "bank switching offers"
+  },
+  {
+   "was": "In England that has been compulsory since 15 December 2026",
+   "now": "opens region by region",
+   "what": "landlord registration"
+  },
+  {
+   "was": "It became compulsory in England on 15 December 2026",
+   "now": "opens region by region",
+   "what": "landlord registration"
+  },
+  {
+   "was": "8-10% or more across the North East and North West",
+   "now": "use areaYield from ons-rents",
+   "what": "regional rental yields"
+  },
+  {
+   "was": "realistic capital growth of 3-5% a year",
+   "now": "no growth forecast",
+   "what": "buy-to-let return"
+  },
+  {
+   "was": "Interest rates are typically 0.5-1.5% higher than equivalent residential rates",
+   "now": "averages are close, fees differ",
+   "what": "buy-to-let rates"
+  },
+  {
+   "was": "tribunals have overruled it many times",
+   "now": "HMRC stands by an accurate CEST result",
+   "what": "IR35 status tool"
+  },
+  {
+   "was": "Comparing an AER against an APR tells you nothing useful",
+   "now": "compare saving with repaying",
+   "what": "savings against debt"
+  },
+  {
+   "was": "so this adjustment for other terms is",
+   "now": "price the published term only",
+   "what": "critical illness term factor"
+  },
+  {
+   "was": "application fees run from £126 to £321 depending on the type",
+   "now": "fee depends on notice",
+   "what": "court application fees"
+  },
+  {
+   "was": "put the median wait from issue to a small claims trial at 41 weeks",
+   "now": "newer quarter published",
+   "what": "small claims waiting time"
+  },
+  {
+   "was": "bringing a heat pump out 20 to 30% cheaper",
+   "now": "Octopus publishes a small saving",
+   "what": "heat pump tariff saving"
+  },
+  {
+   "was": "typically costs £8,000 to £15,000 installed",
+   "now": "use scheme statistics",
+   "what": "heat pump price"
+  },
+  {
+   "was": "Installation runs £8,000 to £14,000 before the £7,500 grant",
+   "now": "use scheme statistics",
+   "what": "heat pump price"
+  },
+  {
+   "was": "typically runs £8,000 to £14,000 before the grant",
+   "now": "use scheme statistics",
+   "what": "heat pump price"
+  },
+  {
+   "was": "Installation typically costs £8,000 to £14,000 before the grant",
+   "now": "use scheme statistics",
+   "what": "heat pump price"
+  },
+  {
+   "was": "a ground source heat pump (GSHP) costs £15,000 to £35,000",
+   "now": "use scheme statistics",
+   "what": "heat pump price"
+  },
+  {
+   "was": "typically exceed real-world MPG by 10 to 25%",
+   "now": "use the measured gap",
+   "what": "official fuel economy"
+  },
+  {
+   "was": "a roof rack costs 10 to 25% at motorway speed",
+   "now": "that is a large roof box",
+   "what": "roof load and fuel"
+  },
+  {
+   "was": "against £148 of home charging",
+   "now": "count charging losses",
+   "what": "electric car running cost"
   }
  ]
 }

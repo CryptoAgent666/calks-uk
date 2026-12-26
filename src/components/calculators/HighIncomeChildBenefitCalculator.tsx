@@ -38,7 +38,7 @@ export default function HighIncomeChildBenefitCalculator() {
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Net Benefit</p><p className="text-lg font-bold text-primary">{formatCurrency(result.netBenefit)}/yr</p></div>
           </div>
 
-          <p className="text-xs text-muted-foreground">2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), all counted for the charge. The last week may be paid at the April 2027 rate, so the total can be pennies higher.</p>
+          <p className="text-xs text-muted-foreground">2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), all counted for the charge. All 53 are paid at the 2026/27 rates, because the next rise starts on 12 April 2027.</p>
 
           {result.clawbackPct > 0 && (
             <>
@@ -56,7 +56,7 @@ export default function HighIncomeChildBenefitCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p className="font-medium text-foreground">Should you still claim?</p>
             <p className="mt-1">Even at 100% clawback, claiming Child Benefit protects your NI record (state pension credits) if you're not working. Whoever claims, the partner with the higher income pays the charge, so make the claim in the lower earner's name: that is who gets the NI credits.</p>
-            <p className="mt-1">You can opt out of payments while keeping the NI credit by ticking the box on the claim form.</p>
+            <p className="mt-1">You can opt out of payments while keeping the NI credit by ticking the box on the claim form, or on gov.uk if you already get Child Benefit.</p>
           </div>
         </div>
       )}

@@ -130,7 +130,7 @@ export default function MarriageAllowanceCalculator() {
             <p>One partner normally earns less than £{PA.toLocaleString('en-GB')} (Personal Allowance); above that the transfer usually gains nothing.</p>
             <p>The other partner pays basic rate (earns up to £{RECIPIENT_LIMIT.ruk.toLocaleString('en-GB')}), or in Scotland the starter, basic or intermediate rate (up to £{RECIPIENT_LIMIT.scotland.toLocaleString('en-GB')}).</p>
             <p>Enter income after any pension contributions taken from pay before tax. Pension contributions paid under relief at source and Gift Aid donations extend the basic-rate band by their gross amount, so a partner earning a little over £{RECIPIENT_LIMIT.ruk.toLocaleString('en-GB')} can still count as a basic-rate taxpayer.</p>
-            <p>You can backdate a claim to 6 April 2022: four earlier tax years worth up to £1,008, on top of £252 for this year.</p>
+            <p>You can backdate a claim to 6 April 2022: four earlier tax years worth up to £1,008, on top of £252 for this year. Earlier years need the postal form MATCF, and 2022/23 is lost after 5 April 2027.</p>
           </div>
         </div>
       )}
