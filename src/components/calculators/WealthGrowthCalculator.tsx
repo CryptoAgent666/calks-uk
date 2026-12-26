@@ -1,3 +1,4 @@
+import WholeYears from '@/components/WholeYears'
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
@@ -56,7 +57,7 @@ export default function WealthGrowthCalculator() {
         <div><label className="block text-sm font-medium mb-2">Current Wealth</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={current} onChange={(e) => setCurrent(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Current Wealth" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Annual Savings</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={annual} onChange={(e) => setAnnual(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Savings" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Growth Rate (%)</label><input type="number" min="0" max="15" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Growth Rate (%)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Years</label><input type="number" min="1" max="50" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years" /></div>
+        <div><label className="block text-sm font-medium mb-2">Years</label><input type="number" min="1" max="50" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years" /><WholeYears value={years} /></div>
       </div>
 
       {tooLong && <p className="text-sm text-destructive" role="alert">Enter 100 years or fewer.</p>}
@@ -64,7 +65,7 @@ export default function WealthGrowthCalculator() {
       {y > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Projected Wealth in {y} Years</p>
+            <p className="text-sm text-muted-foreground">Projected Wealth in {y} {y === 1 ? 'Year' : 'Years'}</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.finalBalance)}</p>
           </div>
           <div className="grid grid-cols-3 gap-3">

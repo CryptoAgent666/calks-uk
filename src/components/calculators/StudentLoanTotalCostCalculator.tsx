@@ -16,14 +16,14 @@ type PlanId = 'plan1' | 'plan2' | 'plan4' | 'plan5'
 // 1, 2, ...; after the last entry the threshold rises with the RPI assumption.
 // Plan 1 £28,005 (DfE, 10 Aug 2026) and Plan 5 £26,025 (DfE, 12 Nov 2026) for 2027/28.
 // Plan 2 frozen at £29,385 to April 2030 (Budget 2025), upper interest threshold £52,885 kept
-// for 2027/28 and assumed frozen with it. Plan 4 2027/28 not yet published, so RPI from April 2027.
+// for 2027/28 and assumed frozen with it. Plan 4 £35,185 for 2027/28 (Scottish Government, confirmed to payroll 25 Nov 2026).
 // earliest = first April a borrower on the plan could have been due to repay.
 const BASE_YEAR = 2026
 const LATEST_FIRST_DUE = 2032
 const PLANS: Record<PlanId, { thresholds: number[]; uppers?: number[]; writeOff: number; earliest: number }> = {
   plan1: { thresholds: [26_900, 28_005], writeOff: 25, earliest: 2000 },
   plan2: { thresholds: [29_385, 29_385, 29_385, 29_385], uppers: [52_885, 52_885, 52_885, 52_885], writeOff: 30, earliest: 2013 },
-  plan4: { thresholds: [33_795], writeOff: 30, earliest: 2000 },
+  plan4: { thresholds: [33_795, 35_185], writeOff: 30, earliest: 2000 },
   plan5: { thresholds: [25_000, 26_025], writeOff: 40, earliest: 2026 },
 }
 
@@ -167,7 +167,7 @@ export default function StudentLoanTotalCostCalculator() {
                 : `${formatCurrency(result.writtenOff)} is written off, but interest means you still hand over ${formatCurrency(result.totalPaid)}, ${((result.totalPaid / b) * 100).toFixed(0)}% of what you borrowed, before that happens. Think of it as a graduate tax, not a traditional loan.`}</p>
           </div>
           <p className="text-xs text-muted-foreground">
-            Assumptions: the projection runs from 2026/27 to the write-off, which falls 25 (Plan 1), 30 (Plans 2 and 4) or 40 (Plan 5) years after the first April you were due to repay, or when you turn 65 for a Plan 1 loan first paid before September 2006. If that April is still to come, nothing is repaid before it and interest runs at the study rate (RPI, or RPI plus 3% capped at 6% on Plan 2). Starting salary is your pay in 2026/27, or in your first year of repayment if that is later. Interest uses RPI of 4.1% for 2026/27 and your RPI assumption after that. Plans 1 and 4 charge no more than Bank Rate plus 1%, held here at 5%. Plan 2 interest is RPI at {formatCurrency(29385)}, rising to RPI plus 3% at {formatCurrency(52885)}, and never more than 6%; the cap is confirmed only to August 2027 and is assumed to continue. The Plan 2 threshold stays at {formatCurrency(29385)} until April 2030 and then rises with RPI. From April 2027 the Plan 1 threshold is {formatCurrency(28005)} and the Plan 5 threshold {formatCurrency(26025)}, and both rise with RPI after that; the Plan 4 threshold for 2027/28 has not been published yet, so it rises with your RPI assumption from April 2027. Plan 1 loans paid before 1 September 2006 are written off at age 65 instead, and Plan 4 loans paid before 1 August 2007 at 65 or after 30 years, whichever comes first. Figures are in cash terms, not adjusted for inflation.
+            Assumptions: the projection runs from 2026/27 to the write-off, which falls 25 (Plan 1), 30 (Plans 2 and 4) or 40 (Plan 5) years after the first April you were due to repay, or when you turn 65 for a Plan 1 loan first paid before September 2006. If that April is still to come, nothing is repaid before it and interest runs at the study rate (RPI, or RPI plus 3% capped at 6% on Plan 2). Starting salary is your pay in 2026/27, or in your first year of repayment if that is later. Interest uses RPI of 4.1% for 2026/27 and your RPI assumption after that. Plans 1 and 4 charge no more than Bank Rate plus 1%, held here at 5%. Plan 2 interest is RPI at {formatCurrency(29385)}, rising to RPI plus 3% at {formatCurrency(52885)}, and never more than 6%; the cap is confirmed only to August 2027 and is assumed to continue. The Plan 2 threshold stays at {formatCurrency(29385)} until April 2030 and then rises with RPI. From April 2027 the threshold is {formatCurrency(28005)} on Plan 1, {formatCurrency(35185)} on Plan 4 and {formatCurrency(26025)} on Plan 5, and all three rise with RPI after that. Plan 1 loans paid before 1 September 2006 are written off at age 65 instead, and Plan 4 loans paid before 1 August 2007 at 65 or after 30 years, whichever comes first. Figures are in cash terms, not adjusted for inflation.
           </p>
         </div>
       )}

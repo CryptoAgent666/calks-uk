@@ -89,7 +89,7 @@ export default function ContractorDayRateCalculator() {
   const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const t = parseFloat(target.replace(/[£,\s]/g, '')) || 0
-  const d = parseInt(days) || 220
+  const d = parseFloat(days) || 220
   const mg = Math.max(0, parseFloat(margin) || 0)
   const bc = Math.max(0, parseFloat(costs.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(t, d, ir35, mg, levy, bc, region), [t, d, ir35, mg, levy, bc, region])

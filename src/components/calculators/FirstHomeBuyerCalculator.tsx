@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 import { defaultCosts, NATION_LABEL, propertyTax, registrationFee, TAX_NAME, type Nation } from '@/data/moving-costs'
 import { MORTGAGE_AVG, mortgagePayment } from '@/data/mortgage-rates'
 
@@ -37,7 +37,7 @@ export default function FirstHomeBuyerCalculator() {
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const ps = parseFloat(partner.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(rate)
-  const t = parseInt(term)
+  const t = yearsInput(term)
   const termsOk = r >= 0 && r <= 25 && t >= 1 && t <= 40
   const result = useMemo(() => calculate(nation, p, d, s, ps, termsOk ? r : 0, termsOk ? t : 1), [nation, p, d, s, ps, r, t, termsOk])
 
@@ -61,7 +61,7 @@ export default function FirstHomeBuyerCalculator() {
           {result.ltv > 75 && result.ltv <= 95 && <p className="text-sm text-muted-foreground">With a small deposit the rate is usually above the overall average: two-year fixes averaged {MORTGAGE_AVG.ltv[90].two.toFixed(2)}% on a 90% loan and {MORTGAGE_AVG.ltv[95].two.toFixed(2)}% on a 95% loan {MORTGAGE_AVG.asOf} (Moneyfacts).</p>}
           {result.ltv > 95 && <p className="text-sm text-destructive">Your deposit is under 5% of the price. Most lenders stop at a 95% loan, so check a scheme or save a little more first.</p>}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Monthly Mortgage</p><p className="text-xl font-bold text-primary">{result.mortgage > 0 && !termsOk ? '-' : formatCurrency(result.monthlyMortgage)}</p><p className="text-xs text-muted-foreground">{result.mortgage <= 0 ? 'no mortgage needed' : termsOk ? `at ${r}%, ${t} years` : 'enter a rate up to 25% and 1 to 40 years'}</p></div>
+            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Monthly Mortgage</p><p className="text-xl font-bold text-primary">{result.mortgage > 0 && !termsOk ? '-' : formatCurrency(result.monthlyMortgage)}</p><p className="text-xs text-muted-foreground">{result.mortgage <= 0 ? 'no mortgage needed' : termsOk ? `at ${r}%, ${+t.toFixed(2)} ${t === 1 ? 'year' : 'years'}` : 'enter a rate up to 25% and 1 to 40 years'}</p></div>
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Total Upfront</p><p className="text-xl font-bold text-destructive">{formatCurrency(result.totalUpfront)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">LTV</p><p className="text-lg font-bold">{result.ltv.toFixed(0)}%</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Deposit</p><p className="text-lg font-bold">{result.depositPct.toFixed(0)}%</p></div>

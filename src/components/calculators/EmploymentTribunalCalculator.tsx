@@ -80,7 +80,7 @@ export default function EmploymentTribunalCalculator() {
   const y = Math.max(0, parseInt(years) || 0)
   const m = Math.min(11, Math.max(0, parseInt(months) || 0))
   const totalMonths = y * 12 + m
-  const lw = Math.max(0, parseInt(lostWeeks) || 0)
+  const lw = Math.max(0, parseFloat(lostWeeks) || 0)
   const result = useMemo(() => calculate(w, net, a, y, lw, edt), [w, net, a, y, lw, edt])
   const qualifyingMonths = QUALIFYING_MONTHS[edt]
   const qualifies = totalMonths >= qualifyingMonths
@@ -124,7 +124,7 @@ export default function EmploymentTribunalCalculator() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Basic Award</p><p className="text-lg font-bold">{formatCurrency(result.basicAward)}</p><p className="text-xs text-muted-foreground">{result.basicWeeks} weeks x {formatCurrency(result.cappedPay)} gross</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Compensatory Award</p><p className="text-lg font-bold">{formatCurrency(result.compensatoryAward)}</p><p className="text-xs text-muted-foreground">{lw} weeks x {formatCurrency(net)} net = {formatCurrency(result.lostEarnings)} + {formatCurrency(LOSS_OF_STATUTORY_RIGHTS)} loss of statutory rights</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Compensatory Award</p><p className="text-lg font-bold">{formatCurrency(result.compensatoryAward)}</p><p className="text-xs text-muted-foreground">{lw} {lw === 1 ? 'week' : 'weeks'} x {formatCurrency(net)} net = {formatCurrency(result.lostEarnings)} + {formatCurrency(LOSS_OF_STATUTORY_RIGHTS)} loss of statutory rights</p></div>
           </div>
           {result.capApplied !== 'none' && (
             <p className="text-sm text-muted-foreground" role="status">

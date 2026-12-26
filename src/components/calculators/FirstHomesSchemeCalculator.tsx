@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 import CalcTabs from '@/components/CalcTabs'
 
 // First Homes national criteria (gov.uk/first-homes-scheme)
@@ -88,9 +88,9 @@ const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-
 const moneyInputClass = 'w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
 const money = (text: string) => Math.max(0, parseFloat(text.replace(/[£,\s]/g, '')) || 0)
-/** Whole years within bounds; a blank box falls back to the default. */
+/** Years within bounds, to the nearest month; a blank box falls back to the default. */
 const boundedYears = (text: string, fallback: number, min: number, max: number) => {
-  const n = parseInt(text)
+  const n = yearsInput(text)
   return Number.isNaN(n) ? fallback : Math.min(Math.max(n, min), max)
 }
 
@@ -115,7 +115,7 @@ function FirstHomes() {
   const rt = parseFloat(rate) || 0
   const tm = boundedYears(term, 30, 5, 40)
   const g = parseFloat(growth) || 0
-  const ry = Math.min(Math.max(parseInt(resaleYears) || 0, 0), 40)
+  const ry = Math.min(Math.max(yearsInput(resaleYears) || 0, 0), 40)
   const isResale = saleType === 'resale'
   const result = useMemo(() => calculate(v, d, london, isResale, dp, s, ps, rt, tm, g, ry), [v, d, london, isResale, dp, s, ps, rt, tm, g, ry])
 
@@ -152,12 +152,12 @@ function FirstHomes() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Mortgage needed</p><p className="text-lg font-bold">{formatCurrency(result.mortgage)}</p></div>
-            <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Monthly payment ({tm} years)</p><p className="text-lg font-bold text-primary">{formatCurrency(Math.round(result.monthly * 100) / 100)}</p></div>
+            <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Monthly payment ({+tm.toFixed(2)} years)</p><p className="text-lg font-bold text-primary">{formatCurrency(Math.round(result.monthly * 100) / 100)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Stamp duty (first-time buyer)</p><p className="text-lg font-bold">{formatCurrency(result.sdlt)}</p></div>
             <div className={`rounded-xl p-3 text-center ${result.canAfford ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">{result.canAfford ? 'Within 4.5× income' : 'Over 4.5× income'}</p><p className="text-sm font-bold">Max: {formatCurrency(result.maxBorrow)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm">
-            <p className="font-medium mb-2">If you sell after {ry} years at {g}% a year growth</p>
+            <p className="font-medium mb-2">If you sell after {+ry.toFixed(2)} {ry === 1 ? 'year' : 'years'} at {g}% a year growth</p>
             <table className="w-full text-sm">
               <tbody>
                 <tr className="border-b border-border/50"><td className="py-1.5 text-muted-foreground">Market value then</td><td className="text-right tabular-nums">{formatCurrency(Math.round(result.futureMarketValue))}</td></tr>

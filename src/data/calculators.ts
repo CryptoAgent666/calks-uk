@@ -257,7 +257,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'tax',
     icon: 'Receipt',
     keywords: ['crypto tax', 'bitcoin tax', 'cryptocurrency tax', 'digital assets'],
-    metaTitle: 'UK Crypto Tax Calculator 2026/27 — CGT & Income',
+    metaTitle: 'UK Crypto Tax Calculator 2026/27: Capital Gains Tax',
     priority: 2,
   },
 
@@ -1373,7 +1373,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'lbtt-ltt-calculator',
     title: 'LBTT (Scotland) / LTT (Wales) Calculator',
-    description: 'Calculate Land & Buildings Transaction Tax (Scotland) or Land Transaction Tax (Wales) on property purchases.',
+    description: 'Calculate Land & Buildings Transaction Tax (Scotland) or Land Transaction Tax (Wales) on a home, second home or commercial property.',
     category: 'tax',
     icon: 'Receipt',
     keywords: ['LBTT', 'LTT', 'Scotland stamp duty', 'Wales stamp duty', 'land tax'],
@@ -1887,11 +1887,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'epc-rating-comparison-calculator', title: 'EPC Band Comparison Calculator', description: 'Compare typical energy costs between EPC bands A to G. See the yearly and 10-year savings from upgrading and the payback on what the upgrade costs.', category: 'energy', icon: 'Zap', keywords: ['EPC comparison', 'EPC upgrade', 'energy cost', 'EPC band'], priority: 2 , metaTitle: 'EPC Rating Comparison Calculator UK 2026' },
   // INVESTMENT
   { slug: 'help-to-save-calculator', title: 'Help to Save Calculator', description: 'Calculate Help to Save bonuses: 50% of the highest balance, up to £50 a month for 4 years and £1,200 in total, for Universal Credit claimants in work.', category: 'investment', icon: 'TrendingUp', keywords: ['help to save', 'government bonus', '50% bonus', 'low income savings'], priority: 2 , metaTitle: 'Help to Save Calculator UK 2026 — 50% Bonus' },
-  { slug: 'ns-i-savings-calculator', title: 'NS&I Savings Calculator', description: 'Calculate savings interest with different compounding frequencies or paid out monthly. See AER and interest after tax.', category: 'investment', icon: 'TrendingUp', keywords: ['NS&I', 'income bonds', 'savings interest', 'compounding', 'AER', 'interest rate'], priority: 2 , metaTitle: 'NS&I Savings Calculator UK 2026' },
+  { slug: 'ns-i-savings-calculator', title: 'NS&I Savings Calculator', description: 'Choose an NS&I account or enter any rate: monthly income from Income Bonds, growth over time, AER and interest after tax.', category: 'investment', icon: 'TrendingUp', keywords: ['NS&I', 'income bonds', 'savings interest', 'compounding', 'AER', 'interest rate'], priority: 2 , metaTitle: 'NS&I Savings Calculator UK 2026' },
   // HEALTH
   { slug: 'bmi-children-calculator', title: 'BMI Calculator for Children', description: "Work out your child's BMI centile from age in months, sex, height and weight, using the UK growth reference behind NHS charts, for ages 2 to 17.", category: 'health', icon: 'Heart', keywords: ['child BMI', 'children BMI', 'child weight', 'paediatric BMI'], priority: 2 , metaTitle: 'Children\'s BMI Calculator UK — Centile' },
   // MORTGAGE
-  { slug: 'offset-mortgage-calculator', title: 'Offset Mortgage Calculator', description: 'Calculate interest saved by offsetting savings against your mortgage. See the term reduction and equivalent gross savings rate.', category: 'mortgage', icon: 'Home', keywords: ['offset mortgage', 'savings offset', 'interest saving', 'offset account'], priority: 2 , metaTitle: 'Offset Mortgage Calculator UK 2026' },
+  { slug: 'offset-mortgage-calculator', title: 'Offset Mortgage Calculator', description: 'Compare an offset mortgage with an ordinary one plus a savings account. See the interest saved, the term reduction and how much in savings you need.', category: 'mortgage', icon: 'Home', keywords: ['offset mortgage', 'savings offset', 'interest saving', 'offset account'], priority: 2 , metaTitle: 'Offset Mortgage Calculator UK 2026' },
   { slug: 'ground-rent-calculator', title: 'Ground Rent Calculator', description: 'Check an RPI ground rent increase against the ONS index, or project the rent over the whole lease with doubling, RPI or fixed percentage clauses.', category: 'mortgage', icon: 'Home', keywords: ['ground rent', 'ground rent increase', 'RPI ground rent', 'rent review', 'leasehold', 'rent escalation', 'onerous ground rent'], priority: 2 , metaTitle: 'Ground Rent Calculator: RPI Increase & Doubling Clauses' },
   { slug: 'service-charge-calculator', title: 'Service Charge Calculator', description: 'Estimate your leasehold service charge from building costs. Includes insurance, maintenance and reserve fund.', category: 'mortgage', icon: 'Home', keywords: ['service charge', 'leasehold costs', 'management fee', 'building insurance'], priority: 2 , metaTitle: 'Service Charge Calculator UK 2026' },
   // PENSION

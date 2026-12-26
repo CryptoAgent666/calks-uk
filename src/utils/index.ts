@@ -224,3 +224,9 @@ export function typedNumber(value: string, money = true): number {
   const n = parseFloat(text) || 0
   return /^[\d.]+k$/.test(text) ? n * 1_000 : money && /^[\d.]+m$/.test(text) ? n * 1_000_000 : n
 }
+
+/**
+ * Years typed into a field, to the nearest month, so "2.5" is 30 months and not 2 years.
+ * Text that is not a number gives NaN, like parseInt.
+ */
+export const yearsInput = (value: string): number => Math.round(parseFloat(value) * 12) / 12

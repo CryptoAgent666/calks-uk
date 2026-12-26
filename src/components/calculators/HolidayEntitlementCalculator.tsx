@@ -8,8 +8,10 @@ import {
   irregularAccrual,
   leaveYearShare,
   leaverBalance,
+  niIrregularEntitlement,
   regularEntitlement,
   rolledUpHolidayPay,
+  starterByMonths,
   starterEntitlement,
 } from '@/data/holiday-entitlement'
 
@@ -49,9 +51,11 @@ export default function HolidayEntitlementCalculator() {
   const [modeRaw, setMode] = useUrlParam('mode', 'regular')
   const [days, setDays] = useUrlParam('days', '5')
   const [hours, setHours] = useUrlParam('hours', '37.5')
+  const [contract, setContract] = useUrlParam('contract', '')
   const [spanRaw, setSpan] = useUrlParam('span', 'year')
   const [yearStart, setYearStart] = useUrlParam('leaveyear', '2026-01-01')
   const [date, setDate] = useUrlParam('date', '2026-07-01')
+  const [joined, setJoined] = useUrlParam('joined', '')
   const [taken, setTaken] = useUrlParam('taken', '')
   const [dayPay, setDayPay] = useUrlParam('daypay', '')
   const [nationRaw, setNation] = useUrlParam('nation', 'england-wales')
@@ -70,17 +74,28 @@ export default function HolidayEntitlementCalculator() {
   // Regular pattern
   const d = Math.min(7, Math.max(0, num(days)))
   const reg = regularEntitlement(d, num(hours))
+  // Holiday in the contract counts only where it beats the statutory minimum
+  const contractDays = Math.min(366, Math.max(0, num(contract)))
+  const useContract = contractDays > reg.days + 0.005 // 3 x 5.6 is 16.799999999999997
+  const fullYear = useContract ? contractDays : reg.days
   const datesOk = isIso(yearStart) && isIso(date)
-  const share = span !== 'year' && datesOk ? leaveYearShare(yearStart, date, span) : null
-  const starter = share && span === 'start' ? starterEntitlement(reg.days, share.share) : null
-  const leaver = share && span === 'leave' ? leaverBalance(reg.days, share.share, num(taken)) : null
-  const shownDays = starter ? starter.days : leaver ? leaver.balance : reg.days
-  const heroLabel = starter ? 'Holiday for the rest of this leave year' : leaver ? (leaver.balance >= 0 ? 'Holiday owed when you leave' : 'Holiday taken beyond what you built up') : 'Statutory holiday a year'
+  const joinedOk = span === 'leave' && isIso(joined)
+  const joinedLate = joinedOk && datesOk && joined > date
+  const share = span !== 'year' && datesOk && !joinedLate ? leaveYearShare(yearStart, date, span, joinedOk ? joined : '') : null
+  const joinedInYear = joinedOk && share !== null && Date.parse(joined) > share.from.getTime()
+  const starter = share && span === 'start' ? starterEntitlement(fullYear, share.share) : null
+  const leaver = share && span === 'leave' ? leaverBalance(fullYear, share.share, num(taken)) : null
+  const shownDays = joinedLate ? 0 : starter ? starter.days : leaver ? leaver.balance : fullYear
+  const heroLabel = joinedLate ? 'Check the dates' : starter ? 'Holiday for the rest of this leave year' : leaver ? (leaver.balance >= 0 ? 'Holiday owed when you leave' : 'Holiday taken beyond what you built up') : useContract ? 'Holiday a year in your contract' : 'Statutory holiday a year'
+
+  const byMonths = starter ? starterByMonths(fullYear, yearStart, date) : null
 
   // Irregular hours / part-year
   const per = PERIODS[freq]
   const irr = irregularAccrual(num(periodHours), Math.min(per.n, Math.max(0, num(periods))), num(dayHours))
   const rolled = rolledUpHolidayPay(num(periodPay))
+  const isNI = nation === 'northern-ireland'
+  const ni = niIrregularEntitlement(num(periodHours), 52 / per.n, num(dayHours))
 
   const changeFreq = (v: string) => {
     setFreq(v)
@@ -106,6 +121,7 @@ export default function HolidayEntitlementCalculator() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <NumberField id="hol-days" label="Days worked a week" value={days} onChange={setDays} placeholder="5" />
           <NumberField id="hol-hours" label="Hours worked a week" value={hours} onChange={setHours} placeholder="37.5" hint="Optional, to see the entitlement in hours" />
+          <NumberField id="hol-contract" label="Days a year in your contract, if more" value={contract} onChange={setContract} placeholder="33" hint="Optional. Include bank holidays you get off with pay" />
           <div>
             <label htmlFor="hol-span" className="block text-sm font-medium mb-2">Which leave year?</label>
             <select id="hol-span" value={span} onChange={(e) => setSpan(e.target.value)} className={selectClass}>
@@ -135,6 +151,11 @@ export default function HolidayEntitlementCalculator() {
           )}
           {span === 'leave' && (
             <>
+              <div>
+                <label htmlFor="hol-joined" className="block text-sm font-medium mb-2">Date you started, if in this leave year</label>
+                <input id="hol-joined" type="date" value={joined} onChange={(e) => setJoined(e.target.value)} className={fieldClass} />
+                <p className="text-xs text-muted-foreground mt-1">Leave blank if you started before the leave year began</p>
+              </div>
               <NumberField id="hol-taken" label="Days already taken this leave year" value={taken} onChange={setTaken} placeholder="0" hint="Include bank holidays you were given off" />
               <NumberField id="hol-daypay" label="Pay for one day (optional)" value={dayPay} onChange={setDayPay} placeholder="120" hint="Gross, to value the days owed" />
             </>
@@ -152,9 +173,9 @@ export default function HolidayEntitlementCalculator() {
             </select>
           </div>
           <NumberField id="hol-phours" label={`Hours worked in a ${per.label}`} value={periodHours} onChange={setPeriodHours} placeholder="30" hint="If it varies, an average" />
-          <NumberField id="hol-periods" label="Pay periods you work in the leave year" value={periods} onChange={setPeriods} placeholder={String(per.n)} hint={`Up to ${per.n}; fewer for term-time or seasonal work`} />
+          {!isNI && <NumberField id="hol-periods" label="Pay periods you work in the leave year" value={periods} onChange={setPeriods} placeholder={String(per.n)} hint={`Up to ${per.n}; fewer for term-time or seasonal work`} />}
           <NumberField id="hol-dayhours" label="Length of a typical working day (hours)" value={dayHours} onChange={setDayHours} placeholder="7.5" hint="Turns hours into days and sets the 28-day cap" />
-          <NumberField id="hol-ppay" label={`Pay for those hours in a ${per.label} (optional)`} value={periodPay} onChange={setPeriodPay} placeholder="400" hint="Gross, to show rolled-up holiday pay" />
+          {!isNI && <NumberField id="hol-ppay" label={`Pay for those hours in a ${per.label} (optional)`} value={periodPay} onChange={setPeriodPay} placeholder="400" hint="Gross, to show rolled-up holiday pay" />}
           <div>
             <label htmlFor="hol-nation2" className="block text-sm font-medium mb-2">Where you work</label>
             <select id="hol-nation2" value={nation} onChange={(e) => setNation(e.target.value)} className={selectClass}>
@@ -168,27 +189,31 @@ export default function HolidayEntitlementCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">{heroLabel}</p>
-            <p className="text-3xl font-bold text-primary mt-1">{fmt(Math.abs(shownDays), 2)} days</p>
-            {reg.hoursPerDay > 0 && <p className="text-sm text-muted-foreground mt-1">{fmt(Math.abs(shownDays) * reg.hoursPerDay)} hours at {fmt(reg.hoursPerDay, 2)} hours a day</p>}
+            <p className="text-3xl font-bold text-primary mt-1">{joinedLate ? 'n/a' : `${fmt(Math.abs(shownDays), 2)} days`}</p>
+            {reg.hoursPerDay > 0 && !joinedLate && <p className="text-sm text-muted-foreground mt-1">{fmt(Math.abs(shownDays) * reg.hoursPerDay)} hours at {fmt(reg.hoursPerDay, 2)} hours a day</p>}
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             <p>
               Full leave year: {fmt(d, 2)} days x {STATUTORY_WEEKS} weeks = {fmt(d * STATUTORY_WEEKS, 2)} days
-              {reg.capped ? <>, capped at <span className="font-medium text-foreground">{MAX_DAYS} days</span>.</> : <> (<span className="font-medium text-foreground">{fmt(reg.days, 2)} days</span>).</>}
+              {reg.capped ? <>, capped at <span className="font-medium text-foreground">{MAX_DAYS} days</span>.</> : '.'}
             </p>
+            {useContract && reg.days > 0 && <p>That is the legal minimum. The figures here use the {fmt(contractDays, 2)} days in your contract, which can set its own rules for the {fmt(contractDays - reg.days, 2)} extra days when you start or leave.</p>}
+            {contractDays > 0 && contractDays < reg.days - 0.005 && <p>Your contract cannot give less than the legal minimum, so the figures here use {fmt(reg.days, 2)} days.</p>}
             {span !== 'year' && !datesOk && <p className="text-orange-600">Enter both dates to work out the part year.</p>}
+            {joinedLate && <p className="text-orange-600">The date you started is after your last day. Check the two dates.</p>}
             {starter && share && (
               <>
                 <p>
-                  Your leave year runs {longDate(share.from)} to {longDate(share.to)}. Starting on {longDate(new Date(Date.parse(date)))} leaves {share.counted} of its {share.yearDays} days: {fmt(reg.days, 2)} x {share.counted}/{share.yearDays} = <span className="font-medium text-foreground">{fmt(starter.days, 2)} days</span>.
+                  Your leave year runs {longDate(share.from)} to {longDate(share.to)}. Starting on {longDate(new Date(Date.parse(date)))} leaves {share.counted} of its {share.yearDays} days: {fmt(fullYear, 2)} x {share.counted}/{share.yearDays} = <span className="font-medium text-foreground">{fmt(starter.days, 2)} days</span>.
                 </p>
                 <p>In your first year leave builds up at one twelfth of a year's entitlement on the first day of each month, and your employer only has to let you take what has built up so far. That rule rounds a fraction up to the next half day (28 / 12 = 2.33 becomes 2.5); rounded the same way, {fmt(starter.days, 2)} days is {fmt(starter.rounded, 1)}.</p>
+                {byMonths && <p>The gov.uk calculator counts months instead, with the month you start as a full one: {byMonths.months} of 12 months is <span className="font-medium text-foreground">{fmt(byMonths.days, 1)} days</span>{useContract && reg.days > 0 && <> (gov.uk itself shows {fmt(starterByMonths(reg.days, yearStart, date).days, 1)}, because it counts the legal minimum only)</>}. gov.uk lets an employer count the first month either way, so ask which one yours uses.</p>}
               </>
             )}
             {leaver && share && (
               <>
                 <p>
-                  By {longDate(new Date(Date.parse(date)))} you have worked {share.counted} of the {share.yearDays} days in the leave year, so you have built up {fmt(reg.days, 2)} x {share.counted}/{share.yearDays} = {fmt(leaver.accrued, 2)} days. Less {fmt(num(taken), 2)} taken leaves <span className="font-medium text-foreground">{fmt(leaver.balance, 2)} days</span>.
+                  {joinedInYear ? `From ${longDate(new Date(Date.parse(joined)))} to` : 'By'} {longDate(new Date(Date.parse(date)))} you have worked {share.counted} of the {share.yearDays} days in the leave year, so you have built up {fmt(fullYear, 2)} x {share.counted}/{share.yearDays} = {fmt(leaver.accrued, 2)} days. Less {fmt(num(taken), 2)} taken leaves <span className="font-medium text-foreground">{fmt(leaver.balance, 2)} days</span>.
                 </p>
                 {leaver.balance > 0 && num(dayPay) > 0 && (
                   <p>Paid in your final pay at {formatCurrency(num(dayPay))} a day: <span className="font-medium text-foreground">{formatCurrency(leaver.balance * num(dayPay))}</span> before tax and NI.</p>
@@ -203,11 +228,21 @@ export default function HolidayEntitlementCalculator() {
             </p>
           </div>
         </div>
+      ) : isNI ? (
+        <div className="space-y-4 animate-fade-in-up">
+          <div className="rounded-2xl bg-primary/10 p-6 text-center">
+            <p className="text-sm text-muted-foreground">Statutory holiday a year in Northern Ireland</p>
+            <p className="text-3xl font-bold text-primary mt-1">{STATUTORY_WEEKS} weeks</p>
+            {ni.hours > 0 && <p className="text-sm text-muted-foreground mt-1">About {fmt(ni.hours)} hours{ni.days > 0 && <>, or {fmt(ni.days)} days of {fmt(num(dayHours), 2)} hours</>}</p>}
+          </div>
+          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+            {ni.hours > 0 && <p>{fmt(ni.weekHours)} hours in an average working week x {STATUTORY_WEEKS} weeks = {fmt(ni.weekHours * STATUTORY_WEEKS)} hours{ni.capped && <>, capped at {MAX_DAYS} days ({fmt(ni.hours)} hours at your day length)</>}.</p>}
+            <p>The Great Britain rule of 12.07% of the hours you work does not apply in Northern Ireland. The regulations there give {STATUTORY_WEEKS} weeks a year, with no reduction for weeks you do not work, except in the leave year you join or leave.</p>
+            <p>If your pay varies, a week of holiday is paid at your average weekly pay over the last 12 weeks in which you were paid; weeks without pay are skipped. An employer in Northern Ireland cannot add holiday pay to the hourly rate (rolled-up holiday pay).</p>
+          </div>
+        </div>
       ) : (
         <div className="space-y-4 animate-fade-in-up">
-          {nation === 'northern-ireland' && (
-            <p className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm">The 12.07% accrual and rolled-up holiday pay rules are in the Great Britain regulations only. In Northern Ireland irregular-hours workers still get 5.6 weeks, worked out under the NI rules.</p>
-          )}
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Holiday you build up each {per.label}</p>
             <p className="text-3xl font-bold text-primary mt-1">{irr.perPeriod} hour{irr.perPeriod === 1 ? '' : 's'}</p>
@@ -217,9 +252,10 @@ export default function HolidayEntitlementCalculator() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center">
-              <p className="text-xs text-muted-foreground">Over the leave year</p>
+              <p className="text-xs text-muted-foreground">Over the leave year, same hours each {per.label}</p>
               <p className="text-lg font-bold">{fmt(irr.year)} hours</p>
               {irr.days > 0 && <p className="text-xs text-muted-foreground">{fmt(irr.days)} days of {fmt(num(dayHours), 2)} hours</p>}
+              {irr.exactYear > 0 && <p className="text-xs text-muted-foreground mt-1">About {fmt(num(dayHours) > 0 ? Math.min(irr.exactYear, irr.capHours) : irr.exactYear)} hours if they vary a lot</p>}
             </div>
             <div className="rounded-xl bg-muted/50 p-4 text-center">
               <p className="text-xs text-muted-foreground">Rolled-up holiday pay</p>
@@ -231,7 +267,7 @@ export default function HolidayEntitlementCalculator() {
             <p>
               {irr.perPeriod} hours x {Math.round(Math.min(per.n, Math.max(0, num(periods))))} pay periods = {fmt(irr.roundedYear)} hours.
               {irr.capped && <> That is over the cap of {MAX_DAYS} days ({fmt(irr.capHours)} hours at your day length), so the year stops at <span className="font-medium text-foreground">{fmt(irr.year)} hours</span>.</>}
-              {' '}Without the rounding, 12.07% of the {fmt(irr.hoursWorked)} hours you work would be {fmt(irr.exactYear)} hours; when your hours change from one pay period to the next, the real total lands between the two.
+              {' '}Without the rounding, 12.07% of the {fmt(irr.hoursWorked)} hours you work would be {fmt(irr.exactYear)} hours. If your hours change a lot from one pay period to the next, the rounding goes up in some and down in others, so the total is usually closer to that second figure.
             </p>
             <p>
               Leave builds up on the last day of each pay period and can be taken from the next one. Rolled-up holiday pay, if used, is {(ACCRUAL_RATE * 100).toFixed(2)}% of your pay for the period, paid at the same time and shown as a separate line on the payslip; you then take the time off unpaid.
@@ -242,7 +278,7 @@ export default function HolidayEntitlementCalculator() {
       <ShareRow
         params={
           mode === 'regular'
-            ? { mode, days, hours, span, leaveyear: yearStart, date, taken, daypay: dayPay, nation }
+            ? { mode, days, hours, contract, span, leaveyear: yearStart, date, joined, taken, daypay: dayPay, nation }
             : { mode, freq, phours: periodHours, periods, dayhours: dayHours, ppay: periodPay, nation }
         }
       />

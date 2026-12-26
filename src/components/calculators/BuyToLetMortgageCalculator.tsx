@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency, formatPercent } from '@/utils'
+import { formatCurrency, formatPercent, yearsInput } from '@/utils'
 
 // PRA SS13/16 paras 2.12-2.14: unless the rate is fixed for 5+ years, test affordability at the
 // higher of the pay rate + 2 percentage points and 5.5%. Minimum ICR 125% is the industry standard
@@ -54,7 +54,7 @@ export default function BuyToLetMortgageCalculator() {
   const d = parseFloat(deposit.replace(/[£,\s]/g, '')) || 0
   const r = Math.min(100, parseFloat(rate) || 0)
   const re = parseFloat(rent.replace(/[£,\s]/g, '')) || 0
-  const t = Math.min(60, parseInt(term) || 25)
+  const t = Math.min(60, yearsInput(term) || 25)
   const result = useMemo(() => calculate(p, d, r, re, t, fix === 'five', borrower), [p, d, r, re, t, fix, borrower])
 
   return (

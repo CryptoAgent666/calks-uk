@@ -126,6 +126,7 @@ export default function SharedParentalLeaveCalculator() {
             <p>
               Dates assume the mother's leave starts on the due date and the partner's follows hers.
               {result.proposedWeeks > 0 ? ` ${result.proposedWeeks} flat-rate week${result.proposedWeeks === 1 ? ' falls' : 's fall'} after the April 2027 uprating and use${result.proposedWeeks === 1 ? 's' : ''} the proposed ${formatCurrency(RATE_2027)}; the exact day of that change is not yet set.` : ' No flat-rate week falls after the April 2027 uprating.'}
+              {result.lel < LOWER_EARNINGS_LIMIT && ` The earnings threshold is £${result.lel} a week, not £${LOWER_EARNINGS_LIMIT}, because the 15th week before the due week ended before 6 April 2026.`}
               {result.proposedLel && ` The proposed £${LOWER_EARNINGS_LIMIT_2027} threshold applies because the baby is due in or after the week starting 18 July 2027.`}
             </p>
           ) : (

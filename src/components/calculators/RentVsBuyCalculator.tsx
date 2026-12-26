@@ -1,5 +1,6 @@
+import WholeYears from '@/components/WholeYears'
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 import { RENT_ANNUAL_CHANGE, RENTS_MONTH } from '@/data/ons-rents'
 
@@ -111,7 +112,7 @@ export default function RentVsBuyCalculator() {
 
   const num = (v: string) => parseFloat(v.replace(/[£,\s]/g, '')) || 0
   const inputs: Inputs = {
-    price: num(price), deposit: num(deposit), rate: num(rate), term: parseInt(term) || 0, rent: num(rent),
+    price: num(price), deposit: num(deposit), rate: num(rate), term: yearsInput(term) || 0, rent: num(rent),
     houseGrowth: num(hGrowth), rentGrowth: num(rGrowth), years: parseInt(years) || 0, firstTimeBuyer: ftb,
     buyingCosts: num(buyCosts), maintenance: num(maint), sellingCosts: num(sell), investReturn: num(invest),
   }
@@ -129,7 +130,7 @@ export default function RentVsBuyCalculator() {
         <div><label className="block text-sm font-medium mb-2">Monthly Rent</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={rent} onChange={(e) => setRent(e.target.value)} className={moneyClass} aria-label="Monthly Rent" /></div></div>
         <div><label className="block text-sm font-medium mb-2">House Price Growth (%/yr)</label><input type="number" min="-5" max="15" step="0.5" value={hGrowth} onChange={(e) => setHGrowth(e.target.value)} className={inputClass} aria-label="House Price Growth (%/yr)" /><p className="text-xs text-muted-foreground mt-1">2% = long-run assumption. ONS: house prices +1.1% in the year to Oct 2026</p></div>
         <div><label className="block text-sm font-medium mb-2">Rent Growth (%/yr)</label><input type="number" min="0" max="15" step="0.5" value={rGrowth} onChange={(e) => setRGrowth(e.target.value)} className={inputClass} aria-label="Rent Growth (%/yr)" /><p className="text-xs text-muted-foreground mt-1">ONS: rents +{RENT_ANNUAL_CHANGE}% in the year to {RENTS_MONTH}</p></div>
-        <div><label className="block text-sm font-medium mb-2">Comparison Period (years)</label><input type="number" min="1" max="40" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Comparison Period (years)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Comparison Period (years)</label><input type="number" min="1" max="40" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Comparison Period (years)" /><WholeYears value={years} /></div>
         <div><label className="block text-sm font-medium mb-2">Legal &amp; Survey Fees</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={buyCosts} onChange={(e) => setBuyCosts(e.target.value)} className={moneyClass} aria-label="Legal and Survey Fees" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Maintenance (% of value/yr)</label><input type="number" min="0" max="5" step="0.1" value={maint} onChange={(e) => setMaint(e.target.value)} className={inputClass} aria-label="Maintenance (% of value per year)" /></div>
         <div><label className="block text-sm font-medium mb-2">Selling Costs (% of sale price)</label><input type="number" min="0" max="5" step="0.1" value={sell} onChange={(e) => setSell(e.target.value)} className={inputClass} aria-label="Selling Costs (% of sale price)" /><p className="text-xs text-muted-foreground mt-1">1.8% = 1.5% agent fee plus VAT</p></div>
@@ -140,9 +141,9 @@ export default function RentVsBuyCalculator() {
       {result && (
         <div className="space-y-4 animate-fade-in-up">
           <div className={`rounded-2xl p-6 text-center ${result.buyingBetter ? 'bg-green-100 dark:bg-green-950' : 'bg-primary/10'}`}>
-            <p className="text-sm text-muted-foreground">Wealth after {y} years</p>
+            <p className="text-sm text-muted-foreground">Wealth after {y} {y === 1 ? 'year' : 'years'}</p>
             <p className="text-3xl font-bold mt-1">{result.buyingBetter ? <span className="text-green-700 dark:text-green-400">Buying ahead</span> : <span className="text-primary">Renting ahead</span>}</p>
-            <p className="text-sm text-muted-foreground mt-1">by {formatCurrency(result.difference)} &middot; {result.breakEven ? `buying pulls ahead in year ${result.breakEven}` : `buying does not pull ahead within ${y} years`}</p>
+            <p className="text-sm text-muted-foreground mt-1">by {formatCurrency(result.difference)} &middot; {result.breakEven ? `buying pulls ahead in year ${result.breakEven}` : `buying does not pull ahead within ${y} ${y === 1 ? 'year' : 'years'}`}</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getWebPageSchema, getBreadcrumbSchema } from '@/utils/seo'
 
 const schemas = [
-  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-26'),
+  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-27'),
   getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Updates', url: '/updates/' },
@@ -24,6 +24,75 @@ const schemas = [
     <p class="text-sm text-muted-foreground mb-8">Rate changes, new calculators and site improvements</p>
 
     <div class="space-y-8">
+      <!-- 27 December 2026 — calkcheck round 41, holiday for leavers, offset mortgages, childcare nations, NS&I, LBTT, part years, Android -->
+      <article class="relative pl-8 border-l-2 border-primary/20">
+        <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+        <div class="mb-2">
+          <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+            December 2026
+          </span>
+        </div>
+        <h2 class="text-lg font-semibold mb-2">Holiday pay for leavers, offset mortgages, childcare in four nations and part years</h2>
+        <ul class="text-sm text-muted-foreground space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Holiday when you leave a job.</strong> If you started and left in the same leave year, the <a href="/calculator/holiday-entitlement-calculator/" class="text-primary hover:underline">holiday entitlement</a> calculator counted months before you were employed, and showed too much holiday owed. You can now enter your start date, and the days in your contract if they are above the legal minimum. Irregular hours in Northern Ireland now follow the rules there.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Moving to the UK.</strong> The <a href="/calculator/non-dom-tax-calculator/" class="text-primary hover:underline">foreign income</a> calculator now has a box for Scottish taxpayers, which can change whether a claim is worth making. The page also gives the deadline for the claim.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Offset mortgages.</strong> The <a href="/calculator/offset-mortgage-calculator/" class="text-primary hover:underline">offset mortgage</a> calculator compared the offset with the same mortgage at the same rate. It now compares it with an ordinary mortgage plus a savings account, and shows how much in savings you need to come out ahead. We removed two lenders that have stopped offering offsets.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Boilers.</strong> If the flame is yellow instead of blue, turn the boiler off, open doors and windows, go outside and call 0800 111 999 (0800 002 001 in Northern Ireland). The <a href="/calculator/boiler-replacement-calculator/" class="text-primary hover:underline">boiler replacement</a> page used to say only to call an engineer.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Childcare in all four nations.</strong> The <a href="/calculator/childcare-cost-calculator/" class="text-primary hover:underline">childcare cost</a> calculator now covers the funded hours in Scotland and Wales and the 15% subsidy in Northern Ireland, and the higher limit for a disabled child.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">NS&I savings.</strong> Choose an account in the <a href="/calculator/ns-i-savings-calculator/" class="text-primary hover:underline">NS&I savings</a> calculator and it fills in the rate and shows the monthly income. Pensioners with a small income no longer see tax that is not due.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Property tax in Scotland.</strong> The <a href="/calculator/lbtt-ltt-calculator/" class="text-primary hover:underline">LBTT and LTT</a> calculator now covers first-time buyers, second homes and commercial property in Scotland.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Paternity and shared parental pay.</strong> Parents of babies due before 19 July 2026 are now tested against the right earnings limit, £125 a week. <a href="/calculator/shared-parental-pay-calculator/" class="text-primary hover:underline">Shared parental pay</a> now shows the last day you can take it: the day before the first birthday.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Contractors.</strong> The <a href="/calculator/employee-vs-contractor-calculator/" class="text-primary hover:underline">employee or contractor</a> calculator showed more take-home pay than a small contract brings in. That is fixed, and it now has a box for Scottish taxpayers.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Business assets.</strong> The <a href="/calculator/depreciation-calculator/" class="text-primary hover:underline">depreciation</a> calculator accepts part years, such as 2.5, and a rate from your own accounting policy.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Speeding.</strong> The <a href="/calculator/speed-fine-calculator/" class="text-primary hover:underline">speeding fine</a> page now covers the notice you must answer within 28 days, and the reduction of up to a third for an early guilty plea.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Part years, weeks and days.</strong> More than 30 calculators ignored the half in 2.5 years or 46.5 weeks without saying so. They now count it, or tell you that they use whole years.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">On an Android phone.</strong> If the phone closes Chrome while you use another app, your figures are still in the calculator when you come back.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">On a slow connection.</strong> Two quick taps on "Add" while the page was still loading counted as one. Now both count.</span>
+          </li>
+        </ul>
+      </article>
+
       <!-- 26 December 2026 — calkcheck round 40, Back button, NHS pay nations, critical illness, overdraft, court fees, heat pumps, IR35 -->
       <article class="relative pl-8 border-l-2 border-primary/20">
         <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>

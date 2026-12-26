@@ -131,7 +131,7 @@ export default function PaternityPayCalculator() {
             {rates.proposedRate || rates.proposedLel ? (
               <p>Rates for your due date use the government's proposals for 2027/28: {formatCurrency(rates.rate)} a week{rates.proposedLel ? ` and a ${formatCurrency(rates.lel)} earnings threshold` : ''}. They are proposals until the uprating order is made.</p>
             ) : (
-              <p>2026/27 rates: {formatCurrency(SPP_RATE)} a week or 90% of earnings if lower, with a {formatCurrency(LOWER_EARNINGS_LIMIT)} weekly earnings threshold. Weeks taken after the April 2027 increase are expected to pay up to {formatCurrency(SPP_RATE_2027)}.</p>
+              <p>2026/27 rates: {formatCurrency(SPP_RATE)} a week or 90% of earnings if lower, with a {formatCurrency(LOWER_EARNINGS_LIMIT)} weekly earnings threshold{rates.lel < LOWER_EARNINGS_LIMIT ? ` (${formatCurrency(rates.lel)} for your due date, because the qualifying week was before 6 April 2026)` : ''}. Weeks taken after the April 2027 increase are expected to pay up to {formatCurrency(SPP_RATE_2027)}.</p>
             )}
           </div>
           <ShareRow params={{ pay, per: basis, weeks: String(weeks), due }} />

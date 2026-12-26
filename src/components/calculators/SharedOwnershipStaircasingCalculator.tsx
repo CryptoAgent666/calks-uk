@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 
 // First-year rent most landlords charge on the share they own (gov.uk, the limit on new homes is 3%)
@@ -65,7 +65,7 @@ export default function SharedOwnershipStaircasingCalculator() {
   const v = money(value)
   const ts = Math.min(100, Math.max(0, parseFloat(target) || 0))
   const r = Math.min(100, Math.max(0, parseFloat(rate) || 0))
-  const t = Math.min(60, Math.max(1, parseInt(term) || 25))
+  const t = Math.min(60, Math.max(1, yearsInput(term) || 25))
   const staged = election === 'staged'
   const result = useMemo(() => calculate(cs, v, ts, r, t, money(rent), nation, staged, money(paid), money(fees)), [cs, v, ts, r, t, rent, nation, staged, paid, fees])
   const taxName = nation === 'wales' ? 'Land Transaction Tax' : 'Stamp Duty'

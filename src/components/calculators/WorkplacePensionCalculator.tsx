@@ -1,3 +1,4 @@
+import WholeYears from '@/components/WholeYears'
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
@@ -104,7 +105,7 @@ export default function WorkplacePensionCalculator() {
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Years to Retirement</label>
-          <input type="number" min="1" max="50" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years to Retirement" />
+          <input type="number" min="1" max="50" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years to Retirement" /><WholeYears value={years} />
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Expected Growth (%)</label>

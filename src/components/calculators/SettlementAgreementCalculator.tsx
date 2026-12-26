@@ -71,8 +71,8 @@ export default function SettlementAgreementCalculator() {
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const y = parseInt(years) || 0
   const a = parseInt(age) || 0
-  const n = parseInt(notice) || 0
-  const h = parseInt(holiday) || 0
+  const n = parseFloat(notice) || 0
+  const h = parseFloat(holiday) || 0
   const b = parseFloat(bonus.replace(/[£,\s]/g, '')) || 0
   const x = parseFloat(exGratia.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(s, y, a, n, h, b, x, isRedundancy, region), [s, y, a, n, h, b, x, isRedundancy, region])

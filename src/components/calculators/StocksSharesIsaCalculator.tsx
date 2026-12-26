@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 
 const ISA_ALLOWANCE = 20_000
 const DIVIDEND_ALLOWANCE = 500 // 2026/27
@@ -33,7 +33,7 @@ function calculate(monthlyDeposit: number, currentBalance: number, years: number
     yearDividends += dividend
     balance += growth + dividend + effectiveMonthly
     totalDeposited += effectiveMonthly
-    if (m % 12 === 0) {
+    if (m % 12 === 0 || m === years * 12) {
       totalTaxSaved += Math.max(0, yearDividends - DIVIDEND_ALLOWANCE) * DIVIDEND_BASIC_RATE
       totalTaxSaved += Math.max(0, yearGrowth - CGT_ANNUAL_EXEMPT) * CGT_BASIC_RATE
       yearDividends = 0
@@ -53,7 +53,7 @@ export default function StocksSharesIsaCalculator() {
 
   const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
   const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
-  const y = Math.max(0, Math.min(70, parseInt(years) || 0))
+  const y = Math.max(0, Math.min(70, yearsInput(years) || 0))
   const g = Math.max(-50, Math.min(50, parseFloat(growth) || 0))
   const d = Math.max(-50, Math.min(50, parseFloat(divYield) || 0))
   const result = useMemo(() => calculate(m, c, y, g, d), [m, c, y, g, d])
@@ -71,7 +71,7 @@ export default function StocksSharesIsaCalculator() {
       {y > 0 && (m > 0 || c > 0) && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">S&S ISA Value in {y} Years</p>
+            <p className="text-sm text-muted-foreground">S&S ISA Value in {+y.toFixed(2)} {y === 1 ? 'Year' : 'Years'}</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.balance)}</p>
             <p className="text-sm text-muted-foreground mt-1">All growth and dividends tax-free</p>
           </div>

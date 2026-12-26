@@ -31,6 +31,9 @@
 
 export const SPP_RATE = 194.32
 export const LOWER_EARNINGS_LIMIT = 129
+/** 2025/26: still the test where the qualifying week ended before 6 April 2026 (due week before 19 July 2026). */
+export const LOWER_EARNINGS_LIMIT_2025 = 125
+export const LEL_YEAR_2026_FROM = '2026-04-06'
 export const AWE_SHARE = 0.9
 export const MAX_WEEKS = 2
 export const SPP_RATE_2027 = 201.11 // proposed, weeks after the April 2027 uprating
@@ -89,7 +92,7 @@ export function paternityDates(dueIso: string) {
   const qwEnd = qwStart + 6 * DAY_MS
   // 26 weeks of employment ending with the qualifying week: the qualifying week and the 25 before it
   const latestStart = qwStart - 25 * 7 * DAY_MS + 6 * DAY_MS
-  const leaveEnd = due + 52 * 7 * DAY_MS - DAY_MS // leave must end within 52 weeks of the birth (or due date if early)
+  const leaveEnd = due + 52 * 7 * DAY_MS // reg 5(2): the period ends 52 weeks after the birth (or due date if early)
   return {
     ewcStart: iso(ewcStart),
     qualifyingWeekStart: iso(qwStart),
@@ -111,7 +114,7 @@ export function ratesForDue(dueIso: string) {
   const lateLel = !!dates && dates.qualifyingWeekEnd >= LEL_YEAR_2027_FROM
   return {
     rate: lateRate ? SPP_RATE_2027 : SPP_RATE,
-    lel: lateLel ? LOWER_EARNINGS_LIMIT_2027 : LOWER_EARNINGS_LIMIT,
+    lel: lateLel ? LOWER_EARNINGS_LIMIT_2027 : dates && dates.qualifyingWeekEnd < LEL_YEAR_2026_FROM ? LOWER_EARNINGS_LIMIT_2025 : LOWER_EARNINGS_LIMIT,
     proposedRate: lateRate,
     proposedLel: lateLel,
   }

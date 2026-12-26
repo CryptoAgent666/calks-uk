@@ -1,3 +1,4 @@
+import WholeYears from '@/components/WholeYears'
 import { useState, useMemo } from 'react'
 import { formatCurrency, ukDividendTax, ukIncomeTax, ukPersonalAllowance } from '@/utils'
 
@@ -60,7 +61,7 @@ export default function DividendIncomeCalculator() {
         <div><label className="block text-sm font-medium mb-2">Dividend Yield (%)</label><input type="number" min="0" max="15" step="0.1" value={divYield} onChange={(e) => setDivYield(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Dividend Yield (%)" /></div>
         <div><label className="block text-sm font-medium mb-2">Capital Growth (%)</label><input type="number" min="-5" max="15" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Capital Growth (%)" /></div>
         <div><label className="block text-sm font-medium mb-2">Other Taxable Income</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={other} onChange={(e) => setOther(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Other Taxable Income (salary, pension, rent)" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Years</label><input type="number" min="1" max="30" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years" /></div>
+        <div><label className="block text-sm font-medium mb-2">Years</label><input type="number" min="1" max="30" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years" /><WholeYears value={years} /></div>
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={reinvest} onChange={(e) => setReinvest(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Reinvest dividends (DRIP)</span></label>
 

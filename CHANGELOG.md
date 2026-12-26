@@ -1,5 +1,17 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-27 (round 41) — holiday for leavers, offset mortgages, childcare in four nations, NS&I, LBTT, part years, Android
+
+Forty-first `/calkcheck` pass (report: `AUDIT-2026-12-27.md`): the 19 pages from round 23. 64 defects, 5 HIGH, 38 MED, 21 LOW.
+
+**HIGH:** holiday owed counted months before the job began; part years cut off in depreciation; English tax for a new resident in Scotland; the offset mortgage compared only with itself; no emergency steps for a yellow boiler flame.
+
+**New:** start date, contract days and Northern Ireland rules in holiday entitlement; ordinary mortgage and break-even in offset mortgage; account list and monthly income in NS&I savings; Scottish transaction types in LBTT; four nations in childcare cost; Scottish box in foreign income and in employee or contractor; shared allowance and England share in apprenticeship levy; own rate in depreciation.
+
+**Whole site:** `dated-text.ts` for sentences that change on a date; `yearsInput` and `WholeYears.tsx`, so 2.5 years or 46.5 weeks count; `KeepInputs.astro` also copies the steps to the history entry, because Android forgets `sessionStorage` when it closes Chrome.
+
+**Second look:** Three fresh reviewers read all the changes and found 17 more defects: 3 MED, 14 LOW. All are fixed.
+
 ## 2026-12-26 (round 40) — Back button, NHS pay in four nations, critical illness, overdraft, court fees, heat pumps, IR35
 
 Fortieth `/calkcheck` pass (report: `AUDIT-2026-12-26-e.md`): the Back button defect, then the 20 pages from round 22. 61 defects, 4 HIGH, 36 MED, 21 LOW.

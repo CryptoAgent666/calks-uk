@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 
 const MAX_RETURN = 20
 const MAX_YEARS = 60
@@ -8,6 +8,8 @@ const MAX_YEARS = 60
 function fvFactor(monthlyReturn: number, months: number) {
   return monthlyReturn > 0 ? (Math.pow(1 + monthlyReturn, months) - 1) / monthlyReturn : months
 }
+
+const inYears = (n: number, capital = false) => `${+n.toFixed(2)} ${capital ? 'Y' : 'y'}ear${n === 1 ? '' : 's'}`
 
 function calculate(monthlyInvestment: number, returnRate: number, delayYears: number, totalYears: number) {
   const monthlyReturn = returnRate / 100 / 12
@@ -21,7 +23,7 @@ function calculate(monthlyInvestment: number, returnRate: number, delayYears: nu
   // Start after delay
   let balanceDelayed = 0
   const investingYears = totalYears - delayYears
-  for (let m = 0; m < investingYears * 12; m++) {
+  for (let m = 0; m < Math.round(investingYears * 12); m++) {
     balanceDelayed = balanceDelayed * (1 + monthlyReturn) + monthlyInvestment
   }
 
@@ -31,7 +33,7 @@ function calculate(monthlyInvestment: number, returnRate: number, delayYears: nu
   const extraContributions = totalInvestedNow - totalInvestedDelayed
   const lostGrowth = costOfDelay - extraContributions
   // Monthly amount needed from the later start to finish level with starting now
-  const catchUpMonthly = investingYears > 0 ? balanceNow / fvFactor(monthlyReturn, investingYears * 12) : 0
+  const catchUpMonthly = investingYears > 0 ? balanceNow / fvFactor(monthlyReturn, Math.round(investingYears * 12)) : 0
 
   return { balanceNow, balanceDelayed, costOfDelay, totalInvestedNow, totalInvestedDelayed, extraContributions, lostGrowth, catchUpMonthly }
 }
@@ -45,9 +47,9 @@ export default function CostOfDelayCalculator() {
   // Returns of 0% to 20% a year and up to 60 years; a negative delay or amount counts as zero
   const m = Math.max(0, parseFloat(monthly.replace(/[£,\s]/g, '')) || 0)
   const r = Math.min(MAX_RETURN, Math.max(0, parseFloat(returnRate) || 0))
-  const d = Math.min(MAX_YEARS, Math.max(0, parseInt(delay) || 0))
-  const t = Math.min(MAX_YEARS, Math.max(0, parseInt(total) || 0))
-  const bounded = parseFloat(returnRate) < 0 || parseFloat(returnRate) > MAX_RETURN || parseInt(delay) < 0 || parseInt(delay) > MAX_YEARS || parseInt(total) > MAX_YEARS
+  const d = Math.min(MAX_YEARS, Math.max(0, yearsInput(delay) || 0))
+  const t = Math.min(MAX_YEARS, Math.max(0, yearsInput(total) || 0))
+  const bounded = parseFloat(returnRate) < 0 || parseFloat(returnRate) > MAX_RETURN || yearsInput(delay) < 0 || yearsInput(delay) > MAX_YEARS || yearsInput(total) > MAX_YEARS
   const result = useMemo(() => calculate(m, r, d, t), [m, r, d, t])
   const comparison = useMemo(() => [0, 1, 5, 10, d].filter((x, i, a) => x < t && a.indexOf(x) === i).sort((a, b) => a - b).map(delay => ({ delay, ...calculate(m, r, delay, t) })), [m, r, d, t])
 
@@ -60,35 +62,35 @@ export default function CostOfDelayCalculator() {
         <div><label className="block text-sm font-medium mb-2">Total Horizon (years)</label><input type="number" min="1" max={MAX_YEARS} value={total} onChange={(e) => setTotal(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total Horizon (years)" /></div>
       </div>
 
-      {bounded && <p className="text-sm text-muted-foreground">Worked out at {r}% a year, a delay of {d} years and a horizon of {t} years. The calculator covers returns of 0% to {MAX_RETURN}% and up to {MAX_YEARS} years.</p>}
+      {bounded && <p className="text-sm text-muted-foreground">Worked out at {r}% a year, a delay of {inYears(d)} and a horizon of {inYears(t)}. The calculator covers returns of 0% to {MAX_RETURN}% and up to {MAX_YEARS} years.</p>}
 
       {m > 0 && t <= d && (
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>The delay has to be shorter than the total horizon: waiting {d} years out of {t} leaves no time to invest. Shorten the delay or extend the horizon.</p>
+          <p>The delay has to be shorter than the total horizon: waiting {inYears(d)} out of {inYears(t)} leaves no time to invest. Shorten the delay or extend the horizon.</p>
         </div>
       )}
 
       {m > 0 && t > d && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Cost of Waiting {d} Years</p>
+            <p className="text-sm text-muted-foreground">Cost of Waiting {inYears(d, true)}</p>
             <p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(result.costOfDelay)}</p>
             <p className="text-sm text-muted-foreground mt-1">That's {formatCurrency(result.lostGrowth)} in lost compound growth alone</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-sm font-medium text-green-800 dark:text-green-300">Start Now</p><p className="text-2xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.balanceNow)}</p><p className="text-xs text-muted-foreground">Invested: {formatCurrency(result.totalInvestedNow)}</p></div>
-            <div className="rounded-xl border border-border p-4 text-center"><p className="text-sm font-medium">Start in {d} Years</p><p className="text-2xl font-bold mt-1">{formatCurrency(result.balanceDelayed)}</p><p className="text-xs text-muted-foreground">Invested: {formatCurrency(result.totalInvestedDelayed)}</p></div>
+            <div className="rounded-xl border border-border p-4 text-center"><p className="text-sm font-medium">Start in {inYears(d, true)}</p><p className="text-2xl font-bold mt-1">{formatCurrency(result.balanceDelayed)}</p><p className="text-xs text-muted-foreground">Invested: {formatCurrency(result.totalInvestedDelayed)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>To finish level with starting now, you would need to invest <span className="font-medium text-foreground">{formatCurrency(result.catchUpMonthly)}</span> a month from year {d + 1}, {Math.round((result.catchUpMonthly / m - 1) * 100)}% more than {formatCurrency(m)}.</p>
+            <p>To finish level with starting now, you would need to invest <span className="font-medium text-foreground">{formatCurrency(result.catchUpMonthly)}</span> a month once you start, {Math.round((result.catchUpMonthly / m - 1) * 100)}% more than {formatCurrency(m)}.</p>
             <p className="mt-1">The return is an assumption, before charges and inflation. Investments can fall as well as rise, so waiting can also turn out cheaper than this shows.</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Start</th><th className="text-right py-2 font-medium text-muted-foreground">Pot after {t} years</th><th className="text-right py-2 font-medium text-muted-foreground">Cost of waiting</th><th className="text-right py-2 font-medium text-muted-foreground">Catch-up / month</th></tr></thead>
+              <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Start</th><th className="text-right py-2 font-medium text-muted-foreground">Pot after {inYears(t)}</th><th className="text-right py-2 font-medium text-muted-foreground">Cost of waiting</th><th className="text-right py-2 font-medium text-muted-foreground">Catch-up / month</th></tr></thead>
               <tbody>
                 {comparison.map(row => (
-                  <tr key={row.delay} className={`border-b border-border/50 ${row.delay === d ? 'font-medium' : ''}`}><td className="py-1.5">{row.delay === 0 ? 'Now' : `In ${row.delay} year${row.delay !== 1 ? 's' : ''}`}</td><td className="text-right tabular-nums">{formatCurrency(row.balanceDelayed)}</td><td className="text-right tabular-nums text-destructive">{row.delay === 0 ? '-' : formatCurrency(row.costOfDelay)}</td><td className="text-right tabular-nums">{formatCurrency(row.catchUpMonthly)}</td></tr>
+                  <tr key={row.delay} className={`border-b border-border/50 ${row.delay === d ? 'font-medium' : ''}`}><td className="py-1.5">{row.delay === 0 ? 'Now' : `In ${inYears(row.delay)}`}</td><td className="text-right tabular-nums">{formatCurrency(row.balanceDelayed)}</td><td className="text-right tabular-nums text-destructive">{row.delay === 0 ? '-' : formatCurrency(row.costOfDelay)}</td><td className="text-right tabular-nums">{formatCurrency(row.catchUpMonthly)}</td></tr>
                 ))}
               </tbody>
             </table>

@@ -8,40 +8,62 @@ const TFC_MAX_GOVT = 2_000
 
 // Funded hours in England: 15 hours for every 3-4 year old; 30 hours for working parents from 9 months (since Sept 2025).
 // Both are for 38 weeks a year (term time) or stretched over more weeks at fewer hours.
-const FREE_WEEKS = 38
+// Scotland: 1,140 hours a year for every 3 and 4-year-old (mygov.scot). Wales: up to 30 hours for up to 48 weeks, working
+// parents of 3 and 4-year-olds (gov.wales). Northern Ireland: the Childcare Subsidy Scheme takes 15% off the bill before
+// Tax-Free Childcare, up to £203 a month per child or £406 at the disability rate, TFC users only (early-years.org/nicss).
+// spread: the yearly total can be used over more weeks at fewer hours. Not in Wales, where hours unused in a week are lost.
+const SUPPORT = {
+  none: { hours: 0, weeks: 0, spread: false },
+  eng15: { hours: 15, weeks: 38, spread: true },
+  eng30: { hours: 30, weeks: 38, spread: true },
+  scotland: { hours: 30, weeks: 38, spread: true },
+  wales: { hours: 30, weeks: 48, spread: false },
+  ni: { hours: 0, weeks: 0, spread: false },
+}
+type Support = keyof typeof SUPPORT
+const NI_SUBSIDY_RATE = 0.15
+const NI_SUBSIDY_CAP = 203
+const NI_SUBSIDY_CAP_DISABLED = 406
+const TFC_MAX_DISABLED = 4_000
 
 // Universal Credit childcare element 2026/27: up to 85% of costs, monthly caps
 const UC_RATE = 0.85
 const UC_CAP_ONE = 1_071.09
 const UC_CAP_TWO_PLUS = 1_836.16
 
-function calculate(weeklyCost: number, weeksPerYear: number, children: number, freeHoursPerWeek: number, useTFC: boolean, hoursPerWeek = 50) {
+function calculate(weeklyCost: number, weeksPerYear: number, children: number, support: Support, useTFC: boolean, hoursPerWeek = 50, disabled = false) {
   const annualCost = weeklyCost * weeksPerYear * children
 
-  let freeHoursValue = 0
-  if (freeHoursPerWeek > 0 && hoursPerWeek > 0) {
-    // Value funded hours at the setting's own hourly rate, for the weeks the child actually attends (max 38)
-    const hourlyRate = weeklyCost / hoursPerWeek
-    const fundedHours = Math.min(freeHoursPerWeek, hoursPerWeek) * Math.min(FREE_WEEKS, weeksPerYear)
-    freeHoursValue = fundedHours * hourlyRate * children
-  }
+  // Value funded hours at the setting's own hourly rate, for the weeks the child actually attends
+  const scheme = SUPPORT[support]
+  const attended = Math.max(0, hoursPerWeek)
+  const spreadOut = scheme.spread && weeksPerYear > scheme.weeks && attended < scheme.hours
+  const fundedHours = spreadOut
+    ? Math.min(scheme.hours * scheme.weeks, attended * weeksPerYear)
+    : Math.min(scheme.hours, attended) * Math.min(scheme.weeks, weeksPerYear)
+  const freeHoursValue = fundedHours > 0 ? fundedHours * (weeklyCost / hoursPerWeek) * children : 0
 
   const afterFreeHours = Math.max(0, annualCost - freeHoursValue)
 
+  // Northern Ireland: 15% off the bill first, then Tax-Free Childcare on what is left
+  const niCap = (disabled ? NI_SUBSIDY_CAP_DISABLED : NI_SUBSIDY_CAP) * 12 * children
+  const niSubsidy = support === 'ni' && useTFC ? Math.min(afterFreeHours * NI_SUBSIDY_RATE, niCap) : 0
+  const tfcBill = afterFreeHours - niSubsidy
+
   let tfcSaving = 0
   if (useTFC) {
-    // TFC: govt pays 20% of the bill, capped at £2,000 per child
-    tfcSaving = Math.min(afterFreeHours * TFC_RATE, TFC_MAX_GOVT * children)
+    // TFC: govt pays 20% of the bill, capped at £2,000 per child (£4,000 if disabled)
+    tfcSaving = Math.min(tfcBill * TFC_RATE, (disabled ? TFC_MAX_DISABLED : TFC_MAX_GOVT) * children)
   }
 
-  const finalCost = afterFreeHours - tfcSaving
+  const finalCost = tfcBill - tfcSaving
   const monthlyCost = finalCost / 12
 
   // Comparison only: the most the UC childcare element could repay on the same bill (cannot be claimed alongside TFC)
   const ucMonthlyCap = children >= 2 ? UC_CAP_TWO_PLUS : UC_CAP_ONE
   const ucMax = Math.min((afterFreeHours / 12) * UC_RATE, ucMonthlyCap) * 12
 
-  return { annualCost, freeHoursValue, afterFreeHours, tfcSaving, finalCost, monthlyCost, totalSaving: annualCost - finalCost, ucMax, ucMonthlyCap }
+  return { annualCost, fundedHours, spreadOut, freeHoursValue, afterFreeHours, niSubsidy, tfcSaving, finalCost, monthlyCost, totalSaving: annualCost - finalCost, ucMax, ucMonthlyCap }
 }
 
 export default function ChildcareCostCalculator() {
@@ -49,15 +71,15 @@ export default function ChildcareCostCalculator() {
   const [hours, setHours] = useState('50')
   const [weeks, setWeeks] = useState('50')
   const [children, setChildren] = useState('1')
-  const [freeHours, setFreeHours] = useState('0')
+  const [support, setSupport] = useState<Support>('none')
   const [tfc, setTfc] = useState(true)
+  const [disabled, setDisabled] = useState(false)
 
   const w = parseFloat(weekly.replace(/[£,\s]/g, '')) || 0
   const h = parseFloat(hours) || 50
-  const wk = parseInt(weeks) || 50
+  const wk = parseFloat(weeks) || 50
   const c = parseInt(children) || 1
-  const fh = parseInt(freeHours) || 0
-  const result = useMemo(() => calculate(w, wk, c, fh, tfc, h), [w, wk, c, fh, tfc, h])
+  const result = useMemo(() => calculate(w, wk, c, support, tfc, h, disabled), [w, wk, c, support, tfc, h, disabled])
 
   return (
     <div className="space-y-6">
@@ -69,14 +91,21 @@ export default function ChildcareCostCalculator() {
       </div>
       <div className="space-y-2">
         <div>
-          <label htmlFor="cc-free" className="block text-sm font-medium mb-2">Funded hours (England, 38 weeks a year)</label>
-          <select id="cc-free" value={freeHours} onChange={(e) => setFreeHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Funded hours">
-            <option value="0">None</option>
-            <option value="15">15 hours (every 3 and 4-year-old)</option>
-            <option value="30">30 hours (working parents, children from 9 months)</option>
+          <label htmlFor="cc-free" className="block text-sm font-medium mb-2">Funded hours or subsidy</label>
+          <select id="cc-free" value={support} onChange={(e) => setSupport(e.target.value as Support)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Funded hours or subsidy">
+            <option value="none">None</option>
+            <option value="eng15">England: 15 hours, 38 weeks (every 3 and 4-year-old, some 2-year-olds)</option>
+            <option value="eng30">England: 30 hours, 38 weeks (working parents, from 9 months)</option>
+            <option value="scotland">Scotland: 30 hours, 38 weeks (every 3 and 4-year-old, some 2-year-olds)</option>
+            <option value="wales">Wales: up to 30 hours, 48 weeks (working parents, ages 3 and 4)</option>
+            <option value="ni">Northern Ireland: 15% Childcare Subsidy (with Tax-Free Childcare)</option>
           </select>
+          {support === 'ni' && !tfc && <p className="mt-2 text-xs text-muted-foreground">The subsidy is only for families who use Tax-Free Childcare. Tick the box below to include both.</p>}
+          {result.spreadOut && <p className="text-xs text-muted-foreground mt-1">This spreads the yearly funded hours over all the weeks you use. Not every setting offers that, so ask yours.</p>}
         </div>
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={tfc} onChange={(e) => setTfc(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Tax-Free Childcare (up to £2,000/child/year from govt)</span></label>
+        {tfc && <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={disabled} onChange={(e) => setDisabled(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">{c >= 2 ? 'Each child is disabled' : 'My child is disabled'} (Tax-Free Childcare up to £4,000/child/year)</span></label>}
+        {c >= 2 && <p className="text-xs text-muted-foreground">This treats every child the same. If their fees, hours or support differ, work out each child separately and add the results.</p>}
       </div>
 
       {w > 0 && (
@@ -95,7 +124,8 @@ export default function ChildcareCostCalculator() {
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Gross Annual Cost</td><td className="text-right tabular-nums">{formatCurrency(result.annualCost)}</td></tr>
-              {result.freeHoursValue > 0 && <tr className="border-b border-border/50"><td className="py-2 text-green-600">{fh} funded hours ({formatCurrency(w / h)}/hour)</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.freeHoursValue)}</td></tr>}
+              {result.freeHoursValue > 0 && <tr className="border-b border-border/50"><td className="py-2 text-green-600">{result.fundedHours.toLocaleString('en-GB')} funded hours a year ({formatCurrency(w / h)}/hour)</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.freeHoursValue)}</td></tr>}
+              {result.niSubsidy > 0 && <tr className="border-b border-border/50"><td className="py-2 text-green-600">Northern Ireland Childcare Subsidy</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.niSubsidy)}</td></tr>}
               {result.tfcSaving > 0 && <tr className="border-b border-border/50"><td className="py-2 text-green-600">Tax-Free Childcare</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.tfcSaving)}</td></tr>}
               <tr className="font-semibold"><td className="py-2 text-primary">You Pay</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.finalCost)}</td></tr>
             </tbody>

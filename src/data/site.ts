@@ -4,7 +4,7 @@
 // gov sources (weekly Tier-1 monitor + reconcile). Shown as the trust badge
 // on calculator pages. ⚠️ Update this on every constants-fix deploy —
 // it is part of the DATA_HUB loop (see CLAUDE.md "Regulatory constants").
-export const RATES_VERIFIED = '26 December 2026'
+export const RATES_VERIFIED = '27 December 2026'
 
 // Calculators shown as "Popular" (homepage, footer and the badge on their own pages), ordered by
 // Search Console clicks over the 28 days to 24 December 2026: GCSE 391, kg to stone 205, premium

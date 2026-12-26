@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 
 function calculate(annualIncome: number, yearsToReplace: number, mortgage: number, otherDebts: number, childrenCosts: number, funeralCosts: number, savings: number, existingCover: number) {
   const incomeReplacement = annualIncome * yearsToReplace
@@ -33,7 +33,7 @@ export default function LifeInsuranceCalculator() {
   const [savings, setSavings] = useState('10000')
   const [existing, setExisting] = useState('0')
 
-  const y = Math.min(60, Math.max(0, parseInt(years, 10) || 0))
+  const y = Math.min(60, Math.max(0, yearsInput(years) || 0))
   const result = useMemo(() => calculate(
     money(income), y,
     money(mortgage), money(debts),
@@ -66,7 +66,7 @@ export default function LifeInsuranceCalculator() {
         </div>
         <table className="w-full text-sm">
           <tbody>
-            <tr className="border-b border-border/50"><td className="py-2">Income replacement ({y} {y === 1 ? 'year' : 'years'}, not discounted)</td><td className="text-right tabular-nums">{formatCurrency(result.incomeReplacement)}</td></tr>
+            <tr className="border-b border-border/50"><td className="py-2">Income replacement ({+y.toFixed(2)} {y === 1 ? 'year' : 'years'}, not discounted)</td><td className="text-right tabular-nums">{formatCurrency(result.incomeReplacement)}</td></tr>
             <tr className="border-b border-border/50"><td className="py-2">Mortgage</td><td className="text-right tabular-nums">{formatCurrency(result.mortgage)}</td></tr>
             {result.otherDebts > 0 && <tr className="border-b border-border/50"><td className="py-2">Other debts</td><td className="text-right tabular-nums">{formatCurrency(result.otherDebts)}</td></tr>}
             {result.childrenCosts > 0 && <tr className="border-b border-border/50"><td className="py-2">Children's costs</td><td className="text-right tabular-nums">{formatCurrency(result.childrenCosts)}</td></tr>}

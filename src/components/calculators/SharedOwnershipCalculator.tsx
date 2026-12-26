@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, yearsInput } from '@/utils'
 import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 
 function calculate(fullPrice: number, sharePct: number, deposit: number, mortgageRate: number, mortgageTerm: number, rentPct: number) {
@@ -33,7 +33,7 @@ export default function SharedOwnershipCalculator() {
   const p = parseFloat(price.replace(/[£,\s]/g, '')) || 0
   const s = Math.min(100, parseFloat(share) || 0)
   const d = parseFloat(deposit.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(p, s, d, Math.min(100, parseFloat(rate)||0), Math.min(60, parseInt(term)||25), Number.isNaN(parseFloat(rent)) ? 2.75 : parseFloat(rent)), [p, s, d, rate, term, rent])
+  const result = useMemo(() => calculate(p, s, d, Math.min(100, parseFloat(rate)||0), Math.min(60, yearsInput(term)||25), Number.isNaN(parseFloat(rent)) ? 2.75 : parseFloat(rent)), [p, s, d, rate, term, rent])
 
   return (
     <div className="space-y-6">

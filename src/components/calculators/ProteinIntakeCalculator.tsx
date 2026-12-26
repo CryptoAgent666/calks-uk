@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { stLbToKg } from '@/data/weight-units'
+import { stLbToKg, kgToLb, LB_PER_ST } from '@/data/weight-units'
 
 type Unit = 'metric' | 'imperial'
 type Goal = 'general' | 'active' | 'muscle' | 'athlete'
@@ -59,6 +59,18 @@ export default function ProteinIntakeCalculator() {
   const a = parseFloat(age) || 0
   const m = parseInt(meals) || 4
   const result = useMemo(() => calculate(w, goal, a, m), [w, goal, a, m])
+  // Carry the typed weight over when the unit changes, to the nearest 0.1 lb or 0.1 kg
+  const switchUnit = (u: Unit) => {
+    if (u !== unit && w > 0) {
+      if (u === 'imperial') {
+        const tenths = Math.round(kgToLb(w) * 10)
+        const st = Math.floor(tenths / (LB_PER_ST * 10))
+        setStone(String(st))
+        setPounds(String((tenths - st * LB_PER_ST * 10) / 10))
+      } else setWeight(String(Math.round(w * 10) / 10))
+    }
+    setUnit(u)
+  }
   const validWeight = w >= MIN_WEIGHT_KG && w <= MAX_WEIGHT_KG
   const validAge = a >= 18 && a <= 120
   const under18 = a > 0 && a < 18
@@ -68,7 +80,7 @@ export default function ProteinIntakeCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
         {(['metric', 'imperial'] as Unit[]).map((u) => (
-          <button key={u} type="button" onClick={() => setUnit(u)} aria-pressed={unit === u} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${unit === u ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{u === 'metric' ? 'Kilograms' : 'Stone and pounds'}</button>
+          <button key={u} type="button" onClick={() => switchUnit(u)} aria-pressed={unit === u} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${unit === u ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{u === 'metric' ? 'Kilograms' : 'Stone and pounds'}</button>
         ))}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
