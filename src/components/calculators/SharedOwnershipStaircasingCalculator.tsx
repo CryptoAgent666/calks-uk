@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 
 // First-year rent most landlords charge on the share they own (gov.uk, the limit on new homes is 3%)
 const TYPICAL_RENT_RATE = 0.0275
@@ -52,7 +53,7 @@ export default function SharedOwnershipStaircasingCalculator() {
   const [value, setValue] = useState('300000')
   const [target, setTarget] = useState('50')
   const [rent, setRent] = useState('')
-  const [rate, setRate] = useState('4.5')
+  const [rate, setRate] = useState(String(MORTGAGE_AVG.two))
   const [term, setTerm] = useState('25')
   const [fees, setFees] = useState('1500')
   const [nation, setNation] = useState<Nation>('eni')
@@ -85,7 +86,7 @@ export default function SharedOwnershipStaircasingCalculator() {
         {numField('Target Share (%)', target, setTarget, 2, 100, 1)}
         {moneyField('Current Property Value', value, setValue)}
         {moneyField('Current Monthly Rent (optional)', rent, setRent, 'estimated at 2.75%')}
-        {numField('Mortgage Rate (%)', rate, setRate, 0, 15, 0.1)}
+        {numField('Mortgage Rate (%)', rate, setRate, 0, 15, 0.01)}
         {numField('Mortgage Term (years)', term, setTerm, 1, 40, 1)}
         {moneyField('Valuation, Legal and Lender Fees', fees, setFees)}
         <div><label className="block text-sm font-medium mb-2">Home Is In</label><select value={nation} onChange={(e) => setNation(e.target.value as Nation)} className={`${box} px-4`} aria-label="Home Is In"><option value="eni">England or Northern Ireland</option><option value="wales">Wales</option><option value="scotland">Scotland</option></select></div>

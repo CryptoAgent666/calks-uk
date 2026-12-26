@@ -196,7 +196,7 @@
    "was": "32916",
    "now": "34069",
    "what": "teacher_main_scale_m1 (STPCD 2025 -> 1 Sep 2026)",
-   "ctx": "^(?!.*London teacher pay uses the real pay ranges)"
+   "ctx": "^(?!.*(London teacher pay uses the real pay ranges|NI_MAIN|id: 'pay-by-nation'))"
   },
   {
    "was": "34823",
@@ -4060,7 +4060,7 @@
    "was": "£15,725",
    "now": "Corporation Tax with marginal relief on seventy-five thousand",
    "what": "ct_75k_example (round 13)",
-      "ctx": "corporation|marginal|75,000"
+   "ctx": "corporation|marginal|75,000"
   },
   {
    "was": "£34,225",
@@ -11914,6 +11914,236 @@
    "was": "plus up to half your net earnings if you pay someone other than a close relative",
    "now": "relatives of the cared-for person do not count either",
    "what": "carer paid care, FAQ (round thirty-seven)"
+  },
+  {
+   "was": "Buildings, land and residential property sit outside the regime",
+   "now": "structures and buildings have their own yearly allowance",
+   "what": "buildings and capital allowances (round thirty-eight)"
+  },
+  {
+   "was": "HMRC has not published the formula, which will come with Finance Bill",
+   "now": "the Bill sets the formula, by days",
+   "what": "hybrid writing down rate (round thirty-eight)"
+  },
+  {
+   "was": "but has not published the formula, which will come with Finance Bill",
+   "now": "the Bill sets the formula, by days",
+   "what": "hybrid writing down rate, FAQ (round thirty-eight)"
+  },
+  {
+   "was": "Most routes require 5 years of continuous lawful residence",
+   "now": "Skilled Workers need longer from late January",
+   "what": "settlement period (round thirty-eight)"
+  },
+  {
+   "was": "Most routes let you apply after five years of continuous lawful residence",
+   "now": "Skilled Workers need longer from late January",
+   "what": "settlement period, FAQ (round thirty-eight)"
+  },
+  {
+   "was": "so check gov.uk for the current position before relying on a 5-year date",
+   "now": "the new Skilled Worker rule has a start date",
+   "what": "settlement proposals (round thirty-eight)"
+  },
+  {
+   "was": "Indefinite Leave to Remain becomes available after 5 continuous years on the route",
+   "now": "longer for most Skilled Workers from late January",
+   "what": "Skilled Worker settlement (round thirty-eight)"
+  },
+  {
+   "was": "stay eligible only with a certificate of sponsorship issued before 31 December 2026",
+   "now": "the new list runs into the summer after next",
+   "what": "Temporary Shortage List certificates (round thirty-eight)"
+  },
+  {
+   "was": "no English test for Skilled Worker ILR",
+   "now": "settlement needs English at the level in the rules",
+   "what": "English for Skilled Worker settlement (round thirty-eight)"
+  },
+  {
+   "was": "though in practice most teachers move one point a year and reach M6 in 6 years",
+   "now": "no such figure is published",
+   "what": "teacher pay progression (round thirty-eight)"
+  },
+  {
+   "was": "Most teachers still move a point a year and reach M6 in 6 years",
+   "now": "no such figure is published",
+   "what": "teacher pay progression, FAQ (round thirty-eight)"
+  },
+  {
+   "was": "Scotland, Wales and Northern Ireland run their own pay scales, broadly similar in shape",
+   "now": "give each nation its own scale",
+   "what": "teacher pay by nation (round thirty-eight)"
+  },
+  {
+   "was": "Shopping at Lidl or Aldi comes out 20-30% below",
+   "now": "no source for the gap",
+   "what": "supermarket savings (round thirty-eight)"
+  },
+  {
+   "was": "at 9 to 12 hours for ages 6 to 12 and 8 to 10 hours for teenagers",
+   "now": "American sleep figures, not NHS ones",
+   "what": "children and sleep (round thirty-eight)"
+  },
+  {
+   "was": "ask the Valuation Office Agency (England and Wales)",
+   "now": "it is the Valuation Office now, part of HMRC",
+   "what": "band challenge (round thirty-eight)"
+  },
+  {
+   "was": "Full-time students are exempt, and an all-student household pays nothing",
+   "now": "students are not counted; only an all-student home is exempt",
+   "what": "students and council tax (round thirty-eight)"
+  },
+  {
+   "was": "Each council designs its own scheme, so eligibility varies considerably",
+   "now": "true of England only",
+   "what": "Council Tax Reduction by nation (round thirty-eight)"
+  },
+  {
+   "was": "The Welsh Government has also consulted on a further revaluation",
+   "now": "the date is set in regulations",
+   "what": "Welsh revaluation (round thirty-eight)"
+  },
+  {
+   "was": "Lower-spending authorities tend to be slightly cheaper",
+   "now": "no source",
+   "what": "band D differences (round thirty-eight)"
+  },
+  {
+   "was": "usually by testing at 1-3 percentage points above",
+   "now": "the rule sets a minimum of one point",
+   "what": "mortgage stress test (round thirty-eight)"
+  },
+  {
+   "was": "usually 1-3 percentage points higher or their reversion rate",
+   "now": "the rule sets a minimum of one point",
+   "what": "mortgage stress test, rate page (round thirty-eight)"
+  },
+  {
+   "was": "typically 1-3 points above the",
+   "now": "the rule sets a minimum of one point",
+   "what": "mortgage stress test, other pages (round thirty-eight)"
+  },
+  {
+   "was": "or 3.5-4 times joint income",
+   "now": "lenders add the incomes and use the same multiple",
+   "what": "joint income multiple (round thirty-eight)"
+  },
+  {
+   "was": "More than 85% of UK borrowers pick a fix",
+   "now": "no source",
+   "what": "share of fixed rates (round thirty-eight)"
+  },
+  {
+   "was": "which is typically 1-3% higher than available fixed rates",
+   "now": "give the average rates",
+   "what": "gap between SVR and fixes (round thirty-eight)"
+  },
+  {
+   "was": "Moneyfacts put the average two-year fix at 5.97% and the five-year at 6.00% on 2 November 2026",
+   "now": "take it from mortgage-rates.ts",
+   "what": "average mortgage rates (round thirty-eight)"
+  },
+  {
+   "was": "On this calculator's weighting, loft and cavity wall insulation give the most points",
+   "now": "points come from the official method",
+   "what": "EPC points, FAQ (round thirty-eight)"
+  },
+  {
+   "was": "On this calculator\\'s weighting, where most bands span",
+   "now": "points come from the official method",
+   "what": "EPC points (round thirty-eight)"
+  },
+  {
+   "was": "Solid wall insulation is the single largest gain at 15 to 25 points",
+   "now": "the gain depends on heating and house type",
+   "what": "EPC points, comparison page (round thirty-eight)"
+  },
+  {
+   "was": "Cavity wall insulation and double glazing each add 5 to 10 points",
+   "now": "the gain depends on heating and house type",
+   "what": "EPC points, comparison text (round thirty-eight)"
+  },
+  {
+   "was": "Lenders are increasingly reluctant to offer mortgages on F and G",
+   "now": "no source",
+   "what": "EPC and mortgages (round thirty-eight)"
+  },
+  {
+   "was": "converting a prepayment meter takes a separate appointment",
+   "now": "the new meter is fitted in prepayment mode",
+   "what": "prepayment smart meters (round thirty-eight)"
+  },
+  {
+   "was": "some of these meters lose their smart functions when you move to a new supplier, which means",
+   "now": "the loss is temporary",
+   "what": "older smart meters (round thirty-eight)"
+  },
+  {
+   "was": "The full Wales coast drive is 1,400 miles",
+   "now": "the Coastal Way is far shorter",
+   "what": "Wales coast drive (round thirty-eight)"
+  },
+  {
+   "was": "to Tintagel is 250 miles over four or five days",
+   "now": "the road route is far shorter",
+   "what": "Cornwall coast drive (round thirty-eight)"
+  },
+  {
+   "was": "costs 30 to 50% less than peak summer",
+   "now": "no source",
+   "what": "off-season saving (round thirty-eight)"
+  },
+  {
+   "was": "National Trust and English Heritage membership at £80 to £120",
+   "now": "two separate memberships",
+   "what": "heritage memberships (round thirty-eight)"
+  },
+  {
+   "was": "Subsidies historically covered 35 to 50% of farm income",
+   "now": "no source",
+   "what": "farm subsidies (round thirty-eight)"
+  },
+  {
+   "was": "Subsidies once covered 35 to 50% of farm income",
+   "now": "no source",
+   "what": "farm subsidies, FAQ (round thirty-eight)"
+  },
+  {
+   "was": "SFI now pays better than BPS did",
+   "now": "no source, and the scheme is closed",
+   "what": "SFI against BPS (round thirty-eight)"
+  },
+  {
+   "was": "Veterinary costs on a dairy herd come to £400 to £800 per cow",
+   "now": "the survey average is far lower",
+   "what": "dairy vet costs (round thirty-eight)"
+  },
+  {
+   "was": "typically run £500 to £700 per hectare for winter wheat",
+   "now": "use the survey average",
+   "what": "wheat variable costs (round thirty-eight)"
+  },
+  {
+   "was": "2026 has no annual average yet",
+   "now": "the average comes out in January",
+   "what": "inflation for the latest year (round thirty-eight)"
+  },
+  {
+   "was": "above 50% you are either carrying excess capacity",
+   "now": "a high margin of safety is not a fault",
+   "what": "margin of safety (round thirty-eight)"
+  },
+  {
+   "was": "Over 50% usually signals spare capacity or prices that could be sharper",
+   "now": "a high margin of safety is not a fault",
+   "what": "margin of safety, FAQ (round thirty-eight)"
+  },
+  {
+   "was": "typically carries £15,000 to £40,000 of fixed costs a year",
+   "now": "no source",
+   "what": "micro-business fixed costs (round thirty-eight)"
   }
  ]
 }

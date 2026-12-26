@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 import { formatCurrency } from '@/utils'
 
 const FIXED_RATES = [3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0]
@@ -34,6 +35,14 @@ function parseTerm(text: string): number | null {
   return text.trim() !== '' && Number.isFinite(term) && term > 0 && term <= MAX_TERM ? term : null
 }
 
+// "250k" and "0.25m" are read as written; anything else that is not a number is flagged, not guessed
+function parseMoney(text: string): number | null {
+  const match = text.trim().toLowerCase().replace(/[£,\s]/g, '').match(/^(\d*\.?\d+)(k|m)?$/)
+  if (!match) return null
+  const amount = parseFloat(match[1]) * (match[2] === 'k' ? 1_000 : match[2] === 'm' ? 1_000_000 : 1)
+  return amount > 0 ? amount : null
+}
+
 function parseRate(text: string): number | null {
   const rate = Number(text.trim().replace(/%$/, ''))
   return text.trim() !== '' && Number.isFinite(rate) && rate >= 0 && rate <= MAX_RATE ? rate : null
@@ -42,10 +51,11 @@ function parseRate(text: string): number | null {
 export default function MortgageInterestRateCalculator() {
   const [balance, setBalance] = useState('250000')
   const [term, setTerm] = useState('25')
-  const [rateA, setRateA] = useState('5.44')
-  const [rateB, setRateB] = useState('5.97')
+  const [rateA, setRateA] = useState(String(MORTGAGE_AVG.ltv[60].two))
+  const [rateB, setRateB] = useState(String(MORTGAGE_AVG.two))
   const [feeA, setFeeA] = useState('999')
-  const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
+  const parsedBalance = parseMoney(balance)
+  const b = parsedBalance ?? 0
   const t = parseTerm(term)
   const a = parseRate(rateA)
   const bRate = parseRate(rateB)
@@ -64,7 +74,7 @@ export default function MortgageInterestRateCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Mortgage Balance</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={balance} onChange={(e) => setBalance(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Mortgage Balance" /></div></div>
+        <div><label className="block text-sm font-medium mb-2">Mortgage Balance</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={balance} onChange={(e) => setBalance(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Mortgage Balance" /></div>{parsedBalance === null && <p className="text-xs text-destructive mt-1">Enter an amount such as 250000 or 250k.</p>}</div>
         <div><label className="block text-sm font-medium mb-2">Term (years)</label><input type="number" min="1" max={MAX_TERM} value={term} onChange={(e) => setTerm(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Term (years)" />{t === null && <p className="text-xs text-destructive mt-1">Enter a term above 0 and up to {MAX_TERM} years.</p>}</div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

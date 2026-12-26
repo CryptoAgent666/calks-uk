@@ -4,6 +4,24 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-26 (round 38) — settlement rules, EPC method, council tax, mortgages, Making Tax Digital, driving charges, farm costs
+
+Thirty-eighth `/calkcheck` pass (report: `AUDIT-2026-12-26-c.md`): the 20 pages from round 20, plus fresh checks of round 37's late changes. 84 defects, 19 HIGH, 51 MED, 14 LOW, and 9 growth items.
+
+**HIGH:** Skilled Workers told 5 years to settlement, although it becomes 10 on 27 January 2027; the shortage list rules that change on 1 January 2027; no warning about eating disorders on the child BMI page; part-year income not scaled up for Making Tax Digital, exempt people told that they are in, and "well prepared" shown with no digital records; a balancing allowance that main and special rate pools do not give, and buildings said to get no allowance; council tax evidence that the Valuation Office rejects, no 50% discount, no disabled band reduction; a remortgage saving counted after the new deal had ended; EPC points that were made up (heat pump +14, solar +2; the official method gives about 0, and +6 or +21 for solar, depending on the meter); hours typed as 0.5 read as 5 in the smart meter tool, and no word on radio teleswitch meters; Scottish Low Emission Zones missing from a trip to Edinburgh; farmers sent to a closed scheme; old Plan 1 loans said to be written off already; a 0.75% pension fee read as 10%.
+
+**New:** exact mixed writing down allowance from clause 21 of Finance Bill 2026-27; "Scale-up, Minister or Sportsperson" route for settlement; teacher pay and pension contributions for four nations; water charges on a Scottish council tax bill; loan-to-value and extra borrowing in the remortgage tool; electric and diesel cars in the road trip tool, with a table of city and tunnel charges (the page is back in the index and the sitemap, with links from the ULEZ, congestion charge and fuel cost pages); Defra farm costs by type; RPI back to 1948; target profit and margin of safety in break-even; other appliances and watts in the smart meter tool.
+
+**Rebuilt:** `EPCCalculator` on the RdSAP 10 running-cost method. **New data:** `src/data/mortgage-rates.ts` (average and latest Moneyfacts rates, one place for all mortgage pages).
+
+**Typed decimals:** a new check types 0.75, 12.5 and 12.05 key by key into 1,260 number boxes on 342 pages. After the fixes only whole-animal counts in the stock unit tool drop the decimal, on purpose.
+
+**"300k" in money fields:** 572 fields on the site read "300k" as £300. `KeepInputs.astro` now turns "300k" and "1.2m" into the full amount as they are typed, in every field with a £ sign or a £ in its label. Mileage fields accept "13k" through `typedNumber` in `src/utils`.
+
+**Second look at our own fixes:** three fresh reviewers found 28 more points (4 HIGH, 11 MED, 13 LOW), all fixed. The HIGH ones: time on Global Talent and similar visas said to count only above £50,271, although it counts for every Skilled Worker until 26 January 2027; teaching assistants not told that they keep the 5-year path; 21 EPC points promised for solar panels, although most homes get about 6 without a meter that can export; "300k" read as £300 on eight mortgage pages.
+
+Ledger now 2,454 entries; 2,310 guards.
+
 ## 2026-12-26 (round 37) — Carer's Allowance, winter fuel, working hours, adoption, pensions, side income, sitemap dates
 
 Thirty-seventh `/calkcheck` pass (report: `AUDIT-2026-12-26-b.md`): the 19 pages from round 19, plus fresh checks of round 36's late changes. 114 defects, 8 HIGH, 64 MED, 42 LOW, and 12 growth items.

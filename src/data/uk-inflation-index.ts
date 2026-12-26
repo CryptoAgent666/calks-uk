@@ -8,8 +8,10 @@
 //         https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l522/mm23
 //   RPI:  series CHAW, RPI All Items Index, Jan 1987=100 (annual rate CZBH)
 //         https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chaw/mm23
-// Annual figures are the ONS annual averages. The current year has no annual average yet, so
-// LATEST_INDEX_MONTH holds the latest published month and stands in for that year.
+// Annual figures are the ONS annual averages. LATEST_INDEX_MONTH holds the latest published month and stands
+// in for its own year. EACH JANUARY RELEASE (December figures) also publishes that year's annual averages: add
+// them to the three index maps, the three rate maps and the two table year lists, or the year is lost when
+// LATEST_INDEX_MONTH moves to January.
 // CPI was launched in 1996 and CPIH in 2013 with figures from 2005; the ONS publishes modelled
 // estimates for the earlier years (CPI from 1988, CPIH 1988 to 2004), which are used here as published.
 
@@ -48,6 +50,20 @@ export const RPI_ANNUAL_INDEX: Record<number, number> = {
   2017: 272.5, 2018: 281.6, 2019: 288.8, 2020: 293.1, 2021: 305.0, 2022: 340.3,
   2023: 373.3, 2024: 386.7, 2025: 402.7,
 }
+
+// RPI before 1987: ONS series CDKO, RPI long run series, Jan 1974=100, annual averages from the same release
+//         https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cdko/mm23
+// January 1987 is 394.5 on that base, so dividing by 3.945 puts it on CHAW's Jan 1987=100. The two series agree
+// to within rounding in every year from 1987. Values are published to one decimal place, so the oldest years are close and not exact.
+export const RPI_LONG_RUN_INDEX: Record<number, number> = {
+  1948: 31.1, 1949: 32.0, 1950: 33.0, 1951: 36.0, 1952: 39.3, 1953: 40.5, 1954: 41.3,
+  1955: 43.1, 1956: 45.3, 1957: 46.9, 1958: 48.4, 1959: 48.6, 1960: 49.1, 1961: 50.8,
+  1962: 53.0, 1963: 54.0, 1964: 55.8, 1965: 58.4, 1966: 60.7, 1967: 62.3, 1968: 65.2,
+  1969: 68.7, 1970: 73.1, 1971: 80.0, 1972: 85.7, 1973: 93.5, 1974: 108.5, 1975: 134.8,
+  1976: 157.1, 1977: 182.0, 1978: 197.1, 1979: 223.5, 1980: 263.7, 1981: 295.0, 1982: 320.4,
+  1983: 335.1, 1984: 351.8, 1985: 373.2, 1986: 385.9,
+}
+const LONG_RUN_LINK = 3.945
 
 // ONS annual average inflation rates (%), as published
 export const CPI_ANNUAL_RATE: Record<number, number> = {
@@ -88,7 +104,12 @@ export const LATEST_INDEX_MONTH = {
 }
 
 const ANNUAL_INDEX: Record<InflationSeries, Record<number, number>> = {
-  cpi: CPI_ANNUAL_INDEX, cpih: CPIH_ANNUAL_INDEX, rpi: RPI_ANNUAL_INDEX,
+  cpi: CPI_ANNUAL_INDEX,
+  cpih: CPIH_ANNUAL_INDEX,
+  rpi: {
+    ...Object.fromEntries(Object.entries(RPI_LONG_RUN_INDEX).map(([year, value]) => [year, value / LONG_RUN_LINK])),
+    ...RPI_ANNUAL_INDEX,
+  },
 }
 const ANNUAL_RATE: Record<InflationSeries, Record<number, number>> = {
   cpi: CPI_ANNUAL_RATE, cpih: CPIH_ANNUAL_RATE, rpi: RPI_ANNUAL_RATE,
@@ -123,6 +144,17 @@ export function inflationWorthNowTableHtml() {
     return `<tr><td><strong>£100 in ${y}</strong></td>${cells}</tr>`
   }).join('')
   return `<table><thead><tr><th>Amount and year</th><th>CPI</th><th>CPIH</th><th>RPI</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">Value in ${LATEST_INDEX_MONTH.label} prices: the ONS index for ${LATEST_INDEX_MONTH.label} (CPI ${LATEST_INDEX_MONTH.cpi}, CPIH ${LATEST_INDEX_MONTH.cpih}, RPI ${LATEST_INDEX_MONTH.rpi}) divided by the annual average for the year, times £100. Source: ONS series D7BT, L522 and CHAW, published ${ONS_RELEASE.published}.</p>`
+}
+
+const OLDER_YEARS = [1950, 1955, 1960, 1965, 1970, 1975, 1980, 1985]
+
+/** Static table for the page: £100 from years before CPI began, on RPI. */
+export function inflationOlderYearsTableHtml() {
+  const rows = OLDER_YEARS.map((y) => {
+    const now = worthNow(100, 'rpi', y)!
+    return `<tr><td><strong>£100 in ${y}</strong></td><td>${gbp2(now)}</td><td>${(now / 100).toFixed(1)}x</td></tr>`
+  }).join('')
+  return `<table><thead><tr><th>Amount and year</th><th>Worth in ${LATEST_INDEX_MONTH.label}</th><th>Prices since then</th></tr></thead><tbody>${rows}</tbody></table>`
 }
 
 export const RATE_TABLE_YEARS = [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]

@@ -1,10 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 
 function calculate(fullPrice: number, sharePct: number, deposit: number, mortgageRate: number, mortgageTerm: number, rentPct: number) {
   const shareValue = fullPrice * (sharePct / 100)
   const unsoldShare = fullPrice - shareValue
-  const mortgage = shareValue - deposit
+  const mortgage = Math.max(0, shareValue - deposit)
   const monthlyRate = mortgageRate / 100 / 12
   const payments = mortgageTerm * 12
 
@@ -25,7 +26,7 @@ export default function SharedOwnershipCalculator() {
   const [price, setPrice] = useState('300000')
   const [share, setShare] = useState('25')
   const [deposit, setDeposit] = useState('7500')
-  const [rate, setRate] = useState('4.5')
+  const [rate, setRate] = useState(String(MORTGAGE_AVG.two))
   const [term, setTerm] = useState('25')
   const [rent, setRent] = useState('2.75')
 
@@ -41,7 +42,7 @@ export default function SharedOwnershipCalculator() {
         <div><label className="block text-sm font-medium mb-2">Your Share (%)</label><input type="number" min="10" max="75" step="5" value={share} onChange={(e) => setShare(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Your Share (%)" />
           <div className="flex flex-wrap gap-2 mt-2">{[25, 30, 40, 50, 75].map(v => <button key={v} onClick={() => setShare(v.toString())} className={`px-2 py-1 rounded-lg text-xs font-medium ${parseInt(share)===v ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent'}`}>{v}%</button>)}</div></div>
         <div><label className="block text-sm font-medium mb-2">Deposit</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={deposit} onChange={(e) => setDeposit(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Deposit" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Mortgage Rate (%)</label><input type="number" min="0" max="10" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Mortgage Rate (%)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Mortgage Rate (%)</label><input type="number" min="0" max="15" step="0.01" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Mortgage Rate (%)" /><p className="text-xs text-muted-foreground mt-1">{MORTGAGE_AVG.two}% = average 2-year fix, Moneyfacts, {MORTGAGE_AVG.month}</p></div>
         <div><label className="block text-sm font-medium mb-2">Term (years)</label><input type="number" min="5" max="40" value={term} onChange={(e) => setTerm(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Term (years)" /></div>
         <div><label className="block text-sm font-medium mb-2">Rent on Unsold (%/yr)</label><input type="number" min="0" max="5" step="0.25" value={rent} onChange={(e) => setRent(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Rent on Unsold (%/yr)" /></div>
       </div>

@@ -1,21 +1,22 @@
 import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { formatCurrency, typedNumber } from '@/utils'
 
-// UK Skilled Worker points check, Immigration Rules as updated 29 October 2026.
+// UK Skilled Worker points check, Immigration Rules as updated 10 December 2026, with the changes in
+// Statement of Changes HC 791 from 1 January 2027 (Immigration Salary List deleted, new Temporary Shortage List).
 // Appendix Skilled Worker SW 4.1 (50 mandatory points), SW 4.2 and the options table (20 salary points),
 // SW 4.4 and SW 6.5 (no skill or salary points without sponsorship), SW 14.4 (going rates pro-rated
 // from a 37.5-hour week). Going rates: Appendix Skilled Occupations Table 1 and, for options F to J, Table 2.
 const REQUIRED_TOTAL = 70
 const STANDARD_HOURS = 37.5
-const RATES_AS_AT = '29 October 2026'
+const RATES_AS_AT = '10 December 2026'
 
 type SalaryOption = 'ordinary' | 'isl' | 'new_entrant' | 'phd_stem' | 'phd_other' | 'health_education'
 
 // threshold: options A to E. lowerThreshold: options F to J. rateColumn: 0 going rate, 1 = 90%, 2 = 80%, 3 = 70%.
 const SALARY_OPTIONS: Record<SalaryOption, { name: string; threshold: number; lowerThreshold: number; rateColumn: number; percent: number; note: string }> = {
   ordinary: { name: 'Standard salary route', threshold: 41_700, lowerThreshold: 31_300, rateColumn: 0, percent: 1, note: 'No discount: the full going rate applies.' },
-  isl: { name: 'Job on the Immigration Salary List', threshold: 33_400, lowerThreshold: 25_000, rateColumn: 0, percent: 1, note: 'The job must be on the list for the UK nation where it is based. The full going rate still applies.' },
-  new_entrant: { name: 'New entrant', threshold: 33_400, lowerThreshold: 25_000, rateColumn: 3, percent: 0.7, note: 'For example under 26 on the application date, a listed postdoctoral job, working towards a recognised professional qualification or registration, or most recent permission as a Student (after a UK degree, PhD or PGCE) or Graduate. See SW 12.2 for the full tests.' },
+  isl: { name: 'Old Immigration Salary List job', threshold: 33_400, lowerThreshold: 25_000, rateColumn: 0, percent: 1, note: 'New applicants needed a certificate of sponsorship issued before 31 December 2026, when the list ends. From 1 January 2027 this option is only for people whose latest permission was as a Skilled Worker in a listed job, staying in the same code or moving to another job that was on the list. The full going rate still applies.' },
+  new_entrant: { name: 'New entrant', threshold: 33_400, lowerThreshold: 25_000, rateColumn: 3, percent: 0.7, note: 'For example under 26 on the application date, a listed postdoctoral job, working towards a recognised professional qualification or registration, or most recent permission as a Student (after a UK degree, PhD or PGCE) or Graduate. See SW 12.2 for the full tests. The visa cannot take your total time as a Skilled Worker, Graduate or Tier 2 worker past 4 years.' },
   phd_stem: { name: 'Relevant PhD in a STEM subject', threshold: 33_400, lowerThreshold: 25_000, rateColumn: 2, percent: 0.8, note: 'The occupation code must be listed as eligible for PhD points, and the PhD must be relevant to the job.' },
   phd_other: { name: 'Relevant PhD in another subject', threshold: 37_500, lowerThreshold: 28_200, rateColumn: 1, percent: 0.9, note: 'The occupation code must be listed as eligible for PhD points, and the PhD must be relevant to the job.' },
   health_education: { name: 'Listed health or education job', threshold: 25_000, lowerThreshold: 25_000, rateColumn: 0, percent: 1, note: 'Option K, for jobs in Table 3 or 3a of Appendix Skilled Occupations. Those going rates follow national pay scales, so enter the rate for your band and hours below.' },
@@ -63,6 +64,7 @@ function assess(input: CheckInput) {
   const hoursFactor = hours > 0 ? hours / STANDARD_HOURS : 1
 
   let goingRate = 0
+  let floored = false
   let salaryProblem = ''
   if (option === 'health_education') {
     if (listed) salaryProblem = 'Table 3 rates are not in this list. Choose "Other occupation" and enter the rate for your band and hours.'
@@ -70,9 +72,12 @@ function assess(input: CheckInput) {
     if (!listed && manualRate <= 0) salaryProblem = 'Enter the going rate from Table 3 or 3a of Appendix Skilled Occupations.'
   } else if (listed) {
     goingRate = (usesLower ? listed.lower : listed.rates)[info.rateColumn] * hoursFactor
-    if (option === 'isl' && !listed.isl) salaryProblem = `SOC ${listed.code} is not on the Immigration Salary List, so this option is not open to it.`
+    if (option === 'isl' && !listed.isl) salaryProblem = `SOC ${listed.code} was not on the Immigration Salary List, so this option is not open to it.`
   } else if (manualRate > 0) {
-    goingRate = manualRate * info.percent * hoursFactor
+    // The discounted columns in the tables never fall below the £33,400 or £25,000 floor for 37.5 hours.
+    const floor = info.percent < 1 ? (usesLower ? 25_000 : 33_400) : 0
+    floored = manualRate * info.percent < floor
+    goingRate = Math.max(manualRate * info.percent, floor) * hoursFactor
   } else {
     salaryProblem = 'Enter the going rate for your occupation code from Appendix Skilled Occupations.'
   }
@@ -87,11 +92,11 @@ function assess(input: CheckInput) {
 
   const salaryDetail = salaryProblem
     ? salaryProblem
-    : `Needed: ${formatCurrency(required)}, the higher of the ${formatCurrency(threshold)} threshold and ${formatCurrency(goingRate)} going rate${info.percent < 1 ? ` (${Math.round(info.percent * 100)}% of the full rate)` : ''}. ${salaryMet ? 'Your salary meets it.' : `Your salary is ${formatCurrency(required - salary)} short.`}`
+    : `Needed: ${formatCurrency(required)}, the higher of the ${formatCurrency(threshold)} threshold and ${formatCurrency(goingRate)} going rate${floored ? ' (the lowest discounted rate in the tables)' : info.percent < 1 ? ` (${Math.round(info.percent * 100)}% of the full rate)` : ''}. ${salaryMet ? 'Your salary meets it.' : `Your salary is ${formatCurrency(required - salary)} short.`}`
 
   const requirements: Requirement[] = [
     { label: 'Sponsored job offer', met: sponsor, points: sponsor ? 20 : 0, detail: sponsor ? 'Confirmed by you.' : 'You need a valid certificate of sponsorship from a Home Office approved sponsor.' },
-    { label: 'Job at the appropriate skill level', met: skillInScope, points: skillPoints ? 20 : 0, detail: listed ? `SOC ${listed.code} is listed in Table 1 of Appendix Skilled Occupations.${sponsor ? '' : ' No points are awarded without sponsorship.'}` : skillTick ? `Confirmed by you.${sponsor ? '' : ' No points are awarded without sponsorship.'}` : 'The job must be RQF 6 or above, or on the Immigration Salary List or Temporary Shortage List.' },
+    { label: 'Job at the appropriate skill level', met: skillInScope, points: skillPoints ? 20 : 0, detail: listed ? `SOC ${listed.code} is listed in Table 1 of Appendix Skilled Occupations.${sponsor ? '' : ' No points are awarded without sponsorship.'}` : skillTick ? `Confirmed by you.${sponsor ? '' : ' No points are awarded without sponsorship.'}` : 'The job must be RQF 6 or above, on the Temporary Shortage List, or a lower-skilled job still open to you as an existing Skilled Worker.' },
     { label: 'English language', met: english, points: english ? 10 : 0, detail: english ? 'Confirmed by you.' : 'You need B2, or B1 if your most recent permission was as a Skilled Worker granted subject to B1.' },
     { label: info.name, met: salaryMet, points: salaryPoints ? 20 : 0, detail: salaryMet && !salaryPoints ? `${salaryDetail} No salary points are awarded without sponsorship and a job at the appropriate skill level.` : salaryDetail },
   ]
@@ -117,11 +122,11 @@ export default function VisaPointsCalculator() {
   const isOther = occupation === OTHER_OCCUPATION
   const result = useMemo(() => assess({
     occupation,
-    manualRate: parseFloat(manualRate.replace(/[£,\s]/g, '')) || 0,
+    manualRate: typedNumber(manualRate),
     option,
     lowerRates,
     hours: parseFloat(hours) || STANDARD_HOURS,
-    salary: parseFloat(salary.replace(/[£,\s]/g, '')) || 0,
+    salary: typedNumber(salary),
     sponsor,
     skillTick,
     english,
@@ -129,7 +134,7 @@ export default function VisaPointsCalculator() {
 
   const ticks = [
     { checked: sponsor, onChange: setSponsor, label: 'Job offer from a Home Office approved sponsor, with a certificate of sponsorship', show: true },
-    { checked: skillTick, onChange: setSkillTick, label: 'Job is RQF 6 or above, or on the Immigration Salary List or Temporary Shortage List (certificate issued before 31 December 2026)', show: isOther },
+    { checked: skillTick, onChange: setSkillTick, label: 'Job is RQF 6 or above, or on the Temporary Shortage List, or a lower-skilled job still open to you as an existing Skilled Worker (see the notes below)', show: isOther },
     { checked: english, onChange: setEnglish, label: 'English at B2 (B1 if your most recent permission was as a Skilled Worker granted subject to B1)', show: true },
   ]
 
@@ -150,7 +155,7 @@ export default function VisaPointsCalculator() {
       <div className="space-y-2">
         <label className="flex items-center gap-3 rounded-xl border border-border p-4 cursor-pointer hover:bg-accent">
           <input type="checkbox" checked={lowerRates} disabled={option === 'health_education'} onChange={(e) => setLowerRates(e.target.checked)} className="h-5 w-5 rounded border-border" />
-          <span className="text-sm font-medium">Lower salary options F to J: Skilled Worker since before 4 April 2024 with continuous permission (applying before 4 April 2030), or a Health and Care ASHE salary job</span>
+          <span className="text-sm font-medium">Lower salary options F to J: Skilled Worker since before 4 April 2024 with continuous permission (applying before 4 April 2030, which becomes 4 April 2035 on 27 January 2027), or a Health and Care ASHE salary job</span>
         </label>
         {ticks.filter((t) => t.show).map((t) => (
           <label key={t.label} className="flex items-center gap-3 rounded-xl border border-border p-4 cursor-pointer hover:bg-accent">
@@ -179,6 +184,8 @@ export default function VisaPointsCalculator() {
 
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
         <p>This is a guide, and the Home Office decides. Going rates are from Appendix Skilled Occupations as updated {RATES_AS_AT}, for a 37.5-hour week and pro-rated to your hours. Check your code: your sponsor must choose the SOC 2020 code that fits the job, and the list above covers only some common codes. Only pay for the first 48 hours a week counts towards the salary test.</p>
+        <p>From 1 January 2027 a new Temporary Shortage List opens 28 jobs below RQF 6, for certificates issued by 31 July 2028. Existing Skilled Workers can still extend or change job below RQF 6 if they have held the visa without a break since before 22 July 2025, or came in through an Immigration Salary List job by 31 December 2026. New workers sponsored below RQF 6 cannot bring a partner or children. Care workers can no longer be recruited from abroad.</p>
+        <p>Meeting the points does not fix when you can settle. From 27 January 2027 most Skilled Workers need 10 years, and 5 years stays open for some jobs: see the <a href="/calculator/ilr-calculator/" className="text-primary underline">ILR calculator</a>.</p>
         <p>These are the current salary figures. From spring 2027 the government is implementing Migration Advisory Committee recommendations: occupation thresholds move from the median to the 25th percentile of wages, the general threshold is uprated on 2026 wage data, and the PhD discount is removed. The Budget 2026 documents do not give the new figures.</p>
       </div>
     </div>

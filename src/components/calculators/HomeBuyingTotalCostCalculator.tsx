@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 import { ADDITIONAL_MIN_PRICE, defaultCosts, NATION_LABEL, propertyTax, registrationFee, type Nation } from '@/data/moving-costs'
 
 type Buyer = 'standard' | 'ftb' | 'additional'
@@ -46,7 +47,7 @@ export default function HomeBuyingTotalCostCalculator() {
   const [deposit, setDeposit] = useState('35000')
   const [country, setCountry] = useState<Nation>('england')
   const [buyer, setBuyer] = useState<Buyer>('standard')
-  const [rate, setRate] = useState('4.5')
+  const [rate, setRate] = useState(String(MORTGAGE_AVG.two))
   const [term, setTerm] = useState('25')
   const [includeSurvey, setIncludeSurvey] = useState(true)
   const [includeRemovals, setIncludeRemovals] = useState(true)
@@ -71,7 +72,7 @@ export default function HomeBuyingTotalCostCalculator() {
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">Property Price</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Property Price" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Deposit</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={deposit} onChange={(e) => setDeposit(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Deposit" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Rate (%)</label><input type="number" min="1" max="8" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Rate (%)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Rate (%)</label><input type="number" min="0" max="15" step="0.01" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Rate (%)" /><p className="text-xs text-muted-foreground mt-1">{MORTGAGE_AVG.two}% = average 2-year fix, Moneyfacts, {MORTGAGE_AVG.month}</p></div>
         <div><label className="block text-sm font-medium mb-2">Term (years)</label><input type="number" min="1" max="40" step="1" value={term} onChange={(e) => setTerm(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Term (years)" /></div>
         <div><label className="block text-sm font-medium mb-2">Where</label><select value={country} onChange={(e) => setCountry(e.target.value as Nation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where you are buying">{(Object.keys(NATION_LABEL) as Nation[]).map((n) => <option key={n} value={n}>{NATION_LABEL[n]}</option>)}</select></div>
         <div><label className="block text-sm font-medium mb-2">Buyer</label><select value={buyer} onChange={(e) => setBuyer(e.target.value as Buyer)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Buyer type"><option value="standard">Moving home</option><option value="ftb">First-time buyer</option><option value="additional">Additional property</option></select></div>

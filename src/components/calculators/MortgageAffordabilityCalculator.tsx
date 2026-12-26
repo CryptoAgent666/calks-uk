@@ -1,7 +1,8 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 
-const AVG_RATE = 5.97 // Moneyfacts average 2-year fixed rate, start of November 2026 (data as at 1st of month; group release 11 Nov 2026)
+const AVG_RATE = MORTGAGE_AVG.two
 const TERM_YEARS = 25
 const MIN_DEPOSIT_PCT = 5 // most lenders stop at 95% loan-to-value
 
@@ -74,7 +75,8 @@ export default function MortgageAffordabilityCalculator() {
             <option value="4">4x (typical)</option>
             <option value="4.5">4.5x (standard max)</option>
             <option value="5">5x (some lenders)</option>
-            <option value="5.5">5.5x (high earners)</option>
+            <option value="5.5">5.5x (some lenders)</option>
+            <option value="6">6x (fewer, conditions apply)</option>
           </select>
         </div>
         <div className="sm:col-span-2">
@@ -104,8 +106,8 @@ export default function MortgageAffordabilityCalculator() {
             ) : (
               <p><span className="font-medium text-foreground">Limited by your income.</span> {m}x combined income of {formatCurrency(result.totalIncome)} is {formatCurrency(result.incomeBorrow)}{result.commitmentCut > 0 ? `, less ${formatCurrency(result.commitmentCut)} for ${formatCurrency(c)} a month of commitments` : ''}, plus your {formatCurrency(d)} deposit.</p>
             )}
-            <p className="mt-1">Monthly payment on a {TERM_YEARS}-year repayment mortgage at {AVG_RATE}%, the Moneyfacts average two-year fixed rate at the start of November 2026. Commitments are deducted as the loan the same monthly sum would repay at that rate.</p>
-            <p className="mt-1">Most UK lenders offer 4-4.5x income, and some high-street lenders go to 5-5.5x for higher earners. Each lender also runs its own affordability check, so real offers vary.</p>
+            <p className="mt-1">Monthly payment on a {TERM_YEARS}-year repayment mortgage at {AVG_RATE}%, the Moneyfacts average two-year fixed rate {MORTGAGE_AVG.asOf}. Commitments are deducted as the loan the same monthly sum would repay at that rate.</p>
+            <p className="mt-1">Most UK lenders offer 4-4.5x income, and some high-street lenders go to 5-6x, depending on your income, deposit and the length of the fix. Each lender also runs its own affordability check, so real offers vary.</p>
           </div>
         </div>
       )}

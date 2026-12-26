@@ -217,3 +217,10 @@ export function ukDividendTax(dividends: number, otherIncome: number, allowance 
   const inAdditional = Math.max(0, taxableDividends - inBasic - inHigher)
   return inBasic * 0.1075 + inHigher * 0.3575 + inAdditional * 0.3935
 }
+
+// Reads a typed amount: "£13,000", "13k" and, for money only, "1.2m". Not for lengths or runs, where "m" and "5k" mean something else.
+export function typedNumber(value: string, money = true): number {
+  const text = value.replace(/[£,\s]/g, '').toLowerCase()
+  const n = parseFloat(text) || 0
+  return /^[\d.]+k$/.test(text) ? n * 1_000 : money && /^[\d.]+m$/.test(text) ? n * 1_000_000 : n
+}

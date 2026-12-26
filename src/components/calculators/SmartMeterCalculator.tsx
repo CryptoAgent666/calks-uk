@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState } from 'react'
 import { formatCurrency } from '@/utils'
 
 const APPLIANCES = [
@@ -15,10 +15,13 @@ const APPLIANCES = [
   { name: 'Lighting (LED x10)', watts: 100, hours: 5, always: false },
   { name: 'Electric Shower', watts: 8500, hours: 0.15, always: false },
   { name: 'Heating (if electric)', watts: 2000, hours: 0, always: false },
+  { name: 'Another appliance', watts: 1000, hours: 0, always: false },
 ]
 
-function clampHours(hours: number) {
-  return Math.min(24, Math.max(0, hours))
+// Blank is 0. Text that is not a plain number is null, so the row gets a message and not a wrong cost.
+function amount(text: string) {
+  const plain = text.replace(/\s/g, '').replace(/,(?=\d{3}(\D|$))/g, '')
+  return plain === '' ? 0 : /^(\d+\.?\d*|\.\d+)$/.test(plain) ? Number(plain) : null
 }
 
 function calculate(appliances: { watts: number; hours: number }[], elecRate: number, standingCharge: number) {
@@ -31,15 +34,21 @@ function calculate(appliances: { watts: number; hours: number }[], elecRate: num
 }
 
 export default function SmartMeterCalculator() {
-  const [items, setItems] = useState(APPLIANCES.map(a => ({ ...a })))
+  // The typed text is kept: turning it into a number on each key press made "0.75" 24 hours and "1.5" 5 hours
+  const [items, setItems] = useState(APPLIANCES.map(a => ({ name: a.name, watts: String(a.watts), hours: String(a.hours) })))
   const [rate, setRate] = useState('32.69')
   const [standing, setStanding] = useState('54.77')
 
-  const r = parseFloat(rate) || 0
-  const sc = parseFloat(standing) || 0
-  const result = useMemo(() => calculate(items, r, sc), [items, r, sc])
+  const r = amount(rate) ?? 0
+  const sc = amount(standing)
+  const rows = items.map(item => ({ watts: amount(item.watts), hours: amount(item.hours) }))
+  const badRow = rows.findIndex(row => row.watts === null || row.hours === null || row.hours > 24)
+  const problem = r <= 0 ? 'Enter your electricity rate in pence per kWh, above zero.'
+    : sc === null ? 'Enter your standing charge in pence a day, or 0.'
+    : badRow >= 0 ? `Check ${items[badRow].name}: enter the watts in figures, and from 0 to 24 hours a day.` : ''
+  const result = calculate(rows.map(row => ({ watts: row.watts ?? 0, hours: row.hours ?? 0 })), r, sc ?? 0)
 
-  const updateHours = (i: number, hours: number) => setItems(prev => prev.map((item, idx) => idx === i ? { ...item, hours: clampHours(hours) } : item))
+  const update = (i: number, field: 'watts' | 'hours', value: string) => setItems(prev => prev.map((item, idx) => idx === i ? { ...item, [field]: value } : item))
 
   return (
     <div className="space-y-6">
@@ -49,24 +58,29 @@ export default function SmartMeterCalculator() {
       </div>
       <p className="text-xs text-muted-foreground">Rates start at the Ofgem cap average for Direct Debit, January to March 2027. Appliance rows show usage only.</p>
 
+      <p className="text-xs text-muted-foreground">Change the watts to the figure on your own appliance's label or in its manual, and the hours to your own use.</p>
+
       <div className="space-y-2">
         {items.map((item, i) => (
-          <div key={item.name} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border p-3">
+          <div key={item.name} className="flex flex-wrap items-center gap-x-2 gap-y-2 rounded-xl border border-border p-3">
             <span className="text-sm font-medium w-full sm:w-36 shrink-0">{item.name}</span>
-            <span className="text-xs text-muted-foreground w-16 shrink-0">{item.watts}W</span>
-            <input type="number" min="0" max="24" step="0.25" value={item.hours} onChange={(e) => updateHours(i, parseFloat(e.target.value) || 0)} aria-label={`${item.name} hours per day`} className="w-20 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+            <input type="text" inputMode="decimal" value={item.watts} onChange={(e) => update(i, 'watts', e.target.value)} aria-label={`${item.name} watts`} className="w-16 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+            <span className="text-xs text-muted-foreground">W</span>
+            <input type="text" inputMode="decimal" value={item.hours} onChange={(e) => update(i, 'hours', e.target.value)} aria-label={`${item.name} hours per day`} className="w-16 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
             <span className="text-xs text-muted-foreground">hrs/day</span>
-            <span className="text-sm font-medium ml-auto">£{((item.watts * item.hours / 1000) * (r / 100)).toFixed(2)}</span>
+            <span className="text-sm font-medium ml-auto">£{(((rows[i].watts ?? 0) * (rows[i].hours ?? 0) / 1000) * (r / 100)).toFixed(2)}</span>
           </div>
         ))}
       </div>
 
-      <div className="rounded-2xl bg-primary/10 p-6 text-center animate-fade-in-up">
+      {problem && <p className="text-sm text-destructive" role="alert">{problem}</p>}
+
+      {!problem && <div className="rounded-2xl bg-primary/10 p-6 text-center animate-fade-in-up">
         <p className="text-sm text-muted-foreground">Estimated Daily Electricity Cost</p>
         <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.dailyCost)}</p>
         <p className="text-sm text-muted-foreground mt-1">{result.dailyKwh.toFixed(1)} kWh/day &middot; {formatCurrency(result.usageCost)} usage + {formatCurrency(result.standingCost)} standing charge</p>
         <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyCost)}/month &middot; {formatCurrency(result.annualCost)}/year, standing charge included</p>
-      </div>
+      </div>}
     </div>
   )
 }
