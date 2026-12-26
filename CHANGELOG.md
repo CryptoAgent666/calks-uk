@@ -4,6 +4,24 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-26 (round 39) — car insurance, care homes, estates, pensions, car import, water, students, citizenship, search
+
+Thirty-ninth `/calkcheck` pass (report: `AUDIT-2026-12-26-d.md`): the 20 pages from round 21. 103 defects, 25 HIGH, 56 MED, 22 LOW, and 15 growth items.
+
+**HIGH:** an invented no-claims scale (25% to 60%) in the car insurance estimate; teenagers priced with five claim-free years; "Maximum Property Price £0" without a deposit; no means test for care in Scotland; the home said to be safe if a carer lives there; no due date, no gifts and trusts offered as a way out of the pension change in Inheritance Tax; probate "on credit" as a normal route; Scottish bands in pension emergency tax; no warning about the £10,000 pension limit; pension pots without inflation; Transfer of Residence relief after arrival; metered water bills up to £216 a year out; £27,783 of Disabled Students' Allowance counted as cash; NHS Bursary years double-counted; one teacher bursary for every subject; citizenship "may be eligible" without asking when the person came to the UK; nothing on old tax credit debts; VAT taxable turnover not explained, no zero threshold for overseas businesses, and the later of two VAT dates; a bonus sacrifice that did not restore the allowance.
+
+**New:** `src/data/child-benefit.ts` (one place for Child Benefit figures, used by four calculators); company water tariffs in `src/data/water-bills.ts`; no-claims scale from four insurers' tables in `src/data/car-insurance-model.ts`; care costs for four nations with a quoted fee and a five-year total; probate fees by nation with VAT; gifts and charity in Inheritance Tax; reasons for import, origin and proof in car import; NHS Bursary years, bursaries by subject and higher loans for students who can get benefits.
+
+**Search:** one ranking for the header, home page and search page (`src/utils/search.ts`): each word counts, short forms and one wrong letter match, and the most used page comes first. On 1,024 real Google queries, the right page is now first for 75%; the old boxes found something for 4%.
+
+**Screen readers:** `src/scripts/announce-result.ts` reads out the new result one second after the typing stops, on every calculator that has no live region of its own. A calculator can name its answer with `data-result-main`.
+
+**Small screens:** 9 overflows at 320px fixed. **Shared links:** degree classification and Progress 8 links now restore every row.
+
+**Second look at our own fixes:** three fresh reviewers found 44 more defects (4 HIGH, 17 MED, 23 LOW), all fixed. The worst: gifts the giver goes on using are not outside the estate after 7 years; the water meter comparison used the consumption of homes that already have a meter; a German car sold first in Japan or the USA normally loses the 0% duty; teacher bursaries fall by up to £19,000 for courses starting from 1 August 2027. Shared degree links with seven or more modules lost marks, and a broad search word such as "tax" showed one result.
+
+Ledger now 2,483 entries; 2,388 guards.
+
 ## 2026-12-26 (round 38) — settlement rules, EPC method, council tax, mortgages, Making Tax Digital, driving charges, farm costs
 
 Thirty-eighth `/calkcheck` pass (report: `AUDIT-2026-12-26-c.md`): the 20 pages from round 20, plus fresh checks of round 37's late changes. 84 defects, 19 HIGH, 51 MED, 14 LOW, and 9 growth items.

@@ -1,12 +1,19 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
+import ScottishToggle from '@/components/ScottishToggle'
+import { scottishSliceTax, type TaxRegion } from '@/data/scottish-income-tax'
 
 const DIVIDEND_ALLOWANCE = 500
 const PERSONAL_ALLOWANCE = 12_570
 const TAPER_THRESHOLD = 100_000
 const BASIC_BAND = 37_700 // taxable income
 const HIGHER_LIMIT = 125_140 // taxable income
-const RATES = { basic: 0.1075, higher: 0.3575, additional: 0.3935 }
+// The bands, the £500 allowance and the taper are the same in both years; the two lower rates rose in April 2026
+type DividendYear = '2026/27' | '2025/26'
+const YEARS: Record<DividendYear, { basic: number; higher: number; additional: number }> = {
+  '2026/27': { basic: 0.1075, higher: 0.3575, additional: 0.3935 },
+  '2025/26': { basic: 0.0875, higher: 0.3375, additional: 0.3935 },
+}
 const SALARY_RATES = { basic: 0.20, higher: 0.40, additional: 0.45 }
 
 function personalAllowance(totalIncome: number) {
@@ -19,7 +26,17 @@ function sliceTax(from: number, to: number, r: { basic: number; higher: number; 
   return { basic: part(0, BASIC_BAND), higher: part(BASIC_BAND, HIGHER_LIMIT), additional: part(HIGHER_LIMIT, Infinity), tax: part(0, BASIC_BAND) * r.basic + part(BASIC_BAND, HIGHER_LIMIT) * r.higher + part(HIGHER_LIMIT, Infinity) * r.additional }
 }
 
-function calculate(dividends: number, otherIncome: number) {
+// Income tax on the other income. In 2025/26 the Scottish starter and basic bands ended at £2,827 and £14,921 of
+// taxable income, not £3,967 and £16,956, so the pay in between was taxed 1 point more.
+function otherIncomeTax(taxable: number, region: TaxRegion, year: DividendYear) {
+  if (region === 'ruk') return sliceTax(0, taxable, SALARY_RATES).tax
+  const between = (lo: number, hi: number) => Math.max(0, Math.min(taxable, hi) - lo)
+  return scottishSliceTax(0, taxable, '2026/27') + (year === '2025/26' ? 0.01 * (between(2_827, 3_967) + between(14_921, 16_956)) : 0)
+}
+
+function calculate(dividends: number, otherIncome: number, year: DividendYear = '2026/27', region: TaxRegion = 'ruk') {
+  const RATES = YEARS[year]
+  const pct = (r: number) => `${(r * 100).toFixed(2)}%`
   // Personal Allowance goes to other (non-savings) income first, then to dividends; tapered on total income
   const pa = personalAllowance(otherIncome + dividends)
   const coveredByPA = Math.min(dividends, Math.max(0, pa - otherIncome))
@@ -32,14 +49,14 @@ function calculate(dividends: number, otherIncome: number) {
   const start = taxableOther + allowanceUsed
   const bands = sliceTax(start, start + taxableDividends, RATES)
   const breakdown: { band: string; amount: number; rate: number; tax: number }[] = []
-  if (bands.basic > 0) breakdown.push({ band: 'Basic Rate (10.75%)', amount: bands.basic, rate: RATES.basic, tax: bands.basic * RATES.basic })
-  if (bands.higher > 0) breakdown.push({ band: 'Higher Rate (35.75%)', amount: bands.higher, rate: RATES.higher, tax: bands.higher * RATES.higher })
-  if (bands.additional > 0) breakdown.push({ band: 'Additional Rate (39.35%)', amount: bands.additional, rate: RATES.additional, tax: bands.additional * RATES.additional })
+  if (bands.basic > 0) breakdown.push({ band: `Basic Rate (${pct(RATES.basic)})`, amount: bands.basic, rate: RATES.basic, tax: bands.basic * RATES.basic })
+  if (bands.higher > 0) breakdown.push({ band: `Higher Rate (${pct(RATES.higher)})`, amount: bands.higher, rate: RATES.higher, tax: bands.higher * RATES.higher })
+  if (bands.additional > 0) breakdown.push({ band: `Additional Rate (${pct(RATES.additional)})`, amount: bands.additional, rate: RATES.additional, tax: bands.additional * RATES.additional })
 
-  // Personal Allowance lost to the taper raises the tax on the other income too (rUK rates)
+  // Personal Allowance lost to the taper raises the tax on the other income too
   const paWithout = personalAllowance(otherIncome)
-  const otherTaxWithout = sliceTax(0, Math.max(0, otherIncome - paWithout), SALARY_RATES).tax
-  const otherTaxWith = sliceTax(0, taxableOther, SALARY_RATES).tax
+  const otherTaxWithout = otherIncomeTax(Math.max(0, otherIncome - paWithout), region, year)
+  const otherTaxWith = otherIncomeTax(taxableOther, region, year)
   const taperCost = Math.max(0, otherTaxWith - otherTaxWithout)
 
   const tax = bands.tax
@@ -49,10 +66,12 @@ function calculate(dividends: number, otherIncome: number) {
 export default function DividendTaxCalculator() {
   const [dividends, setDividends] = useState('')
   const [otherIncome, setOtherIncome] = useState('12570')
+  const [year, setYear] = useState<DividendYear>('2026/27')
+  const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const d = parseFloat(dividends.replace(/[£,\s]/g, '')) || 0
-  const o = parseFloat(otherIncome.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(d, o), [d, o])
+  const o = Math.max(0, parseFloat(otherIncome.replace(/[£,\s]/g, '')) || 0)
+  const result = useMemo(() => calculate(d, o, year, region), [d, o, year, region])
 
   return (
     <div className="space-y-6">
@@ -71,13 +90,21 @@ export default function DividendTaxCalculator() {
             <input id="div-other" type="text" inputMode="numeric" value={otherIncome} onChange={(e) => setOtherIncome(e.target.value)} placeholder="12,570" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Other Income (salary, etc.)" />
           </div>
         </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="div-year" className="block text-sm font-medium mb-2">Tax Year</label>
+          <select id="div-year" value={year} onChange={(e) => setYear(e.target.value as DividendYear)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
+            <option value="2026/27">2026/27 (now, to 5 April 2027)</option>
+            <option value="2025/26">2025/26 (return due 31 Jan 2027)</option>
+          </select>
+        </div>
       </div>
+      <ScottishToggle region={region} onChange={setRegion} note="changes the tax on your other income, not on dividends" />
 
       {d > 0 && (
         <div className="space-y-4 animate-fade-in-up">
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Dividends</p><p className="text-lg font-bold">{formatCurrency(result.dividends)}</p></div>
-            <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">{result.taperCost > 0 ? 'Tax due to dividends' : 'Tax on Dividends'}</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.tax + result.taperCost)}</p></div>
+            <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">{result.taperCost > 0 ? 'Tax due to dividends' : 'Tax on Dividends'}, {year}</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.tax + result.taperCost)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Effective Rate</p><p className="text-lg font-bold">{formatPercent(result.effectiveRate)}</p></div>
           </div>
 
@@ -94,7 +121,7 @@ export default function DividendTaxCalculator() {
               </tbody>
             </table>
           )}
-          {result.taperCost > 0 && <p className="text-xs text-muted-foreground">Total income is over £100,000, so the Personal Allowance shrinks by £1 for every £2 above it. The extra tax falls on your other income (shown at England, Wales and NI rates) and is included in the effective rate.</p>}
+          {result.taperCost > 0 && <p className="text-xs text-muted-foreground">Total income is over £100,000, so the Personal Allowance shrinks by £1 for every £2 above it. The extra tax falls on your other income (shown at {region === 'scotland' ? 'Scottish' : 'England, Wales and NI'} rates) and is included in the effective rate.</p>}
         </div>
       )}
     </div>

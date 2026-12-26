@@ -1,29 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
-
-// ITEPA 2003 s681H(3): a week is in the tax year if the Monday it begins with
-// is. 2026/27 runs from Monday 6 April 2026 to Monday 5 April 2027, so it holds
-// 53 Child Benefit weeks (all taken here at the 2026/27 rates).
-const WEEKS_IN_TAX_YEAR = 53
-const FIRST_CHILD = 27.05 * WEEKS_IN_TAX_YEAR
-const ADDITIONAL_CHILD = 17.90 * WEEKS_IN_TAX_YEAR
-const HICBC_START = 60_000
-const HICBC_END = 80_000
+import { HICBC_END, HICBC_START, childBenefitCharge, childBenefitChargePercent, yearlyChildBenefit } from '@/data/child-benefit'
 
 function calculate(children: number, income: number, claimBenefit: boolean) {
-  const totalBenefit = (children >= 1 ? FIRST_CHILD : 0) + Math.max(0, children - 1) * ADDITIONAL_CHILD
-
-  // ITEPA 2003 s681C(3): 1% per FULL £200 over £60,000 (percentage rounded
-  // down to a whole number), and both the benefit total and the charge are
-  // rounded down to whole pounds.
-  let clawbackPct = 0
-  if (income > HICBC_START && income < HICBC_END) {
-    clawbackPct = Math.floor((income - HICBC_START) / ((HICBC_END - HICBC_START) / 100))
-  } else if (income >= HICBC_END) {
-    clawbackPct = 100
-  }
-
-  const clawback = Math.floor(Math.floor(totalBenefit) * clawbackPct / 100)
+  const totalBenefit = yearlyChildBenefit(children)
+  const clawbackPct = childBenefitChargePercent(income)
+  const clawback = childBenefitCharge(income, children)
   const netBenefit = totalBenefit - clawback
   const worthClaiming = netBenefit > 0 || claimBenefit
 

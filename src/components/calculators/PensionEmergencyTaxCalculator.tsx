@@ -4,13 +4,18 @@ import { formatCurrency } from '@/utils'
 // 2026/27. The first flexible pension withdrawal is usually taxed on an
 // emergency Month-1 code (1257L M1): only 1/12 of the Personal Allowance and
 // of each tax band is applied to the payment, so large one-off withdrawals are
-// heavily over-taxed. Since April 2025 HMRC moves repeat withdrawals onto a
+// heavily over-taxed. HMRC gives the same code, 1257L, for all of the UK (P9X and
+// "Rates and thresholds for employers 2026 to 2027"), and an S code only comes from HMRC
+// or a P45, so a Scottish taxpayer's first payment is withheld on the rest-of-UK bands.
+// Since April 2025 HMRC moves repeat withdrawals onto a
 // cumulative code faster, but the FIRST payment still stings — reclaim with
 // P50Z / P53Z / P55, or wait for the automatic P800 after the tax year ends.
 const PERSONAL_ALLOWANCE = 12_570
 // Payroll frees code × 10 + 9 a year (HMRC Tables A), so 1257L M1 gives £12,579 / 12 = £1,048.25 for month 1.
 const MONTH1_FREE_PAY = (1257 * 10 + 9) / 12
 const PA_TAPER = 100_000
+// Lifetime limit on tax-free cash across all pensions (gov.uk/tax-on-pension).
+const LUMP_SUM_ALLOWANCE = 268_275
 
 // Widths are slices of TAXABLE income, so each gross threshold has the £12,570
 // allowance stripped out — except £125,140, where the allowance is already
@@ -51,10 +56,10 @@ function annualTax(income: number, region: Region): number {
 // Month-1 emergency code: 1/12 of PA and of every band applied to one payment.
 // Worked in pence: each monthly band and the tax on each slice are rounded to the penny,
 // so the slices shown in the worked example add up to the payment.
-function month1Tax(taxablePayment: number, region: Region): number {
+function month1Tax(taxablePayment: number): number {
   let remaining = Math.max(0, Math.round((taxablePayment - MONTH1_FREE_PAY) * 100))
   let pence = 0
-  for (const b of region === 'scotland' ? SCOT_BANDS : RUK_BANDS) {
+  for (const b of RUK_BANDS) {
     const slice = Math.min(remaining, Math.round((b.width / 12) * 100))
     pence += Math.round(slice * b.rate)
     remaining -= slice
@@ -65,12 +70,12 @@ function month1Tax(taxablePayment: number, region: Region): number {
 
 function calculate(withdrawal: number, taxFreeIncluded: boolean, otherIncome: number, potEmptied: boolean, region: Region) {
   if (withdrawal <= 0) return null
-  const taxFree = taxFreeIncluded ? withdrawal * 0.25 : 0
+  const taxFree = taxFreeIncluded ? Math.min(withdrawal * 0.25, LUMP_SUM_ALLOWANCE) : 0
   const taxablePart = withdrawal - taxFree
 
   // Round both to pence first, so the withheld tax, the amount received and the
   // refund shown on screen always add up to the withdrawal.
-  const emergency = Math.round(month1Tax(taxablePart, region) * 100) / 100
+  const emergency = Math.round(month1Tax(taxablePart) * 100) / 100
   const actual = Math.round((annualTax(otherIncome + taxablePart, region) - annualTax(otherIncome, region)) * 100) / 100
   const overpaid = Math.max(0, emergency - actual)
   const underpaid = Math.max(0, actual - emergency)
@@ -90,7 +95,7 @@ export default function PensionEmergencyTaxCalculator() {
   const [region, setRegion] = useState<Region>('ruk')
 
   const w = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
-  const oi = parseFloat(otherIncome.replace(/[£,\s]/g, '')) || 0
+  const oi = Math.max(0, parseFloat(otherIncome.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(w, taxFreeIncluded, oi, potEmptied, region), [w, taxFreeIncluded, oi, potEmptied, region])
 
   return (
@@ -135,6 +140,9 @@ export default function PensionEmergencyTaxCalculator() {
               You receive {formatCurrency(result.youReceive)} of your {formatCurrency(w)} withdrawal
               {result.taxFree > 0 ? ` (${formatCurrency(result.taxFree)} tax-free)` : ''}
             </p>
+            {region === 'scotland' && (
+              <p className="text-xs text-muted-foreground mt-2">The emergency code 1257L has no S prefix, so the rest-of-UK bands are used here. Your Scottish rates are in the tax due below.</p>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -158,11 +166,17 @@ export default function PensionEmergencyTaxCalculator() {
                 {result.form === 'P53Z' && 'P53Z — you emptied the pot and have other taxable income. '}
                 {result.form === 'P50Z' && 'P50Z — you emptied the pot and have no other taxable income this year. '}
                 Claim through the pension tax refund tool on GOV.UK, which confirms the form, or by post; HMRC works out the repayment and pays it into your bank account. If you do nothing,
-                HMRC reconciles automatically after the tax year ends (P800 letter) — you get the money either way, just later.
+                HMRC checks after the tax year ends and sends a P800 letter if you are due a refund. Read it: either a cheque follows or you have to claim the money yourself.
               </p>
-              <p className="mt-1">Taking a second withdrawal in the same tax year usually moves you onto a cumulative code, which self-corrects the overpayment through that payment instead.</p>
+              <p className="mt-1">If you file a Self Assessment return, the tax is settled through the return instead. A second withdrawal in the same tax year may be taxed on a cumulative code, which corrects the overpayment through that payment.</p>
             </div>
           )}
+          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
+            <p className="font-medium text-foreground">Before you take it</p>
+            <p className="mt-1">The first taxable cash from flexi-access drawdown, or a first UFPLS, cuts the amount that can go into your money purchase pensions without a tax charge from £60,000 to £10,000 a year, for good. Taking only the tax-free lump sum does not.</p>
+            {result.taxFree === LUMP_SUM_ALLOWANCE && <p className="mt-1">Tax-free cash is limited to {formatCurrency(LUMP_SUM_ALLOWANCE)} across all your pensions, so the rest of this withdrawal is taxable. Anything you took before counts towards the limit.</p>}
+            {potEmptied && w <= 10_000 && <p className="mt-1">Pots of £10,000 or less can often be paid as a small pot lump sum. Then a flat 20% is taken from the taxable part instead, the £10,000 cut does not apply, and the refund form is P53.</p>}
+          </div>
         </div>
       )}
     </div>

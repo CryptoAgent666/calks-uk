@@ -24,8 +24,8 @@ export function useUrlParam(key: string, fallback: string): [string, React.Dispa
   const [value, setValue] = useState(fallback)
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get(key)
-    // Calculator inputs are short numbers/ids — cap length to keep things sane.
-    if (v !== null && v !== '') setValue(v.slice(0, 40))
+    // Most inputs are short numbers or ids. The longest is a year of modules ("68.5x10,…"), about 110 characters.
+    if (v !== null && v !== '') setValue(v.slice(0, 300))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return [value, setValue]

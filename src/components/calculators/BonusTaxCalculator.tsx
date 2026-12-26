@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 import ShareRow, { useUrlParam } from '@/components/ShareRow'
 import { bonusTax } from '@/data/bonus-tax'
+import { childBenefitCharge } from '@/data/child-benefit'
 import { NI_PERIODS, STUDENT_LOANS, TAPER_START, TAPER_END, type PayFrequency, type StudentLoanPlan, type TaxRegion } from '@/data/uk-paye'
 
 const inputClass =
@@ -34,12 +35,14 @@ export default function BonusTaxCalculator() {
   const [planRaw, setPlan] = useUrlParam('loan', 'none')
   const [pg, setPg] = useUrlParam('pg', '0')
   const [dir, setDir] = useUrlParam('director', '0')
+  const [kidsRaw, setKids] = useUrlParam('kids', '0')
 
   const frequency = pick<PayFrequency>(freqRaw, ['monthly', 'weekly'], 'monthly')
   const region = pick<TaxRegion>(regionRaw, ['ruk', 'scotland'], 'ruk')
   const plan = pick<StudentLoanPlan>(planRaw, Object.keys(STUDENT_LOANS) as StudentLoanPlan[], 'none')
   const postgrad = pg === '1'
   const director = dir === '1'
+  const kids = Number(pick(kidsRaw, ['0', '1', '2', '3', '4', '5'], '0'))
 
   const s = num(salary)
   const b = num(bonus)
@@ -51,6 +54,7 @@ export default function BonusTaxCalculator() {
   const periodLabel = frequency === 'monthly' ? 'month' : 'week'
   const ni = NI_PERIODS[frequency]
   const hasLoan = plan !== 'none' || postgrad
+  const benefitCharge = childBenefitCharge(r.income, kids) - childBenefitCharge(r.salary, kids)
 
   return (
     <div className="space-y-6">
@@ -80,6 +84,13 @@ export default function BonusTaxCalculator() {
           </select>
         </div>
         <MoneyInput id="bonus-sacrifice" label="Part of the bonus into your pension (optional)" value={sacrifice} onChange={setSacrifice} placeholder="0" hint="Bonus sacrifice, agreed before the bonus is paid" />
+        <div className="sm:col-span-2">
+          <label htmlFor="bonus-kids" className="block text-sm font-medium mb-2">Children you get Child Benefit for</label>
+          <select id="bonus-kids" value={String(kids)} onChange={(e) => setKids(e.target.value)} className={selectClass}>
+            <option value="0">None</option>
+            {[1, 2, 3, 4, 5].map((n) => <option key={n} value={String(n)}>{n}</option>)}
+          </select>
+        </div>
         <label htmlFor="bonus-pg" className="flex items-center gap-3 cursor-pointer">
           <input id="bonus-pg" type="checkbox" checked={postgrad} onChange={(e) => setPg(e.target.checked ? '1' : '0')} className="h-5 w-5 rounded border-border" />
           <span className="text-sm">I also repay a Postgraduate Loan</span>
@@ -127,12 +138,27 @@ export default function BonusTaxCalculator() {
               {r.sacrificeToRestore > 0 && (
                 <p>Putting {r.sacrifice > 0 ? 'another ' : ''}{formatCurrency(r.sacrificeToRestore)} of the bonus into your pension would bring your income back to {formatCurrency(TAPER_START)} and restore the full allowance.</p>
               )}
+              {r.salaryOverTaper && (
+                <p>
+                  {r.cashBonus > 0 && <>Your salary alone is over {formatCurrency(TAPER_START)}, so putting the whole bonus into your pension only brings your income back to {formatCurrency(r.salary)}. </>}
+                  To get the full allowance back, your pension contributions would have to go up by {r.cashBonus > 0 ? '' : 'another '}{formatCurrency(r.income - TAPER_START)}{r.cashBonus > 0 ? ', counting the bonus' : ''}.
+                </p>
+              )}
+              {r.crossesTaperStart && (
+                <p>Income over {formatCurrency(TAPER_START)} also ends Tax-Free Childcare and, in England, the 30 free hours for working parents. The limit applies to you and your partner separately.</p>
+              )}
               {r.taperLater > 0.5 && (
                 <p>
-                  Payroll usually takes about {formatCurrency(r.payeTaxOnBonus)} of tax in the bonus {periodLabel}, because your tax code still gives the full allowance. The other {formatCurrency(r.taperLater)} is the allowance the bonus takes away; HMRC collects it later through a new tax code, a P800 or Self Assessment.
+                  Payroll usually takes about {formatCurrency(r.payeTaxOnBonus)} of tax in the bonus {periodLabel}, because your tax code does not know about the bonus. The other {formatCurrency(r.taperLater)} is the allowance the bonus takes away; HMRC collects it later through a new tax code, a P800 or Self Assessment.
                 </p>
               )}
             </div>
+          )}
+
+          {benefitCharge > 0 && (
+            <p className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm">
+              <span className="font-semibold">Child Benefit.</span> The bonus adds {formatCurrency(benefitCharge)} to your High Income Child Benefit Charge, which takes back 1% of the benefit for every £200 of income over £60,000. It does not come off the bonus payslip: you pay it through your tax code or Self Assessment. After it the bonus is worth {formatCurrency(r.netBonus - benefitCharge)}. If your partner&rsquo;s income is higher than yours, the charge goes by their income instead.
+            </p>
           )}
 
           {r.sacrifice > 0 && (
@@ -149,7 +175,7 @@ export default function BonusTaxCalculator() {
             {hasLoan && 'Student loan deductions also work on the pay period: 9% (6% for a Postgraduate Loan) of pay above the period threshold, pence dropped. '}
             Pension contributions taken from pay are not included unless you enter a bonus sacrifice.
           </p>
-          <ShareRow params={{ salary, bonus, pension: sacrifice, freq: frequency, region, loan: plan, pg, director: dir }} />
+          <ShareRow params={{ salary, bonus, pension: sacrifice, freq: frequency, region, loan: plan, pg, director: dir, kids: String(kids) }} />
         </div>
       )}
     </div>

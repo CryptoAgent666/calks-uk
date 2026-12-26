@@ -23,68 +23,54 @@ const schemas = [getWebPageSchema('Search Calculators', 'Search over 330 free UK
       <input
         id="search-input"
         type="search"
+        aria-label="Search calculators"
         placeholder="e.g. income tax, mortgage, VAT, BMI..."
         class="w-full rounded-xl border border-border bg-background pl-10 pr-4 py-3 text-base outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
         autofocus
       />
     </div>
 
+    <h2 class="sr-only">Results</h2>
     <div id="search-results" class="space-y-2"></div>
-    <p id="search-empty" class="hidden text-center text-muted-foreground py-8">No calculators found. Try a different search term.</p>
-    <p id="search-count" class="text-sm text-muted-foreground mt-4"></p>
+    <p id="search-empty" class="hidden text-center text-muted-foreground py-8">Try other words or the <a href="/calculators/" class="text-primary underline">full A–Z list</a>.</p>
+    <p id="search-count" class="text-sm text-muted-foreground mt-4" role="status"></p>
   </div>
 
-  <!-- Calculator data for client-side search -->
-  <script is:inline define:vars={{ calcData: calculators.map(c => ({ title: c.title, slug: c.slug, description: c.description, category: c.category, categoryName: CATEGORIES[c.category]?.name || c.category })) }}>
-    const data = calcData;
-    const input = document.getElementById('search-input');
-    const results = document.getElementById('search-results');
-    const empty = document.getElementById('search-empty');
-    const count = document.getElementById('search-count');
+  <script>
+    import { CALCULATORS } from '@/data/calculators'
+    import { CATEGORIES } from '@/data/categories'
+    import { searchCalculators } from '@/utils/search'
 
-    function render(items) {
-      if (items.length === 0 && input.value.trim().length > 0) {
-        results.innerHTML = '';
-        empty.classList.remove('hidden');
-        count.textContent = '';
-        return;
-      }
-      empty.classList.add('hidden');
-      count.textContent = input.value.trim().length > 0 ? items.length + ' calculator' + (items.length !== 1 ? 's' : '') + ' found' : '';
-      results.innerHTML = items.map(function(c) {
-        return '<a href="/calculator/' + c.slug + '/" class="flex items-start gap-3 rounded-xl border border-border p-4 hover:bg-accent transition-colors">'
-          + '<div class="flex-1 min-w-0">'
-          + '<h2 class="font-medium text-foreground">' + c.title + '</h2>'
-          + '<p class="text-sm text-muted-foreground mt-0.5 line-clamp-2">' + c.description + '</p>'
-          + '</div>'
-          + '<span class="shrink-0 rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">' + c.categoryName + '</span>'
-          + '</a>';
-      }).join('');
+    const input = document.getElementById('search-input') as HTMLInputElement
+    const results = document.getElementById('search-results')!
+    const empty = document.getElementById('search-empty')!
+    const count = document.getElementById('search-count')!
+
+    const make = (tag: string, className: string, text = '') => {
+      const el = document.createElement(tag)
+      el.className = className
+      el.textContent = text
+      return el
     }
 
     function search() {
-      var q = input.value.trim().toLowerCase();
-      if (q.length === 0) {
-        results.innerHTML = '';
-        empty.classList.add('hidden');
-        count.textContent = '';
-        return;
-      }
-      var terms = q.split(/\s+/);
-      var matched = data.filter(function(c) {
-        var text = (c.title + ' ' + c.description + ' ' + c.categoryName).toLowerCase();
-        return terms.every(function(t) { return text.indexOf(t) !== -1; });
-      });
-      render(matched);
+      const q = input.value.trim()
+      const found = searchCalculators(CALCULATORS, q, 30)
+      empty.classList.toggle('hidden', q === '' || found.length > 0)
+      count.textContent = found.length ? `${found.length} calculator${found.length === 1 ? '' : 's'} found, closest first` : q ? 'No calculators found' : ''
+      results.replaceChildren(...found.map((c) => {
+        const link = make('a', 'flex items-start gap-3 rounded-xl border border-border p-4 hover:bg-accent transition-colors') as HTMLAnchorElement
+        link.href = `/calculator/${c.slug}/`
+        const words = make('div', 'flex-1 min-w-0')
+        words.append(make('h2', 'font-medium text-foreground', c.title), make('p', 'text-sm text-muted-foreground mt-0.5 line-clamp-2', c.description))
+        link.append(words, make('span', 'shrink-0 rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground', CATEGORIES[c.category]?.name ?? c.category))
+        return link
+      }))
     }
 
-    input.addEventListener('input', search);
-
-    // Pre-fill from URL param
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('q')) {
-      input.value = params.get('q');
-      search();
-    }
+    input.addEventListener('input', search)
+    const asked = new URLSearchParams(window.location.search).get('q')
+    if (asked) input.value = asked
+    search()
   </script>
 </Layout>

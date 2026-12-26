@@ -48,7 +48,7 @@ export default function FavoriteButton({ slug }: { slug: string }) {
       aria-label={fav ? 'Remove from favourites' : 'Add to favourites'}
       aria-pressed={fav}
       title={fav ? 'Remove from favourites' : 'Add to favourites'}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors print:hidden ${
+      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors print:hidden ${
         fav
           ? 'border-amber-300 bg-amber-100 text-amber-500 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-400'
           : 'border-border bg-muted text-muted-foreground hover:text-foreground hover:bg-accent'

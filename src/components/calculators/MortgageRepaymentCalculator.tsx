@@ -7,7 +7,7 @@ type MortgageType = 'repayment' | 'interest-only'
 
 function calculateMortgage(principal: number, annualRate: number, termYears: number, type: MortgageType) {
   const monthlyRate = annualRate / 100 / 12
-  const totalPayments = termYears * 12
+  const totalPayments = Math.max(1, Math.round(termYears * 12))
 
   if (type === 'interest-only') {
     const monthlyPayment = principal * monthlyRate
@@ -47,8 +47,9 @@ export default function MortgageRepaymentCalculator() {
   }, [])
 
   const principal = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
-  const annualRate = Math.min(100, parseFloat(rate) || 0)
-  const termYears = Math.min(60, parseInt(term) || 0)
+  const annualRate = parseFloat(rate) // 0% is valid (family loans, some schemes); blank is not
+  const termYears = parseFloat(term)
+  const valid = principal > 0 && annualRate >= 0 && annualRate <= 100 && termYears >= 0.1 && termYears <= 60
 
   const result = useMemo(() => calculateMortgage(principal, annualRate, termYears, type), [principal, annualRate, termYears, type])
 
@@ -110,7 +111,7 @@ export default function MortgageRepaymentCalculator() {
           <input
             id="mortgage-term"
             type="number"
-            min="1" max="40"
+            min="1" max="60" step="any"
             value={term}
             onChange={(e) => setTerm(e.target.value)}
             className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"
@@ -119,7 +120,8 @@ export default function MortgageRepaymentCalculator() {
       </div>
 
       {/* Results */}
-      {principal > 0 && annualRate > 0 && termYears > 0 && (
+      {!valid && <p className="text-sm text-destructive" role="alert">Enter the amount you are borrowing, a rate from 0% to 100% and a term of up to 60 years.</p>}
+      {valid && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Monthly Payment</p>

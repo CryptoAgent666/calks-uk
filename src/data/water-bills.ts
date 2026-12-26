@@ -10,9 +10,34 @@
 export const WATER_YEAR = '2026/27'
 export const WATER_PREV_YEAR = '2025/26'
 
-// Typical metered rates for 2026/27 (Ofwat PR24). Each company sets its own.
+export interface MeteredTariff { perM3: number; fixed: number }
+/**
+ * Household metered tariffs from 1 April 2026, from each company's own page, read 26 December 2026.
+ * Fixed sewerage charges include rainwater (surface water) and highway drainage. Severn Trent: zones
+ * 1 to 8, semi-detached drainage £48.96. Yorkshire: £2.9761 charged on 95% of the water used.
+ * EACH YEAR: companies publish the new charges schemes by early February.
+ */
+export const METERED_WATER: Record<string, MeteredTariff> = {
+  thames: { perM3: 2.7346, fixed: 66.87 },
+  united: { perM3: 3.235, fixed: 23.66 },
+  yorkshire: { perM3: 2.1838, fixed: 54.1 },
+  northumbrian: { perM3: 1.6169, fixed: 61.16 },
+  severn: { perM3: 2.5503, fixed: 51.83 },
+  'essex-suffolk': { perM3: 2.067, fixed: 63.22 },
+  'south-staffs': { perM3: 1.7634, fixed: 60.01 },
+}
+export const METERED_SEWERAGE: Record<string, MeteredTariff> = {
+  thames: { perM3: 1.4721, fixed: 128.13 },
+  united: { perM3: 2.275, fixed: 153.93 },
+  yorkshire: { perM3: 2.8273, fixed: 119.32 },
+  northumbrian: { perM3: 1.6121, fixed: 123.75 },
+  severn: { perM3: 1.6255, fixed: 107.8 },
+  anglian: { perM3: 2.5607, fixed: 129.95 },
+}
+// Typical rates: the plain average of the five water and sewerage companies above, rounded.
+// Usage: Discover Water, April 2024 to March 2025. 122 litres is customers with a meter, 175 customers without one.
 export const TYPICAL_METERED = {
-  waterPerM3: 2.15, seweragePerM3: 2.42, waterStanding: 55, sewerageStanding: 68, litresPerPersonDay: 145,
+  waterPerM3: 2.46, seweragePerM3: 1.96, waterStanding: 52, sewerageStanding: 127, litresPerPersonDay: 122, unmeteredLitresPerPersonDay: 175,
 }
 /** Typical metered bill in whole pounds, as the calculator shows for the England and Wales average. */
 export function typicalMeteredBill(people: number) {
@@ -77,6 +102,16 @@ export function waterCompanyTableHtml() {
   const row = (name: string, w: number, s: number, c: number, p: number) =>
     `<tr><td><strong>${name}</strong></td><td>${gbp0(c)}</td><td>${gbp2(c / 12)}</td><td>${gbp0(w)}</td><td>${gbp0(s)}</td><td>+${gbp0(c - p)}</td></tr>`
   return `<table><thead><tr><th>Company</th><th>Average bill ${WATER_YEAR}</th><th>Per month</th><th>Water</th><th>Sewerage</th><th>Change on ${WATER_PREV_YEAR}</th></tr></thead><tbody>${byBill.map((c) => row(c.name, c.water, c.sewerage, c.combined, c.previous)).join('')}${row('England and Wales average', EW_AVERAGE.water, EW_AVERAGE.sewerage, EW_AVERAGE.combined, EW_AVERAGE.previous)}</tbody></table>`
+}
+
+/** The five published water and sewerage tariffs, with the bill for two people at average usage. */
+export function meteredRatesTableHtml() {
+  const m3 = (2 * TYPICAL_METERED.litresPerPersonDay * 365) / 1000
+  const rows = BOTH_SERVICES.filter((c) => METERED_WATER[c.id] && METERED_SEWERAGE[c.id]).map((c) => {
+    const w = METERED_WATER[c.id], s = METERED_SEWERAGE[c.id]
+    return `<tr><td><strong>${c.name}</strong></td><td>${gbp2(w.perM3)}</td><td>${gbp2(s.perM3)}</td><td>${gbp0(w.fixed + s.fixed)}</td><td>${gbp0(m3 * (w.perM3 + s.perM3) + w.fixed + s.fixed)}</td></tr>`
+  }).join('')
+  return `<table><thead><tr><th>Company</th><th>Water per m³</th><th>Sewerage per m³</th><th>Fixed charges a year</th><th>Two people, ${Math.round(m3)} m³</th></tr></thead><tbody>${rows}</tbody></table>`
 }
 
 export function waterOnlyTableHtml() {

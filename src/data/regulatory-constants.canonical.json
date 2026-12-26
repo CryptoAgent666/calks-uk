@@ -2309,8 +2309,8 @@
       "status": "current",
       "change_frequency": "",
       "note": "car-import-duty-calculator: 10% non-EU import duty + 20% VAT; EU/Japan/South Korea/Turkey 0% with proof of origin. IVA £199 (statutory, working hours; cars over 10 years exempt); DVLA first registration £55; ToR relief available",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "car_import_duty_rate_eu",
@@ -2369,7 +2369,9 @@
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "Care Cost calc: CAPITAL_LOWER = 14250, lower capital limit; below = council-funded (England social care means test); also in prose"
+      "note": "Care Cost calc: CAPITAL_LOWER = 14250, lower capital limit; below = council-funded (England social care means test); also in prose",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "care_capital_upper_limit",
@@ -2386,7 +2388,9 @@
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "Care Cost calc: CAPITAL_UPPER = 23250, upper capital limit; above = self-funded (England social care means test); also in prose"
+      "note": "Care Cost calc: CAPITAL_UPPER = 23250, upper capital limit; above = self-funded (England social care means test); also in prose",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "care_cost_cap_postponed",
@@ -2514,8 +2518,8 @@
       "official_value": "1",
       "confidence": "high",
       "freshness_note": "2026-27 LA charging circular confirms tariff income of GBP1/week for every GBP250 of capital between the limits (lower GBP14,250, upper GBP23,250).",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "carers_allowance_earnings_limit",
@@ -3503,8 +3507,8 @@
       "note": "UK Citizenship calculator: CEREMONY_FEE constant — statutory citizenship ceremony fee",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "citizenship_ilr_qualifying_period_months",
@@ -3547,8 +3551,8 @@
       "official_value": "270",
       "confidence": "high",
       "freshness_note": "Confirmed: for the 3-year route (spouse/civil partner of a British citizen) total absences must not exceed 270 days over the qualifying period.",
-      "verified_date": "2026-09-13",
-      "verify_method": "browser-qa 2026-09-13 (gov.uk / Home Office fees table)"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "citizenship_max_absence_days_last_12m",
@@ -3569,8 +3573,8 @@
       "official_value": "90",
       "confidence": "high",
       "freshness_note": "gov.uk confirms maximum 90 days outside the UK in the 12 months before the application.",
-      "verified_date": "2026-06-28",
-      "verify_method": "tier2-tail"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "citizenship_naturalisation_fee",
@@ -3589,7 +3593,9 @@
       "change_frequency": "",
       "note": "UK Citizenship calculator: CITIZENSHIP_FEE constant — naturalisation (citizenship) application fee set by the Home Office",
       "fixed": true,
-      "fixed_date": "2026-06-16"
+      "fixed_date": "2026-06-16",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "class2_ni_abolished",
@@ -10046,8 +10052,8 @@
       "official_value": "36",
       "confidence": "high",
       "freshness_note": "Reduced IHT rate of 36% applies where at least 10% of the net estate is left to charity. Unchanged for 2026-27.",
-      "verified_date": "2026-12-03",
-      "verify_method": "farm pack build 2026-12-03, checked at source"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "iht_couple_combined_threshold",
@@ -12985,8 +12991,8 @@
       "status": "current",
       "change_frequency": "",
       "note": "TPS widget splits the maximum lump sum into tax-free (up to £268,275) and taxable parts; a TPS pension above about £62,600 a year gives a partly taxable maximum lump sum.",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "magistrates_speeding_fine_max",
@@ -14652,7 +14658,9 @@
       "change_frequency": "",
       "note": "uk-citizenship-calculator: naturalisation £1,709 + £130 ceremony; Life in UK test £50 (pass 75%); 5yr residence (3yr if married); max 450 days absence in 5yr / 90 in final yr",
       "fixed": true,
-      "fixed_date": "2026-06-16"
+      "fixed_date": "2026-06-16",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "new_state_pension_full_weekly",
@@ -17397,7 +17405,8 @@
       "official_value": "10000",
       "confidence": "high",
       "freshness_note": "Re-verified 2026-10-06 against the live gov.uk page (DataHub alert 5 Oct: page silently republished, updated_at moved but public 'Last updated' did not; value unchanged).",
-      "verified_date": "2026-10-06"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "pension_pcls_lifetime_cap",
@@ -19727,8 +19736,8 @@
       "fixed": true,
       "fixed_date": "2026-07-14",
       "freshness_note": "£526 for estates over £5,000 (personal and solicitor applications), in force 13 July 2026 (S.I. 2026/642 as amended by S.I. 2026/665, which moved the start from 6 July). The £5,000 test uses the net estate (Non-Contentious Probate Fees Order 2004 art. 1).",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "probate_application_fee_personal",
@@ -30328,13 +30337,13 @@
         "src/components/calculators/WaterBillCalculator.tsx"
       ],
       "source_url": "https://www.water.org.uk/annual-average-bill-changes-2026-27",
-      "status": "uncertain",
+      "status": "historical",
       "change_frequency": "",
-      "note": "Average UK metered sewerage volumetric rate 2026/27 per Ofwat PR24 (AVG_METERED_SEWERAGE); regulator-set average estimate",
+      "note": "Replaced on 26 December 2026 by published company tariffs in src/data/water-bills.ts (TYPICAL_METERED).",
       "official_value": "2.42",
       "official_source": "https://www.ofwat.gov.uk/average-bills-2025-26-press-statement/",
-      "verified_date": "2026-09-13",
-      "verify_method": "tier2 uncertain sweep (3 parallel primary-source agents + main-thread gov.uk spot-checks)",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39",
       "freshness_note": "No official average. Thames £1.4721, UU £2.275 (primary); Severn Trent ~£1.50, Anglian ~£2.34. Site £2.42 at/above top of range. Water UK 2026/27 average combined bill £639 (+5.4%)."
     },
     {
@@ -30351,13 +30360,13 @@
         "src/components/calculators/WaterBillCalculator.tsx"
       ],
       "source_url": "https://www.water.org.uk/annual-average-bill-changes-2026-27",
-      "status": "uncertain",
+      "status": "historical",
       "change_frequency": "",
-      "note": "Average UK metered water volumetric rate 2026/27 per Ofwat PR24 (AVG_METERED_WATER); regulator-set average estimate",
+      "note": "Replaced on 26 December 2026 by published company tariffs in src/data/water-bills.ts (TYPICAL_METERED).",
       "official_value": "2.15",
       "official_source": "https://www.ofwat.gov.uk/average-bills-2025-26-press-statement/",
-      "verified_date": "2026-09-13",
-      "verify_method": "tier2 uncertain sweep (3 parallel primary-source agents + main-thread gov.uk spot-checks)",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39",
       "freshness_note": "No official average. Sampled 2026/27: Thames £2.7346/m3, United Utilities £3.235 (primary); Severn Trent ~£2.61, Anglian ~£2.69 (secondary). Site £2.15 below every company sampled. Water UK 2026/27 average combined bill £639 (+5.4%)."
     },
     {
@@ -30374,13 +30383,13 @@
         "src/components/calculators/WaterBillCalculator.tsx"
       ],
       "source_url": "https://www.water.org.uk/annual-average-bill-changes-2026-27",
-      "status": "uncertain",
+      "status": "historical",
       "change_frequency": "",
-      "note": "Average annual sewerage standing charge (AVG_STANDING_SEWERAGE); Ofwat-regulated average estimate",
+      "note": "Replaced on 26 December 2026 by published company tariffs in src/data/water-bills.ts (TYPICAL_METERED).",
       "official_value": "68",
       "official_source": "https://www.ofwat.gov.uk/average-bills-2025-26-press-statement/",
-      "verified_date": "2026-09-13",
-      "verify_method": "tier2 uncertain sweep (3 parallel primary-source agents + main-thread gov.uk spot-checks)",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39",
       "freshness_note": "No official average. Thames £128.13 fixed; UU £153.93 incl. surface water + highway drainage; Anglian ~£116.25. Site £68 about half once drainage counted. Water UK 2026/27 average combined bill £639 (+5.4%)."
     },
     {
@@ -30397,13 +30406,13 @@
         "src/components/calculators/WaterBillCalculator.tsx"
       ],
       "source_url": "https://www.water.org.uk/annual-average-bill-changes-2026-27",
-      "status": "uncertain",
+      "status": "historical",
       "change_frequency": "",
-      "note": "Average annual water standing charge (AVG_STANDING_WATER); Ofwat-regulated average estimate",
+      "note": "Replaced on 26 December 2026 by published company tariffs in src/data/water-bills.ts (TYPICAL_METERED).",
       "official_value": "55",
       "official_source": "https://www.ofwat.gov.uk/average-bills-2025-26-press-statement/",
-      "verified_date": "2026-09-13",
-      "verify_method": "tier2 uncertain sweep (3 parallel primary-source agents + main-thread gov.uk spot-checks)",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39",
       "freshness_note": "No official average. Thames £66.87, UU £23.66, Anglian ~£52.25. Site £55 within range. Water UK 2026/27 average combined bill £639 (+5.4%)."
     },
     {
@@ -32256,12 +32265,12 @@
         "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.essex.gov.uk/adult-social-care-and-health/paying-care-and-support/paying-care-home/deferred-payments",
-      "status": "current",
+      "status": "historical",
       "change_frequency": "",
-      "note": "National maximum DPA interest rate from 1 July 2026 (gilt-linked, reset 1 January and 1 July).",
+      "note": "No official page gives the rate; the page now says councils set it up to a national maximum.",
       "official_value": "4.65",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39",
       "confidence": "medium",
       "volatile": true,
       "changes_next_fy": "Resets 1 Jan 2027 and every 1 Jan / 1 Jul - update prose on care-cost page"
@@ -32530,8 +32539,8 @@
       "change_frequency": "",
       "note": "Statutory normal IVA inspection, passenger car (M1), working hours (£294 outside). Cars over 10 years old are exempt from approval. Prose had £478/£500, engine £300.",
       "official_value": "199",
-      "verified_date": "2026-09-27",
-      "verify_method": "calkcheck-2026-09-27",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39",
       "confidence": "high"
     },
     {
@@ -40490,7 +40499,7 @@
     },
     {
       "key": "moneyfacts_card_purchase_apr_avg",
-      "value": 35.8,
+      "value": "36.0",
       "unit": "percent",
       "law": "Moneyfacts card average, February 2026",
       "theme": "loans",
@@ -40503,12 +40512,12 @@
       "source_url": "https://www.moneyfactsgroup.co.uk/media-centre/consumer/cost-to-borrow-on-credit-cards-hits-20-year-high/",
       "status": "current",
       "change_frequency": "",
-      "note": "Latest Moneyfacts card average found.",
-      "official_value": 35.8,
+      "note": "Moneyfacts, June 2026, quoted by ClearScore; a record since June 2006.",
+      "official_value": "36.0",
       "confidence": "high",
       "changes_next_fy": "Refresh when Moneyfacts publishes.",
-      "verified_date": "2026-11-17",
-      "verify_method": "calkcheck 2026-11-17 r21"
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "abi_motor_premium_q3_2026",
@@ -53052,7 +53061,7 @@
       "confidence": "high",
       "changes_next_fy": "",
       "verified_date": "2026-12-26",
-      "verify_method": "calkcheck 2026-12-26 r37"
+      "verify_method": "calkcheck 2026-12-26 r39"
     },
     {
       "key": "solicitor_guideline_hourly_rates_2026",
@@ -55216,6 +55225,727 @@
       "changes_next_fy": "",
       "verified_date": "2026-12-26",
       "verify_method": "calkcheck 2026-12-26 r38"
+    },
+    {
+      "key": "care_scotland_means_test_2026",
+      "value": "upper 36750; lower 22750; keeps 37.65 a week",
+      "unit": "GBP",
+      "law": "CCD 1/2026 (Scottish Government)",
+      "theme": "care",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CareCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.publications.scot.nhs.uk/files/ccd2026-01.pdf",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Capital limits and Personal Expenses Allowance for care homes in Scotland from April 2026; tariff income £1 a week for every £250 or part above the lower limit.",
+      "official_value": "upper 36750; lower 22750; keeps 37.65 a week",
+      "confidence": "high",
+      "changes_next_fy": "April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "care_scotland_personal_nursing_2026",
+      "value": "personal 260.30; nursing 117.10",
+      "unit": "GBP/week",
+      "law": "CCD 1/2026 (Scottish Government)",
+      "theme": "care",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CareCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.publications.scot.nhs.uk/files/ccd2026-01.pdf",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Free personal and nursing care payments in care homes from April 2026.",
+      "official_value": "personal 260.30; nursing 117.10",
+      "confidence": "high",
+      "changes_next_fy": "April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "care_ni_2026",
+      "value": "limits 23250 / 14250; keeps 34.10 a week; nursing 100 a week",
+      "unit": "GBP",
+      "law": "nidirect",
+      "theme": "care",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CareCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/paying-your-residential-care-or-nursing-home-fees",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Northern Ireland care home charges. Another site quotes £36.62 for the personal allowance from HSC (CHU) 1/2026; that circular would not open on 26 December 2026.",
+      "official_value": "limits 23250 / 14250; keeps 34.10 a week; nursing 100 a week",
+      "confidence": "medium",
+      "changes_next_fy": "April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "nhs_funded_nursing_care_england_2026",
+      "value": "standard 267.68; higher 368.24",
+      "unit": "GBP/week",
+      "law": "NHS-funded nursing care rate",
+      "theme": "care",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CareCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-funded-nursing-care/",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Higher rate only for people on it since October 2007.",
+      "official_value": "standard 267.68; higher 368.24",
+      "confidence": "high",
+      "changes_next_fy": "April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "care_average_fees_by_nation",
+      "value": "residential E 1300, S 1400, W 1133, NI 1300; nursing E 1519, S 1505, W 1320, NI 1512",
+      "unit": "GBP/week",
+      "law": "Lottie, January 2026, as reported by Which?",
+      "theme": "care",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CareCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.which.co.uk/money/pensions-and-retirement/financing-later-life-care/care-home-fees-ak7lP4h1owcg",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Self-funder averages. The source does not say whether the nursing figure includes the NHS contribution.",
+      "official_value": "residential E 1300, S 1400, W 1133, NI 1300; nursing E 1519, S 1505, W 1320, NI 1512",
+      "confidence": "medium",
+      "changes_next_fy": "early 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "iht_gifts_use_band_first",
+      "value": "gifts in the last 7 years use the nil-rate band before the estate; taper relief only above 325000",
+      "unit": "rule",
+      "law": "IHTA 1984 s.7; gov.uk/inheritance-tax/gifts",
+      "theme": "inheritance-tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/InheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "public/llms-full.txt"
+      ],
+      "source_url": "https://www.gov.uk/inheritance-tax/gifts",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The tool now takes gifts made in the 7 years before death off the band.",
+      "official_value": "gifts in the last 7 years use the nil-rate band before the estate; taper relief only above 325000",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "iht_charity_36_test",
+      "value": "at least 10% of the net estate after the nil-rate band to charity",
+      "unit": "rule",
+      "law": "IHTA 1984 Sch 1A",
+      "theme": "inheritance-tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/InheritanceTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1984/51/schedule/1A",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Baseline is the estate left after exemptions and the available nil-rate band, with the gift added back; the residence band is not deducted.",
+      "official_value": "at least 10% of the net estate after the nil-rate band to charity",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "iht_band_claim_deadline",
+      "value": "2 years from the end of the month of death",
+      "unit": "rule",
+      "law": "IHTA 1984 s.8B and s.8L; normal limit, HMRC can allow longer",
+      "theme": "inheritance-tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1984/51/section/8B",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Unused nil-rate and residence bands of a late spouse or civil partner have to be claimed.",
+      "official_value": "2 years from the end of the month of death",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "pension_emergency_code_uk_wide",
+      "value": "1257L M1 for all employees, no Scottish prefix",
+      "unit": "code",
+      "law": "P9X from 6 April 2026; CWG2 2026 to 2027",
+      "theme": "pensions",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionEmergencyTaxCalculator.tsx",
+        "src/components/calculators/PensionLumpSumCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/p9x-tax-codes/p9x-tax-codes-to-use-from-6-april-2026",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "First flexible pension payment in Scotland is withheld on the rest-of-UK bands; the tax due uses the Scottish bands.",
+      "official_value": "1257L M1 for all employees, no Scottish prefix",
+      "confidence": "high",
+      "changes_next_fy": "April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "pension_refunds_jul_sep_2026",
+      "value": "64962461",
+      "unit": "GBP",
+      "law": "HMRC pension schemes newsletter 186",
+      "theme": "pensions",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/pension-schemes-newsletter-186-october-2026",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "Refunds of tax on flexible withdrawals, July to September 2026, 18,273 forms.",
+      "official_value": "64962461",
+      "confidence": "high",
+      "changes_next_fy": "January 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "no_claims_discount_mean_2025",
+      "value": "13, 19, 21, 22, 23, 25, 26, 27, 31",
+      "unit": "% for 1 to 9 years",
+      "law": "Insurers' published private car no-claims tables for 2025",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/car-insurance-model.ts",
+        "src/components/calculators/CarInsuranceEstimateCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://mktgblobpubaccess1.blob.core.windows.net/eui-pdf-assets/admiral/AD-003-040-Your-Car-Insurance-Guide.pdf",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Mean of Admiral, Ageas Direct, Ageas Private Car and Covea. Ageas Optima Plus and Van Guard is left out because it mixes cars and vans.",
+      "official_value": "13, 19, 21, 22, 23, 25, 26, 27, 31",
+      "confidence": "medium",
+      "changes_next_fy": "spring 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "car_insurance_age_bases",
+      "value": "17-20 1600; 21-29 1220; 30-39 840; 40-49 740; 50-59 590; 60-69 510; 70-79 545; 80+ 735",
+      "unit": "GBP/year",
+      "law": "Own model on MoneySuperMarket medians and the ABI average",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/car-insurance-model.ts",
+        "src/components/calculators/CarInsuranceEstimateCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.moneysupermarket.com/car-insurance/",
+      "status": "current",
+      "change_frequency": "monthly medians",
+      "note": "Price before no-claims for group 15, UK average area, 8,000 miles.",
+      "official_value": "17-20 1600; 21-29 1220; 30-39 840; 40-49 740; 50-59 590; 60-69 510; 70-79 545; 80+ 735",
+      "confidence": "medium",
+      "changes_next_fy": "2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "import_tor_before_shipping",
+      "value": "approval needed before the car is shipped",
+      "unit": "rule",
+      "law": "HMRC Transfer of Residence relief",
+      "theme": "cars",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CarImportDutyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/application-for-transfer-of-residence-relief-tor1",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Owned 6 months, lived outside the UK 12 months, keep the car 12 months.",
+      "official_value": "approval needed before the car is shipped",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "import_ev_origin_rule_2027",
+      "value": "stricter battery origin rule from 1 January 2027",
+      "unit": "rule",
+      "law": "UK-EU trade agreement, Annex 5",
+      "theme": "cars",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CarImportDutyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/using-temporary-rules-of-origin-arrangements-for-electrified-vehicles-and-batteries-traded-between-the-uk-and-eu",
+      "status": "current",
+      "change_frequency": "once",
+      "note": "Retire the \"from 1 January 2027\" wording in January.",
+      "official_value": "stricter battery origin rule from 1 January 2027",
+      "confidence": "medium",
+      "changes_next_fy": "1 January 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "water_metered_tariffs_2026_27",
+      "value": "per m3 and fixed charges for Thames, United Utilities, Yorkshire, Northumbrian, Severn Trent; water only: Essex & Suffolk, South Staffs; sewerage only: Anglian",
+      "unit": "GBP",
+      "law": "Company charges schemes 2026/27",
+      "theme": "water",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/water-bills.ts",
+        "src/components/calculators/WaterBillCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.unitedutilities.com/my-account/your-bill/our-household-charges-20262027/",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Read 26 December 2026; Severn Trent water rates from an archived copy of 14 May 2026.",
+      "official_value": "per m3 and fixed charges for Thames, United Utilities, Yorkshire, Northumbrian, Severn Trent; water only: Essex & Suffolk, South Staffs; sewerage only: Anglian",
+      "confidence": "high",
+      "changes_next_fy": "February 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "water_usage_metered_per_person",
+      "value": "122",
+      "unit": "litres/day",
+      "law": "Discover Water, April 2024 to March 2025",
+      "theme": "water",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/water-bills.ts",
+        "src/components/calculators/WaterBillCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.discoverwater.co.uk/amount-we-use",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Customers with a meter; 137 for everyone.",
+      "official_value": "122",
+      "confidence": "high",
+      "changes_next_fy": "2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "student_reduced_rate_loan_2026",
+      "value": "home 2122; away 2828; London 3970; final year 1609 / 2204 / 3039",
+      "unit": "GBP/year",
+      "law": "Education (Student Support) Regulations 2011, reg 80",
+      "theme": "students",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentAllowanceCalculator.tsx",
+        "src/components/calculators/UniversityCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2011/1986/part/6",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "For years on the NHS Bursary.",
+      "official_value": "home 2122; away 2828; London 3970; final year 1609 / 2204 / 3039",
+      "confidence": "high",
+      "changes_next_fy": "2027/28",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "nhs_bursary_medical_2026",
+      "value": "1081 grant plus up to 2384 home, 2855 away, 3447 London",
+      "unit": "GBP/year",
+      "law": "NHSBSA NHS Bursary 2026/27",
+      "theme": "students",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentAllowanceCalculator.tsx",
+        "src/components/calculators/UniversityCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhsbsa.nhs.uk/nhs-bursary-students",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Means tested from £28,166 of household income.",
+      "official_value": "1081 grant plus up to 2384 home, 2855 away, 3447 London",
+      "confidence": "high",
+      "changes_next_fy": "2027/28",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "student_benefits_loan_2026",
+      "value": "home 10757; away 12345; London 15415",
+      "unit": "GBP/year",
+      "law": "Education (Student Support) Regulations 2011",
+      "theme": "students",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2011/1986/part/6",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Maximum loan for students who can get benefits.",
+      "official_value": "home 10757; away 12345; London 15415",
+      "confidence": "medium",
+      "changes_next_fy": "2027/28",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "tax_credits_dispute_deadline",
+      "value": "3 months to dispute an overpayment; 30 days for a mandatory reconsideration",
+      "unit": "rule",
+      "law": "HMRC, tax credits overpayments",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-credits-overpayments",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Late reconsideration possible up to 13 months after the decision.",
+      "official_value": "3 months to dispute an overpayment; 30 days for a mandatory reconsideration",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "citizenship_absence_normally_overlooked",
+      "value": "480 days (5 years) or 300 (3 years); 100 in the last year; up to 900 / 540 with other links",
+      "unit": "days",
+      "law": "Home Office, naturalisation as a British citizen by discretion",
+      "theme": "immigration",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/UKCitizenshipCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/naturalisation-as-a-british-citizen-by-discretion-nationality-policy-guidance",
+      "status": "current",
+      "change_frequency": "",
+      "note": "Limits themselves stay 450 / 270 / 90.",
+      "official_value": "480 days (5 years) or 300 (3 years); 100 in the last year; up to 900 / 540 with other links",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "citizenship_presence_day",
+      "value": "in the UK exactly 5 years (3 for a spouse) before the application is received",
+      "unit": "rule",
+      "law": "British Nationality Act 1981 Sch 1",
+      "theme": "immigration",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/UKCitizenshipCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1981/61/schedule/1",
+      "status": "current",
+      "change_frequency": "",
+      "note": "The tool now asks when the person came to live in the UK.",
+      "official_value": "in the UK exactly 5 years (3 for a spouse) before the application is received",
+      "confidence": "high",
+      "changes_next_fy": "",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "citizenship_irish_route_fee",
+      "value": "853",
+      "unit": "GBP",
+      "law": "British Nationality (Irish Citizens) Act 2024",
+      "theme": "immigration",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/apply-citizenship-irish-citizen",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "£723 to apply and the £130 ceremony.",
+      "official_value": "853",
+      "confidence": "high",
+      "changes_next_fy": "April 2027",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39"
+    },
+    {
+      "key": "teacher_bursary_from_aug_2027",
+      "value": "18000 relevant / 10000 unrelated degree; languages 10000; music, RE, citizenship 5000; biology, geography none",
+      "unit": "GBP",
+      "law": "DfE funding manual 2027 to 2028",
+      "theme": "public_pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/funding-initial-teacher-training-itt/funding-initial-teacher-training-itt-2027-to-2028-academic-year",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Courses starting 1 August 2027 to 31 July 2028. Earlier starts keep the 2026/27 rates.",
+      "official_value": "18000 relevant / 10000 unrelated degree; languages 10000; music, RE, citizenship 5000; biology, geography none",
+      "confidence": "high",
+      "changes_next_fy": "1 August 2027: becomes the main rate",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39, second look"
+    },
+    {
+      "key": "student_reduced_rate_loan_final_year_2026",
+      "value": "1609 home / 2204 elsewhere / 3039 London",
+      "unit": "GBP",
+      "law": "Education (Student Support) Regulations 2011 reg 80(2)(a), SI 2026/130",
+      "theme": "public_pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentAllowanceCalculator.tsx",
+        "src/components/calculators/UniversityCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/130/made",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "NHS Bursary years, final year of the course.",
+      "official_value": "1609 home / 2204 elsewhere / 3039 London",
+      "confidence": "high",
+      "changes_next_fy": "2027/28 regulations",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39, second look"
+    },
+    {
+      "key": "nhs_bursary_tuition_contribution",
+      "value": "9790 undergraduate / 3930 graduate entry",
+      "unit": "GBP",
+      "law": "NHS Bursary Scheme Rules 2026/27",
+      "theme": "public_pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nhsbsa.nhs.uk/nhs-bursary-students",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Application due within 9 months of the start of the academic year.",
+      "official_value": "9790 undergraduate / 3930 graduate entry",
+      "confidence": "high",
+      "changes_next_fy": "2027/28 rules",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39, second look"
+    },
+    {
+      "key": "childcare_grant_income_limits",
+      "value": "20107.23 one child / 28914.47 two or more",
+      "unit": "GBP",
+      "law": "Student finance, Childcare Grant",
+      "theme": "public_pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/childcare-grant/eligibility",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Nannies excluded since 1 August 2026.",
+      "official_value": "20107.23 one child / 28914.47 two or more",
+      "confidence": "high",
+      "changes_next_fy": "2027/28 academic year",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39, second look"
+    },
+    {
+      "key": "water_litres_per_person_unmetered",
+      "value": "175",
+      "unit": "litres per person per day",
+      "law": "Discover Water, April 2024 to March 2025",
+      "theme": "other",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/water-bills.ts",
+        "src/components/calculators/WaterBillCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.discoverwater.co.uk/amount-we-use",
+      "status": "current",
+      "change_frequency": "annually",
+      "note": "Homes with a meter: 122.",
+      "official_value": "175",
+      "confidence": "high",
+      "changes_next_fy": "Discover Water yearly update",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39, second look"
+    },
+    {
+      "key": "boe_quoted_credit_card_rate",
+      "value": "25.09",
+      "unit": "%",
+      "law": "Bank of England series IUMCCTL",
+      "theme": "other",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.bankofengland.co.uk/boeapps/database/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "November 2026. 24.89 in October, 24.72 in September.",
+      "official_value": "25.09",
+      "confidence": "high",
+      "changes_next_fy": "monthly series",
+      "verified_date": "2026-12-26",
+      "verify_method": "calkcheck 2026-12-26 r39, second look"
     }
   ],
   "status_summary": {

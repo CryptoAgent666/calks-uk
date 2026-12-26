@@ -4,11 +4,11 @@
  * market figure the page quotes lives here; change it here and nowhere else.
  *
  * Model: BASE_PREMIUM[age] x regionFactor(region) x COVER_FACTOR[cover]
- *        x (1 + (group - BASE_GROUP) x GROUP_STEP) x mileageFactor(miles) x (1 - NCB_DISCOUNT[years])
+ *        x groupFactor(group) x mileageFactor(miles) x (1 - NCB_DISCOUNT[years])
  */
 
 export type CoverType = 'comprehensive' | 'tpft' | 'tpo'
-export type AgeGroup = '17-20' | '21-29' | '30-39' | '40-49' | '50-59' | '60-69' | '70+'
+export type AgeGroup = '17-20' | '21-29' | '30-39' | '40-49' | '50-59' | '60-69' | '70-79' | '80+'
 
 // ── Market anchors the model is calibrated to ─────────────────────────────────────────────
 // ABI Motor Insurance Premium Tracker: average comprehensive price paid, Q3 2026 (July to September),
@@ -77,45 +77,93 @@ export function regionFactor(region: Region) {
 
 // MoneySuperMarket: median annual price of comprehensive policies sold through it, October 2026
 // (one driver with a full licence for at least a year). https://www.moneysupermarket.com/car-insurance/groups/
+// Read 26 December 2026.
 export const MSM_GROUP_BAND_MEDIANS: { band: string; median: number }[] = [
   { band: '1-10', median: 418.16 },
-  { band: '11-20', median: 483.32 },
-  { band: '21-30', median: 537.81 },
+  { band: '11-20', median: 482.97 },
+  { band: '21-30', median: 538.04 },
   { band: '31-40', median: 644.34 },
   { band: '41-50', median: 789.61 },
 ]
 
 // ── Calibration ───────────────────────────────────────────────────────────────────────────
-// Annual comprehensive premium before no-claims discount, for a group 15 car doing 6,000-10,000
+// Annual comprehensive premium before no-claims discount, for a group 15 car doing 5,001-10,000
 // miles, at the UK average for location, as a price paid (which includes 12% Insurance Premium Tax).
-// Calibrated so that each age band, at a typical no-claims record for that age, lands near
-// Confused.com's Q3 2026 average quote by age scaled to price paid (x0.79 = ABI £562 / Confused £713),
-// and the default profile (30-39, 5 years NCB) matches the ABI average.
+// Calibrated so that each age band, at a typical no-claims record for that age (17-20: none or 1 year,
+// 21-29: 2, 30-39: 5, 40 and over: 9+), lands near two published figures: Confused.com's Q3 2026 average
+// quote by age scaled to price paid (x0.79 = ABI £562 / Confused £713) and MSM_PAID_BY_AGE below.
 export const BASE_PREMIUM: Record<AgeGroup, number> = {
-  '17-20': 1500, '21-29': 1450, '30-39': 1400, '40-49': 1350, '50-59': 1075, '60-69': 900, '70+': 950,
+  '17-20': 1600, '21-29': 1220, '30-39': 840, '40-49': 740, '50-59': 590, '60-69': 510, '70-79': 545, '80+': 735,
 }
+
+/** MoneySuperMarket medians by age. 17-39: all comprehensive policies sold, October 2026 (groups page). 40 and over: petrol cars, August to October 2026 (over-70 page). */
+export const MSM_PAID_BY_AGE: { band: string; median: number; basis: string }[] = [
+  { band: '17-19', median: 1620.41, basis: 'October 2026' },
+  { band: '20-29', median: 986.90, basis: 'October 2026' },
+  { band: '30-39', median: 624.49, basis: 'October 2026' },
+  { band: '40-49', median: 491, basis: 'petrol cars, August to October 2026' },
+  { band: '50-59', median: 388, basis: 'petrol cars, August to October 2026' },
+  { band: '60-69', median: 341, basis: 'petrol cars, August to October 2026' },
+  { band: '70-79', median: 377, basis: 'petrol cars, August to October 2026' },
+  { band: '80 and over', median: 525, basis: 'petrol cars, August to October 2026' },
+]
+
+/** MoneySuperMarket median by years since the driver got a full licence, October 2026: https://www.moneysupermarket.com/car-insurance/new-drivers/ */
+export const MSM_PAID_BY_LICENCE_YEARS: { years: string; median: number }[] = [
+  { years: 'Less than 1 year', median: 1535.26 },
+  { years: '1 year', median: 1268.27 },
+  { years: '2 years', median: 1088.02 },
+  { years: '5 years', median: 787.57 },
+  { years: '10 years', median: 659.10 },
+]
 
 // For the same driver, cover levels price closely. Third party only is often dearer than
 // comprehensive because riskier drivers choose it. These factors are the calculator's own assumption.
 export const COVER_FACTOR: Record<CoverType, number> = { comprehensive: 1.0, tpft: 0.95, tpo: 1.05 }
 
-// No-claims discount by claim-free years, capped at 60% from year five (a typical scale, not one insurer's).
-export const NCB_DISCOUNT: Record<number, number> = { 0: 0, 1: 0.25, 2: 0.35, 3: 0.45, 4: 0.52, 5: 0.60 }
-export const MAX_NCB_YEARS = 5
+// No-claims discount by claim-free years: the mean, to a whole per cent, of the four private car tables of average
+// discounts for 2025 that we could open. The CMA's Private Motor Insurance Market Investigation Order 2015 makes
+// insurers publish them. For 1 to 9+ years:
+//   Admiral              16 16 16 16 16 16 16 16 18
+//   Ageas Direct         18 24 30 31 33 34 35 36 37
+//   Ageas Private Car     8 12 16 16 18 21 22 26 32
+//   Covéa                 9 25 22 23 26 29 29 29 38
+// Ageas also publishes 28 to 56% for "Optima Plus and Van Guard", left out because it mixes cars with vans.
+// New tables come out each spring:
+// https://mktgblobpubaccess1.blob.core.windows.net/eui-pdf-assets/admiral/AD-003-040-Your-Car-Insurance-Guide.pdf
+// https://www.ageas.co.uk/claims/no-claims-discount/ and https://www.coveainsurance.co.uk/brokers/cma-guide/
+export const NCB_DISCOUNT: Record<number, number> = { 0: 0, 1: 0.13, 2: 0.19, 3: 0.21, 4: 0.22, 5: 0.23, 6: 0.25, 7: 0.26, 8: 0.27, 9: 0.31 }
+export const MAX_NCB_YEARS = 9
+/** Nobody aged 17-20 can have more than three full claim-free years as a driver */
+export const MAX_NCB_YEARS_17_20 = 3
 
-// Insurance group 1-50: each group above or below 15 moves the premium by 3% (the calculator's assumption)
 export const BASE_GROUP = 15
-export const GROUP_STEP = 0.03
 
+// Mileage: MoneySuperMarket found that cutting 10,000 miles to 2,000 saves the same driver 3% on average. Its
+// medians hardly move up to 20,000 miles, then run about 12% higher at 20,001-30,000 and 32% at 30,001-40,000.
+// https://www.moneysupermarket.com/car-insurance/what-impact-does-mileage-have-on-car-insurance-premiums/
 export function mileageFactor(miles: number) {
-  if (miles < 6000) return 0.92
+  if (miles <= 5000) return 0.97
   if (miles <= 10000) return 1.0
-  if (miles <= 15000) return 1.08
-  return 1.15
+  if (miles <= 20000) return 1.03
+  if (miles <= 30000) return 1.12
+  return 1.3
+}
+
+// Insurance group 1-50: MoneySuperMarket's median for each band of ten groups, placed at the middle of the band
+// and joined by straight lines, against group 15. To two decimals, so the page's sums can be followed by hand.
+const GROUP_POINTS = MSM_GROUP_BAND_MEDIANS.map((b, i) => ({ mid: 5.5 + i * 10, median: b.median }))
+
+function medianAtGroup(group: number) {
+  const next = GROUP_POINTS.findIndex((p) => p.mid >= group)
+  const i = next === -1 ? GROUP_POINTS.length - 1 : Math.max(next, 1)
+  const a = GROUP_POINTS[i - 1]
+  const b = GROUP_POINTS[i]
+  return a.median + ((group - a.mid) * (b.median - a.median)) / (b.mid - a.mid)
 }
 
 export function groupFactor(carGroup: number) {
-  return 1 + (carGroup - BASE_GROUP) * GROUP_STEP
+  return Math.round((medianAtGroup(carGroup) / medianAtGroup(BASE_GROUP)) * 100) / 100
 }
 
 /** Pure premium estimate; the calculator and the page tables all call this. */
@@ -129,13 +177,13 @@ export function estimatePremium(ageGroup: AgeGroup, cover: CoverType, ncbYears: 
   const netPremium = grossPremium - discount
   const monthlyPremium = netPremium / 12
 
-  return { grossPremium, discount, netPremium, monthlyPremium, ncbPct: ncbDiscount * 100 }
+  return { grossPremium, discount, netPremium, monthlyPremium, ncbPct: Math.round(ncbDiscount * 100) }
 }
 
 /** Profile behind the page's tables: the calculator's own defaults. */
 export const GROUP_TABLE_PROFILE = { age: '30-39' as AgeGroup, cover: 'comprehensive' as CoverType, ncbYears: 5, miles: 8_000 }
-// Groups 23 and 34 are included because people search for them by name
-export const GROUP_TABLE_GROUPS = [1, 5, 10, 15, 20, 23, 25, 30, 34, 35, 40, 45, 50]
+// Groups 12, 13, 14, 16, 23 and 34 are included because people search for them by name
+export const GROUP_TABLE_GROUPS = [1, 5, 10, 12, 13, 14, 15, 16, 20, 23, 25, 30, 34, 40, 45, 50]
 
 const gbp = (n: number) => '£' + Math.round(n).toLocaleString('en-GB')
 const gbp10 = (n: number) => '£' + (Math.round(n / 10) * 10).toLocaleString('en-GB')
@@ -158,7 +206,7 @@ export function carInsuranceGroupTableHtml() {
   const msmRows = MSM_GROUP_BAND_MEDIANS.map((b) => `<tr><td>Groups ${b.band}</td><td>${gbp2(b.median)}</td></tr>`).join('')
   const msmLow = MSM_GROUP_BAND_MEDIANS[0]
   const msmHigh = MSM_GROUP_BAND_MEDIANS[MSM_GROUP_BAND_MEDIANS.length - 1]
-  return `<p>These are this calculator's own estimates, not quotes from any insurer, for one fixed profile: a driver aged ${p.age} at the UK average for location, comprehensive cover, ${p.ncbYears} years of no-claims bonus (a ${ncbPct}% discount) and ${p.miles.toLocaleString('en-GB')} miles a year. Each group above or below ${BASE_GROUP} moves the premium by ${Math.round(GROUP_STEP * 100)}%, so a group ${topGroup} car costs about ${groupFactor(topGroup).toFixed(2)} times as much as a group ${BASE_GROUP} car on the same record.</p><table><thead><tr><th>Insurance group</th><th>Cost factor against group ${BASE_GROUP}</th><th>Before no-claims discount</th><th>Estimated annual premium</th><th>Monthly equivalent</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs">Rounded to the nearest £10. The group ${BASE_GROUP} row is the calculator's default and sits close to the ABI average price paid of £${ABI_AVERAGE_PAID} (${ABI_AVERAGE_PAID_PERIOD}).</p><p>For comparison, MoneySuperMarket publishes the median price of the comprehensive policies it sold in October 2026 for each band of groups:</p><table><thead><tr><th>Insurance groups</th><th>Median annual price, October 2026</th></tr></thead><tbody>${msmRows}</tbody></table><p>Those medians rise more gently, from ${gbp2(msmLow.median)} to ${gbp2(msmHigh.median)}, but they compare different drivers as well as different cars. The calculator holds the driver constant and changes only the car, which is the question most people are asking when they look up a group.</p>`
+  return `<p>These are this calculator's own estimates, not quotes from any insurer, for one fixed profile: a driver aged ${p.age} at the UK average for location, comprehensive cover, ${p.ncbYears} years of no-claims bonus (a ${ncbPct}% discount) and ${p.miles.toLocaleString('en-GB')} miles a year. The group factors follow the prices in the second table, so a group ${topGroup} car comes to about ${groupFactor(topGroup).toFixed(2)} times the price of a group ${BASE_GROUP} car and a group 1 car to about ${groupFactor(1).toFixed(2)} times.</p><table><thead><tr><th>Insurance group</th><th>Cost factor against group ${BASE_GROUP}</th><th>Before no-claims discount</th><th>Estimated annual premium</th><th>Monthly equivalent</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs">Rounded to the nearest £10. The group ${BASE_GROUP} row is the calculator's default.</p><p>MoneySuperMarket publishes the median price of the comprehensive policies it sold in October 2026 for each band of groups, across all ages:</p><table><thead><tr><th>Insurance groups</th><th>Median annual price, October 2026</th></tr></thead><tbody>${msmRows}</tbody></table><p>The step from ${gbp2(msmLow.median)} to ${gbp2(msmHigh.median)} is smaller than many people expect. These prices compare different drivers as well as different cars, so if new drivers tend to pick low groups, the gap for one driver is wider than this. We found no published figures for the same driver across groups.</p>`
 }
 
 /** Static HTML for the "average cost by age" table, from the Confused.com price index. */
@@ -169,6 +217,18 @@ export function carInsuranceAgeTableHtml() {
     return `<tr><td><strong>${r.band}</strong></td><td>${gbp(r.sep2025)}</td><td><strong>${gbp(r.sep2026)}</strong></td><td>${signedGbp(change)} (${pct > 0 ? '+' : ''}${pct.toFixed(0)}%)</td><td>${gbp(r.sep2026 / 12)}</td></tr>`
   }).join('')
   return `<table><thead><tr><th>Driver age</th><th>Average quote, Sep 2025</th><th>Average quote, Sep 2026</th><th>Change on a year</th><th>Per month (÷12)</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">Confused.com Car Insurance Price Index with WTW, ${CONFUSED_PERIOD}: the average of the five cheapest quotes for a new comprehensive policy, published 23 September 2026. Quotes for new policies run above what drivers pay on average, which the ABI puts at £${ABI_AVERAGE_PAID} (${ABI_AVERAGE_PAID_PERIOD}). The monthly column divides the annual price by 12; paying by instalments usually costs more.</p>`
+}
+
+/** Static HTML: median price paid by age (MoneySuperMarket). */
+export function carInsurancePaidByAgeTableHtml() {
+  const rows = MSM_PAID_BY_AGE.map((r) => `<tr><td><strong>${r.band}</strong></td><td><strong>${gbp(r.median)}</strong></td><td>${gbp(r.median / 12)}</td><td>${r.basis}</td></tr>`).join('')
+  return `<table><thead><tr><th>Driver age</th><th>Median price paid a year</th><th>Per month (÷12)</th><th>Policies sold</th></tr></thead><tbody>${rows}</tbody></table>`
+}
+
+/** Static HTML: median price paid by years since the driver got a full licence (MoneySuperMarket). */
+export function carInsuranceNewDriverTableHtml() {
+  const rows = MSM_PAID_BY_LICENCE_YEARS.map((r) => `<tr><td><strong>${r.years}</strong></td><td><strong>${gbp(r.median)}</strong></td><td>${gbp(r.median / 12)}</td></tr>`).join('')
+  return `<table><thead><tr><th>Full licence held for</th><th>Median price paid a year</th><th>Per month (÷12)</th></tr></thead><tbody>${rows}</tbody></table>`
 }
 
 /** Static HTML for the young-driver section: single ages from the same index. */

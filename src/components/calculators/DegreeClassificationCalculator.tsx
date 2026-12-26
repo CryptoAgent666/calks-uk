@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import ShareRow, { useUrlParam } from '@/components/ShareRow'
 import {
   HONOURS_BANDS,
@@ -41,7 +41,7 @@ const toNum = (s: string) => {
 
 /** Module list is kept as "mark x credits" tokens so a share link can carry it: "68x30,72x30" */
 const parseModules = (s: string): ModuleRow[] =>
-  s
+  s && s !== 'none'
     ? s.split(',').map((tok) => {
         const [m, c] = tok.split('x')
         const credits = parseInt(c ?? '', 10)
@@ -55,6 +55,12 @@ const parseModes = (s: string): Record<Level, Mode> => {
   return { 4: pick(0, 'average'), 5: pick(1, 'average'), 6: pick(2, 'modules') }
 }
 const encodeModes = (m: Record<Level, Mode>) => LEVELS.map((l) => (m[l] === 'modules' ? 'm' : 'a')).join(',')
+const DEFAULT_CREDITS = '120,120,120'
+const parseCredits = (s: string): Record<Level, string> => {
+  const [c4, c5, c6] = s.split(',')
+  return { 4: c4 ?? '120', 5: c5 ?? '120', 6: c6 ?? '120' }
+}
+const encodeCredits = (c: Record<Level, string>) => LEVELS.map((l) => c[l]).join(',')
 
 export default function DegreeClassificationCalculator() {
   const [presetId, setPresetId] = useUrlParam('w', DEFAULT_PRESET_ID)
@@ -69,12 +75,16 @@ export default function DegreeClassificationCalculator() {
   const [m4, setM4] = useUrlParam('m4', '')
   const [m5, setM5] = useUrlParam('m5', '')
   const [m6, setM6] = useUrlParam('m6', '68x30,72x30')
-  // Credits covered by a year average, and credits in the whole year, are local to the session
-  const [covered, setCovered] = useState<Record<Level, string>>({ 4: '120', 5: '120', 6: '120' })
-  const [inYear, setInYear] = useState<Record<Level, string>>({ 4: '120', 5: '120', 6: '120' })
+  // Credits covered by a year average, and credits in the whole year, one figure per level: "120,60,120"
+  const [coveredStr, setCoveredStr] = useUrlParam('cv', DEFAULT_CREDITS)
+  const [inYearStr, setInYearStr] = useUrlParam('cy', DEFAULT_CREDITS)
+  const covered = useMemo(() => parseCredits(coveredStr), [coveredStr])
+  const inYear = useMemo(() => parseCredits(inYearStr), [inYearStr])
+  const setCovered = (v: Record<Level, string>) => setCoveredStr(encodeCredits(v))
+  const setInYear = (v: Record<Level, string>) => setInYearStr(encodeCredits(v))
 
   const modes = parseModes(modesStr)
-  const averages: Record<Level, string> = { 4: a4, 5: a5, 6: a6 }
+  const averages: Record<Level, string> = { 4: a4, 5: a5 === 'none' ? '' : a5, 6: a6 }
   const setAverage: Record<Level, (v: string) => void> = { 4: setA4, 5: setA5, 6: setA6 }
   const moduleStrs: Record<Level, string> = { 4: m4, 5: m5, 6: m6 }
   const setModuleStr: Record<Level, (v: string) => void> = { 4: setM4, 5: setM5, 6: setM6 }
@@ -317,7 +327,7 @@ export default function DegreeClassificationCalculator() {
           </p>
         </div>
 
-        <ShareRow params={{ w: presetId, ...(isCustom ? { w4, w5, w6 } : {}), target: targetKey, md: modesStr, a4, a5, a6, m4, m5, m6 }} />
+        <ShareRow params={{ w: presetId, ...(isCustom ? { w4, w5, w6 } : {}), target: targetKey, md: modesStr, a4, a5: a5 || 'none', a6, m4, m5, m6: m6 || 'none', ...(coveredStr !== DEFAULT_CREDITS ? { cv: coveredStr } : {}), ...(inYearStr !== DEFAULT_CREDITS ? { cy: inYearStr } : {}) }} />
       </div>
     </div>
   )

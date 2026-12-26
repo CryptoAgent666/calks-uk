@@ -43,7 +43,7 @@ const schemas = [
 
       <!-- Search -->
       <div class="mt-8 max-w-xl mx-auto">
-        <HomeSearch client:load calculators={CALCULATORS.map(c => ({ slug: c.slug, title: c.title, description: c.description, category: c.category }))} />
+        <HomeSearch client:load />
       </div>
 
       <!-- Favourites + recently used (renders nothing on first visit) -->
@@ -102,11 +102,6 @@ const schemas = [
                     {calc.financialYear && (
                       <span class="inline-flex items-center rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary shrink-0">
                         {calc.financialYear}
-                      </span>
-                    )}
-                    {calc.isTrending && (
-                      <span class="inline-flex items-center rounded bg-orange-100 dark:bg-orange-950 px-1.5 py-0.5 text-xs font-medium text-orange-700 dark:text-orange-400 shrink-0">
-                        New
                       </span>
                     )}
                   </div>

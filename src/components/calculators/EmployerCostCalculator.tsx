@@ -154,7 +154,7 @@ export default function EmployerCostCalculator() {
           </table>
           <div className="rounded-xl border border-border p-4 text-xs text-muted-foreground space-y-1">
             <p>The Employment Allowance applies once to the whole business, so tick it only if your other staff have not used it up. You cannot claim if more than half your work is in the public sector (charities excepted), if your company&rsquo;s sole director is its only employee liable for employer NI, or for household staff other than care or support workers. It covers NI on pay, not the Class 1A on benefits.</p>
-            {cat.note && <p>{cat.note}</p>}
+            {cat.note && <p>{cat.note}{category === 'under21' && s >= AE_TRIGGER && result.pension > 0 ? ` Without it the total is ${formatCurrency(result.totalCost - result.pension)}.` : ''}</p>}
             {s < AE_TRIGGER && result.pension > 0 && (
               <p>Below the £10,000 auto-enrolment earnings trigger the worker is not enrolled automatically. {s > QE_LOWER ? 'The employer pension is due only if they opt in.' : `At £${QE_LOWER.toLocaleString('en-GB')} or less you do not have to contribute even if they join.`} Without it the total is {formatCurrency(result.totalCost - result.pension)}.</p>
             )}

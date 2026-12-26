@@ -26,7 +26,7 @@ import { execSync, spawn } from 'node:child_process'
 import { mkdirSync, writeFileSync, rmSync, existsSync, statSync, readFileSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { datePages, fingerprints, previousDates, stampSitemaps } from './page-dates.mjs'
+import { datePages, fingerprints, previousDates, stampSitemaps, withOldBadge } from './page-dates.mjs'
 
 const ROOT = process.cwd()
 const DIST = resolve(ROOT, 'dist')
@@ -126,7 +126,7 @@ async function main() {
 
   // 2b. sitemap dates: today only for pages whose content changed since the last deploy
   const today = d.toISOString().slice(0, 10) // UTC, so never ahead of the search engines
-  const dates = datePages(fingerprints(ROOT), await previousDates(ROOT, SITE), today)
+  const dates = datePages(fingerprints(ROOT), await previousDates(ROOT, SITE), today, fingerprints(ROOT, withOldBadge))
   console.log(`   Sitemap dates: ${stampSitemaps(ROOT, dates.pages)} pages, ${dates.changed.length} changed since the last deploy`)
   if (dates.changed.length > 150) console.warn('   ⚠ That is a large part of the site. If only shared text changed (disclaimer, byline, menus), these dates say more than is true: press Ctrl+C and check scripts/page-dates.mjs.')
 
