@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { weeklyChildBenefit } from '@/data/child-benefit'
 import { formatCurrency } from '@/utils'
 import { lhaMonthly } from '@/data/lha-rates'
 import LhaPicker, { usualLhaSize } from '../LhaPicker'
@@ -44,14 +45,9 @@ const BENEFIT_CAP = {
 // Net monthly earnings of 16 hrs × NLW £12.71 × 52 ÷ 12 = £881.23, with the pence dropped, so £881
 // or more (UC Regs 2013 reg 82(1)(a), and reg 6(1A)(za) for the rounding; gov.uk/benefit-cap gives £881)
 const CAP_EARNINGS_EXEMPTION = Math.floor(16 * 12.71 * 52 / 12)
-// Child Benefit counts towards the cap (2026/27 weekly rates, converted to monthly)
-const CB_FIRST_WEEKLY = 27.05
-const CB_ADDITIONAL_WEEKLY = 17.90
-
+// Child Benefit counts towards the cap (weekly rates converted to monthly)
 function monthlyChildBenefit(children: number) {
-  if (children < 1) return 0
-  const weekly = CB_FIRST_WEEKLY + (children - 1) * CB_ADDITIONAL_WEEKLY
-  return Math.round(weekly * 52 / 12 * 100) / 100
+  return Math.round(weeklyChildBenefit(children) * 52 / 12 * 100) / 100
 }
 
 type Status = 'single_under25' | 'single_25plus' | 'couple_under25' | 'couple_25plus'

@@ -100,7 +100,7 @@ export default function CreditCardRepaymentCalculator() {
             <p>Monthly interest rate: {(result.monthlyRate * 100).toFixed(3)}%, so month 1 interest is {formatCurrency(result.firstInterest)}.</p>
             <p>Paying only the minimum (interest plus {MIN_PCT}% of the balance, at least £{MIN_FLOOR}, starting at {formatCurrency(result.firstMinimum)}): {result.minimum.cleared ? fmtTerm(result.minimum.years, result.minimum.remainingMonths) : `not repaid within ${MAX_MONTHS / 12} years`} and <span className="font-medium text-foreground">{formatCurrency(result.minimum.totalInterest)}</span> of interest.</p>
             {p < result.firstMinimum ? (
-              <p className="text-destructive">Your payment is below the likely month-1 minimum of {formatCurrency(result.firstMinimum)}.</p>
+              <p className="text-destructive">Your payment is below the likely month-1 minimum of {formatCurrency(result.firstMinimum)}, so the card issuer would treat it as a missed payment. If you cannot pay more, tell the issuer and get free advice from StepChange (0800 138 1111, all of the UK).</p>
             ) : result.cleared && result.interestSaved > 0 ? (
               <p>Paying {formatCurrency(p)} a month instead saves <span className="font-medium text-foreground">{formatCurrency(result.interestSaved)}</span> of interest.</p>
             ) : null}
@@ -108,7 +108,7 @@ export default function CreditCardRepaymentCalculator() {
         </div>
       )}
       {result && 'error' in result && (
-        <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">{result.error}</div>
+        <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive"><p>{result.error}</p><p className="mt-1">If you cannot pay more than this, get free debt advice from StepChange: 0800 138 1111 or stepchange.org (all of the UK).</p></div>
       )}
     </div>
   )

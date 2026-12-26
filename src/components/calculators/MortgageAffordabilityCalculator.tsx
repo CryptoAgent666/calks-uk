@@ -21,13 +21,14 @@ function calculate(income1: number, income2: number, deposit: number, multiplier
   const commitmentCut = Math.min(Math.max(commitments, 0) * factor, incomeBorrow)
   const incomeLimit = incomeBorrow - commitmentCut
   const depositLimit = Math.max(deposit, 0) * (100 - MIN_DEPOSIT_PCT) / MIN_DEPOSIT_PCT
-  const maxBorrow = Math.min(incomeLimit, depositLimit)
-  const limitedBy: 'income' | 'deposit' = depositLimit < incomeLimit ? 'deposit' : 'income'
+  const noDeposit = deposit <= 0 // nothing entered yet: show what the income allows and the deposit that loan needs
+  const maxBorrow = noDeposit ? incomeLimit : Math.min(incomeLimit, depositLimit)
+  const limitedBy: 'income' | 'deposit' = !noDeposit && depositLimit < incomeLimit ? 'deposit' : 'income'
   const maxPropertyPrice = maxBorrow + Math.max(deposit, 0)
   const ltv = maxPropertyPrice > 0 ? ((maxBorrow / maxPropertyPrice) * 100) : 0
   const monthlyPayment = maxBorrow / factor
 
-  return { totalIncome, incomeBorrow, commitmentCut, incomeLimit, depositLimit, maxBorrow, limitedBy, maxPropertyPrice, deposit, ltv, monthlyPayment }
+  return { totalIncome, incomeBorrow, commitmentCut, incomeLimit, depositLimit, noDeposit, maxBorrow, limitedBy, maxPropertyPrice, deposit, ltv, monthlyPayment }
 }
 
 export default function MortgageAffordabilityCalculator() {
@@ -91,20 +92,33 @@ export default function MortgageAffordabilityCalculator() {
       {result.totalIncome > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Maximum Property Price</p>
+            <p className="text-sm text-muted-foreground">{result.noDeposit ? 'You Could Borrow Up To' : 'Maximum Property Price'}</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.maxPropertyPrice)}</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">You Could Borrow</p><p className="text-lg font-bold">{formatCurrency(result.maxBorrow)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Your Deposit</p><p className="text-lg font-bold">{formatCurrency(result.deposit)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">LTV Ratio</p><p className="text-lg font-bold">{result.ltv.toFixed(0)}%</p></div>
+            {(result.noDeposit
+              ? [
+                  ['5% Deposit Needed', formatCurrency(Math.ceil(result.maxBorrow / 19))],
+                  ['10% Deposit Needed', formatCurrency(Math.ceil(result.maxBorrow / 9))],
+                  ['Price at 5% Deposit', formatCurrency(Math.round(result.maxBorrow / 0.95))],
+                ]
+              : [
+                  ['You Could Borrow', formatCurrency(result.maxBorrow)],
+                  ['Your Deposit', formatCurrency(result.deposit)],
+                  ['LTV Ratio', `${result.ltv.toFixed(0)}%`],
+                ]
+            ).map(([label, value]) => (
+              <div key={label} className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">{label}</p><p className="text-lg font-bold">{value}</p></div>
+            ))}
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Monthly Payment</p><p className="text-lg font-bold">{formatCurrency(result.monthlyPayment)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            {result.limitedBy === 'deposit' ? (
+            {result.incomeLimit <= 0 ? (
+              <p><span className="font-medium text-foreground">Limited by your commitments.</span> {m}x combined income of {formatCurrency(result.totalIncome)} is {formatCurrency(result.incomeBorrow)}, but the {formatCurrency(c)} a month you already pay out would repay at least that much on its own. Clearing or reducing a monthly payment is what raises this figure.</p>
+            ) : result.limitedBy === 'deposit' ? (
               <p><span className="font-medium text-foreground">Limited by your deposit.</span> Most lenders stop at {100 - MIN_DEPOSIT_PCT}% loan-to-value, so a {formatCurrency(d)} deposit supports a loan of up to {formatCurrency(result.depositLimit)}. Your income alone would allow {formatCurrency(result.incomeLimit)}.</p>
             ) : (
-              <p><span className="font-medium text-foreground">Limited by your income.</span> {m}x combined income of {formatCurrency(result.totalIncome)} is {formatCurrency(result.incomeBorrow)}{result.commitmentCut > 0 ? `, less ${formatCurrency(result.commitmentCut)} for ${formatCurrency(c)} a month of commitments` : ''}, plus your {formatCurrency(d)} deposit.</p>
+              <p><span className="font-medium text-foreground">Limited by your income.</span> {m}x combined income of {formatCurrency(result.totalIncome)} is {formatCurrency(result.incomeBorrow)}{result.commitmentCut > 0 ? `, less ${formatCurrency(result.commitmentCut)} for ${formatCurrency(c)} a month of commitments` : ''}{result.noDeposit ? `. Add your deposit to see the price you could pay. Most lenders want at least ${MIN_DEPOSIT_PCT}% of the price.` : `, plus your ${formatCurrency(d)} deposit.`}</p>
             )}
             <p className="mt-1">Monthly payment on a {TERM_YEARS}-year repayment mortgage at {AVG_RATE}%, the Moneyfacts average two-year fixed rate {MORTGAGE_AVG.asOf}. Commitments are deducted as the loan the same monthly sum would repay at that rate.</p>
             <p className="mt-1">Most UK lenders offer 4-4.5x income, and some high-street lenders go to 5-6x, depending on your income, deposit and the length of the fix. Each lender also runs its own affordability check, so real offers vary.</p>

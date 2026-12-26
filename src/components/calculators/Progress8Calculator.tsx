@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import ShareRow, { useUrlParam } from '@/components/ShareRow'
 import {
   GRADES, COMBINED_GRADES, NATIONAL_A8, SUBJECTS, DEFAULT_ROWS, attainment8, type Row, type SubjectType,
@@ -39,6 +39,8 @@ export default function Progress8Calculator() {
   const [reading, setReading] = useUrlParam('reading', '108')
   const [maths, setMaths] = useUrlParam('maths', '106')
   const [estimateInput, setEstimateInput] = useUrlParam('est', '')
+  // A shared link that carries an estimate opens in the estimate mode
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('est')) setKs2Mode('estimate') }, [])
 
   const addRow = () => setRows([...rows, { type: 'other', grade: '5' }])
   const removeRow = (i: number) => setRows(rows.filter((_, idx) => idx !== i))
@@ -71,7 +73,8 @@ export default function Progress8Calculator() {
   const gradesPerSlot = Math.abs(p8)
 
   const shareParams: Record<string, string> = { year, reading, maths }
-  if (a8Mode === 'score') shareParams.a8 = a8Input
+  // A score built from grades is shared as its total
+  shareParams.a8 = a8Mode === 'score' ? a8Input : String(built.total)
   if (ks2Mode === 'estimate') shareParams.est = estimateInput
 
   return (

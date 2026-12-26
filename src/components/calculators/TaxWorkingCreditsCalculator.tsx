@@ -67,7 +67,7 @@ export default function TaxWorkingCreditsCalculator() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-sm text-orange-800 dark:text-orange-300"><strong>Tax Credits ended on 5 April 2025.</strong> You can no longer make or hold a Working/Child Tax Credit claim — all claimants have moved to Universal Credit (or Pension Credit). The figures below are the final 2024/25 rates, kept for reference and back-year checks only. For current support, use Universal Credit.</div>
+      <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-sm text-orange-800 dark:text-orange-300"><strong>Tax credits ended on 5 April 2025. You cannot claim them.</strong> For help now, use the <a href="/calculator/universal-credit-calculator/" className="underline font-medium">Universal Credit calculator</a>, or <a href="/calculator/pension-credit-calculator/" className="underline font-medium">Pension Credit</a> if you are over State Pension age. This tool only checks an old award for 2024/25.</div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">Hours/Week</label><input type="number" min="0" max="60" value={hours} onChange={(e) => setHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Hours/Week" /></div>
         <div><label className="block text-sm font-medium mb-2">Children</label><input type="number" min="0" max="10" value={children} onChange={(e) => setChildren(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Children" /></div>
@@ -79,7 +79,7 @@ export default function TaxWorkingCreditsCalculator() {
 
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
-          <p className="text-sm text-muted-foreground">Estimated Annual Award</p>
+          <p className="text-sm text-muted-foreground">Old award for 2024/25 (no longer paid)</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.award)}</p>
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthly)}/month &middot; {formatCurrency(result.weekly)}/week</p>
         </div>
@@ -90,11 +90,11 @@ export default function TaxWorkingCreditsCalculator() {
             {result.childcareElement > 0 && <tr className="border-b border-border/50"><td className="py-2">Childcare Element (70%)</td><td className="text-right tabular-nums">{formatCurrency(result.childcareElement)}</td></tr>}
             <tr className="border-b border-border font-medium"><td className="py-2">Maximum Award</td><td className="text-right tabular-nums">{formatCurrency(result.maxTotal)}</td></tr>
             {result.taper > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income Taper (41% above £{result.threshold.toLocaleString('en-GB')})</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.taper)}</td></tr>}
-            <tr className="font-semibold"><td className="py-2 text-primary">Your Award</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.award)}</td></tr>
+            <tr className="font-semibold"><td className="py-2 text-primary">Award under the old rules</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.award)}</td></tr>
           </tbody>
         </table>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>Tax Credits were fully replaced by Universal Credit and closed on 5 April 2025. This tool now serves as a historical reference (final 2024/25 rates) — for current entitlement, check Universal Credit.</p>
+          <p>Your real award may differ. HMRC started from your income in the year before, and ignored the first £2,500 of any rise or fall during the year. It also worked day by day if your hours, children or childcare changed.</p>
           <p className="mt-2">Hours rules assume you are aged 25-59 without a disability: 30 hours a week without children, 16 as a lone parent, and 24 combined for a couple with children (one working 16+). The child element is paid for the first two children plus any born before 6 April 2017 (exceptions such as multiple births are not modelled), and the £545 family element only if a child was born before that date.</p>
         </div>
       </div>

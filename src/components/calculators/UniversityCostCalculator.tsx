@@ -9,21 +9,26 @@ const PLACEMENT_FEE = 2_010 // sandwich placement year, 2027/28 cap (£1,955 in 
 // Maximum maintenance loan 2026/27 (England, household income £25,000 or less), by where the student lives in term.
 const MAINTENANCE_LOANS: Record<string, number> = { london: 14_135, other: 10_830, parents: 9_118 }
 
+// Reduced-rate loan for a final year on the NHS Bursary, 2026/27 (Education (Student Support) Regulations 2011, reg 80(2)(a)).
+const NHS_FINAL_YEAR_LOANS: Record<string, number> = { london: 3_039, other: 2_204, parents: 1_609 }
+
 // feeYears: years charged at the full cap. loanYears: years on the full maintenance loan. The NHS Bursary pays
-// medicine and dentistry fees from year 5, when only a reduced maintenance loan is available.
-const COURSES: Record<string, { label: string; years: number; feeYears: number; loanYears: number; placement?: boolean }> = {
+// medicine and dentistry fees from year 5, when only a reduced maintenance loan is available. On a 5-year course
+// that is the final year.
+const COURSES: Record<string, { label: string; years: number; feeYears: number; loanYears: number; placement?: boolean; nhsFinalYear?: boolean }> = {
   y3: { label: '3 years', years: 3, feeYears: 3, loanYears: 3 },
   y4: { label: '4 years', years: 4, feeYears: 4, loanYears: 4 },
   y4p: { label: '4 years with a placement year', years: 4, feeYears: 3, loanYears: 4, placement: true },
   y5: { label: '5 years', years: 5, feeYears: 5, loanYears: 5 },
-  y5m: { label: '5 years (medicine or dentistry)', years: 5, feeYears: 4, loanYears: 4 },
+  y5m: { label: '5 years (medicine or dentistry)', years: 5, feeYears: 4, loanYears: 4, nhsFinalYear: true },
 }
 
 function calculate(course: string, location: string, monthlySpending: number) {
-  const { years, feeYears, loanYears, placement = false } = COURSES[course] ?? COURSES.y3
+  const { years, feeYears, loanYears, placement = false, nhsFinalYear = false } = COURSES[course] ?? COURSES.y3
   const tuitionTotal = FEE_2026_27 + FEE_2027_28 * (feeYears - 1) + (placement ? PLACEMENT_FEE : 0)
   const maintenanceLoan = MAINTENANCE_LOANS[location] ?? MAINTENANCE_LOANS.other
-  const totalMaintenanceLoan = maintenanceLoan * loanYears
+  const nhsLoan = nhsFinalYear ? (NHS_FINAL_YEAR_LOANS[location] ?? NHS_FINAL_YEAR_LOANS.other) : 0
+  const totalMaintenanceLoan = maintenanceLoan * loanYears + nhsLoan
 
   const monthlyLiving = monthlySpending * 9 // ~9 months per academic year
   const totalLiving = monthlyLiving * years
@@ -31,7 +36,7 @@ function calculate(course: string, location: string, monthlySpending: number) {
   // Living costs the maintenance loan does not cover, over the whole course
   const shortfall = Math.max(0, totalLiving - totalMaintenanceLoan)
 
-  return { tuitionTotal, maintenanceLoan, totalMaintenanceLoan, totalLiving, totalDebt, shortfall, monthlyLiving, years, loanYears, placement }
+  return { tuitionTotal, maintenanceLoan, totalMaintenanceLoan, totalLiving, totalDebt, shortfall, monthlyLiving, years, loanYears, placement, nhsLoan }
 }
 
 export default function UniversityCostCalculator() {
@@ -59,7 +64,7 @@ export default function UniversityCostCalculator() {
         <table className="w-full text-sm">
           <tbody>
             <tr className="border-b border-border/50"><td className="py-2">Tuition fees ({formatCurrency(FEE_2026_27)} in 2026/27, {formatCurrency(FEE_2027_28)} a year from 2027/28{result.placement ? `, placement year ${formatCurrency(PLACEMENT_FEE)}` : ''})</td><td className="text-right tabular-nums">{formatCurrency(result.tuitionTotal)}</td></tr>
-            <tr className="border-b border-border/50"><td className="py-2">Maintenance loan ({result.loanYears} x {formatCurrency(result.maintenanceLoan)})</td><td className="text-right tabular-nums">{formatCurrency(result.totalMaintenanceLoan)}</td></tr>
+            <tr className="border-b border-border/50"><td className="py-2">Maintenance loan ({result.loanYears} x {formatCurrency(result.maintenanceLoan)}{result.nhsLoan > 0 ? `, year 5 ${formatCurrency(result.nhsLoan)}` : ''})</td><td className="text-right tabular-nums">{formatCurrency(result.totalMaintenanceLoan)}</td></tr>
             <tr className="border-b border-border/50"><td className="py-2">Living costs ({result.years} x 9 months)</td><td className="text-right tabular-nums">{formatCurrency(result.totalLiving)}</td></tr>
             <tr className="border-b border-border/50"><td className="py-2">Living costs not covered by the maintenance loan</td><td className="text-right tabular-nums">{formatCurrency(result.shortfall)}</td></tr>
             <tr className="font-semibold"><td className="py-2">Total Debt (loans only)</td><td className="text-right tabular-nums text-destructive">{formatCurrency(result.totalDebt)}</td></tr>
@@ -68,9 +73,9 @@ export default function UniversityCostCalculator() {
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>Plan 5 repayment: 9% of earnings above £25,000 (£26,025 from 6 April 2027). Interest: RPI only, currently 4.1%, with no income-based margin.</p>
           <p className="mt-1">Just over half of Plan 5 borrowers are forecast to repay in full (DfE, July 2026); the rest have the balance written off after 40 years.</p>
-          <p className="mt-1">Maintenance loan shown at the maximum (household income £25,000 or less); use the maintenance loan calculator for your household income. The final-year loan is lower (at most £10,242 outside London, £13,096 in London and £8,579 at home), so the real total is a little less.</p>
+          <p className="mt-1">Maintenance loan shown at the maximum (household income £25,000 or less); use the maintenance loan calculator for your household income.{result.nhsLoan > 0 ? '' : ' The final-year loan is lower (at most £10,242 outside London, £13,096 in London and £8,579 at home), so the real total is a little less.'}</p>
           {result.placement && <p className="mt-1">A placement year on a sandwich course is charged at up to 20% of the full fee ({formatCurrency(PLACEMENT_FEE)} in 2027/28). If the placement is paid, the maintenance loan for that year is also reduced, which this total does not show.</p>}
-          <p className="mt-1">For medicine and dentistry the total covers four years of fees and maintenance loan. From year 5 the NHS Bursary pays the tuition fee, and you can take a smaller maintenance loan on top of the bursary.</p>
+          {result.nhsLoan > 0 && <p className="mt-1">In year 5 the NHS pays the tuition fee and a bursary of up to {location === 'london' ? '£4,528' : location === 'parents' ? '£3,465' : '£3,936'} a year, which you do not repay and which is not counted here. You can still take a reduced maintenance loan, and the total includes it. The <a href="/calculator/student-allowance-calculator/" className="text-primary underline">student allowance calculator</a> works out the bursary for your household income.</p>}
           <p className="mt-1">The fee cap for 2028/29 onwards has not been set, so the 2027/28 figure is used for every later year.</p>
         </div>
       </div>

@@ -33,11 +33,12 @@ const LUMP_SUM_ALLOWANCE = 268_275
 
 // Emergency code 1257L M1 on a first taxable payment: one month of free pay, (1257 x 10 + 9) / 12 = £1,048.25, and one
 // twelfth of every band. Same method as the pension emergency tax calculator.
-function emergencyTax(taxablePayment: number, scotland: boolean) {
+// The code is 1257L for all of the UK, with no S prefix, so the rest-of-UK bands apply in Scotland too.
+function emergencyTax(taxablePayment: number) {
   const pay = Math.max(0, taxablePayment - 1_048.25)
   let tax = 0
   let lower = 0
-  for (const b of scotland ? SCOT_BANDS : RUK_BANDS) {
+  for (const b of RUK_BANDS) {
     const upper = b.upTo / 12
     if (pay > lower) tax += (Math.min(pay, upper) - lower) * b.rate
     lower = upper
@@ -96,7 +97,7 @@ export default function PensionLumpSumCalculator() {
           </div>
           {result.taxable > 0 && (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-center text-sm text-orange-800 dark:text-orange-300">
-              {ufpls ? <>With a UFPLS, 25% of each payment is tax-free (up to £268,275 in total)</> : <>This is above your tax-free amount of {formatCurrency(result.maxTaxFree)} (25% of the pot, capped at £268,275)</>}, so {formatCurrency(result.taxable)} is taxable. Tax: {formatCurrency(result.tax)}, worked out on top of your other income through the 2026/27 {scotland ? 'Scottish ' : ''}bands. The first taxable payment is usually taxed on an emergency code, which would take about {formatCurrency(Math.round(emergencyTax(result.taxable, scotland)))} here. If that is less than the tax due, HMRC collects the rest later. If it is too much, the <a href="https://www.gov.uk/claim-pension-tax-refund" target="_blank" rel="noopener noreferrer" className="underline">GOV.UK refund tool</a> finds the right claim, and the <a href="/calculator/pension-emergency-tax-calculator/" className="underline">emergency tax calculator</a> shows the working. Taking taxable cash from flexi-access drawdown, or a UFPLS, also cuts your annual allowance for money purchase pensions to £10,000.{p <= 10_000 && pc === 100 ? ' If the provider pays this as a small pot lump sum, the taxable part normally has a flat 20% taken off instead, and your annual allowance is not cut.' : ''}
+              {ufpls ? <>With a UFPLS, 25% of each payment is tax-free (up to £268,275 in total)</> : <>This is above your tax-free amount of {formatCurrency(result.maxTaxFree)} (25% of the pot, capped at £268,275)</>}, so {formatCurrency(result.taxable)} is taxable. Tax: {formatCurrency(result.tax)}, worked out on top of your other income through the 2026/27 {scotland ? 'Scottish ' : ''}bands. The first taxable payment is usually taxed on an emergency code, which would take about {formatCurrency(Math.round(emergencyTax(result.taxable)))} here. If that is less than the tax due, HMRC collects the rest later. If it is too much, the <a href="https://www.gov.uk/claim-pension-tax-refund" target="_blank" rel="noopener noreferrer" className="underline">GOV.UK refund tool</a> finds the right claim, and the <a href="/calculator/pension-emergency-tax-calculator/" className="underline">emergency tax calculator</a> shows the working. Taking taxable cash from flexi-access drawdown, or a UFPLS, also cuts your annual allowance for money purchase pensions to £10,000.{p <= 10_000 && pc === 100 ? ' If the provider pays this as a small pot lump sum, the taxable part normally has a flat 20% taken off instead, and your annual allowance is not cut.' : ''}
             </div>
           )}
           <table className="w-full text-sm">

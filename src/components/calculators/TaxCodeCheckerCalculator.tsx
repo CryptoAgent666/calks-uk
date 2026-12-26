@@ -149,7 +149,7 @@ export default function TaxCodeCheckerCalculator() {
             {result.isEmergency && <div className="rounded-lg bg-orange-100 dark:bg-orange-950 px-3 py-2 text-sm text-orange-800 dark:text-orange-300">Non-cumulative (emergency) basis: each payday is taxed on its own, so you may pay too much if you had no earlier pay this year, or too little if you had.</div>}
           </div>
 
-          <div className="rounded-xl bg-muted/50 p-5">
+          <div data-result-main className="rounded-xl bg-muted/50 p-5">
             <p className="text-sm font-medium mb-1">What this means:</p>
             <p className="text-sm text-muted-foreground">{meaning}</p>
           </div>

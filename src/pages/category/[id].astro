@@ -2,6 +2,7 @@
 import Layout from '@/layouts/Layout.astro'
 import { CATEGORIES, CATEGORY_IDS } from '@/data/categories'
 import { getCalculatorsByCategory } from '@/data/calculators'
+import { POPULAR } from '@/data/site'
 import { CATEGORY_INTROS } from '@/data/category-intros'
 import { getCollectionPageSchema, getBreadcrumbSchema, getItemListSchema } from '@/utils/seo'
 import type { GetStaticPaths } from 'astro'
@@ -106,9 +107,9 @@ const schemas = [
                       {calc.financialYear}
                     </span>
                   )}
-                  {calc.isTrending && (
-                    <span class="inline-flex items-center rounded bg-orange-100 dark:bg-orange-950 px-1.5 py-0.5 text-xs font-medium text-orange-700 dark:text-orange-400 shrink-0">
-                      Trending
+                  {POPULAR.has(calc.slug) && (
+                    <span data-badge class="inline-flex items-center rounded bg-orange-100 dark:bg-orange-950 px-1.5 py-0.5 text-xs font-medium text-orange-700 dark:text-orange-400 shrink-0">
+                      Popular
                     </span>
                   )}
                 </div>

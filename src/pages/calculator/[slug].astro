@@ -1,4 +1,5 @@
 ---
+import { POPULAR } from '@/data/site'
 import Layout from '@/layouts/Layout.astro'
 import Disclaimer from '@/components/Disclaimer.astro'
 import CalculatorRenderer from '@/components/CalculatorRenderer'
@@ -83,20 +84,23 @@ const schemas = [
       <div class="lg:col-span-2 space-y-6">
         <!-- Title -->
         <div>
-          <h1 class="text-3xl font-bold tracking-tight flex items-start gap-3">
+          <div class="flex items-start gap-3">
             <FavoriteButton client:load slug={calc.slug} />
-            {calc.title}
-            {calc.financialYear && (
-              <span class="ml-2 inline-flex items-center rounded-lg bg-primary/10 px-2.5 py-1 text-sm font-medium text-primary">
-                {calc.financialYear}
-              </span>
-            )}
-            {calc.isTrending && (
-              <span class="ml-2 inline-flex items-center rounded-lg bg-orange-100 dark:bg-orange-950 px-2.5 py-1 text-sm font-medium text-orange-700 dark:text-orange-400">
-                Trending
-              </span>
-            )}
-          </h1>
+            {/* The badges sit outside the h1 and wrap under it, so a long title fits a 320px screen */}
+            <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+              <h1 class="text-3xl font-bold tracking-tight">{calc.title}</h1>
+              {calc.financialYear && (
+                <span class="inline-flex items-center rounded-lg bg-primary/10 px-2.5 py-1 text-sm font-medium text-primary">
+                  {calc.financialYear}
+                </span>
+              )}
+              {POPULAR.has(calc.slug) && (
+                <span data-badge class="inline-flex items-center rounded-lg bg-orange-100 dark:bg-orange-950 px-2.5 py-1 text-sm font-medium text-orange-700 dark:text-orange-400">
+                  Popular
+                </span>
+              )}
+            </div>
+          </div>
           <p class="mt-2 text-muted-foreground">{calc.description}</p>
           {content?.sourceUrl && content?.sourceName && (
             <p class="mt-1.5 text-xs text-muted-foreground">
@@ -252,8 +256,10 @@ const schemas = [
     import { initCalculatorPageEvents } from '../../scripts/analytics'
     import { initSelectOnFocus } from '../../scripts/input-focus'
     import { initScrollRegions } from '../../scripts/scroll-regions'
+    import { initResultAnnouncer } from '../../scripts/announce-result'
     initCalculatorPageEvents()
     initSelectOnFocus()
     initScrollRegions()
+    initResultAnnouncer()
   </script>
 </Layout>

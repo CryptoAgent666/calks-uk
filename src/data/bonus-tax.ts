@@ -93,7 +93,8 @@ export function bonusTax(input: BonusInputs) {
 
   const income = salary + cashBonus
   // Bonus to sacrifice to bring income back to £100,000 (restores the whole allowance)
-  const sacrificeToRestore = Math.min(cashBonus, Math.max(0, income - TAPER_START))
+  // (0 when the salary alone is over £100,000: the bonus cannot do it, so the tool says what else is needed)
+  const sacrificeToRestore = salary > TAPER_START ? 0 : Math.max(0, income - TAPER_START)
 
   return {
     salary,
@@ -113,6 +114,8 @@ export function bonusTax(input: BonusInputs) {
     sacrificeCost,
     sacrificeToRestore,
     allowance: personalAllowance(income),
+    salaryOverTaper: salary > TAPER_START,
+    crossesTaperStart: salary <= TAPER_START && income > TAPER_START,
     inTaperBand: income > TAPER_START && salary < TAPER_END,
     periodPay: d.periodPay,
     normalNet,

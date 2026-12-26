@@ -32,7 +32,7 @@ export default function TipCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">Tip (%)</label>
           <input type="number" min="0" max="100" value={tipPct} onChange={(e) => setTipPct(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Tip (%)" />
-          <div className="flex gap-2 mt-2">
+          <div className="flex flex-wrap gap-2 mt-2">
             {[5, 10, 12.5, 15, 20].map((pct) => (
               <button key={pct} onClick={() => setTipPct(pct.toString())} className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${parseFloat(tipPct) === pct ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent'}`}>{pct}%</button>
             ))}
