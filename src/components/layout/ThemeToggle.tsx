@@ -6,17 +6,17 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     setMounted(true)
-    const stored = localStorage.getItem('theme')
-    if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      setTheme('dark')
-    }
+    // The script in the page head has set the class already, also when the browser blocks storage
+    if (document.documentElement.classList.contains('dark')) setTheme('dark')
   }, [])
 
   const toggle = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
     setTheme(next)
-    localStorage.setItem('theme', next)
     document.documentElement.classList.toggle('dark', next === 'dark')
+    try {
+      localStorage.setItem('theme', next)
+    } catch { /* storage unavailable: the choice lasts for this page */ }
   }
 
   if (!mounted) return <div className="h-9 w-9" />

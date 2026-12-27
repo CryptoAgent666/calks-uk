@@ -1341,7 +1341,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'contractor-day-rate-calculator',
     title: 'Contractor Day Rate Calculator',
-    description: 'Calculate the minimum day rate needed to achieve your target take-home pay. Inside and outside IR35.',
+    description: 'Find the day rate you need for a target take-home, or what a day rate leaves you after tax, inside or outside IR35, and the permanent salary that matches it.',
     category: 'business',
     icon: 'Briefcase',
     keywords: ['day rate', 'contractor rate', 'freelance rate', 'contract rate'],
@@ -1510,7 +1510,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'moving-cost-calculator',
     title: 'Cost of Moving House Calculator',
-    description: 'Work out the cost of moving house: stamp duty, LBTT or LTT, solicitors, survey, removals and the cost of selling, with typical totals by price for 2026.',
+    description: 'The average home move in England costs £17,413 (Which?, 2026). Work out yours: stamp duty, LBTT or LTT, solicitors, survey, removals and the cost of selling.',
     category: 'mortgage',
     icon: 'Home',
     keywords: ['moving cost', 'cost of moving house', 'cost of selling a house', 'buying cost', 'conveyancing', 'survey cost', 'home buying'],
@@ -1703,7 +1703,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'remortgage-calculator', title: 'Remortgage Calculator', description: 'Compare your mortgage with a new deal after fees and any early repayment charge, and see your loan-to-value and how much more you could borrow.', category: 'mortgage', icon: 'Home', keywords: ['remortgage', 'switch mortgage', 'mortgage renewal', 'save on mortgage', 'remortgage ltv', 'release equity'], priority: 1 , metaTitle: 'Remortgage Calculator UK: Savings, LTV, Extra Borrowing' },
   { slug: 'debt-to-income-calculator', title: 'Debt-to-Income Ratio Calculator', description: 'Work out your debt-to-income ratio from gross monthly income and debt payments, with and without the mortgage, and see how lenders are likely to view it.', category: 'mortgage', icon: 'Home', keywords: ['debt to income', 'DTI', 'affordability', 'lending ratio'], priority: 2 , metaTitle: 'Debt-to-Income Ratio Calculator UK' },
   // LOANS (additional)
-  { slug: 'apr-calculator', title: 'APR Calculator — True Interest Rate', description: 'Work out the true APR of any loan from the amount borrowed and either the monthly payment or the total repaid, including upfront fees, with the spreadsheet formula to check it.', category: 'loans', icon: 'CreditCard', keywords: ['APR', 'annual percentage rate', 'how to calculate APR', 'APR from monthly payment', 'true cost', 'interest rate'], priority: 2 , metaTitle: 'APR Calculator UK: How to Work Out APR From Monthly Payments' },
+  { slug: 'apr-calculator', title: 'APR Calculator — True Interest Rate', description: 'Work out the true APR of any loan from the monthly payment, the total repaid or a flat rate, including upfront fees, with the spreadsheet formula to check it.', category: 'loans', icon: 'CreditCard', keywords: ['APR', 'annual percentage rate', 'how to calculate APR', 'APR from monthly payment', 'flat rate to APR', 'true cost', 'interest rate'], priority: 2 , metaTitle: 'APR Calculator UK: How to Work Out APR From Monthly Payments' },
   { slug: 'bnpl-calculator', title: 'Buy Now Pay Later Calculator', description: 'Calculate BNPL instalments for Pay in 3, Pay in 4 and interest-bearing plans, with late fees and your total monthly BNPL commitment.', category: 'loans', icon: 'CreditCard', keywords: ['BNPL', 'buy now pay later', 'Klarna', 'Clearpay', 'instalments'], priority: 2 , metaTitle: 'Buy Now Pay Later (BNPL) Cost Calculator UK 2026' },
   // PENSION (additional)
   // TOOLS (additional)

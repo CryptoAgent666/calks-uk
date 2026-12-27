@@ -61,7 +61,8 @@ export default function CISCalculator() {
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>CIS deductions are not a separate tax. They are advance payments towards your Income Tax and National Insurance (or, for a limited company, set against its PAYE bill), so claim them back on your Self Assessment return or through the company's Employer Payment Summary.</p>
+            <p>CIS deductions are not a separate tax. They are advance payments towards your Income Tax and National Insurance (or, for a limited company, set against its PAYE bill), so claim them back on your Self Assessment return or through the company's Employer Payment Summary (not its Corporation Tax return).</p>
+            <p className="mt-2">The contractor pays the deduction to HMRC by the 22nd of the month in which the tax month ends, or the 19th by post. Tax months end on the 5th. Small contractors can choose to pay quarterly.</p>
             <p className="mt-2">VAT is never subject to the deduction. Where both sides are VAT-registered and the contractor is not the end user, the VAT domestic reverse charge usually applies: the subcontractor's invoice shows no VAT to pay and the contractor accounts for it to HMRC.</p>
           </div>
         </div>

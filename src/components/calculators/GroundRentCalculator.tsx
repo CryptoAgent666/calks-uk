@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 import CalcTabs from '@/components/CalcTabs'
+import WholeYears from '@/components/WholeYears'
 import { RPI_YEARS, RPI_LATEST, RPI_LATEST_LABEL, MONTH_NAMES, rpiFor, rpiReview } from '@/data/rpi-monthly'
 
 const DOUBLING_PERIODS = [10, 15, 20, 25, 33]
@@ -14,19 +15,27 @@ const MAX_TABLE_ROWS = 30
 
 type Band = { from: number; to: number; startRent: number; endRent: number; total: number; cumulative: number }
 
-function calculate(currentRent: number, escalation: string, escalationRate: number, doublingPeriod: number, yearsRemaining: number, reviewEvery: number) {
+function calculate(currentRent: number, escalation: string, escalationRate: number, doublingPeriod: number, yearsRemaining: number, reviewEvery: number, nextIncrease: number | null) {
   const years = Math.max(0, Math.floor(yearsRemaining))
   const limit = PROPOSED_CAP
   // RPI or fixed % clauses usually review every few years: the rent stays flat between reviews and
   // then rises by the compound increase since the last review. 1 = a rise every year.
   const review = Math.max(1, Math.floor(reviewEvery) || 1)
   const indexed = escalation === 'rpi' || escalation === 'percentage'
+  // The first change comes after `nextIncrease` years (null = not given: a full period from today;
+  // 0 = due now), then one every period
+  const step = escalation === 'doubling' ? doublingPeriod : review
+  const first = nextIncrease ?? step
+  const factor = escalation === 'doubling' ? 2 : Math.pow(1 + escalationRate / 100, review)
+  const changesAfter = (y: number) => escalation !== 'fixed' && y >= first && (y - first) % step === 0
   // Rows group the years between rent changes (doubling, or reviews of 5 years or more), the whole
   // term (fixed) or 10-year blocks
-  const bandLength = escalation === 'doubling' ? doublingPeriod : escalation === 'fixed' ? Math.max(years, 1) : indexed && review >= 5 ? review : 10
+  const rowPerChange = escalation === 'doubling' || (indexed && review >= 5)
+  const blockLength = escalation === 'fixed' ? Math.max(years, 1) : 10
 
   const bands: Band[] = []
-  let rent = currentRent
+  // An increase that is due now counts from year 1
+  let rent = changesAfter(0) ? currentRent * factor : currentRent
   let cumulative = 0
   let firstYearOverLimit = 0
   let bandStart = 1
@@ -39,14 +48,14 @@ function calculate(currentRent: number, escalation: string, escalationRate: numb
     bandTotal += rent
     cumulative += rent
     finalRent = rent
-    if (y - bandStart + 1 === bandLength || y === years) {
+    const rowEnds = rowPerChange ? changesAfter(y) : y - bandStart + 1 === blockLength
+    if (rowEnds || y === years) {
       bands.push({ from: bandStart, to: y, startRent: bandStartRent, endRent: rent, total: bandTotal, cumulative })
     }
     // Escalation applies from the following year; an RPI or % review applies the compound
     // increase for the whole review period
-    if (escalation === 'doubling' && y % doublingPeriod === 0) rent *= 2
-    else if (indexed && y % review === 0) rent *= Math.pow(1 + escalationRate / 100, review)
-    if (y - bandStart + 1 === bandLength) {
+    if (changesAfter(y)) rent *= factor
+    if (rowEnds) {
       bandStart = y + 1
       bandStartRent = rent
       bandTotal = 0
@@ -114,7 +123,7 @@ function RpiReview() {
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Rent after the RPI review</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.newRent)}</p>
-            <p className="text-sm text-muted-foreground mt-1">{result.increase >= 0 ? 'Up' : 'Down'} {formatCurrency(Math.abs(result.increase))} ({Math.abs(result.percent).toFixed(1)}%), or {result.perYear.toFixed(2)}% a year</p>
+            <p className="text-sm text-muted-foreground mt-1">{result.increase >= 0 ? 'Up' : 'Down'} {formatCurrency(Math.abs(result.increase))} ({Math.abs(result.percent).toFixed(1)}%){result.years >= 1 && <>, or {result.perYear.toFixed(2)}% a year</>}</p>
           </div>
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="rounded-xl bg-muted/50 p-3"><p className="text-xs text-muted-foreground">RPI, {MONTH_NAMES[base.month].slice(0, 3)} {base.year}</p><p className="text-lg font-bold">{result.from.toFixed(1)}</p></div>
@@ -125,13 +134,15 @@ function RpiReview() {
             <div className={`rounded-xl p-3 text-sm ${diff > 1 ? 'bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-300' : 'bg-muted/50 text-muted-foreground'}`}>
               {diff > 1
                 ? <p>The notice asks for {formatCurrency(diff)} a year more than this. Check which RPI months the lease names, then ask the freeholder or managing agent to show the calculation before you pay.</p>
-                : <p>The rent you are asked to pay is no higher than the RPI figure for these months.</p>}
+                : <p>The rent you are asked to pay matches the RPI figure for these months, to within £1, or is below it.</p>}
             </div>
           )}
         </div>
       )}
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
         <p>New rent = old rent × RPI at the review ÷ RPI when the rent was set. Use the two months your lease names. That may be the last figure published before each date, not the figure for the date itself.</p>
+        <p>The rent and the month must belong together. If the rent has been reviewed since the lease began, enter the current rent with the month of the last review, or the original rent with the original month.</p>
+        <p>The list starts in January 1987, when the index was reset to 100. If your lease quotes an older RPI figure (January 1974 = 100), divide it by 3.945 to put it on today's scale, then do the sum above by hand: old rent × RPI at the review ÷ your result.</p>
         <p>If RPI has fallen, read the clause: an upward-only review keeps the old rent. Uses the ONS all items index (CHAW) up to {RPI_LATEST_LABEL}.</p>
       </div>
     </div>
@@ -145,13 +156,18 @@ function RentOverLease() {
   const [rate, setRate] = useState('3')
   const [years, setYears] = useState('90')
   const [reviewEvery, setReviewEvery] = useState('1')
+  const [nextIncrease, setNextIncrease] = useState('')
 
-  const r = parseFloat(rent) || 0
+  const r = Math.max(0, parseFloat(rent) || 0)
   const rt = parseFloat(rate) || 0
   const p = parseInt(period) || 25
   const y = Math.min(parseInt(years) || 0, 999)
   const rv = Math.min(Math.max(parseInt(reviewEvery) || 1, 1), 99)
-  const result = useMemo(() => calculate(r, escalation, rt, p, y, rv), [r, escalation, rt, p, y, rv])
+  // To the nearest whole year, because the projection runs year by year. Blank = not given, 0 = due now.
+  const nx = nextIncrease === '' ? null : Math.min(Math.max(Math.round(parseFloat(nextIncrease)) || 0, 0), 999)
+  const gap = escalation === 'doubling' ? p : rv
+  const asksNext = escalation === 'doubling' || (escalation !== 'fixed' && rv > 1)
+  const result = useMemo(() => calculate(r, escalation, rt, p, y, rv, asksNext ? nx : null), [r, escalation, rt, p, y, rv, asksNext, nx])
   const shownBands = result.bands.slice(0, MAX_TABLE_ROWS)
 
   return (
@@ -162,6 +178,7 @@ function RentOverLease() {
         {escalation === 'doubling' && <div><label className="block text-sm font-medium mb-2">Doubles every</label><select value={period} onChange={(e) => setPeriod(e.target.value)} className={inputClass} aria-label="Doubling period (years)">{DOUBLING_PERIODS.map(d => <option key={d} value={d}>{d} years</option>)}</select></div>}
         {(escalation === 'rpi' || escalation === 'percentage') && <div><label className="block text-sm font-medium mb-2">{escalation === 'rpi' ? 'Assumed RPI (% a year)' : 'Annual increase (%)'}</label><input type="number" min="0" max="10" step="0.5" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label={escalation === 'rpi' ? 'Assumed RPI (% a year)' : 'Annual increase (%)'} /></div>}
         {(escalation === 'rpi' || escalation === 'percentage') && <div><label className="block text-sm font-medium mb-2">Rent review every (years)</label><input type="number" min="1" max="99" value={reviewEvery} onChange={(e) => setReviewEvery(e.target.value)} className={inputClass} aria-label="Rent review every (years)" /><p className="text-xs text-muted-foreground mt-1">1 = a rise every year. Many leases review every 5, 10 or 25 years, with the rent flat in between.</p></div>}
+        {asksNext && <div><label className="block text-sm font-medium mb-2">Years to the next increase</label><input type="number" min="0" max="999" value={nextIncrease} onChange={(e) => setNextIncrease(e.target.value)} placeholder={String(gap)} className={inputClass} aria-label="Years to the next increase" /><WholeYears value={nextIncrease} used={nx ?? 0} />{nx !== null && nx > gap && <p className="text-xs text-orange-600 mt-1" role="status">That is longer than the {gap} years between increases. Check the lease, and enter a number of years, not a date.</p>}<p className="text-xs text-muted-foreground mt-1">Count from today to the next date in the lease (0 if the increase is due now). Left blank, a full {gap} years is assumed.</p></div>}
         <div><label className="block text-sm font-medium mb-2">Years left on the lease</label><input type="number" min="1" max="999" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Years left on the lease" /></div>
       </div>
 
@@ -180,12 +197,13 @@ function RentOverLease() {
             <p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(Math.round(result.total))}</p>
             <p className="text-sm text-muted-foreground mt-1">Average {formatCurrency(Math.round(result.average * 100) / 100)} a year &middot; {formatCurrency(Math.round(result.finalRent))} in the final year</p>
           </div>
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto">
+          <table className="w-full text-xs min-[361px]:text-sm">
             <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Years</th><th className="text-right py-2 font-medium text-muted-foreground">Annual rent</th><th className="text-right py-2 font-medium text-muted-foreground">Paid in period</th><th className="text-right py-2 font-medium text-muted-foreground">Cumulative</th></tr></thead>
             <tbody>{shownBands.map(b => (
               <tr key={b.from} className="border-b border-border/50"><td className="py-1.5">{b.from === b.to ? b.from : `${b.from}-${b.to}`}</td><td className="text-right tabular-nums">{Math.round(b.startRent) === Math.round(b.endRent) ? formatCurrency(Math.round(b.startRent)) : `${formatCurrency(Math.round(b.startRent))} → ${formatCurrency(Math.round(b.endRent))}`}</td><td className="text-right tabular-nums">{formatCurrency(Math.round(b.total))}</td><td className="text-right tabular-nums">{formatCurrency(Math.round(b.cumulative))}</td></tr>
             ))}</tbody>
-          </table>
+          </table></div>
           {result.bands.length > MAX_TABLE_ROWS && <p className="text-xs text-muted-foreground">The table shows the first {MAX_TABLE_ROWS} periods; the total covers all {result.years} years.</p>}
         </div>
       )}
@@ -202,8 +220,8 @@ export default function GroundRentCalculator() {
     <CalcTabs
       label="Ground rent calculators"
       tabs={[
-        { id: 'over-the-lease', label: 'Rent over the lease', render: () => <RentOverLease /> },
         { id: 'rpi-review', label: 'RPI rent review', render: () => <RpiReview /> },
+        { id: 'over-the-lease', label: 'Rent over the lease', render: () => <RentOverLease /> },
       ]}
     />
   )

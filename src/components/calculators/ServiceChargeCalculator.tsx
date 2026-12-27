@@ -50,8 +50,8 @@ export default function ServiceChargeCalculator() {
   const [shareOverride, setShareOverride] = useState<string | null>(null)
   const [increase, setIncrease] = useState('4')
 
-  const u = Math.max(parseInt(units) || 1, 1)
-  const equalShare = 100 / u
+  const u = Math.max(parseInt(units) || 0, 0)
+  const equalShare = u > 0 ? 100 / u : 0
   const share = shareOverride !== null ? Math.min(Math.max(parseFloat(shareOverride) || 0, 0), 100) : equalShare
   const inc = parseFloat(increase) || 0
   const result = useMemo(() => calculate(costs, share, inc), [costs, share, inc])
@@ -61,8 +61,8 @@ export default function ServiceChargeCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Number of flats in the building</label><input type="number" min="1" max="500" value={units} onChange={(e) => setUnits(e.target.value)} className={inputClass} aria-label="Number of flats in the building" /></div>
-        <div><label className="block text-sm font-medium mb-2">Your share (%)</label><input type="number" min="0" max="100" step="0.01" value={shareOverride ?? String(Math.round(equalShare * 100) / 100)} onChange={(e) => setShareOverride(e.target.value)} className={inputClass} aria-label="Your share of the service charge (%)" /><p className="text-xs text-muted-foreground mt-1">Check your lease. Equal share: {(Math.round(equalShare * 100) / 100).toFixed(2)}%.{shareOverride !== null && <> <button type="button" onClick={() => setShareOverride(null)} className="underline">Use equal share</button></>}</p></div>
+        <div><label className="block text-sm font-medium mb-2">Number of flats in the building</label><input type="number" min="1" max="500" value={units} onChange={(e) => setUnits(e.target.value)} className={inputClass} aria-label="Number of flats in the building" />{share === 0 && <p className="text-xs text-orange-600 mt-1">Enter the number of flats, or your share from the lease.</p>}</div>
+        <div><label className="block text-sm font-medium mb-2">Your share (%)</label><input type="number" min="0" max="100" step="0.01" value={shareOverride ?? (u > 0 ? String(Math.round(equalShare * 100) / 100) : '')} onChange={(e) => setShareOverride(e.target.value)} className={inputClass} aria-label="Your share of the service charge (%)" /><p className="text-xs text-muted-foreground mt-1">Check your lease.{u > 0 && <> Equal share: {(Math.round(equalShare * 100) / 100).toFixed(2)}%.</>}{shareOverride !== null && <> <button type="button" onClick={() => setShareOverride(null)} className="underline">Use equal share</button></>}</p></div>
         <div><label className="block text-sm font-medium mb-2">Assumed yearly increase (%)</label><input type="number" min="0" max="20" step="0.5" value={increase} onChange={(e) => setIncrease(e.target.value)} className={inputClass} aria-label="Assumed yearly increase in the service charge (%)" /></div>
       </div>
       <h3 className="text-sm font-semibold">Annual costs for the whole building</h3>
@@ -91,7 +91,7 @@ export default function ServiceChargeCalculator() {
         ))}
       </div>
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-        <p>Section 20 consultation (Landlord and Tenant Act 1985) is required before major works that would cost any one leaseholder more than £250, and before a long-term agreement (over 12 months) that would cost any one leaseholder more than £100 a year.{share > 0 && <> At your share, your own contribution passes these limits when works cost the building more than {formatCurrency(Math.round(result.worksTrigger))}, or an agreement costs it more than {formatCurrency(Math.round(result.ltaTrigger))} a year (consultation starts sooner if another flat pays a bigger share).</>}</p>
+        <p>In England and Wales, Section 20 consultation (Landlord and Tenant Act 1985) is required before major works that would cost any one leaseholder more than £250, and before a long-term agreement (over 12 months) that would cost any one leaseholder more than £100 a year.{share > 0 && <> At your share, your own contribution passes these limits when works cost the building more than {formatCurrency(Math.round(result.worksTrigger))}, or an agreement costs it more than {formatCurrency(Math.round(result.ltaTrigger))} a year (consultation starts sooner if another flat pays a bigger share).</>}</p>
         <p>Projections assume every cost rises by the same percentage each year and leave out one-off major works charges.</p>
       </div>
     </div>

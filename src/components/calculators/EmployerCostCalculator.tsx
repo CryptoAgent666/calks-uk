@@ -131,7 +131,7 @@ export default function EmployerCostCalculator() {
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.costPerDay)}/paid day &middot; {formatCurrency(result.costPerDayWorked)}/day worked &middot; {formatCurrency(result.costPerHour)}/paid hour &middot; {result.overheadPct.toFixed(0)}% overhead</p>
           </div>
           {belowNow && (
-            <p className="rounded-xl bg-destructive/10 p-4 text-sm">This salary is {formatCurrency(result.hourlyPay)} an hour, below the {formatCurrency(minNow)} minimum wage for this choice. On {h} hours a week the lowest legal salary is {formatCurrency(annualMin(minNow))}, or {formatCurrency(annualMin(min2027))} from {NMW_2027_EFFECTIVE_FROM}.{category === 'standard' ? ' Lower rates apply under 21 and to some apprentices.' : ''}</p>
+            <p className="rounded-xl bg-destructive/10 p-4 text-sm">This salary is {formatCurrency(result.hourlyPay)} an hour, below the {formatCurrency(minNow)} minimum wage for this choice. On {h} hours a week the lowest legal salary is {formatCurrency(annualMin(minNow))}, or {formatCurrency(annualMin(min2027))} from {NMW_2027_EFFECTIVE_FROM}.{category === 'standard' ? ' Lower rates apply under 21 and to some apprentices.' : category === 'under21' ? ` Under 18 the minimum is ${formatCurrency(NMW_RATES.under18.rate)}.` : ''}</p>
           )}
           {below2027 && (
             <p className="rounded-xl border border-border p-4 text-sm">From {NMW_2027_EFFECTIVE_FROM} the minimum wage for this choice rises to {formatCurrency(min2027)} an hour, so on {h} hours a week the salary has to be at least {formatCurrency(annualMin(min2027))}.</p>

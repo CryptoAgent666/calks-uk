@@ -240,7 +240,7 @@ function yourFirstHome(council: Council, price: number, deposit: number, loanPct
   const futureValue = price * Math.pow(1 + growthPct / 100, years)
   const loanRepaid = futureValue * loanPct / 100
   const balance = Math.max(0, balanceAfter(mortgage, ratePct, termYears, years))
-  const interestPaid = loan * (years > 5 ? YFH.year6 : 0) + loan * YFH.year7 * Math.max(0, years - 6)
+  const interestPaid = loan * YFH.year6 * Math.min(1, Math.max(0, years - YFH.freeYears)) + loan * YFH.year7 * Math.max(0, years - 6)
   return { loan, mortgage, incomeCap, reasons, monthly, standardMonthly, interest6: loan * YFH.year6 / 12, interest7: loan * YFH.year7 / 12, sdlt: stampDuty(price), futureValue, loanRepaid, balance, interestPaid, equity: futureValue - loanRepaid - balance }
 }
 

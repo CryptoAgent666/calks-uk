@@ -79,6 +79,8 @@ function SameBudget() {
   const [region, setRegion] = useState<TaxRegion>('ruk')
   const c = parseFloat(cost.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(c, region), [c, region])
+  // The employee also has money going into a pension, so the contractor is ahead only beyond that
+  const ahead = result.saving - result.empPensionPot
 
   return (
     <div className="space-y-6">
@@ -89,7 +91,7 @@ function SameBudget() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-4">
             <div className="rounded-xl border border-border p-5 text-center"><p className="text-sm font-medium">As Employee</p><p className="text-xl font-bold mt-1">{formatCurrency(result.empTakeHome)}</p><p className="text-xs text-muted-foreground">Salary: {formatCurrency(result.empSalary)}</p><p className="text-xs text-muted-foreground">Plus {formatCurrency(result.empPensionPot)} a year into pension</p></div>
-            <div className={`rounded-xl p-5 text-center ${result.saving > 0 ? 'bg-green-100 dark:bg-green-950 border-2 border-green-300 dark:border-green-800' : 'border border-border'}`}><p className="text-sm font-medium">As Contractor (Ltd)</p><p className="text-xl font-bold mt-1">{formatCurrency(result.contrTakeHome)}</p><p className="text-xs text-muted-foreground">Day rate: {formatCurrency(result.dayRate)}</p><p className="text-xs text-muted-foreground">After {formatCurrency(ACCOUNTANCY)} a year accountancy</p>{result.saving > 0 && <span className="inline-block mt-1 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">+{formatCurrency(result.saving)}</span>}</div>
+            <div className={`rounded-xl p-5 text-center ${ahead > 0 ? 'bg-green-100 dark:bg-green-950 border-2 border-green-300 dark:border-green-800' : 'border border-border'}`}><p className="text-sm font-medium">As Contractor (Ltd)</p><p className="text-xl font-bold mt-1">{formatCurrency(result.contrTakeHome)}</p><p className="text-xs text-muted-foreground">Day rate: {formatCurrency(result.dayRate)}</p><p className="text-xs text-muted-foreground">After {formatCurrency(ACCOUNTANCY)} a year accountancy</p><p className="text-xs text-muted-foreground">Nothing into pension</p>{ahead > 0 && <span className="inline-block mt-1 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">+{formatCurrency(ahead)}</span>}{ahead > 0 && <p className="text-xs text-muted-foreground">ahead, counting the pension</p>}</div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Employer NI</p><p className="text-lg font-bold">{formatCurrency(result.empNI)}</p></div>
@@ -98,7 +100,7 @@ function SameBudget() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Contractor Corp + Income Tax</p><p className="text-lg font-bold">{formatCurrency(result.contrCorpTax + result.contrDivTax + result.contrSalaryTax)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Same cost to the hiring company ({formatCurrency(c)}). The employee's salary is what is left after 15% employer NI above £5,000 and a 3% employer pension on qualifying earnings (£6,240 to £50,270); take-home is after income tax, NI and a 5% employee pension contribution with tax relief. The contractor takes a £12,570 salary and the rest as dividends after Corporation Tax{result.contrSalaryTax > 0 ? '; with salary and dividends above £100,000 the Personal Allowance tapers, so part of that salary is taxed too' : ''}. {result.saving > 0 ? 'The contractor keeps more because company profits pay Corporation Tax and dividend tax rather than PAYE and NI.' : 'At this budget the employee keeps more.'} But a contractor gets no sick pay, holiday pay, employer pension or employment rights, and inside IR35 the dividend route is not available.</p>
+            <p>Same cost to the hiring company ({formatCurrency(c)}). The employee's salary is what is left after 15% employer NI above £5,000 and a 3% employer pension on qualifying earnings (£6,240 to £50,270); take-home is after income tax, NI and a 5% employee pension contribution with tax relief. The contractor takes a £12,570 salary and the rest as dividends after Corporation Tax{result.contrSalaryTax > 0 ? '; with salary and dividends above £100,000 the Personal Allowance tapers, so part of that salary is taxed too' : ''}. {result.saving <= 0 ? 'At this budget the employee keeps more.' : ahead > 0 ? `The contractor takes home ${formatCurrency(result.saving)} more, because company profits pay Corporation Tax and dividend tax rather than PAYE and NI. The employee has ${formatCurrency(result.empPensionPot)} going into a pension instead, so the contractor is ahead by about ${formatCurrency(ahead)}.` : `The contractor takes home ${formatCurrency(result.saving)} more, but the employee also has ${formatCurrency(result.empPensionPot)} paid into a pension, so the employee is better off at this budget.`} A contractor also gets no sick pay, holiday pay, employer pension or employment rights, and inside IR35 the dividend route is not available.</p>
           </div>
         </div>
       )}

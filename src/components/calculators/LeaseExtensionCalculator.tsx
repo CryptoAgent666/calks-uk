@@ -11,12 +11,13 @@ const LONG_LEASE_TO_FREEHOLD = 0.99
 // Marriage value is disregarded only when the unexpired term EXCEEDS 80 years (Sch 13 para 4(2A))
 const MARRIAGE_VALUE_YEARS = 80
 
-// Typical relativity (existing lease value as % of freehold vacant possession value), approximate
-// points averaged from published relativity graphs such as Savills 2015 (unenfranchisable) and
-// Gerald Eve 2016. Linear interpolation between points.
+// Typical relativity (existing lease value without the right to extend, as % of freehold vacant
+// possession value): the Savills 2015 unenfranchisable table at 5-year steps. It is published for
+// 10.25 to 80 years; the 10-year point is extended from it. Linear interpolation between these points
+// stays within 0.3 of every published figure. Above 80 years marriage value is nil, so it is not used.
 const RELATIVITY_POINTS: [number, number][] = [
-  [0, 0], [10, 22], [20, 38], [30, 52], [40, 63], [50, 72], [55, 76], [60, 80],
-  [65, 84], [70, 87], [75, 90], [80, 92.5], [85, 94], [90, 96],
+  [0, 0], [10, 24.6], [15, 32.2], [20, 39.2], [25, 45.6], [30, 51.5], [35, 57.2], [40, 62.1], [45, 66.7],
+  [50, 70.9], [55, 74.7], [60, 78.3], [65, 81.5], [70, 84.4], [75, 87.1], [80, 89.4],
 ]
 
 function typicalRelativity(years: number) {
@@ -121,6 +122,7 @@ export default function LeaseExtensionCalculator() {
 
       {v > 0 && l > 0 && (
         <div className="space-y-4 animate-fade-in-up">
+          {l < 20 && <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-sm text-orange-800 dark:text-orange-300">With under 20 years left, treat this as a rough guide only. The usual 5% deferment rate was set for leases with more than 20 years to run. Tribunals adjust it for shorter leases, and use other methods for the shortest. Ask a valuer before you rely on a figure.</div>}
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Estimated total cost of a 90-year extension</p>
             <p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(Math.round(result.totalCost))}</p>
@@ -130,7 +132,7 @@ export default function LeaseExtensionCalculator() {
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center">
               <p className="text-xs text-muted-foreground">Estimated value gain from the extension</p>
               <p className="text-lg font-bold text-green-700 dark:text-green-400">+{formatCurrency(Math.round(result.valueUplift))}</p>
-              <p className="text-xs text-muted-foreground">{formatCurrency(Math.round(result.existingLeaseValue))} with the current lease ({(Math.round(rel * 10) / 10).toFixed(1)}% relativity) → {formatCurrency(v)} with the extended lease</p>
+              <p className="text-xs text-muted-foreground">{formatCurrency(Math.round(result.existingLeaseValue))} with the current lease ({(Math.round(rel * 10) / 10).toFixed(1)}% relativity) → {formatCurrency(v)} with the extended lease. The first figure ignores your right to extend. Buyers pay something for that right, so the gain in practice is usually smaller.</p>
             </div>
           )}
           <table className="w-full text-sm">
@@ -147,7 +149,7 @@ export default function LeaseExtensionCalculator() {
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-            <p>{result.hasMV ? 'With 80 years or less left, the freeholder is entitled to half of the marriage value, which is why the premium jumps once a lease reaches 80 years.' : 'With more than 80 years left, marriage value is disregarded, so the premium is only the loss of ground rent and reversion.'} The premium uses the current method under the Leasehold Reform, Housing and Urban Development Act 1993 and assumes the ground rent stays at today's level for the rest of the term. The typical relativity is an approximate average of published graphs (such as Savills 2015 and Gerald Eve 2016); your valuer's figure may differ.</p>
+            <p>{result.hasMV ? 'With 80 years or less left, the freeholder is entitled to half of the marriage value, which is why the premium jumps once a lease reaches 80 years.' : 'With more than 80 years left, marriage value is disregarded, so the premium is only the loss of ground rent and reversion.'} The premium uses the current method for flats in England and Wales, under the Leasehold Reform, Housing and Urban Development Act 1993. It assumes the ground rent stays at today's level for the rest of the term, so it is too low if your lease has rent increases to come. {result.hasMV && <>{l < 10 ? 'The typical relativity is a rough estimate, because the published graph we use starts at about 10 years.' : 'The typical relativity comes from the Savills 2015 graph for flats without the right to extend, one of those tribunals use.'} Your valuer's figure may differ: each point moves this premium by about {formatCurrency(Math.round(result.freeholdValue * 0.005))}.</>}</p>
             <p>The Leasehold and Freehold Reform Act 2024 would remove marriage value and set the rates by regulation, but those valuation changes are not yet in force: the government says they first need the Commonhold and Leasehold Reform Bill (introduced 19 November 2026) and regulations setting the rates. Get a RICS valuer's report before serving a Section 42 notice, because the notice must state the premium you propose.</p>
           </div>
         </div>

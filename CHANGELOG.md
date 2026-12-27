@@ -1,5 +1,17 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-27 (round 44) — lease extension relativity, ground rent dates, day rate mode, payroll NI letters, pension charges and pay rises, PNG social pictures, skip link
+
+Forty-fourth `/calkcheck` pass (report: `AUDIT-2026-12-27-d.md`): the 20 pages from round 26. 62 defects, 8 HIGH, 28 MED, 26 LOW.
+
+**HIGH:** lease extension premiums too low at 80 years or less; ground rent projected from the wrong year; a £5 day rate for small targets; a dearer loan shown as a saving; Scottish tax by the property instead of the landlord; postgraduate loans "written off" because pay never rose; an invented Master's pay premium; a pension projection without charges or pay rises.
+
+**Whole site:** works with all site data blocked; plain colours for Chrome before 111; a link to skip the menu; a note for browsers without JavaScript; date boxes that fit on an iPhone; PNG pictures for social networks in place of SVG (left out of the app bundle); the note does not touch the sitemap dates.
+
+**New:** "I know my day rate" mode; six NI letters and qualifying earnings in payroll; flat rate in APR; the same money without a loan in debt consolidation; years to the next ground rent increase; postgraduate loan amounts by nation; average moving cost by nation; official service charge averages.
+
+**Second look:** Five fresh reviewers read all the changes and found 35 more defects: 2 HIGH, 10 MED, 23 LOW. All are fixed.
+
 ## 2026-12-27 (round 43) — car finance compensation, NHS and LGPS early retirement, maternity pay, Universal Credit, benefit cap, equity release, mouse wheel, tablets
 
 Forty-third `/calkcheck` pass (report: `AUDIT-2026-12-27-c.md`): the 20 pages from round 25. 54 defects, 8 HIGH, 32 MED, 14 LOW.

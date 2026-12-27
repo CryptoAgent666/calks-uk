@@ -13095,6 +13095,201 @@
    "was": "on a £50k average salary produces a pension of around £37k",
    "now": "the schemes add growth above prices",
    "what": "NHS and teachers pension after a career"
+  },
+  {
+   "was": "5.63% over two years and 6.01% over five in mid-October",
+   "now": "see the ledger, monthly",
+   "what": "buy-to-let average rates"
+  },
+  {
+   "was": "fix at 5.63% and the five-year fix at 6.01% in mid-October 2026",
+   "now": "see the ledger, monthly",
+   "what": "buy-to-let average rates"
+  },
+  {
+   "was": "the average UK graduate earns £30,000 to £40,000 against £20,000 to £28,000 for a non-graduate",
+   "now": "use the DfE and IFS figures",
+   "what": "graduate pay"
+  },
+  {
+   "was": "the lifetime premium for a typical graduate is £100,000 to £300,000",
+   "now": "use the DfE and IFS figures",
+   "what": "graduate pay"
+  },
+  {
+   "was": "Master's graduates typically earn £4,000-£10,000 a year more than equivalent undergraduate-only peers",
+   "now": "use the IFS study",
+   "what": "Master's pay"
+  },
+  {
+   "was": "the lifetime premium ranges from £100k-£400k",
+   "now": "use the IFS study",
+   "what": "Master's pay"
+  },
+  {
+   "was": "graduate earns £4,000 to £10,000 a year more than an equivalent graduate without one",
+   "now": "use the IFS study",
+   "what": "Master's pay"
+  },
+  {
+   "was": "and the lifetime premium runs from £100k to £400k",
+   "now": "use the IFS study",
+   "what": "Master's pay"
+  },
+  {
+   "was": "A mid-level IT contractor in Java, .NET or DevOps gets £400 to £700 a day outside IR35",
+   "now": "use IT Jobs Watch medians",
+   "what": "contract day rates"
+  },
+  {
+   "was": "a senior architect £800 to £1,500",
+   "now": "use IT Jobs Watch medians",
+   "what": "contract day rates"
+  },
+  {
+   "was": "senior architects £800 to £1,500",
+   "now": "use IT Jobs Watch medians",
+   "what": "contract day rates"
+  },
+  {
+   "was": "Locum doctors in a specialty earn £80 to £140 an hour",
+   "now": "no source",
+   "what": "contract day rates"
+  },
+  {
+   "was": "Locum doctors are paid £80 to £140 an hour",
+   "now": "no source",
+   "what": "contract day rates"
+  },
+  {
+   "was": "the hourly version divides it by 1,000, giving £60 an hour",
+   "now": "divide the day rate by the hours",
+   "what": "hourly rate rule of thumb"
+  },
+  {
+   "was": "Humanities and arts show a limited premium and a payback period closer to 8-15 years",
+   "now": "use the IFS study",
+   "what": "Master's payback"
+  },
+  {
+   "was": "while humanities and arts can take 8-15 years",
+   "now": "use the IFS study",
+   "what": "Master's payback"
+  },
+  {
+   "was": "payback takes 2 to 5 years in STEM, finance, law or medicine",
+   "now": "use the IFS study",
+   "what": "Master's payback"
+  },
+  {
+   "was": "Working to an 80% utilisation target means 44 weeks billed",
+   "now": "forty-four of fifty-two weeks is a higher share",
+   "what": "contractor utilisation"
+  },
+  {
+   "was": "typically 6-12% APR against about 6-15% for an unsecured loan with good credit",
+   "now": "see the ledger",
+   "what": "secured loan rates"
+  },
+  {
+   "was": "about £9,555 with 81 years left and about £17,495 at 79 years",
+   "now": "use the Savills table",
+   "what": "lease extension example"
+  },
+  {
+   "was": "£18,579 at 80 years, £32,216 at 70 years and £73,325 at 50 years",
+   "now": "use the Savills table",
+   "what": "lease extension example"
+  },
+  {
+   "was": "before £318,182 (90% typical relativity)",
+   "now": "use the Savills table",
+   "what": "lease extension example"
+  },
+  {
+   "was": "points averaged from published relativity graphs such as Savills 2015",
+   "now": "use the Savills table",
+   "what": "relativity points"
+  },
+  {
+   "was": "cuts the rent to a peppercorn for good, at a cost of £8-£40k",
+   "now": "depends on the lease",
+   "what": "ground rent buy-out"
+  },
+  {
+   "was": "typically costs £2-£10k, and some freeholders will accept a one-off payment of £1,000-£5,000",
+   "now": "no set price",
+   "what": "ground rent variation"
+  },
+  {
+   "was": "usually costs £2-£10k, and some freeholders accept a one-off payment of £1,000-£5,000",
+   "now": "no set price",
+   "what": "ground rent variation"
+  },
+  {
+   "was": "ground rent rarely exceeds 1-5% of a leaseholder",
+   "now": "use the English Housing Survey",
+   "what": "ground rent share"
+  },
+  {
+   "was": "Ground rent rarely accounts for more than 1-5%",
+   "now": "use the English Housing Survey",
+   "what": "ground rent share"
+  },
+  {
+   "was": "which trapped thousands of UK buyers in properties nobody would take on",
+   "now": "no source",
+   "what": "doubling ground rent"
+  },
+  {
+   "was": "while leaving the ground rent in place for the rest of the term",
+   "now": "only until the old lease would have ended",
+   "what": "informal lease extension"
+  },
+  {
+   "was": "typically cheaper up front but leaving you paying ground rent throughout",
+   "now": "only until the old lease would have ended",
+   "what": "informal lease extension"
+  },
+  {
+   "was": "reached report stage in the House of Commons in November 2026",
+   "now": "committee stage only",
+   "what": "Social Housing Bill"
+  },
+  {
+   "was": "Service charges on leasehold buildings can be huge, with £3,000 to £8,000 a year typical in large blocks",
+   "now": "use the English Housing Survey",
+   "what": "service charge average"
+  },
+  {
+   "was": "Charges vary widely, from £500 to £5,000+ per year",
+   "now": "use the English Housing Survey",
+   "what": "service charge average"
+  },
+  {
+   "was": "In 2026 a typical block costs £1,500-£3,500 a year",
+   "now": "use the English Housing Survey",
+   "what": "service charge average"
+  },
+  {
+   "was": "Building insurance runs £200-£1,500 a year per flat",
+   "now": "use the Property Institute index",
+   "what": "service charge elements"
+  },
+  {
+   "was": "Management fees above 15% of the service charge",
+   "now": "use the Property Institute index",
+   "what": "service charge management fee"
+  },
+  {
+   "was": "All in, most extensions land between £8,000 and £40,000",
+   "now": "depends on the lease",
+   "what": "lease extension cost"
+  },
+  {
+   "was": "In 2026 a typical block runs at £1,500-£3,500 a year",
+   "now": "the official averages only (English Housing Survey, Property Institute)",
+   "what": "service charge: unsourced typical range"
   }
  ]
 }
