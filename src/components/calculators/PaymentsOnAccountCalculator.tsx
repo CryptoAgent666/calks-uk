@@ -59,7 +59,10 @@ export default function PaymentsOnAccountCalculator() {
   const r = useMemo(() => {
     const poa = paymentsOnAccount(assessed, deducted)
     const balancing = assessed + other - deducted - poaPaid
-    const dueJan = Math.max(0, balancing) + poa.each
+    // An overpayment pays off tax due in the next 45 days first (gov.uk/self-assessment-tax-returns/getting-tax-refund)
+    const january = Math.round((balancing + poa.each) * 100) / 100
+    const dueJan = Math.max(0, january)
+    const refundLeft = Math.max(0, -january)
     let reduce: null | { each: number; cut: number; cancel: boolean; interest: number } = null
     if (poa.required && expected !== null && expected < poa.relevant) {
       // TMA s59A(3): nil only if you expect no tax beyond what is deducted at source;
@@ -72,7 +75,7 @@ export default function PaymentsOnAccountCalculator() {
       const interest = lateInterest(cut, dates.jan, dates.next).total + lateInterest(cut, dates.jul, dates.next).total
       reduce = { each, cut, cancel, interest }
     }
-    return { poa, balancing, dueJan, reduce }
+    return { poa, balancing, dueJan, refundLeft, reduce }
   }, [assessed, deducted, other, poaPaid, expected, yearId])
 
   const { poa } = r
@@ -148,7 +151,7 @@ export default function PaymentsOnAccountCalculator() {
             <tbody>
               <tr className="border-b border-border/50">
                 <td className="py-2 pr-2 whitespace-nowrap" rowSpan={poa.required ? 3 : 1}>{y.deadline}</td>
-                <td className="py-2 pr-2">{r.balancing >= 0 ? `Balancing payment for ${y.label}` : `Overpaid for ${y.label}: credited or repaid`}</td>
+                <td className="py-2 pr-2">{r.balancing >= 0 ? `Balancing payment for ${y.label}` : `Overpaid for ${y.label}`}</td>
                 <td className="py-2 text-right tabular-nums">{r.balancing >= 0 ? formatCurrency(r.balancing) : `−${formatCurrency(-r.balancing)}`}</td>
               </tr>
               {poa.required && (
@@ -175,6 +178,18 @@ export default function PaymentsOnAccountCalculator() {
             </tbody>
           </table>
         </div>
+
+        {poa.required && r.balancing < 0 && (
+          <p className="text-sm rounded-xl border border-border p-4">
+            You have paid {formatCurrency(-r.balancing)} too much for {y.label}. HMRC pays off tax due in the next 45 days before it refunds anything, so for a return sent from mid-December the overpayment goes towards the payment on account due {y.deadline}{r.refundLeft > 0 ? `, and ${formatCurrency(r.refundLeft)} is left to refund` : ''}. If HMRC refunds you before then, the full {formatCurrency(poa.each)} is due in January.
+          </p>
+        )}
+
+        {!poa.required && r.balancing < 0 && (
+          <p className="text-sm rounded-xl border border-border p-4">
+            You have paid {formatCurrency(-r.balancing)} too much for {y.label}. Ask for the refund on the return, or claim it in your HMRC online account afterwards.
+          </p>
+        )}
 
         {poa.required && poaPaid === 0 && r.balancing > 0 && (
           <p className="text-sm rounded-xl border border-border p-4">

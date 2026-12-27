@@ -77,6 +77,24 @@ const INJURY_TYPES: Record<string, { name: string; tariff?: boolean; ranges: Ran
     { severity: 'Severe (ii)', min: 68_860, max: 92_130 },
     { severity: 'Severe (i)', min: 92_130, max: 127_110 },
   ]},
+  hand: { name: 'Hand Injury', ranges: [
+    { severity: 'Minor hand, finger or thumb injury, full recovery', min: 0, max: 6_280 },
+    { severity: 'Moderate: crush injury, deep cut or soft tissue damage', min: 7_520, max: 17_540 },
+    { severity: 'Less serious: severe crush injury, function still impaired', min: 19_090, max: 38_310 },
+    { severity: 'Serious: hand reduced to about half its capacity', min: 38_310, max: 81_790 },
+    { severity: 'Loss of one hand', min: 127_050, max: 144_860 },
+  ]},
+  scarface: { name: 'Scarring to the Face', ranges: [
+    { severity: 'Trivial, minor cosmetic effect', min: 2_260, max: 4_670 },
+    { severity: 'Less significant, one scar that can be covered up', min: 5_220, max: 18_150 },
+    { severity: 'Significant, improved by plastic surgery', min: 12_040, max: 39_750 },
+    { severity: 'Less severe, substantial disfigurement', min: 23_730, max: 63_970 },
+    { severity: 'Very severe', min: 39_340, max: 128_590 },
+  ]},
+  scarbody: { name: 'Scarring to the Body', ranges: [
+    { severity: 'One noticeable scar or several superficial scars', min: 3_130, max: 10_350 },
+    { severity: 'Several noticeable scars or one disfiguring scar', min: 10_350, max: 30_030 },
+  ]},
   psychological: { name: 'Psychiatric Injury', ranges: [
     { severity: 'Less severe', min: 2_040, max: 7_740 },
     { severity: 'Moderate', min: 7_740, max: 25_190 },
@@ -118,6 +136,7 @@ export default function PersonalInjuryCalculator() {
   const [lostEarnings, setLostEarnings] = useState('0')
   const [medicalCosts, setMedicalCosts] = useState('0')
   const [travelCosts, setTravelCosts] = useState('0')
+  const [blame, setBlame] = useState('0')
 
   const injury = INJURY_TYPES[injuryType]
   const isTariff = !!injury.tariff && howInjured === 'vehicle'
@@ -132,8 +151,10 @@ export default function PersonalInjuryCalculator() {
   const mc = Math.max(0, parseFloat(medicalCosts.replace(/[£,\s]/g, '')) || 0)
   const tc = Math.max(0, parseFloat(travelCosts.replace(/[£,\s]/g, '')) || 0)
   const specialDamages = le + mc + tc
-  const totalMin = gdMin + specialDamages
-  const totalMax = gdMax + specialDamages
+  // Contributory negligence takes the claimant's share of the blame off the whole award
+  const blamePct = Math.min(100, Math.max(0, parseFloat(blame) || 0))
+  const totalMin = (gdMin + specialDamages) * (1 - blamePct / 100)
+  const totalMax = (gdMax + specialDamages) * (1 - blamePct / 100)
 
   return (
     <div className="space-y-6">
@@ -154,10 +175,11 @@ export default function PersonalInjuryCalculator() {
         <div><label className="block text-sm font-medium mb-2">Medical Costs</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={medicalCosts} onChange={(e) => setMedicalCosts(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Medical Costs" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Travel / Other Costs</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={travelCosts} onChange={(e) => setTravelCosts(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Travel / Other Costs" /></div></div>
       </div>
+      <div><label className="block text-sm font-medium mb-2">Your Share of the Blame (%)</label><input type="number" min="0" max="100" value={blame} onChange={(e) => setBlame(e.target.value)} className="w-32 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Your Share of the Blame (%)" /><p className="text-xs text-muted-foreground mt-1">Leave at 0 if the accident was not your fault at all.</p></div>
 
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
-          <p className="text-sm text-muted-foreground">Estimated Compensation</p>
+          <p className="text-sm text-muted-foreground">Estimated Compensation{blamePct > 0 && ` after ${blamePct}% off for shared blame`}</p>
           <p className="text-3xl font-bold text-primary mt-1">{totalMin === totalMax ? formatCurrency(totalMax) : gdMin === 0 ? `up to ${formatCurrency(totalMax)}` : `${formatCurrency(totalMin)} – ${formatCurrency(totalMax)}`}</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -166,7 +188,7 @@ export default function PersonalInjuryCalculator() {
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>{isTariff
-            ? `A soft-tissue neck, back or shoulder injury lasting up to 2 years, suffered in a motor vehicle other than a motorcycle through another driver's negligence, is paid on the fixed tariff in the Whiplash Injury Regulations 2021: ${accidentDate === 'before2025' ? 'the original 2021 amounts (£240 to £4,215, or £260 to £4,345 with a minor psychological injury) for accidents before 31 May 2025' : 'the uprated amounts (£275 to £4,830, or £300 to £4,975 with a minor psychological injury) for accidents on or after 31 May 2025'}. A court can add up to 20% only in exceptional circumstances.`
+            ? `A soft-tissue neck, back or shoulder injury lasting up to 2 years, suffered in a motor vehicle other than a motorcycle through another driver's negligence, is paid on the fixed tariff in the Whiplash Injury Regulations 2021: ${accidentDate === 'before2025' ? 'the original 2021 amounts (£240 to £4,215, or £260 to £4,345 with a minor psychological injury) for accidents before 31 May 2025' : 'the uprated amounts (£275 to £4,830, or £300 to £4,975 with a minor psychological injury) for accidents on or after 31 May 2025'}. A court can add up to 20% only in exceptional circumstances.${accidentDate === 'before2025' ? ' An adult normally has 3 years from the accident to claim, so an older accident may be out of time. Accidents before 31 May 2021 are not on the tariff.' : ''}`
             : `Brackets from the Judicial College Guidelines, 18th edition (April 2026), including the 10% Simmons v Castle uplift. They are where a valuation starts, not a guaranteed award.${howInjured === 'vehicle' ? ' Soft-tissue neck, back or shoulder injuries lasting up to 2 years are on the whiplash tariff, so pick Whiplash above for those.' : ' Cyclists, motorcyclists and pedestrians are outside the whiplash tariff.'}`} {isTariff && 'If you were also hurt somewhere else, such as a knee or a wrist, that injury is valued separately on the Guidelines and added, less a reduction for overlap. '}A no win no fee solicitor can take a success fee of up to 25% of your general damages and past financial losses. These figures are for England and Wales. Scotland has no whiplash tariff and Northern Ireland uses its own guidelines, which put minor neck injuries much higher.</p>
         </div>
       </div>

@@ -1,6 +1,9 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
-import { incomeTax, employeeNI, type TaxRegion } from '@/data/uk-paye'
+import { incomeTax, employeeNI, loanDeduction, STUDENT_LOANS, POSTGRAD_LOAN, type TaxRegion } from '@/data/uk-paye'
+
+const LOANS = { ...STUDENT_LOANS, postgrad: POSTGRAD_LOAN }
+type LoanKey = keyof typeof LOANS
 
 // Deductions on the overtime are the EXTRA tax and NI it causes, 2026/27: income tax worked on the
 // year (salary plus a year of this overtime, against salary alone, rUK or Scottish bands, allowance
@@ -9,7 +12,7 @@ import { incomeTax, employeeNI, type TaxRegion } from '@/data/uk-paye'
 // and a higher-rate taxpayer pays more.
 const NLW_21_PLUS = 12.71 // National Living Wage from 1 April 2026
 
-function calculate(annualSalary: number, hoursPerWeek: number, overtimeHours: number, overtimeRate: number, region: TaxRegion) {
+function calculate(annualSalary: number, hoursPerWeek: number, overtimeHours: number, overtimeRate: number, region: TaxRegion, loan: LoanKey) {
   const hourlyRate = annualSalary / (hoursPerWeek * 52)
   const overtimeHourlyRate = hourlyRate * overtimeRate
   const weeklyOvertime = overtimeHours * overtimeHourlyRate
@@ -20,11 +23,12 @@ function calculate(annualSalary: number, hoursPerWeek: number, overtimeHours: nu
   const taxOnOvertime = (incomeTax(totalAnnual, region) - incomeTax(annualSalary, region)) / 52
   const weeklyBase = annualSalary / 52
   const niOnOvertime = employeeNI(weeklyBase + weeklyOvertime, 'weekly') - employeeNI(weeklyBase, 'weekly')
-  const netWeeklyOvertime = weeklyOvertime - taxOnOvertime - niOnOvertime
+  const loanOnOvertime = loanDeduction(weeklyBase + weeklyOvertime, LOANS[loan], 'weekly') - loanDeduction(weeklyBase, LOANS[loan], 'weekly')
+  const netWeeklyOvertime = weeklyOvertime - taxOnOvertime - niOnOvertime - loanOnOvertime
 
   return {
     hourlyRate, overtimeHourlyRate, weeklyOvertime, monthlyOvertime, annualOvertime, totalAnnual,
-    taxOnOvertime, niOnOvertime, netWeeklyOvertime,
+    taxOnOvertime, niOnOvertime, loanOnOvertime, netWeeklyOvertime,
     belowNlw: hourlyRate > 0 && hourlyRate < NLW_21_PLUS,
   }
 }
@@ -42,13 +46,15 @@ export default function OvertimeCalculator() {
   const [otRate, setOtRate] = useState('1.5')
   const [customRate, setCustomRate] = useState('1.5')
   const [regionRaw, setRegion] = useState('ruk')
+  const [loanRaw, setLoan] = useState('none')
 
   const region: TaxRegion = regionRaw === 'scotland' ? 'scotland' : 'ruk'
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
-  const h = parseFloat(hours) || 37.5
+  const h = Math.max(0, parseFloat(hours) || 0)
+  const loan: LoanKey = loanRaw in LOANS ? (loanRaw as LoanKey) : 'none'
   const oh = parseFloat(otHours) || 0
   const or_ = otRate === 'custom' ? (parseFloat(customRate) || 1) : (parseFloat(otRate) || 1)
-  const result = useMemo(() => calculate(s, h, oh, or_, region), [s, h, oh, or_, region])
+  const result = useMemo(() => calculate(s, h, oh, or_, region, loan), [s, h, oh, or_, region, loan])
 
   return (
     <div className="space-y-6">
@@ -61,16 +67,17 @@ export default function OvertimeCalculator() {
           <div><label htmlFor="ot-custom" className="block text-sm font-medium mb-2">Custom Multiplier (× hourly rate)</label><input id="ot-custom" type="number" min="1" max="5" step="0.05" value={customRate} onChange={(e) => setCustomRate(e.target.value)} className={inputClass} aria-label="Custom Multiplier" /></div>
         )}
         <div className="col-span-2"><label htmlFor="ot-region" className="block text-sm font-medium mb-2">Income tax rates</label><select id="ot-region" value={region} onChange={(e) => setRegion(e.target.value)} className={inputClass}><option value="ruk">England, Wales or Northern Ireland</option><option value="scotland">Scotland</option></select></div>
+        <div className="col-span-2"><label htmlFor="ot-loan" className="block text-sm font-medium mb-2">Student loan</label><select id="ot-loan" value={loan} onChange={(e) => setLoan(e.target.value)} className={inputClass}>{(Object.keys(LOANS) as LoanKey[]).map((k) => <option key={k} value={k}>{LOANS[k].label}</option>)}</select></div>
       </div>
 
-      {s > 0 && result.belowNlw && (
+      {s > 0 && h > 0 && result.belowNlw && (
         <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm" role="status">
           <p className="font-medium">Your standard rate of {formatCurrency(result.hourlyRate)} an hour is below the £{NLW_21_PLUS} National Living Wage</p>
           <p className="mt-1 text-muted-foreground">£{NLW_21_PLUS} applies from age 21 (£10.85 at 18 to 20, £8.00 under 18 or for apprentices in their first year or under 19). The minimum wage check averages your pay over each pay reference period, and only the basic-rate part of overtime counts towards it, not the premium.</p>
         </div>
       )}
 
-      {s > 0 && oh > 0 && (
+      {s > 0 && h > 0 && oh > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Standard Rate</p><p className="text-lg font-bold">{formatCurrency(result.hourlyRate)}/hr</p></div>
@@ -87,11 +94,12 @@ export default function OvertimeCalculator() {
               <tr className="border-b border-border/50"><td className="py-2">Weekly overtime (gross)</td><td className="text-right tabular-nums">{formatCurrency(result.weeklyOvertime)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income tax ({pct(result.taxOnOvertime, result.weeklyOvertime)} of the overtime)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.taxOnOvertime)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Employee NI ({pct(result.niOnOvertime, result.weeklyOvertime)} of the overtime)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.niOnOvertime)}</td></tr>
+              {loan !== 'none' && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Student loan ({LOANS[loan].rate * 100}% above £{LOANS[loan].weekly.toFixed(2)} a week)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.loanOnOvertime)}</td></tr>}
               <tr className="font-semibold"><td className="py-2 text-primary">Net overtime per week</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.netWeeklyOvertime)}</td></tr>
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Deductions are the extra tax and NI the overtime causes in 2026/27: income tax on the year at {region === 'scotland' ? 'Scottish' : 'England, Wales and Northern Ireland'} rates (salary plus a year of this overtime against salary alone, personal allowance taper included) and employee NI on the week (8% from £242 to £967, 2% above). No student loan or pension is assumed. Because PAYE is cumulative, a heavy month can be deducted at a higher rate on the payslip and settle back later in the tax year.</p>
+            <p>Deductions are the extra tax and NI the overtime causes in 2026/27: income tax on the year at {region === 'scotland' ? 'Scottish' : 'England, Wales and Northern Ireland'} rates (salary plus a year of this overtime against salary alone, personal allowance taper included) and employee NI on the week (8% from £242 to £967, 2% above). No pension contribution is assumed: if yours is a share of all your pay, that share of the overtime goes into your pension too. Because PAYE is cumulative, a heavy month can be deducted at a higher rate on the payslip and settle back later in the tax year.</p>
           </div>
         </div>
       )}

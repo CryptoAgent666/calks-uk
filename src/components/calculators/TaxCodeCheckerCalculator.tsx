@@ -40,9 +40,17 @@ const FLAT_CODES: Record<string, { rate: number | null; meaning: string }> = {
   'S0T': { rate: null, meaning: 'No Personal Allowance. HMRC does not have the details to issue a full code (no P45 or starter checklist), or your allowance has been used up. Tax starts from the first pound at the Scottish rates, 19%, 20%, 21%, 42%, 45% and 48%, as pay rises through the bands.' },
 }
 
-// Payroll (HMRC Tables A) frees the code number x 10 plus 9 a year, and adds the same for a K code:
-// 1257L gives £12,579 a year, £1,048.25 a month, £241.90 a week.
+// Payroll frees the code number x 10 plus 9 a year, and adds the same for a K code. HMRC's tables split a code over 500
+// into units of 500 and a remainder and round each part up to the penny (Specification for PAYE tax table routines, 4.3.1):
+// 1257L gives £214.92 + 2 x £416.67 = £1,048.26 a month and £49.60 + 2 x £96.16 = £241.92 a week.
 const PAYROLL_EXTRA = 9
+const payrollPay = (codeNumber: number, periods: 12 | 52): number => {
+  if (codeNumber <= 0) return 0
+  const units = Math.floor((codeNumber - 1) / 500)
+  const rest = ((codeNumber - 1) % 500) + 1
+  const perUnit = periods === 12 ? 41_667 : 9_616 // pence
+  return (units * perUnit + Math.ceil(((rest * 10 + PAYROLL_EXTRA) * 100) / periods)) / 100
+}
 
 // Letter-code explanations; `amount` is the formatted yearly allowance (or the K addition).
 const MEANINGS: Record<Exclude<CodeKind, 'FLAT'>, (amount: string) => string> = {
@@ -54,18 +62,20 @@ const MEANINGS: Record<Exclude<CodeKind, 'FLAT'>, (amount: string) => string> = 
 }
 
 function parseTaxCode(input: string): TaxCodeInfo | null {
-  let cleaned = input.toUpperCase().replace(/\s+/g, ' ').trim()
+  let cleaned = input.toUpperCase().replace(/[^A-Z0-9/]/g, '')
   if (!cleaned) return null
 
-  // Emergency / non-cumulative marker: "1257L W1", "1257L M1", "1257LX", "S1257L X".
+  // Emergency / non-cumulative marker: "1257L W1", "1257L M1", "1257L W1/M1", "1257L W1M1", "1257LX", "S1257L X".
   let isEmergency = false
   let marker = ''
-  const em = cleaned.match(/^(.+?) ?(W1|M1|X|NONCUM)$/)
+  const em = cleaned.match(/^(.+?)\/?(W1\/?M1|M1\/?W1|W1|M1|X|NONCUM)$/)
   if (em) {
     cleaned = em[1]
-    marker = em[2]
+    marker = em[2].length > 2 && em[2] !== 'NONCUM' ? 'W1/M1' : em[2]
     isEmergency = true
   }
+  // "OT" and "DO" typed with the letter O instead of a zero
+  cleaned = cleaned.replace(/^([SC]?)OT$/, (_, p) => `${p}0T`).replace(/^([SC]?)DO$/, (_, p) => `${p}D0`)
   const display = isEmergency ? `${cleaned} ${marker}` : cleaned
   const region = (p: string | undefined) => ({ isScottish: p === 'S', isWelsh: p === 'C' })
 
@@ -80,8 +90,9 @@ function parseTaxCode(input: string): TaxCodeInfo | null {
   if (flat) {
     const prefix = flat[1] ?? ''
     const base = flat[2]
-    // S0T has its own Scottish text; C0T / SNT / CNT share the unprefixed meaning; D2 and D3 exist only as Scottish SD2 / SD3.
-    const info = FLAT_CODES[prefix + base] ?? ((base === '0T' || base === 'NT') ? FLAT_CODES[base] : undefined)
+    // S0T has its own Scottish text and C0T shares the unprefixed one; D2 and D3 exist only as Scottish SD2 / SD3.
+    // NT has no S or C form (HMRC Specification for PAYE tax table routines, 7.1).
+    const info = FLAT_CODES[prefix + base] ?? (base === '0T' ? FLAT_CODES[base] : undefined)
     if (!info) return null
     return { code: display, kind: 'FLAT', allowance: 0, isK: false, flatRate: info.rate, meaning: info.meaning, isEmergency, ...region(flat[1]) }
   }
@@ -101,6 +112,7 @@ export default function TaxCodeCheckerCalculator() {
   const [code, setCode] = useState('1257L')
   const result = useMemo(() => parseTaxCode(code), [code])
   const yearly = result ? formatCurrency(Math.abs(result.allowance)) : ''
+  const codeNumber = result ? Math.abs(result.allowance) / 10 : 0
   const payrollYear = result && result.kind !== 'FLAT' && result.allowance !== 0 ? Math.abs(result.allowance) + PAYROLL_EXTRA : 0
   const meaning = result ? (result.kind === 'FLAT' ? result.meaning : MEANINGS[result.kind](yearly)) : ''
 
@@ -131,13 +143,13 @@ export default function TaxCodeCheckerCalculator() {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{result.isK ? 'Added each month in payroll' : 'Monthly tax-free pay in payroll'}</span>
-              <span className="text-lg font-bold">{formatCurrency(payrollYear / 12)}</span>
+              <span className="text-lg font-bold">{formatCurrency(payrollPay(codeNumber, 12))}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{result.isK ? 'Added each week in payroll' : 'Weekly tax-free pay in payroll'}</span>
-              <span className="text-lg font-bold">{formatCurrency(payrollYear / 52)}</span>
+              <span className="text-lg font-bold">{formatCurrency(payrollPay(codeNumber, 52))}</span>
             </div>
-            {payrollYear > 0 && <p className="text-xs text-muted-foreground">Payroll works from the code number × 10 plus £{PAYROLL_EXTRA}, so it {result.isK ? 'adds' : 'frees'} {formatCurrency(payrollYear)} a year rather than exactly {yearly}.</p>}
+            {payrollYear > 0 && <p className="text-xs text-muted-foreground">Payroll works from the code number × 10 plus £{PAYROLL_EXTRA} and rounds up to the penny, so it {result.isK ? 'adds' : 'frees'} about {formatCurrency(payrollYear)} a year rather than exactly {yearly}.</p>}
             {result.flatRate !== null && (
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">Rate on all of this income</span>
@@ -156,7 +168,7 @@ export default function TaxCodeCheckerCalculator() {
         </div>
       ) : code.trim().length > 0 && (
         <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">
-          Tax code not recognised. Common formats: 1257L, 1383M, BR, D0, S1257L, C1257L, K475, 0T, or 1257L M1 for an emergency code.
+          {/^\s*[sc]?\s*\d+\s*$/i.test(code) ? 'Add the letter at the end of the code, for example 1257L: it changes what the code means.' : 'Tax code not recognised.'} Common formats: 1257L, 1383M, BR, D0, S1257L, C1257L, K475, 0T, or 1257L M1 for an emergency code.
         </div>
       )}
     </div>

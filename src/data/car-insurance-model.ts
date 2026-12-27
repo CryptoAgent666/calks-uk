@@ -21,7 +21,7 @@ export const ABI_AVERAGE_PAID_YEAR_AGO = 551 // Q3 2025
 
 // Confused.com / WTW Car Insurance Price Index, Q3 2026 (published 23 September 2026): the average of the
 // five cheapest quotes for a new comprehensive policy, from more than 6 million quotes.
-// https://www.confused.com/car-insurance/price-index
+// https://www.confused.com/compare-car-insurance/average-car-insurance-cost-uk
 export const CONFUSED_AVERAGE_QUOTE = 713
 export const CONFUSED_PERIOD = 'Q3 2026'
 

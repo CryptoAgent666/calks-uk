@@ -71,7 +71,7 @@ function calculate(grossWeeklyIncome: number, children: number, nightsOption: nu
     if (nightsOption >= EQUAL_CARE_OPTION) {
       const perChild = EQUAL_CARE_PER_CHILD * allKids
       weeklyAmount = weeklyAmount * 0.5 - perChild
-      sharedCareNote = `Equal care (175 or more nights a year): halved, then a further £${perChild} a week off for ${allKids} child${allKids > 1 ? 'ren' : ''}.`
+      sharedCareNote = `175 or more nights a year: halved, then a further £${perChild} a week off for ${allKids} child${allKids > 1 ? 'ren' : ''}. If care by day as well as by night is truly equal, nothing is due.`
     } else {
       weeklyAmount *= 1 - SHARED_CARE_FRACTION[nightsOption]
       sharedCareNote = `Shared care: reduced by ${nightsOption}/7.`
@@ -80,6 +80,8 @@ function calculate(grossWeeklyIncome: number, children: number, nightsOption: nu
       weeklyAmount = MINIMUM_WEEKLY
       floored = true
     }
+  } else if (band === 'flat' && nightsOption >= EQUAL_CARE_OPTION) {
+    sharedCareNote = 'Nights do not reduce the £7 flat rate. If care by day as well as by night is truly equal, nothing is due.'
   }
 
   return {
@@ -99,13 +101,13 @@ export default function ChildMaintenanceCalculator() {
   const i = parseFloat(income) || 0
   const c = parseInt(children) || 1
   const n = parseInt(nights) || 0
-  const oc = parseInt(otherChildren) || 0
+  const oc = Math.max(0, parseInt(otherChildren) || 0)
   const result = useMemo(() => calculate(i, c, n, oc, onBenefit), [i, c, n, oc, onBenefit])
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Gross Weekly Income</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" max="3000" value={income} onChange={(e) => setIncome(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Gross Weekly Income" /></div></div>
+        <div><label className="block text-sm font-medium mb-2">Gross Weekly Income</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" max="3000" value={income} onChange={(e) => setIncome(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Gross Weekly Income" /></div><p className="text-xs text-muted-foreground mt-1">Before tax and National Insurance, after pension contributions. From a yearly figure, divide by 365 and multiply by 7.</p></div>
         <div><label className="block text-sm font-medium mb-2">Children to Pay For</label><input type="number" min="1" max="10" value={children} onChange={(e) => setChildren(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Children to Pay For" /></div>
         <div><label className="block text-sm font-medium mb-2">Shared Care (nights with you)</label><select value={nights} onChange={(e) => setNights(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Shared Care (nights with you)">
           <option value="0">Fewer than 52 nights a year</option>
@@ -117,7 +119,7 @@ export default function ChildMaintenanceCalculator() {
         <div><label className="block text-sm font-medium mb-2">Other Children in Household</label><input type="number" min="0" max="10" value={otherChildren} onChange={(e) => setOtherChildren(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Other Children in Household" /></div>
       </div>
 
-      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={onBenefit} onChange={(e) => setOnBenefit(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Paying parent receives a qualifying benefit (flat rate £7)</span></label>
+      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={onBenefit} onChange={(e) => setOnBenefit(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Paying parent gets a qualifying benefit (flat rate £7): State Pension, Carer's Allowance, contribution-based JSA or ESA, Maternity Allowance and some others. Pension Credit, income-related ESA and Universal Credit worked out with no earnings count too.</span></label>
 
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
@@ -138,6 +140,7 @@ export default function ChildMaintenanceCalculator() {
           </p>
           <p className="mt-1">CMS rate bands (gross weekly income): under £7 = nil rate; £7–£100 = flat rate (£7/week); £100.01–£199.99 = reduced rate (£7 plus 17%/25%/31% of income over £100 for 1/2/3+ children, less if other children live with you); £200–£800 = basic rate (12%/16%/19%); £800.01–£3,000 = basic-plus (the basic rate on the first £800, then 9%/12%/15% on the excess).</p>
           <p className="mt-1">Shared care (reduced and basic rates): 52–103 nights a year takes off 1/7, 104–155 nights 2/7, 156–174 nights 3/7, and 175 or more halves the amount and takes a further £7 a week off for each child. The result cannot fall below £7 a week.</p>
+          <p className="mt-1">Paying privately for another child who lives elsewhere? With income of more than £100 a week and no shared care, enter all the children, divide the result by that number and multiply by the children in the CMS case.</p>
         </div>
       </div>
     </div>

@@ -66,7 +66,7 @@ export default function RDTaxCreditCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Qualifying R&D Spend</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={spend} onChange={(e) => setSpend(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Qualifying R&D Spend" /></div></div>
+        <div><label className="block text-sm font-medium mb-2">Qualifying R&D Spend</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={spend} onChange={(e) => setSpend(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Qualifying R&D Spend" /></div><p className="text-xs text-muted-foreground mt-1">For accounting periods that began on or after 1 April 2024. Count subcontractors and agency workers not connected to the company at 65% of what you paid.</p></div>
         <div><label className="block text-sm font-medium mb-2">Company Status</label><select value={type} onChange={(e) => setType(e.target.value as CompanyType)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Company Status"><option value="profitable">Profitable, Main Rate (25%)</option><option value="small_profit">Profitable, Small Profits Rate (19%)</option><option value="loss_making">Loss-Making</option><option value="eris">Loss-Making, R&D-Intensive (ERIS)</option></select></div>
       </div>
       {result.payable && (
@@ -74,7 +74,7 @@ export default function RDTaxCreditCalculator() {
           <div>
             <label className="block text-sm font-medium mb-2">PAYE and NIC paid in the period (optional)</label>
             <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={payeNic} onChange={(e) => setPayeNic(e.target.value)} placeholder="Leave blank to ignore the cap" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="PAYE and NIC paid in the period (optional)" /></div>
-            <p className="text-xs text-muted-foreground mt-1">A payable credit is capped at £20,000 plus 300% of the company's PAYE and NIC for the period. Leave this blank if the company is exempt from the cap (see below).</p>
+            <p className="text-xs text-muted-foreground mt-1">A payable credit is capped at £20,000 plus 300% of the company's PAYE and NIC for the period (the £20,000 is cut in proportion if the period is under 12 months). Leave this blank if the company is exempt from the cap (see below).</p>
           </div>
           {type === 'eris' && (
             <div>
@@ -95,6 +95,9 @@ export default function RDTaxCreditCalculator() {
           </div>
           {type === 'eris' && l === 0 && (
             <p className="text-sm text-muted-foreground" role="status">ERIS needs a trading loss before the extra deduction. Without one, claim under the merged scheme: choose one of the profitable options.</p>
+          )}
+          {type === 'eris' && l !== null && l > 0 && !result.capped && result.uncapped < s * RDEC_RATE * (1 - NOTIONAL_TAX_RATE) && (
+            <p className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm" role="status">With a loss this small the merged scheme would pay more: {formatCurrency(s * RDEC_RATE * (1 - NOTIONAL_TAX_RATE))}, before any PAYE and NIC limit. A company that qualifies for ERIS can choose the merged scheme instead, but cannot claim both for the same spending.</p>
           )}
           {result.capped && result.payeCap !== null && (
             <p className="text-sm text-muted-foreground" role="status">Capped by the PAYE and NIC limit: £20,000 + 300% × {formatCurrency(p ?? 0)} = {formatCurrency(result.payeCap)}. The uncapped credit was {formatCurrency(result.uncapped)}. {type === 'eris' ? <>Under ERIS a claim above the cap is invalid, so claim no more than the cap: the {formatCurrency(result.excess)} excess is not carried forward as credit.</> : <>Under the merged scheme the {formatCurrency(result.excess)} excess is carried forward as expenditure credit for the next accounting period.</>}</p>

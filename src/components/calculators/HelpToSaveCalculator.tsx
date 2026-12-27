@@ -44,7 +44,7 @@ export default function HelpToSaveCalculator() {
         <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Final bonus, end of year 4</p><p className="text-lg font-bold">{formatCurrency(result.finalBonus)}</p></div>
       </div>
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
-        <p>The first bonus is 50% of the highest balance in years 1 and 2. The final bonus is 50% of how much the highest balance in years 3 and 4 goes above that, so nothing is added if it does not rise. Both bonuses are paid into your bank account, not the Help to Save account. Withdrawals are not modelled: money taken out lowers the highest balance a bonus is based on.</p>
+        <p>The first bonus is 50% of the highest balance in years 1 and 2. The final bonus is 50% of how much the highest balance in years 3 and 4 goes above that, so nothing is added if it does not rise. Both bonuses are paid into your bank account, not the Help to Save account. Withdrawals are not modelled: they do not affect a highest balance you have already reached, but they make it harder to go above it.</p>
         <p>Since 6 April 2025 anyone on Universal Credit with take-home pay of £1 or more in their last monthly assessment period can open an account. The scheme was confirmed as permanent at Autumn Budget 2025. From April 2028 it also opens to all Universal Credit households with children or caring responsibilities, and the reformed scheme is due in spring 2028 with accounts offered by banks, building societies and credit unions. Max bonus: £1,200.</p>
       </div>
     </div>

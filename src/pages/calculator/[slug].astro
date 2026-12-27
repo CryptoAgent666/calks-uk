@@ -7,8 +7,8 @@ import KeepInputs from '@/components/KeepInputs.astro'
 import FavoriteButton from '@/components/FavoriteButton'
 import AuthorByline from '@/components/AuthorByline.astro'
 import QuickAnswer from '@/components/QuickAnswer.astro'
-import { CALCULATORS, getCalculatorBySlug, getRelatedCalculators } from '@/data/calculators'
-import { getNextCalculations } from '@/data/next-calcs'
+import { CALCULATORS, getCalculatorBySlug } from '@/data/calculators'
+import { getNextCalculations, getSidebarCalculators } from '@/data/next-calcs'
 import { CATEGORIES } from '@/data/categories'
 import { CALCULATOR_FAQS } from '@/data/faqs'
 import { CALCULATOR_CONTENT } from '@/data/calculator-content'
@@ -27,12 +27,12 @@ const category = CATEGORIES[calc.category]
 // "Next calculation" (under the result) and the sidebar never repeat each other: the sidebar
 // keeps its six links, drawn from the related list minus whatever the block above already shows.
 const next = getNextCalculations(slug as string)
-const nextSlugs = new Set(next.map((n) => n.calc.slug))
-const related = getRelatedCalculators(slug as string, 6 + nextSlugs.size)
-  .filter((r) => !nextSlugs.has(r.slug))
-  .slice(0, 6)
+const related = getSidebarCalculators(slug as string)
 const faqs = CALCULATOR_FAQS[slug as string] || []
 const content = CALCULATOR_CONTENT[slug as string]
+// On a phone a long quick answer pushes the calculator off the first screen. There the description,
+// which the visitor has just read in the search result, gives way to it.
+const longIntro = (content?.quickAnswer?.length ?? 0) > 200
 
 // Convert "April 2026" → "2026-04-01" for schema dateModified
 const MONTH_MAP: Record<string, string> = {
@@ -103,7 +103,7 @@ const schemas = [
               )}
             </div>
           </div>
-          <p class="mt-2 text-muted-foreground">{calc.description}</p>
+          <p class:list={['mt-2 text-muted-foreground', longIntro && 'max-sm:hidden']}>{calc.description}</p>
           {content?.sourceUrl && content?.sourceName && (
             <p class="mt-1.5 text-xs text-muted-foreground">
               Source: <a href={content.sourceUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">{content.sourceName}</a>

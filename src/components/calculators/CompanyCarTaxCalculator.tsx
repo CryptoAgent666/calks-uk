@@ -77,9 +77,13 @@ export default function CompanyCarTaxCalculator() {
   }
   // Cheap arithmetic: recomputed on every render
   const r = companyCarTax({ ...base, year })
-  const later = YEAR_IDS.filter((y) => y > year).map((y) => ({ y, label: TAX_YEARS.find((t) => t.id === y)!.label, res: companyCarTax({ ...base, year: y }) }))
+  const later = YEAR_IDS.filter((y) => y > year).map((y) => ({ y, label: TAX_YEARS.find((t) => t.id === y)!.label, res: companyCarTax({ ...base, unavailableDays: 0, year: y }) }))
 
   const needsRange = fuel !== 'electric' && c > 0 && c <= 50
+  // Only an electric car is 0 g/km: a blank or 0 here would otherwise be taxed at the electric rate
+  const needsCo2 = fuel !== 'electric' && c === 0
+  // With days taken off, the tax and the salary given up belong to part of the year: no "a year" or true monthly figure
+  const partYear = num(unavailable) > 0
   const yearLabel = TAX_YEARS.find((t) => t.id === year)!.label.replace(' (current)', '')
   const fuelUnknown = freeFuel && fuel !== 'electric' && c > 0 && r.fuelMultiplier === undefined
 
@@ -146,17 +150,21 @@ export default function CompanyCarTaxCalculator() {
             <input id="car-days" type="text" inputMode="numeric" value={unavailable} onChange={(e) => setUnavailable(e.target.value)} placeholder="0" className={plainInputClass} />
             <p className="text-xs text-muted-foreground mt-1">Before you got it, after it went, or spells of 30 days or more</p>
           </div>
-          <MoneyInput id="car-paid" label="You pay for private use" value={privateUse} onChange={setPrivateUse} placeholder="0" hint="A year's payments required for private use, made by 6 July after the tax year" />
-          <MoneyInput id="car-sacrifice" label="Salary given up for the car (a year)" value={sacrifice} onChange={setSacrifice} placeholder="0" hint="Only if the car comes through salary sacrifice" />
+          <MoneyInput id="car-paid" label="You pay for private use" value={privateUse} onChange={setPrivateUse} placeholder="0" hint="What you must pay for private use in this tax year, paid by 6 July after it" />
+          <MoneyInput id="car-sacrifice" label="Salary given up for the car in this tax year" value={sacrifice} onChange={setSacrifice} placeholder="0" hint="Only if the car comes through salary sacrifice" />
         </div>
       </details>
 
-      {lp > 0 && (
+      {lp > 0 && needsCo2 && (
+        <p className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm" role="status">Enter the CO2 figure from the V5C to see the tax. If the car is fully electric, choose that as the fuel type.</p>
+      )}
+
+      {lp > 0 && !needsCo2 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Company car tax {yearLabel}</p>
             <p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(r.employeeTax)}</p>
-            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(r.monthlyTax)} a month through your tax code or payroll</p>
+            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(r.monthlyTax)} a month {partYear ? 'if spread over the whole tax year' : 'through your tax code or payroll'}</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">BiK rate</p><p className="text-lg font-bold">{r.percent}%</p></div>
@@ -177,13 +185,13 @@ export default function CompanyCarTaxCalculator() {
           )}
           {num(sacrifice) > 0 && (
             <p className="rounded-xl border border-border p-4 text-sm">
-              Through salary sacrifice the car costs you about {formatCurrency(r.sacrificeNet)} a year ({formatCurrency(r.sacrificeNet / 12)} a month) of take-home pay: {formatCurrency(num(sacrifice))} of salary given up, less {formatCurrency(r.taxSaved)} income tax and {formatCurrency(r.niSaved)} NI saved, plus {formatCurrency(r.employeeTax)} tax on the benefit.
+              Through salary sacrifice the car costs you about {formatCurrency(r.sacrificeNet)} {partYear ? 'of take-home pay in this tax year' : `a year (${formatCurrency(r.sacrificeNet / 12)} a month) of take-home pay`}: {formatCurrency(num(sacrifice))} of salary given up, less {formatCurrency(r.taxSaved)} income tax and {formatCurrency(r.niSaved)} NI saved, plus {formatCurrency(r.employeeTax)} tax on the benefit.
             </p>
           )}
           {later.length > 0 && (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <caption className="text-left text-xs text-muted-foreground mb-2">The same car in later years, at today's salary and tax bands{freeFuel ? '; free fuel is left out once its charge is not yet set' : ''}</caption>
+                <caption className="text-left text-xs text-muted-foreground mb-2">The same car in later years, available all year, at today's salary and tax bands{partYear && (num(privateUse) > 0 || num(sacrifice) > 0) ? '. Private-use payments and salary given up are kept as you typed them, so for a full year clear the days above and enter a year\'s amounts' : ''}{freeFuel ? '; free fuel is left out once its charge is not yet set' : ''}</caption>
                 <thead>
                   <tr className="border-b border-border text-left"><th className="py-2 font-medium">Tax year</th><th className="py-2 font-medium text-right">BiK rate</th><th className="py-2 font-medium text-right">Your tax</th></tr>
                 </thead>
