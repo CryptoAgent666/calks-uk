@@ -129,6 +129,10 @@ export default function DebtFreeCalculator() {
   const addRow = () => setRows((prev) => [...prev, { id: Math.max(0, ...prev.map((r) => r.id)) + 1, name: '', balance: '', apr: '', minimum: '' }])
   const removeRow = (id: number) => setRows((prev) => prev.filter((r) => r.id !== id))
 
+  // With several debts, one without a minimum gets nothing until its turn
+  const owed = debts.filter((d) => d.balance > 0)
+  const noMinimum = owed.length > 1 ? owed.filter((d) => d.minimum <= 0).map((d) => d.name) : []
+
   const plans = result && result.error === null ? { avalanche: result.avalanche, snowball: result.snowball } : null
   const chosen = plans ? plans[strategy] : null
 
@@ -154,10 +158,15 @@ export default function DebtFreeCalculator() {
         ))}</div></div>
       </div>
 
+      <p className="text-xs text-muted-foreground">Use this plan for debts you are keeping up with, such as cards, loans and overdrafts. If you are behind on rent, a mortgage, council tax, gas, electricity, tax, a court fine or finance on a car you need, deal with that first, whatever its interest rate: falling behind can cost you your home, your energy supply or the car, or take you to court.</p>
+
       {result && result.error === 'minimums' && (
         <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">
           Your budget must at least cover the minimum payments of {formatCurrency(result.minimums)} a month.
         </div>
+      )}
+      {noMinimum.length > 0 && (
+        <p className="text-sm text-destructive" role="status">No minimum payment is entered for: {noMinimum.join(', ')}. The plan pays nothing towards {noMinimum.length === 1 ? 'it' : 'them'} until {noMinimum.length === 1 ? 'its' : 'their'} turn comes. Enter the minimum from your statement, because a missed payment can bring charges and mark your credit file.</p>
       )}
       {result && result.error === 'interest' && (
         <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">

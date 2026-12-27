@@ -94,7 +94,7 @@ export default function LatePenaltyCalculator() {
         {kind === 'contract' && <div><label htmlFor="lp-rate" className="block text-sm font-medium mb-2">Contract rate (% a year)</label><input id="lp-rate" type="text" inputMode="decimal" value={contractRate} onChange={(e) => setContractRate(e.target.value)} className={inputCls} aria-label="Contract rate (% a year)" /></div>}
         <div><label htmlFor="lp-due" className="block text-sm font-medium mb-2">Payment was due on</label><input id="lp-due" type="date" value={due} onChange={(e) => setDue(e.target.value)} className={inputCls} aria-label="Payment was due on" /></div>
         <div><label htmlFor="lp-paid" className="block text-sm font-medium mb-2">Paid on, or work out to</label><input id="lp-paid" type="date" value={paid} onChange={(e) => setPaid(e.target.value)} className={inputCls} aria-label="Paid on, or work out to" /></div>
-        {kind === 'business' && <p className="sm:col-span-2 text-xs text-muted-foreground">No payment date agreed? Use the date 30 days after your customer got the invoice or you delivered, whichever was later.</p>}
+        {kind === 'business' && <p className="sm:col-span-2 text-xs text-muted-foreground">Enter one invoice at a time, at its total including VAT: the fixed compensation is due on each. No payment date agreed? Use the date 30 days after your customer got the invoice or you delivered, whichever was later.</p>}
       </div>
 
       {problem && <p className="text-sm text-muted-foreground" role="status">{problem}</p>}

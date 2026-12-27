@@ -66,8 +66,9 @@ const schemas = [
   title={calc.metaTitle || calc.title}
   description={calc.description}
   schemas={schemas}
-  ogImage={`/og/${calc.slug}.svg`}
+  ogImage={`/og/${calc.slug}.png`}
   noindex={calc.noindex}
+  skipTo={{ id: 'calculator', label: 'Skip to the calculator' }}
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
     <!-- Breadcrumbs -->
@@ -119,7 +120,11 @@ const schemas = [
         <!-- Calculator Component -->
         {/* data-calc-root: the calculator_use event listens here (src/scripts/analytics.ts) */}
         <h2 class="sr-only">Calculator</h2>
-        <div class="rounded-2xl border border-border bg-card p-6 shadow-sm" data-calc-root={calc.slug}>
+        <div id="calculator" tabindex="-1" class="rounded-2xl border border-border bg-card p-6 shadow-sm scroll-mt-20 focus:outline-none" data-calc-root={calc.slug}>
+          {/* Inside the box, so that the skip link does not jump past it */}
+          <noscript>
+            <p class="mb-6 rounded-xl border border-border bg-muted/50 p-4 text-sm">This calculator needs JavaScript, which is switched off in your browser. Any figures shown here are its opening example and will not change. The explanations further down work without it.</p>
+          </noscript>
           <CalculatorRenderer client:visible slug={slug as string} />
         </div>
         <KeepInputs />

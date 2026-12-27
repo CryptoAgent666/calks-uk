@@ -81,3 +81,6 @@
 /index.html / 301
 /calculator/:slug/index.html /calculator/:slug/ 301
 /calculator/:slug.html /calculator/:slug/ 301
+
+# 9. Sharing pictures were SVG until December 2026
+/og/:slug.svg /og/:slug.png 301

@@ -130,11 +130,11 @@ async function main() {
   console.log(`   Sitemap dates: ${stampSitemaps(ROOT, dates.pages)} pages, ${dates.changed.length} changed since the last deploy`)
   if (dates.changed.length > 150) console.warn('   ⚠ That is a large part of the site. If only shared text changed (disclaimer, byline, menus), these dates say more than is true: press Ctrl+C and check scripts/page-dates.mjs.')
 
-  // 3. zip the clean dist as the OTA bundle (exclude any app/ + junk so it never contains itself)
+  // 3. zip the clean dist as the OTA bundle (exclude any app/ + junk so it never contains itself, and og/, the pictures for shared links)
   const zipName = `bundle-${VERSION}.zip`
   const tmpZip = resolve(ROOT, `.${zipName}`)
   if (existsSync(tmpZip)) rmSync(tmpZip)
-  run(`cd "${DIST}" && zip -r -q -X "${tmpZip}" . -x 'app/*' -x '*.DS_Store'`)
+  run(`cd "${DIST}" && zip -r -q -X "${tmpZip}" . -x 'app/*' -x 'og/*' -x '*.DS_Store'`)
   const zipBytes = statSync(tmpZip).size
   const sizeMB = (zipBytes / 1048576).toFixed(1)
   console.log(`   OTA bundle: ${zipName} (${sizeMB} MB)`)

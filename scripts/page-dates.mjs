@@ -27,7 +27,8 @@ export function fingerprint(html) {
   const text = main
     // The "Popular" badge follows the visit figures, not the page
     .replace(/<span[^>]*data-badge[^>]*>[^<]*<\/span>/g, ' ')
-    .replace(/<astro-island[\s\S]*?<\/astro-island>|<(script|style|svg)[\s\S]*?<\/\1>/g, ' ')
+    // noscript holds the same "needs JavaScript" note on every calculator page
+    .replace(/<astro-island[\s\S]*?<\/astro-island>|<(script|noscript|style|svg)[\s\S]*?<\/\1>/g, ' ')
     .replace(/<a [^>]*href="([^"]*)"[^>]*>/g, ' [$1] ')
     .replace(/<[^>]+>/g, ' ')
     // RATES_VERIFIED, on the badge and the home page: it moves everywhere at once and is not a page change

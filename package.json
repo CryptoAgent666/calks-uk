@@ -10,8 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "build:android": "PUBLIC_BUILD_ID=$(date +%Y%m%d%H%M) astro build && npx cap sync android",
-    "build:ios": "PUBLIC_IS_IOS_BUILD=1 PUBLIC_BUILD_ID=$(date +%Y%m%d%H%M) astro build && npx cap sync ios",
+    "build:android": "PUBLIC_BUILD_ID=$(date +%Y%m%d%H%M) astro build && rm -rf dist/og && npx cap sync android",
+    "build:ios": "PUBLIC_IS_IOS_BUILD=1 PUBLIC_BUILD_ID=$(date +%Y%m%d%H%M) astro build && rm -rf dist/og && npx cap sync ios",
     "update:fuel": "node scripts/update-fuel.mjs",
     "update:rpi": "node scripts/update-rpi.mjs",
     "update:hpi": "node scripts/update-hpi.mjs",
@@ -49,6 +49,7 @@
   },
   "devDependencies": {
     "patch-package": "^8.0.1",
+    "sharp": "0.34.5",
     "typescript": "^5.9.3"
   }
 }

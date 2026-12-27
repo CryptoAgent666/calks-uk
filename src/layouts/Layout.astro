@@ -16,6 +16,8 @@ interface Props {
   schemas?: object[]
   ogImage?: string
   noindex?: boolean
+  /** Where the first Tab stop leads, past the menu */
+  skipTo?: { id: string; label: string }
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   schemas = [],
   ogImage = '/og-default.png',
   noindex = false,
+  skipTo = { id: 'main', label: 'Skip to the content' },
 } = Astro.props
 
 const siteUrl = 'https://calks.uk'
@@ -58,6 +61,8 @@ const canonical = canonicalUrl || `${siteUrl}${Astro.url.pathname}`
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${siteUrl}${ogImage}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content="Calks.uk" />
 
@@ -89,9 +94,11 @@ const canonical = canonicalUrl || `${siteUrl}${Astro.url.pathname}`
     <!-- Theme (prevent FOUC) -->
     <script is:inline>
       const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme')
-        }
+        // Reading it throws when the browser blocks all cookies and site data
+        try {
+          const stored = localStorage.getItem('theme')
+          if (stored) return stored
+        } catch (_) {}
         return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
       })()
       document.documentElement.classList.toggle('dark', theme === 'dark')
@@ -203,8 +210,10 @@ const canonical = canonicalUrl || `${siteUrl}${Astro.url.pathname}`
     </script>
   </head>
   <body class="min-h-screen flex flex-col antialiased bg-background text-foreground">
+    {/* The script keeps #... out of the address: the calculators' tabs and the Back button use it */}
+    <a href={`#${skipTo.id}`} onclick="var t = document.querySelector(this.hash); if (t) { event.preventDefault(); t.focus(); t.scrollIntoView() }" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-primary dark:focus:bg-[#2563eb] focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-primary-foreground print:hidden">{skipTo.label}</a>
     <Header />
-    <main class="flex-1">
+    <main id="main" tabindex="-1" class="flex-1 scroll-mt-16 focus:outline-none">
       <slot />
     </main>
     <Footer />

@@ -14,7 +14,7 @@ export default function PersonalLoanCalculator() {
   const a = parseFloat(amount.replace(/[,£\s]/g, '')) || 0
   const r = parseFloat(rate)
   const t = parseInt(term) || 0
-  const rateValid = Number.isFinite(r) && r >= 0 && r <= 100
+  const rateValid = Number.isFinite(r) && r >= 0 && r <= 300
   const result = useMemo(() => (rateValid ? loanCost(a, r, t) : null), [a, r, t, rateValid])
   const comparison = useMemo(() => COMPARE_YEARS.map((y) => ({ years: y, result: rateValid ? loanCost(a, r, y * 12) : null })), [a, r, rateValid])
 
@@ -31,7 +31,7 @@ export default function PersonalLoanCalculator() {
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">APR (%)</label>
-          <input type="number" min="0" max="100" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label="APR (%)" />
+          <input type="number" min="0" max="300" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label="APR (%)" />
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Term (months)</label>
@@ -39,14 +39,14 @@ export default function PersonalLoanCalculator() {
         </div>
       </div>
 
-      {!rateValid && <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">Enter an APR from 0% to 100%.</div>}
+      {!rateValid && <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">Enter an APR from 0% to 300%.</div>}
 
       {result && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Monthly Repayment</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.monthly)}</p>
-            <p className="text-sm text-muted-foreground mt-1">{t} payments, monthly rate {(result.monthlyRate * 100).toFixed(4)}% from {r}% APR</p>
+            <p className="text-sm text-muted-foreground mt-1">{t} {t === 1 ? 'payment' : 'payments'}, monthly rate {(result.monthlyRate * 100).toFixed(4)}% from {r}% APR</p>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Borrowed</p><p className="text-lg font-bold">{formatCurrency(result.amount)}</p></div>

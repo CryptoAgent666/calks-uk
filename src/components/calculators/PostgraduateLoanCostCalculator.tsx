@@ -36,7 +36,7 @@ export default function PostgraduateLoanCostCalculator() {
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Total You'll Actually Repay</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.totalPaid)}</p>
-            <p className="text-sm text-muted-foreground mt-1">{result.paidInFull ? `Repaid in ${result.yearsToRepay} years` : `Written off after 30 years`}</p>
+            <p className="text-sm text-muted-foreground mt-1">{result.paidInFull ? `Repaid in ${result.yearsToRepay} ${result.yearsToRepay === 1 ? 'year' : 'years'}` : `Written off after 30 years`}</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Original</p><p className="text-lg font-bold">{formatCurrency(b)}</p></div>

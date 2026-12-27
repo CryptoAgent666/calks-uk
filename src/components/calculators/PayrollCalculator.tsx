@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
 type PensionMethod = 'netpay' | 'ras' | 'sacrifice'
+type PensionBasis = 'whole' | 'qualifying'
 
 // 2026/27 annual figures. Income tax bands are widths of TAXABLE pay (pay after
 // the tax-code allowance), so K codes and 0T move the 40% start down with them.
@@ -36,6 +37,19 @@ const QE_LOWER = 6_240
 const QE_UPPER = 50_270
 const EMPLOYER_MIN_PENSION = 0.03
 
+// National Insurance category letters. `main` is the employee rate up to the upper earnings limit,
+// `upper` the rate above it, `employerFrom` the pay from which the employer is charged 15%.
+// Automatic enrolment covers ages 22 to State Pension age, so `optIn` marks letters outside it.
+type NiLetter = 'A' | 'M' | 'H' | 'V' | 'C' | 'J'
+const NI_LETTERS: Record<NiLetter, { label: string; main: number; upper: number; employerFrom: number; optIn?: boolean }> = {
+  A: { label: 'A: standard', main: 0.08, upper: 0.02, employerFrom: NI_SECONDARY_THRESHOLD },
+  M: { label: 'M: under 21', main: 0.08, upper: 0.02, employerFrom: NI_UPPER_EARNINGS_LIMIT, optIn: true },
+  H: { label: 'H: apprentice under 25', main: 0.08, upper: 0.02, employerFrom: NI_UPPER_EARNINGS_LIMIT },
+  V: { label: 'V: veteran, first year', main: 0.08, upper: 0.02, employerFrom: NI_UPPER_EARNINGS_LIMIT },
+  C: { label: 'C: over State Pension age', main: 0, upper: 0, employerFrom: NI_SECONDARY_THRESHOLD, optIn: true },
+  J: { label: 'J: deferred, enough NI paid in another job', main: 0.02, upper: 0.02, employerFrom: NI_SECONDARY_THRESHOLD },
+}
+
 const STUDENT_LOANS: Record<string, { label: string; threshold: number; rate: number }> = {
   none: { label: 'None', threshold: 0, rate: 0 },
   plan1: { label: 'Plan 1', threshold: 26_900, rate: 0.09 },
@@ -56,9 +70,9 @@ interface ParsedTaxCode {
 
 function parseTaxCode(raw: string): ParsedTaxCode {
   let code = raw.toUpperCase().replace(/\s+/g, '')
-  // Emergency markers (W1, M1, X) make the code non-cumulative. For a single
+  // Emergency markers (W1, M1, X, NONCUM) make the code non-cumulative. For a single
   // month taken in isolation the deduction is the same, so they are dropped.
-  code = code.replace(/(W1|M1|X)$/, '')
+  code = code.replace(/[-/]?(W1\/?M1|W1|M1|X|NONCUM)$/, '')
   let scottish = false
   if (code.startsWith('S')) {
     scottish = true
@@ -109,23 +123,25 @@ function incomeTaxForCode(taxablePay: number, code: ParsedTaxCode): number {
   return code.kAddition > 0 ? Math.min(tax, Math.max(0, taxablePay) * 0.5) : tax
 }
 
-function employeeNI(pay: number): number {
+function employeeNI(pay: number, letter: NiLetter): number {
   if (pay <= NI_PRIMARY_THRESHOLD) return 0
-  return (Math.min(pay, NI_UPPER_EARNINGS_LIMIT) - NI_PRIMARY_THRESHOLD) * 0.08 + Math.max(0, pay - NI_UPPER_EARNINGS_LIMIT) * 0.02
+  const { main, upper } = NI_LETTERS[letter]
+  return (Math.min(pay, NI_UPPER_EARNINGS_LIMIT) - NI_PRIMARY_THRESHOLD) * main + Math.max(0, pay - NI_UPPER_EARNINGS_LIMIT) * upper
 }
 
-function employerNI(pay: number): number {
-  return Math.max(0, pay - NI_SECONDARY_THRESHOLD) * 0.15
+function employerNI(pay: number, letter: NiLetter): number {
+  return Math.max(0, pay - NI_LETTERS[letter].employerFrom) * 0.15
 }
 
 const r2 = (x: number) => Math.round(x * 100) / 100
 
-function calculate(grossSalary: number, taxCode: string, pensionPct: number, pensionMethod: PensionMethod, studentLoan: string, postgradLoan: boolean) {
+function calculate(grossSalary: number, taxCode: string, pensionPct: number, pensionMethod: PensionMethod, studentLoan: string, postgradLoan: boolean, letter: NiLetter = 'A', pensionBasis: PensionBasis = 'whole') {
   const code = parseTaxCode(taxCode)
   const gross = grossSalary / 12
 
-  // Employee contribution as a % of gross pay
-  const contribution = gross * (pensionPct / 100)
+  // Employee contribution as a % of gross pay, or of qualifying earnings
+  const qualifyingEarnings = Math.max(0, Math.min(grossSalary, QE_UPPER) - QE_LOWER)
+  const contribution = (pensionBasis === 'qualifying' ? qualifyingEarnings / 12 : gross) * (pensionPct / 100)
   // Salary sacrifice cuts pay before tax AND NI; a net pay arrangement cuts it
   // before tax only; relief at source comes out of net pay at 80%, and the
   // provider claims the other 20% from HMRC.
@@ -135,7 +151,7 @@ function calculate(grossSalary: number, taxCode: string, pensionPct: number, pen
   const pensionFromNet = pensionMethod === 'netpay' ? contribution : pensionMethod === 'ras' ? contribution * 0.8 : 0
 
   const monthlyTax = r2(incomeTaxForCode(taxablePay * 12, code) / 12)
-  const monthlyNI = r2(employeeNI(niPay * 12) / 12)
+  const monthlyNI = r2(employeeNI(niPay * 12, letter) / 12)
 
   // Personal Allowance taper: the allowance falls by £1 for every £2 of adjusted
   // net income over £100,000 (relief at source contributions reduce it, grossed
@@ -166,9 +182,9 @@ function calculate(grossSalary: number, taxCode: string, pensionPct: number, pen
 
   // Employer side. The minimum employer contribution is 3% of qualifying
   // earnings (£6,240 to £50,270 a year), worked out on the contractual salary.
-  const monthlyErNI = r2(employerNI(niPay * 12) / 12)
-  const monthlyErNISaving = sacrifice > 0 ? r2(employerNI(gross * 12) / 12 - monthlyErNI) : 0
-  const monthlyErPension = r2((Math.max(0, Math.min(grossSalary, QE_UPPER) - QE_LOWER) / 12) * EMPLOYER_MIN_PENSION)
+  const monthlyErNI = r2(employerNI(niPay * 12, letter) / 12)
+  const monthlyErNISaving = sacrifice > 0 ? r2(employerNI(gross * 12, letter) / 12 - monthlyErNI) : 0
+  const monthlyErPension = r2((qualifyingEarnings / 12) * EMPLOYER_MIN_PENSION)
   // The sacrificed amount is still paid by the employer, into the pension
   const totalEmployerCost = r2(monthlyGross + monthlyErNI + monthlyErPension)
 
@@ -186,18 +202,23 @@ export default function PayrollCalculator() {
   const [method, setMethod] = useState<PensionMethod>('netpay')
   const [sl, setSl] = useState('none')
   const [pgl, setPgl] = useState(false)
+  const [letter, setLetter] = useState<NiLetter>('A')
+  const [basis, setBasis] = useState<PensionBasis>('whole')
 
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(s, taxCode, parseFloat(pension) || 0, method, sl, pgl), [s, taxCode, pension, method, sl, pgl])
+  const pensionPct = Math.min(100, Math.max(0, parseFloat(pension) || 0))
+  const result = useMemo(() => calculate(s, taxCode, pensionPct, method, sl, pgl, letter, basis), [s, taxCode, pensionPct, method, sl, pgl, letter, basis])
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">Annual Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Salary" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Tax Code</label><input type="text" value={taxCode} onChange={(e) => setTaxCode(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium uppercase focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Tax Code" /><p className="text-xs text-muted-foreground mt-1">{describeTaxCode(result.code)}</p></div>
-        <div><label className="block text-sm font-medium mb-2">Student Loan</label><select value={sl} onChange={(e) => setSl(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Student Loan">{Object.entries(STUDENT_LOANS).map(([v, p]) => <option key={v} value={v}>{p.label}</option>)}</select></div>
-        <div><label className="block text-sm font-medium mb-2">Employee Pension (% of gross pay)</label><input type="number" min="0" max="50" step="0.5" value={pension} onChange={(e) => setPension(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Employee Pension (% of gross pay)" /></div>
-        <div className="col-span-2"><label className="block text-sm font-medium mb-2">Pension Method</label><select value={method} onChange={(e) => setMethod(e.target.value as PensionMethod)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Pension Method"><option value="netpay">Net pay arrangement (before tax)</option><option value="ras">Relief at source (from net pay)</option><option value="sacrifice">Salary sacrifice (before tax and NI)</option></select></div>
+        <div className="col-span-2 sm:col-span-1"><label className="block text-sm font-medium mb-2">Student Loan</label><select value={sl} onChange={(e) => setSl(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Student Loan">{Object.entries(STUDENT_LOANS).map(([v, p]) => <option key={v} value={v}>{p.label}</option>)}</select><p className="text-xs text-muted-foreground mt-1">On two plans? Choose the one with the lower threshold (Plan 5, then 1, 2, 4)</p></div>
+        <div className="col-span-2 sm:col-span-1"><label className="block text-sm font-medium mb-2">NI Category Letter</label><select value={letter} onChange={(e) => setLetter(e.target.value as NiLetter)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="NI Category Letter">{(Object.keys(NI_LETTERS) as NiLetter[]).map((k) => <option key={k} value={k}>{NI_LETTERS[k].label}</option>)}</select><p className="text-xs text-muted-foreground mt-1">Not listed? For take-home pay, F and N work like A, D, L and Z like J, and K and S like C</p></div>
+        <div><label className="block text-sm font-medium mb-2">Employee Pension (%)</label><input type="number" min="0" max="50" step="0.5" value={pension} onChange={(e) => setPension(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Employee Pension (%)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Pension Based On</label><select value={basis} onChange={(e) => setBasis(e.target.value as PensionBasis)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Pension Based On"><option value="whole">Whole pay</option><option value="qualifying">Qualifying earnings</option></select><p className="text-xs text-muted-foreground mt-1">Qualifying earnings: £6,240 to £50,270 a year</p></div>
+        <div className="col-span-2 sm:col-span-3"><label className="block text-sm font-medium mb-2">Pension Method</label><select value={method} onChange={(e) => setMethod(e.target.value as PensionMethod)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Pension Method"><option value="netpay">Net pay arrangement (before tax)</option><option value="ras">Relief at source (from net pay)</option><option value="sacrifice">Salary sacrifice (before tax and NI)</option></select></div>
       </div>
 
       <label className="flex items-center gap-3 cursor-pointer">
@@ -215,16 +236,19 @@ export default function PayrollCalculator() {
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border font-medium"><td className="py-2.5">Gross Pay</td><td className="text-right tabular-nums">{formatCurrency(result.monthlyGross)}</td></tr>
-              {result.monthlySacrifice > 0 && <tr className="border-b border-border/50"><td className="py-2">Salary sacrifice pension ({pension}%)</td><td className="text-right tabular-nums">-{formatCurrency(result.monthlySacrifice)}</td></tr>}
+              {result.monthlySacrifice > 0 && <tr className="border-b border-border/50"><td className="py-2">Salary sacrifice pension ({pensionPct}%)</td><td className="text-right tabular-nums">-{formatCurrency(result.monthlySacrifice)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income Tax</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.monthlyTax)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Employee NI</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.monthlyNI)}</td></tr>
-              {method === 'netpay' && <tr className="border-b border-border/50"><td className="py-2">Pension ({pension}%, net pay arrangement)</td><td className="text-right tabular-nums">-{formatCurrency(result.monthlyPension)}</td></tr>}
+              {method === 'netpay' && <tr className="border-b border-border/50"><td className="py-2">Pension ({pensionPct}%, net pay arrangement)</td><td className="text-right tabular-nums">-{formatCurrency(result.monthlyPension)}</td></tr>}
               {method === 'ras' && <tr className="border-b border-border/50"><td className="py-2">Pension (80% of {formatCurrency(result.monthlyContribution)}, relief at source)</td><td className="text-right tabular-nums">-{formatCurrency(result.monthlyPension)}</td></tr>}
               {result.monthlySL > 0 && <tr className="border-b border-border/50"><td className="py-2">Student Loan ({STUDENT_LOANS[sl]?.label})</td><td className="text-right tabular-nums">-{formatCurrency(result.monthlySL)}</td></tr>}
               {result.monthlyPGL > 0 && <tr className="border-b border-border/50"><td className="py-2">Postgraduate Loan</td><td className="text-right tabular-nums">-{formatCurrency(result.monthlyPGL)}</td></tr>}
               <tr className="font-semibold text-primary"><td className="py-2.5">Net Pay</td><td className="text-right tabular-nums">{formatCurrency(result.monthlyNetPay)}</td></tr>
             </tbody>
           </table>
+          {result.monthlyNetPay < 0 && (
+            <p className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">The deductions come to more than the pay, so a payslip could not look like this. Enter a lower pension percentage.</p>
+          )}
           {method === 'ras' && result.monthlyContribution > 0 && (
             <p className="text-xs text-muted-foreground">The pension provider claims the other 20% ({formatCurrency(result.monthlyContribution - result.monthlyPension)}) from HMRC. Higher and additional rate taxpayers claim further relief through Self Assessment.</p>
           )}
@@ -235,12 +259,15 @@ export default function PayrollCalculator() {
 
           <h3 className="text-sm font-semibold">Employer Costs (monthly)</h3>
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Employer NI (15%)</p><p className="text-lg font-bold">{formatCurrency(result.monthlyErNI)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Employer NI (15% above £{NI_LETTERS[letter].employerFrom.toLocaleString('en-GB')})</p><p className="text-lg font-bold">{formatCurrency(result.monthlyErNI)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Employer pension (3% of qualifying earnings)</p><p className="text-lg font-bold">{formatCurrency(result.monthlyErPension)}</p></div>
             <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Total Employer Cost</p><p className="text-lg font-bold text-primary">{formatCurrency(result.totalEmployerCost)}</p></div>
           </div>
           {s > QE_LOWER && s < AE_TRIGGER && (
             <p className="text-xs text-muted-foreground">Below the £10,000 auto-enrolment earnings trigger the worker is not enrolled automatically, so this employer contribution is due only if they opt in.</p>
+          )}
+          {NI_LETTERS[letter].optIn && s >= AE_TRIGGER && (
+            <p className="text-xs text-muted-foreground">Automatic enrolment covers ages 22 to State Pension age. Outside those ages the employer contribution is due only if the worker asks to join.</p>
           )}
           {result.monthlySacrifice > 0 && (
             <p className="text-xs text-muted-foreground">Salary sacrifice saves the employer {formatCurrency(result.monthlyErNISaving)} a month in NI. The sacrificed {formatCurrency(result.monthlySacrifice)} is paid into the pension by the employer and is included in the total cost.</p>

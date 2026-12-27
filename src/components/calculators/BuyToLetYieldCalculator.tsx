@@ -8,6 +8,9 @@ import { propertyTax, NATION_LABEL, TAX_NAME, type Nation } from '@/data/moving-
 const RENT_TAX_RATES: Record<'ruk' | 'scotland', number[]> = { ruk: [20, 40, 45], scotland: [19, 20, 21, 42, 45, 48] }
 const INTEREST_CREDIT = { now: 20, next: 24 }
 const NEXT_YEAR_ADD = { ruk: 4, scotland: 6 }
+// Scottish rates follow where the landlord lives, not where the property is (gov.uk/scottish-income-tax)
+type TaxHome = keyof typeof RENT_TAX_RATES
+const TAX_HOME_LABEL: Record<TaxHome, string> = { ruk: 'You live in England, Wales or NI', scotland: 'You live in Scotland' }
 const ADDITIONAL_LABEL: Record<Nation, string> = {
   england: '5% Stamp Duty surcharge', ni: '5% Stamp Duty surcharge', wales: 'higher LTT rates', scotland: '8% LBTT supplement',
 }
@@ -25,7 +28,7 @@ function rentTax(profit: number, interest: number, ratePct: number, creditPct: n
 }
 
 
-function calculate(propertyPrice: number, monthlyRent: number, depositPct: number, mortgageRate: number, managementPct: number, insurance: number, maintenance: number, voidWeeks: number, purchaseFees: number, additionalProperty: boolean, nation: Nation, taxRate: number) {
+function calculate(propertyPrice: number, monthlyRent: number, depositPct: number, mortgageRate: number, managementPct: number, insurance: number, maintenance: number, voidWeeks: number, purchaseFees: number, additionalProperty: boolean, nation: Nation, taxHome: TaxHome, taxRate: number) {
   const annualRentFull = monthlyRent * 12
   const annualRent = annualRentFull * (52 - voidWeeks) / 52
   const grossYield = propertyPrice > 0 ? (annualRentFull / propertyPrice) * 100 : 0
@@ -49,7 +52,7 @@ function calculate(propertyPrice: number, monthlyRent: number, depositPct: numbe
   const returnOnCash = cashInvested > 0 ? (annualCashflow / cashInvested) * 100 : 0
 
   // taxRate 0 means the reader has left tax out
-  const nextRate = taxRate + NEXT_YEAR_ADD[nation === 'scotland' ? 'scotland' : 'ruk']
+  const nextRate = taxRate + NEXT_YEAR_ADD[taxHome]
   const tax = taxRate > 0 ? rentTax(netOperatingIncome, annualMortgage, taxRate, INTEREST_CREDIT.now) : 0
   const taxNext = taxRate > 0 ? rentTax(netOperatingIncome, annualMortgage, nextRate, INTEREST_CREDIT.next) : 0
   const afterTax = annualCashflow - tax
@@ -72,7 +75,11 @@ export default function BuyToLetYieldCalculator() {
   const [fees, setFees] = useState('2000')
   const [additional, setAdditional] = useState(true)
   const [nation, setNation] = useState<Nation>('england')
-  const [taxRate, setTaxRate] = useState(40)
+  // Until the reader picks a rate, start from the higher rate where the property is
+  const [taxPick, setTaxPick] = useState<string | null>(null)
+  const taxKey = taxPick ?? (nation === 'scotland' ? 'scotland-42' : 'ruk-40')
+  const taxHome: TaxHome = taxKey.startsWith('scotland') ? 'scotland' : 'ruk'
+  const taxRate = Number(taxKey.split('-')[1]) || 0
 
   const p = num(price)
   const r = num(rent)
@@ -83,27 +90,19 @@ export default function BuyToLetYieldCalculator() {
   const maintenance = num(maint)
   const v = Math.min(Math.max(num(voids), 0), 52)
   const f = num(fees)
-  const result = useMemo(() => calculate(p, r, dp, rt, mg, insurance, maintenance, v, f, additional, nation, taxRate), [p, r, dp, rt, mg, insurance, maintenance, v, f, additional, nation, taxRate])
-
-  const rates = RENT_TAX_RATES[nation === 'scotland' ? 'scotland' : 'ruk']
-  const changeNation = (next: Nation) => {
-    setNation(next)
-    // Keep the taxpayer in the matching band when the rates change: 40% becomes 42% in Scotland, and back
-    if (next === 'scotland' && taxRate === 40) setTaxRate(42)
-    else if (next !== 'scotland' && taxRate > 0) setTaxRate(taxRate < 40 ? 20 : taxRate < 45 ? 40 : 45)
-  }
+  const result = useMemo(() => calculate(p, r, dp, rt, mg, insurance, maintenance, v, f, additional, nation, taxHome, taxRate), [p, r, dp, rt, mg, insurance, maintenance, v, f, additional, nation, taxHome, taxRate])
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Where is the property?</label><select value={nation} onChange={(e) => changeNation(e.target.value as Nation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where is the property?">{(Object.keys(NATION_LABEL) as Nation[]).map((k) => <option key={k} value={k}>{NATION_LABEL[k]}</option>)}</select></div>
-        <div><label className="block text-sm font-medium mb-2">Tax rate on the rent</label><select value={taxRate} onChange={(e) => setTaxRate(Number(e.target.value))} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Your income tax rate on the rent"><option value={0}>Leave tax out</option>{rates.map((x) => <option key={x} value={x}>{x}%</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Where is the property?</label><select value={nation} onChange={(e) => setNation(e.target.value as Nation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where is the property?">{(Object.keys(NATION_LABEL) as Nation[]).map((k) => <option key={k} value={k}>{NATION_LABEL[k]}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Tax rate on the rent</label><select value={taxKey} onChange={(e) => setTaxPick(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Your income tax rate on the rent"><option value="none">Leave tax out</option>{(Object.keys(RENT_TAX_RATES) as TaxHome[]).map((home) => <optgroup key={home} label={TAX_HOME_LABEL[home]}>{RENT_TAX_RATES[home].map((x) => <option key={x} value={`${home}-${x}`}>{x}%{home === 'scotland' ? ' (Scottish)' : ''}</option>)}</optgroup>)}</select><p className="text-xs text-muted-foreground mt-1">Goes by where you live, not where the property is</p></div>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div><label className="block text-sm font-medium mb-2">Property Price</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Property Price" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Monthly Rent</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={rent} onChange={(e) => setRent(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Rent" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Deposit (%)</label><input type="number" min="0" max="100" value={depositPct} onChange={(e) => setDepositPct(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Deposit (%)" /><p className="text-xs text-muted-foreground mt-1">{formatCurrency(result.deposit)}</p></div>
-        <div><label className="block text-sm font-medium mb-2">Mortgage Rate (%)</label><input type="number" min="0" max="10" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Mortgage Rate (%)" /><p className="text-xs text-muted-foreground mt-1">Interest-only</p></div>
+        <div><label className="block text-sm font-medium mb-2">Mortgage Rate (%)</label><input type="number" min="0" max="10" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Mortgage Rate (%)" /><p className="text-xs text-muted-foreground mt-1">Interest-only. Average in December 2026: 5.63% for 2 years, 6.03% for 5 (Moneyfacts)</p></div>
         <div><label className="block text-sm font-medium mb-2">Management (%)</label><input type="number" min="0" max="20" value={mgmt} onChange={(e) => setMgmt(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Management (%)" /></div>
         <div><label className="block text-sm font-medium mb-2">Insurance (£/yr)</label><input type="number" min="0" value={ins} onChange={(e) => setIns(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Insurance (£/yr)" /></div>
         <div><label className="block text-sm font-medium mb-2">Maintenance (£/yr)</label><input type="number" min="0" value={maint} onChange={(e) => setMaint(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Maintenance (£/yr)" /><p className="text-xs text-muted-foreground mt-1">{REGISTRATION_HINT[nation]}</p></div>
@@ -147,7 +146,7 @@ export default function BuyToLetYieldCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             <p>The yields, monthly cash flow and return on cash are before tax, and nothing here includes capital growth. The tax line charges all the rental profit at the one rate you pick, so it is a guide if the rent takes you across a band.</p>
             {taxRate > 0 && <p>On the planned 2027/28 rates this profit would be taxed at {result.nextRate}% with a 24% credit, a bill of {Math.abs(result.taxNext - result.tax) < 0.005 ? `the same ${formatCurrency(result.tax)}` : `${formatCurrency(result.taxNext)} instead of ${formatCurrency(result.tax)}`}.</p>}
-            <p>For 2026/27, rental profit is taxed at 20%, 40% or 45% (Scottish rates, 19% to 48%, in Scotland) with a 20% credit for mortgage interest. For 2027/28, Finance Act 2026 already sets property rates of 22%, 42% and 47% in England, Wales and Northern Ireland; Budget 2026 plans 24%, 44% and 49% instead, with the credit at 24%, through a Finance Bill that is not yet law. Scotland proposes 25% to 54% for the same year.</p>
+            <p>For 2026/27, rental profit is taxed at 20%, 40% or 45% (19% to 48% if you live in Scotland) with a 20% credit for mortgage interest. For 2027/28, Finance Act 2026 already sets property rates of 22%, 42% and 47% in England, Wales and Northern Ireland; Budget 2026 plans 24%, 44% and 49% instead, with the credit at 24%, through a Finance Bill that is not yet law. Landlords who live in Scotland face a proposed 25% to 54% for the same year.</p>
           </div>
         </div>
       )}

@@ -58,6 +58,20 @@ export function carLoanTermTableHtml(): string {
   return `<table><thead><tr><th>Loan</th>${years.map((y) => `<th>${y} years</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`
 }
 
+/** APR page: what a £10,000 loan costs a month at a range of APRs. */
+export function aprPaymentTableHtml(): string {
+  const years = [3, 5]
+  const gbp = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
+  const rows = [DEFAULT_APR, 9, 12, 15, 19, 25, 35, 50].map((apr) => {
+    const cells = years.map((y) => {
+      const c = loanCost(10_000, apr, y * 12)!
+      return `<td>${gbp(c.monthly)} (${gbp(c.totalInterest)})</td>`
+    })
+    return `<tr><td><strong>${apr}%</strong></td><td>${(monthlyRateFromApr(apr) * 100).toFixed(2)}%</td>${cells.join('')}</tr>`
+  })
+  return `<table><thead><tr><th>APR</th><th>Monthly rate</th>${years.map((y) => `<th>Over ${y} years</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table><p class="text-xs text-muted-foreground mt-2">Monthly payment, with the total interest in brackets, no fees. ${DEFAULT_APR}% is the Bank of England's average quoted rate on £10,000 in ${BOE_LOAN_RATE_MONTH}, to one decimal place. For £5,000 at the same APR, halve the figures. For another amount or term, use the <a href="/calculator/personal-loan-calculator/" class="text-primary underline">personal loan calculator</a>.</p>`
+}
+
 /** Balance left straight after the k-th monthly repayment. */
 export function balanceAfter(amount: number, aprPct: number, termMonths: number, k: number) {
   const c = loanCost(amount, aprPct, termMonths)
@@ -98,6 +112,20 @@ export function earlySettlement(amount: number, aprPct: number, termMonths: numb
 }
 
 const gbp2 = (n: number) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+/** Debt consolidation page: monthly payment and total interest by loan size and term, at the same average rate. */
+export function consolidationLoanTableHtml(): string {
+  const years = [3, 5, 7, 10]
+  const gbp = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
+  const rows = [10_000, 15_000, 20_000, 25_000].map((amount) => {
+    const cells = years.map((y) => {
+      const c = loanCost(amount, DEFAULT_APR, y * 12)!
+      return `<td>${gbp(c.monthly)} (${gbp(c.totalInterest)})</td>`
+    })
+    return `<tr><td><strong>${gbp(amount)}</strong></td>${cells.join('')}</tr>`
+  })
+  return `<table><thead><tr><th>Loan</th>${years.map((y) => `<th>${y} years</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table><p class="text-xs text-muted-foreground mt-2">Monthly payment, with the total interest in brackets, at ${DEFAULT_APR}% APR: the Bank of England's average quoted rate on a £10,000 personal loan in ${BOE_LOAN_RATE_MONTH}, to one decimal place. Your own rate may be higher. A longer term cuts the payment but adds interest.</p>`
+}
 
 /** Static comparison table for the page (server-rendered): TABLE_AMOUNT at DEFAULT_APR over TABLE_YEARS. */
 export function personalLoanTermTableHtml() {

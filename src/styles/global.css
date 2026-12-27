@@ -50,6 +50,21 @@
   --color-orange-600: #f97316;
 }
 
+/* Chrome before 111 cannot read Tailwind's oklch colours and drops them. Most text stays readable without
+   its tint, but white text on a dropped background does not, so those backgrounds get plain values there. */
+@supports not (color: oklch(50% 0.1 200)) {
+  :root {
+    --color-green-700: #008236;
+    --color-red-700: #c10007;
+    --color-orange-700: #ca3500;
+    --color-blue-700: #1447e6;
+    --color-blue-900: #1c398e;
+    --color-cyan-700: #007595;
+    --color-indigo-700: #432dd7;
+    --color-pink-700: #c6005c;
+  }
+}
+
 /* White text on the dark theme's primary blue is 3.7:1, so filled buttons and tabs use a deeper blue */
 .dark .bg-primary {
   background-color: #2563eb;
@@ -69,6 +84,19 @@ main p > a.text-primary {
 [data-calc-root] input[type='checkbox'],
 [data-calc-root] input[type='radio'] {
   flex-shrink: 0;
+}
+
+/* Date fields on an iPhone or iPad: Safari gives them its own width, wider than the card, and shows an
+   empty one as a blank box */
+@supports (-webkit-touch-callout: none) {
+  input:is([type='date'], [type='month'], [type='time'], [type='datetime-local']) {
+    appearance: none;
+    min-width: 0;
+  }
+  input[type='date'][value='']:not(:focus)::before {
+    content: 'dd/mm/yyyy';
+    color: var(--color-muted-foreground);
+  }
 }
 
 /* Rate table styling (rendered from rateTable.html in calculator-content.ts) */
