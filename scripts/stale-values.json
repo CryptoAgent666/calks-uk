@@ -2237,7 +2237,7 @@
   },
   {
    "was": "1,310",
-   "now": "1,560",
+   "now": "1,567",
    "what": "cost-of-living_example_monthly_total",
    "ctx": "monthly total|discretionary"
   },
@@ -2308,19 +2308,19 @@
   },
   {
    "was": "2514",
-   "now": "about £480",
+   "now": "computed in ons-rents.ts",
    "what": "cost_of_living_comparison_50k_london_shortfall",
    "ctx": "shortfall"
   },
   {
    "was": "13486",
-   "now": "about £15,520",
+   "now": "computed in ons-rents.ts",
    "what": "cost_of_living_comparison_50k_manchester_spare",
    "ctx": "spare|Manchester"
   },
   {
    "was": "32000",
-   "now": "30,350",
+   "now": "about 35,900 (with Council Tax in the basket)",
    "what": "cost_of_living_comparison_equivalent_salary_manchester",
    "ctx": "London salary.{0,60}Manchester"
   },
@@ -2338,21 +2338,9 @@
   },
   {
    "was": "160",
-   "now": "170",
+   "now": "172",
    "what": "cost_of_living_comparison_example_transport_london",
    "ctx": "Monthly transport"
-  },
-  {
-   "was": "350-£500",
-   "now": "54.60 a month, 655.20 a year (42 × 1.0 × 1.3)",
-   "what": "pet_insurance_example_labrador_annual_premium",
-   "ctx": "premium"
-  },
-  {
-   "was": "7000",
-   "now": "12,000+",
-   "what": "pet_insurance_example_vet_fee_limit",
-   "ctx": "vet fee limit"
   },
   {
    "was": "800",
@@ -13290,6 +13278,226 @@
    "was": "In 2026 a typical block runs at £1,500-£3,500 a year",
    "now": "the official averages only (English Housing Survey, Property Institute)",
    "what": "service charge: unsourced typical range"
+  },
+  {
+   "was": "and HMRC does not add the jobs together afterwards",
+   "now": "there is a yearly maximum and a refund",
+   "what": "NI on two jobs"
+  },
+  {
+   "was": "and HMRC does not combine the jobs afterwards",
+   "now": "there is a yearly maximum and a refund",
+   "what": "NI on two jobs"
+  },
+  {
+   "was": "The test is gross self-employment turnover plus gross rents in the 2025/26 tax year, before expenses",
+   "now": "each start date has its own test year",
+   "what": "Making Tax Digital test year"
+  },
+  {
+   "was": "The band panel looks at pay alone",
+   "now": "the band panel counts everything entered",
+   "what": "Budget band panel"
+  },
+  {
+   "was": "interest above the savings allowance and dividends above the £500 allowance all count too",
+   "now": "all taxable interest and dividends count",
+   "what": "adjusted net income"
+  },
+  {
+   "was": "gov.uk ends both the 30 funded hours for working parents and Tax-Free Childcare when you or your partner",
+   "now": "England only; Wales tests gross income",
+   "what": "childcare income test"
+  },
+  {
+   "was": "workers can check the first payslip after that date against the new rate",
+   "now": "the rate follows the pay reference period",
+   "what": "minimum wage start"
+  },
+  {
+   "was": "indicative split of 55/45 or 60/40 in their favour is common",
+   "now": "no official weight exists",
+   "what": "divorce split"
+  },
+  {
+   "was": "Indicative split: 55/45 to 60/40 in favour of primary carer",
+   "now": "no official weight exists",
+   "what": "divorce split"
+  },
+  {
+   "was": "moves 5% of the total to the primary carer",
+   "now": "no official weight exists",
+   "what": "divorce split"
+  },
+  {
+   "was": "From 15 years the court often divides everything near-equally, including assets that predate the marriage",
+   "now": "Standish: matrimonial property only",
+   "what": "divorce, long marriage"
+  },
+  {
+   "was": "years or more of marriage, equal sharing of everything, including assets that predate the marriage, is more likely",
+   "now": "Standish: matrimonial property only",
+   "what": "divorce, long marriage"
+  },
+  {
+   "was": "A solicitor-negotiated uncontested divorce runs £2,500 to £5,000 per side",
+   "now": "no official source",
+   "what": "divorce legal costs"
+  },
+  {
+   "was": "a solicitor-negotiated uncontested divorce runs £2,500 to £5,000 per side",
+   "now": "no official source",
+   "what": "divorce legal costs"
+  },
+  {
+   "was": "a specialist family barrister charges £2,000 to £10,000 a day",
+   "now": "no official source",
+   "what": "divorce legal costs"
+  },
+  {
+   "was": "police schemes a defined-benefit CETV can run from £200k to more than £1M",
+   "now": "no source",
+   "what": "pension transfer values"
+  },
+  {
+   "was": "teaching or police scheme members can run from £200k to over £1M",
+   "now": "no source",
+   "what": "pension transfer values"
+  },
+  {
+   "was": "A specialist actuarial valuation costs £500 to £3,000",
+   "now": "no official source",
+   "what": "pension valuation cost"
+  },
+  {
+   "was": "Not modelled: gifts of farm or business property made since 30 October 2024",
+   "now": "the tool has a box for gifts",
+   "what": "farm gifts"
+  },
+  {
+   "was": "Defra withholds one of the figures, for seasonal lets in the East of England",
+   "now": "no farm in the survey had one",
+   "what": "farm rents gap"
+  },
+  {
+   "was": "the 2025/26 figures are not out yet",
+   "now": "see the ledger for the release date",
+   "what": "farm rents release"
+  },
+  {
+   "was": "attach a small weight to earlier years",
+   "now": "the first year does not count and a fourth year is added",
+   "what": "integrated masters"
+  },
+  {
+   "was": "So 69.5% is a First at both Exeter and UWE",
+   "now": "Nottingham rounds too",
+   "what": "degree rounding"
+  },
+  {
+   "was": "where renting in London can cost two to three times more than equivalent accommodation",
+   "now": "a one-bedroom home rents for more than twice as much",
+   "what": "London rents"
+  },
+  {
+   "was": "so those lines differ by at most £165 a month between the twelve cities",
+   "now": "the basket now uses published figures",
+   "what": "city basket"
+  },
+  {
+   "was": "while the food and utilities lines in this calculator differ by at most £165 a month",
+   "now": "the basket now uses published figures",
+   "what": "city basket"
+  },
+  {
+   "was": "against £1,085 between the dearest and cheapest one-bedroom rents",
+   "now": "computed from the rents",
+   "what": "city rents gap"
+  },
+  {
+   "was": "London pay runs 20 to 30% above the rest of the country",
+   "now": "no source for the range",
+   "what": "London pay"
+  },
+  {
+   "was": "since London salaries are 20 to 30% higher to begin with",
+   "now": "no source for the range",
+   "what": "London pay"
+  },
+  {
+   "was": "since a two-bedroom flat costs £450k to £900k in London",
+   "now": "average prices from the UK House Price Index",
+   "what": "city house prices"
+  },
+  {
+   "was": "A French or English Bulldog can sit 50-100% above the generic dog rate",
+   "now": "see the published quotes",
+   "what": "pet insurance breeds"
+  },
+  {
+   "was": "Lifetime policies for a dog typically run £40-£80 a month",
+   "now": "see the published quotes",
+   "what": "pet insurance price"
+  },
+  {
+   "was": "expect roughly £40-£80 a month for lifetime cover",
+   "now": "see the published quotes",
+   "what": "pet insurance price"
+  },
+  {
+   "was": "A ruptured cruciate ligament in a dog runs to £4,000-£7,000 of surgery",
+   "now": "no source",
+   "what": "vet bills"
+  },
+  {
+   "was": "most pets generate £3,000-£8,000 of vet bills across a lifetime",
+   "now": "no source",
+   "what": "vet bills"
+  },
+  {
+   "was": "lessons cost about £35 to £45 an hour outside London in 2026",
+   "now": "see the DVSA instructor survey",
+   "what": "driving lesson price"
+  },
+  {
+   "was": "and all three are the same wherever you live",
+   "now": "Northern Ireland has its own fees",
+   "what": "driving fees"
+  },
+  {
+   "was": "usually with the test included in the package",
+   "now": "only the learner can book a car test",
+   "what": "intensive driving course"
+  },
+  {
+   "was": "across one or two weeks, usually with the test included",
+   "now": "only the learner can book a car test",
+   "what": "intensive driving course"
+  },
+  {
+   "was": "a failure means both a £62 retest fee and often £700 to £1,500 of further lessons",
+   "now": "worked from hours and price",
+   "what": "failed driving test"
+  },
+  {
+   "was": "A newly qualified driver aged 17 to 19 pays £1,500 to £2,500 in the first year",
+   "now": "see the Confused.com index",
+   "what": "new driver insurance"
+  },
+  {
+   "was": "A driver aged 17 to 19 pays £1,500 to £2,500 in their first year",
+   "now": "see the Confused.com index",
+   "what": "new driver insurance"
+  },
+  {
+   "was": "the UK had its sharpest cost shock since the 1970s",
+   "now": "the highest inflation for about four decades",
+   "what": "cost of living"
+  },
+  {
+   "was": "since a 5% price increase cuts break-even by roughly 15%",
+   "now": "about a seventh",
+   "what": "break-even price rise"
   }
  ]
 }

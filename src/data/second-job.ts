@@ -18,6 +18,8 @@ import {
   ADDITIONAL_RATE,
   NI_PRIMARY_THRESHOLD,
   NI_UPPER_EARNINGS_LIMIT,
+  NI_MAIN_RATE,
+  NI_ADDITIONAL_RATE,
   employeeNI,
   incomeTax,
 } from './tax-trap'
@@ -75,6 +77,18 @@ export function studentLoan(pay: number, plan: PlanId): number {
   return Math.max(0, pay - p.threshold) * p.rate
 }
 
+/**
+ * The most employee Class 1 NI one person owes for a year across different employers (SI 2001/1004
+ * reg 21): 8% on 53 x (UEL - PT) a week, then 2% on all other pay above each job's threshold.
+ * Anything deducted above this can be claimed back.
+ */
+export function niAnnualMaximum(pays: number[]): number {
+  const fullRatePay = 53 * (NI_UPPER_EARNINGS_LIMIT_WEEKLY - NI_PRIMARY_THRESHOLD_WEEKLY)
+  const main = pays.reduce((sum, p) => sum + Math.max(0, Math.min(p, NI_UPPER_EARNINGS_LIMIT) - NI_PRIMARY_THRESHOLD), 0)
+  const upper = pays.reduce((sum, p) => sum + Math.max(0, p - NI_UPPER_EARNINGS_LIMIT), 0)
+  return fullRatePay * NI_MAIN_RATE + Math.max(0, main - fullRatePay) * NI_ADDITIONAL_RATE + upper * NI_ADDITIONAL_RATE
+}
+
 export interface SecondJobInputs {
   job1: number
   job2: number
@@ -82,6 +96,8 @@ export interface SecondJobInputs {
   /** Employee pension as % of pay at both jobs, net pay arrangement (reduces taxable pay only). */
   pensionPct: number
   plan: PlanId
+  /** Over State Pension age: no employee NI on either job. */
+  overSpa?: boolean
 }
 
 export function secondJob(i: SecondJobInputs) {
@@ -109,12 +125,14 @@ export function secondJob(i: SecondJobInputs) {
   const difference = payeTotal - dueTotal // > 0 overpaid through the year, < 0 underpaid
 
   // NI is per employment: each job has its own Primary Threshold and Upper Earnings Limit
-  const ni1 = employeeNI(i.job1)
-  const ni2 = employeeNI(i.job2)
+  const ni1 = i.overSpa ? 0 : employeeNI(i.job1)
+  const ni2 = i.overSpa ? 0 : employeeNI(i.job2)
   const niPerJob = ni1 + ni2
-  const niOneJob = employeeNI(i.job1 + i.job2)
+  const niOneJob = i.overSpa ? 0 : employeeNI(i.job1 + i.job2)
   const niDifference = niOneJob - niPerJob // > 0 two jobs pay less than one job would
-  const canDeferNI = i.job1 >= NI_UPPER_EARNINGS_LIMIT && i.job2 >= NI_PRIMARY_THRESHOLD
+  const canDeferNI = !i.overSpa && i.job1 >= NI_UPPER_EARNINGS_LIMIT && i.job2 >= NI_PRIMARY_THRESHOLD
+  const niMaximum = niAnnualMaximum([i.job1, i.job2])
+  const niRefund = Math.max(0, niPerJob - niMaximum) // deducted above the yearly maximum
 
   // Student loan: each job is compared with the threshold on its own, never combined
   const sl1 = studentLoan(i.job1, i.plan)
@@ -139,6 +157,8 @@ export function secondJob(i: SecondJobInputs) {
     niOneJob,
     niDifference,
     canDeferNI,
+    niMaximum,
+    niRefund,
     slPerJob,
     slOneJob,
     pensionTotal: pension1 + pension2,

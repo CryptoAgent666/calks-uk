@@ -6,7 +6,9 @@ import {
   LOWER_EARNINGS_LIMIT,
   LOWER_EARNINGS_LIMIT_2027,
   addWeeksIso,
+  averageWeeklyEarnings,
   statutoryRateForWeek,
+  type PayBasis,
 } from '@/data/paternity-pay'
 
 // Statutory Adoption Pay mirrors SMP: 6 weeks at 90% of average weekly earnings (AWE), then 33 weeks
@@ -29,9 +31,12 @@ const isIso = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date
 const longDate = (iso: string) =>
   new Date(Date.parse(iso)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
-export function calculate(monthlyPay: number, startIso = '') {
-  if (monthlyPay <= 0) return null
-  const awe = (monthlyPay * 12) / 52
+/** The last day of a period of whole weeks that starts on `startIso`. */
+const lastDay = (startIso: string, weeks: number) => new Date(Date.parse(addWeeksIso(startIso, weeks)) - 86_400_000).toISOString().slice(0, 10)
+
+export function calculate(pay: number, startIso = '', basis: PayBasis = 'month') {
+  if (pay <= 0) return null
+  const awe = averageWeeklyEarnings(pay, basis)
   const dated = isIso(startIso)
 
   const higherWeekly = awe * 0.9
@@ -66,20 +71,28 @@ export function calculate(monthlyPay: number, startIso = '') {
 
 export default function AdoptionPayCalculator() {
   const [pay, setPay] = useState('2,600')
+  const [basis, setBasis] = useState<PayBasis>('month')
   const [start, setStart] = useState(DEFAULT_START)
   const [excluded, setExcluded] = useState(false)
 
   const p = parseFloat(pay.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(p, start), [p, start])
+  const result = useMemo(() => calculate(p, start, basis), [p, start, basis])
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="sap-pay" className="block text-sm font-medium mb-2">Gross Monthly Pay</label>
-          <div className="relative">
+          <label htmlFor="sap-pay" className="block text-sm font-medium mb-2">Gross pay</label>
+          <div className="flex gap-2">
+          <div className="relative flex-1 min-w-0">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input id="sap-pay" type="text" inputMode="numeric" value={pay} onChange={(e) => setPay(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Gross Monthly Pay" />
+            <input id="sap-pay" type="text" inputMode="decimal" value={pay} onChange={(e) => setPay(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Gross pay" />
+          </div>
+          <select value={basis} onChange={(e) => setBasis(e.target.value as PayBasis)} aria-label="Pay is per" className="rounded-xl border border-input bg-background px-3 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
+            <option value="week">a week</option>
+            <option value="month">a month</option>
+            <option value="year">a year</option>
+          </select>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Average pay in the 8 weeks before the matching week</p>
         </div>
@@ -152,7 +165,7 @@ export default function AdoptionPayCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             {result.dated && result.lowerStart && (
               <p>
-                Leave from {longDate(start)}: the statutory-rate weeks begin on {longDate(result.lowerStart)}.
+                Leave from {longDate(start)}: the statutory-rate weeks begin on {longDate(result.lowerStart)}, pay ends on {longDate(lastDay(start, PAID_WEEKS))} and the full 52 weeks of leave end on {longDate(lastDay(start, 52))}.
                 {result.newWeeks === 0 && ' All of them fall before the April 2027 uprating.'}
                 {result.oldWeeks > 0 && result.newWeeks > 0 && result.newStart && ` ${result.oldWeeks} week${result.oldWeeks === 1 ? '' : 's'} before the April 2027 uprating, then ${result.newWeeks} from ${longDate(result.newStart)} at the proposed 2027/28 rate.`}
                 {result.oldWeeks === 0 && ' All of them fall after the April 2027 uprating, at the proposed 2027/28 rate.'}

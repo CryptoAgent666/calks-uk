@@ -100,6 +100,19 @@ export function nmw2027TableHtml(hours = 37.5) {
   return `<table><thead><tr><th>Rate</th><th>Now</th><th>From ${NMW_2027_EFFECTIVE_FROM}</th><th>Rise</th><th>Annual now at ${hours} hours a week</th><th>Annual from April 2027</th></tr></thead><tbody>${rows.join('')}</tbody></table>`
 }
 
+/** Pay at the April 2027 National Living Wage for common weekly hours, 52 paid weeks, 2027/28 tax and NI (thresholds frozen). */
+export function nlw2027HoursTableHtml() {
+  const rate = NMW_RATES_2027['21plus']
+  const rows = [16, 20, 25, 30, 35, 37.5, 40]
+    .map((h) => {
+      const pay = rate * h * 52
+      const net = pay <= 12_570 ? pay : takeHome(pay)
+      return `<tr><td>${h}</td><td>${gbp2(rate * h)}</td><td>${gbp2(pay / 12)}</td><td><strong>${gbp2(pay)}</strong></td><td>${gbp2(net)}</td></tr>`
+    })
+    .join('')
+  return `<table><thead><tr><th>Hours a week at ${money(rate)}</th><th>Weekly pay</th><th>Monthly pay</th><th>Annual pay (52 weeks)</th><th>Take-home a year</th></tr></thead><tbody>${rows}</tbody></table>`
+}
+
 /** All four current bands with the 2025/26 rate they replaced. */
 export function nmwCurrentRatesTableHtml() {
   const rows = (Object.keys(NMW_RATES) as NmwBand[]).map((b) => {

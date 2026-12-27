@@ -166,6 +166,7 @@ export default function DegreeClassificationCalculator() {
                 </div>
               )
             })}
+            <p className="col-span-3 text-xs text-muted-foreground">Four-year integrated master's (MEng, MSci): use the three boxes, here and below, for years 2, 3 and 4 in that order. At Exeter and Durham type 2, 3 and 4; at Nottingham 20, 40 and 40; elsewhere check your programme. The table of other weightings below does not fit these degrees.</p>
           </div>
         )}
         <p className="text-xs text-muted-foreground mt-1">
@@ -262,7 +263,14 @@ export default function DegreeClassificationCalculator() {
 
         {borderline && next && (
           <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
-            <p className="font-medium">Borderline zone</p>
+            <p className="font-medium">{next.distance <= 0.5 ? `Within half a mark of a ${next.band.short}` : 'Borderline zone'}</p>
+            {next.distance <= 0.5 && (
+              <p className="text-muted-foreground mt-1">
+                {next.band.key === 'third'
+                  ? 'Nottingham rounds the average to a whole number, so 39.5% becomes 40%. Exeter needs a full 40.00% for a Third.'
+                  : `Exeter awards the higher class from ${(next.band.min - 0.5).toFixed(2)}%, Nottingham rounds the average to a whole number, and UWE Bristol lifts a mark no more than 0.5 below the line. At those three this average is a ${next.band.short}. Manchester Metropolitan never rounds, but a 2026/27 finalist with a Level 6 average of ${next.band.min - 2}% or more and at least 60 Level 6 credits at ${next.band.min}% or more gets the ${next.band.short} there.`}
+              </p>
+            )}
             <p className="text-muted-foreground mt-1">
               An average within about {BORDERLINE_MARKS} marks of a boundary is usually referred to the exam board. Many universities raise the class when, for example, at least half the final-year credits sit in the higher band or the mark is within a set fraction of the line, while others never round. Your own regulations decide.
             </p>

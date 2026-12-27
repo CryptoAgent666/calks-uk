@@ -3,6 +3,7 @@ import ShareRow, { useUrlParam } from '@/components/ShareRow'
 import {
   KS2_SUBJECTS,
   KS2_YEAR,
+  KS2_TABLE_YEARS,
   KS2_TABLES_PUBLISHED,
   KS2_NATIONAL_2026,
   KS2_DATES,
@@ -55,14 +56,14 @@ interface SubjectResult {
   higherPct: number | null
 }
 
-function resolve(id: Ks2Subject, mode: Mode, rawInput: string, scaledInput: string): SubjectResult {
+function resolve(id: Ks2Subject, mode: Mode, rawInput: string, scaledInput: string, year: number): SubjectResult {
   const s = KS2_SUBJECTS.find((x) => x.id === id)!
   const raw = mode === 'raw' ? parseInRange(rawInput, 0, s.maxRaw) : null
-  const scaled = mode === 'raw' ? (raw === null ? null : scaledScore(id, raw)) : parseInRange(scaledInput, MIN_SCALED, MAX_SCALED)
+  const scaled = mode === 'raw' ? (raw === null ? null : scaledScore(id, raw, year)) : parseInRange(scaledInput, MIN_SCALED, MAX_SCALED)
   const entered = mode === 'raw' ? raw !== null : scaled !== null
   const marksFor = (target: number) => {
     if (mode !== 'raw' || raw === null) return null
-    const need = rawFor(id, target)
+    const need = rawFor(id, target, year)
     return need === null ? null : need - raw
   }
   return {
@@ -94,6 +95,10 @@ const CHIP: Record<Ks2Standard, string> = {
 export default function KS2SatsScaledScoreCalculator() {
   const [modeParam, setMode] = useUrlParam('mode', 'raw')
   const mode: Mode = modeParam === 'scaled' ? 'scaled' : 'raw'
+  const [yearParam, setYear] = useUrlParam('y', String(KS2_YEAR))
+  const year = KS2_TABLE_YEARS.find((y) => String(y) === yearParam) ?? KS2_YEAR
+  // National figures on this page are for the latest tests only
+  const showNational = mode === 'scaled' || year === KS2_YEAR
   const [readingRaw, setReadingRaw] = useUrlParam('r', '32')
   const [mathsRaw, setMathsRaw] = useUrlParam('m', '70')
   const [gpsRaw, setGpsRaw] = useUrlParam('g', '45')
@@ -110,9 +115,9 @@ export default function KS2SatsScaledScoreCalculator() {
   }
 
   const results = useMemo(
-    () => KS2_SUBJECTS.map((s) => resolve(s.id, mode, inputs[s.id].raw, inputs[s.id].scaled)),
+    () => KS2_SUBJECTS.map((s) => resolve(s.id, mode, inputs[s.id].raw, inputs[s.id].scaled, year)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mode, readingRaw, mathsRaw, gpsRaw, readingScaled, mathsScaled, gpsScaled],
+    [mode, year, readingRaw, mathsRaw, gpsRaw, readingScaled, mathsScaled, gpsScaled],
   )
 
   const reading = results.find((r) => r.id === 'reading')!
@@ -140,7 +145,7 @@ export default function KS2SatsScaledScoreCalculator() {
   }, [writing, testsEntered, reading.scaled, maths.scaled])
 
   const shareParams: Record<string, string> = mode === 'raw'
-    ? { mode, r: readingRaw, m: mathsRaw, g: gpsRaw, w: writing }
+    ? { mode, ...(year === KS2_YEAR ? {} : { y: String(year) }), r: readingRaw, m: mathsRaw, g: gpsRaw, w: writing }
     : { mode, rs: readingScaled, ms: mathsScaled, gs: gpsScaled, w: writing }
 
   const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
@@ -149,9 +154,19 @@ export default function KS2SatsScaledScoreCalculator() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap gap-2" role="group" aria-label="What you are entering">
-        <button type="button" onClick={() => setMode('raw')} aria-pressed={mode === 'raw'} className={tabClass(mode === 'raw')}>Raw marks ({KS2_YEAR} tables)</button>
+        <button type="button" onClick={() => setMode('raw')} aria-pressed={mode === 'raw'} className={tabClass(mode === 'raw')}>Raw marks</button>
         <button type="button" onClick={() => setMode('scaled')} aria-pressed={mode === 'scaled'} className={tabClass(mode === 'scaled')}>Scaled scores from the report</button>
       </div>
+
+      {mode === 'raw' && (
+        <div>
+          <label htmlFor="ks2-year" className="block text-sm font-medium mb-2">Year of the test paper</label>
+          <select id="ks2-year" value={String(year)} onChange={(e) => setYear(e.target.value)} className={inputClass}>
+            {KS2_TABLE_YEARS.map((y) => <option key={y} value={String(y)}>{y}</option>)}
+          </select>
+          <p className="mt-1 text-xs text-muted-foreground">Each year has its own table. There were no tests in 2020 and 2021.</p>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {KS2_SUBJECTS.map((s) => (
@@ -209,12 +224,16 @@ export default function KS2SatsScaledScoreCalculator() {
                       : `${r.toHigher} point${r.toHigher === 1 ? '' : 's'} short of the higher standard (${HIGHER_STANDARD})`
                     : `${HIGHER_STANDARD} or more: the higher standard`}
                 </li>
-                <li>
-                  {r.vsAverage === 0 ? 'Equal to' : `${Math.abs(r.vsAverage!)} ${r.vsAverage! > 0 ? 'above' : 'below'}`} the {KS2_YEAR} national average of {r.nationalAverage}
-                </li>
-                <li>
-                  {r.expectedPct}% of pupils met the expected standard in {KS2_YEAR}{r.higherPct !== null ? `, ${r.higherPct}% the higher standard` : ''}
-                </li>
+                {showNational && (
+                  <li>
+                    {r.vsAverage === 0 ? 'Equal to' : `${Math.abs(r.vsAverage!)} ${r.vsAverage! > 0 ? 'above' : 'below'}`} the {KS2_YEAR} national average of {r.nationalAverage}
+                  </li>
+                )}
+                {showNational && (
+                  <li>
+                    {r.expectedPct}% of pupils met the expected standard in {KS2_YEAR}{r.higherPct !== null ? `, ${r.higherPct}% the higher standard` : ''}
+                  </li>
+                )}
               </ul>
             )}
             {r.scaled === null && mode === 'raw' && r.raw !== null && (
@@ -228,13 +247,13 @@ export default function KS2SatsScaledScoreCalculator() {
         <div className={`rounded-xl p-4 text-sm ${combined.expected ? 'bg-green-100 dark:bg-green-950' : 'bg-amber-50 dark:bg-amber-950/40'}`}>
           <p className={`font-medium ${combined.expected ? 'text-green-800 dark:text-green-300' : 'text-amber-900 dark:text-amber-200'}`}>
             {combined.higher
-              ? `Higher standard in reading, writing and maths combined: ${HIGHER_STANDARD} or more in both tests and greater depth in writing, reached by ${KS2_NATIONAL_2026.rwmHigher}% of pupils in ${KS2_YEAR}`
+              ? `Higher standard in reading, writing and maths combined: ${HIGHER_STANDARD} or more in both tests and greater depth in writing${showNational ? `, reached by ${KS2_NATIONAL_2026.rwmHigher}% of pupils in ${KS2_YEAR}` : ''}`
               : combined.expected
-                ? `Expected standard in reading, writing and maths combined, the headline measure reached by ${KS2_NATIONAL_2026.rwmExpected}% of pupils in ${KS2_YEAR}`
+                ? `Expected standard in reading, writing and maths combined, the headline measure${showNational ? ` reached by ${KS2_NATIONAL_2026.rwmExpected}% of pupils in ${KS2_YEAR}` : ' for primary schools'}`
                 : `Below the combined expected standard in ${combined.missing.join(' and ')}`}
           </p>
           <p className="mt-1 text-muted-foreground">
-            The combined measure needs {EXPECTED_STANDARD} or more in reading and in maths plus EXS or GDS in writing. GPS does not count towards it. In {KS2_YEAR}, {KS2_NATIONAL_2026.rwmExpected}% of pupils met it (up from {KS2_NATIONAL_2026.rwmExpectedPrior}% in 2025) and {KS2_NATIONAL_2026.rwmHigher}% reached the higher standard.
+            The combined measure needs {EXPECTED_STANDARD} or more in reading and in maths plus EXS or GDS in writing. GPS does not count towards it.{showNational && ` In ${KS2_YEAR}, ${KS2_NATIONAL_2026.rwmExpected}% of pupils met it (up from ${KS2_NATIONAL_2026.rwmExpectedPrior}% in 2025) and ${KS2_NATIONAL_2026.rwmHigher}% reached the higher standard.`}
           </p>
         </div>
       ) : (
@@ -265,7 +284,7 @@ export default function KS2SatsScaledScoreCalculator() {
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Conversions use the Standards and Testing Agency tables for the {KS2_YEAR} tests, published {KS2_TABLES_PUBLISHED}. Each year has its own table, so {KS2_YEAR} raw marks cannot be read across to 2027 papers; the scaled scores themselves are comparable between years. Writing and science are teacher assessed and have no scaled score.
+        Conversions use the Standards and Testing Agency table for the year chosen; the {KS2_YEAR} tables were published {KS2_TABLES_PUBLISHED}. Raw marks cannot be read across from one year to another, but the scaled scores are comparable between years. Writing and science are teacher assessed and have no scaled score.
       </p>
     </div>
   )

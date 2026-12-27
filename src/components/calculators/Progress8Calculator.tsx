@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import ShareRow, { useUrlParam } from '@/components/ShareRow'
 import {
-  GRADES, COMBINED_GRADES, NATIONAL_A8, SUBJECTS, DEFAULT_ROWS, attainment8, type Row, type SubjectType,
+  NATIONAL_A8, SUBJECTS, DEFAULT_ROWS, attainment8, gradesFor, startingGrade, type Row, type SubjectType,
 } from '@/data/attainment8'
 import {
   P8_ESTIMATES_RESULTS_YEAR, P8_GUIDANCE_URL, KS2_SCALED_MIN, KS2_SCALED_MAX, KS2_NOMINAL_MIN,
@@ -25,7 +25,7 @@ const num = (s: string) => {
 }
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
 const signed = (n: number, d = 2) => (n > 0 ? '+' : '') + (Math.abs(n) < 0.005 ? (0).toFixed(d) : n.toFixed(d))
-const fmt1 = (n: number) => (n % 1 ? n.toFixed(1) : String(n))
+const fmt1 = (n: number) => String(Math.round(n * 100) / 100)
 
 const toggleCls = (on: boolean) => `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${on ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent'}`
 const inputCls = 'w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
@@ -47,7 +47,7 @@ export default function Progress8Calculator() {
   const updateRow = (i: number, patch: Partial<Row>) => setRows(rows.map((r, idx) => {
     if (idx !== i) return r
     const next = { ...r, ...patch }
-    if (patch.type && (patch.type === 'combined') !== (r.type === 'combined')) next.grade = patch.type === 'combined' ? '5-5' : '5'
+    if (patch.type && gradesFor(patch.type) !== gradesFor(r.type)) next.grade = startingGrade(patch.type)
     return next
   }))
 
@@ -100,7 +100,7 @@ export default function Progress8Calculator() {
         {a8Mode === 'score' ? (
           <div>
             <input type="number" inputMode="decimal" min={0} max={90} step={0.5} value={a8Input} onChange={(e) => setA8Input(e.target.value)} placeholder="56" aria-label="Attainment 8 score, 0 to 90" className={inputCls} />
-            <p className="text-xs text-muted-foreground mt-1">0 to 90. English and maths count twice; the national average for state-funded schools was {NATIONAL_A8} in 2026 (provisional).</p>
+            <p className="text-xs text-muted-foreground mt-1">0 to 90. English and maths count twice; the national average for state-funded schools was {NATIONAL_A8} in 2026 (provisional). No score yet? Press Build it from grades, or use the <a href="/calculator/gcse-grade-calculator/" className="text-primary underline">Attainment 8 calculator</a> for that figure alone.</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -111,7 +111,7 @@ export default function Progress8Calculator() {
                     {SUBJECTS.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
                   </select>
                   <select value={r.grade} onChange={(e) => updateRow(i, { grade: e.target.value })} aria-label={`Grade for subject ${i + 1}`} className="w-24 rounded-lg border border-input bg-background px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
-                    {(r.type === 'combined' ? COMBINED_GRADES : GRADES).map((gr) => <option key={gr} value={gr}>{gr}</option>)}
+                    {gradesFor(r.type).map((gr) => <option key={gr} value={gr}>{gr}</option>)}
                   </select>
                   <button onClick={() => removeRow(i)} aria-label={`Remove subject ${i + 1}`} className="px-2 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
                 </div>
@@ -121,6 +121,7 @@ export default function Progress8Calculator() {
               <p className="text-sm text-muted-foreground">Attainment 8 from these grades: <strong className="text-foreground">{fmt1(built.total)}</strong> (English {built.englishPoints}, maths {built.mathsPoints}, former EBacc {fmt1(built.ebaccPoints)}, open {fmt1(built.openPoints)})</p>
               <button onClick={addRow} className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">+ Add Subject</button>
             </div>
+            <p className="text-xs text-muted-foreground">English counts twice only if Language and Literature are both entered. For a BTEC Tech Award, Cambridge National or NCFE award choose Technical award. For a WJEC or LIBF award choose WJEC award: its Level 1 grades are worth less. L2 D* is a Level 2 Distinction*, L1 P a Level 1 Pass. They count in the open slots only.</p>
           </div>
         )}
       </div>
@@ -152,7 +153,7 @@ export default function Progress8Calculator() {
           </div>
         ) : (
           <div>
-            <input type="number" inputMode="decimal" min={0} max={90} step={0.01} value={estimateInput} onChange={(e) => setEstimateInput(e.target.value)} placeholder="49.77" aria-label="Attainment 8 estimate for the pupil's KS2 prior attainment" className={inputCls} />
+            <input type="number" inputMode="decimal" min={0} max={90} step={0.01} value={estimateInput} onChange={(e) => setEstimateInput(e.target.value)} placeholder="49.78" aria-label="Attainment 8 estimate for the pupil's KS2 prior attainment" className={inputCls} />
             <p className="text-xs text-muted-foreground mt-1">The Attainment 8 estimate for the pupil's KS2 prior attainment, from the school's data or the <a href={P8_GUIDANCE_URL} target="_blank" rel="noopener noreferrer" className="text-primary underline">DfE table</a> (Annex A of the secondary accountability guidance). The same table is reproduced further down this page.</p>
           </div>
         )}
@@ -191,11 +192,11 @@ export default function Progress8Calculator() {
           </div>
 
           {a8Mode === 'grades' && ks2Mode === 'scores' && group && (
-            <div className="rounded-xl border border-border overflow-hidden">
+            <div className="rounded-xl border border-border overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-muted/30 text-xs text-muted-foreground"><tr><th className="p-3 text-left font-medium">Attainment 8 bucket</th><th className="p-3 text-right font-medium">Pupil</th><th className="p-3 text-right font-medium">Group {group.group} average</th><th className="p-3 text-right font-medium">Difference</th></tr></thead>
                 <tbody>
-                  <tr className="border-t border-border/50"><td className="p-3">English (double weighted)</td><td className="p-3 text-right tabular-nums">{built.englishPoints}</td><td className="p-3 text-right tabular-nums">{group.english.toFixed(2)}</td><td className="p-3 text-right tabular-nums font-medium">{signed(built.englishPoints - group.english)}</td></tr>
+                  <tr className="border-t border-border/50"><td className="p-3">English ({built.bothEnglish ? 'double weighted' : 'counted once'})</td><td className="p-3 text-right tabular-nums">{built.englishPoints}</td><td className="p-3 text-right tabular-nums">{group.english.toFixed(2)}</td><td className="p-3 text-right tabular-nums font-medium">{signed(built.englishPoints - group.english)}</td></tr>
                   <tr className="border-t border-border/50"><td className="p-3">Maths (double weighted)</td><td className="p-3 text-right tabular-nums">{built.mathsPoints}</td><td className="p-3 text-right tabular-nums">{group.maths.toFixed(2)}</td><td className="p-3 text-right tabular-nums font-medium">{signed(built.mathsPoints - group.maths)}</td></tr>
                   <tr className="border-t border-border/50"><td className="p-3">Former EBacc, 3 slots</td><td className="p-3 text-right tabular-nums">{fmt1(built.ebaccPoints)}</td><td className="p-3 text-right tabular-nums">{group.ebacc.toFixed(2)}</td><td className="p-3 text-right tabular-nums font-medium">{signed(built.ebaccPoints - group.ebacc)}</td></tr>
                   <tr className="border-t border-border/50"><td className="p-3">Open, 3 slots</td><td className="p-3 text-right tabular-nums">{fmt1(built.openPoints)}</td><td className="p-3 text-right tabular-nums">{group.open.toFixed(2)}</td><td className="p-3 text-right tabular-nums font-medium">{signed(built.openPoints - group.open)}</td></tr>

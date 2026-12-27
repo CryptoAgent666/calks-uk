@@ -32,6 +32,8 @@ export default function SecondJobTaxCalculator() {
   const [codeChoice, setCodeChoice] = useUrlParam('code', 'auto') // auto | BR | D0 | D1 | SPLIT
   const [plan, setPlan] = useUrlParam('sl', 'none')
   const [pensionPct, setPensionPct] = useUrlParam('pension', '0')
+  const [spaParam, setSpaParam] = useUrlParam('spa', '0')
+  const overSpa = spaParam === '1'
 
   const j1 = num(job1)
   const j2 = num(job2)
@@ -40,7 +42,7 @@ export default function SecondJobTaxCalculator() {
   const suggested = suggestCode(j1)
   const code: SecondJobCode = codeChoice in CODE_LABELS ? (codeChoice as SecondJobCode) : suggested
 
-  const result = useMemo(() => secondJob({ job1: j1, job2: j2, code, pensionPct: pct, plan: planId }), [j1, j2, code, pct, planId])
+  const result = useMemo(() => secondJob({ job1: j1, job2: j2, code, pensionPct: pct, plan: planId, overSpa }), [j1, j2, code, pct, planId, overSpa])
 
   const shareParams: Record<string, string> = {
     job1,
@@ -48,6 +50,7 @@ export default function SecondJobTaxCalculator() {
     ...(codeChoice !== 'auto' ? { code: codeChoice } : {}),
     ...(planId !== 'none' ? { sl: planId } : {}),
     ...(pct > 0 ? { pension: pensionPct } : {}),
+    ...(overSpa ? { spa: '1' } : {}),
   }
 
   const overpaid = result.difference > 0.5
@@ -147,33 +150,38 @@ export default function SecondJobTaxCalculator() {
         </div>
       </div>
 
+      <label className="flex items-center gap-3 cursor-pointer">
+        <input type="checkbox" checked={overSpa} onChange={(e) => setSpaParam(e.target.checked ? '1' : '0')} className="h-5 w-5 rounded border-border" />
+        <span className="text-sm">I am over State Pension age (no employee National Insurance)</span>
+      </label>
+
       {j1 + j2 > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div className="rounded-xl bg-muted/50 p-4">
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
               <p className="text-xs text-muted-foreground">Income tax taken through the two codes</p>
-              <p className="text-lg font-bold text-destructive">{formatCurrency(result.payeTotal)}</p>
+              <p className="text-base sm:text-lg font-bold break-words text-destructive">{formatCurrency(result.payeTotal)}</p>
             </div>
-            <div className="rounded-xl bg-muted/50 p-4">
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
               <p className="text-xs text-muted-foreground">Income tax due on {formatCurrency(result.total)} combined</p>
-              <p className="text-lg font-bold">{formatCurrency(result.dueTotal)}</p>
+              <p className="text-base sm:text-lg font-bold break-words">{formatCurrency(result.dueTotal)}</p>
             </div>
-            <div className={`rounded-xl p-4 ${overpaid || underpaid ? 'bg-amber-50 dark:bg-amber-950/40' : 'bg-muted/50'}`}>
+            <div className={`rounded-xl min-w-0 px-2 py-4 sm:p-4 ${overpaid || underpaid ? 'bg-amber-50 dark:bg-amber-950/40' : 'bg-muted/50'}`}>
               <p className="text-xs text-muted-foreground">{overpaid ? 'Overpaid during the year' : underpaid ? 'Underpaid during the year' : 'Codes match the bill'}</p>
-              <p className="text-lg font-bold">{formatCurrency(Math.abs(result.difference))}</p>
+              <p className="text-base sm:text-lg font-bold break-words">{formatCurrency(Math.abs(result.difference))}</p>
             </div>
-            <div className="rounded-xl bg-muted/50 p-4">
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
               <p className="text-xs text-muted-foreground">National Insurance, per job</p>
-              <p className="text-lg font-bold text-destructive">{formatCurrency(result.niPerJob)}</p>
+              <p className="text-base sm:text-lg font-bold break-words text-destructive">{formatCurrency(result.niPerJob)}</p>
               <p className="text-xs text-muted-foreground">{formatCurrency(result.niOneJob)} if it were one job</p>
             </div>
-            <div className="rounded-xl bg-muted/50 p-4">
-              <p className="text-xs text-muted-foreground">{result.niDifference >= 0 ? 'NI saved by having two employers' : 'Extra NI from having two employers'}</p>
-              <p className={`text-lg font-bold ${result.niDifference >= 0 ? 'text-green-600' : 'text-destructive'}`}>{formatCurrency(Math.abs(result.niDifference))}</p>
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
+              <p className="text-xs text-muted-foreground">{result.niDifference >= 0 ? 'NI saved by having two employers' : 'Extra NI taken during the year, before the refund explained below'}</p>
+              <p className={`text-base sm:text-lg font-bold break-words ${result.niDifference >= 0 ? 'text-green-600' : 'text-destructive'}`}>{formatCurrency(Math.abs(result.niDifference))}</p>
             </div>
-            <div className="rounded-xl bg-muted/50 p-4">
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
               <p className="text-xs text-muted-foreground">Take-home from both jobs</p>
-              <p className="text-lg font-bold text-primary">{formatCurrency(result.takeHome)}</p>
+              <p className="text-base sm:text-lg font-bold break-words text-primary">{formatCurrency(result.takeHome)}</p>
               <p className="text-xs text-muted-foreground">{formatCurrency(result.takeHome / 12)} a month</p>
             </div>
           </div>
@@ -260,6 +268,11 @@ export default function SecondJobTaxCalculator() {
           {/* Reconciliation */}
           <div className={`rounded-xl border p-4 text-sm space-y-2 ${overpaid || underpaid ? 'border-amber-300 bg-amber-50 dark:bg-amber-950/40 dark:border-amber-800' : 'border-border'}`}>
             <p className="font-semibold">How the year reconciles</p>
+            {j2 > j1 && (
+              <p>
+                Job 2 pays more than job 1. HMRC usually gives the Personal Allowance to the job that pays most, so swap the two figures unless your payslips show 1257L on the smaller job.
+              </p>
+            )}
             {!overpaid && !underpaid && (
               <p className="text-muted-foreground">
                 The two codes collect exactly the tax due on your combined income, so nothing changes after 5 April. A second job does not mean more tax overall: the bill is the same as it would be on one salary of {formatCurrency(result.total)}.
@@ -278,9 +291,13 @@ export default function SecondJobTaxCalculator() {
               </p>
             )}
             <p className="text-muted-foreground">
-              National Insurance is different: it is worked out separately for each employer, each with its own {formatCurrency(NI_PRIMARY_THRESHOLD)} a year (£{NI_PRIMARY_THRESHOLD_WEEKLY} a week) threshold, and HMRC does not add the jobs together afterwards.
+              {overSpa
+                ? 'Employee National Insurance stops at State Pension age, so neither job shows any. Show each employer proof of your age.'
+                : `National Insurance is different: it is worked out separately for each employer, each with its own ${formatCurrency(NI_PRIMARY_THRESHOLD)} a year (£${NI_PRIMARY_THRESHOLD_WEEKLY} a week) threshold, and HMRC never adds the jobs together to charge you more. The exception is two jobs with the same employer, or with employers in business together: their pay is normally added up and shares one threshold, so use the "if it were one job" figure.`}
               {result.canDeferNI &&
-                ` Job 1 already pays above the £${NI_UPPER_EARNINGS_LIMIT_WEEKLY} a week Upper Earnings Limit (${formatCurrency(NI_UPPER_EARNINGS_LIMIT)} a year), so you can apply to HMRC to defer NI on job 2 and pay 2% there instead of 8%.`}
+                ` Job 1 already pays above the £${NI_UPPER_EARNINGS_LIMIT_WEEKLY} a week Upper Earnings Limit (${formatCurrency(NI_UPPER_EARNINGS_LIMIT)} a year), so you can apply to HMRC to defer NI on job 2 and pay 2% there instead of 8%. For 2026/27 HMRC must receive the application (form CA72A) by 14 February 2027.`}
+              {result.niRefund > 1 &&
+                ` There is also a yearly maximum for people with more than one employer. On these figures it is ${formatCurrency(result.niMaximum)}, so if nothing is deferred you can claim about ${formatCurrency(result.niRefund)} back from HMRC after the tax year ends. That leaves slightly less NI than on one salary of ${formatCurrency(result.total)}.`}
               {planId !== 'none' &&
                 ` Student loan deductions follow the same per-job rule: you repay only from a job paid over the ${formatCurrency(STUDENT_LOAN_PLANS[planId].threshold)} threshold, not on the combined ${formatCurrency(result.total)}, which would otherwise mean ${formatCurrency(result.slOneJob)} a year.`}
             </p>

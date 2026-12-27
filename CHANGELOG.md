@@ -1,5 +1,15 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-28 (round 45) — city costs from published figures, pet insurance quotes, divorce shares, NI refund on two jobs, Scottish £100,000 trap, KS2 tables since 2016, driving fees by nation
+
+Forty-fifth `/calkcheck` pass (report: `AUDIT-2026-12-28.md`): the 20 pages from round 27. 50 defects, 8 HIGH, 24 MED, 18 LOW.
+
+**HIGH:** guessed living costs and no Council Tax in the city comparison; an invented pet insurance formula; an invented 5% weight for children in divorce, and pre-marriage assets called shared after 15 years; unused pensions missing from farm inheritance tax; National Insurance on two jobs called final; voluntary NI years that cannot be bought; one test year for three Making Tax Digital dates.
+
+**New:** own rent and travel in the city comparison; a claim calculator for pet insurance; "Who keeps the home?" in divorce; the National Insurance refund on two jobs; Scottish rates in the £100,000 trap; KS2 tables for 2016 to 2025; technical awards in Progress 8 and GCSE; Northern Ireland, retests and vocational test fees on the driving page; adoption pay by the week or year.
+
+**Second look:** Four fresh reviewers read all the changes and found 31 more defects: 2 HIGH, 13 MED, 16 LOW. All are fixed.
+
 ## 2026-12-27 (round 44) — lease extension relativity, ground rent dates, day rate mode, payroll NI letters, pension charges and pay rises, PNG social pictures, skip link
 
 Forty-fourth `/calkcheck` pass (report: `AUDIT-2026-12-27-d.md`): the 20 pages from round 26. 62 defects, 8 HIGH, 28 MED, 26 LOW.

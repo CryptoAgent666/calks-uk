@@ -30,9 +30,10 @@
  *    no more than 0.5% below the higher class (regulation s.25: the board "may" award it).
  *  - Durham University, Core Regulations for undergraduate programmes: "performance on
  *    modules studied in the second and third years shall be differentially weighted 2:3".
- *  - University of Glasgow, Guide to the Code of Assessment 2025-26 ch.2 §16.37: third and
- *    fourth years weighted by course credits (normally equal); classification on a 22-point
- *    grade point average (First 17.5 to 22.0, 2:1 14.5 to 17.0), not on percentages.
+ *  - University of Glasgow, Assessment Regulations from 1 August 2026 §16.36: classification on a
+ *    22-point grade point average (First 17.5 to 22.0, 2:1 14.5 to 17.0, 2:2 11.5 to 14.0, Third
+ *    9.0 to 11.0), not on percentages; 17.1 to 17.4, 14.1 to 14.4 and 11.1 to 11.4 go to the higher
+ *    class if at least half of the weighted course grades are in it.
  * Every university publishes its own rules, so a result from this module is indicative.
  */
 
@@ -99,7 +100,7 @@ export const PRESETS: Preset[] = [
   { id: '1-3', label: 'Level 5 : Level 6 = 1 : 3 (25 / 75)', weights: [0, 1, 3], examples: 'Sheffield Hallam Method 1, Manchester Metropolitan, UWE Bristol (best 100 Level 5 credits)' },
   { id: '40-60', label: 'Level 5 : Level 6 = 40 : 60 (2 : 3)', weights: [0, 2, 3], examples: 'Durham University' },
   { id: '50-50', label: 'Level 5 : Level 6 = 50 : 50', weights: [0, 1, 1], examples: 'Scottish four-year degrees, where the two Honours years usually count equally (Glasgow grades on a 22-point scale, not percentages)' },
-  { id: 'custom', label: 'Custom split', weights: [0, 1, 2], examples: '' },
+  { id: 'custom', label: "Custom split (also for integrated master's degrees)", weights: [0, 1, 2], examples: '' },
 ]
 
 export const DEFAULT_PRESET_ID = '1-2'
@@ -155,7 +156,8 @@ export function overallAverage(levels: LevelSummary[], weights: number[]): { ave
     }
   })
   if (den <= 0) return { average: null, usedWeights: used }
-  return { average: num / den, usedWeights: used.map((w) => w / den) }
+  // Rounded far below any published precision, so that an exact 60 is not held as 59.99999999999999 and classed as a 2:2
+  return { average: Math.round((num / den) * 1e9) / 1e9, usedWeights: used.map((w) => w / den) }
 }
 
 export type NeedStatus = 'secured' | 'possible' | 'unreachable' | 'no-remaining'

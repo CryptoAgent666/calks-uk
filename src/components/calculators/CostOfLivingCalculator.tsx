@@ -10,7 +10,7 @@ const AVERAGES: Record<string, { label: string; avg: number }> = {
   energy: { label: 'Energy (gas + electric)', avg: 144 }, // Ofgem cap 1 Oct to 31 Dec 2026, £1,723 / 12
   water: { label: 'Water', avg: 53 }, // Water UK 2026/27 average bill £639 / 12
   broadband: { label: 'Broadband + Phone', avg: 45 },
-  food: { label: 'Food & Groceries', avg: 350 },
+  food: { label: 'Food & Groceries', avg: 300 }, // ONS average household, £69.20 a week, April 2022 to March 2025
   transport: { label: 'Transport / Car', avg: 250 },
   insurance: { label: 'Insurance (car, home, life)', avg: 120 },
   subscriptions: { label: 'Subscriptions (streaming etc.)', avg: 35 },
@@ -100,7 +100,7 @@ export default function CostOfLivingCalculator() {
           </div>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground">Prefilled for a whole household, so overwrite them with your own bills. Rent: ONS UK average, {RENTS_MONTH} ({RENT.uk}). Council Tax: England average Band D, 2026/27 (£2,392 a year). Energy: Ofgem cap, October to December 2026 (£1,723 a year). Water: Water UK average, 2026/27 (£639 a year). The other lines are illustrative round figures.</p>
+      <p className="text-xs text-muted-foreground">Prefilled for a whole household, so overwrite them with your own bills. Rent: ONS UK average, {RENTS_MONTH} ({RENT.uk}). Council Tax: England average Band D, 2026/27 (£2,392 a year). Energy: Ofgem cap, October to December 2026 (£1,723 a year). Water: Water UK average, 2026/27 (£639 a year). Food: ONS average household, £69.20 a week over the three years to March 2025. The other lines are illustrative round figures. In Scotland, water and sewerage are charged on the Council Tax bill, so if you type the whole bill, put 0 for water. In Northern Ireland, put your rates in the Council Tax line and 0 for water, because homes there have no separate water bill.</p>
 
       <div className="space-y-4 animate-fade-in-up">
         <div className={`rounded-2xl p-6 text-center ${surplus >= 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>

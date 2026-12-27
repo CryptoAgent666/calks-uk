@@ -54,11 +54,13 @@ export default function FarmInheritanceTaxCalculator() {
   const [nrbStr, setNrb] = useUrlParam('nrb', '100')
   const [rnrbStr, setRnrb] = useUrlParam('rnrb', '100')
   const [allowStr, setAllow] = useUrlParam('allow', '100')
+  const [giftsStr, setGifts] = useUrlParam('gifts', '0')
 
   const widowed = status === 'widowed'
   const full = Math.max(0, num(fullStr))
   const half = Math.max(0, num(halfStr))
   const other = Math.max(0, num(otherStr))
+  const gifts = Math.max(0, num(giftsStr))
   const homeToKids = homeOn === '1'
   const home = homeToKids ? Math.max(0, num(homeStr)) : 0
 
@@ -72,8 +74,9 @@ export default function FarmInheritanceTaxCalculator() {
         transferredNrbPct: widowed ? num(nrbStr) : 0,
         transferredRnrbPct: widowed ? num(rnrbStr) : 0,
         transferredAllowancePct: widowed ? num(allowStr) : 0,
+        allowanceUsedByGifts: gifts,
       }),
-    [full, half, other, home, widowed, nrbStr, rnrbStr, allowStr],
+    [full, half, other, home, widowed, nrbStr, rnrbStr, allowStr, gifts],
   )
 
   const homeOverOther = homeToKids && home > other
@@ -86,7 +89,10 @@ export default function FarmInheritanceTaxCalculator() {
           <Money id="fiht-full" label="Farm and business property getting 100% relief" value={fullStr} onChange={setFull} help="Land you farm, or let on a tenancy that began on or after 1 September 1995; farm buildings and the farmhouse at agricultural value; the farming business with its machinery and livestock; shares in an unlisted trading company that are not traded on any exchange. Market value less any loan secured on it." />
         </div>
         <Money id="fiht-half" label="Property that only gets 50% relief" value={halfStr} onChange={setHalf} help="AIM shares; land let on a tenancy that began before 1 September 1995 (most 1986 Act tenancies); a controlling holding in a listed company; machinery or business buildings you own yourself that your company or partnership uses. None of it uses the £2.5m allowance." />
-        <Money id="fiht-other" label="Everything else, less debts" value={otherStr} onChange={setOther} help="Your home, savings, investments and any value above agricultural value, such as hope value on development land." />
+        <Money id="fiht-other" label="Everything else, less debts" value={otherStr} onChange={setOther} help="Your home, savings, investments and any value above agricultural value, such as hope value on development land. For a death on or after 6 April 2027 add unused pension pots, unless they go to a spouse or civil partner. A pot left to them is not taxed but still counts towards the £2m limit for the residence band." />
+        <div className="sm:col-span-2">
+          <Money id="fiht-gifts" label="Farm or business property already given away" value={giftsStr} onChange={setGifts} help="Only gifts made on or after 30 October 2024, within 7 years of death, that qualified for 100% relief and that the person you gave them to still owns. They use the allowance first. Leave out gifts to a husband, wife or civil partner." />
+        </div>
       </div>
 
       <div className="space-y-3">
@@ -129,11 +135,11 @@ export default function FarmInheritanceTaxCalculator() {
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2.5">Whole estate, before reliefs</td><td className="text-right tabular-nums font-medium">{formatCurrency(r.grossEstate)}</td></tr>
-              {full > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-700 dark:text-green-400">100% relief on the first {formatCurrency(r.relief100)}</td><td className="text-right tabular-nums text-green-700 dark:text-green-400">-{formatCurrency(r.relief100)}</td></tr>}
-              {r.excessOverAllowance > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-700 dark:text-green-400">50% relief on {formatCurrency(r.excessOverAllowance)} above the {formatCurrency(r.allowance)} allowance</td><td className="text-right tabular-nums text-green-700 dark:text-green-400">-{formatCurrency(r.excessOverAllowance / 2)}</td></tr>}
+              {r.relief100 > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-700 dark:text-green-400">100% relief on the first {formatCurrency(r.relief100)}</td><td className="text-right tabular-nums text-green-700 dark:text-green-400">-{formatCurrency(r.relief100)}</td></tr>}
+              {r.excessOverAllowance > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-700 dark:text-green-400">50% relief on {formatCurrency(r.excessOverAllowance)}{r.allowance > 0 ? ` above the ${formatCurrency(r.allowance)} allowance` : ', with no allowance left'}</td><td className="text-right tabular-nums text-green-700 dark:text-green-400">-{formatCurrency(r.excessOverAllowance / 2)}</td></tr>}
               {half > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-700 dark:text-green-400">50% relief on property outside the allowance</td><td className="text-right tabular-nums text-green-700 dark:text-green-400">-{formatCurrency(half / 2)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2.5">Estate left in charge</td><td className="text-right tabular-nums font-medium">{formatCurrency(r.chargeableEstate)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2.5">Nil-rate band{widowed && r.nrb > NIL_RATE_BAND ? ` (incl. ${formatCurrency(r.nrb - NIL_RATE_BAND)} transferred)` : ''}</td><td className="text-right tabular-nums">-{formatCurrency(r.nrb)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2.5">Nil-rate band{widowed && r.nrb + r.nrbUsedByGifts > NIL_RATE_BAND ? ` (incl. ${formatCurrency(r.nrb + r.nrbUsedByGifts - NIL_RATE_BAND)} transferred)` : ''}{r.nrbUsedByGifts > 0 ? `, after ${formatCurrency(r.nrbUsedByGifts)} used by the gifts` : ''}</td><td className="text-right tabular-nums">-{formatCurrency(r.nrb)}</td></tr>
               {homeToKids && <tr className="border-b border-border/50"><td className="py-2.5">Residence nil-rate band{r.rnrbTaper > 0 ? ` (${formatCurrency(r.rnrbDefault)} less ${formatCurrency(r.rnrbTaper)} taper)` : r.rnrbLimitedByHome ? ' (limited to the home)' : ''}</td><td className="text-right tabular-nums">-{formatCurrency(r.rnrb)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2.5">Taxable estate</td><td className="text-right tabular-nums font-medium">{formatCurrency(r.taxable)}</td></tr>
               <tr className="font-semibold"><td className="py-2.5 text-destructive">Inheritance Tax at 40%</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.iht)}</td></tr>
@@ -156,21 +162,22 @@ export default function FarmInheritanceTaxCalculator() {
           )}
 
           <div className="rounded-xl border border-border p-4 text-sm space-y-2">
-            {full > 0 && (
+            {full > 0 && r.allowance > 0 && (
               <p>
                 Relief allowance: {formatCurrency(r.allowanceUsed)} used of {formatCurrency(r.allowance)}
                 {r.allowanceUnused > 0 && !widowed ? `. The unused ${formatCurrency(r.allowanceUnused)} (${Math.round((r.allowanceUnused / RELIEF_ALLOWANCE) * 100)}%) can pass to a surviving spouse or civil partner.` : '.'}
               </p>
             )}
-            {r.capCost > 0 && <p>The {millions(r.allowance)} cap on 100% relief adds {formatCurrency(r.capCost)} to this bill. Without it the estate would pay {formatCurrency(r.ihtWithoutCap)}.</p>}
+            {gifts > 0 && r.allowance === 0 && <p>The gifts use the whole allowance.{r.giftsAboveAllowance > 0 ? ` They are ${formatCurrency(r.giftsAboveAllowance)} over it. Half of that is relieved and the other half uses the nil-rate band before the estate does. Any part above the nil-rate band can be taxed as a gift, which is not shown here.` : ''}</p>}
+            {r.capCost > 0 && <p>The cap on 100% relief{r.allowance > 0 ? ` (${millions(r.allowance)} here)` : ''} adds {formatCurrency(r.capCost)} to this bill. Without it the estate would pay {formatCurrency(r.ihtWithoutCap)}.</p>}
             {homeToKids && r.rnrbTaper > 0 && (
               <p className="text-muted-foreground">The residence band shrinks by £1 for every £2 the whole estate is worth over {formatCurrency(RNRB_TAPER_THRESHOLD)}, counted before Agricultural and Business Relief. A single person loses all of it at {formatCurrency(RNRB_TAPER_THRESHOLD + RESIDENCE_NIL_RATE_BAND * 2)}{r.rnrbDefault > RESIDENCE_NIL_RATE_BAND ? `, and with a transferred band at ${formatCurrency(RNRB_TAPER_THRESHOLD + r.rnrbDefault * 2)}` : ''}.</p>
             )}
             <p className="text-muted-foreground">Instalments: the tax is shared across the estate in proportion to value, and the part on property that gets Agricultural or Business Relief can be paid over {INSTALMENT_YEARS} years with no interest if each payment is on time. Selling the property ends the option.</p>
-            <p className="text-muted-foreground">Not modelled: gifts of farm or business property made since 30 October 2024, which use the allowance first; gifts to charity; trusts. This is an estimate for planning, not tax advice.</p>
+            <p className="text-muted-foreground">Not modelled: tax on the lifetime gifts themselves, other gifts in the 7 years before death (cash, or farm property since sold), which use the nil-rate band first, gifts to charity, and trusts. This is an estimate for planning, not tax advice.</p>
           </div>
 
-          <ShareRow params={{ farm: String(full), half: String(half), other: String(other), homekids: homeToKids ? '1' : '0', home: String(home), status: widowed ? 'widowed' : 'single', nrb: nrbStr, rnrb: rnrbStr, allow: allowStr }} />
+          <ShareRow params={{ farm: String(full), half: String(half), other: String(other), homekids: homeToKids ? '1' : '0', home: String(home), status: widowed ? 'widowed' : 'single', nrb: nrbStr, rnrb: rnrbStr, allow: allowStr, gifts: String(gifts) }} />
         </div>
       )}
     </div>

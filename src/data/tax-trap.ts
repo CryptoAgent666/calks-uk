@@ -12,6 +12,8 @@
  * allowance is zero if your income is £125,140 or above."
  */
 
+import { SCOTTISH_BANDS, type TaxRegion } from './scottish-income-tax'
+
 export const PERSONAL_ALLOWANCE = 12_570
 export const PA_TAPER_START = 100_000
 export const PA_TAPER_RATE = 2 // £1 of allowance lost for every £2 of adjusted net income
@@ -59,9 +61,20 @@ export function employeeNI(earnings: number): number {
  * by `bandExtension` (the grossed-up Gift Aid, ITA 2007 s414). The basic-rate band is
  * a fixed width of taxable income, so it moves down as the allowance tapers.
  */
-export function incomeTax(income: number, adjustedNetIncome: number, bandExtension = 0): number {
+export function incomeTax(income: number, adjustedNetIncome: number, bandExtension = 0, region: TaxRegion = 'ruk'): number {
   const allowance = personalAllowance(adjustedNetIncome)
   const taxable = Math.max(0, income - allowance)
+  if (region === 'scotland') {
+    // Gift Aid raises the Scottish basic rate limit and every limit above it, not the starter limit.
+    let tax = 0
+    let from = 0
+    for (const band of SCOTTISH_BANDS['2026/27']) {
+      const to = band.name === 'Starter' ? band.to : band.to + bandExtension
+      tax += Math.max(0, Math.min(taxable, to) - from) * band.rate
+      from = to
+    }
+    return tax
+  }
   const basicTop = BASIC_RATE_BAND + bandExtension
   const higherTop = HIGHER_RATE_LIMIT + bandExtension
   const basic = Math.min(taxable, basicTop)
@@ -79,6 +92,8 @@ export interface TrapInputs {
   sacrifice: boolean
   /** Net Gift Aid donations in the year. */
   giftAidNet: number
+  /** Scottish taxpayers pay Scottish rates on pay; the allowance, the taper and NI are the same. */
+  region?: TaxRegion
 }
 
 function position(i: TrapInputs) {
@@ -87,7 +102,7 @@ function position(i: TrapInputs) {
   const giftAidGross = Math.max(0, i.giftAidNet) * GIFT_AID_GROSS_UP
   const incomeAfterPension = gross - pensionGross
   const ani = Math.max(0, incomeAfterPension - giftAidGross)
-  const tax = incomeTax(incomeAfterPension, ani, giftAidGross)
+  const tax = incomeTax(incomeAfterPension, ani, giftAidGross, i.region)
   const ni = employeeNI(i.sacrifice ? incomeAfterPension : gross)
   return { gross, pensionGross, giftAidGross, ani, tax, ni, takeHome: gross - pensionGross - tax - ni }
 }
@@ -99,8 +114,10 @@ export function taxTrap(i: TrapInputs) {
   const allowanceLost = PERSONAL_ALLOWANCE - allowance
   // Slice of adjusted net income sitting inside the £100,000 to £125,140 band
   const inBand = Math.max(0, Math.min(now.ani, PA_TAPER_END) - PA_TAPER_START)
-  const taperTax = allowanceLost * HIGHER_RATE // the extra 20p per £1 on top of 40%
-  const bandTax = inBand * HIGHER_RATE + taperTax // 60% of the slice
+  // The whole slice sits in one band: the 40% higher rate, or the 45% advanced rate in Scotland
+  const sliceRate = i.region === 'scotland' ? 0.45 : HIGHER_RATE
+  const taperTax = allowanceLost * sliceRate // the extra 20p per £1 on top of 40% (22.5p on 45%)
+  const bandTax = inBand * sliceRate + taperTax // 60% of the slice (67.5% in Scotland)
 
   // Marginal rates on the next £1 of pay (pension fixed in £), measured over £2 so the
   // £1-per-£2 taper is not lost to rounding and no step straddles a band edge by more than £2
@@ -149,9 +166,9 @@ export function taxTrap(i: TrapInputs) {
 /** Salary-only view of the band, £5,000 steps from £100,000 to £125,140. */
 export const TRAP_BAND_INCOMES = [100_000, 105_000, 110_000, 115_000, 120_000, 125_000, PA_TAPER_END]
 
-export function trapBandRows() {
+export function trapBandRows(region: TaxRegion = 'ruk') {
   return TRAP_BAND_INCOMES.map((income) => {
-    const r = taxTrap({ salary: income, bonus: 0, pensionGross: 0, sacrifice: false, giftAidNet: 0 })
+    const r = taxTrap({ salary: income, bonus: 0, pensionGross: 0, sacrifice: false, giftAidNet: 0, region })
     // Marginal rate on the next £1 at the row's income, as in the calculator: at £125,140
     // the allowance has gone, so that row shows 45% (47% with NI).
     const marginalTax = r.marginalTax

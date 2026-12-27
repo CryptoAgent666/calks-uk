@@ -3640,14 +3640,15 @@
       "source_url": "https://www.gov.uk/voluntary-national-insurance-contributions/rates",
       "status": "current",
       "change_frequency": "",
-      "note": "Voluntary Class 3 NI GBP17.45/week (GBP907/year) to fill gaps (state-pension-calculator)",
+      "note": "2026/27. Budget 2026 sets 19.05 for 2027/28; regulations to follow. 2020/21 can be filled only until 5 April 2027.",
       "official_value": "18.40",
       "confidence": "high",
       "freshness_note": "gov.uk voluntary NI page (read twice) states for 2026-27: Class 3 = GBP 18.40/week. 17.45 was the 2024/25 rate; 2025/26 was 17.75. Corroborated by Which.co.uk (18.40, up from 17.75).",
       "fixed": true,
       "fixed_date": "2026-06-16",
-      "verified_date": "2026-10-13",
-      "verify_method": "voluntary-ni-calculator build 2026-10-13: re-read gov.uk live page"
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source",
+      "verified": "2026-12-28"
     },
     {
       "key": "client_entertaining_gift_deductible_limit",
@@ -7362,12 +7363,17 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/DrivingTestCostCalculator.tsx"
+        "src/components/calculators/DrivingTestCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "Driving Test Cost Calculator: COSTS.practicalTest = 62 (statutory DVSA car practical test fee, weekday)"
+      "note": "Driving Test Cost Calculator: COSTS.practicalTest = 62 (statutory DVSA car practical test fee, weekday)",
+      "verified": "2026-12-28",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source"
     },
     {
       "key": "driving_practical_test_fee_weekend",
@@ -7379,12 +7385,17 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/DrivingTestCostCalculator.tsx"
+        "src/components/calculators/DrivingTestCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "Driving Test Cost Calculator: COSTS.practicalTestWeekend = 75 (statutory DVSA car practical test fee, evening/weekend/bank holiday); UI also shows '+£13' weekend supplement = 75 - 62"
+      "note": "Driving Test Cost Calculator: COSTS.practicalTestWeekend = 75 (statutory DVSA car practical test fee, evening/weekend/bank holiday); UI also shows '+£13' weekend supplement = 75 - 62",
+      "verified": "2026-12-28",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source"
     },
     {
       "key": "driving_provisional_licence_fee",
@@ -7396,12 +7407,17 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/DrivingTestCostCalculator.tsx"
+        "src/components/calculators/DrivingTestCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "Driving Test Cost Calculator: COSTS.provisionalLicence = 34 (statutory DVLA online provisional licence fee)"
+      "note": "Driving Test Cost Calculator: COSTS.provisionalLicence = 34 (statutory DVLA online provisional licence fee)",
+      "verified": "2026-12-28",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source"
     },
     {
       "key": "driving_test_practical_fee",
@@ -7430,12 +7446,17 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/DrivingTestCostCalculator.tsx"
+        "src/components/calculators/DrivingTestCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "",
       "status": "current",
       "change_frequency": "",
-      "note": "Driving Test Cost Calculator: COSTS.theoryTest = 23 (statutory DVSA car theory test fee)"
+      "note": "Driving Test Cost Calculator: COSTS.theoryTest = 23 (statutory DVSA car theory test fee)",
+      "verified": "2026-12-28",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source"
     },
     {
       "key": "el_insurance_minimum_cover",
@@ -17546,12 +17567,16 @@
         "computed"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/components/calculators/PensionAnnualAllowanceCalculator.tsx",
+        "src/components/calculators/SixtyPercentTaxTrapCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/tax-on-your-private-pension/annual-allowance",
       "status": "current",
       "change_frequency": "",
-      "note": "pension-annual-allowance: minimum tapered AA £10,000 (at adjusted income £360,000+)"
+      "note": "pension-annual-allowance: minimum tapered AA £10,000 (at adjusted income £360,000+)",
+      "verified": "2026-12-28",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source"
     },
     {
       "key": "pension_tax_free_lump_sum",
@@ -31899,12 +31924,13 @@
       "source_url": "https://www.gov.uk/government/publications/inheritance-tax-on-pensions-technical-note/technical-note-inheritance-tax-on-pensions",
       "status": "current",
       "change_frequency": "",
-      "note": "Unused pension funds count for IHT on deaths from 6 Apr 2027; PRs liable (can make scheme withhold up to 50% for 15 months or pay HMRC); death-in-service and dependants scheme pensions excluded",
+      "note": "Finance Act 2026 s66. No farm relief, and they count towards the 2m residence band taper. Death in service benefits stay out.",
       "official_value": "6 April 2027",
       "confidence": "high",
       "freshness_note": "Added by calkcheck round 2 (2026-09-26) after a stale or missing value was found; verified at the source URL.",
-      "verified_date": "2026-09-26",
-      "verify_method": "calkcheck-2026-09-26-r2"
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source",
+      "verified": "2026-12-28"
     },
     {
       "key": "ulez_penalty_charge",
@@ -36284,12 +36310,13 @@
       "source_url": "https://www.gov.uk/new-state-pension/what-youll-get",
       "status": "current",
       "change_frequency": "",
-      "note": "voluntary-ni-calculator: gaps can be filled for the past 6 tax years; deadline 5 April each year In 2026/27 the earliest buyable year is 2020/21; with the current year that is at most 7 gap years (calculator clamps to 7 since round 27). Contracted-out (COPE) records: each post-2016 year adds 1/35 of the full rate until the full rate is reached, so more than 35 years can count; the calculator has a COPE/forecast mode since round 27.",
+      "note": "Past 6 tax years, deadline 5 April each year. In 2026/27 the earliest buyable year is 2020/21, which closes on 5 April 2027.",
       "official_value": "6",
       "confidence": "high",
       "freshness_note": "gov.uk deadlines page (updated 30 Sep 2026): 'You can only pay voluntary contributions for the past 6 years. The deadline is 5 April each year. For example, you have until 5 April 2032 to make up gaps for the tax year 2025 to 2026.'",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source",
+      "verified": "2026-12-28"
     },
     {
       "key": "voluntary_ni_extended_window_closed",
@@ -38181,12 +38208,13 @@
       "source_url": "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
       "status": "current",
       "change_frequency": "",
-      "note": "England: main home in bands A to D on 4 January 2027; automatic by council tax Direct Debit, otherwise bank details by 1 March 2027 or credited to the council tax account. Wales £100 (bands A to D, plus any band on CTR or disabled band reduction) by home on 28 October 2026. Scotland £100 council tax credit (A to D, plus E to H on CTR).",
+      "note": "England: main home in bands A to D on 4 January 2027; automatic by council tax Direct Debit, otherwise bank details by 1 March 2027 or credit on the council tax account. Scheme closes 31 May 2027.",
       "official_value": "100",
-      "verified_date": "2026-12-24",
-      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source",
       "confidence": "high",
-      "changes_next_fy": "Remove from prose after the 2027 payments end."
+      "changes_next_fy": "Remove from prose after the 2027 payments end.",
+      "verified": "2026-12-28"
     },
     {
       "key": "bus_fare_cap_england_2027",
@@ -38199,17 +38227,20 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/components/calculators/CommuteCostCalculator.tsx"
+        "src/components/calculators/CommuteCostCalculator.tsx",
+        "src/data/ons-rents.ts",
+        "src/components/calculators/CostOfLivingComparisonCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/government/speeches/2-bus-fares-from-january-2027",
       "status": "current",
       "change_frequency": "",
       "note": "£2 single fare on participating services, England outside London, 1 Jan-31 Dec 2027, replacing the £3 cap. Announced by DfT written statement 22 Jul 2026 (not a Budget 2026 measure).",
       "official_value": "2",
-      "verified_date": "2026-12-25",
-      "verify_method": "calkcheck 2026-12-25 r32",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source",
       "confidence": "high",
-      "changes_next_fy": "Review 1 January 2028."
+      "changes_next_fy": "Review 1 January 2028.",
+      "verified": "2026-12-28"
     },
     {
       "key": "hvcts_deferral_income_limit",
@@ -44692,11 +44723,12 @@
       "source_url": "https://www.gov.uk/government/statistics/farm-rents/farm-rents-in-england-202425-statistics-notice",
       "status": "current",
       "change_frequency": "annual (February)",
-      "note": "All 75 cells of dataset table 3 (current prices, 2017 typology) transcribed into src/data/farm-rents.ts RENT_BENCHMARKS and checked against the CSV, 0 differences. East seasonal suppressed by Defra. East of England seasonal is withheld (\"w\") in the CSV; the page says \"withheld\". Asterisk = 95% CI wider than 80% of the mean (not a published sample size).",
+      "note": "All 75 cells of dataset table 3. The empty cell (seasonal, East) is marked w in the dataset: no farm in the survey had one, not withheld. Next release 25 February 2027, 9:30am.",
       "official_value": "15 groups x 5 agreement types, mean with 95% CI",
       "confidence": "high",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 27 2026-12-04, checked at source"
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 45, checked at source",
+      "verified": "2026-12-28"
     },
     {
       "key": "defra_farm_rents_england_2024_25_fbt_iqr",
@@ -58355,10 +58387,740 @@
       "status": "current",
       "verified": "2026-12-27",
       "confidence": "high"
+    },
+    {
+      "key": "class3_voluntary_ni_weekly_2027_28",
+      "value": "19.05 (Class 2: 3.80)",
+      "unit": "GBP a week",
+      "law": "Budget 2026 Annex A; regulations not yet made",
+      "theme": "national-insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/VoluntaryNiCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "6 April 2027",
+      "note": "From 6 April 2027. 2024/25 then costs this rate too.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "voluntary_ni_not_after_state_pension_age",
+      "value": "no Class 3 for the tax year pensionable age is reached or any later year",
+      "unit": "rule",
+      "law": "SI 2001/1004 reg 49(2A)",
+      "theme": "national-insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/VoluntaryNiCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2001/1004/regulation/49",
+      "status": "current",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "voluntary_ni_abroad_three_year_rule_end",
+      "value": "5 April 2027",
+      "unit": "date",
+      "law": "GOV.UK, voluntary contributions, living abroad",
+      "theme": "national-insurance",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/voluntary-national-insurance-contributions",
+      "status": "current",
+      "note": "For people who applied for 2024/25 or 2025/26 by 5 April 2026: pay by then and apply for 2026/27 by then.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "class1_ni_annual_maximum_several_jobs",
+      "value": "8% on 53 x (UEL - PT) a week, then 2% on the rest",
+      "unit": "rule",
+      "law": "SI 2001/1004 reg 21",
+      "theme": "national-insurance",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/second-job.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2001/1004/regulation/21",
+      "status": "current",
+      "note": "niAnnualMaximum in second-job.ts. Excess is refunded.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ni_deferment_application_deadline_2026_27",
+      "value": "14 February 2027",
+      "unit": "date",
+      "law": "GOV.UK, defer National Insurance (CA72A)",
+      "theme": "national-insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SecondJobTaxCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/defer-national-insurance",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "6 April 2027",
+      "note": "967 a week or more from one job and 242 or more from the second.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "childcare_offer_wales_income_test",
+      "value": "100000 gross for each parent, before pension contributions and salary sacrifice",
+      "unit": "GBP a year",
+      "law": "Childcare Offer for Wales",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SixtyPercentTaxTrapCalculator.tsx",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.wales/get-30-hours-childcare-3-and-4-year-olds/eligibility",
+      "status": "current",
+      "note": "England and Tax-Free Childcare test adjusted net income instead.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "scottish_trap_marginal_rate",
+      "value": "67.5 (69.5 with NI)",
+      "unit": "%",
+      "law": "45% advanced rate plus the lost allowance at 45%",
+      "theme": "income-tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/tax-trap.ts",
+        "src/components/calculators/SixtyPercentTaxTrapCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/scottish-income-tax",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "6 April 2027",
+      "note": "100,000 to 125,140 of income. Computed from scottish-income-tax.ts.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "salary_sacrifice_nic_free_pension_limit_2029",
+      "value": "2000",
+      "unit": "GBP a year",
+      "law": "NICs (Employer Pensions Contributions) Act 2026",
+      "theme": "national-insurance",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/SixtyPercentTaxTrapCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/changes-to-salary-sacrifice-for-pensions-from-april-2029/changes-to-salary-sacrifice-for-pensions-from-april-2029",
+      "status": "current",
+      "note": "From 6 April 2029.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "nmw_rate_applies_from_pay_reference_period",
+      "value": "the rate on the first day of the pay reference period",
+      "unit": "rule",
+      "law": "National Minimum Wage Regulations 2015 reg 4B",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2015/621/part/2",
+      "status": "current",
+      "note": "A period that starts before 1 April can still be paid at the old rate.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "matrimonial_property_sharing_standish",
+      "value": "equal sharing covers matrimonial property only",
+      "unit": "rule",
+      "law": "Standish v Standish [2025] UKSC 26, paras 47 to 55",
+      "theme": "family-law",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DivorceSettlementCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://supremecourt.uk/cases/press-summary/uksc-2024-0089",
+      "status": "current",
+      "note": "England and Wales. Non-matrimonial property can still be used for needs. No official weight exists for the parent the children live with.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "financial_consent_order_fee",
+      "value": "62",
+      "unit": "GBP",
+      "law": "GOV.UK, apply for a consent order",
+      "theme": "court-fees",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/money-property-when-relationship-ends/apply-for-consent-order",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "England and Wales.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "family_mediation_miam_typical_cost",
+      "value": "120 each",
+      "unit": "GBP",
+      "law": "Family Mediation Voucher Scheme guidance",
+      "theme": "court-fees",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/family-mediation-voucher-scheme",
+      "status": "current",
+      "note": "Voucher of up to 500 when a dispute about a child is involved.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "remarriage_bars_financial_claim",
+      "value": "a remarried person cannot apply for a lump sum or property",
+      "unit": "rule",
+      "law": "Matrimonial Causes Act 1973 s28(3)",
+      "theme": "family-law",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1973/18/section/28",
+      "status": "current",
+      "note": "England and Wales.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ni_divorce_grounds",
+      "value": "adultery; behaviour; 2 years desertion; 2 years apart with consent; 5 years apart",
+      "unit": "rule",
+      "law": "Matrimonial Causes (Northern Ireland) Order 1978 art 3",
+      "theme": "family-law",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/nisi/1978/1045/article/3",
+      "status": "current",
+      "note": "No no-fault divorce.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "national_minimum_fostering_allowance_2026_27",
+      "value": "176 to 309",
+      "unit": "GBP a week, by age and area, England",
+      "law": "GOV.UK, help with the cost of fostering",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/support-for-foster-parents/help-with-the-cost-of-fostering",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "6 April 2027",
+      "note": "2027/28: 181 to 318. The adoption page uses it as the ceiling in the 2013 adoption statutory guidance, para 9.33.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "iht_100pct_relief_allowance_used_by_gifts",
+      "value": "chargeable gifts relieved at 100% since 30 October 2024 and within 7 years of death",
+      "unit": "rule",
+      "law": "IHTA 1984 s124D(2) and (3)",
+      "theme": "inheritance-tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/data/farm-iht.ts",
+        "src/components/calculators/FarmInheritanceTaxCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1984/51/section/124D",
+      "status": "current",
+      "note": "allowanceUsedByGifts in farm-iht.ts.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "degree_average_rounding_rules",
+      "value": "Nottingham: nearest whole number. Exeter: First from 69.50, 2:1 from 59.50, 2:2 from 49.50, Third 40.00. UWE: up when 0.5 or less below the line",
+      "unit": "rule",
+      "law": "University regulations 2026/27",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/degree-classification.ts",
+        "src/components/calculators/DegreeClassificationCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nottingham.ac.uk/qualitymanual/assessment-awards-and-deg-classification/pol-marking-and-grading.aspx",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "September 2027",
+      "note": "Exeter APA Handbook chapter 9 (August 2026); uwe.ac.uk degree classifications.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "degree_integrated_masters_weights",
+      "value": "2:3:4 for years 2, 3 and 4 (Durham regulation 101, Exeter)",
+      "unit": "ratio",
+      "law": "University regulations 2026/27",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DegreeClassificationCalculator.tsx",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.exeter.ac.uk/v8media/specificsites/tqa/apa/APA_Handbook_Chapter_9.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "September 2027",
+      "note": "First year does not count.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "glasgow_22_point_boundaries",
+      "value": "First 17.5, 2:1 14.5, 2:2 11.5, Third 9.0; 17.1-17.4, 14.1-14.4 and 11.1-11.4 go up if half the weighted grades are in the higher class",
+      "unit": "points",
+      "law": "Glasgow Assessment Regulations from 1 August 2026, 16.36",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts",
+        "src/data/degree-classification.ts"
+      ],
+      "source_url": "https://www.gla.ac.uk/myglasgow/policy/regulations-current/general/assessment-reg/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "August 2027",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ks2_past_tables_2016_2025",
+      "value": "raw mark to scaled score tables for 2016-2019 and 2022-2025",
+      "unit": "table",
+      "law": "STA conversion tables",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ks2-scaled-scores.ts",
+        "src/components/calculators/KS2SatsScaledScoreCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/scaled-scores-at-key-stage-2",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "6 July 2027",
+      "note": "No tests in 2020 and 2021. Older gov.uk files redirect to a collection; checked against copies of the STA PDFs. Add 2027 in July 2027.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ks4_technical_award_points",
+      "value": "L2 Distinction* 8.5, Distinction 7, Merit 5.5, Pass 4; L1 Distinction 3, Merit 2, Pass 1.25; WJEC and LIBF L1 Distinction* 3, Distinction 2, Merit 1.5, Pass 1; at most 3 count, open slots only",
+      "unit": "points",
+      "law": "DfE secondary accountability guidance, Annex F tables 21 and 22",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/attainment8.ts",
+        "src/components/calculators/Progress8Calculator.tsx",
+        "src/components/calculators/GCSEGradeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/progress-8-school-performance-measure",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "October 2027",
+      "note": "DfE Pupil B totals 40.5 with them.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "progress8_estimates_2024_final",
+      "value": "final 2023/24 Attainment 8 averages for 34 groups (group 21 49.78, group 24 57.62)",
+      "unit": "table",
+      "law": "DfE secondary accountability guidance, Annex A table 7",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/progress8-estimates.ts",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/progress-8-school-performance-measure",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "October 2027",
+      "note": "Were the revised figures; 16 groups differed by 0.01.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "household_food_spend_by_region_week",
+      "value": "UK 69.20; London 68.70, North West 66.40, West Midlands 66.40, South West 73.00, Yorkshire and The Humber 66.00, North East 60.50, East Midlands 69.30, Scotland 64.80, Wales 66.10",
+      "unit": "GBP a week",
+      "law": "ONS Family Spending workbook 3, Table A33, April 2022 to March 2025",
+      "theme": "household",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ons-rents.ts",
+        "src/components/calculators/CostOfLivingCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook3expenditurebyregion",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "2027",
+      "note": "Average household of 2.3 people.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "city_basket_energy_year",
+      "value": "1723",
+      "unit": "GBP a year",
+      "law": "Ofgem price cap, October to December 2026",
+      "theme": "energy",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/data/ons-rents.ts",
+        "src/components/calculators/CostOfLivingComparisonCalculator.tsx"
+      ],
+      "source_url": "https://www.ofgem.gov.uk/energy-price-cap",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "next_change": "1 January 2027",
+      "note": "ENERGY_YEAR and ENERGY_PERIOD in ons-rents.ts. Roll with every cap change.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "city_basket_council_tax_band_d_2026_27",
+      "value": "London 2068, Manchester 2312.04, Birmingham 2362.90, Bristol 2714, Leeds 2284, Newcastle 2542, Liverpool 2674, Sheffield 2510, Nottingham 2755, Cardiff 2013, Edinburgh 1626.05, Glasgow 1706",
+      "unit": "GBP a year",
+      "law": "MHCLG Band D live table, Welsh Government, Scottish Government council tax by band 2026-27",
+      "theme": "council-tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ons-rents.ts",
+        "src/components/calculators/CostOfLivingComparisonCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistical-data-sets/live-tables-on-council-tax",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "1 April 2027",
+      "note": "The basket uses band B (7/9).",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "tfl_travelcard_z1_2_month_2026",
+      "value": "171.70",
+      "unit": "GBP a month",
+      "law": "TfL adult fares 2026",
+      "theme": "transport",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ons-rents.ts",
+        "src/components/calculators/CostOfLivingComparisonCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://content.tfl.gov.uk/adult-fares.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "March 2027",
+      "note": "Rounded to 172 in the basket. Fares frozen until March 2027.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "pet_insurance_middle_quotes",
+      "value": "dog: lifetime 11.90, maximum benefit 14.92, time-limited 13.15, accident only 3.75; cat: 6.75, 7.88, 6.79, 3.49",
+      "unit": "GBP a month",
+      "law": "MoneySuperMarket, 51st percentile of quotes, September to November 2026, one pet",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PetInsuranceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.moneysupermarket.com/pet-insurance/how-much-pet-insurance/",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "next_change": "March 2027",
+      "note": "By age (dog/cat): under 1 9.28/5.60, 3-4 8.69/4.49, over 7 18.70/10.34. Middle of the cheapest quotes for all pets 23.50 a month. Average premium 88 with a 1,000 limit, 288 with 10,000 (April to June 2026).",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "pet_insurance_claims_2024",
+      "value": "1.23bn paid, 1.8m claims, average 685; average premium 389 a year",
+      "unit": "GBP",
+      "law": "ABI, May 2025",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PetInsuranceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.abi.org.uk/news/news-articles/2025/5/insurance-payouts-for-pawly-pets-top-1-billion-for-third-year-in-a-row/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "May 2027",
+      "note": "abi.org.uk returns 403; read in LBC and Insurance Business. Year of the 389 not certain, so the page gives none.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "vet_price_lists_dates",
+      "value": "large vet businesses 23 December 2026, smaller ones 23 March 2027",
+      "unit": "date",
+      "law": "CMA vets order",
+      "theme": "consumer",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/cma-cases/veterinary-services-market-for-pets-review",
+      "status": "current",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "driving_lesson_price_band",
+      "value": "36 to 40 an hour charged by 50.3% of instructors",
+      "unit": "GBP an hour",
+      "law": "DVSA working as a driving instructor survey, October 2025",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DrivingTestCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/working-as-a-driving-instructor-survey-2025-results/working-as-a-driving-instructor-survey-2025-results",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "February 2027",
+      "note": "The tool opens at 38.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ni_driving_fees_2026",
+      "value": "provisional 62.50; car practical 65 weekday, 95 evening or weekend; theory 23; lorry and bus 87/137; motorcycle 80/110, manoeuvres 45/60",
+      "unit": "GBP",
+      "law": "DVA fees",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DrivingTestCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/driving-test-fees",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "gb_vocational_test_fees_2026",
+      "value": "theory 26 + 11, case studies 23, off-road 40, driving 115/141, demonstration 55/63; motorcycle module 1 15.50, module 2 75/88.50",
+      "unit": "GBP",
+      "law": "DVSA fees",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/driving-test-cost",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Same for C1, C, D1 and D. All weekday tests together 270.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "car_test_learner_only_booking_from",
+      "value": "12 May 2026",
+      "unit": "date",
+      "law": "DVSA booking rules",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/changes-to-driving-test-booking-rules-in-2026",
+      "status": "current",
+      "note": "Against the law to book a test for someone else.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "car_test_cancel_notice",
+      "value": "10 full working days",
+      "unit": "period",
+      "law": "DVSA",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/cancel-driving-test",
+      "status": "current",
+      "note": "Less notice loses the fee.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "driving_test_pass_rates_2025_26",
+      "value": "car practical 50.0, car theory 44.8",
+      "unit": "%",
+      "law": "DVSA statistics, 2025-26",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistical-data-sets/driving-test-statistics-drt",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "2027",
+      "verified": "2026-12-28",
+      "confidence": "high"
     }
   ],
   "status_summary": {
-    "current": 2512,
+    "current": 2547,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

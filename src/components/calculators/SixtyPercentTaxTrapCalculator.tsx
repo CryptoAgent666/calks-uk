@@ -1,6 +1,8 @@
 import { useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 import ShareRow, { useUrlParam } from '@/components/ShareRow'
+import ScottishToggle from '@/components/ScottishToggle'
+import type { TaxRegion } from '@/data/scottish-income-tax'
 import {
   taxTrap,
   trapBandRows,
@@ -12,6 +14,8 @@ import {
 } from '@/data/tax-trap'
 
 const num = (s: string) => parseFloat(s.replace(/[£,\s]/g, '')) || 0
+/** 0.675 -> "67.5", 0.6 -> "60" */
+const pct1 = (rate: number) => String(Number((rate * 100).toFixed(1)))
 const inputClass =
   'w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 const toggleClass = (on: boolean) =>
@@ -24,6 +28,8 @@ export default function SixtyPercentTaxTrapCalculator() {
   const [unit, setUnit] = useUrlParam('unit', 'gbp') // gbp | pct
   const [method, setMethod] = useUrlParam('method', 'sacrifice') // sacrifice | ras
   const [giftAid, setGiftAid] = useUrlParam('gift', '')
+  const [regionParam, setRegion] = useUrlParam('region', 'ruk')
+  const region: TaxRegion = regionParam === 'scotland' ? 'scotland' : 'ruk'
 
   const s = num(salary)
   const b = num(bonus)
@@ -33,10 +39,10 @@ export default function SixtyPercentTaxTrapCalculator() {
   const pensionGross = unit === 'pct' ? (s + b) * (Math.min(p, 100) / 100) : p
 
   const result = useMemo(
-    () => taxTrap({ salary: s, bonus: b, pensionGross, sacrifice, giftAidNet: g }),
-    [s, b, pensionGross, sacrifice, g],
+    () => taxTrap({ salary: s, bonus: b, pensionGross, sacrifice, giftAidNet: g, region }),
+    [s, b, pensionGross, sacrifice, g, region],
   )
-  const rows = useMemo(() => trapBandRows(), [])
+  const rows = useMemo(() => trapBandRows(region), [region])
 
   // Which band-table row describes the current adjusted net income
   const activeRow = rows.reduce((best, r, idx) => (r.income <= result.ani ? idx : best), -1)
@@ -46,6 +52,7 @@ export default function SixtyPercentTaxTrapCalculator() {
     ...(bonus ? { bonus } : {}),
     ...(pension ? { pension, unit, method } : {}),
     ...(giftAid ? { gift: giftAid } : {}),
+    ...(region === 'scotland' ? { region } : {}),
   }
 
   return (
@@ -171,35 +178,37 @@ export default function SixtyPercentTaxTrapCalculator() {
         </div>
       </div>
 
+      <ScottishToggle region={region} onChange={setRegion} />
+
       {s > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div className="rounded-xl bg-muted/50 p-4">
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
               <p className="text-xs text-muted-foreground">Adjusted net income</p>
-              <p className="text-lg font-bold">{formatCurrency(result.ani)}</p>
+              <p className="text-base sm:text-lg font-bold break-words">{formatCurrency(result.ani)}</p>
             </div>
-            <div className="rounded-xl bg-muted/50 p-4">
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
               <p className="text-xs text-muted-foreground">Personal Allowance left</p>
-              <p className="text-lg font-bold">{formatCurrency(result.allowance)}</p>
+              <p className="text-base sm:text-lg font-bold break-words">{formatCurrency(result.allowance)}</p>
               <p className="text-xs text-muted-foreground">{formatCurrency(result.allowanceLost)} of {formatCurrency(PERSONAL_ALLOWANCE)} lost</p>
             </div>
-            <div className="rounded-xl bg-muted/50 p-4">
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
               <p className="text-xs text-muted-foreground">Marginal rate on your next £1</p>
-              <p className="text-lg font-bold text-destructive">{Math.round(result.marginalTax * 100)}%</p>
-              <p className="text-xs text-muted-foreground">{Math.round(result.marginalTotal * 100)}% with employee NI</p>
+              <p className="text-base sm:text-lg font-bold break-words text-destructive">{pct1(result.marginalTax)}%</p>
+              <p className="text-xs text-muted-foreground">{pct1(result.marginalTotal)}% with employee NI</p>
             </div>
-            <div className="rounded-xl bg-muted/50 p-4">
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
               <p className="text-xs text-muted-foreground">Income in the £100k to £125,140 band</p>
-              <p className="text-lg font-bold">{formatCurrency(result.inBand)}</p>
+              <p className="text-base sm:text-lg font-bold break-words">{formatCurrency(result.inBand)}</p>
             </div>
-            <div className="rounded-xl bg-muted/50 p-4">
-              <p className="text-xs text-muted-foreground">Tax on that slice (60%)</p>
-              <p className="text-lg font-bold text-destructive">{formatCurrency(result.bandTax)}</p>
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
+              <p className="text-xs text-muted-foreground">Tax on that slice ({region === 'scotland' ? '67.5' : '60'}%)</p>
+              <p className="text-base sm:text-lg font-bold break-words text-destructive">{formatCurrency(result.bandTax)}</p>
               <p className="text-xs text-muted-foreground">{formatCurrency(result.taperTax)} of it is the lost allowance</p>
             </div>
-            <div className="rounded-xl bg-muted/50 p-4">
+            <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">
               <p className="text-xs text-muted-foreground">Take-home after tax, NI and pension</p>
-              <p className="text-lg font-bold text-primary">{formatCurrency(result.takeHome)}</p>
+              <p className="text-base sm:text-lg font-bold break-words text-primary">{formatCurrency(result.takeHome)}</p>
               <p className="text-xs text-muted-foreground">Income tax {formatCurrency(result.tax)}, NI {formatCurrency(result.ni)}</p>
             </div>
           </div>
@@ -211,7 +220,7 @@ export default function SixtyPercentTaxTrapCalculator() {
                 <p className="text-sm text-muted-foreground">Extra gross pension contribution that brings adjusted net income back to {formatCurrency(PA_TAPER_START)}</p>
                 <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.escape.contribution)}</p>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Real cost to you {formatCurrency(result.escape.netCost)}, so each £1 in the pension costs {Math.round((1 - result.escape.reliefRate) * 100)}p
+                  Real cost to you {formatCurrency(result.escape.netCost)}, so each £1 in the pension costs {pct1(1 - result.escape.reliefRate)}p
                 </p>
               </div>
               <div className="overflow-x-auto">
@@ -266,10 +275,8 @@ export default function SixtyPercentTaxTrapCalculator() {
               </div>
               <p className="text-xs text-muted-foreground">
                 {sacrifice
-                  ? 'Salary sacrifice: the saving includes 2% employee NI on the sacrificed pay. Your employer also saves 15% NI and may share it.'
+                  ? 'Salary sacrifice: the saving includes 2% employee NI on the sacrificed pay. Your employer also saves 15% NI and may share it. From 6 April 2029 only the first £2,000 a year sacrificed will be free of NI.'
                   : 'Relief at source or net pay: no NI saving. With relief at source the provider adds 20% and you claim the rest through Self Assessment or a tax code change.'}
-                {result.escape.overAnnualAllowance &&
-                  ` Total contributions would exceed the £${PENSION_ANNUAL_ALLOWANCE.toLocaleString('en-GB')} annual allowance; unused allowance from the previous three years can be carried forward.`}
               </p>
             </div>
           ) : (
@@ -279,14 +286,21 @@ export default function SixtyPercentTaxTrapCalculator() {
             </div>
           )}
 
+          {result.escape.overAnnualAllowance && (
+            <p className="rounded-xl border border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-100">
+              Contributions of {formatCurrency(result.escape.totalPension)} are {formatCurrency(result.escape.totalPension - PENSION_ANNUAL_ALLOWANCE)} over the standard {formatCurrency(PENSION_ANNUAL_ALLOWANCE)} annual allowance, before counting anything your employer adds. Unless you have that much unused allowance from the previous three tax years, an annual allowance charge takes back the tax relief on the excess, so the real cost is higher than the figures here show. With income over £260,000 the allowance itself shrinks, to as little as £10,000.
+            </p>
+          )}
+
           {/* Childcare cliff */}
           <div className={`rounded-xl border p-4 text-sm ${result.childcareLost ? 'border-amber-300 bg-amber-50 dark:bg-amber-950/40 dark:border-amber-800' : 'border-border'}`}>
             <p className="font-semibold">
               Childcare cliff at {formatCurrency(CHILDCARE_INCOME_CAP)}: {result.childcareLost ? 'you are above it' : 'you are below it'}
             </p>
             <p className="text-muted-foreground mt-1">
-              gov.uk ends both the 30 funded hours for working parents and Tax-Free Childcare when you or your partner has an expected adjusted net income over £100,000 for the tax year. It is a cliff edge, not a taper: £1 over the line loses the whole entitlement.
+              Tax-Free Childcare (across the UK) and the 30 funded hours for working parents in England both end when you or your partner has an expected adjusted net income over £100,000 for the tax year. It is a cliff edge, not a taper: £1 over the line loses the whole entitlement.
               {result.childcareLost && result.escape.contribution > 0 && ' The pension contribution above also restores eligibility, because it is adjusted net income that is tested.'}{' '}
+              Wales is different: its 30 hours offer for 3 and 4 year olds needs each parent to have gross income of £100,000 or less before pension contributions or salary sacrifice, so a contribution does not help there. Scotland's funded hours for 3 to 5 year olds have no income limit.{' '}
               Put your childcare bill through the{' '}
               <a href="/calculator/childcare-cost-calculator/" className="text-primary underline">
                 childcare cost calculator
@@ -318,24 +332,27 @@ export default function SixtyPercentTaxTrapCalculator() {
                       <td className="text-right py-2 tabular-nums">{formatCurrency(r.allowanceLost)}</td>
                       <td className="text-right py-2 tabular-nums">{formatCurrency(r.tax)}</td>
                       <td className="text-right py-2 tabular-nums text-destructive">{formatCurrency(r.taperTax)}</td>
-                      <td className="text-right py-2 tabular-nums">{Math.round(r.marginalTax * 100)}% / {Math.round(r.marginalTotal * 100)}%</td>
+                      <td className="text-right py-2 tabular-nums">{pct1(r.marginalTax)}% / {pct1(r.marginalTotal)}%</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
             <p className="text-xs text-muted-foreground mt-2">
-              Marginal column: income tax / income tax plus 2% employee NI on the next £1 of salary at that income. At £125,140 the allowance has gone, so from that row up the next £1 is taxed at 45% (47% with NI). The highlighted row is the step at or below your adjusted net income.
+              Marginal column: income tax / income tax plus 2% employee NI on the next £1 of salary at that income. At £125,140 the allowance has gone, so from that row up the next £1 is taxed at {region === 'scotland' ? '48% (50% with NI)' : '45% (47% with NI)'}. The highlighted row is the step at or below your adjusted net income.
             </p>
           </div>
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             <p>
-              England, Wales and Northern Ireland rates. Scotland applies the same £100,000 taper to the same allowance but on its own six bands, so the trap there runs at 67.5% (45% advanced rate plus the lost allowance at 45%); use the{' '}
+              {region === 'scotland'
+                ? 'Scottish rates for 2026/27.'
+                : 'England, Wales and Northern Ireland rates: tick the Scottish taxpayer box if you live in Scotland.'}{' '}
+              Scotland applies the same £100,000 taper to the same allowance but on its own six bands, so the trap there runs at 67.5% (45% advanced rate plus the lost allowance at 45%). The{' '}
               <a href="/calculator/scottish-income-tax-calculator/" className="text-primary underline">
                 Scottish income tax calculator
               </a>{' '}
-              for the Scottish bill.
+              shows every band.
             </p>
             <p>
               Adjusted net income is total taxable income less gross pension contributions and grossed-up Gift Aid. Bonuses, benefits in kind, rental profit, interest and dividends all count towards it, so a bonus paid in March can pull a £95,000 salary into the band for the whole year.
