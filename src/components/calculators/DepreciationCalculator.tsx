@@ -62,7 +62,7 @@ export default function DepreciationCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
         {([{v:'straight' as Method,l:'Straight Line'},{v:'reducing' as Method,l:'Reducing Balance'}]).map(o => (
-          <button key={o.v} onClick={() => setMethod(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${method === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
+          <button aria-pressed={method === o.v} key={o.v} onClick={() => setMethod(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${method === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
         ))}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

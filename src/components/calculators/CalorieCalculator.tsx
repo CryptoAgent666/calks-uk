@@ -1,4 +1,7 @@
 import { useState, useMemo } from 'react'
+import { stLbToKg } from '@/data/weight-units'
+
+import { stLb } from '@/data/healthy-weight'
 
 type Gender = 'male' | 'female'
 type Activity = 'sedentary' | 'light' | 'moderate' | 'active' | 'veryActive'
@@ -28,6 +31,8 @@ function calculate(gender: Gender, age: number, heightCm: number, weightKg: numb
   const underweight = !under18 && bmi < 18.5
 
   return {
+    // Physical activity levels: SACN, Dietary Reference Values for Energy (2011), quartiles and median
+    sacn: [1.49, 1.63, 1.78].map((pal) => Math.round(bmr * pal).toLocaleString('en-GB')), factor: ACTIVITY_MULTIPLIERS[activity],
     bmr: Math.round(bmr), tdee: Math.round(tdee),
     loseSlow, loseFast,
     gain: Math.round(tdee + 500),
@@ -40,26 +45,46 @@ export default function CalorieCalculator() {
   const [age, setAge] = useState('30')
   const [height, setHeight] = useState('175')
   const [weight, setWeight] = useState('75')
+  const [unit, setUnit] = useState<'metric' | 'imperial'>('metric')
+  const [heightFt, setHeightFt] = useState('5')
+  const [heightIn, setHeightIn] = useState('9')
+  const [weightSt, setWeightSt] = useState('11')
+  const [weightLb, setWeightLb] = useState('11')
   const [activity, setActivity] = useState<Activity>('moderate')
 
   const a = parseInt(age) || 0
-  const h = parseFloat(height) || 0
-  const w = parseFloat(weight) || 0
-  const result = useMemo(() => (a > 0 && h > 0 && w > 0) ? calculate(gender, a, h, w, activity) : null, [gender, a, h, w, activity])
+  const metric = unit === 'metric'
+  const num = (v: string) => parseFloat(v) || 0
+  const h = metric ? num(height) : (num(heightFt) * 12 + num(heightIn)) * 2.54
+  const w = metric ? num(weight) : stLbToKg(num(weightSt), num(weightLb))
+  const inRange = a <= 120 && h >= 50 && h <= 250 && w >= 20 && w <= 300
+  const result = useMemo(() => (a > 0 && inRange) ? calculate(gender, a, h, w, activity) : null, [gender, a, h, w, activity, inRange])
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
         {(['male', 'female'] as Gender[]).map((g) => (
-          <button key={g} onClick={() => setGender(g)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${gender === g ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{g === 'male' ? 'Male' : 'Female'}</button>
+          <button aria-pressed={gender === g} key={g} onClick={() => setGender(g)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${gender === g ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{g === 'male' ? 'Male' : 'Female'}</button>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Age</label><input type="number" min="1" max="120" value={age} onChange={(e) => setAge(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Age" /></div>
-        <div><label className="block text-sm font-medium mb-2">Height (cm)</label><input type="number" min="50" max="250" value={height} onChange={(e) => setHeight(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Height (cm)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Weight (kg)</label><input type="number" min="20" max="300" value={weight} onChange={(e) => setWeight(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Weight (kg)" /></div>
+      <div className="grid grid-cols-2 gap-2">
+        {(['metric', 'imperial'] as const).map((u) => (
+          <button aria-pressed={unit === u} key={u} type="button" onClick={() => setUnit(u)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${unit === u ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{u === 'metric' ? 'Kilograms and cm' : 'Stone and feet'}</button>
+        ))}
       </div>
+
+      <div className={`grid ${metric ? 'grid-cols-1' : 'grid-cols-2'} sm:grid-cols-3 gap-4`}>
+        <div className={metric ? '' : 'col-span-2 sm:col-span-1'}><label className="block text-sm font-medium mb-2">Age</label><input type="number" min="1" max="120" value={age} onChange={(e) => setAge(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Age" /></div>
+        {!metric && ([['Height (ft)', heightFt, setHeightFt, '8'], ['Height (in)', heightIn, setHeightIn, '11.5'], ['Weight (st)', weightSt, setWeightSt, '47'], ['Weight (lb)', weightLb, setWeightLb, '13.9']] as const).map(([label, value, set, max]) => (
+          <div key={label}><label className="block text-sm font-medium mb-2">{label}</label><input type="number" min="0" max={max} step="any" value={value} onChange={(e) => set(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={label} /></div>
+        ))}
+        {metric && <><div><label className="block text-sm font-medium mb-2">Height (cm)</label><input type="number" min="50" max="250" value={height} onChange={(e) => setHeight(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Height (cm)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Weight (kg)</label><input type="number" min="20" max="300" value={weight} onChange={(e) => setWeight(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Weight (kg)" /></div></>}
+      </div>
+      {a > 0 && h > 0 && w > 0 && !inRange && (
+        <p className="text-sm text-orange-600" role="status">{a > 120 ? 'Check your age: it needs to be 120 or less.' : metric ? 'Check your height and weight. The height needs to be 50 to 250 cm and the weight 20 to 300 kg. For feet or stone, choose "Stone and feet" above.' : 'Check your height and weight. The height needs to be 1 ft 8 in to 8 ft 2 in and the weight 3 st 3 lb to 47 st 3 lb.'}</p>
+      )}
 
       <div>
         <label className="block text-sm font-medium mb-2">Activity Level</label>
@@ -77,8 +102,11 @@ export default function CalorieCalculator() {
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Daily Calories to Maintain Weight</p>
             <p className="text-3xl font-bold text-primary mt-1">{result.tdee.toLocaleString('en-GB')} kcal</p>
-            <p className="text-sm text-muted-foreground mt-1">BMR: {result.bmr.toLocaleString('en-GB')} kcal</p>
+            <p className="text-sm text-muted-foreground mt-1">{Math.round(result.tdee * 4.184).toLocaleString('en-GB')} kJ. BMR: {result.bmr.toLocaleString('en-GB')} kcal</p>
           </div>
+          {!result.under18 && (
+            <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">As a check, SACN, which advises the government on nutrition, uses BMR times 1.49 for less active adults, 1.63 for the middle and 1.78 for more active ones. For you that is {result.sacn[0]}, {result.sacn[1]} or {result.sacn[2]} kcal a day.{result.factor < 1.49 ? ' Your activity setting is lower than any of these, so the figure above may be too low for you.' : ''}</p>
+          )}
           {result.under18 ? (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="alert">
               Weight-loss and weight-gain targets are for adults, so none are shown under 18. The Mifflin-St Jeor equation was built on adults, so even the maintenance figure is only a rough guide for a young person, and NICE (NG246) advises against diet-only approaches for children and young people. Check a child&apos;s weight with the <a href="/calculator/bmi-children-calculator/" className="underline">BMI Calculator for Children</a>, which uses age-adjusted centiles, and talk to your GP or school nurse before changing what they eat.
@@ -92,10 +120,13 @@ export default function CalorieCalculator() {
           )}
           {result.underweight && (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="alert">
-              Your BMI is {result.bmi.toFixed(1)}, which is under 18.5, the NHS underweight threshold, so no weight-loss targets are shown. Being underweight carries its own health risks: talk to your GP before trying to lose weight.
+              Please talk to a GP about your weight, especially if you have lost weight without trying. If you are worried about the way you eat, Beat, the eating disorder charity, has a confidential helpline on <a href="tel:08088010677" className="underline whitespace-nowrap">0808 801 0677</a>. Your BMI is about {(Math.floor(result.bmi * 10) / 10).toFixed(1)}, which is under 18.5, the NHS underweight threshold, so no weight-loss targets are shown.
             </div>
           )}
-          <p className="text-xs text-muted-foreground">Not for use in pregnancy or while breastfeeding, when energy needs change: ask your midwife, health visitor or GP. Do not use it if you have or have had an eating disorder. If you take medicine for diabetes or blood pressure, talk to a GP before cutting calories, as your dose may need to change.</p>
+          {!result.under18 && !result.underweight && result.bmi < 25 && result.loseSlow >= 1200 && (
+            <p className="text-sm text-muted-foreground">Your BMI is already below 25. At your height you would be underweight below {(18.5 * (h / 100) ** 2).toFixed(1)} kg ({stLb(18.5 * (h / 100) ** 2)}), a BMI of 18.5, so do not aim to go under that.</p>
+          )}
+          <p className="text-xs text-muted-foreground">Not for use in pregnancy or while breastfeeding, when energy needs change: ask your midwife, health visitor or GP. Do not use it if you have or have had an eating disorder. If you think you may have one, see a GP as soon as you can, or call the charity Beat on <a href="tel:08088010677" className="underline whitespace-nowrap">0808 801 0677</a>. If you take medicine for diabetes or blood pressure, talk to a GP before cutting calories, as your dose may need to change.</p>
           {!result.under18 && !result.underweight && result.warning !== 'none' && (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="alert">
               {result.loseSlow >= 1200 ? 'Losing about 0.5 kg a week' : 'Losing weight at either rate'} would leave you under 1,200 kcal a day, so no target is shown for that. NICE says diets of 800 to 1,200 kcal should only be used with support from a specialist weight management service, and diets under 800 kcal only when there is a clinically assessed need. A GP can help you find a safe way to lose weight.

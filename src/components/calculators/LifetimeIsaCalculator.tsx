@@ -58,8 +58,8 @@ export default function LifetimeIsaCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setPurpose('property')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${purpose === 'property' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>First Home</button>
-        <button onClick={() => setPurpose('retirement')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${purpose === 'retirement' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Retirement (60+)</button>
+        <button aria-pressed={purpose === 'property'} onClick={() => setPurpose('property')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${purpose === 'property' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>First Home</button>
+        <button aria-pressed={purpose === 'retirement'} onClick={() => setPurpose('retirement')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${purpose === 'retirement' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Retirement (60+)</button>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div><label className="block text-sm font-medium mb-2">Monthly Deposit</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={monthly} onChange={(e) => setMonthly(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Deposit" /></div><p className="text-xs text-muted-foreground mt-1">Max £{(LISA_ANNUAL_LIMIT/12).toFixed(0)}/month</p></div>

@@ -36,7 +36,7 @@ export default function MilesPerGallonCalculator() {
           <input type="text" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Fuel Price (pence per litre)" />
           <div className="flex gap-2 mt-2">
             {[{ l: 'Petrol', v: PETROL_P }, { l: 'Diesel', v: DIESEL_P }].map(o => (
-              <button key={o.l} onClick={() => setPrice(String(o.v))} className={`flex-1 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors border ${p === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l} {o.v}p</button>
+              <button aria-pressed={p === o.v} key={o.l} onClick={() => setPrice(String(o.v))} className={`flex-1 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors border ${p === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l} {o.v}p</button>
             ))}
           </div>
         </div>

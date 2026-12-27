@@ -142,7 +142,7 @@ export default function WeightLossCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
         {(['metric', 'imperial'] as Unit[]).map((u) => (
-          <button key={u} type="button" onClick={() => setUnit(u)} className={toggleCls(unit === u)}>{u === 'metric' ? 'Kilograms and cm' : 'Stone and feet'}</button>
+          <button aria-pressed={unit === u} key={u} type="button" onClick={() => setUnit(u)} className={toggleCls(unit === u)}>{u === 'metric' ? 'Kilograms and cm' : 'Stone and feet'}</button>
         ))}
       </div>
 
@@ -168,7 +168,7 @@ export default function WeightLossCalculator() {
           <label className={labelCls}>Sex (for the energy equation)</label>
           <div className="grid grid-cols-2 gap-2">
             {(['female', 'male'] as Sex[]).map((s) => (
-              <button key={s} type="button" onClick={() => setSex(s)} className={toggleCls(sex === s)}>{s === 'female' ? 'Female' : 'Male'}</button>
+              <button aria-pressed={sex === s} key={s} type="button" onClick={() => setSex(s)} className={toggleCls(sex === s)}>{s === 'female' ? 'Female' : 'Male'}</button>
             ))}
           </div>
         </div>

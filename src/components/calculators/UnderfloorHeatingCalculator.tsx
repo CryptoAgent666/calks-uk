@@ -51,7 +51,7 @@ export default function UnderfloorHeatingCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-2">
         {(Object.entries(SYSTEMS) as [SystemType, typeof SYSTEMS[SystemType]][]).map(([k, v]) => (
-          <button key={k} onClick={() => setType(k)} className={`px-3 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+          <button aria-pressed={type === k} key={k} onClick={() => setType(k)} className={`px-3 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
             <div className="font-medium">{v.name}</div>
             <div className={`text-xs ${type === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>£{v.rates[project][0]}–£{v.rates[project][1]}/m²</div>
           </button>

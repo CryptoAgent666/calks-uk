@@ -75,8 +75,8 @@ export default function SleepCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setMode('wake')} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === 'wake' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>I need to wake up at...</button>
-        <button onClick={() => setMode('bed')} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === 'bed' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>I'm going to bed at...</button>
+        <button aria-pressed={mode === 'wake'} onClick={() => setMode('wake')} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === 'wake' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>I need to wake up at...</button>
+        <button aria-pressed={mode === 'bed'} onClick={() => setMode('bed')} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === 'bed' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>I'm going to bed at...</button>
       </div>
 
       <div>

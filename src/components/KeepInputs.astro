@@ -93,8 +93,13 @@
     function placeOf(el) {
       return [].indexOf.call(root.querySelectorAll(ALL), el)
     }
+    // The English words, from React: on a translated page the button shows others, and Back opens the page in English.
+    function words(c) {
+      return [c].flat(9).map(function (x) { return x && x.props ? words(x.props.children) : /string|number/.test(typeof x) ? x : '' }).join('')
+    }
     function nameOf(el) {
-      return (el.getAttribute('aria-label') || el.id || (el.tagName === 'BUTTON' ? el.textContent : '')).trim().slice(0, 40)
+      var p = props(el) || { 'aria-label': el.getAttribute('aria-label'), children: el.textContent }
+      return (p['aria-label'] || el.id || (el.tagName === 'BUTTON' ? words(p.children) : '')).trim().slice(0, 40)
     }
     function keep(el, last) {
       var old = kept.filter(function (k) { return k.el === el })[0]

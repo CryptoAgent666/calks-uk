@@ -77,12 +77,12 @@ export default function PondVolumeCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-2">
         {([{v:'rectangle' as Shape,l:'Rectangle'},{v:'circle' as Shape,l:'Circle'},{v:'oval' as Shape,l:'Oval'}]).map(o => (
-          <button key={o.v} type="button" onClick={() => setShape(o.v)} className={toggleCls(shape === o.v)}>{o.l}</button>
+          <button aria-pressed={shape === o.v} key={o.v} type="button" onClick={() => setShape(o.v)} className={toggleCls(shape === o.v)}>{o.l}</button>
         ))}
       </div>
       <div className="grid grid-cols-2 gap-2">
         {(['m', 'ft'] as Unit[]).map(u => (
-          <button key={u} type="button" onClick={() => switchUnit(u)} className={toggleCls(unit === u)}>{u === 'm' ? 'Metres' : 'Feet'}</button>
+          <button aria-pressed={unit === u} key={u} type="button" onClick={() => switchUnit(u)} className={toggleCls(unit === u)}>{u === 'm' ? 'Metres' : 'Feet'}</button>
         ))}
       </div>
 

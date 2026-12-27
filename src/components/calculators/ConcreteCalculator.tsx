@@ -81,7 +81,7 @@ export default function ConcreteCalculator() {
         <label className="block text-sm font-medium mb-2">Shape</label>
         <div className="grid grid-cols-3 gap-2">
           {([{ v: 'slab' as Shape, l: 'Slab / Path' }, { v: 'column' as Shape, l: 'Column / Post' }, { v: 'footing' as Shape, l: 'Footing / Strip' }]).map((o) => (
-            <button key={o.v} onClick={() => setShape(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${shape === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
+            <button aria-pressed={shape === o.v} key={o.v} onClick={() => setShape(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${shape === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
           ))}
         </div>
       </div>

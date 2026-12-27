@@ -142,10 +142,10 @@ export default function SixtyPercentTaxTrapCalculator() {
               />
             </div>
             <div className="grid grid-cols-2 gap-1">
-              <button onClick={() => setUnit('gbp')} className={toggleClass(unit !== 'pct')} aria-label="Pension entered in pounds">
+              <button aria-pressed={unit !== 'pct'} onClick={() => setUnit('gbp')} className={toggleClass(unit !== 'pct')} aria-label="Pension entered in pounds">
                 £
               </button>
-              <button onClick={() => setUnit('pct')} className={toggleClass(unit === 'pct')} aria-label="Pension entered as a percentage of pay">
+              <button aria-pressed={unit === 'pct'} onClick={() => setUnit('pct')} className={toggleClass(unit === 'pct')} aria-label="Pension entered as a percentage of pay">
                 %
               </button>
             </div>
@@ -158,10 +158,10 @@ export default function SixtyPercentTaxTrapCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">How the pension is paid</label>
           <div className="grid grid-cols-2 gap-2">
-            <button onClick={() => setMethod('sacrifice')} className={toggleClass(sacrifice)} aria-label="Salary sacrifice">
+            <button aria-pressed={sacrifice} onClick={() => setMethod('sacrifice')} className={toggleClass(sacrifice)} aria-label="Salary sacrifice">
               Salary sacrifice
             </button>
-            <button onClick={() => setMethod('ras')} className={toggleClass(!sacrifice)} aria-label="Relief at source or net pay">
+            <button aria-pressed={!sacrifice} onClick={() => setMethod('ras')} className={toggleClass(!sacrifice)} aria-label="Relief at source or net pay">
               Relief at source / net pay
             </button>
           </div>

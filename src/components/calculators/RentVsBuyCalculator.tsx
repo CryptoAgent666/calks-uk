@@ -7,12 +7,25 @@ import { RENT_ANNUAL_CHANGE, RENTS_MONTH } from '@/data/ons-rents'
 // Stamp Duty Land Tax, England and Northern Ireland, from 1 April 2025 (gov.uk/stamp-duty-land-tax).
 // First-time buyers: nil to £300,000, 5% to £500,000, no relief if the price is over £500,000.
 const SDLT_BANDS: [number, number][] = [[125_000, 0], [250_000, 0.02], [925_000, 0.05], [1_500_000, 0.10], [Infinity, 0.12]]
+// Scotland, LBTT: first-time buyers pay nothing to £175,000 at any price. Wales, LTT from 10 October 2022: no first-time buyer relief.
+const LBTT_BANDS: [number, number][] = [[145_000, 0], [250_000, 0.02], [325_000, 0.05], [750_000, 0.10], [Infinity, 0.12]]
+const LTT_BANDS: [number, number][] = [[225_000, 0], [400_000, 0.06], [750_000, 0.075], [1_500_000, 0.10], [Infinity, 0.12]]
 
-function stampDuty(price: number, firstTimeBuyer: boolean) {
-  if (firstTimeBuyer && price <= 500_000) return Math.max(0, price - 300_000) * 0.05
+type Nation = 'eni' | 'scotland' | 'wales'
+const FTB_LABEL: Record<Nation, string> = {
+  eni: 'First-time buyer (stamp duty relief up to £500,000)',
+  scotland: 'First-time buyer (no LBTT on the first £175,000)',
+  wales: 'First-time buyer (Wales has no first-time buyer relief)',
+}
+
+function stampDuty(price: number, firstTimeBuyer: boolean, nation: Nation) {
+  if (nation === 'eni' && firstTimeBuyer && price <= 500_000) return Math.max(0, price - 300_000) * 0.05
+  const bands: [number, number][] = nation === 'wales' ? LTT_BANDS
+    : nation === 'eni' ? SDLT_BANDS
+      : firstTimeBuyer ? [[175_000, 0], ...LBTT_BANDS.slice(1)] : LBTT_BANDS
   let tax = 0
   let lower = 0
-  for (const [upper, rate] of SDLT_BANDS) {
+  for (const [upper, rate] of bands) {
     if (price > lower) tax += (Math.min(price, upper) - lower) * rate
     lower = upper
   }
@@ -21,7 +34,7 @@ function stampDuty(price: number, firstTimeBuyer: boolean) {
 
 interface Inputs {
   price: number; deposit: number; rate: number; term: number; rent: number
-  houseGrowth: number; rentGrowth: number; years: number; firstTimeBuyer: boolean
+  houseGrowth: number; rentGrowth: number; years: number; firstTimeBuyer: boolean; nation: Nation
   buyingCosts: number; maintenance: number; sellingCosts: number; investReturn: number
 }
 
@@ -33,7 +46,7 @@ function calculate(i: Inputs) {
   const r = i.rate / 100 / 12
   const n = i.term * 12
   const monthlyMortgage = loan === 0 || n === 0 ? 0 : r > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : loan / n
-  const sdlt = stampDuty(i.price, i.firstTimeBuyer)
+  const sdlt = stampDuty(i.price, i.firstTimeBuyer, i.nation)
   const upfront = deposit + sdlt + i.buyingCosts
   const invR = Math.pow(1 + i.investReturn / 100, 1 / 12) - 1
 
@@ -80,7 +93,13 @@ function calculate(i: Inputs) {
   const buyerWealth = equity + buyerPot
   const buyerPaidOut = upfront + mortgagePaid + maintenancePaid + buyerContrib
   const renterPaidOut = rentPaid + upfront + renterContrib
-  const breakEven = rows.find((row) => row.buyerWealth >= row.renterWealth)?.year ?? null
+  const ahead = rows.filter((row) => row.buyerWealth >= row.renterWealth).map((row) => row.year)
+  const lastBehind = rows.filter((row) => row.buyerWealth < row.renterWealth).pop()?.year ?? 0
+  const outOf = `${i.years} ${i.years === 1 ? 'year' : 'years'}`
+  // Buying can lead for a while and then lose the lead, for example when investments grow faster than house prices.
+  const crossover = !ahead.length ? `buying does not pull ahead within ${outOf}`
+    : lastBehind < i.years ? `buying pulls ahead in year ${lastBehind + 1}`
+      : `buying is ahead ${ahead[0] === ahead[ahead.length - 1] ? `in year ${ahead[0]}` : `from year ${ahead[0]} to year ${ahead[ahead.length - 1]}`}, then renting pulls ahead`
 
   return {
     loan, monthlyMortgage, sdlt, upfront, mortgagePaid, interestPaid, maintenancePaid, buyerPot, buyerContrib,
@@ -88,7 +107,7 @@ function calculate(i: Inputs) {
     rentPaid, renterContrib, renterPot, renterPaidOut,
     buyingBetter: buyerWealth >= renterPot,
     difference: Math.abs(buyerWealth - renterPot),
-    breakEven, rows,
+    crossover, rows,
   }
 }
 
@@ -105,6 +124,7 @@ export default function RentVsBuyCalculator() {
   const [rGrowth, setRGrowth] = useState('3')
   const [years, setYears] = useState('10')
   const [ftb, setFtb] = useState(true)
+  const [nation, setNation] = useState<Nation>('eni')
   const [buyCosts, setBuyCosts] = useState('2000')
   const [maint, setMaint] = useState('1')
   const [sell, setSell] = useState('1.8')
@@ -113,12 +133,13 @@ export default function RentVsBuyCalculator() {
   const num = (v: string) => parseFloat(v.replace(/[£,\s]/g, '')) || 0
   const inputs: Inputs = {
     price: num(price), deposit: num(deposit), rate: num(rate), term: yearsInput(term) || 0, rent: num(rent),
-    houseGrowth: num(hGrowth), rentGrowth: num(rGrowth), years: parseInt(years) || 0, firstTimeBuyer: ftb,
+    houseGrowth: num(hGrowth), rentGrowth: num(rGrowth), years: parseInt(years) || 0, firstTimeBuyer: ftb, nation,
     buyingCosts: num(buyCosts), maintenance: num(maint), sellingCosts: num(sell), investReturn: num(invest),
   }
   const y = inputs.years
   const key = JSON.stringify(inputs)
-  const result = useMemo(() => (inputs.price > 0 && inputs.rent > 0 && y > 0 && y <= 40) ? calculate(inputs) : null, [key])
+  const noTerm = inputs.price > inputs.deposit && !(inputs.term > 0)
+  const result = useMemo(() => (!noTerm && inputs.price > 0 && inputs.rent > 0 && y > 0 && y <= 40) ? calculate(inputs) : null, [key])
 
   return (
     <div className="space-y-6">
@@ -133,17 +154,19 @@ export default function RentVsBuyCalculator() {
         <div><label className="block text-sm font-medium mb-2">Comparison Period (years)</label><input type="number" min="1" max="40" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Comparison Period (years)" /><WholeYears value={years} /></div>
         <div><label className="block text-sm font-medium mb-2">Legal &amp; Survey Fees</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={buyCosts} onChange={(e) => setBuyCosts(e.target.value)} className={moneyClass} aria-label="Legal and Survey Fees" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Maintenance (% of value/yr)</label><input type="number" min="0" max="5" step="0.1" value={maint} onChange={(e) => setMaint(e.target.value)} className={inputClass} aria-label="Maintenance (% of value per year)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Selling Costs (% of sale price)</label><input type="number" min="0" max="5" step="0.1" value={sell} onChange={(e) => setSell(e.target.value)} className={inputClass} aria-label="Selling Costs (% of sale price)" /><p className="text-xs text-muted-foreground mt-1">1.8% = 1.5% agent fee plus VAT</p></div>
+        <div><label className="block text-sm font-medium mb-2">Selling Costs (% of sale price)</label><input type="number" min="0" max="5" step="0.1" value={sell} onChange={(e) => setSell(e.target.value)} className={inputClass} aria-label="Selling Costs (% of sale price)" /><p className="text-xs text-muted-foreground mt-1">1.8% = 1.5% agent fee plus VAT. Raise it to cover the solicitor</p></div>
         <div><label className="block text-sm font-medium mb-2">Investment Return (%/yr)</label><input type="number" min="0" max="12" step="0.5" value={invest} onChange={(e) => setInvest(e.target.value)} className={inputClass} aria-label="Investment Return (%/yr)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Where You Would Buy</label><select value={nation} onChange={(e) => setNation(e.target.value as Nation)} className={inputClass} aria-label="Where You Would Buy"><option value="eni">England or Northern Ireland</option><option value="scotland">Scotland</option><option value="wales">Wales</option></select></div>
       </div>
-      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={ftb} onChange={(e) => setFtb(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">First-time buyer (stamp duty relief up to £500,000)</span></label>
+      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={ftb} onChange={(e) => setFtb(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">{FTB_LABEL[nation]}</span></label>
+      {(noTerm || y > 40) && <p className="text-sm text-muted-foreground" role="status">{noTerm ? 'Enter a mortgage term to see the comparison.' : 'The comparison covers up to 40 years.'}</p>}
 
       {result && (
         <div className="space-y-4 animate-fade-in-up">
           <div className={`rounded-2xl p-6 text-center ${result.buyingBetter ? 'bg-green-100 dark:bg-green-950' : 'bg-primary/10'}`}>
             <p className="text-sm text-muted-foreground">Wealth after {y} {y === 1 ? 'year' : 'years'}</p>
             <p className="text-3xl font-bold mt-1">{result.buyingBetter ? <span className="text-green-700 dark:text-green-400">Buying ahead</span> : <span className="text-primary">Renting ahead</span>}</p>
-            <p className="text-sm text-muted-foreground mt-1">by {formatCurrency(result.difference)} &middot; {result.breakEven ? `buying pulls ahead in year ${result.breakEven}` : `buying does not pull ahead within ${y} ${y === 1 ? 'year' : 'years'}`}</p>
+            <p className="text-sm text-muted-foreground mt-1">by {formatCurrency(result.difference)} &middot; {result.crossover}</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -192,7 +215,7 @@ export default function RentVsBuyCalculator() {
             </table>
           </div>
 
-          <p className="text-xs text-muted-foreground">Both households spend the same each month: whichever option is cheaper that month invests the difference at your investment return, and the renter invests the deposit, stamp duty and fees the buyer pays on day one. Stamp duty uses England and Northern Ireland rates; Scotland (LBTT) and Wales (LTT) differ. Buildings insurance and service charges are not included separately, so add them to the maintenance percentage. Investment returns are shown before any tax, as in an ISA.</p>
+          <p className="text-xs text-muted-foreground">Both households spend the same each month: whichever option is cheaper that month invests the difference at your investment return, and the renter invests the deposit, stamp duty and fees the buyer pays on day one. The mortgage rate stays the same for the whole period. Stamp duty (LBTT in Scotland, LTT in Wales) assumes this will be the only home you own: a second home costs more. Buildings insurance and service charges are not included separately, so add them to the maintenance percentage. Investment returns are shown before any tax, as in an ISA.</p>
         </div>
       )}
     </div>

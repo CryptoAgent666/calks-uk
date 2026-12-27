@@ -106,9 +106,9 @@ function calculate(planId: string, balance: number, salary: number, lumpSum: num
 }
 
 // Full years since the first April any borrower on the plan could have been due to repay (Plan 4 2000,
-// Plan 2 2013, Plan 5 2026), and always less than the write-off term. Raise each April. Plan 1 stops at
+// Plan 2 2016 under reg 15(2C) of SI 2009/470 as it then stood, Plan 5 2026), and always less than the write-off term. Raise each April. Plan 1 stops at
 // April 2007: an earlier date means a first loan before 1 Sep 2006, written off at 65, so the age box is used.
-const MAX_YEARS_REPAID: Record<PlanId, number> = { plan1: 19, plan2: 13, plan4: 26, plan5: 0 }
+const MAX_YEARS_REPAID: Record<PlanId, number> = { plan1: 19, plan2: 10, plan4: 26, plan5: 0 }
 
 const moneyClass = 'w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
@@ -155,7 +155,7 @@ export default function StudentLoanEarlyRepayCalculator() {
 
       {!yearsValid && (
         <p className="text-sm text-orange-600">
-          {byAge ? 'Enter an age from 36 to 64. At 65 a loan first paid before September 2006 is written off.' : plan === 'plan1' && yr > maxRepaid ? `Enter 0 to ${maxRepaid} full years since the first April you were due to repay. If it is longer, your first loan was paid before September 2006 and is written off at 65, so enter your age instead.` : plan === 'plan5' ? 'Plan 5 repayments started in April 2026, so enter 0 years.' : `Enter full years since the first April you were due to repay: 0 to ${maxRepaid} on ${plan.replace('plan', 'Plan ')}.`}
+          {byAge ? 'Enter an age from 36 to 64. At 65 a loan first paid before September 2006 is written off.' : plan === 'plan1' && yr > maxRepaid ? `Enter 0 to ${maxRepaid} full years since the first April you were due to repay. If it is longer, your first loan was paid before September 2006 and is written off at 65, so enter your age instead.` : plan === 'plan5' ? 'Plan 5 repayments started in April 2026, so enter 0 years.' : `Enter full years since the first April you were due to repay: 0 to ${maxRepaid} on ${plan.replace('plan', 'Plan ')}.${plan === 'plan2' ? ' No Plan 2 repayments were due before April 2016, even if you left your course sooner.' : ''}`}
         </p>
       )}
 
@@ -165,7 +165,7 @@ export default function StudentLoanEarlyRepayCalculator() {
             {result.worthIt ? (
               <p className="text-lg font-bold text-green-700 dark:text-green-400">Repaying {formatCurrency(result.lump)} early cuts what you pay in total by {formatCurrency(result.saving)}</p>
             ) : (
-              <p className="text-lg font-bold text-orange-700 dark:text-orange-400">Repaying {formatCurrency(result.lump)} early means paying {formatCurrency(-result.saving)} more in total</p>
+              <p className="text-lg font-bold text-orange-700 dark:text-orange-400">{result.lump === 0 ? 'Enter a lump sum to compare' : <>Repaying {formatCurrency(result.lump)} early means paying {formatCurrency(-result.saving)} more in total</>}</p>
             )}
             <p className="text-sm text-muted-foreground mt-1">{result.writtenOffNormal > 0 ? `Without the lump sum, ${formatCurrency(result.writtenOffNormal)} would be written off.` : 'Without the lump sum, you would clear the loan before write-off.'}</p>
           </div>
@@ -193,6 +193,8 @@ export default function StudentLoanEarlyRepayCalculator() {
               <p className="text-muted-foreground">Invested at {x}% a year with no tax on growth (as in an ISA), {formatCurrency(result.lump)} grows to {formatCurrency(result.investedLump)} over {span(result.horizon)}. If you repay instead and invest each repayment you no longer have to make, you build {formatCurrency(result.investedSavings)} by the same date. {result.investAdvantage > 0 ? `Investing comes out ${formatCurrency(result.investAdvantage)} ahead.` : `Repaying comes out ${formatCurrency(-result.investAdvantage)} ahead.`}</p>
             </div>
           )}
+
+          <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground"><strong className="text-foreground">You cannot get a refund of an extra repayment</strong>, so first check when your loan would be written off. If you have more than one loan, tell the Student Loans Company which one the money is for. Postgraduate Loans are not covered in this tab.</p>
 
           <p className="text-xs text-muted-foreground">
             Rate in year 1: {result.firstYearRate.toFixed(2)}%. Plan 2 interest is RPI up to {formatCurrency(29385)}, rising to RPI + 3% at {formatCurrency(52885)}, and never more than 6% (the cap is confirmed only to August 2027 and assumed to continue). Plan 5 charges RPI (4.1% from September 2026); Plans 1 and 4 charge the lower of RPI and Bank Rate + 1%, which is RPI at 4.1% with Bank Rate at 4%. Later years use your RPI assumption, with Bank Rate held at 4%. The Plan 2 threshold stays at {formatCurrency(29385)} until April 2030. From April 2027 the threshold is {formatCurrency(28005)} on Plan 1, {formatCurrency(35185)} on Plan 4 and {formatCurrency(26025)} on Plan 5; later years rise with your RPI assumption. Write-off: Plan 1 after 25 years (at 65 if your first loan was before September 2006), Plans 2 and 4 after 30 years (Plan 4 at 65 if sooner, where the first loan was before August 2007), Plan 5 after 40 years, counted from the April you were first due to repay. Figures are in cash terms and ignore any investment charges.

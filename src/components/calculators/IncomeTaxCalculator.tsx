@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 import ShareRow, { useUrlParam } from '@/components/ShareRow'
+import ScottishToggle from '@/components/ScottishToggle'
+import { SCOTTISH_BANDS, regionLabel, type TaxRegion } from '@/data/scottish-income-tax'
 
 const PERSONAL_ALLOWANCE = 12_570
 // Reference only: gross income where 40% starts on a full allowance. The calculation below uses
@@ -23,7 +25,7 @@ function calculateEmployeeNI(gross: number) {
   return main * NI_MAIN_RATE + additional * NI_ADDITIONAL_RATE
 }
 
-function calculateIncomeTax(gross: number) {
+function calculateIncomeTax(gross: number, region: TaxRegion = 'ruk') {
   // Personal Allowance taper: reduced by £1 for every £2 over £100,000
   let personalAllowance = PERSONAL_ALLOWANCE
   if (gross > PA_TAPER_START) {
@@ -39,7 +41,16 @@ function calculateIncomeTax(gross: number) {
   // taper zone). Anyone at or above £125,140 has no allowance left, so the 45%
   // threshold stays at £125,140 of taxable income.
   const basicBandTop = personalAllowance + BASIC_RATE_BAND
-  const bands = [
+  // Scottish limits are also set on taxable income, so they move down with the allowance too.
+  const bands = region === 'scotland' ? [
+    { name: 'Personal Allowance', rate: 0, from: 0, to: personalAllowance },
+    ...SCOTTISH_BANDS['2026/27'].map((b, i, all) => ({
+      name: `${b.name} Rate (${Math.round(b.rate * 100)}%)`,
+      rate: b.rate,
+      from: personalAllowance + (i === 0 ? 0 : all[i - 1].to),
+      to: personalAllowance + b.to,
+    })),
+  ] : [
     { name: 'Personal Allowance', rate: 0, from: 0, to: personalAllowance },
     { name: 'Basic Rate (20%)', rate: 0.20, from: personalAllowance, to: basicBandTop },
     { name: 'Higher Rate (40%)', rate: 0.40, from: basicBandTop, to: personalAllowance + HIGHER_RATE_LIMIT },
@@ -79,7 +90,9 @@ export default function IncomeTaxCalculator() {
   const [income, setIncome] = useUrlParam('salary', '45000')
 
   const gross = parseFloat(income.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculateIncomeTax(gross), [gross])
+  const [regionParam, setRegion] = useUrlParam('region', 'ruk')
+  const region: TaxRegion = regionParam === 'scotland' ? 'scotland' : 'ruk'
+  const result = useMemo(() => calculateIncomeTax(gross, region), [gross, region])
 
   return (
     <div className="space-y-6">
@@ -113,6 +126,7 @@ export default function IncomeTaxCalculator() {
           ))}
         </div>
       </div>
+      <ScottishToggle region={region} onChange={setRegion} />
 
       {/* Results */}
       {gross > 0 && (
@@ -156,7 +170,7 @@ export default function IncomeTaxCalculator() {
               <p className="text-lg font-bold text-primary">{formatCurrency(result.takeHome / 52)}</p>
             </div>
             <div className="rounded-xl border border-border p-4 text-center">
-              <p className="text-xs text-muted-foreground">Daily Take Home</p>
+              <p className="text-xs text-muted-foreground">Take Home per Calendar Day</p>
               <p className="text-lg font-bold text-primary">{formatCurrency(result.takeHome / 365)}</p>
             </div>
           </div>
@@ -165,11 +179,11 @@ export default function IncomeTaxCalculator() {
           <div>
             <h3 className="text-sm font-semibold mb-3">Tax Band Breakdown</h3>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="w-full text-xs min-[341px]:text-sm">
                 <thead>
                   <tr className="border-b border-border">
                     <th className="text-left py-2 font-medium text-muted-foreground">Band</th>
-                    <th className="text-right py-2 font-medium text-muted-foreground">Taxable</th>
+                    <th className="text-right py-2 font-medium text-muted-foreground">Income in band</th>
                     <th className="text-right py-2 font-medium text-muted-foreground">Tax</th>
                   </tr>
                 </thead>
@@ -200,11 +214,11 @@ export default function IncomeTaxCalculator() {
               </table>
             </div>
             <p className="text-xs text-muted-foreground mt-2">
-              National Insurance assumes the income is employment pay (Class 1: 8% on {formatCurrency(NI_PRIMARY_THRESHOLD)} to {formatCurrency(NI_UPPER_EARNINGS_LIMIT)}, 2% above) and that you are under State Pension age. Pension contributions, student loans and other deductions are not included.
+              2026/27 income tax for {regionLabel(region)}. National Insurance assumes the income is employment pay (Class 1: 8% on {formatCurrency(NI_PRIMARY_THRESHOLD)} to {formatCurrency(NI_UPPER_EARNINGS_LIMIT)}, 2% above) and that you are under State Pension age. Pension contributions, student loans and other deductions are not included.
             </p>
           </div>
 
-          <ShareRow params={{ salary: income }} />
+          <ShareRow params={{ salary: income, region: region === 'scotland' ? region : '' }} />
         </div>
       )}
     </div>

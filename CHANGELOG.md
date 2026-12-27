@@ -4,6 +4,18 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-27 (round 42) — translated pages, larger text, spousal maintenance, shared ownership, teachers' pension, AIA, employers' liability
+
+Forty-second `/calkcheck` pass (report: `AUDIT-2026-12-27-b.md`): the 20 pages from round 24. 60 defects, 5 HIGH, 32 MED, 23 LOW.
+
+**HIGH:** an invented formula for spousal maintenance; a withdrawn 45% rule in shared ownership affordability; premiums from unsourced rates in employers' liability; a tax saving larger than the tax bill in Annual Investment Allowance; no reduction for a teachers' pension taken early.
+
+**Whole site:** `TranslationGuard.astro` keeps answers right on pages translated by the browser (272 of 342 calculators kept old figures, 47 went blank); rules for larger text in `global.css`; `aria-pressed` on 97 choice buttons, with print and high contrast styles; the phone menu scrolls; links in embedded calculators open in a new tab.
+
+**New:** Scottish box and past tax bands in income tax; student loans and a minimum wage warning in umbrella company; a percentage field in pay rise; nations in rent or buy; losses, care homes and inherited homes in property Capital Gains Tax; reverse charge and postponed VAT in VAT return; PCP in lease or buy; three nations in teachers' pension; limits for families with no recourse to public funds in free school meals; stone and feet in calories; own quote in boiler replacement.
+
+**Second look:** Five fresh reviewers read all the changes and found 45 more defects: 4 HIGH, 13 MED, 28 LOW. All are fixed.
+
 ## 2026-12-27 (round 41) — holiday for leavers, offset mortgages, childcare in four nations, NS&I, LBTT, part years, Android
 
 Forty-first `/calkcheck` pass (report: `AUDIT-2026-12-27.md`): the 19 pages from round 23. 64 defects, 5 HIGH, 38 MED, 21 LOW.

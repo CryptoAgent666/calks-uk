@@ -133,7 +133,7 @@ function MonthlyRepayments() {
         <label className="block text-sm font-medium mb-2">Select your loan plan(s)</label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {(Object.entries(PLANS) as [PlanId, typeof PLANS[PlanId]][]).map(([id, plan]) => (
-            <button
+            <button aria-pressed={selectedPlans.includes(id)}
               key={id}
               onClick={() => togglePlan(id)}
               className={`px-4 py-3 rounded-xl text-sm text-left transition-colors border ${

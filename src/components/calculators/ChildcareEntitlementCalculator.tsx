@@ -91,7 +91,7 @@ export default function ChildcareEntitlementCalculator() {
         {(Object.keys(FREE_HOURS[household]) as ChildAge[]).map((k) => {
           const hrs = FREE_HOURS[household][k]
           return (
-            <button key={k} onClick={() => setAge(k)} className={`px-3 py-3 rounded-xl text-sm text-left border transition-colors ${age === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+            <button aria-pressed={age === k} key={k} onClick={() => setAge(k)} className={`px-3 py-3 rounded-xl text-sm text-left border transition-colors ${age === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
               <div className="font-medium">{AGE_LABEL[k]}</div>
               <div className={`text-xs ${age === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{hrs === 0 ? 'No free hours' : k === 'under2' ? `${hrs}hrs from 9 months` : `${hrs}hrs free`}</div>
             </button>

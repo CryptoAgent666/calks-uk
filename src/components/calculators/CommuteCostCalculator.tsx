@@ -68,7 +68,7 @@ export default function CommuteCostCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {[{v:'car',l:'Car'},{v:'train',l:'Train'},{v:'bus',l:'Bus'},{v:'cycle',l:'Cycle/Walk'}].map(o => (
-          <button key={o.v} onClick={() => setMode(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
+          <button aria-pressed={mode === o.v} key={o.v} onClick={() => setMode(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
         ))}
       </div>
 

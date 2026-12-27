@@ -22,7 +22,7 @@ const BASE_YEAR = 2026
 const LATEST_FIRST_DUE = 2032
 const PLANS: Record<PlanId, { thresholds: number[]; uppers?: number[]; writeOff: number; earliest: number }> = {
   plan1: { thresholds: [26_900, 28_005], writeOff: 25, earliest: 2000 },
-  plan2: { thresholds: [29_385, 29_385, 29_385, 29_385], uppers: [52_885, 52_885, 52_885, 52_885], writeOff: 30, earliest: 2013 },
+  plan2: { thresholds: [29_385, 29_385, 29_385, 29_385], uppers: [52_885, 52_885, 52_885, 52_885], writeOff: 30, earliest: 2016 },
   plan4: { thresholds: [33_795, 35_185], writeOff: 30, earliest: 2000 },
   plan5: { thresholds: [25_000, 26_025], writeOff: 40, earliest: 2026 },
 }
@@ -133,7 +133,7 @@ export default function StudentLoanTotalCostCalculator() {
       </div>
 
       {!fdValid && (
-        <p className="text-sm text-orange-600">Enter the year of the first April you were due to repay, the April after you left your course: for {planId.replace('plan', 'Plan ')} a year from {earliest} to {LATEST_FIRST_DUE}.{planId === 'plan5' ? ' Plan 5 repayments cannot start before April 2026.' : ''}</p>
+        <p className="text-sm text-orange-600">Enter the year of the first April you were due to repay, the April after you left your course: for {planId.replace('plan', 'Plan ')} a year from {earliest} to {LATEST_FIRST_DUE}.{planId === 'plan5' ? ' Plan 5 repayments cannot start before April 2026.' : planId === 'plan2' ? ' No Plan 2 repayments were due before April 2016, even if you left your course sooner.' : ''}</p>
       )}
 
       {!ageValid && (

@@ -67,8 +67,8 @@ export default function VATThresholdCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setSimpleMode(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${simpleMode ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Simple (avg monthly)</button>
-        <button onClick={() => setSimpleMode(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${!simpleMode ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Month by Month</button>
+        <button aria-pressed={simpleMode} onClick={() => setSimpleMode(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${simpleMode ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Simple (avg monthly)</button>
+        <button aria-pressed={!simpleMode} onClick={() => setSimpleMode(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${!simpleMode ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Month by Month</button>
       </div>
 
       {simpleMode ? (

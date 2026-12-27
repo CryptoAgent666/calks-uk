@@ -74,8 +74,8 @@ export default function ProRataSalaryCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setMode('part-time')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${mode === 'part-time' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Part-time</button>
-        <button onClick={() => setMode('term-time')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${mode === 'term-time' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Term-time only</button>
+        <button aria-pressed={mode === 'part-time'} onClick={() => setMode('part-time')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${mode === 'part-time' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Part-time</button>
+        <button aria-pressed={mode === 'term-time'} onClick={() => setMode('term-time')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${mode === 'term-time' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Term-time only</button>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">

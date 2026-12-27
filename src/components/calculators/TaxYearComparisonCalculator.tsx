@@ -188,8 +188,8 @@ export default function TaxYearComparisonCalculator() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="grid grid-cols-2 gap-2">
-          <button onClick={() => setRegion('ruk')} className={`px-3 py-2.5 rounded-xl text-sm font-medium border ${region === 'ruk' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>England, Wales &amp; NI</button>
-          <button onClick={() => setRegion('scotland')} className={`px-3 py-2.5 rounded-xl text-sm font-medium border ${region === 'scotland' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Scotland</button>
+          <button aria-pressed={region === 'ruk'} onClick={() => setRegion('ruk')} className={`px-3 py-2.5 rounded-xl text-sm font-medium border ${region === 'ruk' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>England, Wales &amp; NI</button>
+          <button aria-pressed={region === 'scotland'} onClick={() => setRegion('scotland')} className={`px-3 py-2.5 rounded-xl text-sm font-medium border ${region === 'scotland' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Scotland</button>
         </div>
         <select value={plan} onChange={(e) => setPlan(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-2.5 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Student Loan">
           <option value="none">No student loan</option>

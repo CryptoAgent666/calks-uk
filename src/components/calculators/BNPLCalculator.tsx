@@ -17,6 +17,10 @@ const PLANS: Record<Plan, { name: string; instalments: number; perMonth: number 
 // always been regulated credit, so Section 75 applies to it whatever the date.
 const S75_MIN = 100
 
+// Clearpay, the main Pay in 4 lender, caps its late fees at £6 on an order under £24, and otherwise at the
+// lower of 25% of the order and £24 (clearpay.co.uk terms, checked 27 Dec 2026).
+const clearpayCap = (amount: number) => (amount < 24 ? 6 : Math.min(24, amount * 0.25))
+
 function calculate(amount: number, plan: Plan, customInstalments: number, customApr: number, lateFee = 6, missed = 0, otherMonthly = 0) {
   const info = PLANS[plan]
   const instalments = plan === 'financing' ? Math.max(1, customInstalments) : info.instalments
@@ -29,14 +33,15 @@ function calculate(amount: number, plan: Plan, customInstalments: number, custom
   const totalPaid = payment * instalments
   const interest = totalPaid - amount
   const missedCount = Math.min(Math.max(0, missed), instalments)
-  const lateFees = lateFee * missedCount
+  const uncappedFees = lateFee * missedCount
+  const lateFees = plan === 'pay4' ? Math.min(uncappedFees, clearpayCap(amount)) : uncappedFees
   const totalWithFees = totalPaid + lateFees
   const monthlyCommitment = payment * Math.min(info.perMonth, instalments)
   const combinedMonthly = monthlyCommitment + otherMonthly
   // A purchase of £100 or less cannot contain an item over £100; above that, at least one item may qualify.
   const section75 = amount > S75_MIN
 
-  return { payment, totalPaid, interest, instalments, lateFees, totalWithFees, monthlyCommitment, combinedMonthly, section75, hasInterest: apr > 0 }
+  return { payment, totalPaid, interest, instalments, lateFees, totalWithFees, monthlyCommitment, combinedMonthly, section75, feesCapped: lateFees < uncappedFees, hasInterest: apr > 0 }
 }
 
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
@@ -74,7 +79,7 @@ export default function BNPLCalculator() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Late Fee per Missed Payment</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={lateFee} onChange={(e) => setLateFee(e.target.value)} className={moneyClass} aria-label="Late Fee per Missed Payment" /></div></div>
+        <div><label className="block text-sm font-medium mb-2">Late Fee per Missed Payment</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={lateFee} onChange={(e) => setLateFee(e.target.value)} className={moneyClass} aria-label="Late Fee per Missed Payment" /></div><p className="text-xs text-muted-foreground mt-1">Clearpay £6, or £12 if still unpaid after 7 days. Klarna up to £5, at most twice. PayPal and Zilch £0</p></div>
         <div><label className="block text-sm font-medium mb-2">Missed Payments</label><input type="number" min="0" max="36" value={missed} onChange={(e) => setMissed(e.target.value)} className={inputClass} aria-label="Missed Payments" /></div>
         <div><label className="block text-sm font-medium mb-2">Other BNPL Payments (£/month)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={other} onChange={(e) => setOther(e.target.value)} className={moneyClass} aria-label="Other BNPL Payments per month" /></div></div>
       </div>
@@ -94,8 +99,11 @@ export default function BNPLCalculator() {
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             <p>This purchase adds up to {formatCurrency(result.monthlyCommitment)} a month{PLANS[plan].perMonth > 1 ? ' (up to three fortnightly instalments can fall in the same calendar month)' : ''}, taking your BNPL total to {formatCurrency(result.combinedMonthly)} a month.</p>
-            {plan === 'financing' ? (
-              <p>Interest-bearing financing is a regulated credit agreement whatever date you signed it: the lender must check you can afford it, you can complain to the Financial Ombudsman, and Section 75 covers each single item costing over £100 and up to £30,000. Missed payments can be reported to credit reference agencies.</p>
+            {result.feesCapped && <p>Late fees are held at {formatCurrency(result.lateFees)}, the most Clearpay charges on an order this size.</p>}
+            {plan === 'financing' && !result.hasInterest && result.instalments <= 12 ? (
+              <p>At 0% over 12 months or less this is treated like Pay in 3: regulated, with Section 75 cover for single items over £100 and up to £30,000, if you signed from 15 July 2026 and the lender is not the retailer. An earlier agreement of this kind is usually not regulated.</p>
+            ) : plan === 'financing' ? (
+              <p>{result.hasInterest ? 'Interest-bearing financing' : '0% finance over more than 12 instalments'} is a regulated credit agreement whatever date you signed it: the lender must check you can afford it, you can complain to the Financial Ombudsman, and Section 75 covers each single item costing over £100 and up to £30,000. Missed payments can be reported to credit reference agencies.</p>
             ) : (
               <p>Interest-free BNPL agreements made from 15 July 2026 with a lender that is not the retailer are regulated by the FCA: the lender must check you can afford it, tell you the late fee before you sign and help if you struggle, and you can complain to the Financial Ombudsman. {result.section75 ? 'Section 75 protection also applies to those agreements for each single item costing over £100 and up to £30,000.' : 'Section 75 does not apply here, as it only covers single items costing over £100.'} Agreements made before 15 July 2026 are not regulated. Missed payments can be reported to credit reference agencies.</p>
             )}

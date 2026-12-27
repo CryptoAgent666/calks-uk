@@ -133,8 +133,8 @@ export default function LandTransactionTaxCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setCountry('scotland')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${country === 'scotland' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Scotland (LBTT)</button>
-        <button onClick={() => setCountry('wales')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${country === 'wales' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Wales (LTT)</button>
+        <button aria-pressed={country === 'scotland'} onClick={() => setCountry('scotland')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${country === 'scotland' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Scotland (LBTT)</button>
+        <button aria-pressed={country === 'wales'} onClick={() => setCountry('wales')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${country === 'wales' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Wales (LTT)</button>
       </div>
       <div>
         <label className="block text-sm font-medium mb-2">Transaction type</label>

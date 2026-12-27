@@ -74,7 +74,7 @@ export default function FuelCostCalculator() {
           </div>
           <div className="flex gap-2 mt-2">
             {[{ l: 'Petrol', v: PETROL_P }, { l: 'Diesel', v: DIESEL_P }].map(o => (
-              <button key={o.l} onClick={() => setFuelPrice(String(o.v))} className={`flex-1 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors border ${fp === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l} {o.v}p</button>
+              <button aria-pressed={fp === o.v} key={o.l} onClick={() => setFuelPrice(String(o.v))} className={`flex-1 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors border ${fp === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l} {o.v}p</button>
             ))}
           </div>
           <p className="text-xs text-muted-foreground mt-1">UK averages, week commencing {FUEL_WEEK} (DESNZ)</p>

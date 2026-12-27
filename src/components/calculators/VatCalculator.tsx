@@ -40,7 +40,7 @@ export default function VatCalculator() {
             { value: 'add' as VatMode, label: 'Add VAT' },
             { value: 'remove' as VatMode, label: 'Remove VAT' },
           ]).map((option) => (
-            <button
+            <button aria-pressed={mode === option.value}
               key={option.value}
               onClick={() => setMode(option.value)}
               className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${
@@ -60,7 +60,7 @@ export default function VatCalculator() {
         <label className="block text-sm font-medium mb-2">VAT Rate</label>
         <div className="flex flex-wrap gap-2">
           {([20, 5, 0] as VatRate[]).map((r) => (
-            <button
+            <button aria-pressed={rate === r}
               key={r}
               onClick={() => setRate(r)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors border ${

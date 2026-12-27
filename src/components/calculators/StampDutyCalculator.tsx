@@ -95,7 +95,7 @@ export default function StampDutyCalculator() {
             { value: 'ftb' as BuyerType, label: 'First-Time Buyer' },
             { value: 'additional' as BuyerType, label: 'Additional Property' },
           ]).map((option) => (
-            <button
+            <button aria-pressed={buyerType === option.value}
               key={option.value}
               onClick={() => setBuyerType(option.value)}
               className={`px-3 py-2.5 rounded-xl text-sm font-medium transition-colors border ${

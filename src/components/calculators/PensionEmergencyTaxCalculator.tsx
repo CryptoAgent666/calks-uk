@@ -123,8 +123,8 @@ export default function PensionEmergencyTaxCalculator() {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setRegion('ruk')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${region === 'ruk' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>England, Wales &amp; NI</button>
-        <button onClick={() => setRegion('scotland')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${region === 'scotland' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Scotland</button>
+        <button aria-pressed={region === 'ruk'} onClick={() => setRegion('ruk')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${region === 'ruk' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>England, Wales &amp; NI</button>
+        <button aria-pressed={region === 'scotland'} onClick={() => setRegion('scotland')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${region === 'scotland' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Scotland</button>
       </div>
       <label className="flex items-center gap-3 cursor-pointer">
         <input type="checkbox" checked={potEmptied} onChange={(e) => setPotEmptied(e.target.checked)} className="h-5 w-5 rounded border-border" />
