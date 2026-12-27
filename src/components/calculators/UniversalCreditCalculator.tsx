@@ -33,6 +33,10 @@ const SAVINGS_INCOME = 4.35
 // in the home takes a housing cost contribution off any renter's housing element (Sch 4 paras 13 to 16).
 const SPARE_ROOM_CUT = [0, 0.14, 0.25]
 const OTHER_ADULT = 96.55
+// Childcare costs element: 85% of what is paid, up to a monthly limit for one child or for two or more (regs 34 and 36)
+const CHILDCARE_SHARE = 0.85
+const CHILDCARE_MAX_ONE = 1_071.09
+const CHILDCARE_MAX_MORE = 1_836.16
 
 // Benefit cap 2026/27 (monthly; UC Regs 2013 regs 78-83). Couples and lone parents share
 // the family rate; single adults without children get the lower rate.
@@ -57,6 +61,7 @@ type Health = 'none' | 'lcw' | 'new' | 'protected'
 function calculate(
   status: Status, children: number, earnings: number, rent: number, hasHousingCosts: boolean, health: Health,
   eldestBornBefore2017 = false, inLondon = false, otherCapExemption = false, savings = 0, otherAdults = 0,
+  temporaryHousing = false, childcare = 0, childrenInCare = 1,
 ) {
   const standardRates: Record<Status, number> = {
     single_under25: STANDARD_SINGLE_UNDER25, single_25plus: STANDARD_SINGLE_25PLUS,
@@ -75,13 +80,19 @@ function calculate(
   const adultsDeduction = rentsHome ? Math.min(rent, otherAdults * OTHER_ADULT) : 0
   const housingElement = rentsHome ? rent - adultsDeduction : 0
   maxUC += housingElement
+  // Childcare element: only for people in work, so nothing without earnings
+  const childcareElement = children > 0 && earnings > 0
+    ? Math.min(childcare * CHILDCARE_SHARE, Math.min(children, childrenInCare) > 1 ? CHILDCARE_MAX_MORE : CHILDCARE_MAX_ONE)
+    : 0
+  maxUC += childcareElement
 
   // Work allowance & taper. A work allowance is only available to claimants with
   // children or with limited capability for work, and is the lower rate when UC
-  // also covers housing costs.
+  // also covers housing costs, or the council arranged temporary housing because of homelessness
+  // (gov.uk/universal-credit/how-your-wages-affect-your-payments).
   const qualifiesForWorkAllowance = children > 0 || health !== 'none'
   const workAllowance = qualifiesForWorkAllowance
-    ? (rentsHome ? WORK_ALLOWANCE_HOUSING : WORK_ALLOWANCE_NO_HOUSING)
+    ? (rentsHome || temporaryHousing ? WORK_ALLOWANCE_HOUSING : WORK_ALLOWANCE_NO_HOUSING)
     : 0
   const excessEarnings = Math.max(0, earnings - workAllowance)
   const deduction = excessEarnings * TAPER_RATE
@@ -95,19 +106,19 @@ function calculate(
   // Benefit cap: UC award plus Child Benefit, compared with the cap for the household.
   // Exempt if net earnings reach £881 a month, the health (LCWRA) element is included,
   // or another exemption applies (PIP, DLA, Carer's Allowance, carer element and so on).
-  // No childcare costs element is modelled here, so the reduction is the full excess.
+  // The reduction is the excess less the childcare costs element (reg 81).
   const isSingleNoChildren = status.startsWith('single') && children === 0
   const capKey = `${isSingleNoChildren ? 'single' : 'family'}_${inLondon ? 'london' : 'outside'}` as keyof typeof BENEFIT_CAP
   const benefitCap = BENEFIT_CAP[capKey]
   const childBenefit = monthlyChildBenefit(children)
   const capExempt = earnings >= CAP_EARNINGS_EXEMPTION || healthElement > 0 || otherCapExemption
   const totalBenefits = ucBeforeCap + childBenefit
-  const capReduction = capExempt ? 0 : Math.min(ucBeforeCap, Math.max(0, totalBenefits - benefitCap))
+  const capReduction = capExempt ? 0 : Math.min(ucBeforeCap, Math.max(0, totalBenefits - benefitCap - childcareElement))
   const ucPayment = Math.round((ucBeforeCap - capReduction) * 100) / 100
 
   return {
     maxUC, workAllowance, deduction, ucBeforeCap, ucPayment, housingElement, healthElement, annualUC: ucPayment * 12,
-    benefitCap, childBenefit, totalBenefits, capExempt, capReduction, adultsDeduction, overSavingsLimit, savingsDeduction,
+    benefitCap, childBenefit, totalBenefits, capExempt, capReduction, adultsDeduction, overSavingsLimit, savingsDeduction, childcareElement,
   }
 }
 
@@ -127,6 +138,9 @@ export default function UniversalCreditCalculator() {
   const [rent, setRent] = useState('700')
   const [savings, setSavings] = useState('')
   const [housing, setHousing] = useState(true)
+  const [temporary, setTemporary] = useState(false)
+  const [childcare, setChildcare] = useState('')
+  const [inCare, setInCare] = useState(1)
   const [social, setSocial] = useState(false)
   const [spareRooms, setSpareRooms] = useState(0)
   const [otherAdults, setOtherAdults] = useState(0)
@@ -140,6 +154,7 @@ export default function UniversalCreditCalculator() {
   const e = money(earnings) ?? 0
   const r = money(rent) ?? 0
   const s = money(savings) ?? 0
+  const cc = money(childcare) ?? 0
   const c = Math.max(0, parseInt(children) || 0)
   // The shared room rate does not apply when another adult lives with the renter (Sch 4 para 28(4))
   const size = lhaSize ?? (c === 0 && otherAdults === 0 && status === 'single_under25' ? 0 : usualLhaSize(c, otherAdults))
@@ -147,10 +162,10 @@ export default function UniversalCreditCalculator() {
   const spareRoomCut = social ? r * SPARE_ROOM_CUT[spareRooms] : 0
   const eligibleRent = Math.min(r - spareRoomCut, lha)
   const result = useMemo(
-    () => calculate(status, c, e, eligibleRent, housing, health, eldestPre2017, london, otherExempt, s, otherAdults),
-    [status, c, e, eligibleRent, housing, health, eldestPre2017, london, otherExempt, s, otherAdults],
+    () => calculate(status, c, e, eligibleRent, housing, health, eldestPre2017, london, otherExempt, s, otherAdults, !housing && temporary, cc, inCare),
+    [status, c, e, eligibleRent, housing, health, eldestPre2017, london, otherExempt, s, otherAdults, temporary, cc, inCare],
   )
-  const unreadable = [['Monthly Net Earnings', earnings], ['Monthly Rent', housing ? rent : ''], ['Savings', savings]]
+  const unreadable = [['Monthly Net Earnings', earnings], ['Monthly Rent', housing ? rent : ''], ['Savings', savings], ['Childcare', c > 0 ? childcare : '']]
     .filter(([, text]) => money(text) === null).map(([label]) => label)
 
   return (
@@ -177,7 +192,17 @@ export default function UniversalCreditCalculator() {
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
             <input type="text" inputMode="numeric" value={savings} onChange={(e) => setSavings(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Savings" /></div>
           <p className="text-xs text-muted-foreground mt-1">Savings, ISAs and investments, for both of you if a couple</p></div>
+        {c > 0 && <div><label className="block text-sm font-medium mb-2">Monthly Childcare You Pay (optional)</label>
+          <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
+            <input type="text" inputMode="numeric" value={childcare} onChange={(e) => setChildcare(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Monthly childcare you pay" /></div>
+          <p className="text-xs text-muted-foreground mt-1">Registered childcare only. If you are a couple you must both work, unless one of you has limited capability for work, is eligible for Carer&apos;s Allowance or is temporarily away</p></div>}
+        {c > 1 && cc > 0 && <div><label className="block text-sm font-medium mb-2">Children in childcare</label>
+          <select value={inCare} onChange={(e) => setInCare(parseInt(e.target.value))} className={selectClass} aria-label="Children in childcare">
+            <option value={1}>1 (up to £1,071.09 a month)</option>
+            <option value={2}>2 or more (up to £1,836.16 a month)</option>
+          </select></div>}
       </div>
+      {c > 0 && cc > 0 && e === 0 && <p className="text-sm text-destructive">Nothing is added for childcare, because you typed no earnings. Universal Credit can help with it if you work, start a job in the next month, or are on sick or parental leave, including on Maternity Allowance. If that is you and you have no earnings to type, type 1.</p>}
       <div>
         <label className="block text-sm font-medium mb-2">Health element (limited capability for work)</label>
         <select value={health} onChange={(e) => setHealth(e.target.value as Health)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Health element">
@@ -193,6 +218,12 @@ export default function UniversalCreditCalculator() {
           <input type="checkbox" checked={housing} onChange={(e) => setHousing(e.target.checked)} className="h-5 w-5 rounded border-border" />
           <span className="text-sm">Include housing costs element</span>
         </label>
+        {!housing && (c > 0 || health !== 'none') && (
+          <label className="mt-3 flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" checked={temporary} onChange={(e) => setTemporary(e.target.checked)} className="h-5 w-5 rounded border-border" />
+            <span className="text-sm">I live in temporary housing arranged by my council because I was homeless (lower work allowance of £427). Do not tick this if a charity or housing association gives you care, support or supervision there</span>
+          </label>
+        )}
         {housing && (
           <div className="mt-3 space-y-2">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -260,10 +291,11 @@ export default function UniversalCreditCalculator() {
             <tr className="border-b border-border/50"><td className="py-2">Maximum UC entitlement</td><td className="text-right tabular-nums font-medium">{formatCurrency(result.maxUC)}</td></tr>
             {result.healthElement > 0 && <tr className="border-b border-border/50"><td className="py-2 text-muted-foreground">(includes health element)</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.healthElement)}</td></tr>}
             {result.housingElement > 0 && <tr className="border-b border-border/50"><td className="py-2 text-muted-foreground">(includes housing element)</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.housingElement)}</td></tr>}
+            {result.childcareElement > 0 && <tr className="border-b border-border/50"><td className="py-2 text-muted-foreground">(includes childcare element)</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.childcareElement)}</td></tr>}
             {e > 0 && <tr className="border-b border-border/50"><td className="py-2">Work allowance</td><td className="text-right tabular-nums">{formatCurrency(result.workAllowance)}</td></tr>}
             {result.deduction > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Earnings deduction (55%)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.deduction)}</td></tr>}
             {result.savingsDeduction > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income from savings</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.savingsDeduction)}</td></tr>}
-            {result.capReduction > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Benefit cap reduction (UC {formatCurrency(result.ucBeforeCap)} + Child Benefit {formatCurrency(result.childBenefit)} over the {formatCurrency(result.benefitCap)} cap)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.capReduction)}</td></tr>}
+            {result.capReduction > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Benefit cap reduction (UC {formatCurrency(result.ucBeforeCap)} + Child Benefit {formatCurrency(result.childBenefit)} over the {formatCurrency(result.benefitCap)} cap{result.childcareElement > 0 ? ', less the childcare element' : ''})</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.capReduction)}</td></tr>}
             <tr className="font-semibold"><td className="py-2 text-primary">UC Payment</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.ucPayment)}</td></tr>
           </tbody>
         </table>
@@ -271,9 +303,11 @@ export default function UniversalCreditCalculator() {
           <p>{result.capExempt
             ? 'The benefit cap does not apply: net earnings of £881 or more a month, the health element or another exemption takes the household out of it.'
             : result.capReduction > 0
-              ? `The benefit cap applies: UC plus Child Benefit comes to ${formatCurrency(result.totalBenefits)} a month against a cap of ${formatCurrency(result.benefitCap)}. If your pay stopped or fell below £881 a month in the last 9 months, and you took home at least that much in each of the 12 months before (£846 up to March 2026), the cap has not started yet, so tick the exemption box.`
+              ? `The benefit cap applies: UC plus Child Benefit comes to ${formatCurrency(result.totalBenefits)} a month against a cap of ${formatCurrency(result.benefitCap)}.${result.childcareElement > 0 ? ' The cut is the difference less your childcare element, because the cap is not applied to help with childcare.' : ''} If your pay stopped or fell below £881 a month in the last 9 months, and you took home at least that much in each of the 12 months before (£846 up to March 2026), the cap has not started yet, so tick the exemption box. In Scotland, ask your council for a Discretionary Housing Payment to cover the cut. In Northern Ireland, a Welfare Supplementary Payment may cover it if you have children.`
+              : result.childcareElement > 0 && result.totalBenefits > result.benefitCap
+              ? `The benefit cap takes nothing off. UC plus Child Benefit comes to ${formatCurrency(result.totalBenefits)} a month, which is over the cap of ${formatCurrency(result.benefitCap)}, but the cap is not applied to help with childcare and your childcare element covers the difference.`
               : `Under the benefit cap: UC plus Child Benefit comes to ${formatCurrency(result.totalBenefits)} a month against a cap of ${formatCurrency(result.benefitCap)}.`}</p>
-          <p className="mt-2">This is an estimate. It leaves out the carer element (£209.34 a month), the childcare element (85% of what you pay, up to a limit), extra amounts for a disabled child, other income such as a pension or Carer&apos;s Allowance, and the minimum income floor for the self-employed.</p>
+          <p className="mt-2">This is an estimate. It leaves out the carer element (£209.34 a month), extra amounts for a disabled child, other income such as a pension or Carer&apos;s Allowance, and the minimum income floor for the self-employed.</p>
         </div>
       </div>
       )}

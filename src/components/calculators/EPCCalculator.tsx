@@ -110,7 +110,7 @@ export default function EPCCalculator() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label htmlFor="epc-home" className="block text-sm font-medium mb-2">Home</label><select id="epc-home" value={home} onChange={(e) => setHome(e.target.value as HomeType)} className={SELECT}><option value="mid">Mid-terrace, about 80m²</option><option value="semi">Semi or end terrace, about 90m²</option><option value="detached">Detached, about 130m²</option></select></div>
         <div><label htmlFor="epc-walls" className="block text-sm font-medium mb-2">Walls</label><select id="epc-walls" value={walls} onChange={(e) => setWalls(e.target.value as WallType)} className={SELECT}><option value="cavity_insulated">Cavity, insulated</option><option value="cavity_uninsulated">Cavity, not insulated</option><option value="solid_insulated">Solid, insulated</option><option value="solid_uninsulated">Solid, not insulated</option></select></div>
         <div><label htmlFor="epc-loft" className="block text-sm font-medium mb-2">Loft insulation</label><select id="epc-loft" value={loft} onChange={(e) => setLoft(e.target.value as LoftType)} className={SELECT}><option value="none">None</option><option value="part">About 100mm</option><option value="full">270mm or more</option></select></div>

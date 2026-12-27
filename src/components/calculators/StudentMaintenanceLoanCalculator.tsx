@@ -59,7 +59,7 @@ export default function StudentMaintenanceLoanCalculator() {
       {valid && <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Estimated Maintenance Loan</p>
-          <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.loan)}/year</p>
+          <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.loan)}<wbr />/year</p>
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.termlyLoan)}/term &middot; {formatCurrency(result.weeklyLoan)}/week</p>
         </div>
         <div className="grid grid-cols-2 gap-3">

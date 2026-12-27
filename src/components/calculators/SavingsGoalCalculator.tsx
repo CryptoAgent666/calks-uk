@@ -86,7 +86,7 @@ export default function SavingsGoalCalculator() {
           {targetMonths > 0 && (
             <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center break-words">
               <p className="text-sm text-muted-foreground">To reach {formatCurrency(plan.target)} in {targetMonths} months, save</p>
-              <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(plan.needed)}/month</p>
+              <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(plan.needed)}<wbr />/month</p>
               {plan.lastYearInterest >= 1 && <p className="text-sm text-muted-foreground mt-1">About {formatCurrency(plan.lastYearInterest)} of interest in the last 12 months. Outside an ISA, up to £1,000 a year is tax-free at basic rate, £500 at higher rate and nothing at additional rate.</p>}
             </div>
           )}

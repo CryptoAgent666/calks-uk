@@ -95,7 +95,7 @@ const UC_TAPER = 0.55
 // Work allowances 2026/27, for households with a child or limited capability for work
 const ALLOWANCES = [
   { value: 0, label: 'None (no child or LCW)' },
-  { value: 427, label: '£427 (UC includes housing costs)' },
+  { value: 427, label: '£427 (UC includes housing costs, or council temporary housing)' },
   { value: 710, label: '£710 (no housing costs in UC)' },
 ]
 
@@ -170,7 +170,7 @@ export default function WorkingTaxCreditHoursCalculator() {
         <button aria-pressed={single} onClick={() => setSingle(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Single</button>
         <button aria-pressed={!single} onClick={() => setSingle(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${!single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Couple</button>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div><label className="block text-sm font-medium mb-2">Hours/Week</label><input type="number" min="0" max="60" step="0.5" value={hours} onChange={(e) => setHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Hours/Week" /></div>
         <div><label className="block text-sm font-medium mb-2">Hourly Rate</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" step="0.01" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Hourly Rate" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Your Age or Rate</label><select value={band} onChange={(e) => setBand(e.target.value as RateBand)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Your Age or Rate">{BAND_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></div>
@@ -182,7 +182,7 @@ export default function WorkingTaxCreditHoursCalculator() {
         <p className="text-xs text-muted-foreground mt-1">In a couple only one of you can be the main carer. With a child aged 3 to 12, expected hours are capped at 30. LCWRA is limited capability for work and work-related activity.</p>
       </div>
       {!single && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div><label className="block text-sm font-medium mb-2">Partner's Monthly Pay</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" value={partnerPay} onChange={(e) => setPartnerPay(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Partner's Monthly Pay" /></div></div>
           <div><label className="block text-sm font-medium mb-2">Partner's Age or Rate</label><select value={partnerBand} onChange={(e) => setPartnerBand(e.target.value as RateBand)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Partner's Age or Rate">{BAND_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></div>
           <div><label className="block text-sm font-medium mb-2">Partner's Expected Hours</label><input type="number" min="1" max="35" step="0.5" value={partnerExpected} onChange={(e) => setPartnerExpected(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Partner's Expected Hours" /><p className="text-xs text-muted-foreground mt-1">16 if they only have interviews or work preparation. If they have no conditions, such as a full-time carer, ask your work coach for your couple figure</p></div>

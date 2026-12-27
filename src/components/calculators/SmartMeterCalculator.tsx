@@ -64,9 +64,9 @@ export default function SmartMeterCalculator() {
         {items.map((item, i) => (
           <div key={item.name} className="flex flex-wrap items-center gap-x-2 gap-y-2 rounded-xl border border-border p-3">
             <span className="text-sm font-medium w-full sm:w-36 shrink-0">{item.name}</span>
-            <input type="text" inputMode="decimal" value={item.watts} onChange={(e) => update(i, 'watts', e.target.value)} aria-label={`${item.name} watts`} className="w-16 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+            <input type="text" inputMode="decimal" value={item.watts} onChange={(e) => update(i, 'watts', e.target.value)} aria-label={`${item.name} watts`} className="w-20 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
             <span className="text-xs text-muted-foreground">W</span>
-            <input type="text" inputMode="decimal" value={item.hours} onChange={(e) => update(i, 'hours', e.target.value)} aria-label={`${item.name} hours per day`} className="w-16 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+            <input type="text" inputMode="decimal" value={item.hours} onChange={(e) => update(i, 'hours', e.target.value)} aria-label={`${item.name} hours per day`} className="w-20 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
             <span className="text-xs text-muted-foreground">hrs/day</span>
             <span className="text-sm font-medium ml-auto">£{(((rows[i].watts ?? 0) * (rows[i].hours ?? 0) / 1000) * (r / 100)).toFixed(2)}</span>
           </div>

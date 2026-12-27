@@ -90,10 +90,10 @@ export default function SqrtCalculator() {
         )}
         {n !== null && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up">
-            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">&radic;{short(n)}</p><p className="text-lg font-bold text-primary break-all">{rootText(n, 2)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">&#8731;{short(n)}</p><p className="text-lg font-bold break-all">{rootText(n, 3)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">{inBrackets(n)}&sup2;</p><p className="text-lg font-bold break-all">{powerText(n, 2)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">{inBrackets(n)}&sup3;</p><p className="text-lg font-bold break-all">{powerText(n, 3)}</p></div>
+            <div className="rounded-xl bg-primary/10 px-1 py-4 text-center"><p className="text-xs text-muted-foreground">&radic;{short(n)}</p><p className="text-base sm:text-lg font-bold text-primary break-all">{rootText(n, 2)}</p></div>
+            <div className="rounded-xl bg-muted/50 px-1 py-4 text-center"><p className="text-xs text-muted-foreground">&#8731;{short(n)}</p><p className="text-base sm:text-lg font-bold break-all">{rootText(n, 3)}</p></div>
+            <div className="rounded-xl bg-muted/50 px-1 py-4 text-center"><p className="text-xs text-muted-foreground">{inBrackets(n)}&sup2;</p><p className="text-base sm:text-lg font-bold break-all">{powerText(n, 2)}</p></div>
+            <div className="rounded-xl bg-muted/50 px-1 py-4 text-center"><p className="text-xs text-muted-foreground">{inBrackets(n)}&sup3;</p><p className="text-base sm:text-lg font-bold break-all">{powerText(n, 3)}</p></div>
           </div>
         )}
         {n !== null && n < 0 && (
@@ -104,7 +104,7 @@ export default function SqrtCalculator() {
             <label className="block text-sm font-medium mb-2">Root degree (n)</label>
             <input type="number" step="1" min="2" value={degree} onChange={(e) => setDegree(e.target.value)} placeholder="4" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Root degree (n)" />
           </div>
-          {n !== null && degreeOk && k !== null && <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">{ordinal(k)} root of {short(n)}</p><p className="text-lg font-bold text-primary break-all">{rootText(n, k)}</p></div>}
+          {n !== null && degreeOk && k !== null && <div className="rounded-xl bg-primary/10 px-1 py-3 text-center"><p className="text-xs text-muted-foreground">{ordinal(k)} root of {short(n)}</p><p className="text-base sm:text-lg font-bold text-primary break-all">{rootText(n, k)}</p></div>}
         </div>
         {degree.trim() !== '' && !degreeOk && (
           <p role="alert" className="text-sm text-destructive">The root degree must be a whole number of 2 or more.</p>
@@ -114,7 +114,7 @@ export default function SqrtCalculator() {
             <label className="block text-sm font-medium mb-2">Custom power (n^x)</label>
             <input type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} value={customPower} onChange={(e) => setPower(e.target.value)} placeholder="0.5" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Custom power (n^x)" />
           </div>
-          {n !== null && p !== null && <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground break-words">{inBrackets(n)}^{short(p)}</p><p className="text-lg font-bold text-primary break-all">{powerText(n, p)}</p></div>}
+          {n !== null && p !== null && <div className="rounded-xl bg-primary/10 px-1 py-3 text-center"><p className="text-xs text-muted-foreground break-words">{inBrackets(n)}^{short(p)}</p><p className="text-base sm:text-lg font-bold text-primary break-all">{powerText(n, p)}</p></div>}
         </div>
         {customPower.trim() !== '' && p === null && (
           <p role="alert" className="text-sm text-destructive">Enter the power as a number, such as 0.5, 1/3 or -2.</p>
@@ -136,9 +136,9 @@ export default function SqrtCalculator() {
         </div>
         {lg !== null && lg > 0 && (
           <div className="grid grid-cols-3 gap-3 animate-fade-in-up">
-            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">log&#x2081;&#x2080;({short(lg)})</p><p className="text-lg font-bold text-primary break-all">{fmt(log10Result)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">ln({short(lg)})</p><p className="text-lg font-bold break-all">{fmt(lnResult)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">log&#x2082;({short(lg)})</p><p className="text-lg font-bold break-all">{fmt(log2Result)}</p></div>
+            <div className="rounded-xl bg-primary/10 px-1 py-4 text-center"><p className="text-xs text-muted-foreground">log&#x2081;&#x2080;({short(lg)})</p><p className="text-base sm:text-lg font-bold text-primary break-all">{fmt(log10Result)}</p></div>
+            <div className="rounded-xl bg-muted/50 px-1 py-4 text-center"><p className="text-xs text-muted-foreground">ln({short(lg)})</p><p className="text-base sm:text-lg font-bold break-all">{fmt(lnResult)}</p></div>
+            <div className="rounded-xl bg-muted/50 px-1 py-4 text-center"><p className="text-xs text-muted-foreground">log&#x2082;({short(lg)})</p><p className="text-base sm:text-lg font-bold break-all">{fmt(log2Result)}</p></div>
           </div>
         )}
         {lg !== null && lg <= 0 && (

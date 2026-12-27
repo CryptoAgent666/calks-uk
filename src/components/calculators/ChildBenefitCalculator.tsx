@@ -33,6 +33,7 @@ export default function ChildBenefitCalculator() {
           <label className="block text-sm font-medium mb-2">Higher Earner's Income (for HICBC)</label>
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
             <input type="text" inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} placeholder="50,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Higher Earner's Income (for HICBC)" /></div>
+          <p className="text-xs text-muted-foreground mt-1">Use adjusted net income: taxable pay and other income such as interest and dividends, less Gift Aid and pension payments you made from taxed pay. Take off £1.25 for each £1 you paid</p>
         </div>
       </div>
 
@@ -41,7 +42,7 @@ export default function ChildBenefitCalculator() {
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Child Benefit for 2026/27 (net)</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.netBenefit)}</p>
-            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.weeklyBenefit)}/week &middot; {formatCurrency(result.monthlyBenefit)}/month</p>
+            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.weeklyBenefit)}/week &middot; {formatCurrency(result.weeklyBenefit * 4)} every 4 weeks &middot; {formatCurrency(result.monthlyBenefit)}/month on average</p>
           </div>
 
           {result.hicbcRate > 0 && (
@@ -60,7 +61,7 @@ export default function ChildBenefitCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p>First child: <span className="font-medium text-foreground">{formatCurrency(CHILD_BENEFIT_ELDEST)}/week</span></p>
             <p>Each additional child: <span className="font-medium text-foreground">{formatCurrency(CHILD_BENEFIT_OTHER)}/week</span></p>
-            <p>2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), so the year&apos;s total and the charge cover 53 weeks; a usual year has 52. All 53 are paid at the 2026/27 rates, because the next rise starts on 12 April 2027.</p>
+            <p>2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), so the year&apos;s total and the charge cover 53 weeks; a usual year has 52. All 53 are paid at the 2026/27 rates, because the next rise starts on 12 April 2027. If your claim starts part-way through the year, for example with a new baby, only the weeks you are paid for count, so both the total and any charge are lower.</p>
             <p>HICBC: 1% of the benefit for every whole £{HICBC_STEP} of adjusted net income over £{HICBC_START.toLocaleString('en-GB')}, so all of it at £{HICBC_END.toLocaleString('en-GB')} or more. The percentage and the charge are rounded down.</p>
           </div>
         </div>

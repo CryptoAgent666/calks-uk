@@ -1,5 +1,17 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-27 (round 43) — car finance compensation, NHS and LGPS early retirement, maternity pay, Universal Credit, benefit cap, equity release, mouse wheel, tablets
+
+Forty-third `/calkcheck` pass (report: `AUDIT-2026-12-27-c.md`): the 20 pages from round 25. 54 defects, 8 HIGH, 32 MED, 14 LOW.
+
+**HIGH:** a compensation scheme that the FCA has dropped in car finance; no reduction for an NHS or council pension taken early; full maternity pay without 26 weeks of service; the wrong work allowance in temporary housing; Housing Benefit counted in the benefit cap for people on Universal Credit; equity release limits above what lenders offer; the Employment Allowance ruled out for every single-director company.
+
+**Whole site:** the mouse wheel no longer changes a typed number in Chrome; fields and lists fit on tablets, small laptops and the narrowest phones; chart bars stay in high contrast mode and on paper; on an iPhone the keyboard no longer covers the tapped field, and small fields no longer zoom the page.
+
+**New:** Class 4 and employer NI; Corporation Tax dates and instalments; the Scottish bands in the visualiser; childcare and temporary housing in Universal Credit; Maternity Allowance; business sales with relief; dividends beside savings interest; drawdown in equity release; pay per week, month and year in minimum wage; a yearly rise and income tax in pension drawdown; three nations in the NHS and LGPS tools; a table of car loan payments.
+
+**Second look:** Five fresh reviewers read all the changes and found 40 more defects: 1 HIGH, 15 MED, 24 LOW. All are fixed.
+
 ## 2026-12-27 (round 42) — translated pages, larger text, spousal maintenance, shared ownership, teachers' pension, AIA, employers' liability
 
 Forty-second `/calkcheck` pass (report: `AUDIT-2026-12-27-b.md`): the 20 pages from round 24. 60 defects, 5 HIGH, 32 MED, 23 LOW.

@@ -69,9 +69,9 @@ export default function PostgraduateLoanCalculator() {
           </div>
           {ug && (
             <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Postgraduate loan</p><p className="text-lg font-bold">{formatCurrency(result.monthlyRepayment)}/mo</p></div>
-              <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">{ug.name} (9% over £{ug.threshold.toLocaleString('en-GB')})</p><p className="text-lg font-bold">{formatCurrency(result.ugMonthlyRepayment)}/mo</p></div>
-              <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Total student loan deductions</p><p className="text-lg font-bold text-primary">{formatCurrency(result.combinedMonthly)}/mo</p></div>
+              <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Postgraduate loan</p><p className="text-lg font-bold">{formatCurrency(result.monthlyRepayment)}<wbr />/mo</p></div>
+              <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">{ug.name} (9% over £{ug.threshold.toLocaleString('en-GB')})</p><p className="text-lg font-bold">{formatCurrency(result.ugMonthlyRepayment)}<wbr />/mo</p></div>
+              <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Total student loan deductions</p><p className="text-lg font-bold text-primary">{formatCurrency(result.combinedMonthly)}<wbr />/mo</p></div>
             </div>
           )}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

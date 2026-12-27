@@ -102,7 +102,7 @@ export default function AgencyWorkerCalculator() {
               {result.upliftPerWeek > 0 ? (
                 <>
                   <p className="text-xs text-muted-foreground">Equal-pay uplift after 12 weeks</p>
-                  <p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.upliftPerWeek)}/week</p>
+                  <p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.upliftPerWeek)}<wbr />/week</p>
                   <p className="text-xs text-muted-foreground mt-1">{formatCurrency(cmp)}/hr for a directly recruited colleague against your {formatCurrency(result.grossHourly)}/hr gross, × {h} hours; {formatCurrency(result.upliftPerYear)} over {w} weeks</p>
                 </>
               ) : (

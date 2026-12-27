@@ -119,7 +119,7 @@ export default function MinimumWage2027Calculator() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="mw27-band" className="block text-sm font-medium mb-2">Age band</label>
           <select id="mw27-band" value={band} onChange={(e) => setBand(e.target.value)} className={inputClass} aria-label="Age band">

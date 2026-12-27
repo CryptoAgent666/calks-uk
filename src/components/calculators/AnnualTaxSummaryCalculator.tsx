@@ -72,10 +72,20 @@ function calculate(salary: number, dividends: number, selfEmployment: number, re
 
   const totalTax = incomeTax + dividendTax + employeeNI + class4NI + cgt
   const totalGross = totalIncome + capitalGains
-  const takeHome = totalGross - totalTax
+  // The gross pension figure includes the 20% top-up, so 80% of it left the reader's own account
+  const paidOut = pensionContrib * 0.8 + giftAid
+  const takeHome = totalGross - totalTax - paidOut
 
-  return { totalIncome, pa, incomeTax, dividendTax, employeeNI, class4NI, class4Capped, cgt, totalTax, takeHome, effectiveRate: totalGross > 0 ? (totalTax / totalGross) * 100 : 0 }
+  return { totalIncome, pa, incomeTax, dividendTax, employeeNI, class4NI, class4Capped, cgt, totalTax, takeHome, paidOut, taxAndNI: totalTax - cgt, effectiveRate: totalGross > 0 ? (totalTax / totalGross) * 100 : 0 }
 }
+
+// HMRC's split of public spending for the Annual Tax Summary, 2024/25 (the latest; gov.uk page checked 27 December 2026), in %.
+const SPENDING: [string, number][] = [
+  ['Welfare', 21.3], ['Health', 20.9], ['State Pensions', 11.9], ['National debt interest', 10.8], ['Education', 10.3],
+  ['Defence', 5.5], ['Public order and safety', 4.4], ['Transport', 4.0], ['Business and industry', 3.5],
+  ['Government administration', 2.0], ['Housing and utilities', 1.9], ['Environment', 1.5], ['Culture', 1.3],
+  ['Overseas aid', 0.7], ['Outstanding payments to the EU', 0.1],
+]
 
 // Defined at module level: a component declared inside render is remounted on every
 // keystroke, which drops focus after each digit.
@@ -103,12 +113,12 @@ export default function AnnualTaxSummaryCalculator() {
           <Input label="Employment Salary" value={salary} onChange={setSalary} />
           <Input label="Dividends" value={dividends} onChange={setDividends} />
           <Input label="Self-Employment Profit" value={selfEmp} onChange={setSelfEmp} />
-          <Input label="Rental Income" value={rental} onChange={setRental} />
+          <Input label="Rental Profit" value={rental} onChange={setRental} />
           <Input label="Capital Gains" value={cg} onChange={setCg} />
           <Input label="Pension (gross, relief at source)" value={pension} onChange={setPension} />
           <Input label="Gift Aid Donations" value={giftAid} onChange={setGiftAid} />
         </div>
-        <p className="text-xs text-muted-foreground">Pension: the gross amount paid into a relief-at-source pension (what you paid plus the 20% top-up). Workplace contributions taken from pay before tax (net pay or salary sacrifice) do not go here: enter your salary after them instead. Gift Aid: the amount you gave.</p>
+        <p className="text-xs text-muted-foreground">Pension: the gross amount paid into a relief-at-source pension (what you paid plus the 20% top-up). Workplace contributions taken from pay before tax (net pay or salary sacrifice) do not go here: enter your salary after them instead. Gift Aid: the amount you gave. Rental profit: the rent less your costs, but not mortgage interest, which gives a 20% tax credit that is not included here. Savings interest is not included either.</p>
         <label className="flex items-center gap-3 cursor-pointer">
           <input type="checkbox" checked={scottish} onChange={(e) => setScottish(e.target.checked)} className="h-5 w-5 rounded border-border" />
           <span className="text-sm">Scottish taxpayer (Scottish bands on salary, self-employment and rental income; dividends and gains stay at UK rates)</span>
@@ -129,9 +139,23 @@ export default function AnnualTaxSummaryCalculator() {
             {result.class4NI > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Class 4 NI (6%/2%)</td><td className="text-right tabular-nums text-destructive">{formatCurrency(result.class4NI)}</td></tr>}
             {result.cgt > 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Capital Gains Tax</td><td className="text-right tabular-nums text-destructive">{formatCurrency(result.cgt)}</td></tr>}
             <tr className="font-semibold"><td className="py-2 text-destructive">Total Tax</td><td className="text-right tabular-nums text-destructive">{formatCurrency(result.totalTax)}</td></tr>
+            {result.paidOut > 0 && <tr className="border-t border-border/50"><td className="py-2 text-muted-foreground">Your pension payment and gifts</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.paidOut)}</td></tr>}
           </tbody>
         </table>
         {result.class4Capped && <p className="text-xs text-muted-foreground">Class 4 is shown after the annual maximum, because you also pay Class 1 NI on your salary (assumed to be one job for the whole year). HMRC's manual says any Class 4 paid above the maximum is due back as a refund.</p>}
+        {result.taxAndNI > 0 && (
+          <details className="rounded-xl border border-border p-4 text-sm">
+            <summary className="cursor-pointer font-medium">Where your {formatCurrency(result.taxAndNI)} of Income Tax and NI goes</summary>
+            <table className="w-full mt-3">
+              <tbody>
+                {SPENDING.map(([name, share]) => (
+                  <tr key={name} className="border-b border-border/50"><td className="py-1.5">{name}</td><td className="text-right tabular-nums text-muted-foreground">{share.toFixed(1)}%</td><td className="text-right tabular-nums">{formatCurrency(result.taxAndNI * share / 100)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="text-xs text-muted-foreground mt-2">HMRC&apos;s split of public spending in 2024/25, the latest used in its Annual Tax Summary. HMRC rounds each share, so they add up to 100.1%.</p>
+          </details>
+        )}
       </div>
     </div>
   )

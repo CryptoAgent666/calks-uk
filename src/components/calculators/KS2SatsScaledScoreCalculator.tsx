@@ -153,7 +153,7 @@ export default function KS2SatsScaledScoreCalculator() {
         <button type="button" onClick={() => setMode('scaled')} aria-pressed={mode === 'scaled'} className={tabClass(mode === 'scaled')}>Scaled scores from the report</button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {KS2_SUBJECTS.map((s) => (
           <div key={s.id}>
             <label htmlFor={`ks2-${s.id}`} className="block text-sm font-medium mb-2">

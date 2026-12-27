@@ -140,6 +140,9 @@ export default function CarTaxCalculator() {
   )
   const postApril2017 = registered === 'from2025' || registered === '2017to2025'
   const showRegDate = registered === '2017to2025' && fuelType !== 'electric'
+  // CO2 sets the tax only in the first year of a new car and for cars from 2001 to 2017
+  const needsCo2 = (registered === 'from2025' || registered === '2001to2017') && fuelType !== 'electric'
+  const co2Missing = needsCo2 && c <= 0
 
   return (
     <div className="space-y-6">
@@ -173,7 +176,7 @@ export default function CarTaxCalculator() {
             </select>
           </div>
         )}
-        {registered !== 'pre2001' && fuelType !== 'electric' && (
+        {needsCo2 && (
           <div>
             <label className="block text-sm font-medium mb-2">CO2 Emissions (g/km)</label>
             <input type="number" min="0" max="400" value={co2} onChange={(e) => setCo2(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="CO2 Emissions (g/km)" />
@@ -204,7 +207,11 @@ export default function CarTaxCalculator() {
         )}
       </div>
 
-      <div className="space-y-4 animate-fade-in-up">
+      {co2Missing && (
+        <p className="text-sm text-destructive" role="alert">Enter the car's CO2 figure to see the tax. <a href="https://www.gov.uk/get-vehicle-information-from-dvla" target="_blank" rel="noopener noreferrer" className="underline">GOV.UK shows it</a> when you enter the registration number. If the car is new, <a href="https://www.gov.uk/co2-and-vehicle-tax-tools" target="_blank" rel="noopener noreferrer" className="underline">search by make and model</a>.</p>
+      )}
+
+      {!co2Missing && <div className="space-y-4 animate-fade-in-up">
         <div className="grid grid-cols-2 gap-3">
           {result.firstYear !== null ? (
             <div className="rounded-xl bg-primary/10 p-4 text-center">
@@ -255,7 +262,7 @@ export default function CarTaxCalculator() {
           <p className="text-xs">Monthly or six-monthly Direct Debit adds 5%; a single six-month payment adds 10%. Diesel cars that do not meet RDE2 pay the next first-year band up.</p>
           <p className="text-xs">These are the 2026/27 rates. From 1 April 2027 the standard rate rises to £210, the expensive car supplement to £460, and other rates rise too (Budget 2026).</p>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

@@ -208,7 +208,7 @@ export default function CareCostCalculator() {
             ? <p className="text-2xl font-bold text-destructive mt-1">Personal care is free</p>
             : result.mode === 'ni_home'
             ? <p className="text-2xl font-bold text-destructive mt-1">Not worked out here</p>
-            : <p className="text-3xl font-bold text-destructive mt-1">{result.youPayIsMaximum ? 'Up to ' : ''}{formatCurrency(result.youPay)}/week</p>}
+            : <p className="text-3xl font-bold text-destructive mt-1">{result.youPayIsMaximum ? 'Up to ' : ''}{formatCurrency(result.youPay)}<wbr />/week</p>}
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.weeklyFee)}/week, {formatCurrency(result.annualCost)}/year total cost{result.nhsNursing > 0 ? `, of which ${formatCurrency(result.nhsNursing)}/week is free care` : ''}</p>
         </div>
         <div className="rounded-xl bg-muted/50 p-4 text-center text-sm">

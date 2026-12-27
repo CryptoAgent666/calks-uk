@@ -33,6 +33,16 @@
         if (plain) document.execCommand('insertText', false, plain)
       })
     }
+    // In Chrome the mouse wheel changes a number field that has the focus, so scrolling down after typing 5.97 left 5.6.
+    // A read-only field is left alone. Taking the focus away instead lost the digits typed after a light touch of the wheel.
+    if (/ Chrome\//.test(navigator.userAgent)) {
+      root.addEventListener('wheel', function (e) {
+        var el = e.target
+        if (el.type !== 'number' || el !== document.activeElement || el.readOnly) return
+        el.readOnly = true
+        setTimeout(function () { el.readOnly = false })
+      }, { passive: true })
+    }
     // An iPhone opens its full keyboard for a number field. Large digit keys do, unless a minus sign may be needed: they have none.
     root.addEventListener('focusin', function (e) {
       var el = e.target
