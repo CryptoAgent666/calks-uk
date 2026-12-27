@@ -48,12 +48,12 @@ export default function BenefitCapCalculator() {
         <div><label className="block text-sm font-medium mb-2">UC childcare costs element (optional)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" value={childcare} onChange={(e) => setChildcare(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="UC childcare costs element (per month)" /></div><p className="text-xs text-muted-foreground mt-1">Per month. The cap is not applied to this element, so it is taken off the reduction</p></div>
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setLondon(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${!london ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Outside London</button>
-        <button onClick={() => setLondon(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${london ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>London</button>
+        <button aria-pressed={!london} onClick={() => setLondon(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${!london ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Outside London</button>
+        <button aria-pressed={london} onClick={() => setLondon(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${london ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>London</button>
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setSingle(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${!single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Couple or lone parent</button>
-        <button onClick={() => setSingle(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Single (no children)</button>
+        <button aria-pressed={!single} onClick={() => setSingle(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${!single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Couple or lone parent</button>
+        <button aria-pressed={single} onClick={() => setSingle(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Single (no children)</button>
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={exempt} onChange={(e) => setExempt(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Exempt (earning £881+ a month after tax and NI, or someone in the household gets a disability or carer benefit such as PIP, DLA or Carer's Allowance, the UC health or carer element, or Guardian's Allowance)</span></label>
 

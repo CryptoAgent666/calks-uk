@@ -75,7 +75,7 @@ export default function CookingConverter() {
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-2">
         {(['volume', 'weight', 'temperature'] as const).map(c => (
-          <button key={c} onClick={() => { setCat(c); if (c === 'volume') setFrom('ml'); else if (c === 'weight') setFrom('g') }} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${cat === c ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{CATEGORIES[c].name}</button>
+          <button aria-pressed={cat === c} key={c} onClick={() => { setCat(c); if (c === 'volume') setFrom('ml'); else if (c === 'weight') setFrom('g') }} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${cat === c ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{CATEGORIES[c].name}</button>
         ))}
       </div>
 

@@ -105,7 +105,7 @@ export default function FreeschoolMealsCalculator() {
   const [benefit, setBenefit] = useState('uc')
   const [earnings, setEarnings] = useState('6000')
 
-  const c = parseInt(children) || 0
+  const c = Math.max(0, parseInt(children) || 0)
   const e = parseFloat(earnings.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(c, benefit, e), [c, benefit, e])
 
@@ -157,8 +157,8 @@ export default function FreeschoolMealsCalculator() {
         {result.eligible ? (
           <>
             <p className="text-lg font-bold text-green-700 dark:text-green-400">Free school meals: yes</p>
-            <p className="text-2xl font-bold text-green-700 dark:text-green-400 mt-2">Saving {formatCurrency(result.annualSaving)}/year</p>
-            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.weeklySaving)}/week for {c} child{c !== 1 ? 'ren' : ''} ({result.schoolDays} school days at £{result.mealValue.toFixed(2)} a meal)</p>
+            {c > 0 && <p className="text-2xl font-bold text-green-700 dark:text-green-400 mt-2">Saving {formatCurrency(result.annualSaving)}/year</p>}
+            <p className={c > 0 ? 'text-sm text-muted-foreground mt-1' : 'hidden'}>{formatCurrency(result.weeklySaving)}/week for {c} child{c !== 1 ? 'ren' : ''} ({result.schoolDays} school days at £{result.mealValue.toFixed(2)} a meal)</p>
           </>
         ) : (
           <p className="text-lg font-medium text-muted-foreground">Based on the selected benefit, your children may not qualify for benefits-based free school meals</p>
@@ -167,11 +167,11 @@ export default function FreeschoolMealsCalculator() {
 
       {result.eligible && (
         <div className="rounded-xl bg-muted/50 p-4 text-sm">
-          <p className="font-medium">Pupil premium and linked help: {result.pupilPremium === 'yes' ? 'yes' : result.pupilPremium === 'maybe' ? 'possibly' : 'no'}</p>
+          <p className="font-medium">Pupil premium and linked help: {result.pupilPremium === 'yes' ? 'yes' : result.pupilPremium === 'maybe' ? 'possibly' : 'usually no'}</p>
           <p className="text-muted-foreground mt-1">
             {result.pupilPremium === 'yes' && 'Your children count as Targeted FSM, so registering also brings pupil premium into the school (£1,550 per primary pupil, £1,100 per secondary pupil) and opens holiday activities and food places and extended free school travel.'}
             {result.pupilPremium === 'maybe' && 'DfE guidance says households on this benefit may also be eligible for Targeted FSM, which brings pupil premium, holiday activities and food places and extended free school travel. The school or council will confirm.'}
-            {result.pupilPremium === 'no' && 'With net earnings over £7,400 a year your children get Expanded FSM: the meals only. Pupil premium, holiday activities and food places and extended free school travel go to the Targeted FSM group.'}
+            {result.pupilPremium === 'no' && 'With net earnings over £7,400 a year your children get Expanded FSM: the meals only. The exception is a child recorded as eligible before September 2026, or for Targeted FSM since: the school keeps getting pupil premium for that child for 6 years. Pupil premium, holiday activities and food places and extended free school travel go to the Targeted FSM group.'}
           </p>
         </div>
       )}
@@ -180,7 +180,7 @@ export default function FreeschoolMealsCalculator() {
         <p className="font-medium text-foreground">Also eligible:</p>
         <p>All children in Reception, Year 1 and Year 2 in England get Universal Infant Free School Meals regardless of income, so for them the saving above is not extra.</p>
         <p className="mt-1"><strong className="text-foreground">From September 2026</strong> (academic year 2026/27) every child in a household getting Universal Credit gets free meals in England. The £7,400 net earnings test now decides only who also gets pupil premium and other linked help.</p>
-        <p className="mt-1">Families with no recourse to public funds can also qualify, subject to income limits: ask your council.</p>
+        <p className="mt-1"><strong className="text-foreground">No recourse to public funds:</strong> your children can get free meals with a net household income under £29,400 a year with 1 child or £37,300 with 2 or more (£35,000 or £43,100 in London), and savings of no more than £16,000. Under lower limits they count as Targeted FSM. Apply through the school or council; <a href="https://www.gov.uk/government/publications/free-school-meals-guidance-for-schools-and-local-authorities/providing-free-school-meals-to-families-with-no-recourse-to-public-funds-nrpf" target="_blank" rel="noopener noreferrer" className="underline">DfE lists all the limits</a>.</p>
         <p className="mt-1">Wales, Scotland and Northern Ireland have their own rules: choose the nation above.</p>
       </div>
       </>)}

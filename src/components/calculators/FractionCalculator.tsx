@@ -50,7 +50,7 @@ export default function FractionCalculator() {
 
         <div className="flex gap-1">
           {(['+', '-', '*', '/'] as Op[]).map(o => (
-            <button key={o} onClick={() => setOp(o)} className={`w-10 h-10 rounded-lg text-lg font-bold transition-colors ${op === o ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent'}`}>{o === '*' ? '\u00d7' : o === '/' ? '\u00f7' : o}</button>
+            <button aria-pressed={op === o} key={o} onClick={() => setOp(o)} className={`w-10 h-10 rounded-lg text-lg font-bold transition-colors ${op === o ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent'}`}>{o === '*' ? '\u00d7' : o === '/' ? '\u00f7' : o}</button>
           ))}
         </div>
 

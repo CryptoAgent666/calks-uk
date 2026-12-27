@@ -202,3 +202,153 @@ main p > a.text-primary {
     font-size: 0.8125rem;
   }
 }
+
+/* Larger text chosen in the browser or phone settings. An em here follows that setting: at 150% a 390px phone
+   is 16em wide, and a 320px phone with normal text is 20em. The menu button had left the screen, and figures
+   ran out of their tiles. */
+@media (max-width: 19.5em) {
+  #site-header :is(.gap-2, .gap-2\.5) {
+    gap: 4px;
+  }
+  #site-header .h-11 {
+    width: 44px;
+    height: 44px;
+    padding-inline: 0;
+    justify-content: center;
+  }
+  #site-header .h-9 {
+    width: 36px;
+    height: 36px;
+  }
+  [data-calc-root] :is(.grid-cols-2, .grid-cols-3, .grid-cols-4, .grid-cols-5) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-calc-root] :is(.grid-cols-2, .grid-cols-3, .grid-cols-4, .grid-cols-5) > * {
+    grid-column: 1 / -1;
+  }
+  [data-calc-root] input:is([type='text'], [type='number']) {
+    padding-inline: 0.375rem;
+  }
+  [data-calc-root] .relative:has(> span.absolute) > input {
+    padding-inline-start: 1.5rem;
+  }
+  [data-calc-root] .p-4 {
+    padding: 0.75rem;
+  }
+  /* The result stays on one line */
+  [data-calc-root] :is(.text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl) {
+    font-size: clamp(1rem, 8.5vw, var(--big, 1.875rem));
+    line-height: 1.25;
+  }
+  [data-calc-root] .text-xl {
+    --big: 1.25rem;
+  }
+  [data-calc-root] .text-2xl {
+    --big: 1.5rem;
+  }
+  [data-calc-root] .ml-8 {
+    margin-inline-start: 0;
+  }
+  [data-calc-root] .flex:has(> :is(input[type='text'], input[type='number']), > div > :is(input[type='text'], input[type='number'])):not(.relative) {
+    flex-wrap: wrap;
+  }
+  [data-calc-root] .flex > :is(input, :has(> input)),
+  [data-calc-root] label,
+  [data-calc-root] [class*='grid-cols-'] > * {
+    min-width: 0;
+  }
+  [data-calc-root] .flex:has(> label + div > input) > label {
+    width: 100%;
+  }
+  [data-calc-root] .flex:has(> :is(input[type='text'], input[type='number'])) > :is(div, label, span):first-child {
+    flex-basis: 100%;
+  }
+  [data-calc-root] .flex > .flex-1:is(input, :has(> input)) {
+    flex-basis: 5.5rem;
+    min-width: 5.5rem;
+  }
+  /* Rows of name, weight and mark: the name goes above the two figures */
+  [data-calc-root] [class*='grid-cols-[1fr_4'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  [data-calc-root] [class*='grid-cols-[1fr_4'] > :first-child {
+    grid-column: 1 / -1;
+  }
+  [data-calc-root] .justify-between {
+    flex-wrap: wrap;
+  }
+  [data-calc-root] table {
+    display: block;
+    overflow-x: auto;
+  }
+  [data-calc-root] {
+    overflow-wrap: break-word;
+  }
+  main .flex.items-center:has(> :is(h2, h3, span.shrink-0.text-xs)) {
+    flex-wrap: wrap;
+  }
+  main .grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-calc-root] .p-6 {
+    padding: 1rem;
+  }
+  [data-calc-root] :is(input, select, button) {
+    max-width: 100%;
+  }
+  [data-calc-root] .flex:not(.flex-col, label):has(> :is(button, select)) {
+    flex-wrap: wrap;
+  }
+  [data-calc-root] .flex > select.flex-1 {
+    flex-basis: 100%;
+  }
+}
+/* About 200% on a phone */
+@media (max-width: 15.5em) {
+  main {
+    overflow-wrap: break-word;
+  }
+  main h1 {
+    min-width: 0;
+    font-size: 1.25rem;
+  }
+  main :is(li, label).flex > :is(div, span),
+  [data-calc-root] .justify-between > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  [data-calc-root] .flex:not(.flex-col, label):has(> .flex-1) {
+    flex-wrap: wrap;
+  }
+  [data-calc-root].p-6 {
+    padding: 1rem;
+  }
+  [data-calc-root] :is(.p-5, .p-6) {
+    padding: 0.75rem;
+  }
+}
+
+/* Which button is chosen shows only as a background, and neither paper nor Windows high contrast keeps those.
+   The text inside the button takes its colour from the button. */
+@media print, (forced-colors: active) {
+  :is(button[aria-pressed='true'], [role='tab'][aria-selected='true'], [role='radio'][aria-checked='true']) * {
+    color: inherit !important;
+  }
+}
+@media print {
+  [data-calc-root] :is(button[aria-pressed='true'], [role='tab'][aria-selected='true'], [role='radio'][aria-checked='true']) {
+    color: #000 !important;
+    font-weight: 700;
+    outline: 2px solid #000;
+  }
+}
+@media (forced-colors: active) {
+  [data-calc-root] button {
+    border: 1px solid ButtonBorder;
+  }
+  :is(button[aria-pressed='true'], [role='tab'][aria-selected='true'], [role='radio'][aria-checked='true']) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+}

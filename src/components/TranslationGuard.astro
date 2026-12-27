@@ -1,0 +1,191 @@
+---
+/**
+ * Keeps calculators right on a page the browser translates.
+ *
+ * Google Translate (Chrome, and the same library elsewhere) takes each text node out and puts <font> elements
+ * in its place; Safari puts in text nodes of its own; Firefox writes into the first text of a sentence and drops
+ * the others. React goes on updating the nodes it created, which are no longer on the page: a result keeps its
+ * old figure next to a new one, or React throws ("not a child of this node") and the calculator disappears.
+ * React issue: https://github.com/facebook/react/issues/11538
+ *
+ * So this script notes which nodes React had in an element before the translator changed it (held), and puts
+ * them back just before React adds or removes something there. Once React has finished, or has changed one of
+ * the texts, it shows copies of the new English text, which the translator then translates: it skips a node
+ * it has already done. A sentence is shown again as a whole, up to its block element, because a translation
+ * can move words between its parts.
+ *
+ * Google also misses a text that changes while its translation is on the way, as it does when you type: the
+ * figure for the first digit stayed. Such a text is shown again when the late translation arrives.
+ *
+ * React marks the nodes it creates with a __reactFiber key, so a text, <font> or inline element without one is
+ * a translator's. A page that is not translated keeps the browser's own methods: they are replaced at the
+ * first such node. Used on every page that has a React island (Layout, embed).
+ */
+---
+
+<script is:inline>
+  ;(function () {
+    var N = Node.prototype, remove = N.removeChild, insert = N.insertBefore, append = N.appendChild
+    var held = new WeakMap(), home = new WeakMap(), edited = new WeakMap(), ours = new WeakSet(), redo = new Set(), on = false
+    var INLINE = /^(A|ABBR|B|CODE|EM|I|SMALL|SPAN|STRONG|SUB|SUP)$/
+    var firefox = navigator.userAgent.indexOf('Firefox/') > -1
+    function here(h, el) { return h.put.some(function (n) { return n.parentNode === el }) }
+    // Back to the nodes React knows
+    function putBack(el) {
+      var h = held.get(el), next = null
+      held.delete(el)
+      h.put.forEach(function (n) { if (n.parentNode === el) remove.call(el, n) })
+      for (var i = h.kids.length - 1; i >= 0; i--) {
+        var n = h.kids[i]
+        if (n.parentNode !== el || n.nextSibling !== next) insert.call(el, n, next)
+        next = n
+      }
+    }
+    // Copies of React's texts in their places, for the translator
+    function show(el) {
+      var text = lone(el), put = []
+      if (held.has(el)) putBack(el)
+      if (text === null) return
+      if (text !== undefined) {
+        while (el.firstChild) remove.call(el, el.firstChild)
+        var fresh = document.createTextNode(text)
+        ours.add(fresh)
+        append.call(el, fresh)
+        return
+      }
+      var kids = Array.from(el.childNodes)
+      kids.forEach(function (n) {
+        if (n.nodeType !== 3 || translators(n) || (!firefox && !n.data.trim())) return
+        var copy = n.cloneNode()
+        follow(n, el)
+        insert.call(el, copy, n)
+        remove.call(el, n)
+        put.push(copy)
+      })
+      if (!put.length) return
+      start()
+      held.set(el, { kids: kids, put: put })
+    }
+    function showSentence(el) {
+      show(el)
+      if (held.has(el)) (function each(e) {
+        Array.from(e.children).forEach(function (c) { if (INLINE.test(c.nodeName)) { show(c); each(c) } })
+      })(el)
+    }
+    // The outermost element of the translated sentence that el is in
+    function sentence(el) {
+      var top = el
+      while (INLINE.test(el.nodeName) && el.parentElement) {
+        el = el.parentElement
+        if (held.has(el)) top = el
+      }
+      return top
+    }
+    function key(n, name) { return Object.keys(n).find(function (k) { return k.indexOf(name) === 0 }) }
+    // A lone text has no node of its own in React, which then simply replaces whatever is there. Null: not React's element
+    function lone(el) {
+      var props = key(el, '__reactProps'), text = props && el[props].children
+      return !props ? null : /string|number/.test(typeof text) ? String(text) : undefined
+    }
+    // Safari and Firefox copy an inline element when its words end up in two places
+    function translators(n) {
+      return n.nodeName === 'FONT' || ((n.nodeType === 3 || INLINE.test(n.nodeName)) && !key(n, '__reactFiber'))
+    }
+    // React is about to change what is inside el
+    function before(el) {
+      if (held.has(el)) { putBack(el); redo.add(el) }
+    }
+    function start() {
+      if (on) return
+      on = true
+      N.removeChild = function (c) {
+        if (translators(c)) return remove.call(this, c)
+        before(this)
+        return c.parentNode !== this ? c : remove.call(this, c)
+      }
+      N.insertBefore = function (n, ref) {
+        if (!translators(n)) { before(this); if (home.has(n)) before(home.get(n)) }
+        return insert.call(this, n, ref && ref.parentNode !== this ? null : ref)
+      }
+      N.appendChild = function (n) {
+        if (!translators(n)) { before(this); if (home.has(n)) before(home.get(n)) }
+        return append.call(this, n)
+      }
+    }
+    function follow(n, el) { home.set(n, el); seen.observe(n, { characterData: true }) }
+    // Firefox leaves no trace of the nodes it drops, so it gets copies before it starts
+    function copies(root) {
+      ;[root].concat(Array.from(root.querySelectorAll('*'))).forEach(function (el) { if (!held.has(el) && lone(el) === undefined) show(el) })
+    }
+    function inFirefox() { return firefox && !/^en/i.test(document.documentElement.lang) }
+    // The translator has changed el: work out what was there by undoing its steps, last one first
+    function note(el, steps) {
+      var put = [], gone = [], late = false, back = false, font = false, h = held.get(el), text = lone(el)
+      if (text === null) return
+      steps.forEach(function (s) {
+        s.addedNodes.forEach(function (n) {
+          if (n.parentNode !== el) return
+          if (translators(n)) put.push(n)
+          else if (home.has(n)) back = true
+        })
+        s.removedNodes.forEach(function (n) {
+          if (n.nodeName === 'FONT') font = true
+          if (n.parentNode === el || n.nodeType !== 3) return
+          if (!translators(n)) gone.push(n)
+          if (Date.now() - edited.get(n) < 2e4) late = true
+        })
+      })
+      if (late && put.some(function (n) { return n.nodeName === 'FONT' })) redo.add(el)
+      if (text !== undefined) {
+        held.delete(el)
+        // React has put a new figure in the middle of a sentence that Google translated
+        if (font && sentence(el) !== el && put.some(function (n) { return n.nodeType === 3 && !ours.has(n) })) redo.add(el)
+        return
+      }
+      // "Show original"
+      if (h && back && !here(h, el)) { held.delete(el); redo.add(el) }
+      if (h && put.length) h.put = h.put.concat(put)
+      // A text React added since then is followed too
+      if (h) gone.forEach(function (n) { if (h.kids.indexOf(n) > -1) follow(n, el) })
+      if (h || !put.length || !gone.length) return
+      start()
+      var kids = Array.from(el.childNodes)
+      steps.reverse().forEach(function (s) {
+        s.addedNodes.forEach(function (n) { var i = kids.indexOf(n); if (i > -1) kids.splice(i, 1) })
+        kids.splice.apply(kids, [s.previousSibling ? kids.indexOf(s.previousSibling) + 1 : 0, 0].concat(Array.from(s.removedNodes)))
+      })
+      held.set(el, { kids: kids, put: put })
+      gone.forEach(function (n) { follow(n, el) })
+    }
+    var seen = new MutationObserver(function (list) {
+      var steps = new Map(), again = new Set()
+      list.forEach(function (s) {
+        if (s.type === 'attributes') { if (inFirefox()) copies(document.body) }
+        else if (s.type === 'characterData') {
+          var n = s.target, el = n.parentNode
+          edited.set(n, Date.now())
+          if (home.has(n)) redo.add(home.get(n))
+          else if (!firefox && el && sentence(el) !== el && lone(el) === n.data) redo.add(el)
+        }
+        else if (steps.has(s.target)) steps.get(s.target).push(s)
+        else steps.set(s.target, [s])
+      })
+      steps.forEach(function (l, el) {
+        if (inFirefox()) l.forEach(function (s) {
+          s.addedNodes.forEach(function (n) { if (n.parentNode === el && !translators(n)) n.nodeType === 1 ? copies(n) : redo.add(el) })
+        })
+        note(el, l)
+      })
+      redo.forEach(function (el) {
+        if (el.isConnected) again.add(sentence(el))
+      })
+      redo = new Set()
+      again.forEach(showSentence)
+    })
+    function watch() {
+      seen.observe(document.body, { childList: true, characterData: true, subtree: true })
+      if (firefox) seen.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
+    }
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', watch) : watch()
+  })()
+</script>

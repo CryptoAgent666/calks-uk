@@ -82,7 +82,7 @@ export default function SpouseVisaCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {(Object.entries(ROUTES) as [Route, typeof ROUTES[Route]][]).map(([k, r]) => (
-          <button key={k} onClick={() => setRoute(k)} className={`px-4 py-3 rounded-xl text-sm font-medium border text-left ${route === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{r.label}</button>
+          <button aria-pressed={route === k} key={k} onClick={() => setRoute(k)} className={`px-4 py-3 rounded-xl text-sm font-medium border text-left ${route === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{r.label}</button>
         ))}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

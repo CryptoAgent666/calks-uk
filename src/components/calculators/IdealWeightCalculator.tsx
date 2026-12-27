@@ -65,12 +65,12 @@ export default function IdealWeightCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
         {(['male', 'female'] as Gender[]).map(g => (
-          <button key={g} type="button" onClick={() => setGender(g)} className={toggleCls(gender === g)}>{g === 'male' ? 'Male' : 'Female'}</button>
+          <button aria-pressed={gender === g} key={g} type="button" onClick={() => setGender(g)} className={toggleCls(gender === g)}>{g === 'male' ? 'Male' : 'Female'}</button>
         ))}
       </div>
       <div className="grid grid-cols-2 gap-2">
         {(['cm', 'ftin'] as Unit[]).map(u => (
-          <button key={u} type="button" onClick={() => setUnit(u)} className={toggleCls(unit === u)}>{u === 'cm' ? 'Height in cm' : 'Height in ft and in'}</button>
+          <button aria-pressed={unit === u} key={u} type="button" onClick={() => setUnit(u)} className={toggleCls(unit === u)}>{u === 'cm' ? 'Height in cm' : 'Height in ft and in'}</button>
         ))}
       </div>
       {unit === 'cm' ? (

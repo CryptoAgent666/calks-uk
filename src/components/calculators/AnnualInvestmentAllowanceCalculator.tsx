@@ -1,118 +1,135 @@
-import { useState, useMemo } from 'react'
-import { formatCurrency } from '@/utils'
+import { useState } from 'react'
+import { formatCurrency, typedNumber, ukCorporationTax, ukPersonalAllowance } from '@/utils'
+import { class4WithAnnualMaximum } from '@/utils/class4'
+import { incomeTaxFor, type TaxRegion } from '@/data/scottish-income-tax'
 
-const AIA_LIMIT = 1_000_000
+const AIA_LIMIT = 1_000_000 // for a 12-month accounting period; scaled by length for a shorter one
 const WDA_MAIN = 0.14 // main pool from April 2026
 const WDA_SPECIAL = 0.06
 
 type BusinessType = 'company' | 'unincorporated'
 type AssetType = 'main' | 'special'
-
-// Marginal rates at which the allowance saves tax. For sole traders and partners, capital allowances
-// also reduce the profits that Class 4 NI is charged on (2026/27: 6% from £12,570 to £50,270, 2% above),
-// so each rate is income tax plus Class 4. Scottish rates apply to non-savings income of Scottish
-// taxpayers; Class 4 is UK-wide.
-const TAX_RATES: Record<BusinessType, { value: string; rate: number; label: string }[]> = {
-  company: [
-    { value: 'ct-small', rate: 19, label: '19% (small profits, up to £50k)' },
-    { value: 'ct-marginal', rate: 26.5, label: '26.5% (marginal relief, £50k-£250k)' },
-    { value: 'ct-main', rate: 25, label: '25% (main rate, over £250k)' },
-  ],
-  unincorporated: [
-    { value: 'basic', rate: 26, label: '26% (20% basic rate + 6% Class 4 NI)' },
-    { value: 'higher', rate: 42, label: '42% (40% higher rate + 2% Class 4 NI)' },
-    { value: 'taper', rate: 62, label: '62% (£100k-£125,140, allowance taper 60% + 2% Class 4 NI)' },
-    { value: 'additional', rate: 47, label: '47% (45% additional rate + 2% Class 4 NI)' },
-    { value: 'sc-basic', rate: 26, label: 'Scotland 26% (20% basic rate + 6% Class 4 NI)' },
-    { value: 'sc-intermediate', rate: 27, label: 'Scotland 27% (21% intermediate rate + 6% Class 4 NI)' },
-    { value: 'sc-higher-6', rate: 48, label: 'Scotland 48% (42% higher rate + 6% Class 4 NI, profits up to £50,270)' },
-    { value: 'sc-higher-2', rate: 44, label: 'Scotland 44% (42% higher rate + 2% Class 4 NI, profits over £50,270)' },
-    { value: 'sc-advanced', rate: 47, label: 'Scotland 47% (45% advanced rate + 2% Class 4 NI)' },
-    { value: 'sc-top', rate: 50, label: 'Scotland 50% (48% top rate + 2% Class 4 NI)' },
-  ],
-}
+type Bought = '2026' | '2027'
 
 /**
  * Year-one relief on plant and machinery (2026/27).
  * The first £1M gets the AIA at 100%. Spend above that gets, if new and unused:
  * companies, full expensing (100%) on main-rate assets or the 50% FYA on
- * special-rate assets; sole traders and partnerships, the 40% FYA on main-rate
- * assets (from 1 January 2026). Where an FYA is claimed the balance goes into
- * the pool and earns writing down allowances from the next period. Anything
- * else goes straight into the pool at 14% (main) or 6% (special).
+ * special-rate assets; sole traders and partnerships, the FYA on main-rate
+ * assets (40% from 1 January 2026, 50% from 1 January 2027 in Finance Bill 2026-27).
+ * Where an FYA is claimed the balance goes into the pool and earns writing down
+ * allowances from the next period. Anything else goes straight into the pool at
+ * 14% (main) or 6% (special). The AIA limit and the writing down rates are scaled
+ * for a period shorter than 12 months; first-year allowances are not.
  */
-function calculate(spending: number, taxRate: number, businessType: BusinessType = 'company', assetType: AssetType = 'main', isNew = true) {
-  const aiaClaimable = Math.min(spending, AIA_LIMIT)
-  const remainder = Math.max(0, spending - AIA_LIMIT)
+function calculateRelief(spending: number, businessType: BusinessType, assetType: AssetType, isNew: boolean, months: number, bought: Bought) {
+  const limit = AIA_LIMIT * months / 12
+  const aiaClaimable = Math.min(spending, limit)
+  const remainder = spending - aiaClaimable
+  const mainFya = bought === '2027' ? 50 : 40
 
-  let remainderRate = assetType === 'main' ? WDA_MAIN : WDA_SPECIAL
-  let remainderLabel = assetType === 'main' ? 'Writing down allowance (14%)' : 'Writing down allowance (6%)'
+  let remainderRate = (assetType === 'main' ? WDA_MAIN : WDA_SPECIAL) * months / 12
+  let remainderLabel = `Writing down allowance (${assetType === 'main' ? 14 : 6}% a year)`
   if (isNew && businessType === 'company' && assetType === 'main') {
     remainderRate = 1
     remainderLabel = 'Full expensing (100%)'
-  } else if (isNew && businessType === 'company' && assetType === 'special') {
+  } else if (isNew && businessType === 'company') {
     remainderRate = 0.5
     remainderLabel = 'First-year allowance (50%)'
-  } else if (isNew && businessType === 'unincorporated' && assetType === 'main') {
-    remainderRate = 0.4
-    remainderLabel = 'First-year allowance (40%)'
+  } else if (isNew && assetType === 'main') {
+    remainderRate = mainFya / 100
+    remainderLabel = `First-year allowance (${mainFya}%)`
   }
 
   const reliefOnRemainder = remainder * remainderRate
   const totalRelief = aiaClaimable + reliefOnRemainder
-  const leftInPool = spending - totalRelief
-  const taxSaving = totalRelief * (taxRate / 100)
-  const effectiveDiscount = spending > 0 ? (taxSaving / spending) * 100 : 0
-
-  return { aiaClaimable, remainder, remainderLabel, reliefOnRemainder, totalRelief, leftInPool, taxSaving, effectiveDiscount }
+  return { limit, aiaClaimable, remainder, remainderLabel, reliefOnRemainder, totalRelief, leftInPool: spending - totalRelief }
 }
 
+// Tax on the profit, so the saving is the difference between two bills and crosses every band correctly.
+// Company: the £50,000 and £250,000 limits shrink with the period. Sole trader or partner: Income Tax
+// on profit plus other income, and Class 4 National Insurance on the profit, held to the yearly maximum
+// if the reader also pays National Insurance on a salary.
+const companyTax = (profit: number, months: number) => ukCorporationTax(profit * 12 / months) * months / 12
+const personalTax = (profit: number, salary: number, other: number, region: TaxRegion) => incomeTaxFor(region, profit + salary + other) + class4WithAnnualMaximum(profit, salary).class4
+
+const moneyClass = 'w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const selectClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+
+const Money = ({ label, value, onChange, hint }: { label: string; value: string; onChange: (v: string) => void; hint?: string }) => (
+  <div><label className="block text-sm font-medium mb-2">{label}</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={value} onChange={(e) => onChange(e.target.value)} className={moneyClass} aria-label={label} /></div>{hint && <p className="text-xs text-muted-foreground mt-1">{hint}</p>}</div>
+)
+
 export default function AnnualInvestmentAllowanceCalculator() {
-  const [spending, setSpending] = useState('50000')
+  const [spending, setSpending] = useState('80000')
+  const [profitText, setProfitText] = useState('150000')
+  const [salaryText, setSalaryText] = useState('0')
+  const [otherText, setOtherText] = useState('0')
   const [businessType, setBusinessType] = useState<BusinessType>('company')
+  const [region, setRegion] = useState<TaxRegion>('ruk')
   const [assetType, setAssetType] = useState<AssetType>('main')
   const [isNew, setIsNew] = useState(true)
-  const [taxRate, setTaxRate] = useState('ct-small')
+  const [monthsText, setMonthsText] = useState('12')
+  const [bought, setBought] = useState<Bought>('2026')
 
-  const changeBusinessType = (type: BusinessType) => {
-    setBusinessType(type)
-    setTaxRate(TAX_RATES[type][0].value)
-  }
+  const isCompany = businessType === 'company'
+  const s = Math.max(0, typedNumber(spending))
+  const profit = Math.max(0, typedNumber(profitText))
+  const salary = isCompany ? 0 : Math.max(0, typedNumber(salaryText))
+  const other = isCompany ? 0 : Math.max(0, typedNumber(otherText))
+  const months = Math.min(12, Math.max(1, Math.round(parseFloat(monthsText) || 12)))
+  const result = calculateRelief(s, businessType, assetType, isNew, months, bought)
 
-  const s = parseFloat(spending.replace(/[£,\s]/g, '')) || 0
-  const t = TAX_RATES[businessType].find((r) => r.value === taxRate)?.rate ?? 0
-  const result = useMemo(() => calculate(s, t, businessType, assetType, isNew), [s, t, businessType, assetType, isNew])
-  const selectClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+  const used = Math.min(result.totalRelief, profit)
+  const loss = result.totalRelief - used
+  const tax = (p: number) => isCompany ? companyTax(p, months) : personalTax(p, salary, other, region)
+  const taxBefore = tax(profit)
+  const taxAfter = tax(profit - used)
+  const taxSaving = taxBefore - taxAfter
+  // The part of the claim that only removes profit already covered by the Personal Allowance
+  const incomeAfter = profit - used + salary + other
+  const insideAllowance = isCompany ? 0 : Math.min(used, Math.max(0, ukPersonalAllowance(incomeAfter) - incomeAfter))
+  const datesMatter = !isCompany && assetType === 'main' && isNew && result.remainder > 0
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Capital Spending (plant & machinery)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={spending} onChange={(e) => setSpending(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Capital Spending (plant & machinery)" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Business Type</label><select value={businessType} onChange={(e) => changeBusinessType(e.target.value as BusinessType)} className={selectClass} aria-label="Business Type"><option value="company">Limited company</option><option value="unincorporated">Sole trader or partnership</option></select></div>
+        <Money label="Capital Spending (plant & machinery)" value={spending} onChange={setSpending} />
+        <div><label className="block text-sm font-medium mb-2">Business Type</label><select value={businessType} onChange={(e) => setBusinessType(e.target.value as BusinessType)} className={selectClass} aria-label="Business Type"><option value="company">Limited company</option><option value="unincorporated">Sole trader or partner</option></select></div>
+        <Money label="Taxable Profit Before This Claim" value={profitText} onChange={setProfitText} hint={isCompany ? 'For the accounting period' : 'For the tax year. In a partnership, type your share of the profit and of the spending'} />
+        {!isCompany && <Money label="Salary From a Job" value={salaryText} onChange={setSalaryText} hint="Before tax. It can cap your Class 4 National Insurance" />}
+        {!isCompany && <Money label="Other Income (pension, rent)" value={otherText} onChange={setOtherText} />}
+        {!isCompany && <div><label className="block text-sm font-medium mb-2">Where You Pay Income Tax</label><select value={region} onChange={(e) => setRegion(e.target.value as TaxRegion)} className={selectClass} aria-label="Where You Pay Income Tax"><option value="ruk">England, Wales or Northern Ireland</option><option value="scotland">Scotland</option></select></div>}
         <div><label className="block text-sm font-medium mb-2">Asset Type</label><select value={assetType} onChange={(e) => setAssetType(e.target.value as AssetType)} className={selectClass} aria-label="Asset Type"><option value="main">Main rate (machinery, vans, IT)</option><option value="special">Special rate (integral features)</option></select></div>
-        <div><label className="block text-sm font-medium mb-2">{businessType === 'company' ? 'Corporation Tax Rate' : 'Income Tax + Class 4 NI Rate'}</label><select value={taxRate} onChange={(e) => setTaxRate(e.target.value)} className={selectClass} aria-label={businessType === 'company' ? 'Corporation Tax Rate' : 'Income Tax and Class 4 NI Rate'}>{TAX_RATES[businessType].map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Accounting Period (months)</label><input type="number" min="1" max="12" value={monthsText} onChange={(e) => setMonthsText(e.target.value)} className={selectClass} aria-label="Accounting Period (months)" /></div>
+        {datesMatter && <div><label className="block text-sm font-medium mb-2">When You Bought It</label><select value={bought} onChange={(e) => setBought(e.target.value as Bought)} className={selectClass} aria-label="When You Bought It"><option value="2026">In 2026 (40%)</option><option value="2027">From January 2027 (50%)</option></select><p className="text-xs text-muted-foreground mt-1">The 50% rate is for spending from 1 January 2027. It is in the Finance Bill and not yet law</p></div>}
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={isNew} onChange={(e) => setIsNew(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Assets are new and unused (needed for full expensing and first-year allowances, not for the AIA)</span></label>
 
-      {s > 0 && (
+      {s > 0 && profitText.trim() !== '' && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center">
             <p className="text-sm text-muted-foreground">Tax Saving (year 1)</p>
-            <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.taxSaving)}</p>
-            <p className="text-sm text-muted-foreground mt-1">Effective discount: {result.effectiveDiscount.toFixed(0)}% off purchase price</p>
+            <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(taxSaving)}</p>
+            <p className="text-sm text-muted-foreground mt-1">{(taxSaving / s * 100).toFixed(1)}% of the cost. {isCompany ? 'Corporation Tax falls' : 'Income Tax and Class 4 NI fall'} from {formatCurrency(taxBefore)} to {formatCurrency(taxAfter)}</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">AIA Claimed (100%)</p><p className="text-lg font-bold">{formatCurrency(result.aiaClaimable)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Above £1M: {result.remainderLabel}</p><p className="text-lg font-bold">{formatCurrency(result.reliefOnRemainder)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Above {formatCurrency(result.limit)}: {result.remainderLabel}</p><p className="text-lg font-bold">{formatCurrency(result.reliefOnRemainder)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Total Relief (year 1)</p><p className="text-lg font-bold">{formatCurrency(result.totalRelief)}</p></div>
           </div>
-          {result.leftInPool > 0 && <p className="text-sm text-muted-foreground">{formatCurrency(result.leftInPool)} goes into the {assetType === 'main' ? 'main pool (14% a year on the reducing balance, 12% for periods beginning on or after 1 April 2027 for Corporation Tax or 6 April 2027 for Income Tax)' : 'special rate pool (6% a year on the reducing balance)'} for later years.</p>}
-          <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>AIA gives 100% relief on the first £{AIA_LIMIT.toLocaleString('en-GB')} of qualifying plant and machinery each year, for companies, sole traders and partnerships whose members are all individuals (a partnership with a company as a member gets none). Companies controlled by the same person share one AIA, as do unincorporated businesses controlled by the same person that share premises or carry on similar activities, and no AIA is given in the period a business closes. For sole traders and partners the saving includes Class 4 NI, which is charged on profits after capital allowances. Above that limit, new main-rate assets get full expensing (companies) or a 40% first-year allowance (sole traders and partnerships, from 1 January 2026), and new special-rate assets bought by a company get 50%. Cars are excluded. The saving assumes your profit is at least as large as the allowances. If it is not, the excess becomes a loss to carry forward or back.</p>
-            <p className="mt-2">This calculator takes no purchase date, so it uses the current 40% and 14% rates. Announced at Budget 2026: the 40% first-year allowance rises to 50% for expenditure incurred on or after 1 January 2027, so £200,000 above the AIA limit would get £100,000 of first-year relief rather than £80,000. The main pool rate falls to 12% for chargeable periods beginning on or after 1 April 2027 (Corporation Tax) or 6 April 2027 (Income Tax), with a hybrid rate for a period that straddles the date. The AIA limit and the 6% special rate are unchanged. The <a href="/calculator/capital-allowances-calculator/" className="text-primary underline">capital allowances calculator</a> takes a purchase date and applies these changes by date.</p>
-          </div>
+          {loss > 0 && <p className="rounded-xl border border-border p-3 text-sm">The allowances are {formatCurrency(loss)} more than the profit. That part becomes a loss, and is not in the saving above. {isCompany ? 'You can carry it forward or back.' : 'You can set it against your other income of the same tax year or the year before, within limits, or carry it forward.'}</p>}
+          {insideAllowance > 0 && <p className="rounded-xl border border-border p-3 text-sm">{formatCurrency(insideAllowance)} of the claim only removes profit your Personal Allowance already covers, so it saves no Income Tax. You can claim less AIA and put the rest in the pool for later years.</p>}
+          {result.leftInPool > 0 && <p className="text-sm text-muted-foreground">{formatCurrency(result.leftInPool)} goes into the {assetType === 'main' ? 'main pool (14% a year on the reducing balance, planned to be 12% for periods beginning on or after 1 April 2027 for Corporation Tax or 6 April 2027 for Income Tax)' : 'special rate pool (6% a year on the reducing balance)'} for later years.</p>}
         </div>
       )}
+      <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
+        <p>The AIA gives 100% relief on the first £1,000,000 of qualifying plant and machinery in a 12-month period, for companies, sole traders and partnerships whose members are all individuals (a partnership with a company as a member gets none). In a partnership the limit covers all the partners together. Companies controlled by the same person share one AIA, as do unincorporated businesses controlled by the same person that share premises or carry on similar activities. No AIA is given in the period a business closes. Cars are excluded.</p>
+        {isCompany
+          ? <p>If your company has associated companies, the £50,000 and £250,000 Corporation Tax limits are divided between them and the saving will differ from this.</p>
+          : <p>If you use the cash basis, the default since 6 April 2024, you do not claim the AIA: equipment other than a car is an ordinary business expense when you pay for it.</p>}
+        <p>For later years, cars and purchase dates, use the <a href="/calculator/capital-allowances-calculator/" className="text-primary underline">capital allowances calculator</a>.</p>
+      </div>
     </div>
   )
 }

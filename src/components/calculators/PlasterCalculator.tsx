@@ -46,7 +46,7 @@ export default function PlasterCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {(Object.entries(COVERAGE) as [PlasterType, typeof COVERAGE[PlasterType]][]).map(([k, v]) => (
-          <button key={k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+          <button aria-pressed={type === k} key={k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
             <div className="font-medium">{v.name}</div>
             <div className={`text-xs ${type === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{v.thickness} &middot; {v.sqmPerBag} m²/bag</div>
           </button>

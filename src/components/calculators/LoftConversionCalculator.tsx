@@ -43,7 +43,7 @@ export default function LoftConversionCalculator() {
         <label className="block text-sm font-medium mb-2">Conversion Type</label>
         <div className="grid grid-cols-2 gap-2">
           {(Object.entries(TYPES) as [ConversionType, typeof TYPES[ConversionType]][]).map(([k, v]) => (
-            <button key={k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+            <button aria-pressed={type === k} key={k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
               <div className="font-medium">{v.name}</div>
               <div className={`text-xs ${type === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>£{(v.costRange[0]/1000).toFixed(1).replace('.0', '')}K–£{(v.costRange[1]/1000).toFixed(0)}K{v.planningNeeded ? ' • Planning usually req.' : ' • Permitted dev. within limits'}</div>
             </button>

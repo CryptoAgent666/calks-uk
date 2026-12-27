@@ -42305,7 +42305,7 @@
     },
     {
       "key": "brightmine_median_pay_award",
-      "value": "3.2",
+      "value": 3.3,
       "unit": "%",
       "law": "Brightmine pay trends (market data)",
       "theme": "employment",
@@ -42319,12 +42319,15 @@
       "source_url": "https://www.brightmine.com/uk/resources/total-rewards/pay-trends/",
       "status": "current",
       "change_frequency": "monthly",
-      "note": "Three months to October 2026.",
-      "official_value": "3.2",
+      "note": "Three months to November 2026.",
+      "official_value": "3.3",
       "confidence": "medium",
       "changes_next_fy": "Monthly",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 24 2026-12-02, checked at source"
+      "verified_date": "2026-12-27",
+      "verify_method": "calkcheck round 42 2026-12-27, Personnel Today report",
+      "verified": "2026-12-27",
+      "next_change": "monthly",
+      "source_url_2": "https://www.personneltoday.com/hr/pay-awards-inflation-2026-2027-brightmine-ons/"
     },
     {
       "key": "ons_regular_pay_growth",
@@ -56971,10 +56974,390 @@
       "next_change": "6 April 2027",
       "verified": "2026-12-27",
       "confidence": "high"
+    },
+    {
+      "key": "homes_england_shared_ownership_mortgage_share",
+      "value": "30 of the income left after tax, commitments, rent and service charge (rent tested for five yearly rises of 5% on a CPI lease or 6% on an RPI lease)",
+      "unit": "%",
+      "law": "Capital Funding Guide 6.7.3 to 6.7.8, since 1 August 2024",
+      "theme": "shared ownership",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SharedOwnershipMortgageAffordabilityCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/capital-funding-guide/1-help-to-buy-shared-ownership",
+      "status": "current",
+      "note": "England outside London only.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "london_shared_ownership_housing_cost_share",
+      "value": "40 of net household income on mortgage, rent and service charge; higher if adviser, lender and provider agree",
+      "unit": "%",
+      "law": "GLA Capital Funding Guide 4.1.95 to 4.1.97",
+      "theme": "shared ownership",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SharedOwnershipMortgageAffordabilityCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.london.gov.uk/media/107034/download",
+      "status": "current",
+      "note": "Edition of 5 February 2025.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "wales_shared_ownership_income_limit",
+      "value": "60000",
+      "unit": "GBP a year",
+      "law": "Welsh Government",
+      "theme": "shared ownership",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SharedOwnershipMortgageAffordabilityCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.wales/shared-ownership-wales/eligibility",
+      "status": "current",
+      "change_frequency": "irregular",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "scotland_new_supply_shared_equity_share",
+      "value": "60 to 80 of the cost of a new build, usually; Open Market Shared Equity closed to applications for 2026 to 2027",
+      "unit": "%",
+      "law": "mygov.scot",
+      "theme": "shared ownership",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SharedOwnershipMortgageAffordabilityCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.mygov.scot/new-supply-shared-equity-scheme/how-it-works",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "uc_spousal_maintenance_taper",
+      "value": "falls by 1 for every 1 of spousal maintenance",
+      "unit": "GBP",
+      "law": "Universal Credit Regulations 2013, reg 66(1)(d)",
+      "theme": "family",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SpousalMaintenanceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2013/376/regulation/66",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "scotland_periodical_allowance_limit",
+      "value": "3 years for dependency support; longer for serious financial hardship or the cost of caring for a child under 16",
+      "law": "Family Law (Scotland) Act 1985 s9(1)(c) to (e), s13",
+      "theme": "family",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SpousalMaintenanceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1985/37/section/13",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "cgt_final_period_exemption_care",
+      "value": "36 for a disabled owner or one in a care home, otherwise 9",
+      "unit": "months",
+      "law": "TCGA 1992 s225E",
+      "theme": "capital gains",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PropertyCGTCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-sell-home/absence-from-home",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "employers_liability_example_rates",
+      "value": "0.15 office / 1.80 site trades / 4.50 roofers",
+      "unit": "GBP per 100 GBP of wages",
+      "law": "Archdesk",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EmployersLiabilityCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://archdesk.com/glossary/employers-liability-insurance",
+      "status": "current",
+      "change_frequency": "irregular",
+      "note": "Examples only: the reader types the rate from a quote. Swoop example premiums in the same tool.",
+      "verified": "2026-12-27",
+      "confidence": "medium"
+    },
+    {
+      "key": "aia_special_rate_and_wda_plan_2027",
+      "value": "first-year allowance 50 from 1 January 2027, writing-down allowance 12",
+      "unit": "%",
+      "law": "Finance Bill 2026-27",
+      "theme": "capital allowances",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AnnualInvestmentAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/capital-allowances",
+      "status": "current",
+      "next_change": "Royal Assent, spring 2027",
+      "note": "Not yet law. The tool labels the 50% rate as such.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "sole_trader_loss_relief_limit",
+      "value": "higher of 50000 and 25% of income",
+      "unit": "GBP",
+      "law": "HS227",
+      "theme": "income tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/AnnualInvestmentAllowanceCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/losses-hs227-self-assessment-helpsheet/hs227-losses-2026",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "A loss can be set against other income of the same year or the year before.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "klarna_late_fee",
+      "value": "lower of 5 GBP and 25% of the instalment, at most twice for each instalment",
+      "law": "MoneySavingExpert, 15 September 2026",
+      "theme": "consumer credit",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BNPLCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.moneysavingexpert.com/loans/buy-now-pay-later/",
+      "status": "current",
+      "change_frequency": "irregular",
+      "note": "PayPal and Zilch charge none. Clearpay: 6 GBP, and 6 GBP more after 7 days.",
+      "verified": "2026-12-27",
+      "confidence": "medium"
+    },
+    {
+      "key": "tps_early_retirement_factors_er7",
+      "value": "55 0.637 / 56 0.663 / 57 0.691 / 58 0.721 / 59 0.753 / 60 0.787 / 61 0.824 / 62 0.863 / 63 0.906 / 64 0.952 for a Normal Pension Age of 65; 60 with 68 gives 0.716",
+      "law": "GAD table x-407 (ER7); leavers x-408 (ER8)",
+      "theme": "pensions",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TeachersPensionCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://gadfactorguidancehub.co.uk/",
+      "status": "current",
+      "change_frequency": "irregular",
+      "next_change": "April 2027",
+      "note": "Leavers lose more: 0.676 at 60 with 68.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "tps_minimum_pension_age_2028",
+      "value": "55 for members who joined by 3 November 2021, 57 for later joiners from 6 April 2028",
+      "law": "Teachers' Pensions",
+      "theme": "pensions",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TeachersPensionCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.teacherspensions.co.uk/members/planning-retirement/types-of-retirement/early-retirement.aspx",
+      "status": "current",
+      "next_change": "6 April 2028",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "plan2_first_repayment_date",
+      "value": "6 April 2016",
+      "law": "Education (Student Loans) (Repayment) (Amendment) (No 2) Regulations 2012 reg 5",
+      "theme": "student loans",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentLoanEarlyRepayCalculator.tsx",
+        "src/components/calculators/StudentLoanTotalCostCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2012/1309/regulation/5/made",
+      "status": "current",
+      "note": "No refund of voluntary repayments.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "pupil_premium_ever_6",
+      "value": "6",
+      "unit": "years after a child last had targeted free meals",
+      "law": "DfE",
+      "theme": "schools",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FreeschoolMealsCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/pupil-premium/pupil-premium",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "nhs_night_enhancement_whole_shift",
+      "value": "whole shift if more than half of a weekday night shift falls between 8pm and 6am",
+      "law": "NHS Terms and Conditions 2.10, 2.11",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NightShiftCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nhsemployers.org/publications/tchandbook",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "night_work_under_18",
+      "value": "not between 10pm and 6am (or 11pm and 7am), with exceptions",
+      "law": "GOV.UK night working hours",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NightShiftCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/night-working-hours",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "sacn_physical_activity_levels",
+      "value": "1.49 less active / 1.63 middle / 1.78 more active",
+      "unit": "times BMR",
+      "law": "SACN Dietary Reference Values for Energy 2011",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CalorieCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://assets.publishing.service.gov.uk/media/5a7edb37ed915d74e33f2d8f/SACN_Dietary_Reference_Values_for_Energy.pdf",
+      "status": "current",
+      "note": "Shown beside the older activity factors, which the tool keeps.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "boiler_combi_average_2026",
+      "value": "2300 (Heatable median, first half of 2026) to 3000 (Checkatrade, October 2026)",
+      "unit": "GBP fitted",
+      "law": "Heatable, Checkatrade",
+      "theme": "home",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BoilerReplacementCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.checkatrade.com/blog/cost-guides/new-boiler-cost/",
+      "status": "current",
+      "change_frequency": "irregular",
+      "note": "Read in search results only. Checkatrade puts a change from a system or regular boiler at about 4000.",
+      "verified": "2026-12-27",
+      "confidence": "medium"
     }
   ],
   "status_summary": {
-    "current": 2444,
+    "current": 2463,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

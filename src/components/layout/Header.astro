@@ -81,7 +81,7 @@ const MORE_CATEGORIES: CategoryId[] = ['investment', 'benefits', 'auto', 'health
   </div>
 
   <!-- Mobile Nav -->
-  <div id="mobile-menu" class="hidden border-t border-border lg:hidden">
+  <div id="mobile-menu" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border lg:hidden">
     <div class="mx-auto max-w-7xl px-4 py-4 space-y-1">
       {[...NAV_CATEGORIES, ...MORE_CATEGORIES].map((catId) => (
         <a

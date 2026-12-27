@@ -46,7 +46,7 @@ export default function EVChargingCalculator() {
         <div><label className="block text-sm font-medium mb-2">Public Rate (p/kWh)</label><input type="number" min="0" step="1" value={publicRate} onChange={(e) => setPublicRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Public Rate (p/kWh)" />
           <div className="flex gap-2 mt-2">
             {[{ l: 'Standard', v: EV_PUBLIC_STANDARD_P }, { l: 'Rapid', v: EV_PUBLIC_RAPID_P }].map(o => (
-              <button key={o.l} type="button" onClick={() => setPublicRate(String(o.v))} className={`flex-1 px-2 py-2.5 rounded-xl text-sm font-medium transition-colors border ${pub === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l} {o.v}p</button>
+              <button aria-pressed={pub === o.v} key={o.l} type="button" onClick={() => setPublicRate(String(o.v))} className={`flex-1 px-2 py-2.5 rounded-xl text-sm font-medium transition-colors border ${pub === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l} {o.v}p</button>
             ))}
           </div>
         </div>

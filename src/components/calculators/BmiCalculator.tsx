@@ -97,7 +97,7 @@ export default function BmiCalculator() {
       {/* Unit Toggle */}
       <div className="grid grid-cols-2 gap-2">
         {(['metric', 'imperial'] as Unit[]).map((u) => (
-          <button
+          <button aria-pressed={unit === u}
             key={u}
             type="button"
             onClick={() => setUnit(u)}

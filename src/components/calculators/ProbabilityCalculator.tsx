@@ -119,7 +119,7 @@ export default function ProbabilityCalculator() {
         <h3 className="font-semibold">Event Probability</h3>
         <div className="grid grid-cols-2 gap-2">
           {([{ v: 'independent' as Relation, l: 'Independent' }, { v: 'exclusive' as Relation, l: 'Mutually Exclusive' }]).map((o) => (
-            <button key={o.v} onClick={() => setRelation(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${relation === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
+            <button aria-pressed={relation === o.v} key={o.v} onClick={() => setRelation(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${relation === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
           ))}
         </div>
         <div className="grid grid-cols-2 gap-4">

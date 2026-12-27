@@ -3,104 +3,92 @@ import { formatCurrency } from '@/utils'
 
 type Jurisdiction = 'ew' | 'scotland' | 'ni'
 
-// Rules of thumb only. Neither England and Wales (Matrimonial Causes Act 1973
-// s.25/25A) nor Scotland sets a formula for spousal maintenance: the shares of the
-// income gap and the "half the marriage" term below are illustrative heuristics.
-const SHARE_LOW = 0.20
-const SHARE_MID = 0.25
-const SHARE_HIGH = 0.33
+// No nation sets a formula. Courts look at what each side needs, what each has, and what the payer can afford:
+// Matrimonial Causes Act 1973 s.25 and the Family Justice Council guide "Sorting out Finances on Divorce" (2024),
+// pages 34 to 36. This tool does that sum: the shortfall in the receiver's budget, limited to what the payer
+// has left after their own budget and child maintenance.
 // Family Law (Scotland) Act 1985 s.9(1)(d): support for a financially dependent
 // spouse to adjust to the loss of support runs for no more than 3 years from divorce.
 const SCOTLAND_DEPENDENCY_CAP = 3
 
 const parseAmount = (v: string) => Math.max(0, parseFloat(v.replace(/[,£\s]/g, '')) || 0)
 
-function calculate(higherIncome: number, lowerIncome: number, yearsMarried: number, jurisdiction: Jurisdiction, youngestAge: number | null) {
-  const incomeDiff = Math.max(0, higherIncome - lowerIncome)
-  const low = incomeDiff * SHARE_LOW
-  const mid = incomeDiff * SHARE_MID
-  const high = incomeDiff * SHARE_HIGH
-
-  // Rule-of-thumb term: half the length of the marriage, rounded up. No rule in
-  // law ties the term to the length of the marriage.
-  const halfMarriage = Math.ceil(yearsMarried / 2)
-  const capped = jurisdiction === 'scotland' && halfMarriage > SCOTLAND_DEPENDENCY_CAP
-  const duration = jurisdiction === 'scotland' ? Math.min(halfMarriage, SCOTLAND_DEPENDENCY_CAP) : halfMarriage
-  const yearsToYoungest18 = youngestAge === null ? null : Math.max(0, 18 - youngestAge)
-
-  return { low, mid, high, duration, capped, yearsToYoungest18, monthlyLow: low / 12, monthlyMid: mid / 12, monthlyHigh: high / 12, incomeDiff }
+function calculate(payerIncome: number, payerBudget: number, receiverIncome: number, receiverBudget: number, childMaintenance: number, years: number) {
+  const shortfall = Math.max(0, receiverBudget - receiverIncome - childMaintenance)
+  const spare = Math.max(0, payerIncome - payerBudget - childMaintenance)
+  const monthly = Math.min(shortfall, spare)
+  return { shortfall, spare, monthly, unmet: shortfall - monthly, payerLeft: spare - monthly, total: monthly * 12 * years }
 }
 
 export default function SpousalMaintenanceCalculator() {
-  const [higher, setHigher] = useState('60000')
-  const [lower, setLower] = useState('20000')
-  const [years, setYears] = useState('10')
+  const [payerIncome, setPayerIncome] = useState('3900')
+  const [payerBudget, setPayerBudget] = useState('2300')
+  const [receiverIncome, setReceiverIncome] = useState('1500')
+  const [receiverBudget, setReceiverBudget] = useState('2800')
+  const [child, setChild] = useState('500')
+  const [years, setYears] = useState('4')
   const [jurisdiction, setJurisdiction] = useState<Jurisdiction>('ew')
-  const [children, setChildren] = useState(true)
-  const [youngest, setYoungest] = useState('8')
 
-  const h = parseAmount(higher)
-  const l = parseAmount(lower)
-  const y = Math.max(0, parseInt(years) || 0)
-  const ya = youngest.trim() === '' ? null : Math.min(25, Math.max(0, parseInt(youngest) || 0))
-  const result = useMemo(() => calculate(h, l, y, jurisdiction, children ? ya : null), [h, l, y, jurisdiction, children, ya])
+  const pi = parseAmount(payerIncome)
+  const pb = parseAmount(payerBudget)
+  const ri = parseAmount(receiverIncome)
+  const rb = parseAmount(receiverBudget)
+  const cm = parseAmount(child)
+  const y = Math.min(60, Math.max(0, parseFloat(years) || 0))
+  const result = useMemo(() => calculate(pi, pb, ri, rb, cm, y), [pi, pb, ri, rb, cm, y])
 
   const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
-  const moneyClass = 'w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+  const money = (label: string, value: string, set: (v: string) => void) => (
+    <div><label className="block text-sm font-medium mb-2">{label}</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={value} onChange={(e) => set(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={label} /></div></div>
+  )
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Higher Earner Net Income (a year)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={higher} onChange={(e) => setHigher(e.target.value)} className={moneyClass} aria-label="Higher Earner Net Income (a year)" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Lower Earner Net Income (a year)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={lower} onChange={(e) => setLower(e.target.value)} className={moneyClass} aria-label="Lower Earner Net Income (a year)" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Years Married</label><input type="number" min="0" max="60" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Years Married" /></div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {money('Payer: take-home income a month', payerIncome, setPayerIncome)}
+        {money('Payer: living costs a month', payerBudget, setPayerBudget)}
+        {money('Receiver: take-home income a month', receiverIncome, setReceiverIncome)}
+        {money('Receiver: living costs a month', receiverBudget, setReceiverBudget)}
+        {money('Child maintenance a month', child, setChild)}
+        <div><label className="block text-sm font-medium mb-2">Years it would be paid</label><input type="number" min="0" max="60" step="any" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Years it would be paid" /></div>
         <div><label className="block text-sm font-medium mb-2">Where the divorce is</label><select value={jurisdiction} onChange={(e) => setJurisdiction(e.target.value as Jurisdiction)} className={inputClass} aria-label="Where the divorce is"><option value="ew">England &amp; Wales</option><option value="scotland">Scotland</option><option value="ni">Northern Ireland</option></select></div>
       </div>
-      <div className="flex flex-wrap items-center gap-4">
-        <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={children} onChange={(e) => setChildren(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Dependent children</span></label>
-        {children && (
-          <div className="flex items-center gap-2"><label htmlFor="sm-youngest" className="text-sm">Youngest child&apos;s age</label><input id="sm-youngest" type="number" min="0" max="25" value={youngest} onChange={(e) => setYoungest(e.target.value)} className="w-20 rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
-        )}
-      </div>
-      <p className="text-xs text-muted-foreground">Use net income (after tax and National Insurance) if you can: courts look at what each of you actually has coming in, set against reasonable needs.</p>
+      <p className="text-xs text-muted-foreground">Income is after tax and National Insurance and includes benefits, such as Child Benefit, but not child maintenance. Leave out the receiver&apos;s Universal Credit: it falls by £1 for every £1 of spousal maintenance, so counting it hides part of the shortfall. Living costs are a realistic budget for each new home: rent or mortgage, bills, food, travel and debts. Put the children&apos;s costs in the budget of the parent they live with.</p>
 
-      {h > 0 && l >= h && (
-        <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">The lower earner&apos;s income is the same as or above the higher earner&apos;s, so there is no income gap to share. Swap the figures if they are the wrong way round.</div>
-      )}
-
-      {h > 0 && result.incomeDiff > 0 && (
+      {pi > 0 && pb > 0 && rb > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Rule-of-thumb monthly range (not a legal formula)</p>
-            <p className="text-2xl font-bold text-primary mt-1">{formatCurrency(result.monthlyLow)} to {formatCurrency(result.monthlyHigh)}</p>
+            <p className="text-sm text-muted-foreground">Maintenance these budgets support</p>
+            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.monthly)} a month</p>
             <p className="text-sm text-muted-foreground mt-1">
-              {y > 0
-                ? <>Rule-of-thumb term: about {result.duration} {result.duration === 1 ? 'year' : 'years'}{jurisdiction === 'scotland' ? ' (3-year limit on dependency support in Scotland, s9(1)(d))' : ' (half the length of the marriage)'}</>
-                : 'Enter the length of the marriage to see a rule-of-thumb term'}
+              {result.shortfall === 0
+                ? 'The receiver can meet these costs without it, so on these figures there is no income need to pay for.'
+                : result.spare === 0
+                  ? `The payer has nothing left after their own costs and child maintenance.${jurisdiction === 'scotland' ? '' : ' A court can still make a nominal order, for example £1 a year, that can be raised later.'}`
+                  : result.unmet > 0
+                    ? `All the payer has left. It covers part of the shortfall: ${formatCurrency(result.unmet)} a month is not met.`
+                    : `It covers the whole shortfall and leaves the payer ${formatCurrency(result.payerLeft)} a month.`}
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="rounded-xl border border-border p-4 text-center"><p className="text-xs text-muted-foreground">20% of the gap</p><p className="text-lg font-bold">{formatCurrency(result.low)}/yr</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">25% of the gap</p><p className="text-lg font-bold">{formatCurrency(result.mid)}/yr</p></div>
-            <div className="rounded-xl border border-border p-4 text-center"><p className="text-xs text-muted-foreground">33% of the gap</p><p className="text-lg font-bold">{formatCurrency(result.high)}/yr</p></div>
-          </div>
-          {result.duration > 0 && (
-            <p className="text-sm text-muted-foreground text-center">As one payment: 25% of the gap for {result.duration} {result.duration === 1 ? 'year' : 'years'} adds up to {formatCurrency(result.mid * result.duration)}, before any discount for paying it early.</p>
+          <table className="w-full text-sm">
+            <tbody>
+              <tr className="border-b border-border/50"><td className="py-2">Receiver&apos;s shortfall (living costs less income and child maintenance)</td><td className="text-right tabular-nums">{formatCurrency(result.shortfall)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2">Payer can afford (income less living costs and child maintenance)</td><td className="text-right tabular-nums">{formatCurrency(result.spare)}</td></tr>
+              <tr className="font-semibold"><td className="py-2">The lower of the two</td><td className="text-right tabular-nums">{formatCurrency(result.monthly)}</td></tr>
+            </tbody>
+          </table>
+          {result.total > 0 && (
+            <p className="text-sm text-muted-foreground text-center">Over {y} {y === 1 ? 'year' : 'years'} that adds up to {formatCurrency(result.total)}. A single payment instead is usually lower, because the money arrives early and can be invested.</p>
           )}
-          {children && result.yearsToYoungest18 !== null && (
-            <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
-              <p>Child maintenance usually comes first, worked out by agreement or through the Child Maintenance Service, and spousal maintenance is considered from what is left.</p>
-              {result.yearsToYoungest18 > 0
-                ? <p>Your youngest child turns 18 in {result.yearsToYoungest18} {result.yearsToYoungest18 === 1 ? 'year' : 'years'}. Where caring for children limits the receiving parent&apos;s earning capacity, a court may set a longer term than the rule of thumb{jurisdiction === 'scotland' ? '; in Scotland the economic burden of caring for a child under 16 is a separate ground for support' : ''}.</p>
-                : <p>Your youngest child is already 18 or over, so childcare is unlikely to lengthen the term.</p>}
-            </div>
+          {jurisdiction === 'scotland' && y > SCOTLAND_DEPENDENCY_CAP && (
+            <p className="rounded-xl border border-border p-4 text-sm">In Scotland, support for a spouse who was financially dependent stops 3 years after the divorce. {y} years would need another ground, such as serious financial hardship or the cost of caring for a child under 16.</p>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>{jurisdiction === 'scotland'
-              ? 'Scotland has no formula either. Under section 9(1)(d) of the Family Law (Scotland) Act 1985, support for a spouse who was financially dependent runs for no more than three years from divorce; longer awards need serious financial hardship. A periodical allowance is ordered only where a capital sum or a transfer of property would be inappropriate or insufficient (section 13(2)).'
+              ? 'Scotland has no formula. Under section 9(1)(d) of the Family Law (Scotland) Act 1985, support for a spouse who was financially dependent runs for no more than three years from divorce; longer awards need serious financial hardship or the cost of caring for a child under 16. A periodical allowance is ordered only where a capital sum or a transfer of property would be inappropriate or insufficient (section 13(2)).'
               : jurisdiction === 'ni'
                 ? 'Northern Ireland has no formula for spousal maintenance. Under Articles 27 and 27A of the Matrimonial Causes (Northern Ireland) Order 1978 courts weigh much the same factors as in England and Wales, including needs, income and the length of the marriage, and must consider a clean break. There is no rule tying the term to the length of the marriage.'
-                : 'England & Wales has no formula for spousal maintenance. Under sections 25 and 25A of the Matrimonial Causes Act 1973 courts weigh income and earning capacity, needs, the standard of living, ages, the length of the marriage and childcare, and must consider a clean break. There is no rule tying the term to the length of the marriage.'} The 20%, 25% and 33% shares of the income gap and the half-the-marriage term are rules of thumb, not law. This is a rough guide only, so seek legal advice.</p>
+                : 'England & Wales has no formula for spousal maintenance. Under sections 25 and 25A of the Matrimonial Causes Act 1973 courts weigh income and earning capacity, needs, the standard of living, ages, the length of the marriage and childcare, and must consider a clean break. There is no rule tying the term to the length of the marriage.'} This sum compares two budgets, which is where the Family Justice Council guide for England and Wales starts. A judge can question either budget, expect the receiver to earn more, or give more of the savings or the home instead of maintenance, so seek legal advice. A receiver on Universal Credit is better off only by the part of the maintenance that is more than the award.</p>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p><span className="font-medium text-foreground">Deadlines. </span>{jurisdiction === 'scotland'

@@ -60,7 +60,9 @@ function calculate(currentSalary: number, newSalary: number, inflationRate: numb
 
 export default function PayRiseCalculator() {
   const [current, setCurrent] = useState('')
-  const [newSal, setNewSal] = useState('')
+  const [typedNew, setTypedNew] = useState('')
+  // A typed percentage rise sets the new salary until a new salary is typed.
+  const [rise, setRise] = useState('')
   const [inflation, setInflation] = useState(String(LATEST_INDEX_MONTH.rate.cpi))
   const [pension, setPension] = useState('5')
   const [sacrifice, setSacrifice] = useState(false)
@@ -68,16 +70,21 @@ export default function PayRiseCalculator() {
   const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
+  const risePct = parseFloat(rise)
+  const newSal = Number.isNaN(risePct) ? typedNew : c > 0 ? String(Math.round(c * (100 + risePct)) / 100) : ''
   const n = parseFloat(newSal.replace(/[£,\s]/g, '')) || 0
   const i = parseFloat(inflation) || 0
   const p = parseFloat(pension) || 0
+  // After a pay cut the deductions fall, and the table shows them as money back.
+  const more = n < c ? 'Less' : 'Extra'
   const result = useMemo(() => calculate(c, n, i, p, sacrifice, loan, region), [c, n, i, p, sacrifice, loan, region])
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label className="block text-sm font-medium mb-2">Current Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder="35,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Current Salary" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">New Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={newSal} onChange={(e) => setNewSal(e.target.value)} placeholder="37,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="New Salary" /></div></div>
+        <div><label className="block text-sm font-medium mb-2">New Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={newSal} onChange={(e) => { setTypedNew(e.target.value); setRise('') }} placeholder="37,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="New Salary" /></div></div>
+        <div><label className="block text-sm font-medium mb-2">Or Rise (%)</label><input type="number" min="0" step="0.1" value={rise} onChange={(e) => setRise(e.target.value)} placeholder="3.5" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Rise (%)" /><p className="text-xs text-muted-foreground mt-1">Fills in the new salary for you</p></div>
         <div><label className="block text-sm font-medium mb-2">Inflation Rate (%)</label><input type="number" min="0" max="20" step="0.1" value={inflation} onChange={(e) => setInflation(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Inflation Rate (%)" /><p className="text-xs text-muted-foreground mt-1">Default {INFLATION.cpi}: CPI, 12 months to {LATEST_INDEX_MONTH.label} (ONS)</p></div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -114,10 +121,10 @@ export default function PayRiseCalculator() {
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Gross increase</td><td className="text-right tabular-nums font-medium">{formatCurrency(result.increase)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2 text-destructive">Extra income tax</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.extraTax)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2 text-destructive">Extra employee NI</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.extraNI)}</td></tr>
-              {result.extraPension !== 0 && <tr className="border-b border-border/50"><td className="py-2">Extra pension ({p}%{sacrifice ? ', salary sacrifice' : ', before tax'})</td><td className="text-right tabular-nums">-{formatCurrency(result.extraPension)}</td></tr>}
-              {result.extraLoan !== 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">Extra student loan repayment</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.extraLoan)}</td></tr>}
+              <tr className="border-b border-border/50"><td className="py-2 text-destructive">{more} income tax</td><td className="text-right tabular-nums text-destructive">{formatCurrency(-result.extraTax)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2 text-destructive">{more} employee NI</td><td className="text-right tabular-nums text-destructive">{formatCurrency(-result.extraNI)}</td></tr>
+              {result.extraPension !== 0 && <tr className="border-b border-border/50"><td className="py-2">{more} pension ({p}%{sacrifice ? ', salary sacrifice' : ', before tax'})</td><td className="text-right tabular-nums">{formatCurrency(-result.extraPension)}</td></tr>}
+              {result.extraLoan !== 0 && <tr className="border-b border-border/50"><td className="py-2 text-destructive">{more} student loan repayment</td><td className="text-right tabular-nums text-destructive">{formatCurrency(-result.extraLoan)}</td></tr>}
               <tr className="font-semibold"><td className="py-2 text-primary">Extra take-home</td><td className="text-right tabular-nums text-primary">{formatCurrency(result.netIncrease)}</td></tr>
             </tbody>
           </table>

@@ -107,8 +107,8 @@ export default function HourlyToSalaryCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setMode('hourly')} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === 'hourly' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Hourly → Annual</button>
-        <button onClick={() => setMode('annual')} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === 'annual' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Annual → Hourly</button>
+        <button aria-pressed={mode === 'hourly'} onClick={() => setMode('hourly')} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === 'hourly' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Hourly → Annual</button>
+        <button aria-pressed={mode === 'annual'} onClick={() => setMode('annual')} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${mode === 'annual' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Annual → Hourly</button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

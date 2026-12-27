@@ -161,24 +161,24 @@ export default function HousingBenefitCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setSingle(true)} className={buttonClass(single)}>Single</button>
-        <button onClick={() => setSingle(false)} className={buttonClass(!single)}>Couple</button>
+        <button aria-pressed={single} onClick={() => setSingle(true)} className={buttonClass(single)}>Single</button>
+        <button aria-pressed={!single} onClick={() => setSingle(false)} className={buttonClass(!single)}>Couple</button>
       </div>
       {single ? (
         <div className="grid grid-cols-2 gap-2">
-          <button onClick={() => setAgeGroup('working')} className={buttonClass(group === 'working')}>Working age</button>
-          <button onClick={() => setAgeGroup('spa')} className={buttonClass(group === 'spa')}>State Pension age</button>
+          <button aria-pressed={group === 'working'} onClick={() => setAgeGroup('working')} className={buttonClass(group === 'working')}>Working age</button>
+          <button aria-pressed={group === 'spa'} onClick={() => setAgeGroup('spa')} className={buttonClass(group === 'spa')}>State Pension age</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <button onClick={() => setAgeGroup('spa')} className={buttonClass(group === 'spa')}>Both reached State Pension age</button>
-          <button onClick={() => setAgeGroup('mixed')} className={buttonClass(group === 'mixed')}>Only one of us has</button>
-          <button onClick={() => setAgeGroup('working')} className={buttonClass(group === 'working')}>Neither of us has</button>
+          <button aria-pressed={group === 'spa'} onClick={() => setAgeGroup('spa')} className={buttonClass(group === 'spa')}>Both reached State Pension age</button>
+          <button aria-pressed={group === 'mixed'} onClick={() => setAgeGroup('mixed')} className={buttonClass(group === 'mixed')}>Only one of us has</button>
+          <button aria-pressed={group === 'working'} onClick={() => setAgeGroup('working')} className={buttonClass(group === 'working')}>Neither of us has</button>
         </div>
       )}
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setTenancy('private')} className={buttonClass(tenancy === 'private')}>Private tenant</button>
-        <button onClick={() => setTenancy('social')} className={buttonClass(tenancy === 'social')}>Council or social tenant</button>
+        <button aria-pressed={tenancy === 'private'} onClick={() => setTenancy('private')} className={buttonClass(tenancy === 'private')}>Private tenant</button>
+        <button aria-pressed={tenancy === 'social'} onClick={() => setTenancy('social')} className={buttonClass(tenancy === 'social')}>Council or social tenant</button>
       </div>
 
       {result.appliesLha && (

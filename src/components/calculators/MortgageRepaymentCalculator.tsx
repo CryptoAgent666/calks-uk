@@ -63,7 +63,7 @@ export default function MortgageRepaymentCalculator() {
             { value: 'repayment' as MortgageType, label: 'Repayment' },
             { value: 'interest-only' as MortgageType, label: 'Interest Only' },
           ]).map((option) => (
-            <button
+            <button aria-pressed={type === option.value}
               key={option.value}
               onClick={() => setType(option.value)}
               className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${

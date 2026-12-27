@@ -100,8 +100,8 @@ export default function WinterFuelPaymentCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setScotland(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${!scotland ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>England, Wales or NI</button>
-        <button onClick={() => setScotland(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${scotland ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Scotland</button>
+        <button aria-pressed={!scotland} onClick={() => setScotland(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${!scotland ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>England, Wales or NI</button>
+        <button aria-pressed={scotland} onClick={() => setScotland(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${scotland ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Scotland</button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -120,9 +120,9 @@ export default function WinterFuelPaymentCalculator() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-        <button onClick={() => setHousehold('alone')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'alone' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>No one else at home qualifies</button>
-        <button onClick={() => setHousehold('couple')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'couple' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>I live with someone who qualifies</button>
-        <button onClick={() => setHousehold('pension-credit')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'pension-credit' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>I get Pension Credit, UC or income-related ESA</button>
+        <button aria-pressed={household === 'alone'} onClick={() => setHousehold('alone')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'alone' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>No one else at home qualifies</button>
+        <button aria-pressed={household === 'couple'} onClick={() => setHousehold('couple')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'couple' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>I live with someone who qualifies</button>
+        <button aria-pressed={household === 'pension-credit'} onClick={() => setHousehold('pension-credit')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${household === 'pension-credit' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>I get Pension Credit, UC or income-related ESA</button>
       </div>
       {household !== 'alone' && (
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={partner80} onChange={(e) => setPartner80(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">{household === 'pension-credit' ? 'It is a joint claim, and my partner was born before 28 September 1946 (80 or over)' : 'They were born before 28 September 1946 (80 or over)'}</span></label>

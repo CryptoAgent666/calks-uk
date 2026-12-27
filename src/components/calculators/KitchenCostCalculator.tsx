@@ -45,7 +45,7 @@ export default function KitchenCostCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         {(Object.entries(TYPES) as [KitchenType, typeof TYPES[KitchenType]][]).map(([k, v]) => (
-          <button key={k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+          <button aria-pressed={type === k} key={k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
             <div className="font-medium">{v.name}</div>
             <div className={`text-xs ${type === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>Units ~{formatCurrency(v.units)}</div>
           </button>

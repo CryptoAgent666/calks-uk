@@ -71,7 +71,7 @@ export default function CarFinanceCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-2">
         {FINANCE_OPTIONS.map(o => (
-          <button key={o.v} onClick={() => setType(o.v)} className={`px-4 py-3 rounded-xl text-sm text-left transition-colors border ${type === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+          <button aria-pressed={type === o.v} key={o.v} onClick={() => setType(o.v)} className={`px-4 py-3 rounded-xl text-sm text-left transition-colors border ${type === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
             <div className="font-medium">{o.l}</div>
             <div className={`text-xs ${type === o.v ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{o.d}</div>
           </button>

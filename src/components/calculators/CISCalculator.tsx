@@ -33,7 +33,7 @@ export default function CISCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-2">
         {([{v:'registered' as CISStatus,l:'Registered (20%)'},{v:'unregistered' as CISStatus,l:'Unregistered (30%)'},{v:'gross' as CISStatus,l:'Gross Payment (0%)'}]).map(o => (
-          <button key={o.v} onClick={() => setStatus(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${status === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
+          <button aria-pressed={status === o.v} key={o.v} onClick={() => setStatus(o.v)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${status === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{o.l}</button>
         ))}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -15,21 +15,28 @@ const LUMP_SUM_ALLOWANCE = 268_275
 
 // Member contribution tiers from 1 April 2026 (salary bands uprated 3.8% CPI).
 // Source: teacherspensions.co.uk — contribution tiers 2026/27.
-const CONTRIBUTION_RATES = [
-  { upTo: 36_198.99, rate: 7.4 },
-  { upTo: 48_727.99, rate: 8.9 },
-  { upTo: 57_776.99, rate: 9.9 },
-  { upTo: 76_572.99, rate: 10.5 },
-  { upTo: 104_413.99, rate: 11.6 },
-  { upTo: Infinity, rate: 12 },
-]
+// Scotland: SPPA circular 2026/03. Northern Ireland: Department of Education circular 2026/11.
+// Each entry is [first pound of the next tier, rate %]. The teacher pay calculator holds the same tiers.
+type Nation = 'ew' | 'scotland' | 'ni'
+const CONTRIBUTION_RATES: Record<Nation, [number, number][]> = {
+  ew: [[36_199, 7.4], [48_728, 8.9], [57_777, 9.9], [76_573, 10.5], [104_414, 11.6], [Infinity, 12]],
+  scotland: [[36_196, 7.35], [48_725, 8.88], [57_776, 9.9], [67_976, 10.61], [92_694, 11.73], [Infinity, 12.14]],
+  ni: [[36_199, 7.4], [48_728, 8.87], [57_777, 9.9], [76_573, 10.52], [104_414, 11.65], [Infinity, 12.06]],
+}
 
-function calculate(salary: number, yearsService: number, yearsToRetirement: number) {
+// Early retirement from active service, career average section. GAD factors in force from 1 September 2026
+// (England and Wales, table ER7, by age when the pension starts), after a standard reduction of 3% for each
+// year between 65 and Normal Pension Age, 3 years at most.
+const ER7: Record<number, number> = { 55: 0.637, 56: 0.663, 57: 0.691, 58: 0.721, 59: 0.753, 60: 0.787, 61: 0.824, 62: 0.863, 63: 0.906, 64: 0.952 }
+const FIRST_AGE = 55
+export function earlyFactor(takeAt: number, npa: number) {
+  const standard = 1 - 0.03 * Math.min(3, Math.max(0, npa - Math.max(takeAt, 65)))
+  return standard * (ER7[takeAt] ?? 1)
+}
+
+function calculate(salary: number, yearsService: number, yearsToRetirement: number, nation: Nation, npa: number, takeAt: number) {
   // Employee contribution rate
-  let contribRate = 7.4
-  for (const band of CONTRIBUTION_RATES) {
-    if (salary <= band.upTo) { contribRate = band.rate; break }
-  }
+  const contribRate = CONTRIBUTION_RATES[nation].find(([next]) => salary < next)![1]
 
   const monthlyContrib = salary * (contribRate / 100) / 12
   const annualContrib = salary * (contribRate / 100)
@@ -50,6 +57,12 @@ function calculate(salary: number, yearsService: number, yearsToRetirement: numb
     todayPension += thisYearPension
   }
 
+  // Taken before Normal Pension Age: the reduction comes off first, then any lump sum is worked out
+  const factor = earlyFactor(takeAt, npa)
+  const fullPension = totalPension
+  totalPension *= factor
+  todayPension *= factor
+
   const monthlyPension = totalPension / 12
   // Optional commutation: £12 of lump sum per £1 of pension given up, lump sum capped at 25% of the
   // total value (20 x pension + lump sum). With no automatic lump sum that gives pension x 30/7.
@@ -60,18 +73,23 @@ function calculate(salary: number, yearsService: number, yearsToRetirement: numb
   const taxFreeLumpSum = Math.min(lumpSum, LUMP_SUM_ALLOWANCE)
   const taxableLumpSum = lumpSum - taxFreeLumpSum
 
-  return { contribRate, monthlyContrib, annualContrib, thisYearPension, totalPension, todayPension, monthlyPension, lumpSum, taxFreeLumpSum, taxableLumpSum, reducedPension }
+  return { contribRate, monthlyContrib, annualContrib, thisYearPension, totalPension, todayPension, monthlyPension, lumpSum, taxFreeLumpSum, taxableLumpSum, reducedPension, factor, fullPension }
 }
 
 export default function TeachersPensionCalculator() {
   const [salary, setSalary] = useState('40000')
   const [years, setYears] = useState('15')
   const [toRetire, setToRetire] = useState('20')
+  const [nation, setNation] = useState<Nation>('ew')
+  const [npaChoice, setNpaChoice] = useState('68')
+  const [ageChoice, setAgeChoice] = useState('68')
 
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
-  const y = Math.min(60, yearsInput(years) || 0)
-  const tr = Math.min(60, parseInt(toRetire) || 0)
-  const result = useMemo(() => calculate(s, y, tr), [s, y, tr])
+  const y = Math.min(60, Math.max(0, yearsInput(years) || 0))
+  const tr = Math.min(60, Math.max(0, parseInt(toRetire) || 0))
+  const npa = parseInt(npaChoice)
+  const takeAt = Math.min(parseInt(ageChoice), npa)
+  const result = useMemo(() => calculate(s, y, tr, nation, npa, takeAt), [s, y, tr, nation, npa, takeAt])
 
   return (
     <div className="space-y-6">
@@ -79,6 +97,9 @@ export default function TeachersPensionCalculator() {
         <div><label className="block text-sm font-medium mb-2">Current Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Current Salary" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Years Service So Far</label><input type="number" min="0" max="40" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years Service So Far" /></div>
         <div><label className="block text-sm font-medium mb-2">Years to Retirement</label><input type="number" min="0" max="40" value={toRetire} onChange={(e) => setToRetire(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years to Retirement" /><WholeYears value={toRetire} used={tr} /></div>
+        <div><label className="block text-sm font-medium mb-2">Where You Teach</label><select value={nation} onChange={(e) => setNation(e.target.value as Nation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where You Teach"><option value="ew">England or Wales</option><option value="scotland">Scotland</option><option value="ni">Northern Ireland</option></select></div>
+        <div><label className="block text-sm font-medium mb-2">Normal Pension Age</label><select value={npaChoice} onChange={(e) => setNpaChoice(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Normal Pension Age"><option value="66">66</option><option value="67">67</option><option value="68">68</option></select><p className="text-xs text-muted-foreground mt-1">The same as your <a href="/calculator/state-pension-age-calculator/" className="underline">State Pension age</a></p></div>
+        <div><label className="block text-sm font-medium mb-2">Age You Take the Pension</label><select value={String(takeAt)} onChange={(e) => setAgeChoice(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Age You Take the Pension">{Array.from({ length: npa - FIRST_AGE + 1 }, (_, i) => FIRST_AGE + i).map((a) => <option key={a} value={a}>{a}</option>)}</select><p className="text-xs text-muted-foreground mt-1">{takeAt - tr >= 18 ? `Assumes you are ${takeAt - tr} now and teach until this age` : 'Years to Retirement is too long for this age'}</p></div>
       </div>
 
       {s > 0 && (
@@ -87,6 +108,7 @@ export default function TeachersPensionCalculator() {
             <p className="text-sm text-muted-foreground">Projected Annual Pension at Retirement</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.totalPension)}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyPension)}/month</p>
+            <p className="text-sm mt-1">{result.factor < 1 ? `Taken at ${takeAt}: about ${Number(((1 - result.factor) * 100).toFixed(1))}% off the ${formatCurrency(result.fullPension)} payable at your Normal Pension Age of ${npa}, for life${takeAt < 57 ? '. If you first joined after 3 November 2021, the earliest age from 6 April 2028 is 57' : ''}` : `Taken at ${takeAt}, your Normal Pension Age, so there is no reduction`}</p>
             <p className="text-xs text-muted-foreground mt-2">In future pounds, with your salary held at today&apos;s level and each year&apos;s pension revalued at an assumed 3.2% a year. In today&apos;s money, with your salary rising in line with CPI and revaluation 1.6% above it: {formatCurrency(result.todayPension)} a year.</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -99,7 +121,7 @@ export default function TeachersPensionCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pension If You Take the Max Lump Sum</p><p className="text-lg font-bold">{formatCurrency(result.reducedPension)}/yr</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Career average scheme: 1/57th of pensionable salary accrued each year, revalued annually by CPI + 1.6% while you are an active member (5.4% in April 2026), and by CPI alone if you leave before retiring; this projection assumes 3.2% a year and continuous service. Normal pension age is linked to State Pension age. There is no automatic lump sum: you can give up £1 of pension for every £12 of lump sum, up to 25% of the total value of your benefits, and the tax-free part is limited by the £268,275 Lump Sum Allowance (less any you have used elsewhere). All service is treated as career average at your current salary, so final salary service before April 2015 (1/80th plus an automatic lump sum, or 1/60th) is not modelled separately. This is a simplified projection.</p>
+            <p>Career average scheme: 1/57th of pensionable salary accrued each year, revalued annually by CPI + 1.6% while you are an active member (5.4% in April 2026), and by CPI alone if you leave before retiring; this projection assumes 3.2% a year and continuous service. Normal Pension Age is your own State Pension age, or 65 if that is higher. The reduction for taking the pension sooner uses the factors in force since 1 September 2026 for teachers who retire straight from teaching in England and Wales; Scotland and Northern Ireland use slightly different ones. If you stop teaching before the age you take the pension, the reduction is larger: 32.4% instead of 28.4% at 60 with a Normal Pension Age of 68. An increase for starting after Normal Pension Age is not included. There is no automatic lump sum: you can give up £1 of pension for every £12 of lump sum, up to 25% of the total value of your benefits, and the tax-free part is limited by the £268,275 Lump Sum Allowance (less any you have used elsewhere). All service is treated as career average at your current salary, so final salary service before April 2015 (1/80th plus an automatic lump sum, or 1/60th) is not modelled separately. That part has its own Normal Pension Age, 60 if you joined before 2007 or 65 if later, and is paid in full from then, so the reduction shown is not right for it. You can take it at that age and leave the career average part until later. This is a simplified projection.</p>
           </div>
         </div>
       )}

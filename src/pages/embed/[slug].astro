@@ -7,6 +7,7 @@
 import '@/styles/global.css'
 import CalculatorRenderer from '@/components/CalculatorRenderer'
 import KeepInputs from '@/components/KeepInputs.astro'
+import TranslationGuard from '@/components/TranslationGuard.astro'
 import { CALCULATORS, getCalculatorBySlug } from '@/data/calculators'
 import type { GetStaticPaths } from 'astro'
 
@@ -28,6 +29,8 @@ const calc = getCalculatorBySlug(slug as string)!
     <title>{calc.title} — Calks.uk</title>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- A link followed inside the frame would leave it blank: full pages refuse to be framed by other sites -->
+    <base target="_blank" />
     <!-- Match the embedding page's colour scheme where possible -->
     <script is:inline>
       if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -51,6 +54,7 @@ const calc = getCalculatorBySlug(slug as string)!
         <CalculatorRenderer client:load slug={slug as string} />
       </div>
       <KeepInputs />
+      <TranslationGuard />
 
       <p class="pt-1 text-xs text-muted-foreground border-t border-border">
         Powered by
