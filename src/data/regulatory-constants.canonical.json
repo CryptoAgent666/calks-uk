@@ -33747,14 +33747,16 @@
       "used_by": [
         "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.gov.uk/government/statistics/benefit-cap-number-of-households-capped-to-may-2026",
+      "source_url": "https://www.gov.uk/government/statistics/benefit-cap-number-of-households-capped-to-august-2026/benefit-cap-number-of-households-capped-to-august-2026",
       "status": "current",
       "change_frequency": "",
-      "note": "About 160,000 households in GB capped in May 2026, up from about 113,000 in May 2025 after the two-child limit ended.",
+      "note": "August 2026: 160,000 households, up 47,000 (41%) on August 2025, average cut 333 GBP a month. The key keeps its old name.",
       "official_value": "160000",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r7",
-      "confidence": "medium"
+      "verified_date": "2026-12-27",
+      "verify_method": "calkcheck round 43, checked at source",
+      "confidence": "medium",
+      "verified": "2026-12-27",
+      "next_change": "quarterly"
     },
     {
       "key": "crisis_resilience_fund_replaces_dhp_england",
@@ -33851,9 +33853,9 @@
     },
     {
       "key": "motor_finance_redress_scheme",
-      "value": "FCA PS26/3: 2007-2024 agreements, £7.5bn",
-      "unit": "scheme",
-      "law": "FCA PS26/3 (30 Mar 2026); Johnson v FirstRand [2025] UKSC 33",
+      "value": "FCA dropped the scheme on 15 December 2026; it ends 16 February 2027 if the court agrees to a stay",
+      "unit": "event",
+      "law": "FCA statement of 15 December 2026",
       "theme": "loans",
       "surfaces": [
         "prose"
@@ -33865,12 +33867,14 @@
       "source_url": "https://www.fca.org.uk/consumers/car-finance-complaints",
       "status": "current",
       "change_frequency": "",
-      "note": "Agreements 6 Apr 2007 - 1 Nov 2024 with DCA, high commission or contractual tie; about 12.1m agreements, £7.5bn, average about £830, interest Bank Rate + 1% (min 3%). Parts suspended by the Upper Tribunal on 2 Jul 2026: lenders need not calculate or pay redress until the challenge ends (hearing 16 Feb - 3 Mar 2027), settlement offers allowed; complain by 31 Aug 2027 if not contacted. FCA page updated 26 Nov 2026.",
-      "official_value": "FCA PS26/3: 2007-2024 agreements, £7.5bn",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 25 2026-12-03, checked at source",
+      "note": "Agreements 6 April 2007 to 1 November 2024. Complaints go through the normal process: reply within 8 weeks, then the Financial Ombudsman Service. The FCA tells people with concerns to complain now. Estimated average under the scheme about 830 GBP.",
+      "official_value": "FCA dropped the scheme on 15 December 2026; it ends 16 February 2027 if the court agrees to a stay",
+      "verified_date": "2026-12-27",
+      "verify_method": "calkcheck round 43, checked at source",
       "confidence": "high",
-      "changes_next_fy": "Re-check after the Upper Tribunal judgment (expected spring 2027)."
+      "changes_next_fy": "Re-check after the Upper Tribunal judgment (expected spring 2027).",
+      "verified": "2026-12-27",
+      "next_change": "FCA update by the end of January 2027; 16 February 2027"
     },
     {
       "key": "sdlt_higher_rates_minimum_price",
@@ -34019,9 +34023,9 @@
     },
     {
       "key": "lifetime_mortgage_rates_sept_2026",
-      "value": "6.3% to 8%",
-      "unit": "percent range",
-      "law": "market (Key, Money Release, Sept 2026)",
+      "value": "around 7, most 6.5 to 7.5",
+      "unit": "%",
+      "law": "Which?, December 2026",
       "theme": "mortgage",
       "surfaces": [
         "computed",
@@ -34032,14 +34036,16 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.keyadvice.co.uk/equity-release/interest-rates",
+      "source_url": "https://www.which.co.uk/money/pensions-and-retirement/equity-release/what-is-equity-release-aWHbh3k7xmWk",
       "status": "current",
       "change_frequency": "",
-      "note": "Lowest lifetime mortgage rates about 6.25-6.7% AER, typical customer about 7.8% (Key, 14 Sep 2026). Calculator default 7.25%. Market figure, re-check each cycle.",
-      "official_value": "6.3% to 8%",
-      "verified_date": "2026-09-28",
-      "verify_method": "calkcheck-2026-09-28-r7",
-      "confidence": "medium"
+      "note": "The key keeps its old name. The tool opens with 7%. Which? does not say whether it is AER or MER.",
+      "official_value": "around 7, most 6.5 to 7.5",
+      "verified_date": "2026-12-27",
+      "verify_method": "calkcheck round 43, checked at source",
+      "confidence": "medium",
+      "verified": "2026-12-27",
+      "next_change": "each quarter"
     },
     {
       "key": "ved_2001_2017_band_m_annual",
@@ -38657,12 +38663,13 @@
       "source_url": "https://www.nhsemployers.org/articles/nhs-pension-scheme-employer-contributions",
       "status": "current",
       "change_frequency": "",
-      "note": "23.7% from 1 April 2024 (England & Wales). DHSC proposes 15.5% (plus 0.08% levy) from 1 Apr 2027, consultation 19 Nov 2026 to 14 Jan 2027; page prose notes it. Employer pension page prose names the proposal since round 28.",
+      "note": "England and Wales 23.7%, Scotland 22.5% (SPPA), Northern Ireland 23.2% (HSC Pension Service). DHSC has proposed 15.5% for England and Wales from April 2027.",
       "official_value": "23.7",
-      "verified_date": "2026-12-04",
-      "verify_method": "calkcheck round 28 2026-12-04, checked at source",
+      "verified_date": "2026-12-27",
+      "verify_method": "calkcheck round 43, checked at source",
       "confidence": "high",
-      "changes_next_fy": "15.5% (plus 0.08% levy) proposed from 1 Apr 2027 after the 2024 valuation; consultation 19 Nov 2026 to 14 Jan 2027 (gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027). Member rates unchanged."
+      "changes_next_fy": "15.5% (plus 0.08% levy) proposed from 1 Apr 2027 after the 2024 valuation; consultation 19 Nov 2026 to 14 Jan 2027 (gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027). Member rates unchanged.",
+      "verified": "2026-12-27"
     },
     {
       "key": "police_unsocial_hours_allowance",
@@ -43242,25 +43249,28 @@
     },
     {
       "key": "nhs_2015_early_retirement_reduction_examples",
-      "value": "94.8% kept at 1 year early, 77.7% at 5 years",
-      "unit": "% of pension kept",
-      "law": "NHSBSA early retirement factsheet (Sept 2023 factors)",
+      "value": "kept at 1 to 13 years early: 0.946 0.897 0.852 0.81 0.771 0.736 0.702 0.672 0.643 0.616 0.591 0.568 0.545",
+      "unit": "share of pension kept",
+      "law": "GAD factors, England and Wales, from 1 December 2026",
       "theme": "pension",
       "surfaces": [
         "prose"
       ],
       "used_by": [
+        "src/components/calculators/NhsPensionCalculator.tsx",
+        "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.nhsbsa.nhs.uk/member-hub/applying-your-pension",
+      "source_url": "https://www.nhsbsa.nhs.uk/sites/default/files/2026-11/Early%20and%20Late%20Retirement%20Retirement%20Factors%20effective%20from%201%20December%202026.pdf",
       "status": "current",
       "change_frequency": "",
-      "note": "New factors expected after SCAPE moved to CPI+2.0% on 19 May 2026.",
-      "official_value": "94.8% kept at 1 year early, 77.7% at 5 years",
+      "note": "Scotland from 1 September 2026 and Northern Ireland from 1 November 2026 have their own rows in the tool (GAD workbooks).",
+      "official_value": "kept at 1 to 13 years early: 0.946 0.897 0.852 0.81 0.771 0.736 0.702 0.672 0.643 0.616 0.591 0.568 0.545",
       "confidence": "medium",
       "changes_next_fy": "Replace when NHSBSA publishes the new factors.",
-      "verified_date": "2026-12-03",
-      "verify_method": "calkcheck round 25 2026-12-03, checked at source"
+      "verified_date": "2026-12-27",
+      "verify_method": "calkcheck round 43, checked at source",
+      "verified": "2026-12-27"
     },
     {
       "key": "ved_untaxed_vehicle_penalty",
@@ -45559,12 +45569,12 @@
       ],
       "status": "current",
       "change_frequency": "monthly",
-      "note": "October 2026 values. DEFAULT_APR 7.1 = the £10k figure to one decimal place; the page table and examples use 7.1%.",
+      "note": "November 2026 (IUMHPTL, IUMBX67). October was revised to 7.10% and 11.24%. The key keeps its old name.",
       "confidence": "high",
-      "verified_date": "2026-12-04",
-      "verify_method": "money-pages rewrite 2026-12-04, checked at source",
+      "verified_date": "2026-12-27",
+      "verify_method": "calkcheck round 43, checked at source",
       "key": "boe_quoted_personal_loan_rates_oct_2026",
-      "value": "£10,000 7.11%; £5,000 11.2%",
+      "value": "£10,000 7.14%; £5,000 11.24%",
       "unit": "% (monthly average quoted rate, not seasonally adjusted)",
       "law": "Bank of England Bankstats IUMHPTL and IUMBX67 (market)",
       "theme": "loans",
@@ -45577,7 +45587,9 @@
       "source_url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2025&Dateto=now&SeriesCodes=IUMBX67,IUMHPTL,IUMBX68&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
       "volatile": true,
       "changes_next_fy": "Monthly Bankstats release; refresh with the page, not on every release.",
-      "official_value": "£10,000 7.11%; £5,000 11.2%"
+      "official_value": "£10,000 7.14%; £5,000 11.24%",
+      "verified": "2026-12-27",
+      "next_change": "monthly"
     },
     {
       "surfaces": [
@@ -57358,10 +57370,536 @@
       "note": "Read in search results only. Checkatrade puts a change from a system or regular boiler at about 4000.",
       "verified": "2026-12-27",
       "confidence": "medium"
+    },
+    {
+      "key": "equity_release_max_ltv_lg",
+      "value": "one person 21 at 55, 26 at 60, 30 at 65, 37 at 70, 42 at 75, 50 at 80, 53 from 83; couple 18, 20, 25, 30, 37, 45, 53 from 86",
+      "unit": "% of value",
+      "law": "Legal & General Home Finance DA631, 26 August 2026",
+      "theme": "mortgage",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EquityReleaseCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legalandgeneral.com/asset/4a4854/globalassets/adviser/over-50s-mortgages/document-library/product-summary/da631.pdf",
+      "status": "current",
+      "change_frequency": "irregular",
+      "next_change": "each new product summary",
+      "note": "Full table by year of age in the component.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "equity_release_max_ltv_livemore",
+      "value": "23.5 at 55, 30.25 at 60, 36 at 65, 41.25 at 70, 47.25 at 75, 53.5 from 80",
+      "unit": "% of value",
+      "law": "LiveMore product guide, 21 August 2026",
+      "theme": "mortgage",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EquityReleaseCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://cdn.sanity.io/files/lvq6dmwc/production/c4c7ee67fe319c454e357511eb5e1511458890c3.pdf",
+      "status": "current",
+      "change_frequency": "irregular",
+      "next_change": "each new guide",
+      "note": "The highest of ten bands. The guide does not say how it treats couples.",
+      "verified": "2026-12-27",
+      "confidence": "medium"
+    },
+    {
+      "key": "equity_release_setup_costs",
+      "value": "1500 to 3500 in total: advice 700 to 1900, solicitor 800 to 1000, application up to 700",
+      "unit": "GBP",
+      "law": "Which?, 4 December 2026",
+      "theme": "mortgage",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.which.co.uk/money/pensions-and-retirement/equity-release/what-is-equity-release-aWHbh3k7xmWk",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "equity_release_average_q3_2026",
+      "value": "112822 new lump sum / 58473 first drawdown",
+      "unit": "GBP",
+      "law": "Equity Release Council, Q3 2026",
+      "theme": "mortgage",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://todaysconveyancer.co.uk/equity-release-lending-resilient-but-down-on-12-months-ago/",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "Trade press report: the Council site refused the request.",
+      "verified": "2026-12-27",
+      "confidence": "medium"
+    },
+    {
+      "key": "uc_temporary_accommodation_work_allowance",
+      "value": "the lower work allowance, 427 a month",
+      "unit": "GBP",
+      "law": "UC (Transitional Provisions) Regulations 2014 reg 5A",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/UniversalCreditCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/universal-credit/how-your-wages-affect-your-payments",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "Applies to temporary accommodation arranged by the council; the rent help is Housing Benefit.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "benefit_cap_housing_benefit_nil_for_uc",
+      "value": "Housing Benefit counts as nil for a Universal Credit claimant",
+      "unit": "rule",
+      "law": "Universal Credit Regulations 2013 reg 80(2A)",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BenefitCapCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2013/376/regulation/80",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "benefit_cap_help_scotland_ni",
+      "value": "Scotland: Discretionary Housing Payment covers the cut for those who apply. Northern Ireland: Supplementary Payment for households with children",
+      "unit": "rule",
+      "law": "Scottish DHP manual; nidirect",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BenefitCapCalculator.tsx",
+        "src/components/calculators/UniversalCreditCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/benefit-cap",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "The 2026/27 edition of the Scottish manual was not found.",
+      "verified": "2026-12-27",
+      "confidence": "medium"
+    },
+    {
+      "key": "scottish_child_payment_weekly",
+      "value": "28.20",
+      "unit": "GBP a week for each child under 16",
+      "law": "Social Security Scotland",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.mygov.scot/scottish-child-payment",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "uc_childcare_max_one_child_from_apr_2027",
+      "value": "1108.58; a new structure that rises for each further child replaces the limit for two or more",
+      "unit": "GBP a month",
+      "law": "DWP proposed rates 2027 to 2028",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "Proposed.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "maternity_allowance_best_13_weeks",
+      "value": "best 13 of the 66 weeks before the due week; claim within 3 months of the start",
+      "unit": "rule",
+      "law": "SI 2000/688 reg 6(1)(b)",
+      "theme": "family",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2000/688/regulation/6",
+      "status": "current",
+      "note": "Self-employed: 194.32 a week with 13 weeks of Class 2, 27 with none.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "smp_continuous_service_weeks",
+      "value": "26 weeks into the 15th week before the due week",
+      "unit": "weeks",
+      "law": "GOV.UK maternity pay eligibility",
+      "theme": "family",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/maternity-pay-leave/eligibility",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "ssp1_form_deadline",
+      "value": "on or before the beginning of the 23rd week",
+      "unit": "rule",
+      "law": "GOV.UK statutory sick pay",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/statutory-sick-pay/eligibility",
+      "status": "current",
+      "note": "When SSP is expected to end before the sickness does.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "lgps_early_reductions_2026",
+      "value": "5 / 9.6 / 13.9 / 17.8 / 21.5 / 24.9 / 28.1 / 31.1 / 33.9 / 36.6 / 39 / 41.4 / 43.6",
+      "unit": "% off, 1 to 13 years early",
+      "law": "LGPS England and Wales, retirements from 1 August 2026",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/LgpsPensionCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.lgpsmember.org/your-pension/planning/taking-your-pension/",
+      "status": "current",
+      "change_frequency": "irregular",
+      "note": "Scotland and Northern Ireland have their own rows in the tool. The Northern Ireland row comes from the GAD workbook only.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "lgps_tiers_scotland_2026_27",
+      "value": "5.5 / 7.25 / 8.5 / 9.5 / 12 on slices up to 28500 / 34900 / 47800 / 63800 / above, average rounded to 0.1",
+      "unit": "% ",
+      "law": "SPPA circular 2026/02",
+      "theme": "pension",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/LgpsPensionCalculator.tsx"
+      ],
+      "source_url": "https://pensions.gov.scot/sites/default/files/2026-02/2026-02_LGPS_Circular_-_Tiered_Contribution_Rate_System%20.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "lgps_tiers_northern_ireland_2026_27",
+      "value": "5.5 / 5.8 / 6.5 / 6.8 / 8.5 / 10.5 up to 18900 / 29100 / 48700 / 59300 / 117800 / above",
+      "unit": "%",
+      "law": "NILGOSC circular 04/2026",
+      "theme": "pension",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/LgpsPensionCalculator.tsx"
+      ],
+      "source_url": "https://nilgosc.org.uk/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "nhs_pension_tiers_northern_ireland_2026_27",
+      "value": "5.2 / 6.7 / 8.5 / 10 / 10.9 / 12.7 up to 13259 / 28854 / 35155 / 52778 / 67668 / above",
+      "unit": "%",
+      "law": "HSC Pension Service",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NhsPensionCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://hscpensions.hscni.net/hsc-pension-scheme/hsc-pension-members-section/membership-contributions-pay/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "cihc_corporation_tax_rate",
+      "value": "25 on all profit, no small profits rate or Marginal Relief",
+      "unit": "%",
+      "law": "CTA 2010 s18A and s18N",
+      "theme": "corporation tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CorporationTaxCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2010/4/section/18A",
+      "status": "current",
+      "note": "Close investment-holding company.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "corporation_tax_deadlines",
+      "value": "pay 9 months and 1 day after the period; file 12 months after it; 200 for a return 1 day late and 200 more after 3 months",
+      "unit": "GBP",
+      "law": "TMA 1970 s59D; GOV.UK company tax returns",
+      "theme": "corporation tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CorporationTaxCalculator.tsx",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/company-tax-returns",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "employment_allowance_single_director_rule",
+      "value": "not for a company whose one director is the only employee above the Secondary Threshold",
+      "unit": "rule",
+      "law": "HMRC single-director guidance",
+      "theme": "national insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DividendVsSalaryCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/employment-allowance-more-detailed-guidance/single-director-companies-and-employment-allowance-further-employer-guidance",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "sdlt_nonresidential_bands",
+      "value": "0 to 150000, 2 to 250000, 5 above; 6 or more homes in one purchase count",
+      "unit": "%",
+      "law": "GOV.UK non-residential rates",
+      "theme": "stamp duty",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/stamp-duty-land-tax/nonresidential-and-mixed-rates",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "cgt_real_time_deadline",
+      "value": "report by 31 December after the tax year, pay by 31 January",
+      "unit": "rule",
+      "law": "GOV.UK report and pay",
+      "theme": "capital gains",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/report-and-pay-your-capital-gains-tax/if-you-have-other-capital-gains-to-report",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "January 2027",
+      "note": "UK residents only. The page names 31 December 2026 for 2025/26.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "nationwide_car_loan_terms",
+      "value": "1000 to 50000 over 1 to 7 years, up to 10 years from 10000",
+      "unit": "GBP",
+      "law": "Nationwide",
+      "theme": "loans",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nationwide.co.uk/loans/car-loans/",
+      "status": "current",
+      "change_frequency": "irregular",
+      "verified": "2026-12-27",
+      "confidence": "medium"
+    },
+    {
+      "key": "pension_minimum_age_note_from_years_early",
+      "value": "55, and 57 from 6 April 2028 unless protected; the tools warn from 10 years early",
+      "unit": "age",
+      "law": "Finance Act 2022 s10",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NhsPensionCalculator.tsx",
+        "src/components/calculators/LgpsPensionCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nhsbsa.nhs.uk/employee-section/understanding-your-statement/standard-benefits",
+      "status": "current",
+      "change_frequency": "irregular",
+      "next_change": "6 April 2028",
+      "note": "LGPS England and Wales: draft regulations, consultation 14 December 2026 to 8 February 2027, would keep 55 for most members of 3 November 2021.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "class_2_treated_as_paid_threshold",
+      "value": "7105 in 2026/27, 6845 in 2025/26; voluntary 3.65 a week",
+      "unit": "GBP",
+      "law": "SSCBA 1992 s11(5B); NIM75002",
+      "theme": "national insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MaternityPayCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim75002",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "Counts for Maternity Allowance once the tax year has ended.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "personal_allowance_best_order",
+      "value": "reliefs and allowances are deducted in the way that cuts the tax most",
+      "unit": "rule",
+      "law": "Income Tax Act 2007 s25(2)",
+      "theme": "income tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/SavingsInterestTaxCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2007/3/section/25",
+      "status": "current",
+      "note": "The savings tool shows the saving when part of the allowance is set against interest.",
+      "verified": "2026-12-27",
+      "confidence": "high"
+    },
+    {
+      "key": "dividend_income_report_rule",
+      "value": "over 10000: Self Assessment; up to 10000: tell HMRC by 5 October after the tax year",
+      "unit": "GBP",
+      "law": "GOV.UK tax on dividends",
+      "theme": "dividends",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SavingsInterestTaxCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-on-dividends/how-to-report-tax-on-dividends",
+      "status": "current",
+      "verified": "2026-12-27",
+      "confidence": "high"
     }
   ],
   "status_summary": {
-    "current": 2463,
+    "current": 2489,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

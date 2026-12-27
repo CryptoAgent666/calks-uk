@@ -89,8 +89,8 @@ export default function SharedOwnershipStaircasingCalculator() {
         {numField('Mortgage Rate (%)', rate, setRate, 0, 15, 0.01)}
         {numField('Mortgage Term (years)', term, setTerm, 1, 40, 1)}
         {moneyField('Valuation, Legal and Lender Fees', fees, setFees)}
-        <div><label className="block text-sm font-medium mb-2">Home Is In</label><select value={nation} onChange={(e) => setNation(e.target.value as Nation)} className={`${box} px-4`} aria-label="Home Is In"><option value="eni">England or Northern Ireland</option><option value="wales">Wales</option><option value="scotland">Scotland</option></select></div>
-        {nation !== 'scotland' && <div><label className="block text-sm font-medium mb-2">Tax When You First Bought</label><select value={election} onChange={(e) => setElection(e.target.value)} className={`${box} px-4`} aria-label="Tax When You First Bought"><option value="full">Worked out on the full value</option><option value="staged">In stages, on my share only</option></select></div>}
+        <div className="sm:col-span-2"><label className="block text-sm font-medium mb-2">Home Is In</label><select value={nation} onChange={(e) => setNation(e.target.value as Nation)} className={`${box} px-4`} aria-label="Home Is In"><option value="eni">England or Northern Ireland</option><option value="wales">Wales</option><option value="scotland">Scotland</option></select></div>
+        {nation !== 'scotland' && <div className="sm:col-span-2"><label className="block text-sm font-medium mb-2">Tax When You First Bought</label><select value={election} onChange={(e) => setElection(e.target.value)} className={`${box} px-4`} aria-label="Tax When You First Bought"><option value="full">Worked out on the full value</option><option value="staged">In stages, on my share only</option></select></div>}
         {result.taxed && moneyField('Paid for Shares So Far (optional)', paid, setPaid, 'estimated from today\'s value')}
       </div>
 
@@ -106,10 +106,10 @@ export default function SharedOwnershipStaircasingCalculator() {
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.cashNeeded)} with fees{result.taxed ? ` and ${formatCurrency(result.landTax)} of ${taxName}` : ''}</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Extra Mortgage</p><p className="text-lg font-bold">{formatCurrency(result.additionalMonthly)}/mo</p></div>
-            <div className="rounded-xl bg-green-100 dark:bg-green-950 p-3 text-center"><p className="text-xs text-muted-foreground">Rent Saving</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.rentSaving)}/mo</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Extra Mortgage</p><p className="text-lg font-bold">{formatCurrency(result.additionalMonthly)}<wbr />/mo</p></div>
+            <div className="rounded-xl bg-green-100 dark:bg-green-950 p-3 text-center"><p className="text-xs text-muted-foreground">Rent Saving</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.rentSaving)}<wbr />/mo</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">{result.netMonthlyCost >= 0 ? 'Net Monthly Cost' : 'Net Monthly Saving'}</p><p className="text-lg font-bold">{formatCurrency(Math.abs(result.netMonthlyCost))}</p></div>
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">New Rent</p><p className="text-lg font-bold">{formatCurrency(result.newRent)}/mo</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">New Rent</p><p className="text-lg font-bold">{formatCurrency(result.newRent)}<wbr />/mo</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             {result.rentEstimated && <p>Rent is estimated at 2.75% a year of the landlord's share at today's value ({formatCurrency(result.oldRent)}/mo now). Enter the rent on your statement for a better figure.</p>}

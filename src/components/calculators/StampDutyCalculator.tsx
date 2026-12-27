@@ -38,7 +38,8 @@ function calculateSdlt(price: number, buyerType: BuyerType, nonResident = false)
   const surchargeApplies = price >= SURCHARGE_MIN_PRICE
   const surcharge = buyerType === 'additional' && surchargeApplies ? price * ADDITIONAL_SURCHARGE : 0
   const nonResidentSurcharge = nonResident && surchargeApplies ? price * NON_RESIDENT_SURCHARGE : 0
-  const totalTax = baseResult.totalTax + surcharge + nonResidentSurcharge
+  // SDLT is worked out in whole pounds: HMRC's calculator and the SDLT return drop the pence
+  const totalTax = Math.floor(baseResult.totalTax + surcharge + nonResidentSurcharge + 1e-6)
 
   return {
     ...baseResult,
@@ -172,6 +173,13 @@ export default function StampDutyCalculator() {
             <p className="text-sm text-muted-foreground">No surcharge is charged on a property bought for less than £40,000.</p>
           )}
 
+          {buyerType === 'ftb' && value > 500_000 && (
+            <p className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">First-time buyer relief is not available above £500,000, so standard rates apply to the whole price.</p>
+          )}
+          {buyerType === 'additional' && value >= SURCHARGE_MIN_PRICE && (
+            <p className="rounded-xl bg-muted/50 p-4 text-sm">The 5% is not due if this home replaces your main home and you sold the old one in the 3 years before, even if you own other homes: choose Standard. A company may pay a flat 17% above £500,000. The <a href="/calculator/stamp-duty-additional-property-calculator/" className="text-primary underline">additional property calculator</a> covers both cases.</p>
+          )}
+
           {/* Band Breakdown */}
           <div>
             <h3 className="text-sm font-semibold mb-3">Band Breakdown</h3>
@@ -214,6 +222,8 @@ export default function StampDutyCalculator() {
               </table>
             </div>
           </div>
+
+          <p className="text-sm text-muted-foreground">Homes in England and Northern Ireland only. For Scotland or Wales use the <a href="/calculator/lbtt-ltt-calculator/" className="text-primary underline">LBTT and LTT calculator</a>.</p>
 
           <ShareRow params={{ price, buyer: buyerType, nonres: nonResident ? '1' : '' }} />
         </div>

@@ -133,7 +133,7 @@ export default function CarerAllowanceCalculator() {
           result.weeklyCA > 0 ? (
             <>
               <p className="text-sm text-muted-foreground">You may qualify for {benefitName}</p>
-              <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.weeklyCA)}/week</p>
+              <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.weeklyCA)}<wbr />/week</p>
               <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyCA)}/month &middot; {formatCurrency(result.annualCA)}/year</p>
               {result.supplement > 0 && <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.weeklyAward)} plus the Scottish Carer Supplement of {formatCurrency(result.supplement)}</p>}
               {p > 0 && <p className="text-sm text-muted-foreground mt-1">{benefitName} makes up the difference between your other benefit and £{CA_WEEKLY}</p>}

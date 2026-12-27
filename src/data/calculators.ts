@@ -83,7 +83,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'national-insurance-calculator',
     title: 'National Insurance Calculator',
-    description: 'Calculate your Class 1 National Insurance contributions as an employee for the 2026/27 tax year.',
+    description: 'Work out National Insurance for 2026/27: Class 1 for employees and directors, what the employer pays on top, and Class 4 for the self-employed.',
     category: 'tax',
     icon: 'Receipt',
     keywords: ['national insurance', 'NI', 'NIC', 'class 1', 'employee NI'],
@@ -198,7 +198,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'corporation-tax-calculator',
     title: 'Corporation Tax Calculator',
-    description: 'Calculate UK Corporation Tax for 2026/27: 19% small profits rate, 25% main rate and 3/200 marginal relief, adjusted for associated companies and short periods.',
+    description: 'Calculate UK Corporation Tax for 2026/27: 19% small profits rate, 25% main rate and 3/200 marginal relief, adjusted for associated companies and short periods, with payment and filing dates.',
     category: 'tax',
     icon: 'Receipt',
     keywords: ['corporation tax', 'company tax', 'business tax', 'limited company'],
@@ -1939,7 +1939,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'road-trip-cost-calculator', title: 'Road Trip Cost Calculator', description: "Cost of a UK road trip by petrol, diesel or electric car, with parking and tolls, split per person. Lists city, tunnel and low emission charges for 2026.", category: 'auto', icon: 'Car', keywords: ['road trip', 'journey cost', 'fuel cost trip', 'travel cost'], priority: 2 , metaTitle: 'Road Trip Cost Calculator UK 2026' },
   // TAX
   { slug: 'making-tax-digital-calculator', title: 'Making Tax Digital Readiness Calculator', description: 'Check when MTD for Income Tax applies to you, from each tax year\'s income. See your start date, quarterly updates and what you must do.', category: 'tax', icon: 'Receipt', keywords: ['MTD', 'making tax digital', 'digital records', 'quarterly returns'], priority: 1, metaTitle: 'Making Tax Digital Calculator UK 2026' },
-  { slug: 'tax-bracket-visualizer', title: 'Tax Bracket Visualizer', description: 'See your income split across tax bands with a visual bar. Highlights the 60% tax trap at £100-125K.', category: 'tax', icon: 'Receipt', keywords: ['tax brackets', 'tax bands', 'marginal rate', '60% trap', 'effective rate'], priority: 1 , metaTitle: 'UK Tax Bracket Visualizer 2026/27 — All Bands' },
+  { slug: 'tax-bracket-visualizer', title: 'Tax Bracket Visualizer', description: 'See your income split across the UK or Scottish tax bands with a visual bar. Highlights the 60% tax trap at £100-125K.', category: 'tax', icon: 'Receipt', keywords: ['tax brackets', 'tax bands', 'marginal rate', '60% trap', 'effective rate'], priority: 1 , metaTitle: 'UK Tax Bracket Visualizer 2026/27 — All Bands' },
   // BUSINESS
   { slug: 'business-mileage-record-calculator', title: 'Business Mileage Log Calculator', description: 'Log business trips with dates, purpose and mileage. Work out your HMRC mileage claim at the rates for each tax year and download the log as a CSV.', category: 'business', icon: 'Briefcase', keywords: ['mileage log', 'mileage record', 'HMRC log', 'business trips'], priority: 2 , metaTitle: 'Business Mileage Record Calculator UK 2026' },
   // PENSION (already at 18, but this is a valuable one)

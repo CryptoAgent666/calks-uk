@@ -176,12 +176,6 @@ main p > a.text-primary {
   [data-calc-root] :is(.grid-cols-2, .grid-cols-3) > :is(:has(> select), :has(> label + div > select)) {
     grid-column: 1 / -1;
   }
-  [data-calc-root] select {
-    text-overflow: ellipsis;
-  }
-  [data-calc-root] select.w-full {
-    padding-inline: 0.75rem;
-  }
   /* Columns of figures need a gap, and a minus sign must stay with its number. */
   [data-calc-root] table :is(td, th) + :is(td, th) {
     padding-inline-start: 0.5rem;
@@ -200,6 +194,120 @@ main p > a.text-primary {
 @media (max-width: 379px) {
   [data-calc-root] .grid-cols-3 > button {
     font-size: 0.8125rem;
+  }
+}
+
+/* A choice too long for its list ends in "…" on every screen, and has 8px more room. */
+[data-calc-root] select {
+  text-overflow: ellipsis;
+}
+[data-calc-root] select.w-full {
+  padding-inline: 0.75rem;
+}
+
+/* A tablet held upright, or an iPad with the side column on: the calculator is 540 to 700px wide, and four fields
+   or tiles in a row cut "250000" to "25000" and ran £13,104.57 over its edge (30 calculators, December 2026). */
+@media (min-width: 40rem) and (max-width: 49.99rem), (min-width: 64rem) and (max-width: 74.99rem) {
+  [data-calc-root] .sm\:grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-calc-root] :is(.sm\:grid-cols-4, .sm\:grid-cols-5) > :is(.sm\:col-span-3, .sm\:col-span-4, .sm\:col-span-5) {
+    grid-column: 1 / -1;
+  }
+  /* A drop-down in a third of a row showed "Concrete, lar": two thirds, or the whole row where there are two columns. */
+  [data-calc-root] .sm\:grid-cols-3 > :is(:has(> select), :has(> label + div > select)):not(.sm\:col-span-3) {
+    grid-column: span 2;
+  }
+  [data-calc-root] .sm\:grid-cols-4 > :is(:has(> select), :has(> label + div > select)) {
+    grid-column: 1 / -1;
+  }
+}
+/* The calculators named here have only short lists, such as kg and lb: those stay beside their figure. */
+@media screen and (min-width: 40rem) and (max-width: 45.99rem), screen and (min-width: 64rem) and (max-width: 69.99rem) {
+  [data-calc-root]:not(
+      [data-calc-root='area-converter'],
+      [data-calc-root='binary-converter'],
+      [data-calc-root='break-even-calculator'],
+      [data-calc-root='business-rates-calculator'],
+      [data-calc-root='clothing-size-converter'],
+      [data-calc-root='date-calculator'],
+      [data-calc-root='employer-pension-contribution-calculator'],
+      [data-calc-root='ground-rent-calculator'],
+      [data-calc-root='inflation-calculator'],
+      [data-calc-root='length-converter'],
+      [data-calc-root='moving-cost-calculator'],
+      [data-calc-root='paternity-pay-calculator'],
+      [data-calc-root='salary-sacrifice-calculator'],
+      [data-calc-root='shoe-size-converter'],
+      [data-calc-root='solicitor-fee-calculator'],
+      [data-calc-root='speed-fine-calculator'],
+      [data-calc-root='spousal-maintenance-calculator'],
+      [data-calc-root='student-maintenance-loan-calculator'],
+      [data-calc-root='temperature-converter'],
+      [data-calc-root='vat-threshold-calculator'],
+      [data-calc-root='volume-converter'],
+      [data-calc-root='water-intake-calculator'],
+      [data-calc-root='weight-converter']
+    )
+    .sm\:grid-cols-2
+    > :is(:has(> select), :has(> label + div > select)) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 40rem) and (max-width: 55.99rem), (min-width: 64rem) and (max-width: 77.99rem) {
+  [data-calc-root] .sm\:grid-cols-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* "Pure electric (0 g/km): 4%" and "2026/27 (relief abolished)" were still cut on an iPad 810 or 1210px wide. */
+@media (min-width: 50rem) and (max-width: 51.24rem), (min-width: 75rem) and (max-width: 78.99rem) {
+  :is([data-calc-root='ev-salary-sacrifice-calculator'], [data-calc-root='work-from-home-tax-relief-calculator'])
+    .sm\:grid-cols-3
+    > :is(:has(> select), :has(> label + div > select)) {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 64rem) and (max-width: 78.99rem) {
+  [data-calc-root] .lg\:grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-calc-root] .lg\:grid-cols-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* An iPhone zooms the page into a field whose text is under 16px, and leaves it zoomed. Only its Safari knows this property. */
+@supports (-webkit-touch-callout: none) {
+  :is(input, select, textarea):is(.text-sm, .text-xs) {
+    font-size: 1rem;
+  }
+}
+/* A field with only a £ in front had as much padding after the number: on a phone 7 digits did not fit */
+@media (max-width: 400px) {
+  [data-calc-root] .relative:has(> span[class*='left-']):not(:has(> [class*='right-'])) > input {
+    padding-inline-end: 0.5rem;
+  }
+}
+/* Rows of name, weight and mark on the narrowest phones: the name had 2 letters of room, so it goes above the figures */
+@media (max-width: 374px) {
+  [data-calc-root] [class*='grid-cols-[1fr_4'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  [data-calc-root] [class*='grid-cols-[1fr_4'] > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+/* On paper the tiles keep one row: A4 counts as 794px, and one calculator in fourteen ran on to another page. */
+@media print and (min-width: 40rem) {
+  [data-calc-root] .sm\:grid-cols-4:has(> .text-center) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  [data-calc-root] .sm\:grid-cols-5:has(> .text-center) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  /* Fields need no room for a finger on paper: this pays for the lists that now take a whole row */
+  [data-calc-root] :is(input, select):is(.py-3, .py-2) {
+    padding-block: 0.3rem;
   }
 }
 
@@ -334,6 +442,11 @@ main p > a.text-primary {
   :is(button[aria-pressed='true'], [role='tab'][aria-selected='true'], [role='radio'][aria-checked='true']) * {
     color: inherit !important;
   }
+}
+/* The same goes for bars and the dots of their legend: they are nothing but a background. */
+[data-calc-root] :is(div[style*='width:'], div[style*='height:'], .w-3.h-3.rounded-full) {
+  forced-color-adjust: none;
+  print-color-adjust: exact;
 }
 @media print {
   [data-calc-root] :is(button[aria-pressed='true'], [role='tab'][aria-selected='true'], [role='radio'][aria-checked='true']) {

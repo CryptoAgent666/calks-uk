@@ -22,7 +22,7 @@ export default function EPCSavingsCalculator() {
           )
         })}
       </div>
-      <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-sm text-muted-foreground">Current estimated energy cost</p><p className="text-2xl font-bold text-primary">{formatCurrency(currentCost)}/year</p></div>
+      <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-sm text-muted-foreground">Current estimated energy cost</p><p className="text-2xl font-bold text-primary">{formatCurrency(currentCost)}<wbr />/year</p></div>
     </div>
   )
 }

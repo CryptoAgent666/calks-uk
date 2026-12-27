@@ -183,7 +183,7 @@ export default function VoluntaryNiCalculator() {
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Extra State Pension from {gap} bought {gap === 1 ? 'year' : 'years'}</p>
-          <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.extraWeekly)}/week</p>
+          <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.extraWeekly)}<wbr />/week</p>
           <p className="text-sm text-muted-foreground mt-1">
             {formatCurrency(r.extraAnnualGross)} a year before tax &middot; {formatCurrency(r.extraAnnualNet)} after {Math.round(tax * 100)}% tax
           </p>

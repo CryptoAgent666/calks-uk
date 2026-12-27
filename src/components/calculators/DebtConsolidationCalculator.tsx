@@ -83,19 +83,19 @@ export default function DebtConsolidationCalculator() {
     <div className="space-y-6">
       <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Current Debts</h3><button onClick={addDebt} className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90">+ Add Debt</button></div>
       <div className="space-y-2">
-        <div className="flex items-end gap-2 text-xs font-medium text-muted-foreground" aria-hidden="true">
+        <div className="flex items-end gap-2 max-[374px]:gap-1 text-xs font-medium text-muted-foreground" aria-hidden="true">
           <span className="hidden sm:inline w-12">Debt</span>
           <span className="flex-1">Balance</span>
-          <span className="w-16 sm:w-20 text-center">APR %</span>
-          <span className="w-20 sm:w-24">Monthly payment</span>
+          <span className="w-16 max-[374px]:w-14 sm:w-20 text-center">APR %</span>
+          <span className="w-20 max-[374px]:w-16 sm:w-24">Monthly payment</span>
           <span className="w-7" />
         </div>
         {debts.map((d, i) => (
-          <div key={i} className="flex items-center gap-2">
+          <div key={i} className="flex items-center gap-2 max-[374px]:gap-1">
             <span className="hidden sm:inline w-12 text-xs text-muted-foreground">#{i + 1}</span>
-            <div className="relative flex-1"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><NumberInput min="0" value={d.balance} onValue={(v) => updateDebt(i, 'balance', parseFloat(v) || 0)} placeholder="Balance" aria-label={`Debt ${i + 1} balance`} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
-            <NumberInput min="0" max="50" step="0.1" value={d.apr} onValue={(v) => updateDebt(i, 'apr', parseFloat(v) || 0)} placeholder="APR%" aria-label={`Debt ${i + 1} APR %`} className="w-16 sm:w-20 rounded-lg border border-input bg-background px-2 py-2 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
-            <div className="relative w-20 sm:w-24"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><NumberInput min="0" value={d.monthly} onValue={(v) => updateDebt(i, 'monthly', parseFloat(v) || 0)} placeholder="Monthly" aria-label={`Debt ${i + 1} monthly payment`} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+            <div className="relative flex-1"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><NumberInput min="0" value={d.balance} onValue={(v) => updateDebt(i, 'balance', parseFloat(v) || 0)} placeholder="Balance" aria-label={`Debt ${i + 1} balance`} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 max-[374px]:pl-5 max-[374px]:pr-1 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+            <NumberInput min="0" max="50" step="0.1" value={d.apr} onValue={(v) => updateDebt(i, 'apr', parseFloat(v) || 0)} placeholder="APR%" aria-label={`Debt ${i + 1} APR %`} className="w-16 max-[374px]:w-14 sm:w-20 rounded-lg border border-input bg-background px-2 max-[374px]:px-1 py-2 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+            <div className="relative w-20 max-[374px]:w-16 sm:w-24"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><NumberInput min="0" value={d.monthly} onValue={(v) => updateDebt(i, 'monthly', parseFloat(v) || 0)} placeholder="Monthly" aria-label={`Debt ${i + 1} monthly payment`} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 max-[374px]:pl-5 max-[374px]:pr-1 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
             <button onClick={() => removeDebt(i)} aria-label={`Remove debt ${i + 1}`} className="w-7 px-2 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
           </div>
         ))}
@@ -117,8 +117,8 @@ export default function DebtConsolidationCalculator() {
             </div>
           )}
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-xl border border-border p-4 text-center"><p className="text-sm font-medium">Current Debts</p><p className="text-xl font-bold mt-1">{formatCurrency(result.totalMonthly)}/mo</p><p className="text-xs text-muted-foreground">{result.anyNeverRepays ? 'Interest: never fully repaid' : `Interest: ${formatCurrency(result.totalInterest)} over ${result.monthsToClear} months`}</p></div>
-            <div className={`rounded-xl p-4 text-center ${result.monthlySaving > 0 ? 'bg-green-100 dark:bg-green-950' : 'border border-border'}`}><p className="text-sm font-medium">Consolidated</p><p className="text-xl font-bold mt-1">{formatCurrency(result.consMonthly)}/mo</p><p className="text-xs text-muted-foreground">Interest: {formatCurrency(result.consInterest)} over {t * 12} months{result.arrangementFee > 0 ? ` + ${formatCurrency(result.arrangementFee)} fee` : ''}</p></div>
+            <div className="rounded-xl border border-border p-4 text-center"><p className="text-sm font-medium">Current Debts</p><p className="text-xl font-bold mt-1">{formatCurrency(result.totalMonthly)}<wbr />/mo</p><p className="text-xs text-muted-foreground">{result.anyNeverRepays ? 'Interest: never fully repaid' : `Interest: ${formatCurrency(result.totalInterest)} over ${result.monthsToClear} months`}</p></div>
+            <div className={`rounded-xl p-4 text-center ${result.monthlySaving > 0 ? 'bg-green-100 dark:bg-green-950' : 'border border-border'}`}><p className="text-sm font-medium">Consolidated</p><p className="text-xl font-bold mt-1">{formatCurrency(result.consMonthly)}<wbr />/mo</p><p className="text-xs text-muted-foreground">Interest: {formatCurrency(result.consInterest)} over {t * 12} months{result.arrangementFee > 0 ? ` + ${formatCurrency(result.arrangementFee)} fee` : ''}</p></div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className={`rounded-xl p-4 text-center ${result.monthlySaving > 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Monthly Saving</p><p className={`text-xl font-bold ${result.monthlySaving > 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(result.monthlySaving)}</p></div>

@@ -99,7 +99,7 @@ export default function EmployerPensionCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Total Going Into Your Pension</p>
-            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.totalContrib / 12)}/month</p>
+            <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.totalContrib / 12)}<wbr />/month</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.totalContrib)}/year</p>
           </div>
           <div className="grid grid-cols-2 gap-3">

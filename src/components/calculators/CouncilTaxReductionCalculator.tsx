@@ -109,9 +109,9 @@ export default function CouncilTaxReductionCalculator() {
           {result.exempt ? (
             <p className="text-lg font-bold text-green-700 dark:text-green-400">Exempt from Council Tax!</p>
           ) : result.discount > 0 ? (
-            <><p className="text-sm text-muted-foreground">You Pay</p><p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.finalBill)}/year</p><p className="text-sm text-muted-foreground mt-1">Saving {formatCurrency(result.discount)} a year &middot; you pay {formatCurrency(result.monthly)} a month over 10 months (you can ask your council for 12)</p></>
+            <><p className="text-sm text-muted-foreground">You Pay</p><p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.finalBill)}<wbr />/year</p><p className="text-sm text-muted-foreground mt-1">Saving {formatCurrency(result.discount)} a year &middot; you pay {formatCurrency(result.monthly)} a month over 10 months (you can ask your council for 12)</p></>
           ) : (
-            <><p className="text-sm text-muted-foreground">No discounts apply</p><p className="text-2xl font-bold mt-1">{formatCurrency(c)}/year</p></>
+            <><p className="text-sm text-muted-foreground">No discounts apply</p><p className="text-2xl font-bold mt-1">{formatCurrency(c)}<wbr />/year</p></>
           )}
         </div>
         {result.reason && <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground"><p>{result.reason}</p></div>}

@@ -140,7 +140,7 @@ export default function NISalarySacrificeCalculator() {
           </div>
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">You'll Lose</p>
-            <p className="text-2xl font-bold text-destructive mt-1">{formatCurrency(result.lostNISaving)}/year</p>
+            <p className="text-2xl font-bold text-destructive mt-1">{formatCurrency(result.lostNISaving)}<wbr />/year</p>
             <p className="text-sm text-muted-foreground mt-1">
               {result.excess > 0
                 ? `in NI savings from April 2029 (NI charged on the ${formatCurrency(result.excess)} above the £2,000 limit)`

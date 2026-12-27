@@ -56,7 +56,7 @@ export default function CostOfLivingComparisonCalculator() {
           {s > 0 && city1 !== city2 && (
             <div className="rounded-xl bg-primary/10 p-4 text-center">
               <p className="text-sm text-muted-foreground">Salary in {city2} that leaves the same take-home pay after these costs (this page&apos;s estimate)</p>
-              <p className="text-2xl font-bold text-primary">{formatCurrency(result.equivalentSalary)}/year</p>
+              <p className="text-2xl font-bold text-primary">{formatCurrency(result.equivalentSalary)}<wbr />/year</p>
               {result.targetNet > 0 ? (
                 <p className="text-xs text-muted-foreground mt-2">Take-home of {formatCurrency(result.netNow)} in {city1} less {formatCurrency(result.annual1)} of these costs leaves {formatCurrency(result.leftAfterCosts)} a year; {city2} needs take-home of {formatCurrency(result.targetNet)} to leave the same after {formatCurrency(result.annual2)}. 2026/27 income tax (Scottish rates in Edinburgh and Glasgow) and employee National Insurance.</p>
               ) : (

@@ -14,11 +14,11 @@
  * than a year), so the settlement figure can carry up to 28 + 30 = 58 days of interest.
  */
 
-// Bank of England quoted household interest rates, October 2026 (Bankstats, not seasonally adjusted):
+// Bank of England quoted household interest rates, November 2026 (Bankstats, not seasonally adjusted):
 // IUMHPTL personal loan of £10,000 and IUMBX67 personal loan of £5,000.
-export const BOE_LOAN_RATE_10K = 7.11
-export const BOE_LOAN_RATE_5K = 11.2
-export const BOE_LOAN_RATE_MONTH = 'October 2026'
+export const BOE_LOAN_RATE_10K = 7.14
+export const BOE_LOAN_RATE_5K = 11.24
+export const BOE_LOAN_RATE_MONTH = 'November 2026'
 
 /** The calculator's default APR and the page table's rate: the BoE £10,000 average, to one decimal place. */
 export const DEFAULT_APR = 7.1
@@ -42,6 +42,20 @@ export function loanCost(amount: number, aprPct: number, termMonths: number) {
     : (amount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -termMonths))
   const totalRepaid = monthly * termMonths
   return { monthly, monthlyRate, totalRepaid, totalInterest: totalRepaid - amount, amount, aprPct, termMonths }
+}
+
+/** Car finance page: monthly payment and total interest by amount and term, at the same average rate. */
+export function carLoanTermTableHtml(): string {
+  const years = [3, 5, 7, 10]
+  const gbp = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
+  const rows = [10_000, 20_000, 25_000, 30_000, 40_000, 50_000, 70_000].map((amount) => {
+    const cells = years.map((y) => {
+      const c = loanCost(amount, DEFAULT_APR, y * 12)!
+      return `<td>${gbp(c.monthly)} (${gbp(c.totalInterest)})</td>`
+    })
+    return `<tr><td>${gbp(amount)}</td>${cells.join('')}</tr>`
+  })
+  return `<table><thead><tr><th>Loan</th>${years.map((y) => `<th>${y} years</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`
 }
 
 /** Balance left straight after the k-th monthly repayment. */

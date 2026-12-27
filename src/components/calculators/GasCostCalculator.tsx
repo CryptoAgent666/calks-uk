@@ -38,7 +38,7 @@ export default function GasCostCalculator() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="gas-used" className="block text-sm font-medium mb-2">Gas used</label>
           <div className="flex gap-2">

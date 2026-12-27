@@ -110,7 +110,7 @@ export default function TimezoneConverter() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">Date</label><input type="date" min="1970-01-01" max="2099-12-31" value={date} onChange={(e) => setDate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Date" /></div>
         <div><label className="block text-sm font-medium mb-2">Time</label><input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Time" /></div>
-        <div><label className="block text-sm font-medium mb-2">From Timezone</label><select value={from} onChange={(e) => setFrom(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="From Timezone">{ZONES.map(z => <option key={z.id} value={z.id}>{z.name}{offsets.has(z.id) ? ` (${offsets.get(z.id)})` : ''}</option>)}</select></div>
+        <div className="sm:col-span-2"><label className="block text-sm font-medium mb-2">From Timezone</label><select value={from} onChange={(e) => setFrom(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="From Timezone">{ZONES.map(z => <option key={z.id} value={z.id}>{z.name}{offsets.has(z.id) ? ` (${offsets.get(z.id)})` : ''}</option>)}</select></div>
       </div>
 
       {!results && (

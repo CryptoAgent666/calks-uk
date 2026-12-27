@@ -118,7 +118,7 @@ export default function ChildcareCostCalculator() {
           {result.totalSaving > 0 && (
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center">
               <p className="text-xs text-muted-foreground">Total Saving from Govt Support</p>
-              <p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(result.totalSaving)}/year</p>
+              <p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(result.totalSaving)}<wbr />/year</p>
             </div>
           )}
           <table className="w-full text-sm">

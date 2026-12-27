@@ -21,7 +21,7 @@ function calculate(weeklyPay: number, daysOffSick: number, daysPerWeek: number, 
 
   // No Lower Earnings Limit from 6 April 2026. Low earners receive the lower of the
   // flat rate or 80% of average weekly earnings; everyone else gets the flat rate.
-  const weeklyRate = Math.min(SSP_RATE, 0.80 * weeklyPay)
+  const weeklyRate = Math.min(SSP_RATE, 0.80 * Math.max(0, weeklyPay))
   const dpw = Math.min(Math.max(daysPerWeek, 1), 7)
   const usedWeeks = Math.min(Math.max(priorWeeks, 0), SSP_MAX_WEEKS)
   const maxPaidDays = Math.max(0, Math.floor((SSP_MAX_WEEKS - usedWeeks) * dpw + 1e-9))
@@ -34,7 +34,7 @@ function calculate(weeklyPay: number, daysOffSick: number, daysPerWeek: number, 
   const normalPay = Math.round(daysOffSick * normalDailyPay * 100) / 100
   const shortfall = Math.max(0, Math.round((normalPay - totalSSP) * 100) / 100)
 
-  return { qualifies, totalSSP, weeklyRate, dailyRate, paidDays, maxPaidDays, usedWeeks, sickWeeks, waitingDays: SSP_WAITING_DAYS, normalPay, shortfall }
+  return { qualifies, dpw, totalSSP, weeklyRate, dailyRate, paidDays, maxPaidDays, usedWeeks, sickWeeks, waitingDays: SSP_WAITING_DAYS, normalPay, shortfall }
 }
 
 export default function SickPayCalculator() {
@@ -51,7 +51,7 @@ export default function SickPayCalculator() {
         <div><label className="block text-sm font-medium mb-2">Weekly Pay (gross)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="number" min="0" value={pay} onChange={(e) => setPay(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Weekly Pay (gross)" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Working Days Off Sick</label><input type="number" min="0" max="200" value={days} onChange={(e) => setDays(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Working days off sick" /><p className="text-xs text-muted-foreground mt-1">Days you would normally have worked, not calendar days</p></div>
         <div><label className="block text-sm font-medium mb-2">Working Days/Week</label><input type="number" min="1" max="7" value={daysPerWeek} onChange={(e) => setDaysPerWeek(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Working Days/Week" /></div>
-        <div><label className="block text-sm font-medium mb-2">SSP weeks already paid in a linked spell (optional)</label><input type="number" min="0" max="28" step="any" value={priorWeeks} onChange={(e) => setPriorWeeks(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="SSP weeks already paid in a linked spell" /><p className="text-xs text-muted-foreground mt-1">Only if an earlier spell of sickness ended 8 weeks or less before this one</p></div>
+        <div><label className="block text-sm font-medium mb-2">SSP weeks already paid in a linked spell (optional)</label><input type="number" min="0" max="28" step="any" value={priorWeeks} onChange={(e) => setPriorWeeks(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="SSP weeks already paid in a linked spell" /><p className="text-xs text-muted-foreground mt-1">Only if an earlier spell of sickness ended 8 weeks or less before this one. If so, your SSP rate stays as it was in the first spell. If you earned less than £154.07 a week then or now, enter your weekly pay from before the first spell. The normal pay and shortfall shown will then use that pay too</p></div>
       </div>
 
       {result.qualifies && 'totalSSP' in result ? (
@@ -63,8 +63,8 @@ export default function SickPayCalculator() {
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p>SSP is paid from the first qualifying day — the 3 waiting days were abolished on 6 April 2026.</p>
-            <p>Rate: <span className="font-medium text-foreground">{formatCurrency(result.weeklyRate)}/week</span> ({formatCurrency(result.dailyRate)}/day for {daysPerWeek}-day week)</p>
-            <p>Paid for {result.paidDays} qualifying {result.paidDays === 1 ? 'day' : 'days'}. Maximum: {SSP_MAX_WEEKS} weeks ({SSP_MAX_WEEKS * (parseInt(daysPerWeek) || 5)} qualifying days on this pattern){result.usedWeeks > 0 ? `, of which ${result.maxPaidDays} ${result.maxPaidDays === 1 ? 'day is' : 'days are'} left after ${result.usedWeeks} ${result.usedWeeks === 1 ? 'week' : 'weeks'} already paid in a linked spell` : ''}.</p>
+            <p>Rate: <span className="font-medium text-foreground">{formatCurrency(result.weeklyRate)}/week</span> ({formatCurrency(result.dailyRate)}/day for a {result.dpw}-day week)</p>
+            <p>Paid for {result.paidDays} qualifying {result.paidDays === 1 ? 'day' : 'days'}. Maximum: {SSP_MAX_WEEKS} weeks ({SSP_MAX_WEEKS * result.dpw} qualifying days on this pattern){result.usedWeeks > 0 ? `, of which ${result.maxPaidDays} ${result.maxPaidDays === 1 ? 'day is' : 'days are'} left after ${result.usedWeeks} ${result.usedWeeks === 1 ? 'week' : 'weeks'} already paid in a linked spell` : ''}.</p>
             <p>Normal pay for these days: <span className="font-medium text-foreground">{formatCurrency(result.normalPay)}</span> &middot; shortfall compared with SSP: <span className="font-medium text-destructive">{formatCurrency(result.shortfall)}</span></p>
             <p>From April 2027 the weekly rate is planned to rise to {formatCurrency(SSP_RATE_2027)} (proposed), so sick days after the change would be paid at that rate. The figures above use the 2026/27 rate.</p>
           </div>
