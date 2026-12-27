@@ -22,9 +22,25 @@ import { resolve } from 'node:path'
 
 const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16)
 
+// The line under the author's name lost its year on 28 December 2026 ("Methodology reviewed for 2026").
+// That is not a page change, so the old wording goes into the hash.
+const BYLINE_WAS = [
+  ['Methodology reviewed', 'Methodology reviewed for 2026'],
+  ['Verified against UK lender and FCA guidance', 'Verified against UK lender and FCA 2026 guidance'],
+  ['Verified against DVLA and GOV.UK figures', 'Verified against DVLA and GOV.UK 2026 figures'],
+  ['Verified against NHS and GOV.UK guidance', 'Verified against NHS and GOV.UK 2026 guidance'],
+  ['Verified against UK building regulations', 'Verified against UK building regulations 2026'],
+  ['Verified against Ofgem and Ofwat price caps and tariffs', 'Verified against Ofgem and Ofwat 2026 price caps and tariffs'],
+  ['Verified against GOV.UK and UKVI rules and fees', 'Verified against GOV.UK and UKVI 2026 rules and fees'],
+  ['Verified against ABI and FCA guidance', 'Verified against ABI and FCA 2026 guidance'],
+  ['Verified against GOV.UK guidance', 'Verified against GOV.UK 2026 guidance'],
+  ['Verified against Defra and GOV.UK guidance', 'Verified against Defra and GOV.UK 2026 guidance'],
+  ['Verified against RHS guidance', 'Verified against RHS 2026 guidance'],
+]
+
 export function fingerprint(html) {
   const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html
-  const text = main
+  let text = main
     // The "Popular" badge follows the visit figures, not the page
     .replace(/<span[^>]*data-badge[^>]*>[^<]*<\/span>/g, ' ')
     // noscript holds the same "needs JavaScript" note on every calculator page
@@ -34,6 +50,7 @@ export function fingerprint(html) {
     // RATES_VERIFIED, on the badge and the home page: it moves everywhere at once and is not a page change
     .replace(/(Rates verified:|last checked, most recently)\s*\d+ \w+ \d{4}/g, ' ')
     .replace(/\s+/g, ' ')
+  for (const [now, was] of BYLINE_WAS) text = text.replace(`· ${now} `, `· ${was} `)
   const head = [html.match(/<title>[^<]*/)?.[0], html.match(/<meta name="description" content="[^"]*/)?.[0]].join('|')
   return sha(`${head}|${text}`)
 }

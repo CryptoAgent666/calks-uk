@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import {
   QUALS, qualById, pointsFor, tariffTotal, aLevelEquivalent, evenProfile, topUpFor,
-  COMMON_OFFERS, ENTRY_YEAR, type Entry, type QualId, type TariffQual,
+  COMMON_OFFERS, ENTRY_YEAR, ACCESS_CREDITS, accessPoints, type Entry, type QualId, type TariffQual,
 } from '@/data/ucas-tariff'
 
 // Tariff values, grade profiles and the top-up maths live in src/data/ucas-tariff.ts, shared with
@@ -12,7 +12,7 @@ const DEFAULT_ENTRIES: Entry[] = [
   { qual: 'alevel', grade: 'B' },
   { qual: 'alevel', grade: 'B' },
 ]
-const GROUPS: TariffQual['group'][] = ['England, Wales and NI', 'Vocational', 'Scotland', 'International Baccalaureate']
+const GROUPS: TariffQual['group'][] = ['England, Wales and NI', 'Vocational', 'Scotland', 'International Baccalaureate', 'Music exams']
 
 /** A middle grade to start a new row on, so the total moves visibly but plausibly */
 const startGrade = (id: QualId) => {
@@ -47,7 +47,16 @@ export default function UcasPointsCalculator() {
       return { ...e, ...patch }
     }))
 
-  const r = useMemo(() => tariffTotal(entries), [entries])
+  // Access to HE Diploma: only counted once a credit box is filled in
+  const [accessD, setAccessD] = useState('')
+  const [accessM, setAccessM] = useState('')
+  const accessOn = accessD.trim() !== '' || accessM.trim() !== ''
+  const d = Math.max(0, Math.floor(parseFloat(accessD) || 0))
+  const m = Math.max(0, Math.floor(parseFloat(accessM) || 0))
+  const accessOk = d + m <= ACCESS_CREDITS
+  const accessP = accessOn && accessOk ? accessPoints(d, m, ACCESS_CREDITS - d - m) : 0
+
+  const r = useMemo(() => { const t = tariffTotal(entries); return { ...t, total: t.total + accessP } }, [entries, accessP])
   const t = Math.max(0, Math.round(parseFloat(target) || 0))
   const gap = t - r.total
   const topUp = topUpFor(gap)
@@ -86,9 +95,20 @@ export default function UcasPointsCalculator() {
               <button onClick={() => removeEntry(i)} aria-label={`Remove qualification ${i + 1}`} className="px-2.5 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
             </div>
           ))}
-          {entries.length === 0 && <p className="text-sm text-muted-foreground">No qualifications yet. Press + Add to start.</p>}
+          {entries.length === 0 && !accessOn && <p className="text-sm text-muted-foreground">No qualifications yet. Press + Add to start.</p>}
         </div>
       </div>
+
+      <fieldset className="rounded-xl border border-border p-4">
+        <legend className="px-1 text-sm font-semibold">Access to HE Diploma</legend>
+        <p className="text-xs text-muted-foreground">Leave blank if you are not taking one. Of the {ACCESS_CREDITS} graded credits, enter those at Distinction and Merit; the rest count as Pass.</p>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <div><label htmlFor="ucas-access-d" className="block text-sm font-medium mb-1">At Distinction</label><input id="ucas-access-d" type="number" inputMode="numeric" min="0" max={ACCESS_CREDITS} value={accessD} onChange={(ev) => setAccessD(ev.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+          <div><label htmlFor="ucas-access-m" className="block text-sm font-medium mb-1">At Merit</label><input id="ucas-access-m" type="number" inputMode="numeric" min="0" max={ACCESS_CREDITS} value={accessM} onChange={(ev) => setAccessM(ev.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+        </div>
+        {accessP > 0 && entries.length > 0 && <p className="mt-2 text-sm text-muted-foreground">The qualifications listed above are counted too. Remove any you are not taking.</p>}
+        {!accessOk && <p className="mt-2 text-sm text-muted-foreground">The two boxes add up to more than {ACCESS_CREDITS} credits, so the diploma is not counted yet.</p>}
+      </fieldset>
 
       <div className="max-w-xs">
         <label htmlFor="ucas-target" className="block text-sm font-medium mb-2">Offer you are aiming for (UCAS points)</label>
@@ -108,7 +128,7 @@ export default function UcasPointsCalculator() {
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Total UCAS Tariff points ({ENTRY_YEAR} entry)</p>
           <p className="text-4xl font-bold text-primary mt-1">{r.total}</p>
-          {entries.length > 0 && <p className="text-sm text-muted-foreground mt-2">That is {describe(r.total)}.</p>}
+          {r.total > 0 && <p className="text-sm text-muted-foreground mt-2">That is {describe(r.total)}.</p>}
         </div>
 
         {t > 0 && (
@@ -137,7 +157,7 @@ export default function UcasPointsCalculator() {
           </div>
         )}
 
-        {entries.length > 0 && (
+        {r.total > 0 && (
           <div className="rounded-xl border border-border overflow-hidden">
             <table className="w-full text-sm">
               <tbody>
@@ -147,6 +167,7 @@ export default function UcasPointsCalculator() {
                     <td className="p-2.5 text-right tabular-nums font-medium">{pointsFor(e.qual, e.grade)}</td>
                   </tr>
                 ))}
+                {accessP > 0 && <tr className="border-b border-border"><td className="p-2.5 text-muted-foreground">Access to HE ({d} Distinction, {m} Merit, {ACCESS_CREDITS - d - m} Pass)</td><td className="p-2.5 text-right tabular-nums font-medium">{accessP}</td></tr>}
                 <tr className="bg-muted/30"><td className="p-2.5 font-semibold">Total</td><td className="p-2.5 text-right tabular-nums font-bold">{r.total}</td></tr>
               </tbody>
             </table>

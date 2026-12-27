@@ -13078,7 +13078,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "",
       "status": "current",
@@ -13097,7 +13097,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
       "status": "current",
@@ -13180,7 +13180,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "",
       "status": "current",
@@ -13197,7 +13197,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "",
       "status": "current",
@@ -13216,7 +13216,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
       "status": "current",
@@ -13259,7 +13259,7 @@
         "prose"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "",
       "status": "current",
@@ -13295,7 +13295,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "",
       "status": "current",
@@ -13314,7 +13314,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
       "status": "current",
@@ -13340,7 +13340,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
       "status": "current",
@@ -13362,7 +13362,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
       "status": "current",
@@ -13384,7 +13384,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
       "status": "current",
@@ -13406,7 +13406,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
       "status": "current",
@@ -13428,7 +13428,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
       "status": "current",
@@ -13442,7 +13442,7 @@
     },
     {
       "key": "maintenance_loan_min_income_at_home",
-      "value": "58347",
+      "value": "58387",
       "unit": "GBP",
       "law": "Student Finance England",
       "theme": "student_finance",
@@ -13450,17 +13450,20 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
       "status": "current",
       "change_frequency": "annual",
       "confidence": "high",
-      "verified_date": "2026-08-29",
-      "verify_method": "full gov.uk assessment table read from DATA_HUB (server-readable, 200)",
-      "note": "Household income at which the living-at-home loan reaches its basic rate of £4,013.",
-      "official_value": "58347",
-      "freshness_note": "Hardcoded in the calculator from 2026-08-29 when the real gov.uk taper replaced a linear approximation."
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 47, checked at source",
+      "note": "GBP. gov.uk prints 58,347 in one table, a typing error: 25,000 + 5,105 x 6.54 = 58,386.70, and two other gov.uk pages say 58,387. Basic rate 4,013.",
+      "official_value": "58387",
+      "freshness_note": "Hardcoded in the calculator from 2026-08-29 when the real gov.uk taper replaced a linear approximation.",
+      "verified": "2026-12-28"
     },
     {
       "key": "maintenance_loan_max_outside_london",
@@ -13491,7 +13494,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx"
+        "src/data/maintenance-loan.ts"
       ],
       "source_url": "",
       "status": "current",
@@ -40843,7 +40846,7 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/StudentAllowanceCalculator.tsx",
+        "src/data/maintenance-loan.ts",
         "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid",
@@ -40853,8 +40856,9 @@
       "official_value": "£1 per £6.54 at home, £6.47 away, £6.36 London; max deductions £5,105, £5,782, £7,096",
       "confidence": "high",
       "changes_next_fy": "Annual.",
-      "verified_date": "2026-11-17",
-      "verify_method": "calkcheck 2026-11-17 r21"
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 47, checked at source",
+      "verified": "2026-12-28"
     },
     {
       "key": "nsandi_variable_rates_19_nov_2026",
@@ -48191,10 +48195,11 @@
       "status": "current",
       "change_frequency": "monthly",
       "note": "Checked on the providers' own sites on 24 December 2026.",
-      "verified_date": "2026-12-24",
-      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 47, checked at source",
       "confidence": "high",
-      "official_value": "Santander 8; Tembo 8; First Direct 7"
+      "official_value": "Santander 8; Tembo 8; First Direct 7",
+      "verified": "2026-12-28"
     },
     {
       "key": "sfi26_limited_area_actions_limit",
@@ -48206,16 +48211,18 @@
         "prose"
       ],
       "used_by": [
+        "src/components/calculators/ELMPaymentCalculator.tsx",
         "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.gov.uk/government/publications/sustainable-farming-incentive-scheme-expanded-offer-for-2024",
+      "source_url": "https://www.gov.uk/government/publications/sustainable-farming-incentive-2026-sfi26/sfi26-scheme-rules-and-guidance",
       "status": "current",
       "change_frequency": "annual",
       "note": "CIPM2, CAHL1 and CAHL2 count towards it. 2027 offer: no dates or rates published.",
-      "verified_date": "2026-12-24",
-      "verify_method": "calkcheck round 29, 2026-12-24, checked at source",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 47, checked at source",
       "confidence": "high",
-      "official_value": "25"
+      "official_value": "25",
+      "verified": "2026-12-28"
     },
     {
       "key": "scottish_low_emission_zones",
@@ -49480,8 +49487,9 @@
       "official_value": "13096/10242/8579",
       "confidence": "high",
       "changes_next_fy": "2027/28 rates not published",
-      "verified_date": "2026-12-25",
-      "verify_method": "calkcheck 2026-12-25 r31"
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 47, checked at source",
+      "verified": "2026-12-28"
     },
     {
       "key": "renters_rights_periodic_tenancies",
@@ -54870,7 +54878,8 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.durham.gov.uk/ruc",
       "status": "current",
@@ -54879,8 +54888,9 @@
       "official_value": "5",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-26",
-      "verify_method": "calkcheck 2026-12-26 r38"
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 47, checked at source",
+      "verified": "2026-12-28"
     },
     {
       "key": "national_trust_adult_membership",
@@ -55225,8 +55235,9 @@
       "official_value": "2 under 75 g/km, 4 Euro 4 petrol or Euro 6 diesel, 10 other cars",
       "confidence": "medium",
       "changes_next_fy": "Recheck yearly",
-      "verified_date": "2026-12-26",
-      "verify_method": "calkcheck 2026-12-26 r38"
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 47, checked at source",
+      "verified": "2026-12-28"
     },
     {
       "key": "oxford_traffic_filter_penalty",
@@ -59751,10 +59762,730 @@
       "note": "37.5 in the rest of the UK.",
       "verified": "2026-12-28",
       "confidence": "high"
+    },
+    {
+      "key": "maintenance_loan_benefits_max_2026_27",
+      "value": "12345 away / 15415 London / 10757 at home (final year 11800 / 14447 / 10255)",
+      "unit": "GBP",
+      "law": "Education (Student Support) Regulations 2011 regs 80-80C, SI 2026/130",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/maintenance-loan.ts",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "August 2027",
+      "note": "1 GBP less per 4.179 / 4.37 / 4.088 GBP between 25,000 and 42,875, then the standard taper.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "maintenance_loan_over_60_2026_27",
+      "value": "4582",
+      "unit": "GBP",
+      "law": "Education (Student Support) Regulations 2011",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/maintenance-loan.ts",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "August 2027",
+      "note": "1 GBP less per 4.16 GBP over 25,000; nothing above 43,854.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "maintenance_loan_abroad_2026_27",
+      "value": "12403 (final year 11103)",
+      "unit": "GBP",
+      "law": "Education (Student Support) Regulations 2011",
+      "theme": "education",
+      "surfaces": [],
+      "used_by": [
+        "src/data/maintenance-loan.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "August 2027",
+      "note": "Taper 6.41. Basic rate 5,996 (final year 5,210).",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "maintenance_loan_income_child_deduction",
+      "value": "1130",
+      "unit": "GBP per other dependent child",
+      "law": "GOV.UK, how you are assessed and paid 2026 to 2027",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "August 2027",
+      "note": "Taken off household income with pension payments. Current year assessment if income fell by 15% or more.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "foundation_year_fee_cap_classroom",
+      "value": "5760",
+      "unit": "GBP a year",
+      "law": "GOV.UK, changes to tuition fees 2026 to 2027 and 2027 to 2028",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/UniversityCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/tuition-fees-and-student-support-2026-to-2027-academic-year/changes-to-tuition-fees-2026-to-2027-academic-year-and-2027-to-2028-academic-year",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "August 2028",
+      "note": "Classroom-based subjects. Frozen for 2027/28.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "student_spending_average_2026",
+      "value": "1146 a month (1326 in London); rent 551, groceries 155, transport 73",
+      "unit": "GBP",
+      "law": "Save the Student, National Student Money Survey 2026",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/UniversityCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.savethestudent.org/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "September 2027",
+      "note": "Read in two reports of the survey: its own site refuses automated reading.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "postgraduate_loan_scotland_2026_27",
+      "value": "13900 (7000 tuition, 6900 living costs)",
+      "unit": "GBP",
+      "law": "SAAS",
+      "theme": "student",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.prospects.ac.uk/postgraduate-study/funding-postgraduate-study",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "August 2027",
+      "note": "From Prospects and Save the Student: the SAAS site needs a browser.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "ucas_tariff_2027_core_maths",
+      "value": "A=20, B=16, C=12, D=10, E=6",
+      "unit": "points",
+      "law": "UCAS Tariff tables, 2027 entry",
+      "theme": "education",
+      "surfaces": [],
+      "used_by": [
+        "src/data/ucas-tariff.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "OCR Quantitative Methods scores half.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ucas_tariff_2027_music_performance",
+      "value": "Grade 8 30/27/24, grade 7 16/14/12, grade 6 12/10/8",
+      "unit": "points for Distinction, Merit, Pass",
+      "law": "UCAS Tariff tables, 2027 entry",
+      "theme": "education",
+      "surfaces": [],
+      "used_by": [
+        "src/data/ucas-tariff.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Theory grades are worth less.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ucas_tariff_2027_access_to_he",
+      "value": "(3D + 2M + P) x 16 / 15, rounded; 45 graded credits; 48 to 144",
+      "unit": "points",
+      "law": "UCAS Tariff tables, 2027 entry",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/ucas-tariff.ts",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.ucas.com/media/229086/download",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Reproduces all 136 grade profiles.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "sfi26_min_farm_area",
+      "value": "3",
+      "unit": "ha",
+      "law": "SFI26 scheme rules",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ELMPaymentCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/sustainable-farming-incentive-2026-sfi26/sfi26-scheme-rules-and-guidance",
+      "status": "current",
+      "note": "One SFI26 agreement for each business.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "sfi26_average_agreement_value",
+      "value": "9700",
+      "unit": "GBP a year",
+      "law": "Defra, SFI agreement uptake and applications September 2026",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/sfi-uptake-september-2026/sustainable-farming-incentive-agreement-uptake-and-applications-september-2026",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "First window. 69% of eligible applications came from farms of 3 to 50 ha.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "congestion_charge_christmas_break",
+      "value": "no charge from Christmas Day to the New Year bank holiday, both included",
+      "unit": "rule",
+      "law": "TfL",
+      "theme": "transport",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CongestionChargeCalculator.tsx",
+        "src/components/calculators/ULEZCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://tfl.gov.uk/modes/driving/congestion-charge",
+      "status": "current",
+      "note": "At most 255 weekdays or 357 days a year.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ulez_day_midnight_to_midnight",
+      "value": "a trip across midnight is two charges; no charge on 25 December",
+      "unit": "rule",
+      "law": "TfL",
+      "theme": "transport",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ULEZCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://tfl.gov.uk/modes/driving/ultra-low-emission-zone/cars",
+      "status": "current",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "mot_ni_fees_and_retest",
+      "value": "38 for a car, retest 29.50; apply within 21 days, done within 60",
+      "unit": "GBP and days",
+      "law": "nidirect",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/after-mot-vehicle-test",
+      "status": "current",
+      "change_frequency": "irregular",
+      "note": "A failed vehicle should not be on the road even with an old certificate.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "mot_ni_van_first_test",
+      "value": "by the end of the month, three years after first registration",
+      "unit": "rule",
+      "law": "nidirect, how the MOT scheme works",
+      "theme": "motoring",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/MOTDateCalculator.tsx"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/how-mot-scheme-works",
+      "status": "current",
+      "note": "Goods vehicles up to 3,500 kg.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "season_ticket_annual_refund_end",
+      "value": "no cash value after 10 months and 12 days",
+      "unit": "rule",
+      "law": "National Rail",
+      "theme": "transport",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/season-tickets/",
+      "status": "current",
+      "note": "Refund = price paid less cheaper tickets for the time used, less up to 10 GBP.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "flexi_season_cheaper_share_mse",
+      "value": "34 of 35 routes at 2 days a week; 20 of 35 at 3 days",
+      "unit": "routes",
+      "law": "MoneySavingExpert, page updated 15 December 2026",
+      "theme": "transport",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.moneysavingexpert.com/travel/cheap-train-tickets/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "47 weeks a year.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "employers_liability_simply_business_quotes_2026",
+      "value": "91.57 for 1 employee (legal consultancy); 397.62 for 3 (managing agent)",
+      "unit": "GBP a year",
+      "law": "Simply Business, quotes April to September 2026",
+      "theme": "insurance",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.simplybusiness.co.uk/business-insurance/employers-liability-insurance/",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "With 1 million GBP of public liability.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "need_median_use_by_epc_band_2024",
+      "value": "gas A 8354, B 7168, C 8397, D 10503, E 12128, F 12811, G 11118; electricity 2611, 2297, 2332, 2615, 3022, 3488, 3549",
+      "unit": "kWh a year",
+      "law": "DESNZ NEED 2026, tables 27c and 28c, England and Wales",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EPCRatingCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/national-energy-efficiency-data-framework-need-consumption-data-tables-2026",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "June 2027",
+      "note": "Read in the workbook.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "modelled_fuel_cost_by_sap_band_2025",
+      "value": "A to C 1818, D 2258, E 3011, F and G 4037",
+      "unit": "GBP a year",
+      "law": "DESNZ fuel poverty supplementary tables 2026, table 3, England",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EPCRatingCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/fuel-poverty-supplementary-tables-2026-2025-data",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "March 2027",
+      "note": "Modelled, adjusted for household size. Real use is lower.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ofgem_cap_prepayment_oct_dec_2026",
+      "value": "electricity 25.52p + 54.83p a day; gas 7.70p + 29.68p a day; typical bill 1678",
+      "unit": "rates",
+      "law": "Ofgem price cap",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EnergyBillCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "next_change": "1 January 2027",
+      "note": "January to March 2027: 31.70p, 54.77p, 10.60p, 29.65p, 2108.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ofgem_cap_standard_credit_oct_dec_2026",
+      "value": "electricity 27.80p + 63.49p a day; gas 8.39p + 37.49p a day; typical bill 1861",
+      "unit": "rates",
+      "law": "Ofgem price cap",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EnergyBillCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "next_change": "1 January 2027",
+      "note": "January to March 2027: 34.52p, 63.37p, 11.55p, 37.38p, 2328.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "warm_home_discount",
+      "value": "150 off the electricity bill by 31 March 2027; helpline to 26 February 2027; benefits on 23 August 2026",
+      "unit": "GBP",
+      "law": "GOV.UK, Warm Home Discount",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/the-warm-home-discount-scheme",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "October 2027",
+      "note": "People with no letter by early January 2027 must contact the scheme before 26 February 2027 too.",
+      "verified": "2026-12-28",
+      "confidence": "high",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 47, checked at source"
+    },
+    {
+      "key": "window_prices_december_2026",
+      "value": "uPVC 350 to 670, aluminium 600 to 870, timber 750 to 1975, triple uPVC 475 to 800, secondary 180 to 570",
+      "unit": "GBP a window, fitted",
+      "law": "MyJobQuote; Federation of Master Builders",
+      "theme": "home",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DoubleGlazingCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.myjobquote.co.uk/costs/upvc-windows-cost",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Read December 2026.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "lighting_rules_halogen_and_tubes",
+      "value": "most halogen lamps from 1 October 2021; common T8 tubes from 1 September 2023",
+      "unit": "date",
+      "law": "SI 2021/1095",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2021/1095/made",
+      "status": "current",
+      "note": "Supply ended in Great Britain.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ofgem_low_standing_charge_pilot",
+      "value": "EDF, E.ON, Octopus and British Gas; one year from June 2026; about 150 GBP a year less",
+      "unit": "rule",
+      "law": "Ofgem, 22 June 2026",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.ofgem.gov.uk/policy/lower-standing-charge-tariffs-next-steps",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "June 2027",
+      "note": "Higher unit rates; places are limited.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "income_protection_quotes_october_2026",
+      "value": "Drewberry table of example premiums",
+      "unit": "GBP a month",
+      "law": "Drewberry",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/IncomeProtectionCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.drewberryinsurance.co.uk/income-protection-insurance/how-much-does-income-protection-cost",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "The invented premium formula was removed.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "stocks_shares_isa_average_returns",
+      "value": "Moneyfacts table by year; about 5.4% a year over ten years to November 2025",
+      "unit": "rate",
+      "law": "Moneyfacts Group",
+      "theme": "savings",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://moneyfactsgroup.co.uk/media-centre/consumer/stocks-shares-isas-outperform-cash-by-over-100/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "March 2027",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "spiva_global_equity_gbp_10_years",
+      "value": "95",
+      "unit": "percent of active global equity funds priced in pounds behind the index over 10 years",
+      "law": "S&P Dow Jones Indices, SPIVA Europe mid-year 2026",
+      "theme": "savings",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.spglobal.com/spdji/en/documents/spiva/spiva-europe-mid-year-2026.pdf",
+      "status": "current",
+      "change_frequency": "half-yearly",
+      "next_change": "March 2027",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "fundsmith_equity_ongoing_charge",
+      "value": "0.94",
+      "unit": "percent",
+      "law": "Hargreaves Lansdown fund update, August 2026",
+      "theme": "savings",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.hl.co.uk/funds/research-and-news/fundsmith-equity-august-2026-fund-update",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "maintenance_loan_placement_year_2026_27",
+      "value": "3281 away / 4607 London / 2461 at home",
+      "unit": "GBP",
+      "law": "Education (Student Support) Regulations 2011 reg 80(1)(b), SI 2026/130",
+      "theme": "education",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx",
+        "src/components/calculators/UniversityCostCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/130/made",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "August 2027",
+      "note": "A year with under 10 weeks of study. Not means-tested. Unpaid public service and research keep the normal loan.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "maintenance_loan_care_leaver_with_benefits",
+      "value": "the benefits maximum without a means test: 12345 / 15415 / 10757",
+      "unit": "GBP",
+      "law": "Education (Student Support) Regulations 2011 reg 80B(7)",
+      "theme": "education",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/data/maintenance-loan.ts",
+        "src/components/calculators/StudentMaintenanceLoanCalculator.tsx",
+        "src/components/calculators/StudentAllowanceCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2011/1986/regulation/80B",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "August 2027",
+      "note": "From 60 the maximum is 4,582 (reg 80C).",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "need_homes_without_gas_reading_f_g_2024",
+      "value": "47",
+      "unit": "percent",
+      "law": "NEED consumption headline tables 27a and 28a, 2024, England and Wales",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/EPCRatingCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://assets.publishing.service.gov.uk/media/6a2827843b15d05a7ce31fa7/Consumption_headline_EW_2024.xlsx",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "June 2027",
+      "note": "F and G: 211,495 dwellings with gas of 399,458 with electricity.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "modelled_energy_cost_by_heating_fuel_england_2025",
+      "value": "gas 1988, electricity 2606",
+      "unit": "GBP a year",
+      "law": "DESNZ fuel poverty supplementary tables 2026, table 10 (median equivalised)",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/fuel-poverty-supplementary-tables-2026-2025-data",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "March 2027",
+      "verified": "2026-12-28",
+      "confidence": "high"
     }
   ],
   "status_summary": {
-    "current": 2579,
+    "current": 2614,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

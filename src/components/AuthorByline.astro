@@ -62,6 +62,8 @@ const VERIFICATION_BY_SLUG: Record<string, string> = {
   'water-bill-calculator': 'Average bills from Water UK and Discover Water, 2026/27; WaterSure from GOV.UK',
   // the prize rate, odds and limits are NS&I's own, and neither HMRC nor the FCA sets them
   'premium-bonds-calculator': 'Checked against NS&I prize fund rate and prize tables, 2026',
+  // sick pay is GOV.UK's, the sample prices are published broker quotes
+  'income-protection-calculator': 'Sick pay checked against GOV.UK; quotes from Drewberry and Which?, October and November 2026',
   // premiums are estimated from one broker's published quotes
   'critical-illness-calculator': 'Premium estimates based on published broker quotes, 2026',
   // health pages: the sources actually read for them, not a GOV.UK rate table
@@ -72,7 +74,7 @@ const VERIFICATION_BY_SLUG: Record<string, string> = {
   'waist-hip-ratio-calculator': 'Checked against WHO, NICE and NHS guidance, 2026',
   'sleep-calculator': 'Checked against NHS guidance, 2026; 90-minute cycles are a rule of thumb',
   // the RHS publishes no liner, pump or stocking rule to verify these figures against
-  'pond-volume-calculator': 'Methodology reviewed for 2026',
+  'pond-volume-calculator': 'Methodology reviewed',
   // advice from the RHS, but the prices and pack sizes come from retailer listings
   'lawn-seed-calculator': 'Checked against RHS and Johnsons guidance; prices from B&Q listings, 1 November 2026',
   'topsoil-calculator': 'Depths checked against the RHS; prices from retailer listings, 1 November 2026',
@@ -124,23 +126,23 @@ const VERIFICATION_BY_CATEGORY: Record<string, string> = {
   pension: 'Verified against HMRC and GOV.UK 2026/27 rates',
   benefits: 'Verified against GOV.UK 2026/27 thresholds',
   business: 'Verified against HMRC and GOV.UK 2026/27 rates',
-  mortgage: 'Verified against UK lender and FCA 2026 guidance',
-  loans: 'Verified against UK lender and FCA 2026 guidance',
+  mortgage: 'Verified against UK lender and FCA guidance',
+  loans: 'Verified against UK lender and FCA guidance',
   investment: 'Verified against HMRC and FCA 2026/27 limits',
-  auto: 'Verified against DVLA and GOV.UK 2026 figures',
-  health: 'Verified against NHS and GOV.UK 2026 guidance',
-  building: 'Verified against UK building regulations 2026',
-  energy: 'Verified against Ofgem and Ofwat 2026 price caps and tariffs',
+  auto: 'Verified against DVLA and GOV.UK figures',
+  health: 'Verified against NHS and GOV.UK guidance',
+  building: 'Verified against UK building regulations',
+  energy: 'Verified against Ofgem and Ofwat price caps and tariffs',
   education: 'Verified against SLC, SAAS and GOV.UK 2026/27 figures',
-  immigration: 'Verified against GOV.UK and UKVI 2026 rules and fees',
-  insurance: 'Verified against ABI and FCA 2026 guidance',
-  legal: 'Verified against GOV.UK 2026 guidance',
-  farming: 'Verified against Defra and GOV.UK 2026 guidance',
-  gardening: 'Verified against RHS 2026 guidance',
-  tools: 'Methodology reviewed for 2026',
-  math: 'Methodology reviewed for 2026',
+  immigration: 'Verified against GOV.UK and UKVI rules and fees',
+  insurance: 'Verified against ABI and FCA guidance',
+  legal: 'Verified against GOV.UK guidance',
+  farming: 'Verified against Defra and GOV.UK guidance',
+  gardening: 'Verified against RHS guidance',
+  tools: 'Methodology reviewed',
+  math: 'Methodology reviewed',
 }
-const verificationText = VERIFICATION_BY_SLUG[slug] || (category && VERIFICATION_BY_CATEGORY[category]) || 'Methodology reviewed for 2026'
+const verificationText = VERIFICATION_BY_SLUG[slug] || (category && VERIFICATION_BY_CATEGORY[category]) || 'Methodology reviewed'
 ---
 
 <div class="flex items-center gap-3 py-3 border-y border-border mb-4 sm:mb-6">

@@ -2,8 +2,9 @@ import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
 function calculate(monthlyDeposit: number, annualRate: number, termMonths: number) {
-  // AER-consistent monthly rate: 12 months of compounding give exactly the AER
-  const monthlyRate = Math.pow(1 + annualRate / 100, 1 / 12) - 1
+  // Bank regular savers work interest out on the daily balance and add it once every 12 months, so the first year is
+  // simple interest: £300 a month at 7% earns £136.50, the figure First Direct publishes
+  let accrued = 0
   let balance = 0
   let totalDeposited = 0
   const schedule: { month: number; deposited: number; interest: number; balance: number }[] = []
@@ -11,11 +12,11 @@ function calculate(monthlyDeposit: number, annualRate: number, termMonths: numbe
   for (let m = 1; m <= termMonths; m++) {
     balance += monthlyDeposit
     totalDeposited += monthlyDeposit
-    const interest = balance * monthlyRate
-    balance += interest
+    accrued += balance * annualRate / 1200
+    if (m % 12 === 0 || m === termMonths) { balance += accrued; accrued = 0 }
 
     if (m % (termMonths <= 12 ? 1 : 3) === 0 || m === termMonths) {
-      schedule.push({ month: m, deposited: totalDeposited, interest: balance - totalDeposited, balance })
+      schedule.push({ month: m, deposited: totalDeposited, interest: balance + accrued - totalDeposited, balance: balance + accrued })
     }
   }
 
@@ -30,8 +31,9 @@ export default function RegularSavingsCalculator() {
   const [rate, setRate] = useState('5')
   const [term, setTerm] = useState('12')
 
-  const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
-  const r = parseFloat(rate) || 0
+  const m = Math.max(0, parseFloat(monthly.replace(/[£,\s]/g, '')) || 0)
+  const r = Math.max(0, Math.min(100, parseFloat(rate) || 0))
+  const noRate = rate.trim() === ''
   const t = parseInt(term) || 12
   const result = useMemo(() => calculate(m, r, t), [m, r, t])
 
@@ -43,7 +45,8 @@ export default function RegularSavingsCalculator() {
         <div><label className="block text-sm font-medium mb-2">Term (months)</label><select value={term} onChange={(e) => setTerm(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Term (months)"><option value="6">6 months</option><option value="12">12 months</option><option value="24">24 months</option><option value="36">36 months</option><option value="60">60 months</option></select></div>
       </div>
 
-      {m > 0 && (
+      {noRate && <p className="text-sm text-muted-foreground" role="status">Enter the interest rate to see the result.</p>}
+      {!noRate && m > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Final Balance after {t} months</p>
@@ -68,7 +71,7 @@ export default function RegularSavingsCalculator() {
           )}
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Note: regular saver accounts typically have a 12-month term with a fixed monthly deposit limit (often £25-£500). The effective return on a 12-month regular saver at {r}% AER is roughly half the headline rate because you only earn interest on the average balance. Interest is added monthly at the rate that compounds to exactly {r}% over a year.</p>
+            <p>Note: regular saver accounts typically have a 12-month term with a fixed monthly deposit limit (often £25-£500). The effective return on a 12-month regular saver at {r}% AER is roughly half the headline rate because you only earn interest on the average balance. Interest is worked out on each month's balance and added once every 12 months, as First Direct and HSBC do. An account that adds it monthly at the same AER pays slightly less.</p>
             {t > 12 && <p className="mt-2">Most regular savers end or drop to a lower rate after 12 months. This result assumes {r}% for all {t} months.</p>}
           </div>
         </div>

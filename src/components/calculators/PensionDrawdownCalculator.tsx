@@ -15,7 +15,7 @@ function calculate(pot: number, annualWithdrawal: number, growthRate: number, ta
   let remaining = pot - lumpSum
   const drawdownFund = remaining
   let monthlyWithdrawal = annualWithdrawal / 12 // goes up by yearlyRise after every 12 payments
-  const monthlyGrowth = growthRate / 100 / 12
+  const monthlyGrowth = Math.pow(1 + growthRate / 100, 1 / 12) - 1 // a yearly rate, turned into its monthly equivalent
   // Growth on the starting fund covers every withdrawal, so the pot never falls
   const sustainable = yearlyRise === 0 && drawdownFund > 0 && drawdownFund * monthlyGrowth >= monthlyWithdrawal
   let months = 0
@@ -61,7 +61,7 @@ export default function PensionDrawdownCalculator() {
 
   const p = parseFloat(pot.replace(/[£,\s]/g, '')) || 0
   const w = parseFloat(withdrawal.replace(/[£,\s]/g, '')) || 0
-  const g = Math.min(50, parseFloat(growth) || 0)
+  const g = Math.max(-100, Math.min(50, parseFloat(growth) || 0))
   const r = Math.min(20, Math.max(0, parseFloat(rise) || 0))
   const o = Math.max(0, parseFloat(other.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(p, w, g, lump, r, o, region), [p, w, g, lump, r, o, region])

@@ -61,7 +61,7 @@ export default function EmployersLiabilityCalculator() {
         <div><label className="block text-sm font-medium mb-2">Rate per £100 of Wages</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="decimal" value={rate} onChange={(ev) => setRate(ev.target.value)} placeholder="From your quote" className={moneyClass} aria-label="Rate per £100 of Wages" /></div><p className="text-xs text-muted-foreground mt-1">Type the rate from a quote or your last renewal if you have it</p></div>
       </div>
 
-      {e > 0 && w > 0 && r > 0 && (
+      {w > 0 && r > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Annual Premium at This Rate, Including 12% Tax</p>
@@ -71,9 +71,9 @@ export default function EmployersLiabilityCalculator() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Before Tax</p><p className="text-lg font-bold">{formatCurrency(result.beforeTax)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Insurance Premium Tax</p><p className="text-lg font-bold">{formatCurrency(result.ipt)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Per Employee</p><p className="text-lg font-bold">{formatCurrency(result.perEmployee)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Per Employee</p><p className="text-lg font-bold">{e > 0 ? formatCurrency(result.perEmployee) : 'Type the number'}</p></div>
           </div>
-          {isExampleRate && <p className="rounded-xl border border-border p-4 text-sm">£{rate} per £100 is an example rate from a published worked example, not a quote. Insurers do not publish their rates, and yours depends on the exact work and your claims.{e <= 5 && work !== 'office' ? ' With up to about five manual workers, insurers often charge a price per head instead, which usually costs less than this.' : ''}</p>}
+          {isExampleRate && <p className="rounded-xl border border-border p-4 text-sm">£{rate} per £100 is an example rate from a published worked example, not a quote. Insurers do not publish their rates, and yours depends on the exact work and your claims.{e > 0 && e <= 5 && work !== 'office' ? ' With up to about five manual workers, insurers often charge a price per head instead, so ask for both.' : ''}</p>}
         </div>
       )}
 

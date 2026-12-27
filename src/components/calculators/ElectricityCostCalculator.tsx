@@ -37,6 +37,7 @@ export default function ElectricityCostCalculator() {
   const h = Math.min(24, Math.max(0, parseFloat(hours) || 0))
   const r = Math.max(0, parseFloat(rate) || 0)
   const result = useMemo(() => calculate(w, h, r), [w, h, r])
+  const hourPence = (w * r) / 1000
 
   const selectAppliance = (value: string) => {
     setPreset(value)
@@ -62,7 +63,15 @@ export default function ElectricityCostCalculator() {
         <div><label className="block text-sm font-medium mb-2">Electricity Rate (p/kWh)</label><input type="number" min="0" max="60" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Electricity Rate (p/kWh)" /></div>
       </div>
 
-      {w > 0 && h > 0 && (
+      <p className="text-xs text-muted-foreground">Used a few times a week? Add up the hours in a week and divide by 7: three hours a week is 0.43 hours a day.</p>
+
+      {w > 0 && rate.trim() === '' && (
+        <p className="text-center text-sm">Enter the price per kWh from your bill, in pence, to see the cost.</p>
+      )}
+      {w > 0 && r > 0 && (
+        <p className="text-center text-sm">Each hour of use costs <strong>{hourPence >= 100 ? formatCurrency(hourPence / 100) : `${hourPence.toFixed(hourPence >= 1 ? 1 : 2)}p`}</strong></p>
+      )}
+      {w > 0 && h > 0 && rate.trim() !== '' && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up">
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Daily</p><p className="text-lg font-bold">{formatCurrency(result.dailyCost)}</p><p className="text-xs text-muted-foreground">{result.kwhPerDay.toFixed(2)} kWh</p></div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Weekly</p><p className="text-lg font-bold">{formatCurrency(result.weeklyCost)}</p></div>

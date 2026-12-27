@@ -7,10 +7,10 @@ const MILESTONES = [
   ...Array.from({ length: 9 }, (_, i) => (i + 2) * 1_000_000),
 ]
 
-// Growth compounds monthly at the annual rate / 12; savings are paid in monthly (annual / 12) at month end.
+// The growth rate is a yearly one, turned into its monthly equivalent; savings are paid in monthly (annual / 12) at month end.
 // Figures are nominal: no fees, tax or inflation are deducted.
 function calculate(currentWealth: number, annualSavings: number, growthRate: number, years: number) {
-  const monthlyGrowth = growthRate / 100 / 12
+  const monthlyGrowth = Math.pow(1 + growthRate / 100, 1 / 12) - 1
   const monthlySavings = annualSavings / 12
 
   let balance = currentWealth
@@ -46,7 +46,7 @@ export default function WealthGrowthCalculator() {
 
   const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
   const a = parseFloat(annual.replace(/[£,\s]/g, '')) || 0
-  const g = parseFloat(growth) || 0
+  const g = Math.max(-100, parseFloat(growth) || 0) // money cannot lose more than all of itself
   const tooLong = (parseInt(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
   const y = tooLong ? 0 : parseInt(years) || 0
   const result = useMemo(() => calculate(c, a, g, y), [c, a, g, y])
@@ -86,7 +86,7 @@ export default function WealthGrowthCalculator() {
               ))}</tbody>
             </table>
           </div>
-          <p className="text-xs text-muted-foreground">Growth compounds monthly at the annual rate ÷ 12, so {g}% a year works out at {((Math.pow(1 + g / 1200, 12) - 1) * 100).toFixed(2)}% effective, and savings go in monthly. Figures are before fees, tax and inflation: for a result in today's money, enter your expected return less inflation and fees.</p>
+          <p className="text-xs text-muted-foreground">{g}% is a yearly rate, so £100 becomes {formatCurrency(100 + g)} after a year, and savings go in at the end of each month. Figures are before fees, tax and inflation: for a result in today's money, enter your expected return less inflation and fees.</p>
         </div>
       )}
     </div>

@@ -3266,7 +3266,7 @@
    "ctx": "charge|growth"
   },
   {
-   "was": "0.94%",
+   "was": "0.95%",
    "now": "Fundsmith OCF",
    "what": "fundsmith_ocf (round 11)",
    "ctx": "Fundsmith|active funds"
@@ -13723,6 +13723,166 @@
    "was": "so payments stop when university starts",
    "now": "a fixed date after the course ends",
    "what": "child maintenance end date"
+  },
+  {
+   "was": "household income of £58,347",
+   "now": "a typing error on one official page",
+   "what": "maintenance loan basic rate at home"
+  },
+  {
+   "was": "borrows about £62,380",
+   "now": "the final-year loan is lower",
+   "what": "three years of student borrowing"
+  },
+  {
+   "was": "about £62,380 across three years",
+   "now": "the final-year loan is lower",
+   "what": "three years of student borrowing"
+  },
+  {
+   "was": "typically costs £300 to £600 a year less to run than a Band D",
+   "now": "official meter data by band",
+   "what": "EPC band savings"
+  },
+  {
+   "was": "Moving from Band E (about £2,500 a year) to Band C (about £1,300)",
+   "now": "official meter data by band",
+   "what": "EPC band savings"
+  },
+  {
+   "was": "a C costs £1,200 a year less than an E",
+   "now": "official meter data by band",
+   "what": "EPC band savings"
+  },
+  {
+   "was": "that is close to £10,000 of lifetime savings",
+   "now": "no source",
+   "what": "LED lifetime savings"
+  },
+  {
+   "was": "adds an internal pane for £600 to £1,500",
+   "now": "dated price guides",
+   "what": "secondary glazing price"
+  },
+  {
+   "was": "uPVC at £300 to £600 per window",
+   "now": "dated price guides",
+   "what": "window prices"
+  },
+  {
+   "was": "value uplift of £2,000 to £5,000",
+   "now": "no source",
+   "what": "double glazing and home value"
+  },
+  {
+   "was": "Acoustic glass reduces noise by 35 to 50%",
+   "now": "no source",
+   "what": "double glazing and noise"
+  },
+  {
+   "was": "Accommodation ranges from £4,500 to £9,500 per year",
+   "now": "average from the student money survey",
+   "what": "student rent"
+  },
+  {
+   "was": "Living at home saves £6,000 to £15,000 a year",
+   "now": "average rent from the student money survey",
+   "what": "student rent"
+  },
+  {
+   "was": "Home tuition for a full-time Master's typically runs at £8,000 to £15,000",
+   "now": "fees are not capped, each university sets its own",
+   "what": "cost of a Master's"
+  },
+  {
+   "was": "A 200ha farm typically ends up somewhere between £8,000 and £25,000 a year",
+   "now": "the average agreement published by Defra",
+   "what": "farm payments"
+  },
+  {
+   "was": "A weekly season ticket typically costs 3 to 4 times the Anytime Day Return",
+   "now": "anywhere from under two to over four times",
+   "what": "season ticket prices"
+  },
+  {
+   "was": "A weekly ticket is typically 3 to 4 times the Anytime Day Return",
+   "now": "anywhere from under two to over four times",
+   "what": "season ticket prices"
+  },
+  {
+   "was": "dropped it altogether in February 2025",
+   "now": "announced in January",
+   "what": "Greater Manchester clean air zone"
+  },
+  {
+   "was": "compliant used cars start at around £3k to £5k",
+   "now": "no source",
+   "what": "ULEZ replacement car"
+  },
+  {
+   "was": "worn tyres at £60 to £120 each",
+   "now": "no source",
+   "what": "MOT repair prices"
+  },
+  {
+   "was": "an interim service at £100 to £200",
+   "now": "no source",
+   "what": "MOT and service price"
+  },
+  {
+   "was": "at 0.95% for Fundsmith Equity",
+   "now": "see the fund page",
+   "what": "Fundsmith charge"
+  },
+  {
+   "was": "zero standing charge tariffs have appeared (Utilita, and an OVO trial in 2024)",
+   "now": "the pilot with four large suppliers",
+   "what": "low standing charge tariffs"
+  },
+  {
+   "was": "Applications open on gov.uk from May for a September start",
+   "now": "they opened in July",
+   "what": "postgraduate loan applications"
+  },
+  {
+   "was": "each step down cuts the rate by roughly 0.2-0.3 percentage points",
+   "now": "the averages by deposit from Moneyfacts",
+   "what": "mortgage rate by loan-to-value"
+  },
+  {
+   "was": "at 7% produces £262,481 at retirement",
+   "now": "a yearly rate gives a smaller pot than one compounded monthly",
+   "what": "saving from an early age"
+  },
+  {
+   "was": "outperforms £100 a month from 35 (£121,997)",
+   "now": "a yearly rate gives a smaller pot than one compounded monthly",
+   "what": "saving from an early age"
+  },
+  {
+   "was": "grows to about £92,300 at 3% a year or £131,800 at 5%",
+   "now": "a yearly rate gives a smaller pot than one compounded monthly",
+   "what": "employer pension growth"
+  },
+  {
+   "was": "and still having about £10,000 written off",
+   "now": "the balance at the start of repayment includes study interest",
+   "what": "postgraduate loan write-off"
+  },
+  {
+   "was": "Convert between GBP, EUR, USD and 150+ world currencies",
+   "now": "the list holds far fewer",
+   "what": "currency converter"
+  },
+  {
+   "was": "kWh battery costs about £15.80 for a full charge at home",
+   "now": "charging losses are counted",
+   "what": "home charging cost"
+  },
+  {
+   "was": "a full charge of a 60 kWh battery costs about £15.80",
+   "now": "charging losses are counted",
+   "what": "home charging cost"
   }
  ]
 }

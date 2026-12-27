@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 import { SCOTTISH_BANDS, type ScottishYear } from '@/data/scottish-income-tax'
+import { employeeNI } from '@/data/uk-paye'
 
 const PERSONAL_ALLOWANCE = 12_570
 const PA_TAPER_START = 100_000
@@ -38,6 +39,7 @@ export default function ScottishIncomeTaxCalculator() {
   const [year, setYear] = useState<ScottishYear>('2026/27')
   const gross = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(gross, year), [gross, year])
+  const ni = employeeNI(gross, 'annual')
   const saving2027 = useMemo(() => calculate(gross, '2026/27').totalTax - calculate(gross, '2027/28').totalTax, [gross])
 
   return (
@@ -72,7 +74,7 @@ export default function ScottishIncomeTaxCalculator() {
               <p className="text-lg font-bold text-destructive">{formatCurrency(result.totalTax)}</p>
             </div>
             <div className="rounded-xl bg-muted/50 p-4">
-              <p className="text-xs text-muted-foreground">Take Home</p>
+              <p className="text-xs text-muted-foreground">Left After Income Tax</p>
               <p className="text-lg font-bold text-primary">{formatCurrency(result.netIncome)}</p>
             </div>
             <div className="rounded-xl bg-muted/50 p-4">
@@ -80,10 +82,13 @@ export default function ScottishIncomeTaxCalculator() {
               <p className="text-lg font-bold">{formatPercent(result.effectiveRate)}</p>
             </div>
             <div className="rounded-xl bg-muted/50 p-4">
-              <p className="text-xs text-muted-foreground">Monthly Take Home</p>
+              <p className="text-xs text-muted-foreground">Left a Month, After Income Tax</p>
               <p className="text-lg font-bold text-primary">{formatCurrency(result.netIncome / 12)}</p>
             </div>
           </div>
+          <p className="text-sm text-muted-foreground">
+            If this is a salary, employee National Insurance takes another {formatCurrency(ni)} at 2026/27 rates, which leaves a take-home of {formatCurrency(result.netIncome - ni)} a year or {formatCurrency((result.netIncome - ni) / 12)} a month. That is for one job, under State Pension age, before pension contributions and student loans.
+          </p>
           <div>
             <h3 className="text-sm font-semibold mb-3">Tax Band Breakdown</h3>
             <div className="overflow-x-auto"><table className="w-full text-sm">
