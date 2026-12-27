@@ -22,7 +22,7 @@ const num = (s: string) => {
 }
 
 type Unit = 'acre' | 'ha'
-type RentMode = 'acre' | 'ha' | 'total'
+type RentMode = 'acre' | 'ha' | 'total' | 'month'
 
 const AGREEMENT_IDS = Object.keys(AGREEMENTS) as AgreementId[]
 const GROUPS = Array.from(new Set(RENT_BENCHMARKS.map((b) => b.group)))
@@ -37,9 +37,10 @@ export default function LandRentPerAcreCalculator() {
   const [agreementParam, setAgreement] = useUrlParam('type', 'fbt')
   const [benchParam, setBench] = useUrlParam('bench', 'england')
   const [outputStr, setOutput] = useUrlParam('output', '')
+  const [monthsStr, setMonths] = useUrlParam('months', '12')
 
   const unit: Unit = unitParam === 'ha' ? 'ha' : 'acre'
-  const mode: RentMode = modeParam === 'ha' || modeParam === 'total' ? modeParam : 'acre'
+  const mode: RentMode = modeParam === 'ha' || modeParam === 'total' || modeParam === 'month' ? modeParam : 'acre'
   const agreement: AgreementId = (AGREEMENT_IDS as string[]).includes(agreementParam) ? (agreementParam as AgreementId) : 'fbt'
   const bench = RENT_BENCHMARKS.find((b) => b.id === benchParam) ?? RENT_BENCHMARKS[0]
   const benchValue = bench.perHa[agreement]
@@ -47,14 +48,16 @@ export default function LandRentPerAcreCalculator() {
   const area = Math.max(0, num(areaStr))
   const hectares = unit === 'ha' ? area : acresToHa(area)
   const rentIn = Math.max(0, num(rentStr))
-  const rentPerHa = mode === 'ha' ? rentIn : mode === 'acre' ? toPerHa(rentIn) : hectares > 0 ? rentIn / hectares : 0
+  const monthsIn = num(monthsStr)
+  const months = monthsIn > 0 ? Math.min(12, monthsIn) : 12
+  const rentPerHa = mode === 'ha' ? rentIn : mode === 'acre' ? toPerHa(rentIn) : mode === 'month' ? toPerHa(rentIn * months) : hectares > 0 ? rentIn / hectares : 0
   const outputIn = outputStr.trim() === '' ? 0 : Math.max(0, num(outputStr))
   // output is entered per acre or per hectare, the same unit as the area
   const outputPerHa = unit === 'ha' ? outputIn : toPerHa(outputIn)
 
   const r = useMemo(() => landRent({ hectares, rentPerHa, outputPerHa, benchmarkPerHa: benchValue ? benchValue[0] : 0 }), [hectares, rentPerHa, outputPerHa, benchValue])
 
-  const rentLabel = mode === 'acre' ? 'Rent per acre a year' : mode === 'ha' ? 'Rent per hectare a year' : 'Total rent a year'
+  const rentLabel = mode === 'acre' ? 'Rent per acre a year' : mode === 'ha' ? 'Rent per hectare a year' : mode === 'month' ? 'Rent per acre a month' : 'Total rent a year'
 
   return (
     <div className="space-y-6">
@@ -72,18 +75,24 @@ export default function LandRentPerAcreCalculator() {
         </div>
         <div>
           <label htmlFor="lr-rent" className="block text-sm font-medium mb-2">{rentLabel}</label>
-          <div className="flex gap-2">
-            <div className="relative flex-1">
+          <div className="flex flex-wrap gap-2">
+            <div className="relative flex-1 min-w-[6rem]">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-medium">£</span>
               <input id="lr-rent" type="text" inputMode="decimal" value={rentStr} onChange={(e) => setRent(e.target.value)} className={moneyCls} aria-label={rentLabel} />
             </div>
             <select value={mode} onChange={(e) => setMode(e.target.value)} className="rounded-xl border border-input bg-background px-3 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Rent entered as">
               <option value="acre">per acre</option>
               <option value="ha">per hectare</option>
+              <option value="month">per acre a month</option>
               <option value="total">in total</option>
             </select>
           </div>
-          <p className="text-xs text-muted-foreground mt-1">The rent you pay, are offered or are asking, for a year.</p>
+          <p className="text-xs text-muted-foreground mt-1">{mode === 'month' ? 'The rent for each month the land is let.' : 'The rent you pay, are offered or are asking, for a year. For a shorter let, the rent for the whole let.'}</p>
+        </div>
+        <div>
+          <label htmlFor="lr-months" className="block text-sm font-medium mb-2">Months let in the year</label>
+          <input id="lr-months" type="text" inputMode="decimal" value={monthsStr} onChange={(e) => setMonths(e.target.value)} className={inputCls} aria-label="Months let in the year" />
+          <p className="text-xs text-muted-foreground mt-1">12 for a tenancy; fewer for a grazing season.</p>
         </div>
         <div>
           <label htmlFor="lr-type" className="block text-sm font-medium mb-2">Type of letting</label>
@@ -116,8 +125,8 @@ export default function LandRentPerAcreCalculator() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Per acre</p><p className="text-lg font-bold">{formatCurrency(r.perAcre)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Per hectare</p><p className="text-lg font-bold">{formatCurrency(r.perHa)}</p></div>
-            <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Total a year</p><p className="text-lg font-bold">{formatCurrency(r.total)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Per month</p><p className="text-lg font-bold">{formatCurrency(r.monthly)}</p></div>
+            <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">{months < 12 ? `Total for ${fmtArea(months)} ${months === 1 ? 'month' : 'months'}` : 'Total a year'}</p><p className="text-lg font-bold">{formatCurrency(r.total)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Per month</p><p className="text-lg font-bold">{formatCurrency(r.total / months)}</p></div>
           </div>
 
           {benchValue ? (
@@ -132,10 +141,11 @@ export default function LandRentPerAcreCalculator() {
               <p className="text-muted-foreground">
                 Defra&apos;s 95% confidence interval for this average is {gbp0(benchValue[1])} to {gbp0(benchValue[2])} a hectare ({formatCurrency(toPerAcre(benchValue[1]))} to {formatCurrency(toPerAcre(benchValue[2]))} an acre).
                 {isWideInterval(benchValue) ? ' That is a wide confidence interval, so treat the average as a rough guide.' : ''}
+                {agreement === 'seasonal' ? (months < 10 ? ' Seasonal lets last 10 months on average, so a shorter one will often come out below this.' : '') : months < 12 ? ' The averages are yearly rents, so a short let will often come out below them.' : ''}
               </p>
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">Defra withholds the {RENTS_YEAR} figure for this letting type in this group. Pick another comparison.</p>
+            <p className="text-sm text-muted-foreground">No farm in Defra&apos;s {RENTS_YEAR} survey had this type of letting in this group, so there is no average. Pick another comparison.</p>
           )}
 
           {r.shareOfOutput !== null && (
@@ -146,7 +156,7 @@ export default function LandRentPerAcreCalculator() {
 
           <p className="text-xs text-muted-foreground">England only. Averages are rents actually paid in the Farm Business Survey year March 2024 to February 2025, and some agreements include a house or buildings. Land quality, location, water, access and the lease terms move real rents a long way from any average.</p>
 
-          <ShareRow params={{ area: String(area), unit, mode, rent: String(rentIn), type: agreement, bench: bench.id, output: outputStr.trim() === '' ? '' : String(outputIn) }} />
+          <ShareRow params={{ area: String(area), unit, mode, rent: String(rentIn), type: agreement, bench: bench.id, output: outputStr.trim() === '' ? '' : String(outputIn), months: String(months) }} />
         </div>
       )}
     </div>

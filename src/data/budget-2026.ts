@@ -253,7 +253,7 @@ export const APRIL_2027_SCHEDULE: ScheduleItem[] = [
     from: 'None',
     to: '£100 for council tax bands A to D in England',
     detail:
-      'A £100 payment made through the council tax system to up to 20 million households in England; Wales and Scotland have since announced their own £100 schemes.',
+      'A £100 payment made through the council tax system to up to 20 million households in England; Wales and Scotland have since announced their own £100 schemes. In England councils pay it from 4 January 2027, automatically where you pay council tax by Direct Debit. If you do not, give your council your bank details when it asks: without them by 1 March 2027 it normally becomes a credit on your council tax account. The scheme closes on 31 May 2027.',
     ...BUDGET_DOC,
   },
   {

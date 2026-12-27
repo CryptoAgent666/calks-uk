@@ -56,11 +56,17 @@ export interface FarmIhtInput {
   transferredNrbPct?: number
   transferredRnrbPct?: number
   transferredAllowancePct?: number
+  /** 100% relief already used by chargeable lifetime gifts since 30 October 2024 and within 7 years of death (s.124D(2)(b)). */
+  allowanceUsedByGifts?: number
 }
 
 export interface FarmIhtResult {
   grossEstate: number
   allowance: number
+  /** Lifetime gifts of farm property above the allowance: 50% relief only. */
+  giftsAboveAllowance: number
+  /** Nil-rate band taken by the unrelieved half of those gifts before the estate gets it (IHTA 1984 s.7). */
+  nrbUsedByGifts: number
   allowanceUsed: number
   allowanceUnused: number
   /** Value relieved at 100% (inside the allowance). */
@@ -93,8 +99,8 @@ export interface FarmIhtResult {
 const clampPct = (n: number | undefined) => Math.min(100, Math.max(0, n ?? 0)) / 100
 const pos = (n: number | undefined) => Math.max(0, Number.isFinite(n ?? 0) ? (n ?? 0) : 0)
 
-function bandsAndTax(grossEstate: number, chargeableEstate: number, home: number, nrbPct: number, rnrbPct: number) {
-  const nrb = NIL_RATE_BAND * (1 + nrbPct)
+function bandsAndTax(grossEstate: number, chargeableEstate: number, home: number, nrbPct: number, rnrbPct: number, nrbUsed = 0) {
+  const nrb = NIL_RATE_BAND * (1 + nrbPct) - nrbUsed
   let rnrbDefault = 0
   let rnrbTaper = 0
   let rnrb = 0
@@ -122,7 +128,11 @@ export function farmIht(input: FarmIhtInput): FarmIhtResult {
   const allowancePct = clampPct(input.transferredAllowancePct)
 
   const grossEstate = full + half + other
-  const allowance = RELIEF_ALLOWANCE * (1 + allowancePct)
+  const fullAllowance = RELIEF_ALLOWANCE * (1 + allowancePct)
+  const gifts = pos(input.allowanceUsedByGifts)
+  const allowance = Math.max(0, fullAllowance - gifts)
+  const giftsAboveAllowance = Math.max(0, gifts - fullAllowance)
+  const nrbUsedByGifts = Math.min(NIL_RATE_BAND * (1 + nrbPct), (1 - REDUCED_RELIEF_RATE) * giftsAboveAllowance)
   const relief100 = Math.min(full, allowance)
   const excessOverAllowance = full - relief100
   const relief50 = REDUCED_RELIEF_RATE * (excessOverAllowance + half)
@@ -130,7 +140,7 @@ export function farmIht(input: FarmIhtInput): FarmIhtResult {
   const reliefPropertyChargeable = full + half - totalRelief
   const chargeableEstate = grossEstate - totalRelief
 
-  const b = bandsAndTax(grossEstate, chargeableEstate, home, nrbPct, rnrbPct)
+  const b = bandsAndTax(grossEstate, chargeableEstate, home, nrbPct, rnrbPct, nrbUsedByGifts)
   const instalmentTax = chargeableEstate > 0 ? (b.iht * reliefPropertyChargeable) / chargeableEstate : 0
 
   // Same estate, 100%-qualifying property fully relieved with no cap: what the cap costs.
@@ -139,6 +149,8 @@ export function farmIht(input: FarmIhtInput): FarmIhtResult {
   return {
     grossEstate,
     allowance,
+    giftsAboveAllowance,
+    nrbUsedByGifts,
     allowanceUsed: relief100,
     allowanceUnused: allowance - relief100,
     relief100,

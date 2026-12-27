@@ -205,10 +205,10 @@ export function calculate(i: Inputs) {
 
   // MTD for Income Tax (gross self-employment plus property income, 2025/26 test year).
   let mtd: { stage: string; tone: 'in' | 'soon' | 'later' | 'out' }
-  if (i.selfEmployed > MTD_THRESHOLD_2026) mtd = { stage: 'Already within Making Tax Digital for Income Tax (from 6 April 2026)', tone: 'in' }
-  else if (i.selfEmployed > MTD_THRESHOLD_2027) mtd = { stage: 'Joins Making Tax Digital for Income Tax on 6 April 2027', tone: 'soon' }
-  else if (i.selfEmployed > MTD_THRESHOLD_2028) mtd = { stage: 'Outside until 6 April 2028, when the £20,000 tier starts', tone: 'later' }
-  else mtd = { stage: i.selfEmployed > 0 ? 'Outside Making Tax Digital at this income' : 'No self-employment or property income entered', tone: 'out' }
+  // Each start date has its own test year (2024/25, 2025/26, 2026/27); the field asks for 2025/26.
+  if (i.selfEmployed > MTD_THRESHOLD_2027) mtd = { stage: 'You must use Making Tax Digital for Income Tax from 6 April 2027, or since 6 April 2026 if your 2024/25 figure was over £50,000', tone: 'soon' }
+  else if (i.selfEmployed > 0) mtd = { stage: 'This figure does not bring you in on 6 April 2027. You join on 6 April 2028 if your 2026/27 figure is over £20,000, and you should have joined on 6 April 2026 if your 2024/25 figure was over £50,000', tone: 'later' }
+  else mtd = { stage: 'No self-employment or property income entered', tone: 'out' }
 
   // Cash ISA: £20,000 stays for all savers; only money above the overall allowance sits outside.
   const cashExcessOverall = Math.max(0, i.cashSavings - ISA_ALLOWANCE)
@@ -308,7 +308,7 @@ export default function Budget2026Calculator() {
 
       {/* Inputs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field id="b26-salary" label="Annual salary" value={salary} onChange={setSalary} prefix="£" placeholder="40,000" />
+        <Field id="b26-salary" label="Annual salary" value={salary} onChange={setSalary} prefix="£" placeholder="40,000" hint="Tax rates for England, Wales and Northern Ireland. Scotland taxes pay and rent differently." />
         <Field id="b26-bonus" label="Annual bonus" value={bonus} onChange={setBonus} prefix="£" placeholder="0" />
         <Field id="b26-pension" label="Workplace pension contribution" value={pensionPct} onChange={setPensionPct} suffix="% of pay" placeholder="5" hint="Deducted before tax; National Insurance is still charged on full pay." />
         <Field id="b26-dividends" label="Dividends received in the year" value={dividends} onChange={setDividends} prefix="£" placeholder="0" />
@@ -491,7 +491,7 @@ export default function Budget2026Calculator() {
           <h4 className="font-semibold">Making Tax Digital for Income Tax: threshold drops to {formatCurrency(MTD_THRESHOLD_2027)} on 6 April 2027</h4>
           <p className="font-medium">{r.mtd.stage}</p>
           <p className="text-muted-foreground">
-            The test is gross self-employment turnover plus gross rents in the 2025/26 tax year, before expenses. Over {formatCurrency(MTD_THRESHOLD_2026)} meant joining in April 2026; over {formatCurrency(MTD_THRESHOLD_2027)} means digital records and four quarterly updates a year from April 2027; over {formatCurrency(MTD_THRESHOLD_2028)} follows in April 2028. Employment income and dividends do not count. Budget 2026 kept those thresholds and said April 2027 joiners get no penalty points for late submission of their first four quarterly updates in 2027/28.
+            The test is gross self-employment turnover plus gross rents, before expenses, and each start date looks at its own tax year. Over {formatCurrency(MTD_THRESHOLD_2026)} in 2024/25 meant joining on 6 April 2026; over {formatCurrency(MTD_THRESHOLD_2027)} in 2025/26 means digital records and four quarterly updates a year from 6 April 2027; over {formatCurrency(MTD_THRESHOLD_2028)} in 2026/27 means joining on 6 April 2028. Employment income and dividends do not count. Budget 2026 kept those thresholds and said April 2027 joiners get no penalty points for late submission of their first four quarterly updates in 2027/28.
           </p>
           <SourceLine id="mtd" />
         </div>
@@ -553,7 +553,7 @@ export default function Budget2026Calculator() {
       </section>
 
       <p className="text-xs text-muted-foreground">
-        The 2026/27 figures use the current rates for England, Wales and Northern Ireland from this site's <a href="/calculator/income-tax-calculator/" className="text-primary underline">income tax</a> and <a href="/calculator/take-home-pay-calculator/" className="text-primary underline">take-home pay</a> calculators, and the 2027/28 comparison keeps the same income in the same frozen bands. The band panel looks at pay alone; rent, interest and dividends sit on top of pay. Scottish income tax bands differ. Student loan repayments, benefits in kind and salary sacrifice are not included.
+        The 2026/27 figures use the current rates for England, Wales and Northern Ireland from this site's <a href="/calculator/income-tax-calculator/" className="text-primary underline">income tax</a> and <a href="/calculator/take-home-pay-calculator/" className="text-primary underline">take-home pay</a> calculators, and the 2027/28 comparison keeps the same income in the same frozen bands. The band panel counts everything you enter, with rent, interest and dividends on top of pay. Scottish taxpayers pay different rates on pay and rent, so the take-home, rent and band figures are not right for them: use the <a href="/calculator/scottish-income-tax-calculator/" className="text-primary underline">Scottish income tax calculator</a>. Student loan repayments, benefits in kind and salary sacrifice are not included. Employee National Insurance stops at State Pension age, and the Pension Tax Allowance is not worked out here.
       </p>
 
       <ShareRow params={{ salary, bonus, pension: pensionPct, dividends, rent, interest, isa: cashSavings, litres, se: selfEmployed, pot: pensionPot }} />

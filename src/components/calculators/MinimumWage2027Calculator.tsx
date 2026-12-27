@@ -163,6 +163,12 @@ export default function MinimumWage2027Calculator() {
         <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Extra take-home a month</p><p className="text-xl font-bold">{diff(result.now.takeHomeMonthly, result.next.takeHomeMonthly)}</p></div>
       </div>
 
+      {currentRate < bandRate && (
+        <div className="rounded-xl border border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-100">
+          £{currentRate.toFixed(2)} is below the £{bandRate.toFixed(2)} an hour that is already the legal minimum for this band. If you are a worker or employee and the band is right, your employer owes you the difference now, not from April. The Acas helpline gives free advice: 0300 123 1100.
+        </div>
+      )}
+
       {result.aboveFloor && (
         <div className="rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">
           Your current £{currentRate.toFixed(2)} is already above the new minimum of £{result.floor2027.toFixed(2)} for this band, so the statutory rise does not change your pay. Enter your own rate from {NMW_2027_EFFECTIVE_FROM} to model a pay rise.
@@ -197,6 +203,12 @@ export default function MinimumWage2027Calculator() {
           </tbody>
         </table>
       </div>
+
+      {employer && band === 'apprentice' && (
+        <p className="text-sm text-muted-foreground">
+          The employer figures assume an apprentice under 25. For one aged 25 or over the employer pays NI at 15% above {formatCurrency(SECONDARY_THRESHOLD)} a year in the normal way.
+        </p>
+      )}
 
       <ShareRow params={{ band, hours, weeks, rate: rateNow, rate27, employer: employer ? '1' : '0' }} />
 

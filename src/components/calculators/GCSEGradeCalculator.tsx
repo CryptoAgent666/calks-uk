@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import {
-  GRADE_POINTS, GRADES, COMBINED_GRADES, UNKNOWN_GRADE, NATIONAL_A8, SUBJECTS, DEFAULT_ROWS,
-  attainment8, gradesNeeded, isUnknown, rowPoints, type Row, type SubjectType,
+  GRADE_POINTS, UNKNOWN_GRADE, NATIONAL_A8, SUBJECTS, DEFAULT_ROWS,
+  attainment8, gradesFor, gradesNeeded, startingGrade, isTechnical, isUnknown, rowPoints, techPoints, type Row, type SubjectType,
 } from '@/data/attainment8'
 import { OLD_LETTERS, letterToNumbers } from '@/data/gcse-grade-scales'
 
@@ -17,6 +17,7 @@ function summary(rows: Row[]) {
   let unknown = 0
   for (const r of rows) {
     if (isUnknown(r)) { unknown++; continue }
+    if (isTechnical(r.type)) continue // not a GCSE: counts towards Attainment 8 only
     if (r.type === 'combined') {
       if (r.grade === 'U') grades.push(0, 0)
       else grades.push(...r.grade.split('-').map(Number))
@@ -46,7 +47,7 @@ const TARGETS = [
   { v: '70', l: 'Grade 7 average (70)' },
 ]
 
-const fmt = (n: number) => (n % 1 ? n.toFixed(1) : String(n))
+const fmt = (n: number) => String(Math.round(n * 100) / 100)
 
 export default function GCSEGradeCalculator() {
   const [rows, setRows] = useState<Row[]>(DEFAULT_ROWS)
@@ -58,8 +59,8 @@ export default function GCSEGradeCalculator() {
   const updateRow = (i: number, patch: Partial<Row>) => setRows(rows.map((r, idx) => {
     if (idx !== i) return r
     const next = { ...r, ...patch }
-    // Switching to or from combined science changes the grade scale (a slot not yet known stays unknown)
-    if (patch.type && (patch.type === 'combined') !== (r.type === 'combined') && !isUnknown(r)) next.grade = patch.type === 'combined' ? '5-5' : '5'
+    // Switching to or from combined science or a technical award changes the grade scale (a slot not yet known stays unknown)
+    if (patch.type && gradesFor(patch.type) !== gradesFor(r.type) && !isUnknown(r)) next.grade = startingGrade(patch.type)
     return next
   }))
 
@@ -70,6 +71,16 @@ export default function GCSEGradeCalculator() {
   const need = useMemo(() => gradesNeeded(rows, targetNum), [rows, targetNum])
   // Bisection lands a hair above the exact grade (7.0000000000045), so round before showing it or deciding the whole-grade hint
   const needed = need.needed === null ? null : Math.round(need.needed * 10) / 10
+  // Which real grades would do it: a technical award has no grade 9 and no grades between its own steps
+  const awards = rows.filter((r) => isUnknown(r) && isTechnical(r.type))
+  const enough = (() => {
+    if (need.needed === null || needed === null) return ''
+    const exact = need.needed - 1e-6
+    if (!awards.length) return needed > Math.floor(needed) && Math.ceil(needed) <= 9 ? `grade ${Math.ceil(needed)} in each of them` : ''
+    const points = techPoints(awards[0].type)
+    const award = `${gradesFor(awards[0].type).filter((g) => points[g] >= exact).pop() ?? 'L2 D*'} in ${awards.length === 1 ? 'the' : 'each'} technical award`
+    return need.unknown > awards.length ? `grade ${Math.ceil(exact)} in each GCSE and ${award}` : award
+  })()
 
   return (
     <div className="space-y-6">
@@ -89,14 +100,15 @@ export default function GCSEGradeCalculator() {
             <select value={r.type} onChange={(e) => updateRow(i, { type: e.target.value as SubjectType })} aria-label={`Subject ${i + 1}`} className="flex-1 min-w-0 rounded-lg border border-input bg-background px-2 sm:px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
               {SUBJECTS.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
             </select>
-            <select value={r.grade} onChange={(e) => updateRow(i, { grade: e.target.value })} aria-label={`Grade for subject ${i + 1}`} className="w-[4.5rem] sm:w-24 rounded-lg border border-input bg-background px-2 sm:px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
-              {(r.type === 'combined' ? COMBINED_GRADES : GRADES).map((gr) => <option key={gr} value={gr}>{gr}</option>)}
+            <select value={r.grade} onChange={(e) => updateRow(i, { grade: e.target.value })} aria-label={`Grade for subject ${i + 1}`} className="w-[5.25rem] sm:w-24 rounded-lg border border-input bg-background px-2 sm:px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
+              {gradesFor(r.type).map((gr) => <option key={gr} value={gr}>{gr}</option>)}
               <option value={UNKNOWN_GRADE}>Not yet known</option>
             </select>
             <button onClick={() => removeRow(i)} aria-label={`Remove subject ${i + 1}`} className="px-2 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
           </div>
         ))}
       </div>
+      <p className="text-xs text-muted-foreground">For a BTEC Tech Award, Cambridge National or NCFE award choose Technical award. For a WJEC or LIBF award choose WJEC award: its Level 1 grades are worth less. L2 D* is a Level 2 Distinction*, L1 P a Level 1 Pass. They count towards the open slots of Attainment 8, not towards the GCSE counts below.</p>
 
       {mode === 'target' && (
         <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 space-y-3">
@@ -114,11 +126,11 @@ export default function GCSEGradeCalculator() {
           </div>
           <p className="text-xs text-muted-foreground">Set the grade of every subject you have not sat yet to <strong>Not yet known</strong>. English and maths slots are double weighted, so an unknown grade there moves the total twice as far.</p>
           <div className="rounded-lg bg-background border border-border p-3 text-sm" aria-live="polite">
-            {need.status === 'none' && <p>Mark at least one subject as Not yet known. Your {s.count} known grades give <strong>{fmt(need.banked)}</strong> Attainment 8 points against a target of {targetNum}.</p>}
+            {need.status === 'none' && <p>Mark at least one subject as Not yet known. Your known grades give <strong>{fmt(need.banked)}</strong> Attainment 8 points against a target of {targetNum}.</p>}
             {need.status === 'reached' && <p>Your known grades already give <strong>{fmt(need.banked)}</strong> points, which meets the target of {targetNum}{need.unknown ? `, whatever the ${need.unknown} remaining ${need.unknown === 1 ? 'subject brings' : 'subjects bring'}` : ''}.</p>}
-            {need.status === 'impossible' && <p><strong>Not reachable.</strong> Grade 9 in every one of the {need.unknown} remaining {need.unknown === 1 ? 'subject' : 'subjects'} would give {fmt(need.ceiling)} points, short of {targetNum}. Lower the target or add the subjects that are missing.</p>}
+            {need.status === 'impossible' && <p><strong>Not reachable.</strong> The top grade in every one of the {need.unknown} remaining {need.unknown === 1 ? 'subject' : 'subjects'} would give {fmt(need.ceiling)} points, short of {targetNum}. Lower the target or add the subjects that are missing.</p>}
             {need.status === 'possible' && needed !== null && (
-              <p>You need an average of <strong>grade {needed.toFixed(1)}</strong> across the {need.unknown} remaining {need.unknown === 1 ? 'subject' : 'subjects'}{needed > Math.floor(needed) && Math.ceil(needed) <= 9 ? `, so grade ${Math.ceil(needed)} in each of them would do it` : ''}. Known grades bank {fmt(need.banked)} points; grade 9 in every remaining subject would reach {fmt(need.ceiling)}.</p>
+              <p>You need an average of <strong>grade {needed.toFixed(1)}</strong> across the {need.unknown} remaining {need.unknown === 1 ? 'subject' : 'subjects'}{enough ? `, so ${enough} would do it` : ''}. Known grades bank {fmt(need.banked)} points; the top grade in every remaining subject would reach {fmt(need.ceiling)}.</p>
             )}
           </div>
         </div>

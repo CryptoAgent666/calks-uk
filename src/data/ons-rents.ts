@@ -38,23 +38,38 @@ export function areaYieldTableHtml() {
 /** One-bedroom rents quoted in the text but not offered in the calculator. */
 export const ONE_BED_OTHER = { havering: 1_224, kensington: 2_687, sunderland: 530, hull: 504 }
 
-// Monthly costs. Rent is the ONS average for a one-bedroom home: London region, the local authority for the
-// English and Welsh cities, and the Lothian and Greater Glasgow rental areas for Edinburgh and Glasgow.
-// Food, transport and utilities are this site's own estimates. `scotland` switches the take-home sums to
-// Scottish income tax.
-export const CITIES: Record<string, { rent: number; food: number; transport: number; utilities: number; scotland?: boolean }> = {
-  'London': { rent: 1774, food: 400, transport: 170, utilities: 200 },
-  'Manchester': { rent: 1015, food: 320, transport: 80, utilities: 160 },
-  'Birmingham': { rent: 841, food: 310, transport: 75, utilities: 155 },
-  'Edinburgh': { rent: 1038, food: 330, transport: 70, utilities: 170, scotland: true },
-  'Bristol': { rent: 1244, food: 340, transport: 80, utilities: 165 },
-  'Leeds': { rent: 786, food: 300, transport: 75, utilities: 150 },
-  'Glasgow': { rent: 848, food: 310, transport: 70, utilities: 155, scotland: true },
-  'Cardiff': { rent: 908, food: 300, transport: 65, utilities: 150 },
-  'Newcastle': { rent: 823, food: 290, transport: 70, utilities: 145 },
-  'Liverpool': { rent: 692, food: 290, transport: 65, utilities: 145 },
-  'Sheffield': { rent: 697, food: 290, transport: 65, utilities: 145 },
-  'Nottingham': { rent: 736, food: 300, transport: 70, utilities: 150 },
+/**
+ * Monthly basket for the city comparison. Sources, all read 28 December 2026:
+ * - rent: ONS average for a one-bedroom home (RENTS_MONTH). London region, the local authority for the English
+ *   and Welsh cities, and the Lothian and Greater Glasgow rental areas for Edinburgh and Glasgow.
+ * - food: ONS Family Spending workbook 3, Table A33, average household spend a week on food and non-alcoholic
+ *   drinks in the city's region or nation, April 2022 to March 2025.
+ * - transport: TfL Zones 1-2 monthly Travelcard in London; elsewhere 40 bus journeys at £2, the cap on single fares
+ *   in England outside London in 2027. The reader can type over it.
+ * - water: the company bills in water-bills.ts (Scotland: band B). bandD: MHCLG live table for England, gov.wales for
+ *   Cardiff, the Scottish Government's council tax by band table for Edinburgh and Glasgow, 2026/27. The basket uses band B, 7/9 of band D.
+ */
+// Ofgem cap for a typical household paying by Direct Debit, a year. ROLL WITH THE CAP: 1 January, April, July, October.
+const ENERGY_YEAR = 2_166
+export const ENERGY_PERIOD = 'January to March 2027'
+const BUS_MONTH = 80
+export interface CityCosts { rent: number; food: number; transport: number; utilities: number; council: number; scotland: boolean }
+const city = (rent: number, foodWeek: number, transport: number, waterYear: number, bandD: number, scotland = false): CityCosts => ({
+  rent, food: Math.round((foodWeek * 52) / 12), transport, utilities: Math.round((ENERGY_YEAR + waterYear) / 12), council: Math.round((bandD * 7) / 9 / 12), scotland,
+})
+export const CITIES: Record<string, CityCosts> = {
+  'London': city(1774, 68.7, 172, 658, 2_068),
+  'Manchester': city(1015, 66.4, BUS_MONTH, 660, 2_312.04),
+  'Birmingham': city(841, 66.4, BUS_MONTH, 587, 2_362.9),
+  'Edinburgh': city(1038, 64.8, BUS_MONTH, 507.36, 1_626.05, true),
+  'Bristol': city(1244, 73, BUS_MONTH, 630, 2_714),
+  'Leeds': city(786, 66, BUS_MONTH, 636, 2_284),
+  'Glasgow': city(848, 64.8, BUS_MONTH, 507.36, 1_706, true),
+  'Cardiff': city(908, 66.1, BUS_MONTH, 683, 2_013),
+  'Newcastle': city(823, 60.5, BUS_MONTH, 535, 2_542),
+  'Liverpool': city(692, 66.4, BUS_MONTH, 660, 2_674),
+  'Sheffield': city(697, 66, BUS_MONTH, 636, 2_510),
+  'Nottingham': city(736, 69.3, BUS_MONTH, 587, 2_755),
 }
 
 // 2026/27 income tax on taxable income (after the Personal Allowance, so the bands move down when the
@@ -104,13 +119,18 @@ function grossForTakeHome(target: number, scotland: boolean): number {
   return Math.round(hi * 100) / 100
 }
 
-export function compareCities(city1: string, city2: string, salary: number) {
-  const c1 = CITIES[city1]
-  const c2 = CITIES[city2]
-  if (!c1 || !c2) return null
+/** The reader's own monthly figures, used in place of the averages. */
+export interface OwnCosts { rent?: number; transport?: number }
+const withOwn = (c: CityCosts, own: OwnCosts): CityCosts => ({ ...c, rent: own.rent ?? c.rent, transport: own.transport ?? c.transport })
+const basketTotal = (c: CityCosts) => c.rent + c.food + c.transport + c.utilities + c.council
 
-  const monthly1 = c1.rent + c1.food + c1.transport + c1.utilities
-  const monthly2 = c2.rent + c2.food + c2.transport + c2.utilities
+export function compareCities(city1: string, city2: string, salary: number, own1: OwnCosts = {}, own2: OwnCosts = {}) {
+  if (!CITIES[city1] || !CITIES[city2]) return null
+  const c1 = withOwn(CITIES[city1], own1)
+  const c2 = withOwn(CITIES[city2], own2)
+
+  const monthly1 = basketTotal(c1)
+  const monthly2 = basketTotal(c2)
   const difference = monthly2 - monthly1
   const pctDiff = monthly1 > 0 ? ((monthly2 - monthly1) / monthly1) * 100 : 0
   const annual1 = monthly1 * 12
@@ -118,22 +138,25 @@ export function compareCities(city1: string, city2: string, salary: number) {
 
   // Equivalent salary: the gross pay in the second city that leaves the same take-home pay after this
   // basket as the current salary does in the first city, with each city's income tax.
-  const netNow = takeHome(salary, !!c1.scotland)
+  const netNow = takeHome(salary, c1.scotland)
   const leftAfterCosts = netNow - annual1
   const targetNet = leftAfterCosts + annual2
-  const equivalentSalary = city1 === city2 ? salary : grossForTakeHome(targetNet, !!c2.scotland)
+  const equivalentSalary = city1 === city2 ? salary : grossForTakeHome(targetNet, c2.scotland)
 
   return { c1, c2, monthly1, monthly2, difference, pctDiff, equivalentSalary, annual1, annual2, netNow, leftAfterCosts, targetNet }
 }
 
 const gbp = (n: number, dp = 0) => `£${n.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp })}`
-export const cityBasket = (city: string) => {
-  const c = CITIES[city]
-  return c.rent + c.food + c.transport + c.utilities
-}
+export const cityBasket = (city: string) => basketTotal(CITIES[city])
 const nearest = (n: number, step: number) => Math.round(n / step) * step
 const LM = compareCities('London', 'Manchester', 50_000)!
 const [L, M, LIV] = [cityBasket('London'), cityBasket('Manchester'), cityBasket('Liverpool')]
+const byBasket = Object.keys(CITIES).sort((a, b) => cityBasket(a) - cityBasket(b))
+const spread = (key: 'rent' | 'food' | 'transport' | 'utilities' | 'council') => {
+  const all = Object.values(CITIES).map((c) => c[key])
+  return [Math.min(...all), Math.max(...all)]
+}
+const range = (key: 'rent' | 'food' | 'transport' | 'utilities' | 'council') => spread(key).map((n) => gbp(n)).join(' to ')
 
 /** Strings for calculator-content.ts and faqs.ts. */
 export const RENT = {
@@ -141,12 +164,17 @@ export const RENT = {
   london: gbp(AVERAGE_RENT.london), northEast: gbp(AVERAGE_RENT.northEast), northernIreland: gbp(AVERAGE_RENT.northernIreland),
   londonGap: gbp(AVERAGE_RENT.london - AVERAGE_RENT.northEast),
   oneBed: (city: string) => gbp(CITIES[city].rent),
+  line: (city: string, key: 'food' | 'transport' | 'utilities' | 'council') => gbp(CITIES[city][key]),
+  range, rentSpread: gbp(spread('rent')[1] - spread('rent')[0]),
+  // "Sheffield (£1,423 a month) ... " for the five cheapest baskets, cheapest first
+  cheapest: byBasket.slice(0, 5).map((c) => `${c} (${gbp(cityBasket(c))})`),
+  homePrice: (area: string) => gbp(HPI_AVERAGE[area]), homePriceMonth: HPI_MONTH_LABEL,
   havering: gbp(ONE_BED_OTHER.havering), kensington: gbp(ONE_BED_OTHER.kensington), sunderland: gbp(ONE_BED_OTHER.sunderland), hull: gbp(ONE_BED_OTHER.hull),
   manchesterCheaper: `${Math.round((1 - CITIES.Manchester.rent / CITIES.London.rent) * 100)}%`,
   basket: (city: string) => gbp(cityBasket(city)),
   basketYear: (city: string) => gbp(cityBasket(city) * 12),
-  // Example on the cost of living page: rent plus council tax £112, energy £110, food £250 and a bus pass £70.
-  manchesterSingle: gbp(CITIES.Manchester.rent + 112 + 110 + 250 + 70),
+  // Example on the cost of living page: rent plus council tax £112, energy £110, food £250 and a bus pass £80.
+  manchesterSingle: gbp(CITIES.Manchester.rent + 112 + 110 + 250 + 80),
   londonOverLiverpool: `${Math.round((L / LIV - 1) * 100)}%`,
   saveManchester: gbp(L - M), saveManchesterYear: gbp((L - M) * 12), basketCheaper: `${Math.round((1 - M / L) * 100)}%`,
   saveLiverpool: gbp(L - LIV), saveLiverpoolYear: gbp((L - LIV) * 12),

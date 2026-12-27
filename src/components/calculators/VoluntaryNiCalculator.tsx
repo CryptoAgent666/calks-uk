@@ -44,12 +44,21 @@ export default function VoluntaryNiCalculator() {
   const contractedOut = copeParam === '1'
 
   const cls: NiClass = niClass === '2' ? 2 : 3
-  const gap = clamp(Math.round(num(gapYears, 0)), 0, MAX_GAP_YEARS)
+  const gapTyped = clamp(Math.round(num(gapYears, 0)), 0, MAX_GAP_YEARS)
   const have = clamp(Math.round(num(currentYears, 0)), 0, 50)
-  const work = clamp(Math.round(num(futureYears, 0)), 0, 50)
+  const workTyped = clamp(Math.round(num(futureYears, 0)), 0, 50)
   const tax = clamp(num(taxRate, 20), 0, 45) / 100
   const age = clamp(Math.round(num(currentAge, 58)), 16, 100)
-  const spa = clamp(Math.round(num(pensionAge, 67)), 60, 75)
+  const spaChosen = clamp(Math.round(num(pensionAge, 67)), 60, 75)
+  // A State Pension age of 67 starts with people born on 6 March 1961 (gov.uk timetable), so until
+  // 6 March 2028 everyone aged 67 or over reached it at 66 or earlier.
+  const spa = age >= 67 && Date.now() < Date.UTC(2028, 2, 6) ? Math.min(spaChosen, 66) : spaChosen
+  // Nobody can pay for the tax year in which State Pension age is reached, or any later year
+  // (SI 2001/1004 reg 49(2A)), so each year since then closes one of the past 6 tax years.
+  const maxGap = age >= spa ? Math.max(0, BACKDATE_YEARS - (age - spa)) : MAX_GAP_YEARS
+  const gap = Math.min(gapTyped, maxGap)
+  // Work and credits add qualifying years only up to the tax year before State Pension age.
+  const work = Math.min(workTyped, Math.max(0, spa - age))
   const horizon = clamp(Math.round(num(horizonAge, 85)), 60, 110)
   const forecast = clamp(num(forecastInput.replace(/£/g, ''), 0), 0, 1000)
 
@@ -74,7 +83,11 @@ export default function VoluntaryNiCalculator() {
   let verdictTitle = 'Likely worth it'
   let verdictTone = 'border-green-500/40 bg-green-500/10'
   const reasons: string[] = []
-  if (gap === 0) {
+  if (gapTyped > 0 && maxGap === 0) {
+    verdictTitle = 'There is no year left for you to buy'
+    verdictTone = 'border-amber-500/40 bg-amber-500/10'
+    reasons.push(`You cannot pay for the tax year in which you reached State Pension age or any later one. At ${age}, with a State Pension age of ${spa}, that rules out every tax year still open (${EARLIEST_BUYABLE_YEAR} onwards).`)
+  } else if (gap === 0) {
     verdictTitle = 'Enter the number of gap years to price'
     verdictTone = 'border-border bg-muted/50'
   } else if (r.onTrackWithoutPaying) {
@@ -113,6 +126,19 @@ export default function VoluntaryNiCalculator() {
   if (gap > 0 && work > 0 && r.mode === 'years' && !r.onTrackWithoutPaying && have + work + gap > QUALIFYING_YEARS_FULL) {
     reasons.push('Future working years and bought years both count towards the same cap, so check whether more years of work could fill the gap at no cost before you pay.')
   }
+  if (gap > 0 && age >= spa && gapTyped >= maxGap) {
+    reasons.push(`${gapTyped > gap ? `Priced for ${gap} ${gap === 1 ? 'year' : 'years'}, not ${gapTyped}: you` : 'You'} cannot pay for the tax year in which you reached State Pension age or any later one, so at most ${maxGap} of the open years can still be yours to fill, or ${maxGap === 1 ? 'none' : 'one fewer'} if your birthday falls between now and 5 April. Check your record for the exact years before you pay.`)
+  }
+  if (spa !== spaChosen) {
+    reasons.push(`Everyone aged ${age} today reached State Pension age at 66 or earlier, so 66 is used here, not ${spaChosen}.`)
+  }
+  if (workTyped > work) {
+    reasons.push(
+      age >= spa
+        ? 'Work after State Pension age adds no qualifying years, so the future years you entered are not counted.'
+        : `You reach State Pension age in about ${spa - age} ${spa - age === 1 ? 'year' : 'years'}, so only ${work} of the ${workTyped} future years are counted.`,
+    )
+  }
 
   return (
     <div className="space-y-6">
@@ -120,7 +146,7 @@ export default function VoluntaryNiCalculator() {
         <div>
           <label htmlFor="vni-years" className="block text-sm font-medium mb-2">Gap years to buy</label>
           <input id="vni-years" type="number" inputMode="numeric" min="0" max={MAX_GAP_YEARS} value={gapYears} onChange={(e) => setGapYears(e.target.value)} className={inputCls} aria-label="Gap years to buy" />
-          <p className="text-xs text-muted-foreground mt-1">You can pay for the past {BACKDATE_YEARS} tax years ({EARLIEST_BUYABLE_YEAR} onwards, deadline 5 April each year) and the current one, so {MAX_GAP_YEARS} at most</p>
+          <p className="text-xs text-muted-foreground mt-1">You can pay for the past {BACKDATE_YEARS} tax years ({EARLIEST_BUYABLE_YEAR} onwards, deadline 5 April each year) and the current one, so {MAX_GAP_YEARS} at most. The tax year you reach State Pension age, and any later one, cannot be bought</p>
         </div>
         <div>
           <label htmlFor="vni-class" className="block text-sm font-medium mb-2">Contribution class</label>
@@ -138,7 +164,7 @@ export default function VoluntaryNiCalculator() {
         <div>
           <label htmlFor="vni-work" className="block text-sm font-medium mb-2">Years you will still work or get credits</label>
           <input id="vni-work" type="number" inputMode="numeric" min="0" max="50" value={futureYears} onChange={(e) => setFutureYears(e.target.value)} className={inputCls} aria-label="Years you will still work or get credits before State Pension age" />
-          <p className="text-xs text-muted-foreground mt-1">Each one adds a qualifying year for free</p>
+          <p className="text-xs text-muted-foreground mt-1">Each one adds a qualifying year for free, up to State Pension age</p>
         </div>
         <div>
           <label htmlFor="vni-age" className="block text-sm font-medium mb-2">Your age now</label>
@@ -258,7 +284,7 @@ export default function VoluntaryNiCalculator() {
               Gaps for 2024/25 and 2025/26 are charged at the rates that applied then (Class 3 {formatCurrency(PRIOR_YEAR_RATES[0].class3)} and {formatCurrency(PRIOR_YEAR_RATES[1].class3)} a week; Class 2 {formatCurrency(PRIOR_YEAR_RATES[1].class2)} a week for 2025/26), so those years cost a little less than the {TAX_YEAR} figure used here. Older gaps are charged at {formatCurrency(weeklyRate(cls))} a week.
             </li>
             <li>
-              The extended window for filling gaps back to April 2006 closed on {EXTENDED_WINDOW_CLOSED}. Only the past {BACKDATE_YEARS} tax years are now open, so in {TAX_YEAR} the earliest year you can buy is {EARLIEST_BUYABLE_YEAR}.
+              The extended window for filling gaps back to April 2006 closed on {EXTENDED_WINDOW_CLOSED}. Only the past {BACKDATE_YEARS} tax years are now open, so in {TAX_YEAR} the earliest year you can buy is {EARLIEST_BUYABLE_YEAR}, and only until 5 April 2027. From 6 April 2027 Class 3 is due to rise to £19.05 a week, and 2024/25 will then be charged at that rate instead of {formatCurrency(PRIOR_YEAR_RATES[0].class3)}.
             </li>
             {r.pastPensionAge && (
               <li>You are at or past State Pension age, so any increase starts as soon as the payment is processed. The figures above assume it starts now.</li>

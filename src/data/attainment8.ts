@@ -18,7 +18,22 @@ export const COMBINED_GRADES = ['9-9', '9-8', '8-8', '8-7', '7-7', '7-6', '6-6',
 // (DfE, Key stage 4 performance 2025/26, published October 2026)
 export const NATIONAL_A8 = 46.2
 
-export type SubjectType = 'englang' | 'englit' | 'maths' | 'combined' | 'science' | 'computing' | 'humanity' | 'language' | 'other'
+export type SubjectType = 'englang' | 'englit' | 'maths' | 'combined' | 'science' | 'computing' | 'humanity' | 'language' | 'other' | 'tech' | 'wjec'
+
+// Technical awards: DfE guidance, Annex F, tables 21 and 22, and the DfE file "Performance points for
+// qualifications counting in the 2026 key stage 4 performance tables". They count in the open slots only.
+// BTEC Tech Award, Cambridge National, NCFE and VTCT have three Level 1 grades.
+export const TECH_POINTS: Record<string, number> = { 'L2 D*': 8.5, 'L2 D': 7, 'L2 M': 5.5, 'L2 P': 4, 'L1 D': 3, 'L1 M': 2, 'L1 P': 1.25, 'U': 0 }
+// WJEC and LIBF awards have four Level 1 grades, so each of them is worth less.
+export const WJEC_POINTS: Record<string, number> = { 'L2 D*': 8.5, 'L2 D': 7, 'L2 M': 5.5, 'L2 P': 4, 'L1 D*': 3, 'L1 D': 2, 'L1 M': 1.5, 'L1 P': 1, 'U': 0 }
+export const TECH_GRADES = Object.keys(TECH_POINTS)
+export const WJEC_GRADES = Object.keys(WJEC_POINTS)
+/** Points of a Level 2 Distinction*, the best a technical award can score. */
+export const TECH_MAX = 8.5
+export const isTechnical = (type: SubjectType) => type === 'tech' || type === 'wjec'
+export const techPoints = (type: SubjectType) => (type === 'wjec' ? WJEC_POINTS : TECH_POINTS)
+export const gradesFor = (type: SubjectType): string[] => (type === 'combined' ? COMBINED_GRADES : type === 'tech' ? TECH_GRADES : type === 'wjec' ? WJEC_GRADES : GRADES)
+export const startingGrade = (type: SubjectType): string => (type === 'combined' ? '5-5' : isTechnical(type) ? 'L2 M' : '5')
 
 export const SUBJECTS: { v: SubjectType; l: string }[] = [
   { v: 'englang', l: 'English Language' },
@@ -30,6 +45,8 @@ export const SUBJECTS: { v: SubjectType; l: string }[] = [
   { v: 'humanity', l: 'History/Geography' },
   { v: 'language', l: 'Languages' },
   { v: 'other', l: 'Other subject' },
+  { v: 'tech', l: 'Technical award' },
+  { v: 'wjec', l: 'WJEC award' },
 ]
 export const EBACC_TYPES: SubjectType[] = ['combined', 'science', 'computing', 'humanity', 'language']
 
@@ -46,11 +63,13 @@ export function rowPoints(r: Row): number {
     const [a, b] = r.grade.split('-').map(Number)
     return (a + b) / 2
   }
+  if (isTechnical(r.type)) return techPoints(r.type)[r.grade] ?? 0
   return GRADE_POINTS[r.grade] ?? 0
 }
 
 function pointsFor(r: Row, unknownPoints: number): number {
-  return isUnknown(r) ? unknownPoints : rowPoints(r)
+  if (!isUnknown(r)) return rowPoints(r)
+  return isTechnical(r.type) ? Math.min(TECH_MAX, unknownPoints) : unknownPoints
 }
 
 /**
@@ -61,7 +80,7 @@ function pointsFor(r: Row, unknownPoints: number): number {
  *   qualification counts once;
  * - EBacc bucket: the 3 best EBacc qualifications (sciences, computer science, history,
  *   geography, languages); combined science can fill 2 slots at its averaged grade;
- * - open bucket: the 3 best remaining qualifications, including unused EBacc subjects.
+ * - open bucket: the 3 best remaining qualifications, including unused EBacc subjects and technical awards.
  * Empty slots score 0, so the maximum is 90. Filling the EBacc bucket first with the
  * best EBacc grades is optimal, because the open bucket accepts any subject.
  *
@@ -80,7 +99,7 @@ export function attainment8(rows: Row[], unknownPoints = 0) {
   const openCandidates: number[] = bothEnglish ? english.slice(1, 2) : []
   for (const r of rows) {
     if (!EBACC_TYPES.includes(r.type)) {
-      if (r.type === 'other') openCandidates.push(pts(r))
+      if (r.type === 'other' || isTechnical(r.type)) openCandidates.push(pts(r))
       continue
     }
     const p = pts(r)
@@ -106,7 +125,7 @@ export interface GradesNeeded {
   unknown: number
   /** Attainment 8 from the grades already in hand (unknown slots at 0) */
   banked: number
-  /** Attainment 8 if every unknown slot came in at grade 9 */
+  /** Attainment 8 if every unknown slot came in at its top grade (9, or 8.5 points for a technical award) */
   ceiling: number
   /** average grade needed across the unknown slots (0 to 9), or null when not applicable */
   needed: number | null
