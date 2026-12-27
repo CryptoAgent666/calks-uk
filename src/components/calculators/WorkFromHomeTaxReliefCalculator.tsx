@@ -97,12 +97,12 @@ export default function WorkFromHomeTaxReliefCalculator() {
               {result.isFlat ? (
                 <>
                   {w > 0 && <p>£{FLAT_RATE_WEEKLY}/week flat rate x {w} weeks = {formatCurrency(result.claimAmount)}</p>}
-                  <p>No receipts for costs, but HMRC asks for evidence that you had to work from home; the 2022/23 year closes on 5 April 2027.</p>
+                  <p>No receipts for costs, but you must send evidence that you had to work from home: a copy of your contract if it says so, or something else that states it, such as a letter from your employer. The 2022/23 year closes on 5 April 2027.</p>
                 </>
               ) : (
                 <p>You'll need receipts or bills for the additional costs (e.g. higher energy bills), and evidence that you had to work from home.</p>
               )}
-              <p>Claim on form P87 if you do not file a tax return. If you do, {taxYear === '2025-26' ? 'put it in your 2025/26 return, due by 31 January 2027' : taxYear === '2024-25' ? 'change your 2024/25 return by 31 January 2027, or write to HMRC after that' : 'write to HMRC, because it is too late to change that return'}.</p>
+              <p>Claim online through GOV.UK or on form P87 if you do not file a tax return. If you do, {taxYear === '2025-26' ? 'put it in your 2025/26 return, due by 31 January 2027' : taxYear === '2024-25' ? 'change your 2024/25 return by 31 January 2027, or write to HMRC after that' : 'write to HMRC, because it is too late to change that return'}.</p>
               <p>Your employer must have required you to work from home; choosing to is not enough. You cannot claim costs your employer has already paid back.</p>
             </>
           ) : (

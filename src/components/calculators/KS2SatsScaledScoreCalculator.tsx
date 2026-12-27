@@ -172,7 +172,7 @@ export default function KS2SatsScaledScoreCalculator() {
         {KS2_SUBJECTS.map((s) => (
           <div key={s.id}>
             <label htmlFor={`ks2-${s.id}`} className="block text-sm font-medium mb-2">
-              {s.name}
+              {s.name}{' '}
               <span className="block text-xs font-normal text-muted-foreground">{mode === 'raw' ? `raw marks out of ${s.maxRaw}` : `scaled score, ${MIN_SCALED} to ${MAX_SCALED}`}</span>
             </label>
             <input

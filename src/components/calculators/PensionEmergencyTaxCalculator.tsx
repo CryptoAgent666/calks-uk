@@ -11,8 +11,9 @@ import { formatCurrency } from '@/utils'
 // cumulative code faster, but the FIRST payment still stings — reclaim with
 // P50Z / P53Z / P55, or wait for the automatic P800 after the tax year ends.
 const PERSONAL_ALLOWANCE = 12_570
-// Payroll frees code × 10 + 9 a year (HMRC Tables A), so 1257L M1 gives £12,579 / 12 = £1,048.25 for month 1.
-const MONTH1_FREE_PAY = (1257 * 10 + 9) / 12
+// HMRC Specification for PAYE tax table routines, 4.3.1: codes over 500 are split into units of 500 (£416.67 a month
+// each) and a remainder, each rounded up to the penny. 1257 = 257 (£214.92) + 2 × £416.67 = £1,048.26 for month 1.
+const MONTH1_FREE_PAY = 1_048.26
 const PA_TAPER = 100_000
 // Lifetime limit on tax-free cash across all pensions (gov.uk/tax-on-pension).
 const LUMP_SUM_ALLOWANCE = 268_275
@@ -54,18 +55,17 @@ function annualTax(income: number, region: Region): number {
 }
 
 // Month-1 emergency code: 1/12 of PA and of every band applied to one payment.
-// Worked in pence: each monthly band and the tax on each slice are rounded to the penny,
-// so the slices shown in the worked example add up to the payment.
+// Payroll rounds taxable pay down to the whole pound and the tax down to the penny (same specification, 4.4.4 and 8).
 function month1Tax(taxablePayment: number): number {
-  let remaining = Math.max(0, Math.round((taxablePayment - MONTH1_FREE_PAY) * 100))
-  let pence = 0
+  let remaining = Math.max(0, Math.floor(Math.round((taxablePayment - MONTH1_FREE_PAY) * 100) / 100))
+  let tax = 0
   for (const b of RUK_BANDS) {
-    const slice = Math.min(remaining, Math.round((b.width / 12) * 100))
-    pence += Math.round(slice * b.rate)
+    const slice = Math.min(remaining, b.width / 12)
+    tax += slice * b.rate
     remaining -= slice
     if (remaining <= 0) break
   }
-  return pence / 100
+  return Math.floor(Math.round(tax * 10_000) / 100) / 100
 }
 
 function calculate(withdrawal: number, taxFreeIncluded: boolean, otherIncome: number, potEmptied: boolean, region: Region) {

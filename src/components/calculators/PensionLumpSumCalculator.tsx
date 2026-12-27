@@ -31,11 +31,12 @@ function incomeTax(income: number, scotland: boolean) {
 
 const LUMP_SUM_ALLOWANCE = 268_275
 
-// Emergency code 1257L M1 on a first taxable payment: one month of free pay, (1257 x 10 + 9) / 12 = £1,048.25, and one
+// Emergency code 1257L M1 on a first taxable payment: one month of free pay, £1,048.26 in HMRC's tables, and one
 // twelfth of every band. Same method as the pension emergency tax calculator.
 // The code is 1257L for all of the UK, with no S prefix, so the rest-of-UK bands apply in Scotland too.
 function emergencyTax(taxablePayment: number) {
-  const pay = Math.max(0, taxablePayment - 1_048.25)
+  // payroll rounds taxable pay down to the whole pound
+  const pay = Math.max(0, Math.floor(Math.round((taxablePayment - 1_048.26) * 100) / 100))
   let tax = 0
   let lower = 0
   for (const b of RUK_BANDS) {

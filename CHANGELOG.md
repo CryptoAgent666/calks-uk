@@ -4,6 +4,18 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-28 (round 46) — overpaid tax returns, refunds with State Pension, flat rate for shops, company cars, agency pay, notice in months, tribunal limits, childcare dates, page titles, links between calculators
+
+Forty-sixth `/calkcheck` pass (report: `AUDIT-2026-12-28-b.md`): the 24 pages from round 28. 77 defects, 14 HIGH, 39 MED, 24 LOW.
+
+**HIGH:** refunds that ignored State Pension; an overpayment not set against January's payment; VAT charged on zero-rated sales, and stock left out of the limited cost test; electric tax for a petrol car with no CO2 figure, and days without a car taken off later years; 55p a mile for past years; agency pay without employer costs; a tribunal limit one day too long; notice pay shown as tax-free; no notice in months; child maintenance with equal care; no childcare application dates; savings added to self-employed income for a spouse visa.
+
+**New:** 2025/26 in the tax refund tool; a later deadline in the penalty tool; tax on extra redundancy pay; student loans in overtime; basic-pay pension schemes; hand injuries, scars and shared blame; a Today button for dates.
+
+**Whole site:** 122 page titles without a needless year; at least 4 links to every calculator from others; the tool starts higher on phones; 38 source links replaced.
+
+**Second look:** Four fresh reviewers read all the changes and found 35 more defects: 2 HIGH, 15 MED, 18 LOW. All are fixed.
+
 ## 2026-12-28 (round 45) — city costs from published figures, pet insurance quotes, divorce shares, NI refund on two jobs, Scottish £100,000 trap, KS2 tables since 2016, driving fees by nation
 
 Forty-fifth `/calkcheck` pass (report: `AUDIT-2026-12-28.md`): the 20 pages from round 27. 50 defects, 8 HIGH, 24 MED, 18 LOW.

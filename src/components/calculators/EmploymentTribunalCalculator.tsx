@@ -95,7 +95,7 @@ export default function EmploymentTribunalCalculator() {
             <option value="after">On or after 1 January 2027</option>
             <option value="before">Before 1 January 2027</option>
           </select>
-          <p className="text-xs text-muted-foreground mt-1">The last day of employment: the end of any notice worked or due, or the day you left if dismissed without notice.</p>
+          <p className="text-xs text-muted-foreground mt-1">The last day of employment: the end of any notice worked or due, or the day you left if dismissed without notice. If you were not given the statutory notice you were owed (1 week after a month in the job, then 1 week for each full year from 2 to 12), add it to your service below.</p>
         </div>
         <div><label htmlFor="et-pay" className="block text-sm font-medium mb-2">Weekly pay (gross)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="et-pay" type="number" min="0" value={pay} onChange={(e) => setPay(e.target.value)} className={`${inputClass} px-8`} /></div></div>
         <div>
@@ -109,6 +109,12 @@ export default function EmploymentTribunalCalculator() {
         <div><label htmlFor="et-lost" className="block text-sm font-medium mb-2">Weeks of pay lost</label><input id="et-lost" type="number" min="0" max="260" value={lostWeeks} onChange={(e) => setLostWeeks(e.target.value)} className={inputClass} /></div>
       </div>
 
+      <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
+        <span className="font-medium text-foreground">Deadline to claim:</span> {edt === 'after'
+            ? '6 months less one day from the day your employment ended, so a job that ended on 15 January 2027 has until 14 July 2027.'
+            : '6 months less one day from the day your employment ended, if that was on or after 1 October 2026. Before that date it was 3 months less one day, so a job that ended on 30 September 2026 has until 29 December 2026.'} Tell Acas first: early conciliation pauses the clock if you start it in time. In Northern Ireland the limit is 3 months less one day, and you go to the Labour Relations Agency first.
+      </p>
+
       {w > 0 && !qualifies && (
         <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm animate-fade-in-up" role="status">
           <p className="font-medium">Ordinary unfair dismissal needs {edt === 'before' ? '2 years\'' : '6 months\''} continuous service</p>
@@ -116,7 +122,7 @@ export default function EmploymentTribunalCalculator() {
         </div>
       )}
 
-      {w > 0 && qualifies && (
+      {w > 0 && a > 0 && qualifies && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Estimated Total Award</p>
@@ -135,7 +141,7 @@ export default function EmploymentTribunalCalculator() {
             </p>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-            <p>The basic award uses gross pay capped at £{WEEKLY_PAY_CAP}/week and at most 20 years' service, so it tops out at {formatCurrency(BASIC_AWARD_MAX)}. Lost earnings are compensated net of tax and NI. Where the effective date of termination is before 1 January 2027 the compensatory award is capped at the lower of £{COMPENSATORY_AWARD_CAP.toLocaleString('en-GB')} and 52 weeks' gross pay; on or after that date there is no cap (Employment Rights Act 2025 s.25). A tribunal can cut the award for contributory fault or a Polkey finding, and raise or reduce it by up to 25% where either side unreasonably failed to follow the Acas Code.</p>
+            <p>The basic award uses gross pay capped at £{WEEKLY_PAY_CAP}/week and at most 20 years' service, so it tops out at {formatCurrency(BASIC_AWARD_MAX)}. Lost earnings are compensated net of tax and NI. Where the effective date of termination is before 1 January 2027 the compensatory award is capped at the lower of £{COMPENSATORY_AWARD_CAP.toLocaleString('en-GB')} and 52 weeks' gross pay; on or after that date there is no cap (Employment Rights Act 2025 s.25). A tribunal can cut the award for contributory fault or a Polkey finding, and raise or reduce it by up to 25% where either side unreasonably failed to follow the Acas Code. Redundancy pay you have already had is taken off the basic award.</p>
             <p>England, Scotland and Wales. In Northern Ireland the qualifying period is 1 year, the week's pay limit £783 and the compensatory award cap £123,785.</p>
           </div>
         </div>

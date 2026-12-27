@@ -144,6 +144,20 @@ export function addToDate(day: number, amount: number, unit: Unit, region: Regio
   return { day: cur, skipped, covered: coversRange(Math.min(day, cur), Math.max(day, cur), region) }
 }
 
+/** Today in the visitor's own time zone, as YYYY-MM-DD. Called only on a click, never while rendering. */
+function todayIso(): string {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+function TodayButton({ field, onPick }: { field: string; onPick: (iso: string) => void }) {
+  return (
+    <button type="button" onClick={() => onPick(todayIso())} aria-label={`Set ${field} to today`} className="mt-2 rounded-lg border border-border bg-muted px-4 py-3 text-sm font-medium hover:bg-accent">
+      Today
+    </button>
+  )
+}
+
 function plural(n: number, word: string): string {
   return `${n.toLocaleString('en-GB')} ${word}${n === 1 ? '' : 's'}`
 }
@@ -207,10 +221,12 @@ export default function DateCalculator() {
           <div>
             <label htmlFor="date-from" className="block text-sm font-medium mb-2">Start date</label>
             <input id="date-from" type="date" value={date1} onChange={(e) => setDate1(e.target.value)} className={fieldClass} />
+            <TodayButton field="start date" onPick={setDate1} />
           </div>
           <div>
             <label htmlFor="date-to" className="block text-sm font-medium mb-2">End date</label>
             <input id="date-to" type="date" value={date2} onChange={(e) => setDate2(e.target.value)} className={fieldClass} />
+            <TodayButton field="end date" onPick={setDate2} />
           </div>
         </div>
         {result && (
@@ -273,6 +289,7 @@ export default function DateCalculator() {
           <div>
             <label htmlFor="add-from" className="block text-sm font-medium mb-2">Start date</label>
             <input id="add-from" type="date" value={addDate} onChange={(e) => setAddDate(e.target.value)} className={fieldClass} />
+            <TodayButton field="the date to count from" onPick={setAddDate} />
           </div>
           <div>
             <label htmlFor="add-direction" className="block text-sm font-medium mb-2">Add or subtract</label>
@@ -296,6 +313,9 @@ export default function DateCalculator() {
         </div>
         {!added && parseIso(addDate) !== null && Number.isFinite(parseInt(addNum, 10)) && (
           <p className="text-sm text-muted-foreground">The result would fall outside the years 1000 to 9999. Try a smaller number.</p>
+        )}
+        {addNum.trim() !== '' && !Number.isInteger(Number(addNum)) && (
+          <p className="text-sm text-muted-foreground">Whole numbers only: the part after the decimal point is ignored.</p>
         )}
         {added && (
           <div className="rounded-xl bg-primary/10 p-4 text-center animate-fade-in-up">

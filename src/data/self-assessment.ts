@@ -254,7 +254,10 @@ export interface SaBill {
   /** What is left for 31 January (negative: overpaid) */
   balancing: number
   poa: PoaResult
+  /** Balancing payment plus first payment on account; an overpayment is used against the latter first */
   dueJanuary: number
+  /** Overpayment left to refund after the January payment on account (gov.uk/self-assessment-tax-returns/getting-tax-refund) */
+  refundLeft: number
   dueJuly: number
   /** Profit less income tax and Class 4, only meaningful when profit is the only income */
   takeHome: number
@@ -282,6 +285,8 @@ export function saBill(input: SaBillInput): SaBill {
   const bill = poa.relevant
   // PAYE above the year's tax is repaid through the return too, so it is not floored at zero here
   const balancing = totalTax - taxDeducted - poaPaid
+  // to the penny, so an overpayment that exactly covers the payment on account leaves 0
+  const january = Math.round((balancing + poa.each) * 100) / 100
   return {
     year,
     profit,
@@ -299,7 +304,8 @@ export function saBill(input: SaBillInput): SaBill {
     poaPaid,
     balancing,
     poa,
-    dueJanuary: Math.max(0, balancing) + poa.each,
+    dueJanuary: Math.max(0, january),
+    refundLeft: Math.max(0, -january),
     dueJuly: poa.each,
     takeHome: profit - totalTax,
     effectiveRate: totalIncome > 0 ? (totalTax / totalIncome) * 100 : 0,
@@ -320,10 +326,11 @@ export const isoToUtc = (iso: string): number => {
 }
 export const utcToIso = (t: number): string => new Date(t).toISOString().slice(0, 10)
 export const addDays = (iso: string, n: number): string => utcToIso(isoToUtc(iso) + n * DAY_MS)
-/** Same day of the month n months on (only used with days 1 to 3, so it never overflows a month) */
+/** Same day of the month n months on; the 1st of the month after if that month has no such day */
 export const addMonths = (iso: string, n: number): string => {
   const [y, m, d] = iso.split('-').map(Number)
-  return utcToIso(Date.UTC(y, m - 1 + n, d))
+  const lastDay = new Date(Date.UTC(y, m + n, 0)).getUTCDate()
+  return utcToIso(d > lastDay ? Date.UTC(y, m + n, 1) : Date.UTC(y, m - 1 + n, d))
 }
 export const daysBetween = (fromIso: string, toIso: string): number => Math.round((isoToUtc(toIso) - isoToUtc(fromIso)) / DAY_MS)
 export const isValidIso = (s: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(isoToUtc(s))
@@ -490,6 +497,10 @@ export interface PenaltyInput {
   taxDue: number
   /** Payments on account already made towards the year */
   poaPaid?: number
+  /** Deadline in HMRC's letter when the notice to file came late: 3 months from its date (TMA s8(1F), (1G)) */
+  laterDeadline?: string
+  /** Registered by 5 October but notice given after 31 October: the tax is due on that later date too (TMA s59B(3)) */
+  laterPayment?: boolean
 }
 
 export function estimatePenalties(input: PenaltyInput) {
@@ -501,8 +512,10 @@ export function estimatePenalties(input: PenaltyInput) {
   const tax = Math.max(0, input.taxDue)
   const poaPaid = Math.max(0, input.poaPaid ?? 0)
   const balancing = Math.max(0, tax - poaPaid)
-  const filingDeadline = input.paper ? y.paperDeadline : y.onlineDeadline
-  const paymentDue = y.onlineDeadline
+  const usual = input.paper ? y.paperDeadline : y.onlineDeadline
+  const later = input.laterDeadline && isValidIso(input.laterDeadline) && isoToUtc(input.laterDeadline) > isoToUtc(usual) ? input.laterDeadline : null
+  const filingDeadline = later ?? usual
+  const paymentDue = later && input.laterPayment && isoToUtc(later) > isoToUtc(y.onlineDeadline) ? later : y.onlineDeadline
   const fm = filingMilestones(filingDeadline)
   const pm = paymentMilestones(paymentDue)
   const after = (date: string, milestone: string) => isoToUtc(date) >= isoToUtc(milestone)

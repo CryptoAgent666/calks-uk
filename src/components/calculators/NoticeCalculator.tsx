@@ -8,16 +8,23 @@ import { formatCurrency } from '@/utils'
 const MAX_STATUTORY_WEEKS = 12
 
 type Giver = 'employer' | 'employee'
+type Unit = 'weeks' | 'months'
 
-function calculate(yearsService: number, contractWeeks: number, annualSalary: number, giver: Giver) {
+function calculate(yearsService: number, contractLength: number, unit: Unit, annualSalary: number, giver: Giver) {
   const statutory = giver === 'employee' ? 1 : yearsService < 2 ? 1 : Math.min(yearsService, MAX_STATUTORY_WEEKS)
-  const contractual = contractWeeks
-  const actual = Math.max(statutory, contractual)
-  // Notice pay: salary ÷ 52 × weeks of notice (taxed as earnings, as is any payment in lieu)
-  const weeklyPay = annualSalary / 52
-  const noticePay = weeklyPay * actual
-  return { statutory, contractual, actual, weeklyPay, noticePay }
+  // Months are calendar months, never four weeks: one month (28 to 31 days) is always at least 4 weeks
+  // and under 5, two are over 8 and under 9, three are over 12, so 30.42 days a month settles which is longer.
+  const contractWeeks = unit === 'months' ? (contractLength * 30.42) / 7 : contractLength
+  const contractGoverns = contractWeeks >= statutory
+  const governingUnit: Unit = contractGoverns ? unit : 'weeks'
+  const actual = contractGoverns ? contractLength : statutory
+  // Notice pay (taxed as earnings, as is any payment in lieu): salary ÷ 52 a week, salary ÷ 12 a month
+  const periodPay = annualSalary / (governingUnit === 'months' ? 12 : 52)
+  const noticePay = periodPay * actual
+  return { statutory, contractGoverns, governingUnit, actual, periodPay, noticePay }
 }
+
+const length = (n: number, unit: Unit) => `${n} ${n === 1 ? unit.slice(0, -1) : unit}`
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -26,10 +33,20 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 function addWeeks(dateStr: string, weeks: number): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr)
   if (!m) return ''
-  const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + weeks * 7)
+  const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + Math.ceil(weeks * 7))
   if (Number.isNaN(ms)) return ''
   const d = new Date(ms)
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`
+}
+
+// Calendar months end on the same date of the later month, or on its last day if it has no such date.
+function addMonths(dateStr: string, months: number): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr)
+  if (!m) return ''
+  const month = Number(m[2]) - 1 + months
+  const lastDay = new Date(Date.UTC(Number(m[1]), month + 1, 0))
+  if (Number.isNaN(lastDay.getTime())) return ''
+  return `${Math.min(Number(m[3]), lastDay.getUTCDate())} ${MONTHS[lastDay.getUTCMonth()]} ${lastDay.getUTCFullYear()}`
 }
 
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
@@ -37,43 +54,56 @@ const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-
 export default function NoticeCalculator() {
   const [giverRaw, setGiver] = useState('employer')
   const [years, setYears] = useState('5')
-  const [contract, setContract] = useState('4')
+  const [contract, setContract] = useState('1')
+  const [unitRaw, setUnit] = useState('months')
   const [salary, setSalary] = useState('35000')
   const [noticeDate, setNoticeDate] = useState('')
 
   const giver: Giver = giverRaw === 'employee' ? 'employee' : 'employer'
   const y = parseInt(years) || 0
-  const c = parseInt(contract) || 0
+  const unit: Unit = unitRaw === 'weeks' ? 'weeks' : 'months'
+  const c = Math.max(0, (unit === 'months' ? parseInt(contract) : parseFloat(contract)) || 0)
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(y, c, s, giver), [y, c, s, giver])
-  const endDate = noticeDate ? addWeeks(noticeDate, result.actual) : ''
+  const result = useMemo(() => calculate(y, c, unit, s, giver), [y, c, unit, s, giver])
+  const notice = length(result.actual, result.governingUnit)
+  const endDate = noticeDate ? (result.governingUnit === 'months' ? addMonths : addWeeks)(noticeDate, result.actual) : ''
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="col-span-2 sm:col-span-4">
+      <div className="grid grid-cols-2 sm:grid-cols-6 gap-4">
+        <div className="col-span-2 sm:col-span-6">
           <label htmlFor="notice-giver" className="block text-sm font-medium mb-2">Who is giving notice?</label>
           <select id="notice-giver" value={giver} onChange={(e) => setGiver(e.target.value)} className={inputClass}>
             <option value="employer">My employer is dismissing me</option>
             <option value="employee">I am resigning</option>
           </select>
         </div>
-        <div>
+        <div className="col-span-2">
           <label htmlFor="notice-years" className="block text-sm font-medium mb-2">Years of Service</label>
           <input id="notice-years" type="number" min="0" max="50" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Years of Service" />
         </div>
-        <div>
-          <label htmlFor="notice-contract" className="block text-sm font-medium mb-2">Contract Notice (weeks)</label>
-          <input id="notice-contract" type="number" min="0" max="52" value={contract} onChange={(e) => setContract(e.target.value)} className={inputClass} aria-label="Contract Notice (weeks)" />
+        <div className="col-span-2">
+          <label htmlFor="notice-contract" className="block text-sm font-medium mb-2">Contract Notice</label>
+          <input id="notice-contract" type="number" min="0" max="52" value={contract} onChange={(e) => setContract(e.target.value)} className={inputClass} />
+          {unit === 'months' && contract.trim() !== '' && !Number.isInteger(Number(contract)) && (
+            <p className="text-xs text-muted-foreground mt-1">Whole months only: the part after the decimal point is ignored.</p>
+          )}
         </div>
-        <div>
+        <div className="sm:col-span-2">
+          <label htmlFor="notice-unit" className="block text-sm font-medium mb-2">Weeks or Months</label>
+          <select id="notice-unit" value={unit} onChange={(e) => setUnit(e.target.value)} className={inputClass}>
+            <option value="weeks">Weeks</option>
+            <option value="months">Months</option>
+          </select>
+        </div>
+        <div className="col-span-2 sm:col-span-3">
           <label htmlFor="notice-salary" className="block text-sm font-medium mb-2">Annual Salary (£)</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
             <input id="notice-salary" type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className={`${inputClass} px-8`} aria-label="Annual Salary" />
           </div>
         </div>
-        <div>
+        <div className="col-span-2 sm:col-span-3">
           <label htmlFor="notice-date" className="block text-sm font-medium mb-2">Notice Given On (date)</label>
           <input id="notice-date" type="date" value={noticeDate} onChange={(e) => setNoticeDate(e.target.value)} className={inputClass} aria-label="Notice Given On" />
         </div>
@@ -82,8 +112,8 @@ export default function NoticeCalculator() {
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">{giver === 'employee' ? 'Notice you must give' : 'Notice your employer must give you'}</p>
-          <p className="text-3xl font-bold text-primary mt-1">{result.actual} week{result.actual !== 1 ? 's' : ''}</p>
-          <p className="text-sm text-muted-foreground mt-1">{result.actual === result.contractual ? 'Based on your contract' : 'Based on statutory minimum'}</p>
+          <p className="text-3xl font-bold text-primary mt-1">{notice}</p>
+          <p className="text-sm text-muted-foreground mt-1">{result.contractGoverns ? 'Based on your contract' : 'Based on statutory minimum'}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="rounded-xl border border-border p-4 text-center">
@@ -95,23 +125,23 @@ export default function NoticeCalculator() {
           </div>
           <div className="rounded-xl border border-border p-4 text-center">
             <p className="text-xs text-muted-foreground">Contractual</p>
-            <p className="text-lg font-bold">{result.contractual} week{result.contractual !== 1 ? 's' : ''}</p>
+            <p className="text-lg font-bold">{length(c, unit)}</p>
           </div>
         </div>
         {(s > 0 || endDate) && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {s > 0 && (
               <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center">
-                <p className="text-xs text-muted-foreground">Notice pay for {result.actual} week{result.actual !== 1 ? 's' : ''} (gross)</p>
+                <p className="text-xs text-muted-foreground">Notice pay for {notice} (gross)</p>
                 <p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.noticePay)}</p>
-                <p className="text-xs text-muted-foreground mt-1">{formatCurrency(s)} ÷ 52 = {formatCurrency(result.weeklyPay)} a week × {result.actual}</p>
+                <p className="text-xs text-muted-foreground mt-1">{formatCurrency(s)} ÷ {result.governingUnit === 'months' ? '12' : '52'} = {formatCurrency(result.periodPay)} a {result.governingUnit.slice(0, -1)} × {result.actual}</p>
               </div>
             )}
             {endDate && (
               <div className="rounded-xl bg-muted/50 p-4 text-center">
                 <p className="text-xs text-muted-foreground">Earliest end date</p>
                 <p className="text-lg font-bold">{endDate}</p>
-                <p className="text-xs text-muted-foreground mt-1">notice date + {result.actual} week{result.actual !== 1 ? 's' : ''}</p>
+                <p className="text-xs text-muted-foreground mt-1">notice date + {notice}</p>
               </div>
             )}
           </div>

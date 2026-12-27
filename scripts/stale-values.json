@@ -13559,6 +13559,231 @@
    "was": "since a 5% price increase cuts break-even by roughly 15%",
    "now": "about a seventh",
    "what": "break-even price rise"
+  },
+  {
+   "was": "£1,048.25",
+   "now": "the Tables A figure ends in twenty-six pence",
+   "what": "month 1 free pay"
+  },
+  {
+   "was": "£5,128.53",
+   "now": "worked with the Tables A free pay",
+   "what": "pension emergency tax"
+  },
+  {
+   "was": "£2,242.53",
+   "now": "worked with the Tables A free pay",
+   "what": "pension emergency tax"
+  },
+  {
+   "was": "£3,523.41",
+   "now": "worked with the Tables A free pay",
+   "what": "pension emergency tax"
+  },
+  {
+   "was": "pension over-funding charges",
+   "now": "not a cause HMRC names",
+   "what": "K tax codes"
+  },
+  {
+   "was": "anything at K600 or above is worth querying",
+   "now": "no source for the threshold",
+   "what": "K tax codes"
+  },
+  {
+   "was": "Corrections usually come through in 1-2 weeks",
+   "now": "fifteen working days",
+   "what": "tax code correction"
+  },
+  {
+   "was": "ignoring capital expenditure of any value, motor costs, food and drink and anything bought for resale",
+   "now": "stock counts where selling goods is the main business",
+   "what": "VAT limited cost test"
+  },
+  {
+   "was": "goods bought to resell or hire out, and capital items of any value are all excluded",
+   "now": "stock counts where selling goods is the main business",
+   "what": "VAT limited cost test"
+  },
+  {
+   "was": "and you cannot add up smaller purchases to reach the threshold, which HMRC polices strictly",
+   "now": "one purchase may hold several items",
+   "what": "VAT flat rate capital goods"
+  },
+  {
+   "was": "separate smaller invoices cannot be added together to reach the threshold",
+   "now": "one purchase may hold several items",
+   "what": "VAT flat rate capital goods"
+  },
+  {
+   "was": "and property, vehicles and machinery normally qualify",
+   "now": "cars and building work have their own rules",
+   "what": "VAT flat rate capital goods"
+  },
+  {
+   "was": "and property, vehicles and machinery usually qualify",
+   "now": "cars and building work have their own rules",
+   "what": "VAT flat rate capital goods"
+  },
+  {
+   "was": "and you must go once turnover including VAT passes £230,000",
+   "now": "the test is at the anniversary of joining, or the next thirty days",
+   "what": "leaving the VAT flat rate scheme"
+  },
+  {
+   "was": "it becomes compulsory once turnover including VAT passes £230,000",
+   "now": "the test is at the anniversary of joining, or the next thirty days",
+   "what": "leaving the VAT flat rate scheme"
+  },
+  {
+   "was": "Agencies typically take 15-25% of the hirer",
+   "now": "no published figure",
+   "what": "agency margin"
+  },
+  {
+   "was": "Agency commission usually runs at 15-25% of the rate the hirer pays",
+   "now": "no published figure",
+   "what": "agency margin"
+  },
+  {
+   "was": "leaving you £15-£16 gross before your own tax and NI",
+   "now": "worked through the calculator",
+   "what": "umbrella pay"
+  },
+  {
+   "was": "which leaves you £15-£16 gross before your own tax and NI",
+   "now": "worked through the calculator",
+   "what": "umbrella pay"
+  },
+  {
+   "was": "An Employment Tribunal claim must be brought within 6 months",
+   "now": "six months less one day; Northern Ireland has its own limit",
+   "what": "tribunal time limit"
+  },
+  {
+   "was": "an Employment Tribunal claim must be brought within 6 months",
+   "now": "six months less one day; Northern Ireland has its own limit",
+   "what": "tribunal time limit"
+  },
+  {
+   "was": "a tribunal claim within 6 months of the effective date",
+   "now": "six months less one day; Northern Ireland has its own limit",
+   "what": "tribunal time limit"
+  },
+  {
+   "was": "to an employment tribunal within 6 months of the effective date",
+   "now": "six months less one day; Northern Ireland has its own limit",
+   "what": "tribunal time limit"
+  },
+  {
+   "was": "a tribunal claim has to be brought within 6 months of the effective date",
+   "now": "six months less one day; Northern Ireland has its own limit",
+   "what": "tribunal time limit"
+  },
+  {
+   "was": "Acas Early Conciliation is free and confidential and runs for 6 weeks",
+   "now": "up to twelve weeks",
+   "what": "Acas conciliation"
+  },
+  {
+   "was": "Acas Early Conciliation, which runs for 6 weeks",
+   "now": "up to twelve weeks",
+   "what": "Acas conciliation"
+  },
+  {
+   "was": "Ordinary unfair dismissal awards realistically land between £5,000 and £25,000",
+   "now": "the published average",
+   "what": "tribunal awards"
+  },
+  {
+   "was": "Amounts typically land between 3 and 12 months",
+   "now": "no source",
+   "what": "tribunal settlements"
+  },
+  {
+   "was": "settlements typically fall between 3 and 12 months",
+   "now": "no source",
+   "what": "tribunal settlements"
+  },
+  {
+   "was": "basic award plus 3 to 6 months",
+   "now": "no source",
+   "what": "settlement offers"
+  },
+  {
+   "was": "In practice an amicable departure tends to settle at 1 to 3 months",
+   "now": "no source",
+   "what": "settlement offers"
+  },
+  {
+   "was": "An amicable departure often settles around 1 to 3 months",
+   "now": "no source",
+   "what": "settlement offers"
+  },
+  {
+   "was": "Accepting the opening offer is the expensive one, since opening offers are commonly improved",
+   "now": "no source",
+   "what": "settlement offers"
+  },
+  {
+   "was": "Typical packages pay 2-4 weeks per year of service without the weekly cap",
+   "now": "no source",
+   "what": "enhanced redundancy"
+  },
+  {
+   "was": "Common enhanced schemes pay 2-4 weeks per year of service",
+   "now": "no source",
+   "what": "enhanced redundancy"
+  },
+  {
+   "was": "have traditionally paid around a month per year of service",
+   "now": "only the NHS rule is published",
+   "what": "public sector redundancy"
+  },
+  {
+   "was": "have traditionally offered around a month per year",
+   "now": "only the NHS rule is published",
+   "what": "public sector redundancy"
+  },
+  {
+   "was": "taking money out before a bonus is calculated lowers the figure it is worked out on",
+   "now": "the highest balance already reached stays",
+   "what": "Help to Save withdrawals"
+  },
+  {
+   "was": "money taken out before a bonus is worked out lowers the figure it is based on",
+   "now": "the highest balance already reached stays",
+   "what": "Help to Save withdrawals"
+  },
+  {
+   "was": "with Cash ISA rates around 4% in 2026",
+   "now": "see the current tables",
+   "what": "Cash ISA rate"
+  },
+  {
+   "was": "With Cash ISA rates around 4% in 2026",
+   "now": "see the current tables",
+   "what": "Cash ISA rate"
+  },
+  {
+   "was": "(based on average nursery rates)",
+   "now": "the government figure",
+   "what": "childcare saving"
+  },
+  {
+   "was": "The Immigration Rules have not changed since, so £29,000 still applies",
+   "now": "the rules changed in January, the figure did not",
+   "what": "spouse visa income"
+  },
+  {
+   "was": "is not yet in the Immigration Rules and has no start date",
+   "now": "in force for Skilled Workers only",
+   "what": "earned settlement"
+  },
+  {
+   "was": "so payments stop when university starts",
+   "now": "a fixed date after the course ends",
+   "what": "child maintenance end date"
   }
  ]
 }

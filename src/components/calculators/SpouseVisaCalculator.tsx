@@ -15,7 +15,7 @@ const IHS_CHILD = 776 // under-18 rate
 // 2 years 9 months; an extension inside the UK for 2 years 6 months.
 const ROUTES = {
   outside: { fee: 2_064, years: 2.75, label: 'First visa, applying from outside the UK' },
-  inside: { fee: 1_407, years: 2.5, label: 'Extension, applying inside the UK' },
+  inside: { fee: 1_407, years: 2.5, label: 'Extension or switch, applying inside the UK' },
 } as const
 type Route = keyof typeof ROUTES
 // The surcharge is charged per whole year, plus half a year for a remainder of 6 months
@@ -35,7 +35,7 @@ function incomeRequired(route: Route, transitional: boolean, hasChildren: boolea
   return Math.min(OLD_MIN_INCOME + childAdd, MIN_INCOME)
 }
 
-function calculate(sponsorIncome: number, applicantUkEarnings: number, savings: number, hasChildren: boolean, numChildren: number, route: Route, transitional = false) {
+function calculate(sponsorIncome: number, applicantUkEarnings: number, savings: number, hasChildren: boolean, numChildren: number, route: Route, transitional = false, selfEmployed = false) {
   const required = incomeRequired(route, transitional, hasChildren, numChildren)
   // Appendix FM: from outside the UK only the UK partner's earnings count (E-ECP.3.2); the applicant's
   // own earnings count only for an in-UK application, from UK work they're allowed to do (E-LTRP.3.2)
@@ -45,12 +45,16 @@ function calculate(sponsorIncome: number, applicantUkEarnings: number, savings: 
   // Savings can be used: amount over £16,000, divided by 2.5
   const usableSavings = Math.max(0, savings - 16_000)
   const savingsAsIncome = usableSavings / 2.5
-  const effectiveIncome = totalIncome + savingsAsIncome
+  // Self-employed income, or income from the person's own type of limited company, cannot be combined with
+  // savings (Appendix FM-SE paras 13(f) and 13(j)): one or the other has to reach the figure on its own
+  const effectiveIncome = !selfEmployed ? totalIncome + savingsAsIncome
+    : totalIncome < required && savingsAsIncome >= required ? savingsAsIncome : totalIncome
   const meetsWithSavings = effectiveIncome >= required
 
   const shortfall = Math.max(0, required - effectiveIncome)
   // Savings needed in total: £16,000 plus 2.5 times the gap left by income alone
-  const savingsNeeded = totalIncome < required ? 16_000 + (required - totalIncome) * 2.5 : 0
+  // (or the whole figure where income and savings cannot be combined)
+  const savingsNeeded = totalIncome < required ? 16_000 + (required - (selfEmployed ? 0 : totalIncome)) * 2.5 : 0
   const extraSavings = Math.max(0, savingsNeeded - savings)
 
   // Costs
@@ -71,12 +75,13 @@ export default function SpouseVisaCalculator() {
   const [numChildren, setNumChildren] = useState('1') // only used once the children box is ticked, so ticking it prices one child straight away
   const [route, setRoute] = useState<Route>('outside')
   const [transitional, setTransitional] = useState(false) // only applies to an in-UK extension
+  const [selfEmployed, setSelfEmployed] = useState(false)
 
   const ai = parseFloat(appIncome.replace(/[£,\s]/g, '')) || 0
   const pi = parseFloat(partIncome.replace(/[£,\s]/g, '')) || 0
   const s = parseFloat(savings.replace(/[£,\s]/g, '')) || 0
-  const nc = parseInt(numChildren) || 0
-  const result = useMemo(() => calculate(ai, pi, s, children, nc, route, transitional), [ai, pi, s, children, nc, route, transitional])
+  const nc = Math.max(0, parseInt(numChildren) || 0)
+  const result = useMemo(() => calculate(ai, pi, s, children, nc, route, transitional, selfEmployed), [ai, pi, s, children, nc, route, transitional, selfEmployed])
 
   return (
     <div className="space-y-6">
@@ -92,6 +97,7 @@ export default function SpouseVisaCalculator() {
       </div>
       {route === 'outside' && pi > 0 && <p className="text-sm text-muted-foreground">Your own earnings don't count for a first visa from outside the UK; only your UK partner's income, savings and some other income (such as pensions) do.</p>}
       {route === 'inside' && <label className="flex items-start gap-3 cursor-pointer"><input type="checkbox" checked={transitional} onChange={(e) => setTransitional(e.target.checked)} className="h-5 w-5 mt-0.5 shrink-0 rounded border-border" /><span className="text-sm">First granted a partner (or fiancé) visa on an application made before 11 April 2024, and extending with the same partner (old £18,600 threshold)</span></label>}
+      <label className="flex items-start gap-3 cursor-pointer"><input type="checkbox" checked={selfEmployed} onChange={(e) => setSelfEmployed(e.target.checked)} className="h-5 w-5 mt-0.5 shrink-0 rounded border-border" /><span className="text-sm">Relying on self-employment, or on pay or dividends from your own or a family limited company (savings cannot be added to this income)</span></label>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={children} onChange={(e) => setChildren(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Applying with dependent children</span></label>
       {children && <div><label className="block text-sm font-medium mb-2">Number of Children</label><input type="number" min="1" max="5" value={numChildren} onChange={(e) => setNumChildren(e.target.value)} className="w-32 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number of Children" /></div>}
 
@@ -109,9 +115,9 @@ export default function SpouseVisaCalculator() {
           <p className="text-sm text-muted-foreground mt-1">Visa fee: £{result.fee.toLocaleString('en-GB')} + IHS: {formatCurrency(result.ihsTotal)}{result.dependantFees > 0 ? ` + dependants: ${formatCurrency(result.dependantFees)}` : ''}</p>
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>Minimum income: <span className="font-medium text-foreground">£{MIN_INCOME.toLocaleString('en-GB')}</span> (from April 2024). The Migration Advisory Committee reported in June 2025 and advised against the planned rise to £38,700; the Immigration Rules have not changed, so £29,000 still applies.</p>
+          <p>Minimum income: <span className="font-medium text-foreground">£{MIN_INCOME.toLocaleString('en-GB')}</span> (from April 2024). The Migration Advisory Committee reported in June 2025 and advised against the planned rise to £38,700; the figure has not changed, so £29,000 still applies.</p>
           {route === 'inside' && transitional && <p className="mt-1">Old threshold: £18,600, plus £3,800 for the first child and £2,400 for each further child who is not British or settled, capped at £29,000. It applies only if your first partner (or fiancé) application was made before 11 April 2024 and you are extending with the same partner.</p>}
-          <p className="mt-1">Savings over £16,000 can supplement income (excess ÷ 2.5 added to income); they must have been held for at least 6 months. Your own earnings count only when you apply from inside the UK.</p>
+          <p className="mt-1">Savings over £16,000 can supplement income (excess ÷ 2.5 added to income); they must have been held for at least 6 months. They cannot be added to self-employed income or to income from your own or a family limited company. Your own earnings count only when you apply from inside the UK.</p>
           <p className="mt-1">If your UK partner gets Carer's Allowance, PIP, Disability Living Allowance, Attendance Allowance or certain other disability or carer benefits, the minimum income figure does not apply; you instead show adequate maintenance without relying on further public funds. This calculator does not model that test.</p>
         </div>
       </div>

@@ -181,7 +181,7 @@ export default function SalarySacrificeCalculator() {
             <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.totalSaving)}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.pensionContrib)} {isBenefit ? 'of benefit' : 'into pension'} costs you {formatCurrency(result.effectiveCost)} in take-home pay ({result.reliefRate.toFixed(0)}% relief)</p>
           </div>
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm">
             <thead><tr className="border-b border-border"><td className="py-2"></td><th className="text-right py-2 font-medium text-muted-foreground">Before</th><th className="text-right py-2 font-medium text-muted-foreground">After</th></tr></thead>
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Annual Take-Home</td><td className="text-right tabular-nums">{formatCurrency(result.takeHomeBefore)}</td><td className="text-right tabular-nums">{formatCurrency(result.takeHomeAfter)}</td></tr>
@@ -202,7 +202,7 @@ export default function SalarySacrificeCalculator() {
               )}
               <tr className="font-semibold"><td className="py-2">{isBenefit ? 'Benefit Paid For' : 'Into Pension'}</td><td></td><td className="text-right tabular-nums text-primary">{formatCurrency(result.pensionContrib)}</td></tr>
             </tbody>
-          </table>
+          </table></div>
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             {isBenefit

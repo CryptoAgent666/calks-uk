@@ -1,46 +1,20 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
-// PAYE refund estimator 2026/27. Cumulative PAYE assumes your year-to-date pay
+import { incomeTaxOnTaxable, personalAllowance, SA_YEARS, type SaYearId } from '@/data/self-assessment'
+
+// PAYE refund estimator. Cumulative PAYE assumes your year-to-date pay
 // continues all year; stop working mid-year (redundancy, career break, study,
 // retirement) and you have usually overpaid. Compare tax actually deducted
-// with tax due on what the full year will really total.
-const PERSONAL_ALLOWANCE = 12_570
-const PA_TAPER = 100_000
-
-// Widths are slices of TAXABLE income, so each gross threshold has the £12,570
-// allowance stripped out — except £125,140, where the allowance is already
-// tapered to zero and the gross figure is already the taxable one. Subtracting
-// two gross thresholds (125,140 − 50,270) makes the 40% band 12,570 too narrow
-// and starts the 45% rate that much early.
-const RUK_BANDS = [
-  { rate: 0.20, width: 37_700 },
-  { rate: 0.40, width: 125_140 - 37_700 },
-  { rate: 0.45, width: Infinity },
-]
-const SCOT_BANDS = [
-  { rate: 0.19, width: 16_537 - 12_570 },
-  { rate: 0.20, width: 29_526 - 16_537 },
-  { rate: 0.21, width: 43_662 - 29_526 },
-  { rate: 0.42, width: 75_000 - 43_662 },
-  { rate: 0.45, width: 125_140 - (75_000 - 12_570) },
-  { rate: 0.48, width: Infinity },
-]
+// with tax due on what the full year will really total, including income that
+// is not on the P45 (State Pension, Jobseeker's Allowance, company benefits).
+// Bands for both years come from src/data/self-assessment.ts.
+const YEARS: SaYearId[] = ['2026-27', '2025-26']
 
 type Region = 'ruk' | 'scotland'
 
-function annualTax(income: number, region: Region): number {
-  let pa = PERSONAL_ALLOWANCE
-  if (income > PA_TAPER) pa = Math.max(0, PERSONAL_ALLOWANCE - Math.floor((income - PA_TAPER) / 2))
-  let taxable = Math.max(0, income - pa)
-  let tax = 0
-  for (const b of region === 'scotland' ? SCOT_BANDS : RUK_BANDS) {
-    const slice = Math.min(taxable, b.width)
-    tax += slice * b.rate
-    taxable -= slice
-    if (taxable <= 0) break
-  }
-  return tax
+function annualTax(income: number, region: Region, year: SaYearId): number {
+  return incomeTaxOnTaxable(income - personalAllowance(income), region === 'scotland', year)
 }
 
 const REBATE_CHECKLIST = [
@@ -52,10 +26,10 @@ const REBATE_CHECKLIST = [
   { label: 'Emergency tax on a pension withdrawal', detail: 'Month-1 code over-taxes one-off withdrawals', href: '/calculator/pension-emergency-tax-calculator/' },
 ]
 
-function calculate(paidToDate: number, taxToDate: number, furtherIncome: number, region: Region) {
+function calculate(paidToDate: number, taxToDate: number, furtherIncome: number, region: Region, year: SaYearId) {
   if (paidToDate <= 0 && taxToDate <= 0) return null
   const annualTotal = paidToDate + furtherIncome
-  const due = annualTax(annualTotal, region)
+  const due = annualTax(annualTotal, region, year)
   const refund = taxToDate - due
   return { annualTotal, due, refund }
 }
@@ -65,38 +39,45 @@ export default function TaxRefundCalculator() {
   const [tax, setTax] = useState('2,200')
   const [further, setFurther] = useState('0')
   const [region, setRegion] = useState<Region>('ruk')
+  const [year, setYear] = useState<SaYearId>('2026-27')
+  const current = year === '2026-27'
 
   const p = parseFloat(paid.replace(/[£,\s]/g, '')) || 0
   const t = parseFloat(tax.replace(/[£,\s]/g, '')) || 0
-  const f = parseFloat(further.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(p, t, f, region), [p, t, f, region])
+  const f = Math.max(0, parseFloat(further.replace(/[£,\s]/g, '')) || 0)
+  const result = useMemo(() => calculate(p, t, f, region, year), [p, t, f, region, year])
 
   return (
     <div className="space-y-6">
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Tax year">
+        {YEARS.map((id) => (
+          <button key={id} type="button" aria-pressed={year === id} onClick={() => setYear(id)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${year === id ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>{SA_YEARS[id].label} {id === '2026-27' ? '(this tax year)' : '(last tax year)'}</button>
+        ))}
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-2">Taxable Pay So Far This Year</label>
+          <label className="block text-sm font-medium mb-2">{current ? 'Taxable Pay So Far This Year' : 'Taxable Pay in 2025/26'}</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input type="text" inputMode="numeric" value={paid} onChange={(e) => setPaid(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Taxable Pay So Far This Year" />
+            <input type="text" inputMode="numeric" value={paid} onChange={(e) => setPaid(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={current ? 'Taxable Pay So Far This Year' : 'Taxable Pay in 2025/26'} />
           </div>
-          <p className="text-xs text-muted-foreground mt-1">"Total pay to date" on your P45 or last payslip</p>
+          <p className="text-xs text-muted-foreground mt-1">{current ? '"Total pay to date" on your P45 or last payslip' : 'The total for the year on your P60, or on your P45 if you had left by 5 April 2026'}</p>
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">Tax Deducted So Far</label>
+          <label className="block text-sm font-medium mb-2">{current ? 'Tax Deducted So Far' : 'Tax Deducted in 2025/26'}</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input type="text" inputMode="numeric" value={tax} onChange={(e) => setTax(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Tax Deducted So Far" />
+            <input type="text" inputMode="numeric" value={tax} onChange={(e) => setTax(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={current ? 'Tax Deducted So Far' : 'Tax Deducted in 2025/26'} />
           </div>
-          <p className="text-xs text-muted-foreground mt-1">"Total tax to date" on the same document</p>
+          <p className="text-xs text-muted-foreground mt-1">{current ? '"Total tax to date" on the same document' : 'On the same document'}. If tax was also taken from the income in the next box, such as a second job or a private pension, add it here</p>
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">Further Taxable Income Expected by 5 April</label>
+          <label className="block text-sm font-medium mb-2">Other Taxable Income in {SA_YEARS[year].label}</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input type="text" inputMode="numeric" value={further} onChange={(e) => setFurther(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Further Taxable Income Expected" />
+            <input type="text" inputMode="numeric" value={further} onChange={(e) => setFurther(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`Other Taxable Income in ${SA_YEARS[year].label}`} />
           </div>
-          <p className="text-xs text-muted-foreground mt-1">0 if you've stopped working for the rest of the tax year</p>
+          <p className="text-xs text-muted-foreground mt-1">State Pension, Jobseeker&apos;s Allowance, company benefits, another pension or another job, if not in your pay figure{current ? ', already received or expected by 5 April' : ''}. Leave out savings interest and dividends, which have their own allowances. 0 only if there is none</p>
         </div>
       </div>
 
@@ -109,33 +90,48 @@ export default function TaxRefundCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className={`rounded-2xl p-6 text-center ${result.refund > 0 ? 'bg-green-100/60 dark:bg-green-950/60' : 'bg-muted/50 border border-border'}`}>
             <p className="text-sm text-muted-foreground">
-              {f > 0 ? 'Estimated position for the year' : result.refund > 0 ? 'Estimated Tax Refund' : result.refund < 0 ? 'Estimated Underpayment' : 'Nothing Owed Either Way'}
+              {f > 0 && current ? 'Estimated position for the year' : result.refund > 0 ? 'Estimated Tax Refund' : result.refund < 0 ? 'Estimated Underpayment' : 'Nothing Owed Either Way'}
             </p>
             <p className={`text-3xl font-bold mt-1 ${result.refund > 0 ? 'text-green-700 dark:text-green-400' : ''}`}>
               {formatCurrency(Math.abs(result.refund))}
-              {f > 0 && <span className="block text-base font-medium text-muted-foreground mt-1">{result.refund > 0 ? 'overpaid so far' : result.refund < 0 ? 'still to be collected' : 'balanced'}</span>}
+              {f > 0 && current && <span className="block text-base font-medium text-muted-foreground mt-1">{result.refund > 0 ? 'overpaid so far' : result.refund < 0 ? 'still to be collected' : 'balanced'}</span>}
             </p>
             <p className="text-sm text-muted-foreground mt-1">
-              Tax due on a full-year income of {formatCurrency(result.annualTotal)}: {formatCurrency(result.due)} · deducted so far: {formatCurrency(t)}
+              Tax due on a full-year income of {formatCurrency(result.annualTotal)}: {formatCurrency(result.due)} · deducted{current ? ' so far' : ''}: {formatCurrency(t)}
             </p>
-            {f > 0 && (
+            {f > 0 && current && (
               <p className="text-sm text-muted-foreground mt-2">
-                The tax on your further earnings is collected by your new employer through your cumulative tax code, so any under- or over-payment shown here normally works itself out in your payslip rather than through a separate claim.
+                If the other income is pay from a new job, your new employer taxes it through your tax code and the difference normally works itself out in your payslips. No tax is taken from State Pension, Jobseeker&apos;s Allowance or company benefits when you get them, so HMRC collects that tax through a tax code or after the year ends.
               </p>
+            )}
+            {result.refund < 0 && !(f > 0 && current) && (
+              <p className="text-sm text-muted-foreground mt-2">HMRC normally collects an underpayment of less than £3,000 by changing your tax code. For a larger amount, or if you have no wages or pension to take it from, it writes to you about how to pay.</p>
             )}
           </div>
 
-          {f === 0 && result.refund > 0 && (
+          {result.refund > 0 && (
             <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
               <p className="font-medium text-foreground">How to claim</p>
-              <p className="mt-1">
-                Stopped working and not claiming benefits? Use form <strong>P50</strong> after 4 weeks out of work.
-                Otherwise HMRC reconciles automatically after 5 April and sends a <strong>P800</strong> letter —
-                claim the refund to your bank via your Personal Tax Account, or a cheque follows.
-                Refunds can be claimed for the current year plus the previous <strong>4 tax years</strong>.
-              </p>
+              {current ? (
+                <>
+                  <p className="mt-1">
+                    Form <strong>P50</strong> gets the money back now if you have had your final pay and are not claiming a taxable benefit such as Jobseeker&apos;s Allowance. If you are unemployed, wait until you have been out of work for 4 weeks. HMRC does not set that wait if you have retired or gone back to full-time study. The form asks for any State Pension too.
+                    You cannot use it if your old employer pays you a pension (the pension provider makes the refund) or if you are still registered with an employment agency. In a new job, the refund comes through your pay.
+                  </p>
+                  <p className="mt-1">
+                    Otherwise HMRC checks after 5 April and sends a <strong>P800</strong> letter if you are due a refund. Read it: either a cheque is on its way or you have to claim the money yourself.
+                  </p>
+                </>
+              ) : (
+                <p className="mt-1">
+                  If you had a <strong>P800</strong> letter for 2025/26, it says how to get the money. The last ones were due by 30 November 2026. If you had none, sign in to your personal tax account, check the tax recorded for the year and tell HMRC you paid too much. You have until 5 April 2030. If you send a Self Assessment return, the refund comes through that instead.
+                </p>
+              )}
             </div>
           )}
+          <p className="text-xs text-muted-foreground">
+            You can claim for this year and the previous 4 tax years. Outside Scotland the allowance and tax bands were the same in 2023/24 and 2024/25, so the 2025/26 setting works for those years too. The result assumes the standard Personal Allowance, with no Marriage Allowance or work expenses.
+          </p>
 
           <div className="rounded-xl border border-border p-4">
             <p className="text-sm font-medium mb-2">Also commonly owed — check these:</p>

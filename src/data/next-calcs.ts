@@ -1,5 +1,5 @@
 import type { CalculatorMeta } from './types'
-import { getCalculatorBySlug, getRelatedCalculators } from './calculators'
+import { CALCULATORS, getCalculatorBySlug, getRelatedCalculators } from './calculators'
 
 /**
  * "Next calculation" block shown straight under a calculator's result.
@@ -223,4 +223,138 @@ export function getNextCalculations(slug: string, limit = 3): NextCalculation[] 
     .filter((c) => !taken.has(c.slug))
     .map((calc) => ({ calc }))
   return [...picked, ...fill].slice(0, limit)
+}
+
+const SIDEBAR_SIZE = 6
+/** A page with fewer links than this from other calculators gets more, from the pages named in LINK_FROM. */
+const MIN_INBOUND = 5
+/** At most this many of a page's own six links give way. */
+const MAX_SWAPS = 2
+/**
+ * Where to link a page from when too few other calculators link to it. Chosen by hand, closest first:
+ * a score made of shared words put the VAT flat rate on the inheritance tax page.
+ */
+const LINK_FROM: Record<string, string[]> = {
+  'employer-cost-calculator': ['employer-ni-calculator', 'payroll-calculator', 'minimum-wage-calculator', 'apprenticeship-levy-calculator', 'pay-rise-calculator'],
+  'fuel-cost-calculator': ['mpg-calculator', 'road-trip-cost-calculator', 'commute-cost-calculator', 'ev-savings-calculator', 'pay-per-mile-calculator'],
+  'tip-calculator': ['split-bill-calculator', 'percentage-calculator', 'discount-calculator', 'cooking-converter', 'road-trip-cost-calculator'],
+  'wallpaper-calculator': ['paint-calculator', 'plaster-calculator', 'tile-calculator', 'flooring-calculator', 'bathroom-cost-calculator'],
+  'pregnancy-due-date-calculator': ['maternity-pay-calculator', 'paternity-pay-calculator', 'shared-parental-leave-calculator', 'age-calculator', 'date-calculator'],
+  'sleep-calculator': ['night-shift-calculator', 'calorie-calculator', 'heart-rate-zone-calculator', 'bmi-calculator', 'alcohol-units-calculator'],
+  'inflation-calculator': ['real-return-calculator', 'compound-interest-calculator', 'pay-rise-calculator', 'savings-interest-tax-calculator', 'cost-of-living-calculator'],
+  'wedding-budget-calculator': ['marriage-allowance-calculator', 'personal-loan-calculator', 'savings-goal-calculator', 'split-bill-calculator', 'regular-savings-calculator'],
+  'visa-points-calculator': ['spouse-visa-calculator', 'ilr-calculator', 'visa-fee-calculator', 'uk-citizenship-calculator'],
+  'radiator-btu-calculator': ['boiler-replacement-calculator', 'heat-pump-calculator', 'underfloor-heating-calculator', 'gas-cost-calculator', 'insulation-calculator'],
+  'water-intake-calculator': ['calorie-calculator', 'bmi-calculator', 'alcohol-units-calculator', 'protein-intake-calculator', 'heart-rate-zone-calculator'],
+  'number-to-words-calculator': ['roman-numeral-converter', 'percentage-calculator', 'binary-converter', 'invoice-profit-calculator', 'vat-calculator'],
+  'shoe-size-converter': ['clothing-size-converter', 'length-converter', 'steps-to-miles-calculator', 'age-calculator'],
+  'ratio-calculator': ['percentage-calculator', 'fraction-calculator', 'cooking-converter', 'concrete-calculator', 'probability-calculator'],
+  'speed-fine-calculator': ['driving-test-cost-calculator', 'car-insurance-estimate-calculator', 'road-trip-cost-calculator', 'speed-distance-time-calculator', 'car-tax-calculator'],
+  'margin-calculator': ['break-even-calculator', 'profit-and-loss-calculator', 'vat-calculator', 'discount-calculator', 'invoice-profit-calculator'],
+  'depreciation-calculator': ['capital-allowances-calculator', 'profit-and-loss-calculator', 'car-depreciation-calculator', 'annual-investment-allowance-calculator', 'cash-flow-calculator'],
+  'visa-fee-calculator': ['spouse-visa-calculator', 'ilr-calculator', 'uk-citizenship-calculator', 'visa-points-calculator'],
+  'notice-period-calculator': ['redundancy-pay-calculator', 'settlement-agreement-calculator', 'employment-tribunal-calculator', 'holiday-entitlement-calculator', 'agency-worker-calculator'],
+  'vat-return-calculator': ['vat-calculator', 'vat-flat-rate-calculator', 'mtd-readiness-calculator', 'making-tax-digital-calculator', 'vat-threshold-calculator'],
+  'childcare-cost-calculator': ['childcare-entitlement-calculator', 'maternity-pay-calculator', 'child-benefit-calculator', 'shared-parental-leave-calculator', 'working-hours-benefits-calculator'],
+  'train-season-ticket-calculator': ['commute-cost-calculator', 'ulez-calculator', 'congestion-charge-calculator', 'road-trip-cost-calculator', 'fuel-cost-calculator'],
+  'mpg-calculator': ['fuel-cost-calculator', 'road-trip-cost-calculator', 'ev-savings-calculator', 'car-tax-calculator', 'pay-per-mile-calculator'],
+  'progress-8-calculator': ['gcse-grade-calculator', 'ks2-sats-scaled-score-calculator', 'a-level-grade-calculator', 'weighted-grade-calculator', 'ucas-points-calculator'],
+  'roof-tiles-calculator': ['solar-panel-calculator', 'loft-conversion-calculator', 'timber-calculator', 'bricks-calculator', 'extension-cost-calculator'],
+  'water-bill-calculator': ['energy-bill-calculator', 'cost-of-living-calculator', 'gas-cost-calculator', 'electricity-cost-calculator', 'council-tax-calculator'],
+  'debt-to-income-calculator': ['mortgage-affordability-calculator', 'debt-consolidation-calculator', 'personal-loan-calculator', 'credit-card-repayment-calculator', 'debt-free-calculator'],
+  'length-converter': ['speed-distance-time-calculator', 'weight-converter', 'volume-converter', 'steps-to-miles-calculator', 'flooring-calculator'],
+  'cis-calculator': ['sole-trader-tax-calculator', 'self-assessment-tax-calculator', 'freelance-tax-calculator', 'tax-refund-calculator', 'contractor-day-rate-calculator'],
+  'protein-intake-calculator': ['macro-calculator', 'calorie-calculator', 'weight-loss-calculator', 'body-fat-calculator', 'bmi-calculator'],
+  'vat-threshold-calculator': ['vat-calculator', 'vat-flat-rate-calculator', 'vat-return-calculator', 'freelance-tax-calculator', 'profit-and-loss-calculator', 'sole-trader-vs-ltd-calculator'],
+  'plaster-calculator': ['paint-calculator', 'wallpaper-calculator', 'extension-cost-calculator', 'loft-conversion-calculator', 'tile-calculator'],
+  'staircase-calculator': ['timber-calculator', 'loft-conversion-calculator', 'decking-calculator', 'flooring-calculator', 'extension-cost-calculator'],
+  'capital-allowances-calculator': ['annual-investment-allowance-calculator', 'corporation-tax-calculator', 'depreciation-calculator', 'company-car-tax-calculator'],
+  'cash-flow-calculator': ['profit-and-loss-calculator', 'break-even-calculator', 'late-payment-interest-calculator', 'invoice-profit-calculator', 'freelance-quote-calculator'],
+  'spouse-visa-calculator': ['visa-fee-calculator', 'ilr-calculator', 'uk-citizenship-calculator', 'visa-points-calculator', 'marriage-allowance-calculator'],
+  'real-return-calculator': ['inflation-calculator', 'compound-interest-calculator', 'stocks-shares-isa-calculator', 'investment-return-calculator'],
+  'rule-of-72-calculator': ['compound-interest-calculator', 'investment-return-calculator', 'inflation-calculator', 'regular-savings-calculator'],
+  'uk-citizenship-calculator': ['ilr-calculator', 'visa-fee-calculator', 'spouse-visa-calculator', 'visa-points-calculator'],
+  'free-school-meals-calculator': ['universal-credit-calculator', 'childcare-entitlement-calculator', 'child-maintenance-calculator', 'benefit-cap-calculator'],
+  'loft-conversion-calculator': ['extension-cost-calculator', 'staircase-calculator', 'insulation-calculator', 'kitchen-cost-calculator', 'timber-calculator'],
+  'waist-hip-ratio-calculator': ['bmi-calculator', 'body-fat-calculator', 'ideal-weight-calculator', 'weight-loss-calculator', 'heart-rate-zone-calculator'],
+  'cost-of-living-comparison-calculator': ['cost-of-living-calculator', 'moving-cost-calculator', 'take-home-pay-calculator', 'commute-cost-calculator', 'rent-vs-buy-calculator'],
+  'settlement-agreement-calculator': ['redundancy-pay-calculator', 'employment-tribunal-calculator', 'notice-period-calculator', 'holiday-entitlement-calculator', 'bonus-tax-calculator'],
+  'kitchen-cost-calculator': ['extension-cost-calculator', 'bathroom-cost-calculator', 'loft-conversion-calculator', 'tile-calculator', 'personal-loan-calculator'],
+  'underfloor-heating-calculator': ['radiator-btu-calculator', 'heat-pump-calculator', 'boiler-replacement-calculator', 'flooring-calculator', 'tile-calculator'],
+  'employer-ni-rise-calculator': ['employer-ni-calculator', 'employer-cost-calculator', 'payroll-calculator', 'apprenticeship-levy-calculator', 'national-insurance-calculator'],
+  'ni-salary-sacrifice-2029-calculator': ['salary-sacrifice-calculator', 'ev-salary-sacrifice-calculator', 'employer-ni-calculator', 'pension-tax-relief-calculator', 'national-insurance-calculator'],
+  'care-cost-calculator': ['pension-credit-calculator', 'carer-allowance-calculator', 'equity-release-calculator', 'inheritance-tax-calculator', 'annuity-calculator'],
+  'time-duration-calculator': ['date-calculator', 'zero-hours-calculator', 'night-shift-calculator', 'overtime-calculator', 'pro-rata-salary-calculator'],
+  'split-bill-calculator': ['tip-calculator', 'percentage-calculator', 'road-trip-cost-calculator', 'discount-calculator', 'cost-of-living-calculator'],
+  'speed-distance-time-calculator': ['pace-calculator', 'road-trip-cost-calculator', 'mpg-calculator', 'steps-to-miles-calculator', 'length-converter'],
+  'freelance-quote-calculator': ['freelance-tax-calculator', 'invoice-profit-calculator', 'contractor-day-rate-calculator', 'margin-calculator', 'late-payment-interest-calculator'],
+  'vat-flat-rate-calculator': ['vat-calculator', 'vat-return-calculator', 'vat-threshold-calculator', 'margin-calculator', 'making-tax-digital-calculator', 'freelance-tax-calculator'],
+  'corporation-tax-calculator': ['sole-trader-vs-ltd-calculator', 'rd-tax-credit-calculator', 'annual-investment-allowance-calculator', 'profit-and-loss-calculator'],
+  'tax-code-checker': ['take-home-pay-calculator', 'tax-refund-calculator', 'pension-emergency-tax-calculator', 'payroll-calculator', 'national-insurance-calculator'],
+  'work-from-home-tax-relief-calculator': ['tax-refund-calculator', 'mileage-allowance-calculator', 'benefits-in-kind-calculator', 'commute-cost-calculator'],
+  'umbrella-company-calculator': ['agency-worker-calculator', 'contractor-day-rate-calculator', 'cis-calculator', 'employee-vs-contractor-calculator'],
+  'blind-persons-allowance-calculator': ['marriage-allowance-calculator', 'tax-code-checker', 'pension-credit-calculator', 'income-tax-calculator'],
+  'teachers-pension-calculator': ['teacher-pay-calculator', 'lgps-pension-calculator', 'nhs-pension-calculator', 'pension-pot-calculator'],
+  'zero-hours-calculator': ['minimum-wage-calculator', 'agency-worker-calculator', 'overtime-calculator', 'night-shift-calculator', 'pro-rata-salary-calculator'],
+  'non-dom-tax-calculator': ['dividend-tax-calculator', 'capital-gains-tax-calculator', 'crypto-tax-calculator'],
+  'sipp-calculator': ['pension-tax-relief-calculator', 'pension-annual-allowance-calculator', 'pension-drawdown-calculator', 'stocks-shares-isa-calculator'],
+  'pension-consolidation-calculator': ['pension-calculator', 'pension-pot-calculator', 'sipp-calculator', 'pension-drawdown-calculator', 'annuity-calculator'],
+  'employer-pension-contribution-calculator': ['pension-tax-relief-calculator', 'pension-pot-calculator', 'salary-sacrifice-calculator', 'payroll-calculator', 'employer-cost-calculator'],
+  'pension-sharing-divorce-calculator': ['pension-consolidation-calculator', 'teachers-pension-calculator', 'nhs-pension-calculator', 'lgps-pension-calculator'],
+  'council-tax-reduction-calculator': ['universal-credit-calculator', 'pension-credit-calculator', 'benefit-cap-calculator', 'council-tax-calculator'],
+  'tax-refund-calculator': ['tax-code-checker', 'pension-emergency-tax-calculator', 'work-from-home-tax-relief-calculator', 'marriage-allowance-calculator', 'income-tax-calculator', 'annual-tax-summary-calculator'],
+  'tax-year-comparison-calculator': ['tax-bracket-visualizer', 'take-home-pay-calculator', 'national-insurance-calculator', 'scottish-income-tax-calculator'],
+}
+let sidebars: Map<string, CalculatorMeta[]> | undefined
+
+/**
+ * Sidebar lists for the whole site. Each page first gets its own related calculators minus those in
+ * the "Next calculation" block. By December 2026 that left some pages with no link from any other
+ * calculator, or one, while others had thirty. So a page with few links then takes a slot from a page
+ * that keeps enough without it, on the calculators named for it in LINK_FROM.
+ */
+function buildSidebars(): Map<string, CalculatorMeta[]> {
+  const lists = new Map<string, CalculatorMeta[]>()
+  const nexts = new Map<string, Set<string>>()
+  const inbound = new Map<string, number>()
+  const add = (slug: string, n: number) => inbound.set(slug, (inbound.get(slug) ?? 0) + n)
+  for (const calc of CALCULATORS) {
+    const next = new Set(getNextCalculations(calc.slug).map((n) => n.calc.slug))
+    const list = getRelatedCalculators(calc.slug, SIDEBAR_SIZE + next.size)
+      .filter((r) => !next.has(r.slug))
+      .slice(0, SIDEBAR_SIZE)
+    nexts.set(calc.slug, next)
+    lists.set(calc.slug, list)
+    if (!calc.noindex) for (const slug of [...next, ...list.map((c) => c.slug)]) add(slug, 1)
+  }
+  const weak = CALCULATORS
+    .filter((c) => !c.noindex && (inbound.get(c.slug) ?? 0) < MIN_INBOUND)
+    .sort((a, b) => (inbound.get(a.slug) ?? 0) - (inbound.get(b.slug) ?? 0))
+  const swaps = new Map<string, number>()
+  for (const calc of weak) {
+    const named = (LINK_FROM[calc.slug] ?? []).map(getCalculatorBySlug).filter((c) => c !== undefined)
+    for (const host of named) {
+      if ((inbound.get(calc.slug) ?? 0) >= MIN_INBOUND) break
+      const list = lists.get(host.slug)!
+      if (host.noindex || (swaps.get(host.slug) ?? 0) >= MAX_SWAPS || nexts.get(host.slug)!.has(calc.slug) || list.some((c) => c.slug === calc.slug)) continue
+      const chosen = new Set(host.related ?? [])
+      // The first two are the closest to the page and stay
+      const free = (c: CalculatorMeta, i: number) => i > 1 && !chosen.has(c.slug) && (inbound.get(c.slug) ?? 0) > MIN_INBOUND
+      // A link to another category goes first (income tax tools on a pay page), then the lowest in the list
+      const other = list.findLastIndex((c, i) => free(c, i) && c.category !== host.category)
+      const slot = other >= 0 ? other : list.findLastIndex(free)
+      if (slot < 0) continue
+      add(list[slot].slug, -1)
+      add(calc.slug, 1)
+      list[slot] = calc
+      swaps.set(host.slug, (swaps.get(host.slug) ?? 0) + 1)
+    }
+  }
+  return lists
+}
+
+/** The six calculators in the sidebar of `slug`. They never repeat the "Next calculation" block. */
+export function getSidebarCalculators(slug: string): CalculatorMeta[] {
+  sidebars ??= buildSidebars()
+  return sidebars.get(slug) ?? []
 }

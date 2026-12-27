@@ -10,9 +10,9 @@ function monthlyNI(pay: number) {
   return employeeNI(pay, 'monthly')
 }
 
-function calculate(salary: number, yearsService: number, age: number, noticePeriod: number, outstandingHoliday: number, bonusOwed: number, exGratia: number, isRedundancy = true, region: TaxRegion = 'ruk') {
+function calculate(salary: number, yearsService: number, age: number, noticePeriod: number, outstandingHoliday: number, bonusOwed: number, exGratia: number, isRedundancy = true, region: TaxRegion = 'ruk', weeklyCap = 751, noticePaid = true) {
   const weeklySalary = salary / 52
-  const cappedWeekly = Math.min(weeklySalary, 751) // 2026/27 statutory weekly pay cap (£751 from 6 April 2026, was £719 in 2025/26)
+  const cappedWeekly = Math.min(weeklySalary, weeklyCap) // a week's pay limit from 6 April 2026: £751, or £783 in Northern Ireland
 
   // Statutory redundancy (min element): only where the job ends by reason of redundancy (ERA 1996
   // s.135), and only with at least 2 full years' service
@@ -30,14 +30,18 @@ function calculate(salary: number, yearsService: number, age: number, noticePeri
   }
   const statutoryRedundancy = redWeeks * cappedWeekly
 
-  // Notice pay (taxable)
-  const noticePay = (salary / 52) * noticePeriod
+  // Notice pay (taxable). With no separate notice pay, the unworked notice is taxed out of the ex-gratia
+  // sum instead: post-employment notice pay (PENP), ITEPA 2003 ss.402A to 402E, up to the sum itself.
+  // Statutory redundancy pay is never PENP. Checked against both examples on gov.uk/termination-payments-and-tax-when-you-leave-a-job.
+  const noticeValue = (salary / 52) * noticePeriod
+  const noticePay = noticePaid ? noticeValue : 0
+  const penp = noticePaid ? 0 : Math.min(noticeValue, exGratia)
 
   // Holiday pay (taxable)
   const holidayPay = (salary / 260) * outstandingHoliday // 260 working days
 
   const totalGross = statutoryRedundancy + noticePay + holidayPay + bonusOwed + exGratia
-  const taxFree = Math.min(statutoryRedundancy + exGratia, 30_000)
+  const taxFree = Math.min(statutoryRedundancy + exGratia - penp, 30_000)
   const taxable = totalGross - taxFree
 
   // Income tax on the taxable part at your marginal rates, on top of a full year's salary
@@ -47,12 +51,12 @@ function calculate(salary: number, yearsService: number, age: number, noticePeri
   // Employee NI applies to notice, holiday and bonus pay; termination payments over £30,000
   // attract employer NI only. Worked per monthly earnings period: the earnings are added to one
   // month's salary and the extra NI in that month is the NI on the settlement.
-  const earnings = noticePay + holidayPay + bonusOwed
+  const earnings = noticePay + penp + holidayPay + bonusOwed
   const monthlySalary = salary / 12
   const niOnSettlement = monthlyNI(monthlySalary + earnings) - monthlyNI(monthlySalary)
   const netSettlement = totalGross - taxOnSettlement - niOnSettlement
 
-  return { statutoryRedundancy, noticePay, holidayPay, exGratia, totalGross, taxFree, taxable, taxOnSettlement, niOnSettlement, netSettlement, redWeeks }
+  return { statutoryRedundancy, noticePay, penp, holidayPay, exGratia, totalGross, taxFree, taxable, taxOnSettlement, niOnSettlement, netSettlement, redWeeks }
 }
 
 export default function SettlementAgreementCalculator() {
@@ -64,24 +68,28 @@ export default function SettlementAgreementCalculator() {
   const [bonus, setBonus] = useState('0')
   const [exGratia, setExGratia] = useState('10000')
   const [redundancyRaw, setRedundancy] = useState('yes')
-  const [regionRaw, setRegion] = useState('ruk')
+  const [nation, setNation] = useState('ew')
+  const [noticePaidRaw, setNoticePaid] = useState('yes')
 
   const isRedundancy = redundancyRaw !== 'no'
-  const region: TaxRegion = regionRaw === 'scotland' ? 'scotland' : 'ruk'
+  const region: TaxRegion = nation === 'scotland' ? 'scotland' : 'ruk'
+  const weeklyCap = nation === 'ni' ? 783 : 751
+  const noticePaid = noticePaidRaw !== 'no'
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const y = parseInt(years) || 0
   const a = parseInt(age) || 0
-  const n = parseFloat(notice) || 0
+  const n = Math.max(0, parseFloat(notice) || 0)
   const h = parseFloat(holiday) || 0
   const b = parseFloat(bonus.replace(/[£,\s]/g, '')) || 0
   const x = parseFloat(exGratia.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(s, y, a, n, h, b, x, isRedundancy, region), [s, y, a, n, h, b, x, isRedundancy, region])
+  const result = useMemo(() => calculate(s, y, a, n, h, b, x, isRedundancy, region, weeklyCap, noticePaid), [s, y, a, n, h, b, x, isRedundancy, region, weeklyCap, noticePaid])
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label htmlFor="sa-redundancy" className="block text-sm font-medium mb-2">Is this a redundancy?</label><select id="sa-redundancy" value={isRedundancy ? 'yes' : 'no'} onChange={(e) => setRedundancy(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"><option value="yes">Yes, the job is redundant</option><option value="no">No (performance, dispute or agreed exit)</option></select></div>
-        <div><label htmlFor="sa-region" className="block text-sm font-medium mb-2">Income tax rates</label><select id="sa-region" value={region} onChange={(e) => setRegion(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"><option value="ruk">England, Wales or Northern Ireland</option><option value="scotland">Scotland</option></select></div>
+        <div><label htmlFor="sa-region" className="block text-sm font-medium mb-2">Where you work</label><select id="sa-region" value={nation} onChange={(e) => setNation(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"><option value="ew">England or Wales</option><option value="scotland">Scotland (Scottish income tax)</option><option value="ni">Northern Ireland (£783 weekly pay cap)</option></select></div>
+        <div className="sm:col-span-2"><label htmlFor="sa-notice-paid" className="block text-sm font-medium mb-2">If you leave before your notice is up, is it paid for?</label><select id="sa-notice-paid" value={noticePaid ? 'yes' : 'no'} onChange={(e) => setNoticePaid(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"><option value="yes">Yes, notice pay comes on top of the ex-gratia sum</option><option value="no">No, the ex-gratia sum is all I am offered</option></select><p className="text-xs text-muted-foreground mt-1">Enter only the weeks of notice you will not work. If you will work all of it, enter 0.</p></div>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">Annual Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Salary" /></div></div>
@@ -93,7 +101,7 @@ export default function SettlementAgreementCalculator() {
         <div><label className="block text-sm font-medium mb-2">Ex-gratia Offered</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={exGratia} onChange={(e) => setExGratia(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Ex-gratia Offered" /></div></div>
       </div>
 
-      {s > 0 && y > 0 && (
+      {s > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Estimated Net Settlement</p>
@@ -102,10 +110,10 @@ export default function SettlementAgreementCalculator() {
           <table className="w-full text-sm">
             <tbody>
               {isRedundancy && <tr className="border-b border-border/50"><td className="py-2">Statutory Redundancy ({result.redWeeks} week{result.redWeeks === 1 ? '' : 's'})</td><td className="text-right tabular-nums">{formatCurrency(result.statutoryRedundancy)}</td></tr>}
-              <tr className="border-b border-border/50"><td className="py-2">Notice Pay ({n} week{n === 1 ? '' : 's'})</td><td className="text-right tabular-nums">{formatCurrency(result.noticePay)}</td></tr>
+              {noticePaid && <tr className="border-b border-border/50"><td className="py-2">Notice Pay ({n} week{n === 1 ? '' : 's'})</td><td className="text-right tabular-nums">{formatCurrency(result.noticePay)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2">Holiday Pay ({h} day{h === 1 ? '' : 's'})</td><td className="text-right tabular-nums">{formatCurrency(result.holidayPay)}</td></tr>
               {b > 0 && <tr className="border-b border-border/50"><td className="py-2">Bonus</td><td className="text-right tabular-nums">{formatCurrency(b)}</td></tr>}
-              {x > 0 && <tr className="border-b border-border/50"><td className="py-2">Ex-gratia payment</td><td className="text-right tabular-nums">{formatCurrency(result.exGratia)}</td></tr>}
+              {x > 0 && <tr className="border-b border-border/50"><td className="py-2">Ex-gratia payment{result.penp > 0 ? ` (${formatCurrency(result.penp)} of it taxed as notice pay)` : ''}</td><td className="text-right tabular-nums">{formatCurrency(result.exGratia)}</td></tr>}
               <tr className="border-b border-border font-medium"><td className="py-2">Total Gross</td><td className="text-right tabular-nums">{formatCurrency(result.totalGross)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-green-600">Tax-free (first £30K)</td><td className="text-right tabular-nums text-green-600">{formatCurrency(result.taxFree)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2 text-destructive">Income tax on the rest ({region === 'scotland' ? 'Scottish' : 'England, Wales and NI'} rates)</td><td className="text-right tabular-nums text-destructive">-{formatCurrency(result.taxOnSettlement)}</td></tr>
@@ -114,7 +122,7 @@ export default function SettlementAgreementCalculator() {
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>The first £30,000 of statutory redundancy and ex-gratia pay is tax-free; above that your employer, not you, pays Class 1A NI at 15%. Notice pay, holiday pay and bonus are taxed as earnings. Statutory redundancy is owed only when the job ends by reason of redundancy and you have at least 2 years' service; the ex-gratia sum is whatever your employer offers. A settlement agreement is only binding once you've had independent legal advice, which employers usually pay towards. Tax is estimated on top of a full year's salary; if you leave part-way through the year you may pay less. NI on notice, holiday and bonus pay assumes they are paid with your final monthly salary, using the monthly thresholds of £1,048 and £4,189; a weekly-paid employee would pay a little less.</p>
+            <p>The first £30,000 of statutory redundancy and ex-gratia pay is tax-free; above that your employer, not you, pays Class 1A NI at 15%. Notice pay, holiday pay and bonus are taxed as earnings. If you leave before your notice is up and no notice pay is offered, HMRC taxes the pay for that notice out of the ex-gratia sum (post-employment notice pay). Statutory redundancy is owed only when the job ends by reason of redundancy and you have at least 2 years' service; the ex-gratia sum is whatever your employer offers. A settlement agreement is only binding once you've had independent legal advice, which employers usually pay towards. Tax is estimated on top of a full year's salary; if you leave part-way through the year you may pay less. NI on notice, holiday and bonus pay assumes they are paid with your final monthly salary, using the monthly thresholds of £1,048 and £4,189; a weekly-paid employee would pay a little less.</p>
           </div>
         </div>
       )}

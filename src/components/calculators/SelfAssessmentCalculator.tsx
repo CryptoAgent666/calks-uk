@@ -79,7 +79,7 @@ export default function SelfAssessmentCalculator() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Pounds id="sa-other" label="Salary or pension (optional)" value={other} onChange={setOther} placeholder="0" help="Gross pay from a job or pension in the same year" />
+        <Pounds id="sa-other" label="Salary, pension or rent (optional)" value={other} onChange={setOther} placeholder="0" help="Gross pay or pension in the same year. Rental profit goes here too: it is taxed like pay, with no Class 4 NI" />
         <Pounds id="sa-paye" label="Tax already paid through PAYE" value={paye} onChange={setPaye} placeholder="0" help="From your P60 or pension statement" />
         <Pounds id="sa-dividends" label="Dividends outside an ISA (optional)" value={dividends} onChange={setDividends} placeholder="0" help="The full amount, before the £500 allowance" />
         <Pounds id="sa-poa" label={`Payments on account made for ${year.label}`} value={poaPaid} onChange={setPoaPaid} placeholder="0" help="Leave 0 if this is your first return" />
@@ -88,31 +88,35 @@ export default function SelfAssessmentCalculator() {
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(e) => setScotland(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I pay Scottish Income Tax (Class 4 NI is the same across the UK)</span></label>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={pensionAge} onChange={(e) => setPensionAge(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I reached State Pension age before 6 April {yearId.slice(0, 4)} (no Class 4 NI)</span></label>
 
-      {(val > 0 || divVal > 0) && (
+      {(val > 0 || otherVal > 0 || divVal > 0) && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Self Assessment tax for {year.label}</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.bill)}</p>
             <p className="text-sm text-muted-foreground mt-1">
               Due by {year.deadline}: <span className="font-semibold text-foreground">{formatCurrency(r.dueJanuary)}</span>
-              {r.poa.required ? ' including the first payment on account' : ''}
+              {r.poa.required && r.dueJanuary > 0 ? ' including the first payment on account' : ''}
             </p>
-            {r.balancing < 0 && <p className="text-sm text-muted-foreground mt-1">Overpaid through PAYE or payments on account: {formatCurrency(-r.balancing)} refunded or credited</p>}
+            {r.balancing < 0 && <p className="text-sm text-muted-foreground mt-1">Overpaid through PAYE or payments on account: {formatCurrency(-r.balancing)}. {r.poa.required ? `HMRC pays off tax due in the next 45 days before it refunds anything, so for a return sent from mid-December this goes towards the first payment on account${r.refundLeft > 0 ? `, and ${formatCurrency(r.refundLeft)} is left to refund` : ''}. If HMRC refunds you before then, the full ${formatCurrency(r.poa.each)} is due in January.` : 'Ask for the refund on the return, or claim it in your HMRC online account afterwards.'}</p>}
           </div>
+
+          {r.otherIncome > 12_570 && r.taxDeducted === 0 && (
+            <p className="text-sm rounded-xl border border-border p-4">No PAYE tax is entered, so this bill includes all the tax on your {formatCurrency(r.otherIncome)} of other income. If that is a salary or pension, add the tax shown on your P60 or P45.</p>
+          )}
 
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2.5 font-medium">Net profit</td><td className="text-right tabular-nums">{formatCurrency(r.profit)}</td></tr>
-              {r.otherIncome > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Salary or pension</td><td className="text-right tabular-nums">{formatCurrency(r.otherIncome)}</td></tr>}
+              {r.otherIncome > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Salary, pension or rent</td><td className="text-right tabular-nums">{formatCurrency(r.otherIncome)}</td></tr>}
               {r.dividends > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Dividends</td><td className="text-right tabular-nums">{formatCurrency(r.dividends)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2.5 text-muted-foreground">Personal Allowance{r.personalAllowance < 12_570 ? ' (tapered above £100,000)' : ''}</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(r.personalAllowance)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">Income tax{scotland ? ' (Scottish rates)' : ''}{r.otherIncome > 0 ? (r.dividends > 0 ? ' on profit and pay' : ' on all income') : ''}</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.incomeTax)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">Income tax{scotland ? ' (Scottish rates)' : ''}{r.otherIncome > 0 ? (r.dividends > 0 ? ' except on dividends' : ' on all income') : ''}</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.incomeTax)}</td></tr>
               {r.dividends > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">Dividend tax ({year.dividendRates.map((x) => formatPercent(x * 100)).join(' / ')})</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.dividendTax)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">Class 4 NI (6% / 2%)</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.class4)}</td></tr>
               {r.taxDeducted > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Less tax paid through PAYE</td><td className="text-right tabular-nums">−{formatCurrency(r.taxDeducted)}</td></tr>}
               <tr className="border-b border-border font-semibold"><td className="py-2.5">Tax for the year through Self Assessment</td><td className="text-right tabular-nums">{formatCurrency(r.bill)}</td></tr>
               {r.poaPaid > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Less payments on account already made</td><td className="text-right tabular-nums">−{formatCurrency(r.poaPaid)}</td></tr>}
-              <tr className="border-b border-border/50"><td className="py-2.5">{r.balancing >= 0 ? `Balancing payment, ${year.deadline}` : 'Overpaid: refunded or credited'}</td><td className="text-right tabular-nums">{formatCurrency(Math.abs(r.balancing))}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2.5">{r.balancing >= 0 ? `Balancing payment, ${year.deadline}` : 'Overpaid'}</td><td className="text-right tabular-nums">{r.balancing < 0 ? '−' : ''}{formatCurrency(Math.abs(r.balancing))}</td></tr>
               {r.poa.required && <tr className="border-b border-border/50"><td className="py-2.5">First payment on account for {year.nextLabel}</td><td className="text-right tabular-nums">{formatCurrency(r.poa.each)}</td></tr>}
               <tr className="font-semibold text-primary"><td className="py-2.5">Total due {year.deadline}</td><td className="text-right tabular-nums">{formatCurrency(r.dueJanuary)}</td></tr>
             </tbody>
@@ -137,7 +141,7 @@ export default function SelfAssessmentCalculator() {
             </div>
           ) : (
             <p className="text-sm text-muted-foreground">
-              No payments on account: {r.poa.belowThreshold ? `Self Assessment tax under ${formatCurrency(POA_THRESHOLD)} does not need them` : `more than ${POA_DEDUCTED_SHARE * 100}% of your tax was collected at source`}, so the whole bill is due by {year.deadline}.
+              No payments on account: {r.poa.belowThreshold ? `Self Assessment tax under ${formatCurrency(POA_THRESHOLD)} does not need them` : `more than ${POA_DEDUCTED_SHARE * 100}% of your tax was collected at source`}{r.balancing > 0 ? `, so ${r.poaPaid > 0 ? 'what is left of the bill' : 'the whole bill'} is due by ${year.deadline}` : ''}.
             </p>
           )}
 
@@ -158,7 +162,7 @@ export default function SelfAssessmentCalculator() {
           {r.otherIncome > 0 && r.class4 > 0 && (
             <p className="text-xs text-muted-foreground">If you also paid Class 1 NI on a salary, an annual maximum (regulation 100 of the Social Security (Contributions) Regulations 2001) can reduce Class 4, in some cases to 2% on all profit above £12,570. The full Class 4 shown here is due in the first instance, and HMRC refunds any excess afterwards.</p>
           )}
-          <p className="text-xs text-muted-foreground">Covers self-employed profit, a salary or pension, and dividends. Savings interest, rent, capital gains, student loan repayments and pension or Gift Aid relief are not included, so a return with those will differ.</p>
+          <p className="text-xs text-muted-foreground">Covers self-employed profit, a salary or pension, rental profit, and dividends. Savings interest, capital gains, student loan repayments, the High Income Child Benefit Charge, the Winter Fuel Payment charge, the 20% relief for residential mortgage interest, and pension or Gift Aid relief are not included, so a return with those will differ.</p>
         </div>
       )}
     </div>
