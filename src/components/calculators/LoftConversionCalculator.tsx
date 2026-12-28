@@ -3,7 +3,8 @@ import { formatCurrency } from '@/utils'
 
 // Costs: Checkatrade loft conversion price guide, 30 m² loft, table last updated March 2026.
 // Extras of 10-15% (drawings, structural calculations, finishes) are from the same guide.
-// The value uplift is the reader's assumption: Checkatrade says up to 20%.
+// The value uplift is the reader's assumption. It starts at Nationwide's figure for a bedroom alone, because
+// the budget has no bathroom in it unless the en-suite box is ticked.
 // Planning: GPDO 2015 Sch 2 Pt 1, Class B (roof enlargement) and Class C (roof lights), England.
 type ConversionType = 'velux' | 'dormer' | 'hip_to_gable' | 'mansard'
 const TYPES: Record<ConversionType, { name: string; typical: number; costRange: [number, number]; planningNeeded: boolean; planning: string }> = {
@@ -14,12 +15,19 @@ const TYPES: Record<ConversionType, { name: string; typical: number; costRange: 
 }
 const EXTRAS_LOW = 0.10
 const EXTRAS_HIGH = 0.15
-const DEFAULT_UPLIFT = '20'
+const EN_SUITE: [number, number] = [4_000, 10_000] // Checkatrade, June 2026, on top of the conversion
+// Nationwide, October 2025, semi-detached house: an extra 13 m² double bedroom, and the most that a large
+// double bedroom with a bathroom (28 m²) adds to a three-bedroom house with one bathroom
+const GAINS = [
+  { pct: '10', enSuite: false, label: 'Fourth bedroom, 10%' },
+  { pct: '14', enSuite: false, label: 'Third bedroom, 14%' },
+  { pct: '24', enSuite: true, label: 'Bedroom and bathroom, up to 24%' },
+]
 
-function calculate(type: ConversionType, propertyValue: number, upliftPct: number) {
+function calculate(type: ConversionType, propertyValue: number, upliftPct: number, enSuite: boolean) {
   const info = TYPES[type]
-  const budgetLow = info.typical * (1 + EXTRAS_LOW)
-  const budgetHigh = info.typical * (1 + EXTRAS_HIGH)
+  const budgetLow = info.typical * (1 + EXTRAS_LOW) + (enSuite ? EN_SUITE[0] : 0)
+  const budgetHigh = info.typical * (1 + EXTRAS_HIGH) + (enSuite ? EN_SUITE[1] : 0)
   const valueAdded = propertyValue * (upliftPct / 100)
   // Measured against the top of the budget, so the return is not flattered by leaving extras out
   const roi = budgetHigh > 0 ? ((valueAdded - budgetHigh) / budgetHigh) * 100 : 0
@@ -31,11 +39,13 @@ function calculate(type: ConversionType, propertyValue: number, upliftPct: numbe
 export default function LoftConversionCalculator() {
   const [type, setType] = useState<ConversionType>('dormer')
   const [value, setValue] = useState('350000')
-  const [uplift, setUplift] = useState(DEFAULT_UPLIFT)
+  const [uplift, setUplift] = useState(GAINS[0].pct)
+  const [enSuite, setEnSuite] = useState(false)
 
   const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const u = Math.max(0, parseFloat(uplift) || 0)
-  const result = useMemo(() => calculate(type, v, u), [type, v, u])
+  const hasValue = v > 0 && parseFloat(uplift) >= 0 // a blank box is not 0%
+  const result = useMemo(() => calculate(type, v, u, enSuite), [type, v, u, enSuite])
 
   return (
     <div className="space-y-6">
@@ -55,25 +65,34 @@ export default function LoftConversionCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">Value Uplift You Assume (%)</label>
           <input type="number" min="0" max="100" value={uplift} onChange={(e) => setUplift(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Value Uplift You Assume (%)" />
-          <p className="text-xs text-muted-foreground mt-1">An assumption, not a valuation. Checkatrade says a loft conversion can add up to 20%; ask a local agent.</p>
+          <p className="text-xs text-muted-foreground mt-1">An assumption, not a valuation, so ask a local agent.</p>
         </div>
       </div>
+      <div>
+        <p className="text-sm font-medium mb-2">What Nationwide Found (2025, semi-detached)</p>
+        <div className="flex flex-wrap gap-2">
+          {GAINS.map((g) => (
+            <button aria-pressed={uplift === g.pct && enSuite === g.enSuite} key={g.pct} onClick={() => { setUplift(g.pct); setEnSuite(g.enSuite) }} className={`px-3 py-2 rounded-xl text-sm border transition-colors ${uplift === g.pct && enSuite === g.enSuite ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{g.label}</button>
+          ))}
+        </div>
+        <p className="text-xs text-muted-foreground mt-2">Detached houses gained 3 points more for a bedroom. The 24% is the most for a three-bedroom house with one bathroom.</p>
+        <label className="flex items-center gap-3 cursor-pointer mt-3"><input type="checkbox" checked={enSuite} onChange={(e) => setEnSuite(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Add an en-suite (£4,000 to £10,000)</span></label>
+      </div>
 
-      {v > 0 && (
-        <div className="space-y-4 animate-fade-in-up">
+      <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Typical Cost</p><p className="text-xl font-bold text-destructive">{formatCurrency(result.info.typical)}</p><p className="text-xs text-muted-foreground">{formatCurrency(result.info.costRange[0])}–{formatCurrency(result.info.costRange[1])}</p></div>
-            <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Value Added</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(result.valueAdded)}</p><p className="text-xs text-muted-foreground">+{u}% assumed</p></div>
-            <div className={`rounded-xl p-4 text-center ${result.profitable ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">ROI</p><p className={`text-xl font-bold ${result.profitable ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{result.roi.toFixed(0)}%</p><p className="text-xs text-muted-foreground">after 15% extras</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">New Value</p><p className="text-lg font-bold">{formatCurrency(v + result.valueAdded)}</p></div>
+            <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Value Added</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{hasValue ? formatCurrency(result.valueAdded) : '-'}</p><p className="text-xs text-muted-foreground">{hasValue ? `+${u}% assumed` : v > 0 ? 'Enter an uplift' : 'Enter the property value'}</p></div>
+            <div className={`rounded-xl p-4 text-center ${!hasValue ? 'bg-muted/50' : result.profitable ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">ROI</p><p className={`text-xl font-bold ${!hasValue ? '' : result.profitable ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{hasValue ? `${result.roi.toFixed(0)}%` : '-'}</p><p className="text-xs text-muted-foreground">after 15% extras{enSuite ? ' and en-suite' : ''}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">New Value</p><p className="text-lg font-bold">{hasValue ? formatCurrency(v + result.valueAdded) : '-'}</p></div>
           </div>
+          {v > 0 && <p className="text-sm">To add as much as the top of the budget costs, the loft has to raise the value by <strong>{(result.budgetHigh / v * 100).toFixed(1)}%</strong>.</p>}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-            <p>Budget with extras such as drawings, structural calculations and finishes, at 10% to 15%: {formatCurrency(result.budgetLow)} to {formatCurrency(result.budgetHigh)}. Costs are Checkatrade's averages for a 30 m² loft (March 2026).</p>
+            <p>Budget with extras such as drawings, structural calculations and finishes, at 10% to 15%{enSuite ? ', and an en-suite' : ''}: {formatCurrency(result.budgetLow)} to {formatCurrency(result.budgetHigh)}. Costs are Checkatrade's averages for a 30 m² loft (March 2026).</p>
             <p>{result.info.planning} These are the rules for England. Wales, Scotland and Northern Ireland set different limits, described below; in Scotland a dormer wider than half the roof needs planning permission.</p>
             <p>Building Regulations approval is always needed (in Scotland, a building warrant before work starts). In England and Wales, work on a wall you share with a neighbour needs notice under the Party Wall Act.</p>
           </div>
-        </div>
-      )}
+      </div>
     </div>
   )
 }

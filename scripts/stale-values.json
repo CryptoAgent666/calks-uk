@@ -1563,7 +1563,7 @@
    "was": "2,251.60",
    "now": "current-year child benefit total",
    "what": "child benefit example total (calkcheck 2026-09-28 r7)",
-   "ctx": "^(?!.*The charge for 2025/26 uses)"
+   "ctx": "^(?!.*(The charge for 2025/26 uses|For the 2025/26 return))"
   },
   {
    "was": "1,125.80",
@@ -14434,6 +14434,76 @@
    "was": "HMRC\\'s example of a rent that high",
    "now": "a little over that rent",
    "what": "the example rent is under the limit"
+  },
+  {
+   "was": "because no single factor fits every ingredient",
+   "now": "the converter now has a box for the ingredient",
+   "what": "cups to grams"
+  },
+  {
+   "was": "since most run 10-20°C off their setting",
+   "now": "no source",
+   "what": "oven thermostat"
+  },
+  {
+   "was": "most domestic ovens read 10-20°C away from",
+   "now": "no source",
+   "what": "oven thermostat"
+  },
+  {
+   "was": "Assumed value uplift of 20% on £350,000: £70,000",
+   "now": "the default is what Nationwide found for a fourth bedroom",
+   "what": "loft uplift"
+  },
+  {
+   "was": "The calculator values one injury at a time",
+   "now": "a second injury can be added to a whiplash claim",
+   "what": "mixed injury"
+  },
+  {
+   "was": "A fuller version adds 2-3 years",
+   "now": "the cover is worked out from your own debts and spending",
+   "what": "critical illness cover sum"
+  },
+  {
+   "was": "Emergency fund buffer: £20,000",
+   "now": "the cover is worked out from your own debts and spending",
+   "what": "critical illness cover sum"
+  },
+  {
+   "was": "single consolidator scheme automatically",
+   "now": "there will be several consolidators",
+   "what": "small pots"
+  },
+  {
+   "was": "extra amounts for children and for housing costs such as ground rent or service charges",
+   "now": "the tool has a box for ground rent and service charges",
+   "what": "pension credit housing costs"
+  },
+  {
+   "was": "An assumption, not a valuation. Checkatrade says a loft conversion can add up to 20%; ask a local agent.",
+   "now": "the default is what Nationwide found for a fourth bedroom",
+   "what": "loft uplift"
+  },
+  {
+   "was": "Savings interest, capital gains, student loan repayments, the High Income Child Benefit Charge, the Winter Fuel Payment",
+   "now": "student loans and the Child Benefit charge are now in the tool",
+   "what": "self assessment scope"
+  },
+  {
+   "was": "Why are there so many different ideal",
+   "now": "replaced by the average weight in England",
+   "what": "ideal weight"
+  },
+  {
+   "was": "cards are best for spending abroad?",
+   "now": "replaced by how to find your own rate",
+   "what": "credit card rate"
+  },
+  {
+   "was": "scale, which runs from £35 up to a £10,000 maximum.",
+   "now": "the answer now covers family fees too",
+   "what": "court fees"
   }
  ]
 }

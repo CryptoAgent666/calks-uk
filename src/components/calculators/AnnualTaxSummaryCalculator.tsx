@@ -59,8 +59,8 @@ function calculate(salary: number, dividends: number, selfEmployment: number, re
   }
   // The allowance is used in the way that cuts the whole bill most (ITA 2007 s25(2)): moving just enough of it to
   // dividends to fill the basic-rate band with other income can be cheaper
-  const toMove = Math.min(basicLimit - nonDivTaxable, divTaxable - 500)
-  const [incomeTax, dividendTax] = [taxWith(0), ...(toMove > 0 && toMove <= Math.min(pa, nonDivIncome) ? [taxWith(toMove)] : [])].reduce((a, b) => (b[0] + b[1] < a[0] + a[1] ? b : a))
+  const toMove = Math.min(basicLimit - nonDivTaxable, divTaxable - 500, pa, nonDivIncome)
+  const [incomeTax, dividendTax] = [taxWith(0), ...(toMove > 0 ? [taxWith(toMove)] : [])].reduce((a, b) => (b[0] + b[1] < a[0] + a[1] ? b : a))
   const allowanceMoved = incomeTax > taxWith(0)[0] ? toMove : 0
 
   // NI

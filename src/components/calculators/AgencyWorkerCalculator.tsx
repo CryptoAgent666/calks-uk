@@ -77,7 +77,7 @@ function calculate(chargeRate: number, hoursPerWeek: number, weeksPerYear: numbe
     annualCharge, agencyMargin, employerOnCosts, holidayPay, grossPay, grossHourly, tax, ni, pension, pensionGross, takeHome, effectiveHourly,
     weeklyTakeHome: takeHome / weeksPerYear,
     upliftPerHour, upliftPerWeek, upliftPerYear: upliftPerWeek * weeksPerYear,
-    belowNlw: grossHourly > 0 && grossHourly < NLW_21_PLUS,
+    belowNlw: grossHourly > 0 && Math.round(grossHourly * 1e6) / 1e6 < NLW_21_PLUS,
   }
 }
 
@@ -116,7 +116,7 @@ export default function AgencyWorkerCalculator() {
 
       {r > 0 && h > 0 && w > 0 && result.belowNlw && (
         <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm" role="status">
-          <p className="font-medium">{formatCurrency(result.grossHourly)} an hour is below the £{NLW_21_PLUS} National Living Wage</p>
+          <p className="font-medium">{result.grossHourly >= NLW_21_PLUS - 0.005 ? `Just under £${NLW_21_PLUS}` : formatCurrency(result.grossHourly)} an hour is below the £{NLW_21_PLUS} National Living Wage</p>
           <p className="mt-1 text-muted-foreground">From age 21 you must be paid at least £{NLW_21_PLUS} for every hour worked (£10.85 at 18 to 20, £8.00 under 18 or for apprentices in their first year or under 19), whatever the charge rate and margin. The agency, as your employer, is responsible for it.</p>
         </div>
       )}

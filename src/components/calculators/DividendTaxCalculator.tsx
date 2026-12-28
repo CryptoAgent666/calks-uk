@@ -70,8 +70,8 @@ function split(dividends: number, otherIncome: number, year: DividendYear, regio
 function calculate(dividends: number, otherIncome: number, year: DividendYear = '2026/27', region: TaxRegion = 'ruk') {
   const plain = split(dividends, otherIncome, year, region, 0)
   const pa = personalAllowance(otherIncome + dividends)
-  const toMove = Math.min(BASIC_BAND - Math.max(0, otherIncome - pa), plain.taxableDividends)
-  if (toMove <= 0 || toMove > Math.min(pa, otherIncome)) return { ...plain, saved: 0 }
+  const toMove = Math.min(BASIC_BAND - Math.max(0, otherIncome - pa), plain.taxableDividends, pa, otherIncome)
+  if (toMove <= 0) return { ...plain, saved: 0 }
   const other = split(dividends, otherIncome, year, region, toMove)
   const saved = plain.tax + plain.taperCost - other.tax - other.taperCost
   return saved >= 0.005 ? { ...other, saved } : { ...plain, saved: 0 }

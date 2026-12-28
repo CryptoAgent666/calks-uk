@@ -98,7 +98,7 @@ export default function HomeBuyingTotalCostCalculator() {
               <tr className="border-b border-border/50"><td className="py-2">{result.taxName}</td><td className="text-right tabular-nums">{formatCurrency(result.tax)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Solicitor (with VAT)</td><td className="text-right tabular-nums">{formatCurrency(result.solicitor)}</td></tr>
               {includeSurvey && country !== 'scotland' && <tr className="border-b border-border/50"><td className="py-2">Survey</td><td className="text-right tabular-nums">{formatCurrency(result.survey)}</td></tr>}
-              <tr className="border-b border-border/50"><td className="py-2">Searches</td><td className="text-right tabular-nums">{formatCurrency(result.searches)}</td></tr>
+              {result.searches > 0 && <tr className="border-b border-border/50"><td className="py-2">Searches</td><td className="text-right tabular-nums">{formatCurrency(result.searches)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2">Registration fee</td><td className="text-right tabular-nums">{formatCurrency(result.landRegistry)}</td></tr>
               {result.mortgageFee > 0 && <tr className="border-b border-border/50"><td className="py-2">Mortgage Fee</td><td className="text-right tabular-nums">{formatCurrency(result.mortgageFee)}</td></tr>}
               {includeRemovals && <tr className="border-b border-border/50"><td className="py-2">Removals</td><td className="text-right tabular-nums">{formatCurrency(result.removals)}</td></tr>}
@@ -106,7 +106,7 @@ export default function HomeBuyingTotalCostCalculator() {
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>{TAX_NOTES[country]} The solicitor, survey, searches, mortgage fee and removals lines are rough estimates. The registration fee is HM Land Registry's online fee in England and Wales, and in Scotland and Northern Ireland the fee for registering you as owner plus the lender's mortgage.{country === 'scotland' ? ' No survey is added in Scotland because the seller\'s Home Report contains one.' : ''}</p>
+            <p>{TAX_NOTES[country]} The solicitor, survey, searches, mortgage fee and removals lines are rough estimates. The registration fee is HM Land Registry's online fee in England and Wales, and in Scotland and Northern Ireland the fee for registering you as owner plus the lender's mortgage.{country === 'scotland' ? ' No survey or searches are added in Scotland because the seller provides a Home Report and the searches.' : country === 'ni' ? ' No searches are added in Northern Ireland because the seller\'s solicitor orders them.' : ''}</p>
           </div>
         </div>
       )}

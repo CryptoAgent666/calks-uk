@@ -103,9 +103,9 @@ export default function PensionTaxReliefCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-2">Your Personal Contribution (net)</label>
+          <label className="block text-sm font-medium mb-2">Your Personal Contribution a Year (net)</label>
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
-            <input type="text" inputMode="numeric" value={contribution} onChange={(e) => setContribution(e.target.value)} placeholder="5,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Your Personal Contribution (net)" /></div>
+            <input type="text" inputMode="numeric" value={contribution} onChange={(e) => setContribution(e.target.value)} placeholder="5,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Your Personal Contribution a Year (net)" /></div>
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Annual Salary</label>

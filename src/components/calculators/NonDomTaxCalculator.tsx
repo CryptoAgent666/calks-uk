@@ -51,7 +51,7 @@ function interestTax(interest: number, nonSavings: number) {
 // Tax on the foreign income when it is not claimed, stacked on top of the UK income
 function foreignIncomeTax(ukIncome: number, foreignIncome: number, type: ForeignType, region: TaxRegion) {
   const pa = ukPersonalAllowance(ukIncome + foreignIncome)
-  if (type === 'dividends') return ukDividendTax(foreignIncome, ukIncome)
+  if (type === 'dividends') return ukDividendTax(foreignIncome, ukIncome, 500, region === 'scotland')
   if (type === 'interest') return interestTax(foreignIncome, ukIncome)
   return incomeTaxFor(region, ukIncome + foreignIncome, pa) - incomeTaxFor(region, ukIncome, pa)
 }

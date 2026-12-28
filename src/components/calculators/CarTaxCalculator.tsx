@@ -180,6 +180,7 @@ export default function CarTaxCalculator() {
           <div>
             <label className="block text-sm font-medium mb-2">CO2 Emissions (g/km)</label>
             <input type="number" min="0" max="400" value={co2} onChange={(e) => setCo2(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="CO2 Emissions (g/km)" />
+            {!co2Missing && <p className="text-xs text-muted-foreground mt-1">Find it <a href="https://www.gov.uk/get-vehicle-information-from-dvla" target="_blank" rel="noopener noreferrer" className="text-primary underline">on GOV.UK</a> with the registration number.</p>}
           </div>
         )}
         {showRegDate && (

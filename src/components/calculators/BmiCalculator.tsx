@@ -225,7 +225,7 @@ export default function BmiCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p>Healthy BMI range: <span className="font-medium text-foreground">18.5 – {result.healthyTop.toFixed(1)}</span></p>
             <p>Healthy weight for your height: <span className="font-medium text-foreground">{fmtRange(result.healthyMin, result.healthyMax)} kg</span>
-              {unit === 'imperial' && <span className="font-medium text-foreground"> ({toStLb(result.healthyMin, Math.ceil)} – {toStLb(result.healthyMax, Math.floor)})</span>}
+              <span className="font-medium text-foreground"> ({toStLb(result.healthyMin, Math.ceil)} – {toStLb(result.healthyMax, Math.floor)})</span>
             </p>
             {result.waist && (result.bmi < 35
               ? <p>Waist to height ratio: <span className="font-medium text-foreground">{result.waist.ratio.toFixed(2)}, {result.waist.label}</span></p>

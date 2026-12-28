@@ -30,9 +30,11 @@ const bandsFor = (region: TaxRegion, taxYear: string) => (region === 'scotland' 
 // A band that does not exist for the chosen year or nation falls back to the one those earners were in
 const FALLBACK: Record<string, string> = { starter: 'basic', intermediate: 'basic', advanced: 'higher' }
 
-function calculate(taxYear: string, taxRate: number, weeksWfh: number, useActual: boolean, actualCosts: number) {
+function calculate(taxYear: string, taxRate: number, weeksWfh: number, useActual: boolean, actualCosts: number, employerWeekly: number) {
   const reliefAvailable = CLAIM_YEARS.includes(taxYear)
-  const claimAmount = reliefAvailable ? (useActual ? actualCosts : FLAT_RATE_WEEKLY * weeksWfh) : 0
+  // EIM32830 example 2: £6 a week of costs less £5 a week from the employer leaves £1 to claim
+  const costs = useActual ? actualCosts : FLAT_RATE_WEEKLY * weeksWfh
+  const claimAmount = reliefAvailable ? Math.max(0, costs - employerWeekly * weeksWfh) : 0
   const taxRelief = claimAmount * taxRate
   const employerTaxFree = FLAT_RATE_WEEKLY * weeksWfh
 
@@ -46,14 +48,16 @@ export default function WorkFromHomeTaxReliefCalculator() {
   const [weeks, setWeeks] = useState('48')
   const [useActual, setUseActual] = useState(false)
   const [actual, setActual] = useState('500')
+  const [employer, setEmployer] = useState('0')
 
   // A cleared or zero weeks field means no weeks, not the default 48; capped at 52 weeks a year
   const w = Math.min(MAX_WEEKS, Math.max(0, parseInt(weeks) || 0))
   const a = Math.max(0, parseFloat(actual.replace(/[£,\s]/g, '')) || 0)
+  const ep = Math.max(0, parseFloat(employer.replace(/[£,\s]/g, '')) || 0)
   const bands = bandsFor(region, taxYear)
   const chosen = bands.find((b) => b.id === band) ?? bands.find((b) => b.id === FALLBACK[band]) ?? bands[0]
-  const result = useMemo(() => calculate(taxYear, chosen.rate, w, useActual, a), [taxYear, chosen.rate, w, useActual, a])
-  const needWeeks = w === 0 && (!result.reliefAvailable || result.isFlat)
+  const result = useMemo(() => calculate(taxYear, chosen.rate, w, useActual, a, ep), [taxYear, chosen.rate, w, useActual, a, ep])
+  const needWeeks = w === 0 && (!result.reliefAvailable || result.isFlat || ep > 0)
 
   return (
     <div className="space-y-6">
@@ -73,6 +77,10 @@ export default function WorkFromHomeTaxReliefCalculator() {
 
       {result.reliefAvailable && useActual && (
         <div><label className="block text-sm font-medium mb-2">Actual Additional Costs (annual)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={actual} onChange={(e) => setActual(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Actual Additional Costs (annual)" /></div></div>
+      )}
+
+      {result.reliefAvailable && (
+        <div><label className="block text-sm font-medium mb-2">Paid by Your Employer (£ a week)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="decimal" value={employer} onChange={(e) => setEmployer(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Paid by Your Employer (£ a week)" /></div><p className="text-xs text-muted-foreground mt-1">Tax-free homeworking payments you had in that year. Leave at 0 if there were none.</p></div>
       )}
 
       <div className="space-y-4 animate-fade-in-up">
@@ -96,14 +104,17 @@ export default function WorkFromHomeTaxReliefCalculator() {
               <p className="font-medium text-foreground">{result.isFlat ? 'Flat rate claim' : 'Actual costs claim'}:</p>
               {result.isFlat ? (
                 <>
-                  {w > 0 && <p>£{FLAT_RATE_WEEKLY}/week flat rate x {w} weeks = {formatCurrency(result.claimAmount)}</p>}
+                  {w > 0 && <p>£{FLAT_RATE_WEEKLY}/week flat rate x {w} weeks{ep > 0 && <>, less {formatCurrency(ep)} a week from your employer</>} = {formatCurrency(result.claimAmount)}</p>}
                   <p>No receipts for costs, but you must send evidence that you had to work from home: a copy of your contract if it says so, or something else that states it, such as a letter from your employer. The 2022/23 year closes on 5 April 2027.</p>
                 </>
               ) : (
-                <p>You'll need receipts or bills for the additional costs (e.g. higher energy bills), and evidence that you had to work from home.</p>
+                <>
+                  {w > 0 && ep > 0 && <p>{formatCurrency(a)} of costs, less {formatCurrency(ep)} a week from your employer for {w} {w === 1 ? 'week' : 'weeks'} = {formatCurrency(result.claimAmount)}</p>}
+                  <p>You'll need receipts or bills for the additional costs (e.g. higher energy bills), and evidence that you had to work from home.</p>
+                </>
               )}
               <p>Claim online through GOV.UK or on form P87 if you do not file a tax return. If you do, {taxYear === '2025-26' ? 'put it in your 2025/26 return, due by 31 January 2027' : taxYear === '2024-25' ? 'change your 2024/25 return by 31 January 2027, or write to HMRC after that' : 'write to HMRC, because it is too late to change that return'}.</p>
-              <p>Your employer must have required you to work from home; choosing to is not enough. You cannot claim costs your employer has already paid back.</p>
+              <p>Your employer must have required you to work from home; choosing to is not enough. You cannot claim costs your employer has already paid back, and the relief cannot be more than the tax you paid that year.</p>
             </>
           ) : (
             <>

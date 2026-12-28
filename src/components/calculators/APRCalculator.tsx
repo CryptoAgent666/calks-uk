@@ -47,7 +47,7 @@ function spreadsheetFormula(termMonths: number, payment: number, received: numbe
   return `=(1+RATE(${termMonths},-${num(payment)},${num(received)}))^12-1`
 }
 
-type Known = 'total' | 'monthly' | 'flat'
+type Known = 'total' | 'monthly' | 'flat' | 'rate'
 
 function formatRate(value: number, decimals = 2) {
   if (value > 1_000_000) return 'over 1,000,000%'
@@ -62,6 +62,8 @@ export default function APRCalculator() {
   const [flat, setFlat] = useState('5')
   const [months, setMonths] = useState('36')
   const [fee, setFee] = useState('0')
+  const [rate, setRate] = useState('2')
+  const [ratePer, setRatePer] = useState('month')
 
   const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const t = parseFloat(total.replace(/[£,\s]/g, '')) || 0
@@ -73,7 +75,14 @@ export default function APRCalculator() {
   // A flat rate charges interest on the whole loan for the whole term
   const fl = parseFloat(flat.replace(/[%,\s]/g, ''))
   const repaid = byMonthly ? p * m : byFlat ? (fl >= 0 ? a * (1 + (fl / 100) * (m / 12)) : 0) : t
-  const result = useMemo(() => calculate(a, repaid, m, f), [a, repaid, m, f])
+  const byRate = known === 'rate'
+  const result = useMemo(() => (byRate ? null : calculate(a, repaid, m, f)), [byRate, a, repaid, m, f])
+
+  // Converting a rate needs no loan: APR = (1 + monthly rate)^12 - 1, and the twelfth root goes back
+  const fromApr = ratePer === 'year'
+  const typedRate = parseFloat(rate.replace(/[%,\s]/g, ''))
+  const monthlyPct = fromApr ? (Math.pow(1 + typedRate / 100, 1 / 12) - 1) * 100 : typedRate
+  const aprPct = fromApr ? typedRate : (Math.pow(1 + typedRate / 100, 12) - 1) * 100
 
   const knownButton = (k: Known, label: string) => (
     <button
@@ -89,13 +98,33 @@ export default function APRCalculator() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="block text-sm font-medium mb-2">What do you know about the repayments?</p>
-        <div className="grid grid-cols-3 gap-2">
+        <p className="block text-sm font-medium mb-2">What do you know?</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {knownButton('total', 'Total repaid')}
           {knownButton('monthly', 'Monthly payment')}
           {knownButton('flat', 'Flat rate')}
+          {knownButton('rate', 'Monthly rate or APR')}
         </div>
       </div>
+      {byRate && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label className="block text-sm font-medium mb-2">Interest Rate (%)</label><input type="text" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Interest Rate (%)" /></div>
+            <div><label className="block text-sm font-medium mb-2">This rate is</label><select value={ratePer} onChange={(e) => setRatePer(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="This rate is"><option value="month">Monthly, find the APR</option><option value="year">An APR, find the monthly rate</option></select></div>
+          </div>
+          {!(typedRate >= 0) && <p className="text-sm text-muted-foreground" role="status">Enter an interest rate of 0 or more.</p>}
+          {typedRate >= 0 && (
+            <>
+              <div className="rounded-2xl bg-primary/10 p-6 text-center">
+                <p className="text-sm text-muted-foreground">{fromApr ? 'Monthly Interest Rate' : 'Annual Percentage Rate (APR)'}</p>
+                <p className="text-4xl font-bold text-primary mt-1 break-words">{fromApr ? formatRate(monthlyPct, 3) : formatRate(aprPct)}</p>
+              </div>
+              <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground break-words">{fromApr ? `(1 + ${typedRate}%)^(1/12) − 1 = ${formatRate(monthlyPct, 3)} a month.` : `(1 + ${typedRate}%)¹² − 1 = ${formatRate(aprPct)} a year.`} On a balance of £1,000 one month's interest is {formatCurrency(monthlyPct * 10)}. This is for borrowing with no fees. A fee makes the APR higher, so for a loan with a fee use one of the other buttons.</p>
+            </>
+          )}
+        </div>
+      )}
+      {!byRate && <>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label className="block text-sm font-medium mb-2">Amount Borrowed</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Amount Borrowed" /></div></div>
         {byFlat ? (
@@ -109,6 +138,7 @@ export default function APRCalculator() {
         <div><label className="block text-sm font-medium mb-2">Upfront Fees (optional)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={fee} onChange={(e) => setFee(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Upfront Fees (optional)" /></div></div>
       </div>
       <p className="text-xs text-muted-foreground">Repayments are assumed to be equal monthly instalments, the first one month after you receive the money. An upfront fee is one you pay at the start or that is deducted from the money you receive, so it reduces the amount you actually get.{byFlat ? ' If the fee is added to the loan instead, enter the loan including the fee as the amount borrowed and enter the fee as well, because the flat rate is charged on both.' : ' If the fee is added to the loan instead, enter the cash you actually received as the amount borrowed and leave the fee at £0, because it is already in your repayments.'}</p>
+      </>}
 
       {result && result.error === 'repaid' && (
         <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">

@@ -41,7 +41,13 @@
  *  - gov.uk/scottish-income-tax/2025-to-2026-tax-year; rates-and-allowances-national-insurance-
  *    contributions (Class 2 Small Profits Threshold £6,845 / £7,105, Class 2 £3.50 / £3.65 a week,
  *    Class 4 6% and 2% with limits £12,570 and £50,270 in both years).
+ *  - SA110 Notes 2026 (HMRC tax calculation notes for 2025/26): the High Income Child Benefit Charge is
+ *    part of the income tax used for payments on account (boxes A277, A328, A356); student loan
+ *    repayments are not (A333, A334). Unearned income counts for a student loan only when it is over
+ *    £2,000 in all (boxes K30 to K32, and CSLM16035).
  */
+import { CHILD_BENEFIT_ELDEST, CHILD_BENEFIT_LAST_YEAR, CHILD_BENEFIT_OTHER, CHILD_BENEFIT_WEEKS, childBenefitChargePercent } from './child-benefit'
+import { STUDENT_LOAN_PLANS, type PlanId } from './second-job'
 
 // ---------------------------------------------------------------------------------------------
 // Income tax and Class 4 NI (rUK bands frozen to April 2031, so 2025/26 and 2026/27 match)
@@ -82,6 +88,10 @@ export interface SaYear {
   class2Weekly: number
   /** Basic, higher, additional rate on dividends (gov.uk/tax-on-dividends), the same across the UK */
   dividendRates: [number, number, number]
+  /** Student loan thresholds for the year; Infinity where a plan collects nothing yet */
+  loanThresholds: Record<PlanId, number>
+  /** Child Benefit for the whole year: the first child, and each other child */
+  childBenefit: { first: number; other: number }
 }
 
 export const SA_YEARS: Record<SaYearId, SaYear> = {
@@ -99,6 +109,9 @@ export const SA_YEARS: Record<SaYearId, SaYear> = {
     smallProfitsThreshold: 6_845,
     class2Weekly: 3.50,
     dividendRates: [0.0875, 0.3375, 0.3935],
+    // gov.uk/guidance/previous-annual-repayment-thresholds. Plan 5 repayments only began on 6 April 2026
+    loanThresholds: { none: 0, plan1: 26_065, plan2: 28_470, plan4: 32_745, plan5: Infinity, postgrad: 21_000 },
+    childBenefit: { first: CHILD_BENEFIT_LAST_YEAR.eldest * CHILD_BENEFIT_LAST_YEAR.weeks, other: CHILD_BENEFIT_LAST_YEAR.other * CHILD_BENEFIT_LAST_YEAR.weeks },
   },
   '2026-27': {
     id: '2026-27',
@@ -114,6 +127,8 @@ export const SA_YEARS: Record<SaYearId, SaYear> = {
     smallProfitsThreshold: 7_105,
     class2Weekly: 3.65,
     dividendRates: [0.1075, 0.3575, 0.3935],
+    loanThresholds: Object.fromEntries(Object.entries(STUDENT_LOAN_PLANS).map(([k, p]) => [k, p.threshold])) as Record<PlanId, number>,
+    childBenefit: { first: CHILD_BENEFIT_ELDEST * CHILD_BENEFIT_WEEKS, other: CHILD_BENEFIT_OTHER * CHILD_BENEFIT_WEEKS },
   },
 }
 
@@ -158,6 +173,13 @@ export function dividendTax(taxableOther: number, taxableDividends: number, year
   const inHigher = Math.min(charged - inBasic, Math.max(0, ADDITIONAL_THRESHOLD - Math.max(used, BASIC_BAND)))
   return inBasic * basic + inHigher * higher + (charged - inBasic - inHigher) * additional
 }
+
+/** Rent, savings and dividends count for a student loan only when together they are over this (CSLM16035). Pensions always count (SI 2009/470 reg 29(5)) */
+export const LOAN_UNEARNED_LIMIT = 2_000
+
+/** Student loan repayment for the year on the income that counts, rounded down to whole pounds */
+export const studentLoanDue = (income: number, plan: PlanId, year: SaYearId): number =>
+  Math.floor(Math.max(0, income - SA_YEARS[year].loanThresholds[plan]) * STUDENT_LOAN_PLANS[plan].rate)
 
 export function class4(profit: number): number {
   const p = Math.max(0, profit)
@@ -231,6 +253,11 @@ export interface SaBillInput {
   scottish?: boolean
   /** Over State Pension age on 6 April of the year: no Class 4 (gov.uk/tax-national-insurance-after-state-pension-age) */
   overPensionAge?: boolean
+  loanPlan?: PlanId
+  /** Student loan already taken from pay by an employer */
+  loanDeducted?: number
+  /** Child Benefit received in the year, if this person has the higher income of a couple */
+  childBenefit?: number
 }
 
 export interface SaBill {
@@ -247,10 +274,14 @@ export interface SaBill {
   /** Personal Allowance taken from other income and set against dividends, because the whole bill is smaller that way */
   allowanceMoved: number
   class4: number
-  /** Income tax, dividend tax and Class 4 NI */
+  /** High Income Child Benefit Charge: income tax, so it counts towards payments on account */
+  childBenefitCharge: number
+  /** Student loan repayment left after what the employer took. Not in totalTax or payments on account */
+  studentLoan: number
+  /** Income tax, dividend tax, Class 4 NI and any Child Benefit charge */
   totalTax: number
   taxDeducted: number
-  /** Tax for the year collected through Self Assessment */
+  /** Tax and student loan for the year collected through Self Assessment */
   bill: number
   poaPaid: number
   /** What is left for 31 January (negative: overpaid) */
@@ -261,7 +292,7 @@ export interface SaBill {
   /** Overpayment left to refund after the January payment on account (gov.uk/self-assessment-tax-returns/getting-tax-refund) */
   refundLeft: number
   dueJuly: number
-  /** Profit less income tax and Class 4, only meaningful when profit is the only income */
+  /** Profit less all tax and student loan, only meaningful when profit is the only income */
   takeHome: number
   effectiveRate: number
   class2Voluntary: boolean
@@ -282,16 +313,20 @@ export function saBill(input: SaBillInput): SaBill {
   // most (ITA 2007 s25(2)), so part of it moves to dividends when filling the basic-rate band with other income is cheaper
   const taxableOther = Math.max(0, profit + otherIncome - pa)
   const taxWith = (other: number) => [incomeTaxOnTaxable(other, !!input.scottish, input.year), dividendTax(other, taxable - other, input.year)]
-  const filled = Math.min(BASIC_BAND, taxable - DIVIDEND_ALLOWANCE)
-  const canFill = filled > taxableOther && filled <= profit + otherIncome
+  const filled = Math.min(BASIC_BAND, taxable - DIVIDEND_ALLOWANCE, profit + otherIncome)
+  const canFill = filled > taxableOther
   const [incomeTax, divTax] = [taxWith(taxableOther), ...(canFill ? [taxWith(filled)] : [])].reduce((a, b) => (b[0] + b[1] < a[0] + a[1] ? b : a))
   const allowanceMoved = incomeTax > taxWith(taxableOther)[0] ? filled - taxableOther : 0
   const c4 = input.overPensionAge ? 0 : class4(profit)
-  const totalTax = incomeTax + divTax + c4
+  // 1% for every whole £200 over £60,000, on the benefit in whole pounds (ITEPA 2003 s681C)
+  const childBenefitCharge = Math.floor((Math.floor(Math.max(0, input.childBenefit ?? 0)) * childBenefitChargePercent(totalIncome)) / 100)
+  const loanIncome = profit + otherIncome + (dividends > LOAN_UNEARNED_LIMIT ? dividends : 0)
+  const studentLoan = Math.max(0, studentLoanDue(loanIncome, input.loanPlan ?? 'none', input.year) - Math.max(0, input.loanDeducted ?? 0))
+  const totalTax = incomeTax + divTax + c4 + childBenefitCharge
   const poa = paymentsOnAccount(totalTax, taxDeducted)
-  const bill = poa.relevant
+  const bill = Math.max(0, totalTax + studentLoan - taxDeducted)
   // PAYE above the year's tax is repaid through the return too, so it is not floored at zero here
-  const balancing = totalTax - taxDeducted - poaPaid
+  const balancing = totalTax + studentLoan - taxDeducted - poaPaid
   // to the penny, so an overpayment that exactly covers the payment on account leaves 0
   const january = Math.round((balancing + poa.each) * 100) / 100
   return {
@@ -306,6 +341,8 @@ export function saBill(input: SaBillInput): SaBill {
     dividendTax: divTax,
     allowanceMoved,
     class4: c4,
+    childBenefitCharge,
+    studentLoan,
     totalTax,
     taxDeducted,
     bill,
@@ -315,7 +352,7 @@ export function saBill(input: SaBillInput): SaBill {
     dueJanuary: Math.max(0, january),
     refundLeft: Math.max(0, -january),
     dueJuly: poa.each,
-    takeHome: profit - totalTax,
+    takeHome: profit - totalTax - studentLoan,
     effectiveRate: totalIncome > 0 ? (totalTax / totalIncome) * 100 : 0,
     class2Voluntary: profit > 0 && profit < year.smallProfitsThreshold,
   }

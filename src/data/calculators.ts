@@ -282,7 +282,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'pay',
     icon: 'Banknote',
     keywords: ['hourly rate', 'annual salary', 'salary conversion', 'hourly to annual'],
-    metaTitle: 'Hourly to Salary Calculator UK — Annual Pay Converter',
+    metaTitle: 'Hourly to Salary and Salary to Hourly Calculator UK',
     priority: 2,
   },
   {
@@ -303,7 +303,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'pay',
     icon: 'Banknote',
     keywords: ['redundancy', 'redundancy pay', 'statutory redundancy', 'redundancy calculator'],
-    metaTitle: 'UK Redundancy Pay Calculator 2026/27 — Statutory £751/week Cap',
+    metaTitle: 'Redundancy Pay and Tax Calculator UK 2026/27',
     priority: 1,
     financialYear: '2026-27',
   },
@@ -582,7 +582,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'calorie-calculator',
     title: 'Calorie Calculator (TDEE)',
-    description: 'Calculate your Total Daily Energy Expenditure and recommended calorie intake for weight loss, maintenance or gain.',
+    description: 'How many calories do you need a day to maintain, lose or gain weight? Work out your TDEE from your age, sex, height, weight and activity level.',
     category: 'health',
     icon: 'Heart',
     keywords: ['calorie calculator', 'TDEE', 'daily calories', 'calorie intake'],
@@ -674,21 +674,21 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'energy-bill-calculator',
     title: 'Energy Bill Calculator',
-    description: 'Estimate your annual gas and electricity bills at Ofgem price cap rates, with monthly and daily costs and the standing charge for each fuel.',
+    description: 'Estimate your yearly gas and electricity bill at the Ofgem price cap, with the price per kWh and standing charge for each fuel and the cost a month and a day.',
     category: 'energy',
     icon: 'Zap',
     keywords: ['energy bill', 'gas bill', 'electricity bill', 'Ofgem', 'price cap'],
-    metaTitle: 'UK Energy Bill Calculator — Price Cap',
+    metaTitle: 'Energy Bill Calculator UK: Price Cap and Price per kWh',
     priority: 1,
   },
   {
     slug: 'solar-panel-calculator',
     title: 'Solar Panel Savings Calculator',
-    description: 'Calculate solar panel payback period, annual savings and 25-year return on investment.',
+    description: 'What solar panels cost, what they save a year and how long they take to pay back, by region, roof direction and system size, with export income.',
     category: 'energy',
     icon: 'Zap',
     keywords: ['solar panels', 'solar savings', 'solar payback', 'renewable energy'],
-    metaTitle: 'Solar Panel Calculator UK — Savings & Payback',
+    metaTitle: 'Solar Panel Calculator UK: Cost, Savings and Payback',
     priority: 2,
   },
 
@@ -722,7 +722,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'tile-calculator',
     title: 'Tile Calculator: Tiles and Boxes Needed',
-    description: 'Calculate how many tiles you need for walls or floors. Accounts for grout gaps and wastage.',
+    description: 'Work out how many tiles and boxes you need for a wall or floor, with grout gaps and waste. Plus tiles per m², adhesive, grout and tiling costs.',
     category: 'building',
     icon: 'Hammer',
     keywords: ['tiles', 'tile calculator', 'wall tiles', 'floor tiles'],
@@ -790,7 +790,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'health',
     icon: 'Heart',
     keywords: ['pregnancy', 'due date', 'pregnancy calculator', 'maternity'],
-    metaTitle: 'Pregnancy Due Date Calculator — UK Health Calculator',
+    metaTitle: 'Pregnancy Due Date Calculator UK: LMP, Conception or IVF',
     priority: 2,
   },
   {
@@ -885,7 +885,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'tools',
     icon: 'Wrench',
     keywords: ['wedding budget', 'wedding cost', 'wedding planner', 'wedding calculator', 'wedding cost calculator', 'wedding planning', 'wedding price', 'cost per guest'],
-    metaTitle: 'UK Wedding Budget Calculator',
+    metaTitle: 'UK Wedding Budget Calculator and Cost Breakdown',
     priority: 2,
   },
 
@@ -1123,7 +1123,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'energy',
     icon: 'Zap',
     keywords: ['heat pump', 'ASHP', 'heat pump cost', 'boiler replacement', 'green heating'],
-    metaTitle: 'Heat Pump Calculator UK — Running Cost',
+    metaTitle: 'Heat Pump Calculator UK: Cost vs Gas or Oil Boiler',
     priority: 2,
   },
   // SAVINGS (additional)
@@ -1182,11 +1182,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'standard-deviation-calculator',
     title: 'Standard Deviation Calculator',
-    description: 'Calculate standard deviation, variance, mean, median, min, max and range from a set of numbers.',
+    description: 'Paste your numbers to get the sample and population standard deviation, variance, mean and median, with the working. Takes frequency tables too.',
     category: 'math',
     icon: 'Calculator',
     keywords: ['standard deviation', 'variance', 'statistics', 'mean', 'median'],
-    metaTitle: 'Standard Deviation Calculator — Statistics',
+    metaTitle: 'Standard Deviation Calculator: Sample and Population',
     priority: 1,
   },
   // EDUCATION (additional)
@@ -1219,7 +1219,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'auto',
     icon: 'Car',
     keywords: ['speeding fine', 'speed fine', 'penalty points', 'speeding ticket', 'driving ban'],
-    metaTitle: 'Speed Fine Calculator UK (£100-£2,500)',
+    metaTitle: 'Speeding Fine Calculator UK: Fine, Points and Ban',
     priority: 2,
   },
   {
@@ -1270,7 +1270,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     category: 'farming',
     icon: 'Wheat',
     keywords: ['crop yield', 'harvest', 'vegetable yield', 'allotment'],
-    metaTitle: 'Crop Yield Calculator UK',
+    metaTitle: 'Crop Yield Calculator UK: Per Hectare, Acre or m²',
     priority: 2,
   },
   // BUSINESS (additional)
@@ -1500,7 +1500,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'equity-release-calculator',
     title: 'Equity Release Calculator',
-    description: 'Estimate how much you could release from your home and see how the debt grows over time with compound interest.',
+    description: 'Estimate how much you could release from your home and see how the debt grows with compound interest. No name, email or phone number needed.',
     category: 'mortgage',
     icon: 'Home',
     keywords: ['equity release', 'lifetime mortgage', 'release equity', 'over 55'],
@@ -1596,7 +1596,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'overtime-calculator',
     title: 'Overtime Pay Calculator',
-    description: 'Overtime pay at time-and-a-half, double time or a custom multiplier from your salary and hours, with the extra tax and NI it costs, Scottish rates included.',
+    description: 'Overtime pay at time-and-a-half, double time or a custom multiplier, from your salary or hourly rate, with the extra tax and NI it costs, Scottish rates included.',
     category: 'pay',
     icon: 'Banknote',
     keywords: ['overtime', 'overtime pay', 'time and a half', 'double time', 'extra hours'],
@@ -1617,7 +1617,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'childcare-cost-calculator',
     title: 'Childcare Costs Calculator (Tax-Free Childcare)',
-    description: 'Calculate childcare costs with Tax-Free Childcare and 30 hours free entitlement.',
+    description: 'Work out your childcare bill after Tax-Free Childcare, worth up to £2,000 a year for each child, and the funded hours in England, Scotland and Wales.',
     category: 'benefits',
     icon: 'Shield',
     keywords: ['childcare', 'tax free childcare', '30 hours free', 'nursery costs', 'childminder'],
@@ -1658,11 +1658,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'driving-test-cost-calculator',
     title: 'Driving Test Cost Calculator',
-    description: 'Calculate the total cost of learning to drive — lessons, theory test, practical test and provisional licence.',
+    description: 'The theory test costs £23 and the practical test £62 on a weekday or £75 at other times. Add your lessons and licence to see what learning to drive will cost.',
     category: 'auto',
     icon: 'Car',
     keywords: ['driving test', 'driving lessons', 'learn to drive', 'provisional licence', 'DVSA'],
-    metaTitle: 'UK Driving Test Cost Calculator',
+    metaTitle: 'Theory Test and Driving Test Cost UK + Calculator',
     priority: 2,
   },
   {
@@ -1697,26 +1697,26 @@ export const CALCULATORS: CalculatorMeta[] = [
   // ENERGY (additional)
   { slug: 'water-bill-calculator', title: 'Water Bill Calculator', description: 'Average water bill by company for 2026/27, plus a water meter calculator: real tariffs, your likely bill, and whether a meter would save you money.', category: 'energy', icon: 'Zap', keywords: ['water bill', 'average water bill', 'water rates', 'metered water', 'sewerage', 'Scottish Water charges', 'water bill by company'], priority: 2 , metaTitle: 'Average Water Bill UK 2026/27 by Company + Calculator' },
   // MORTGAGE (additional)
-  { slug: 'buy-to-let-yield-calculator', title: 'Rental Yield Calculator (Buy-to-Let)', description: 'Work out gross and net rental yield on a UK buy-to-let, then cash flow after mortgage interest and the return on the cash you put in, including Stamp Duty.', category: 'mortgage', icon: 'Home', keywords: ['rental yield', 'buy to let', 'BTL yield', 'rental return', 'property investment', 'BTL', 'gross yield', 'net yield', 'rental yield calculator'], priority: 2, metaTitle: 'Rental Yield Calculator UK: Gross, Net and After Tax' },
+  { slug: 'buy-to-let-yield-calculator', title: 'Rental Yield Calculator (Buy-to-Let)', description: 'Work out gross and net rental yield on a UK buy-to-let, then cash flow after mortgage interest and the return on the cash you put in, including Stamp Duty.', category: 'mortgage', icon: 'Home', keywords: ['rental yield', 'buy to let', 'BTL yield', 'rental return', 'property investment', 'BTL', 'gross yield', 'net yield', 'rental yield calculator'], priority: 2, metaTitle: 'Buy-to-Let Rental Yield Calculator: Gross, Net, After Tax' },
   { slug: 'ltv-calculator', title: 'Loan-to-Value (LTV) Calculator', description: 'Work out your loan-to-value (LTV) and the deposit you need to reach the 95%, 90%, 85%, 80%, 75% or 60% band, with average mortgage rates by deposit.', category: 'mortgage', icon: 'Home', keywords: ['LTV', 'loan to value', 'equity', 'mortgage ratio'], priority: 2, metaTitle: 'LTV Calculator UK — Loan-to-Value Ratio & Rate Tiers' },
   { slug: 'stamp-duty-additional-property-calculator', title: 'Stamp Duty Additional Property Calculator', description: 'Work out Stamp Duty on a buy-to-let or second home in England and Northern Ireland, with the 5% surcharge on every band and the extra over a main home.', category: 'tax', icon: 'Receipt', keywords: ['additional property', 'second home stamp duty', 'BTL stamp duty', '5% surcharge'], priority: 2 , metaTitle: 'Additional Property Stamp Duty 2026/27 (+5% Surcharge)' },
   { slug: 'remortgage-calculator', title: 'Remortgage Calculator', description: 'Compare your mortgage with a new deal after fees and any early repayment charge, and see your loan-to-value and how much more you could borrow.', category: 'mortgage', icon: 'Home', keywords: ['remortgage', 'switch mortgage', 'mortgage renewal', 'save on mortgage', 'remortgage ltv', 'release equity'], priority: 1 , metaTitle: 'Remortgage Calculator UK: Savings, LTV, Extra Borrowing' },
   { slug: 'debt-to-income-calculator', title: 'Debt-to-Income Ratio Calculator', description: 'Work out your debt-to-income ratio from gross monthly income and debt payments, with and without the mortgage, and see how lenders are likely to view it.', category: 'mortgage', icon: 'Home', keywords: ['debt to income', 'DTI', 'affordability', 'lending ratio'], priority: 2 , metaTitle: 'Debt-to-Income Ratio Calculator UK' },
   // LOANS (additional)
-  { slug: 'apr-calculator', title: 'APR Calculator — True Interest Rate', description: 'Work out the true APR of any loan from the monthly payment, the total repaid or a flat rate, including upfront fees, with the spreadsheet formula to check it.', category: 'loans', icon: 'CreditCard', keywords: ['APR', 'annual percentage rate', 'how to calculate APR', 'APR from monthly payment', 'flat rate to APR', 'true cost', 'interest rate'], priority: 2 , metaTitle: 'APR Calculator UK: How to Work Out APR From Monthly Payments' },
+  { slug: 'apr-calculator', title: 'APR Calculator — True Interest Rate', description: 'Work out the APR of a loan from the monthly payment, the total repaid or a flat rate, fees included, or convert a monthly interest rate to an APR and back.', category: 'loans', icon: 'CreditCard', keywords: ['APR', 'annual percentage rate', 'how to calculate APR', 'APR from monthly payment', 'flat rate to APR', 'true cost', 'interest rate'], priority: 2 , metaTitle: 'APR Calculator UK: How to Work Out APR From Monthly Payments' },
   { slug: 'bnpl-calculator', title: 'Buy Now Pay Later Calculator', description: 'Calculate BNPL instalments for Pay in 3, Pay in 4 and interest-bearing plans, with late fees and your total monthly BNPL commitment.', category: 'loans', icon: 'CreditCard', keywords: ['BNPL', 'buy now pay later', 'Klarna', 'Clearpay', 'instalments'], priority: 2 , metaTitle: 'Buy Now Pay Later (BNPL) Cost Calculator UK' },
   // PENSION (additional)
   // TOOLS (additional)
   { slug: 'temperature-converter', noindex: true, title: 'Temperature Converter', description: 'Convert between Celsius, Fahrenheit and Kelvin instantly. Includes common temperature reference points and conversion formulas.', category: 'tools', icon: 'Wrench', keywords: ['temperature', 'celsius', 'fahrenheit', 'kelvin', 'convert temperature'], priority: 2 , metaTitle: 'Temperature Converter — Celsius/Fahrenheit' },
   { slug: 'length-converter', title: 'Length Converter — Metric & Imperial', description: 'Convert metres to feet and inches, cm to inches, mm, km, yards and miles. Type 2.4 m or 5\'10" and get every unit, with a chart from 1 m to 100 m.', category: 'tools', icon: 'Wrench', keywords: ['length converter', 'feet to metres', 'inches to cm', 'miles to km'], priority: 2 , metaTitle: 'Length Converter: Metres to Feet and Inches, cm, mm' },
   { slug: 'area-converter', noindex: true, title: 'Area Converter (m² / ft² / acres)', description: 'Convert between square metres, square feet, acres, hectares and more. Includes all common UK area units with instant results.', category: 'tools', icon: 'Wrench', keywords: ['area converter', 'square feet', 'acres', 'hectares', 'square metres'], priority: 2 , metaTitle: 'Area Converter UK — m²/Sq Ft/Acres' },
-  { slug: 'cooking-converter', noindex: true, title: 'Cooking Measurement Converter', description: 'Convert between ml, cups, tablespoons, pints and ounces. Includes gas mark to °C/°F chart.', category: 'tools', icon: 'Wrench', keywords: ['cooking converter', 'cups to ml', 'tablespoon', 'gas mark', 'recipe converter'], priority: 2 , metaTitle: 'UK Cooking Converter — Imperial/Metric' },
+  { slug: 'cooking-converter', title: 'Cooking Measurement Converter', description: 'Convert cups, spoons, ml, pints and ounces, and turn cups of flour, sugar or butter into grams. Includes a gas mark chart in °C and °F.', category: 'tools', icon: 'Wrench', keywords: ['cooking converter', 'cups to ml', 'tablespoon', 'gas mark', 'recipe converter'], priority: 2 , metaTitle: 'UK Cooking Converter — Imperial/Metric' },
   { slug: 'timezone-converter', noindex: true, title: 'Time Zone Converter', description: 'Convert a time on any date between 22 world time zones, with daylight saving applied. See all zones at a glance.', category: 'tools', icon: 'Wrench', keywords: ['timezone', 'time zone', 'world clock', 'time difference'], priority: 2 , metaTitle: 'UK Time Zone Converter — GMT/BST' },
   // IMMIGRATION (additional)
   { slug: 'ilr-calculator', title: 'ILR Eligibility Calculator', description: 'Check when you can apply for ILR, from your route, start date and absences, with the 10-year Skilled Worker rule from 27 January 2027.', category: 'immigration', icon: 'Globe', keywords: ['ILR', 'indefinite leave', 'settlement', 'permanent residence'], priority: 1 , metaTitle: 'UK ILR Calculator 2027: 5-Year or 10-Year Rule?' },
   // HEALTH (additional)
   { slug: 'steps-to-miles-calculator', noindex: true, title: 'Steps to Miles/Km Calculator', description: 'Convert steps to miles, kilometres, walking time and calories from your height, gender and weight.', category: 'health', icon: 'Heart', keywords: ['steps', 'steps to miles', 'walking distance', 'step counter', 'pedometer'], priority: 2 , metaTitle: 'Steps to Miles Calculator UK' },
-  { slug: 'heart-rate-zone-calculator', title: 'Heart Rate Zone Calculator', description: 'Calculate your 5 heart rate training zones using the Karvonen formula with resting heart rate.', category: 'health', icon: 'Heart', keywords: ['heart rate zones', 'training zones', 'max heart rate', 'Karvonen', 'cardio zones'], priority: 2 , metaTitle: 'Heart Rate Zone Calculator — Training Zones' },
+  { slug: 'heart-rate-zone-calculator', title: 'Heart Rate Zone Calculator', description: 'Work out your heart rate zones 1 to 5 in beats per minute from your age, with or without your resting heart rate. Includes Zone 2 and a table by age.', category: 'health', icon: 'Heart', keywords: ['heart rate zones', 'training zones', 'max heart rate', 'Karvonen', 'cardio zones'], priority: 2 , metaTitle: 'Heart Rate Zone Calculator UK: Zones 1 to 5 by Age' },
   // MATH (additional)
   { slug: 'probability-calculator', title: 'Probability Calculator', description: 'A 1 in 13,000 chance is 0.0077%. Convert any chance to a percentage, then see the odds over 100 tries, twice in a row, for two events, nCr and nPr.', category: 'math', icon: 'Calculator', keywords: ['probability', 'combinations', 'permutations', 'nCr', 'nPr', 'odds', '1 in 1000 chance', 'chance to percentage'], priority: 2 , metaTitle: 'Probability Calculator: 1 in N Chance to Percent' },
   // TAX
@@ -1730,10 +1730,10 @@ export const CALCULATORS: CalculatorMeta[] = [
   // EDUCATION
   { slug: 'student-maintenance-loan-calculator', title: 'Student Maintenance Loan Calculator', description: 'How much maintenance loan will I get? England 2026/27: up to £10,830 away from home, £14,135 in London, £9,118 at home, less on household income over £25,000.', category: 'education', icon: 'GraduationCap', keywords: ['maintenance loan', 'student loan', 'student finance', 'living costs loan'], priority: 1 , metaTitle: 'Maintenance Loan Calculator 2026/27: Up to £14,135 a Year' },
   // ENERGY
-  { slug: 'boiler-replacement-calculator', title: 'Boiler Replacement Cost Calculator', description: 'Compare old vs new boiler efficiency. Calculate installation cost, annual savings and payback period.', category: 'energy', icon: 'Zap', keywords: ['boiler', 'boiler replacement', 'gas boiler', 'new boiler cost'], priority: 2 , metaTitle: 'Boiler Replacement Cost Calculator UK' },
+  { slug: 'boiler-replacement-calculator', title: 'Boiler Replacement Cost Calculator', description: 'A new gas combi costs about £2,300 to £3,000 fitted in 2026, more if you change boiler type. See what yours would cost, save a year and take to pay back.', category: 'energy', icon: 'Zap', keywords: ['boiler', 'boiler replacement', 'gas boiler', 'new boiler cost'], priority: 2 , metaTitle: 'Boiler Replacement Cost Calculator UK' },
   { slug: 'double-glazing-calculator', title: 'Double Glazing Savings Calculator', description: 'Work out what double, triple or secondary glazing costs for your number of windows, with the yearly saving and payback on double glazing.', category: 'energy', icon: 'Zap', keywords: ['double glazing', 'windows', 'energy saving', 'UPVC'], priority: 2 , metaTitle: 'Double, Triple & Secondary Glazing Cost Calculator UK' },
   // HEALTH
-  { slug: 'weight-loss-calculator', title: 'Weight Loss Calculator', description: 'Find the daily calorie deficit to lose 0.5 to 1 kg a week safely, how much to eat, and when you could reach your target weight. Kg or stone.', category: 'health', icon: 'Heart', keywords: ['weight loss', 'lose weight', 'diet calculator', 'calorie deficit'], priority: 2 , metaTitle: 'Calorie Deficit Calculator UK: Weight Loss Planner' },
+  { slug: 'weight-loss-calculator', title: 'Weight Loss Calculator', description: 'Find the calorie deficit to lose 0.5 to 1 kg a week safely, or to reach your target weight by a date, and how much to eat a day. Kg or stone.', category: 'health', icon: 'Heart', keywords: ['weight loss', 'lose weight', 'diet calculator', 'calorie deficit'], priority: 2 , metaTitle: 'Calorie Deficit Calculator UK: Weight Loss Planner' },
   { slug: 'protein-intake-calculator', title: 'Protein Intake Calculator', description: 'How much protein do you need a day? Enter your weight in kg or stone, your age and goal to see a range based on UK guidance, with a table by weight.', category: 'health', icon: 'Heart', keywords: ['protein', 'protein intake', 'daily protein', 'macros', 'muscle building'], priority: 2 , metaTitle: 'Protein Calculator UK: How Much Do You Need a Day?' },
   { slug: 'ovulation-calculator', noindex: true, title: 'Ovulation Calculator', description: 'Estimate your ovulation date and six-day fertile window from your last period and cycle length, for this cycle and the next two. Not for contraception.', category: 'health', icon: 'Heart', keywords: ['ovulation', 'fertile window', 'conception', 'period tracker', 'fertility'], priority: 2 , metaTitle: 'Ovulation Calculator UK — Fertile Window' },
   // AUTO
@@ -1787,7 +1787,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'divorce-settlement-calculator', title: 'Divorce Financial Settlement Calculator', description: 'Estimate how the home, savings, debts and pensions might be split in a divorce, and what it would take to keep the house and buy out your ex.', category: 'legal', icon: 'Scale', keywords: ['divorce settlement', 'financial split', 'matrimonial assets', 'divorce calculator'], priority: 2 , metaTitle: 'UK Divorce Settlement Calculator' },
   { slug: 'uk-citizenship-calculator', title: 'UK Citizenship Eligibility Calculator', description: 'Find the earliest date you can apply for British citizenship, from your arrival and ILR dates. Checks absences and shows the full £1,839 cost.', category: 'immigration', icon: 'Globe', keywords: ['citizenship', 'naturalisation', 'British citizenship', 'citizenship cost'], priority: 2 , metaTitle: 'UK Citizenship Eligibility and Cost Calculator' },
   { slug: 'free-school-meals-calculator', title: 'Free School Meals Eligibility Calculator', description: 'Check if your children qualify for free school meals. See annual savings and qualifying benefits.', category: 'benefits', icon: 'Shield', keywords: ['free school meals', 'FSM', 'school dinners', 'pupil premium'], priority: 2 , metaTitle: 'Free School Meals Eligibility Calculator UK 2026/27' },
-  { slug: 'loft-conversion-calculator', title: 'Loft Conversion Cost Calculator', description: 'Estimate loft conversion costs by type (Velux, dormer, hip-to-gable, mansard). See ROI and value added.', category: 'building', icon: 'Hammer', keywords: ['loft conversion', 'attic conversion', 'dormer', 'loft extension'], priority: 2 , metaTitle: 'Loft Conversion Cost Calculator UK' },
+  { slug: 'loft-conversion-calculator', title: 'Loft Conversion Cost Calculator', description: 'Estimate the cost of a Velux, dormer, hip-to-gable or mansard loft conversion, and compare it with the value an extra bedroom or bathroom adds.', category: 'building', icon: 'Hammer', keywords: ['loft conversion', 'attic conversion', 'dormer', 'loft extension'], priority: 2 , metaTitle: 'Loft Conversion Cost and Value Calculator UK' },
   { slug: 'extension-cost-calculator', title: 'Extension Cost Calculator', description: 'Estimate home extension costs per m² for single/double storey, side return and wrap-around extensions.', category: 'building', icon: 'Hammer', keywords: ['extension cost', 'house extension', 'rear extension', 'building costs'], priority: 2 , metaTitle: 'House Extension Cost Calculator UK' },
   { slug: 'childcare-entitlement-calculator', title: '30 Hours Free Childcare Calculator', description: 'Funded childcare hours in England by child age and household: 30 hours for working parents from 9 months, 15 universal or on benefits, plus Tax-Free Childcare.', category: 'benefits', icon: 'Shield', keywords: ['30 hours', 'free childcare', 'childcare entitlement', '15 hours', 'working parents'], priority: 1 , metaTitle: 'Childcare Entitlement Calculator England 2026/27 (30 Hrs)' },
   { slug: 'stock-unit-calculator', title: 'Livestock Unit (GLU) Calculator', description: 'Count livestock units for cattle, sheep, goats and horses with the official values for England, Wales or Scotland, and work out your stocking rate per hectare.', category: 'farming', icon: 'Wheat', keywords: ['stock units', 'livestock units', 'grazing livestock units', 'GLU', 'stocking rate', 'cattle sheep'], priority: 2 , metaTitle: 'Livestock Unit Calculator UK — GLU and Stocking Rate' },
@@ -1808,7 +1808,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'employers-liability-calculator', title: "Employers' Liability Insurance Calculator", description: "What does employers' liability insurance cost? Published example prices run from £60 to £750 a year for one to five staff. Work out yours from the wage bill.", category: 'insurance', icon: 'ShieldCheck', keywords: ['employers liability', 'EL insurance', 'business insurance', 'employee insurance'], priority: 2 , metaTitle: 'Employers\' Liability Insurance Cost Calculator UK' },
   { slug: 'car-insurance-estimate-calculator', title: 'Car Insurance Estimate Calculator', description: 'How much will my car insurance be? A free UK estimate by age, area, no-claims years, insurance group, cover and mileage, with no personal details needed.', category: 'insurance', icon: 'ShieldCheck', keywords: ['car insurance', 'motor insurance', 'NCB', 'insurance group', 'insurance quote', 'average car insurance', 'young driver insurance'], priority: 1 , metaTitle: 'Car Insurance Estimate Calculator UK: No Personal Details', related: ['driving-test-cost-calculator', 'car-tax-calculator', 'car-finance-calculator', 'fuel-cost-calculator'] },
   { slug: 'home-insurance-calculator', title: 'Home Insurance Cost Calculator', description: 'Average UK home insurance is £389 a year for buildings and contents. See prices by home type and bedrooms, and check your cover would pay a claim in full.', category: 'insurance', icon: 'ShieldCheck', keywords: ['home insurance', 'buildings insurance', 'contents insurance', 'house insurance'], priority: 2 , metaTitle: 'Average Home Insurance Cost UK 2026' },
-  { slug: 'critical-illness-calculator', title: 'Critical Illness Cover Calculator', description: 'Estimate critical illness insurance premiums over 25 years by age, cover amount, type of cover and smoker status.', category: 'insurance', icon: 'ShieldCheck', keywords: ['critical illness', 'CI cover', 'serious illness', 'cancer cover'], priority: 2 , metaTitle: 'Critical Illness Cover Calculator UK' },
+  { slug: 'critical-illness-calculator', title: 'Critical Illness Cover Calculator', description: 'Work out how much critical illness cover you need and what it costs a month, from published quotes by age, type of cover and smoker status.', category: 'insurance', icon: 'ShieldCheck', keywords: ['critical illness', 'CI cover', 'serious illness', 'cancer cover'], priority: 2 , metaTitle: 'Critical Illness Cover: How Much You Need and What It Costs' },
   // AUTO
   { slug: 'ev-savings-calculator', title: 'EV vs Petrol Running Cost Calculator', description: 'Compare the yearly running cost of an electric car and a petrol one: charging at home and in public, fuel, servicing, car tax and the planned eVED, over five years.', category: 'auto', icon: 'Car', keywords: ['EV vs petrol', 'electric car savings', 'EV running cost', 'petrol vs electric'], priority: 1, metaTitle: 'EV vs Petrol Running Cost Calculator UK' },
   // TAX
@@ -1817,7 +1817,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // EDUCATION
   { slug: 'weighted-grade-calculator', title: 'Weighted Grade Calculator: Average and Mark Needed', description: 'Weighted average from coursework, exams or module credits, and the mark you still need for a First, 2:1, 2:2 or your own target, in percentages or raw marks.', category: 'education', icon: 'GraduationCap', keywords: ['weighted grade', 'weighted average', 'what mark do I need', 'final exam mark', 'module grades', 'assessment weighting', 'exam score', 'raw marks', 'marks needed'], related: ['degree-classification-calculator', 'a-level-grade-calculator', 'ucas-points-calculator', 'gcse-grade-calculator'], priority: 2 , metaTitle: 'Weighted Grade Calculator UK: What Mark Do I Need?' },
   // IMMIGRATION
-  { slug: 'cost-of-living-comparison-calculator', title: 'UK Cost of Living Comparison', description: 'Compare the cost of living in two UK cities: rent, food, travel, bills and Council Tax, and the salary that leaves you as well off.', category: 'tools', icon: 'Globe', keywords: ['cost of living', 'city comparison', 'relocation', 'UK cities'], priority: 2 , metaTitle: 'UK Cost of Living Comparison Calculator' },
+  { slug: 'cost-of-living-comparison-calculator', title: 'UK Cost of Living Comparison', description: 'Compare the cost of living in two UK cities: rent, food, travel, bills and Council Tax, and the salary that leaves you as well off.', category: 'tools', icon: 'Globe', keywords: ['cost of living', 'city comparison', 'relocation', 'UK cities'], priority: 2 , metaTitle: 'Cost of Living Comparison Calculator: 12 UK Cities' },
   // PENSION
   { slug: 'pension-annual-allowance-calculator', title: 'Pension Annual Allowance Calculator', description: 'Work out the unused pension allowance you can carry forward from the last 3 years, your 2026/27 annual allowance with taper or MPAA, and any tax charge.', category: 'pension', icon: 'PiggyBank', keywords: ['annual allowance', 'pension limit', 'taper', 'MPAA', 'pension tax charge'], priority: 2, financialYear: '2026-27', metaTitle: 'Pension Carry Forward & Annual Allowance Calculator 2026/27' },
   { slug: 'state-pension-age-calculator', title: 'State Pension Age Calculator', description: 'Find your State Pension age and the exact date you reach it from your date of birth, including the 2026 to 2028 rise to 67, with days remaining.', category: 'pension', icon: 'PiggyBank', keywords: ['state pension age', 'SPA', 'pension age', 'when can I retire'], priority: 1, metaTitle: 'UK State Pension Age Calculator — Check Your Pension Date' },
@@ -1838,7 +1838,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // LOANS
   { slug: 'student-loan-interest-calculator', title: 'Student Loan Interest Calculator', description: 'Student loan interest is 4.1% on Plans 1, 4 and 5, 4.1% to 6% on Plan 2 and 6% on Postgraduate Loans. Enter your balance and pay to see what it adds.', category: 'loans', icon: 'CreditCard', keywords: ['student loan interest', 'RPI', 'loan balance', 'interest rate'], priority: 2 , metaTitle: 'Student Loan Interest Rates 2026/27 and Calculator UK' },
   { slug: 'debt-consolidation-calculator', title: 'Debt Consolidation Calculator', description: 'Compare current debt payments vs a consolidation loan. See if you save on monthly payments and total interest.', category: 'loans', icon: 'CreditCard', keywords: ['debt consolidation', 'combine debts', 'consolidation loan', 'one payment'], priority: 2 , metaTitle: 'Debt Consolidation Calculator UK' },
-  { slug: 'postgraduate-loan-calculator', title: 'Postgraduate Loan Repayment Calculator', description: 'Calculate postgraduate loan repayments at 6% above £21,000. See if your balance is growing or shrinking.', category: 'loans', icon: 'CreditCard', keywords: ['postgraduate loan', 'masters loan', 'PG loan', 'postgrad repayment'], priority: 2 , metaTitle: 'Postgraduate Loan Calculator UK 2026/27 (£21k)' },
+  { slug: 'postgraduate-loan-calculator', title: 'Postgraduate Loan Repayment Calculator', description: 'What you repay each month on a master\'s or doctoral loan at 6% above £21,000, with any undergraduate loan on top, and whether the balance falls.', category: 'loans', icon: 'CreditCard', keywords: ['postgraduate loan', 'masters loan', 'PG loan', 'postgrad repayment'], priority: 2 , metaTitle: 'Postgraduate and Master\'s Loan Repayment Calculator 2026/27' },
   // ENERGY
   { slug: 'epc-calculator', title: 'EPC Rating Improvement Calculator', description: 'Estimate your EPC rating and see which upgrades will improve it most. Includes typical costs and savings where published.', category: 'energy', icon: 'Zap', keywords: ['EPC', 'energy performance', 'EPC rating', 'energy efficiency', 'EPC improvement'], priority: 1, metaTitle: 'EPC Calculator UK — Rating Estimator' },
   // CONSTRUCTION
@@ -1887,7 +1887,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'epc-rating-comparison-calculator', title: 'EPC Band Comparison Calculator', description: 'Compare typical gas and electricity bills for EPC bands A to G, from official meter data at the price cap, with the payback on what an upgrade costs.', category: 'energy', icon: 'Zap', keywords: ['EPC comparison', 'EPC upgrade', 'energy cost', 'EPC band'], priority: 2 , metaTitle: 'EPC Rating Comparison Calculator UK' },
   // INVESTMENT
   { slug: 'help-to-save-calculator', title: 'Help to Save Calculator', description: 'Calculate Help to Save bonuses: 50% of the highest balance, up to £50 a month for 4 years and £1,200 in total, for Universal Credit claimants in work.', category: 'investment', icon: 'TrendingUp', keywords: ['help to save', 'government bonus', '50% bonus', 'low income savings'], priority: 2 , metaTitle: 'Help to Save Calculator UK — 50% Bonus' },
-  { slug: 'ns-i-savings-calculator', title: 'NS&I Savings Calculator', description: 'Choose an NS&I account or enter any rate: monthly income from Income Bonds, growth over time, AER and interest after tax.', category: 'investment', icon: 'TrendingUp', keywords: ['NS&I', 'income bonds', 'savings interest', 'compounding', 'AER', 'interest rate'], priority: 2 , metaTitle: 'NS&I Savings Calculator UK' },
+  { slug: 'ns-i-savings-calculator', title: 'NS&I Savings Calculator', description: 'Choose an NS&I account or enter any rate: monthly income from Income Bonds, growth over time, AER and interest after tax.', category: 'investment', icon: 'TrendingUp', keywords: ['NS&I', 'income bonds', 'savings interest', 'compounding', 'AER', 'interest rate'], priority: 2 , metaTitle: 'NS&I Calculator: Income Bonds, Savings Bonds, Rates' },
   // HEALTH
   { slug: 'bmi-children-calculator', title: 'BMI Calculator for Children', description: "Work out your child's BMI centile from age in months, sex, height and weight, using the UK growth reference behind NHS charts, for ages 2 to 17.", category: 'health', icon: 'Heart', keywords: ['child BMI', 'children BMI', 'child weight', 'paediatric BMI'], priority: 2 , metaTitle: 'Children\'s BMI Calculator UK — Centile' },
   // MORTGAGE
@@ -1904,7 +1904,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'pension-lump-sum-calculator', title: 'Pension Lump Sum Calculator (PCLS)', description: 'Compare taking 0-100% as lump sum. See tax-free portion, tax on excess and remaining pot for drawdown.', category: 'pension', icon: 'PiggyBank', keywords: ['pension lump sum', 'PCLS', 'tax free cash', '25% pension', 'pension withdrawal'], priority: 2 , metaTitle: 'Pension Lump Sum Calculator UK 2026/27 (25% Tax-Free)' },
   // FARMING
   { slug: 'elm-payment-calculator', title: 'ELM Payment Calculator', description: 'Calculate Sustainable Farming Incentive (SFI26) payments for common environmental actions. England, 2026 rates; £100,000 agreement cap.', category: 'farming', icon: 'Wheat', keywords: ['ELM', 'SFI', 'environmental land management', 'farming payments', 'BPS'], priority: 1 , metaTitle: 'ELM Payment Calculator 2026: SFI26 Rates, England' },
-  { slug: 'farm-tenancy-calculator', title: 'Farm Tenancy Rent Review Calculator', description: 'Compare your farm rent per hectare with Defra 2024/25 averages for England by tenancy, farm type and region, and see rent as a share of crop revenue.', category: 'farming', icon: 'Wheat', keywords: ['farm tenancy', 'rent review', 'agricultural rent', 'farm rent'], priority: 2 , metaTitle: 'Farm Tenancy Calculator UK', related: ['land-rent-per-acre-calculator', 'farm-inheritance-tax-calculator', 'farm-operating-cost-calculator'] },
+  { slug: 'farm-tenancy-calculator', title: 'Farm Tenancy Rent Review Calculator', description: 'Compare your farm rent per hectare with Defra 2024/25 averages for England by tenancy, farm type and region, and see rent as a share of crop revenue.', category: 'farming', icon: 'Wheat', keywords: ['farm tenancy', 'rent review', 'agricultural rent', 'farm rent'], priority: 2 , metaTitle: 'Farm Tenancy Calculator: Rent per Acre and Hectare', related: ['land-rent-per-acre-calculator', 'farm-inheritance-tax-calculator', 'farm-operating-cost-calculator'] },
   {
     slug: 'land-rent-per-acre-calculator',
     title: 'Land Rent per Acre Calculator',

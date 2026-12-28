@@ -1,11 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
-import { HICBC_END, HICBC_START, childBenefitCharge, childBenefitChargePercent, yearlyChildBenefit } from '@/data/child-benefit'
+import { CHILD_BENEFIT_LAST_YEAR, CHILD_BENEFIT_YEAR, HICBC_END, HICBC_START, childBenefitCharge, childBenefitChargePercent, lastYearChildBenefit, yearlyChildBenefit } from '@/data/child-benefit'
 
-function calculate(children: number, income: number, claimBenefit: boolean) {
-  const totalBenefit = yearlyChildBenefit(children)
+function calculate(children: number, income: number, claimBenefit: boolean, year: string) {
+  const totalBenefit = year === CHILD_BENEFIT_LAST_YEAR.year ? lastYearChildBenefit(children) : yearlyChildBenefit(children)
   const clawbackPct = childBenefitChargePercent(income)
-  const clawback = childBenefitCharge(income, children)
+  const clawback = childBenefitCharge(income, children, totalBenefit)
   const netBenefit = totalBenefit - clawback
   const worthClaiming = netBenefit > 0 || claimBenefit
 
@@ -18,10 +18,11 @@ function calculate(children: number, income: number, claimBenefit: boolean) {
 export default function HighIncomeChildBenefitCalculator() {
   const [children, setChildren] = useState('2')
   const [income, setIncome] = useState('70000')
+  const [year, setYear] = useState(CHILD_BENEFIT_YEAR)
 
   const c = parseInt(children) || 0
   const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(c, i, true), [c, i])
+  const result = useMemo(() => calculate(c, i, true, year), [c, i, year])
   const needIncome = !/\d/.test(income)
 
   return (
@@ -29,6 +30,14 @@ export default function HighIncomeChildBenefitCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label className="block text-sm font-medium mb-2">Number of Children</label><input type="number" min="1" max="10" value={children} onChange={(e) => setChildren(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number of Children" /></div>
         <div><label className="block text-sm font-medium mb-2">Higher Earner's Adjusted Net Income</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Higher Earner's Adjusted Net Income" /></div></div>
+      </div>
+      <div>
+        <p className="block text-sm font-medium mb-2">Tax year</p>
+        <div className="grid grid-cols-2 gap-2">
+          {[CHILD_BENEFIT_LAST_YEAR.year, CHILD_BENEFIT_YEAR].map((y) => (
+            <button key={y} type="button" onClick={() => setYear(y)} aria-pressed={year === y} className={`px-3 py-3 rounded-xl text-sm font-medium border ${year === y ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>{y}</button>
+          ))}
+        </div>
       </div>
 
       {c > 0 && (
@@ -40,7 +49,9 @@ export default function HighIncomeChildBenefitCalculator() {
           </div>
           {needIncome && <p className="text-sm text-muted-foreground">Enter the higher earner&apos;s adjusted net income to see the charge. It starts above £{HICBC_START.toLocaleString('en-GB')}.</p>}
 
-          <p className="text-xs text-muted-foreground">2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), all counted for the charge. All 53 are paid at the 2026/27 rates, because the next rise starts on 12 April 2027.</p>
+          <p className="text-xs text-muted-foreground">{year === CHILD_BENEFIT_LAST_YEAR.year
+            ? 'For 2025/26 the charge counts 52 weeks at £26.05 for the eldest child and £17.25 for each other child. It goes on the tax return due by 31 January 2027. If you do not need a return for another reason, you can ask HMRC by that date to collect it through your tax code instead.'
+            : '2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), all counted for the charge. All 53 are paid at the 2026/27 rates, because the next rise starts on 12 April 2027.'}</p>
 
           {result.clawbackPct > 0 && (
             <>

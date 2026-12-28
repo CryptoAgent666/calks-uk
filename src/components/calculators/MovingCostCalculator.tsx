@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { formatCurrency } from '@/utils'
-import { DEFAULT_AGENT_PCT, NATION_LABEL, SDLT_FTB_MAX_PRICE, TAX_NAME, defaultCosts, moveCost } from '@/data/moving-costs'
+import { DEFAULT_AGENT_PCT, DEFAULT_BEDROOMS, NATION_LABEL, REMOVALS, SDLT_FTB_MAX_PRICE, TAX_NAME, defaultCosts, moveCost } from '@/data/moving-costs'
 import type { CostKey, Nation } from '@/data/moving-costs'
 
 type Mode = 'buy' | 'both' | 'sell'
@@ -12,6 +12,7 @@ const COST_ITEMS: { key: CostKey; label: string; side?: 'buy' | 'sell' }[] = [
   { key: 'mortgageFee', label: 'Mortgage arrangement fee', side: 'buy' },
   { key: 'saleConveyancing', label: 'Solicitor / conveyancer (selling)', side: 'sell' },
   { key: 'saleReport', label: 'EPC', side: 'sell' },
+  { key: 'saleSearches', label: 'Searches (selling)', side: 'sell' },
   { key: 'removals', label: 'Removals' },
   { key: 'redirection', label: 'Royal Mail redirection (12 months)' },
   { key: 'other', label: 'Other costs' },
@@ -27,8 +28,8 @@ const ADDITIONAL_LABEL: Record<Nation, string> = {
 const NOTES: Record<Nation, string> = {
   england: 'Stamp Duty uses the England and Northern Ireland rates. The Land Registry fee is the HM Land Registry portal fee for a whole registered title; a new lease or a newly built plot pays the higher postal rate.',
   wales: 'LTT uses the Welsh Government rates; Wales has no first-time buyer relief. The Land Registry fee is the HM Land Registry portal fee for a whole registered title; a new lease or a newly built plot pays the higher postal rate.',
-  scotland: 'LBTT uses the Scottish rates; first-time buyers pay nothing up to £175,000. The registration fee is the standard Registers of Scotland fee, with £80 for the lender\'s security if you have a mortgage. The survey is set to £0 because the seller\'s Home Report includes one.',
-  ni: 'Stamp Duty uses the England and Northern Ireland rates. The registration fee is the Land Registry fee for Northern Ireland, with £110 for the lender\'s charge if you have a mortgage; lodging online costs less.',
+  scotland: 'LBTT uses the Scottish rates; first-time buyers pay nothing up to £175,000. The registration fee is the standard Registers of Scotland fee, with £80 for the lender\'s security if you have a mortgage. The buyer\'s survey and searches start at £0 because the seller provides a Home Report and the searches.',
+  ni: 'Stamp Duty uses the England and Northern Ireland rates. The registration fee is the Land Registry fee for Northern Ireland, with £110 for the lender\'s charge if you have a mortgage; lodging online costs less. The buyer\'s searches start at £0 because the seller\'s solicitor orders them.',
 }
 
 const num = (v: string) => Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')) || 0)
@@ -37,6 +38,7 @@ export default function MovingCostCalculator() {
   const [nation, setNation] = useState<Nation>('england')
   const [mode, setMode] = useState<Mode>('buy')
   const [price, setPrice] = useState('300000')
+  const [bedrooms, setBedrooms] = useState(DEFAULT_BEDROOMS)
   const [ftb, setFtb] = useState(false)
   const [additional, setAdditional] = useState(false)
   const [nonResident, setNonResident] = useState(false)
@@ -52,20 +54,25 @@ export default function MovingCostCalculator() {
   const sp = selling ? num(salePrice) : 0
   const ap = Math.min(100, num(agentPct))
   const isFtb = ftb && mode === 'buy' // someone selling a home is not a first-time buyer
-  const defaults = defaultCosts(nation, p, mortgaged, sp)
-  const visibleItems = COST_ITEMS.filter(({ key, side }) => (side !== 'buy' || p > 0) && (side !== 'sell' || sp > 0) && (key !== 'mortgageFee' || mortgaged))
+  const defaults = defaultCosts(nation, p, mortgaged, sp, bedrooms)
+  const visibleItems = COST_ITEMS.filter(({ key, side }) => (side !== 'buy' || p > 0) && (side !== 'sell' || sp > 0) && (key !== 'mortgageFee' || mortgaged) && (key !== 'saleSearches' || nation === 'scotland' || nation === 'ni'))
   const costs = { ...defaults }
   for (const { key } of visibleItems) if (overrides[key] !== undefined) costs[key] = num(overrides[key] as string)
   const result = moveCost({ nation, price: p, buyer: { ftb: isFtb, additional, nonResident: nonResident && isSdlt }, mortgaged, costs, salePrice: sp, agentPct: ap })
 
+  // These lines mean something else in another nation (an EPC becomes a Home Report), so a typed figure does not carry over
+  const changeNation = (n: Nation) => { setNation(n); setOverrides(({ survey: _s, searches: _b, saleReport: _r, saleSearches: _l, ...rest }) => rest) }
+  // A new size brings its own removals estimate, so drop the figure typed for the old one
+  const changeBedrooms = (n: number) => { setBedrooms(n); setOverrides(({ removals: _, ...rest }) => rest) }
   const toggleFtb = (checked: boolean) => { setFtb(checked); if (checked) setAdditional(false) }
   const toggleAdditional = (checked: boolean) => { setAdditional(checked); if (checked) setFtb(false) }
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">What You Are Doing</label><select value={mode} onChange={(e) => setMode(e.target.value as Mode)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="What You Are Doing"><option value="buy">Buying only</option><option value="both">Selling and buying</option><option value="sell">Selling only</option></select></div>
-        <div><label className="block text-sm font-medium mb-2">Where</label><select value={nation} onChange={(e) => setNation(e.target.value as Nation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where">{(Object.keys(NATION_LABEL) as Nation[]).map(n => <option key={n} value={n}>{NATION_LABEL[n]}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Where</label><select value={nation} onChange={(e) => changeNation(e.target.value as Nation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where">{(Object.keys(NATION_LABEL) as Nation[]).map(n => <option key={n} value={n}>{NATION_LABEL[n]}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Bedrooms to Move</label><select value={bedrooms} onChange={(e) => changeBedrooms(parseInt(e.target.value))} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Bedrooms to Move">{REMOVALS.map((_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></div>
       </div>
 
       {buying && (

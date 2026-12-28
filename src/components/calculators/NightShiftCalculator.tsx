@@ -79,8 +79,8 @@ export default function NightShiftCalculator() {
             <p className="text-sm text-muted-foreground mt-1"><span className="whitespace-nowrap">+{formatCurrency(result.monthlyExtra)}/month</span> gross &middot; about <span className="whitespace-nowrap">+{formatCurrency(result.extraNet / 12)}/month</span> after income tax and NI</p>
             <p className="text-sm text-muted-foreground mt-1">+{formatCurrency(result.perShift)} for each night shift ({h} premium {h === 1 ? 'hour' : 'hours'})</p>
           </div>
-          {result.hourlyBase < NMW_RATES['21plus'].rate && (
-            <p className="rounded-xl bg-destructive/10 p-3 text-sm">Your basic rate works out at {gbp2(result.hourlyBase)} an hour. If you are 21 or over, the minimum is {gbp2(NMW_RATES['21plus'].rate)} ({gbp2(NMW_RATES_2027['21plus'])} from {NMW_2027_EFFECTIVE_FROM}), day or night, and a night premium paid on top of an hourly rate does not count towards it. Check the salary and contract hours, then contact Acas if they are right.</p>
+          {Math.round(result.hourlyBase * 1e6) / 1e6 < NMW_RATES['21plus'].rate && (
+            <p className="rounded-xl bg-destructive/10 p-3 text-sm">Your basic rate works out at {result.hourlyBase >= NMW_RATES['21plus'].rate - 0.005 ? 'just under ' : ''}{gbp2(result.hourlyBase)} an hour. If you are 21 or over, the minimum is {gbp2(NMW_RATES['21plus'].rate)} ({gbp2(NMW_RATES_2027['21plus'])} from {NMW_2027_EFFECTIVE_FROM}), day or night, and a night premium paid on top of an hourly rate does not count towards it. Check the salary and contract hours, then contact Acas if they are right.</p>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Base Hourly</p><p className="text-lg font-bold">{formatCurrency(result.hourlyBase)}</p></div>

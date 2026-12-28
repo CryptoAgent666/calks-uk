@@ -4,6 +4,18 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-29 (round 51) — what people type into Google, Self Assessment with student loans, Pension Credit for leaseholders, critical illness, moving, injury claims
+
+Fifty-first `/calkcheck` pass (report: `AUDIT-2026-12-29-b.md`): the 20 pages from round 33, and the Search Console queries of every page Google shows, read against the page and the tool. 107 defects, 1 HIGH, 49 MED, 57 LOW.
+
+**HIGH:** the Pension Credit tool could not take ground rent and service charges, so leaseholders were told too little or nothing.
+
+**New:** student loan and Child Benefit charge in the Self Assessment tool, 2025/26 in the Child Benefit charge tool; how much critical illness cover to look for, and life and critical illness in one policy; a second injury with whiplash, and five more kinds of injury; bedrooms in the moving tool; a heat pump under a heated floor; weight loss by a date; heart rate zones without a resting rate; cups and spoons to grams; monthly rate to APR; overtime from an hourly wage; twelve cities compared.
+
+**Whole site:** `npm run check:examples` has 474 examples (17 new) and can open a folded section. The cooking converter is open to Google again (it was `noindex`), now that it turns cups and spoons into grams.
+
+**Second look:** Four fresh reviewers read the changes and found 30 more defects: 0 HIGH, 12 MED, 18 LOW. Two more read those fixes: 0 HIGH, 1 MED, 5 LOW. All are fixed. The lead also corrected the Scottish charge for sharing a pension (£4,320, not £3,144) and button text that ran past its button on 320 px phones in three calculators.
+
 ## 2026-12-29 (round 50) — calculators checked against published examples, offset mortgages, benefits in kind, solar panels, care, pensions
 
 Fiftieth `/calkcheck` pass (report: `AUDIT-2026-12-29.md`): the 20 pages from round 32, and worked examples from outside the site typed into the calculators. 70 defects, 4 HIGH, 32 MED, 34 LOW.

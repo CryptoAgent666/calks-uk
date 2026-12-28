@@ -1,6 +1,7 @@
 import WholeYears from '@/components/WholeYears'
 import { useState, useMemo } from 'react'
-import { formatCurrency, ukDividendTax, ukIncomeTax, ukPersonalAllowance } from '@/utils'
+import { formatCurrency } from '@/utils'
+import { saBill } from '@/data/self-assessment'
 
 function calculate(investmentAmount: number, dividendYield: number, growthRate: number, years: number, reinvest: boolean, otherIncome = 0) {
   let balance = investmentAmount
@@ -22,14 +23,19 @@ function calculate(investmentAmount: number, dividendYield: number, growthRate: 
   // pension. Dividends sit on top of other income: any unused Personal
   // Allowance covers them first, the £500 allowance is taxed at 0% but still
   // uses band space, and the rest is taxed at 10.75% / 35.75% / 39.35%
-  // (England, Wales and NI bands; Scotland uses the same UK dividend rates).
-  const dividendTax = ukDividendTax(annualDividend, otherIncome)
-  const effectiveRate = annualDividend > 0 ? (dividendTax / annualDividend) * 100 : 0
-  // Dividends count towards the £100,000 Personal Allowance taper, so they can also raise
-  // the income tax on the other income (England, Wales and NI rates here).
-  const taperTax = ukIncomeTax(otherIncome, ukPersonalAllowance(otherIncome + annualDividend)) - ukIncomeTax(otherIncome, ukPersonalAllowance(otherIncome))
+  // (England, Wales and NI bands; Scotland uses the same UK dividend rates). saBill uses the Personal
+  // Allowance in the way that makes the whole bill smallest, like the dividend tax calculator.
+  const withDividends = saBill({ year: '2026-27', profit: 0, otherIncome, dividends: annualDividend })
+  const without = saBill({ year: '2026-27', profit: 0, otherIncome })
+  const dividendTax = withDividends.dividendTax
+  // Extra income tax on the other income: the £100,000 taper, or allowance moved to the dividends
+  const otherTax = Math.max(0, withDividends.incomeTax - without.incomeTax)
+  const moved = withDividends.allowanceMoved
+  const tapered = withDividends.personalAllowance < without.personalAllowance
+  const extraTax = dividendTax + otherTax
+  const effectiveRate = annualDividend > 0 ? (extraTax / annualDividend) * 100 : 0
 
-  return { balance, totalDividends, annualDividend, monthlyDividend, dividendTax, effectiveRate, taperTax, schedule: schedule.filter((_, i) => (i + 1) % 5 === 0 || i === 0 || i === years - 1) }
+  return { balance, totalDividends, annualDividend, monthlyDividend, dividendTax, otherTax, moved, tapered, extraTax, effectiveRate, schedule: schedule.filter((_, i) => (i + 1) % 5 === 0 || i === 0 || i === years - 1) }
 }
 
 export default function DividendIncomeCalculator() {
@@ -75,7 +81,9 @@ export default function DividendIncomeCalculator() {
             <div className="rounded-2xl bg-primary/10 p-5 text-center"><p className="text-sm text-muted-foreground">Annual Dividend Income</p><p className="text-2xl font-bold text-primary mt-1">{formatCurrency(result.annualDividend)}</p><p className="text-xs text-muted-foreground">{formatCurrency(result.monthlyDividend)}/month</p></div>
             <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-5 text-center"><p className="text-sm text-muted-foreground">Portfolio in {y} {y === 1 ? 'Year' : 'Years'}</p><p className="text-2xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.balance)}</p><p className="text-xs text-muted-foreground">Total dividends: {formatCurrency(result.totalDividends)}</p></div>
           </div>
-          <div className="rounded-xl bg-muted/50 p-3 text-center text-sm">Estimated dividend tax on year-one dividends outside an ISA, with {formatCurrency(o)} of other income: {formatCurrency(result.dividendTax)}/year ({result.effectiveRate.toFixed(2)}% of the dividends) &middot; First £500 at 0%, then 10.75% / 35.75% / 39.35% by band (2026/27){result.taperTax > 0 && <> &middot; The dividends also reduce your Personal Allowance, adding {formatCurrency(result.taperTax)} of income tax on your other income at England, Wales and NI rates, so {formatCurrency(result.dividendTax + result.taperTax)} extra tax in all</>}</div>
+          {other.trim() === ''
+            ? <p className="text-sm text-muted-foreground" role="status">Enter your other taxable income to see the tax on dividends held outside an ISA. Type 0 if you have none.</p>
+            : <div className="rounded-xl bg-muted/50 p-3 text-center text-sm">Estimated tax on year-one dividends outside an ISA, with {formatCurrency(o)} of other income: {formatCurrency(result.extraTax)}/year ({result.effectiveRate.toFixed(2)}% of the dividends) &middot; First £500 at 0%, then 10.75% / 35.75% / 39.35% by band (2026/27){result.otherTax > 0 && <> &middot; That is {formatCurrency(result.dividendTax)} of dividend tax and {formatCurrency(result.otherTax)} more income tax on your other income at England, Wales and NI rates, because {result.tapered && 'the dividends reduce your Personal Allowance'}{result.tapered && result.moved > 0 && ' and '}{result.moved > 0 && <>{formatCurrency(result.moved)} of your Personal Allowance is set against the dividends, which makes the whole bill smaller</>}</>}</div>}
 
           {result.schedule.length > 0 && (
             <div className="overflow-x-auto"><table className="w-full text-sm">

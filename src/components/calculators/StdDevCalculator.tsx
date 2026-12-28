@@ -140,6 +140,12 @@ export default function StdDevCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Variance (Sample)</p><p className="text-lg font-bold">{fmt(result.sampleVariance)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Sum of squared deviations (Sxx)</p><p className="text-lg font-bold">{fmt(result.sxx)}</p></div>
           </div>
+          <div className="rounded-xl border border-border p-4 text-sm space-y-1">
+            <p className="font-medium">Working</p>
+            <p className="text-muted-foreground">Mean = {fmt(result.sum)} ÷ {result.n} = {fmt(result.mean)}</p>
+            <p className="text-muted-foreground">Population = √({fmt(result.sxx)} ÷ {result.n}) = {fmt(result.stdDev)}</p>
+            <p className="text-muted-foreground">Sample = √({fmt(result.sxx)} ÷ {result.n - 1}) = {fmt(result.sampleStdDev)}</p>
+          </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             <div className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">Count</p><p className="text-lg font-bold">{result.n}</p></div>
             <div className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">Sum</p><p className="text-lg font-bold">{fmt(result.sum)}</p></div>

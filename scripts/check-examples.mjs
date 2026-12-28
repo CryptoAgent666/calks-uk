@@ -70,7 +70,8 @@ async function run([slug, steps, expected]) {
     for (const [field, value] of steps) {
       if (field.startsWith('@')) { await tool.getByRole('button', { name: field.slice(1) }).first().click(); continue }
       const el = field.startsWith('#') ? tool.locator(field) : tool.getByLabel(field).first()
-      const kind = await el.evaluate((node) => `${node.tagName} ${node.type}`)
+      // a field inside a closed "work it out" section: open the section first
+      const kind = await el.evaluate((node) => { const section = node.closest('details'); if (section) section.open = true; return `${node.tagName} ${node.type}` })
       if (/select/i.test(kind)) await el.selectOption(value)
       else if (/checkbox|radio/.test(kind)) await el.click()
       else if (/date|month/.test(kind)) await el.fill(value)

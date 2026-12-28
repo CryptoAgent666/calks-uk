@@ -199,11 +199,24 @@ export function ukCorporationTax(profit: number): number {
  * handled correctly. The £500 dividend allowance is taxed at 0% but still uses
  * up band room, which is why it is added to `usedBefore` rather than ignored.
  */
-export function ukDividendTax(dividends: number, otherIncome: number, allowance = 500): number {
+export function ukDividendTax(dividends: number, otherIncome: number, allowance = 500, scottish = false): number {
+  const plain = dividendTaxWith(dividends, otherIncome, allowance, 0)
+  // Up to 2026/27 the Personal Allowance is set against income in the way that cuts the whole bill most (ITA 2007
+  // s25(2); s25(3A) ends this in 2027/28). Moving just enough of it to dividends to fill the basic band with other
+  // income, at 20%, can win up to £78.75. It never wins for a Scottish taxpayer, who pays 42% on that income.
+  const pa = ukPersonalAllowance(otherIncome + dividends)
+  const taxed = dividends - Math.max(0, pa - otherIncome) - allowance
+  const moved = Math.min(UK_BASIC_BAND - Math.max(0, otherIncome - pa), taxed, pa, otherIncome)
+  if (scottish || moved <= 0) return plain
+  return Math.min(plain, dividendTaxWith(dividends, otherIncome, allowance, moved) + moved * 0.2)
+}
+
+// Tax on the dividends alone, with `moved` of the Personal Allowance taken from other income and used on them
+function dividendTaxWith(dividends: number, otherIncome: number, allowance: number, moved: number): number {
   if (dividends <= 0) return 0
   const pa = ukPersonalAllowance(otherIncome + dividends)
-  const taxableOther = Math.max(0, otherIncome - pa)
-  const paLeftForDividends = Math.max(0, pa - otherIncome)
+  const taxableOther = Math.max(0, otherIncome - pa) + moved
+  const paLeftForDividends = Math.max(0, pa - otherIncome) + moved
   const dividendsAfterPA = Math.max(0, dividends - paLeftForDividends)
   const taxableDividends = Math.max(0, dividendsAfterPA - allowance)
   if (taxableDividends <= 0) return 0

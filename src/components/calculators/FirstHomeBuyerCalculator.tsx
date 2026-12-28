@@ -71,14 +71,14 @@ export default function FirstHomeBuyerCalculator() {
               <tr className="border-b border-border/50"><td className="py-2">Deposit</td><td className="text-right tabular-nums">{formatCurrency(Math.min(d, p))}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">{TAX_NAME[nation]}{nation === 'wales' ? ', no first-time buyer relief' : ', first-time buyer'}</td><td className="text-right tabular-nums">{formatCurrency(result.tax)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Solicitor (with VAT)</td><td className="text-right tabular-nums">{formatCurrency(result.costs.conveyancing)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2">Searches</td><td className="text-right tabular-nums">{formatCurrency(result.costs.searches)}</td></tr>
+              {result.costs.searches > 0 && <tr className="border-b border-border/50"><td className="py-2">Searches</td><td className="text-right tabular-nums">{formatCurrency(result.costs.searches)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2">Registration fee</td><td className="text-right tabular-nums">{formatCurrency(result.registration)}</td></tr>
               {result.costs.survey > 0 && <tr className="border-b border-border/50"><td className="py-2">Survey</td><td className="text-right tabular-nums">{formatCurrency(result.costs.survey)}</td></tr>}
               {result.costs.mortgageFee > 0 && <tr className="border-b border-border/50"><td className="py-2">Mortgage Fee</td><td className="text-right tabular-nums">{formatCurrency(result.costs.mortgageFee)}</td></tr>}
               <tr className="font-semibold"><td className="py-2">Total Cash Needed</td><td className="text-right tabular-nums text-destructive">{formatCurrency(result.totalUpfront)}</td></tr>
             </tbody>
           </table>
-          <p className="text-xs text-muted-foreground">The solicitor, searches, survey and mortgage fee are typical estimates. Removals, furniture and buildings insurance come on top.{nation === 'scotland' ? ' No survey is added in Scotland because the seller\'s Home Report contains one.' : ''}</p>
+          <p className="text-xs text-muted-foreground">The solicitor, searches, survey and mortgage fee are typical estimates. Removals, furniture and buildings insurance come on top.{nation === 'scotland' ? ' No survey or searches are added in Scotland because the seller provides a Home Report and the searches.' : nation === 'ni' ? ' No searches are added in Northern Ireland because the seller\'s solicitor orders them.' : ''}</p>
         </div>
       )}
     </div>

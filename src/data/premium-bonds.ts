@@ -111,7 +111,7 @@ export function premiumBondOddsTableHtml() {
 }
 
 /** Holdings that get their own anchored section on the page: the amounts people search for. */
-export const SECTION_HOLDINGS = [1_000, 5_000, 10_000, 20_000, 25_000, 50_000]
+export const SECTION_HOLDINGS = [1_000, 5_000, 10_000, 20_000, 25_000, 30_000, 40_000, 50_000]
 
 // "1 in N" to three significant figures: 1 in 4,570, 1 in 114,000, 1 in 1.37 million, 1 in 69 billion
 const oneInSig = (n: number) => {
@@ -152,7 +152,7 @@ export function premiumBondDrawDatesSection(): PremiumBondSection {
   return {
     id: 'draw-dates-2027',
     title: 'Premium Bonds draw dates 2027 and how winners are told',
-    html: `<p>NS&amp;I announces the two £1 million winners on the first working day of each month. Every other prize shows in its prize checker the day after. These dates apply that rule to the 2027 bank holidays.</p><table><thead><tr><th>Month</th><th>£1 million winners announced</th><th>All results in the prize checker</th></tr></thead><tbody>${rows}</tbody></table><p>If NS&amp;I has your contact details, it tells you by email or text when you win. Money paid to a bank account normally arrives by the seventh working day of the month. If you win £25,000, £50,000 or £100,000, you get a claim form and are not paid until you send it back. Agent Million visits the £1 million winners in person.</p><p>If you have moved house or changed your email address, check your holder's number. NS&amp;I counted 2,886,763 unclaimed prizes worth £129.6 million on 2 November 2026. After a holder dies, the bonds can stay in the draw for up to 12 months, but they cannot be moved into someone else's name.</p>`,
+    html: `<p>NS&amp;I announces the two £1 million winners on the first working day of each month. Every other prize shows in its prize checker the day after. These dates apply that rule to the 2027 bank holidays.</p><table><thead><tr><th>Month</th><th>£1 million winners announced</th><th>All results in the prize checker</th></tr></thead><tbody>${rows}</tbody></table><p>If NS&amp;I has your contact details, it tells you by email or text when you win. Money paid to a bank account normally arrives by the seventh working day of the month. If you win £25,000, £50,000 or £100,000, you get a claim form and are not paid until you send it back. Agent Million visits the £1 million winners in person.</p><p>If you have moved house or changed your email address, check your holder's number. NS&amp;I counted 2,900,918 unclaimed prizes worth £130.5 million on 1 December 2026. After a holder dies, the bonds can stay in the draw for up to 12 months, but they cannot be moved into someone else's name.</p>`,
   }
 }
 
@@ -166,7 +166,7 @@ function holdingSection(h: number): PremiumBondSection {
   return {
     id: `odds-${h}`,
     title: `Odds of winning Premium Bonds with ${gbp(h)}`,
-    html: `<p>With ${gbp(h)} in Premium Bonds you hold ${h.toLocaleString('en-GB')} entries in every monthly draw, so you can expect ${prizeFrequency(o.expectedPrizesPerMonth)}, with a ${pct(o.chanceMonth)} chance of at least one prize in any given month and a ${pct(o.chanceYear)} chance of at least one prize across a year. Average winnings are ${gbp(o.expectedAnnual)} a year at the ${rate}% prize fund rate, ${typical}. The £1 million jackpot is a ${oneInSig(o.jackpotMonthOneIn)} chance each month at this holding, or about ${oneInSig(o.jackpotYearOneIn)} over a year.</p>`,
+    html: `<p>With ${gbp(h)} in Premium Bonds you hold ${h.toLocaleString('en-GB')} entries in every monthly draw, so you can expect ${prizeFrequency(o.expectedPrizesPerMonth)}, with ${/^8/.test(pct(o.chanceMonth)) ? 'an' : 'a'} ${pct(o.chanceMonth)} chance of at least one prize in any given month and a ${pct(o.chanceYear)} chance of at least one prize across a year. Average winnings are ${gbp(o.expectedAnnual)} a year at the ${rate}% prize fund rate, ${typical}. The £1 million jackpot is a ${oneInSig(o.jackpotMonthOneIn)} chance each month at this holding, or about ${oneInSig(o.jackpotYearOneIn)} over a year.</p>`,
   }
 }
 
