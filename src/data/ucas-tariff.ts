@@ -8,7 +8,8 @@
  * Pearson BTEC Level 3 National rows (first teaching from September 2016); "Scottish Higher"
  * and "Scottish Advanced Higher" on the TARIFF SCOTLAND sheet; "WJEC Level 3 Advanced Skills
  * Baccalaureate Wales"; and the IBO Certificate rows for Higher Level, Standard Level, Theory
- * of Knowledge and Extended Essay. Each qualification has a size band and a grade band, and
+ * of Knowledge and Extended Essay. Core Maths, music performance grades 6 to 8 and the ACCESS TO HE
+ * sheet were read from the same file on 28 December 2026. Each qualification has a size band and a grade band, and
  * the two multiply to give the points (A level: size 4 x grade band 14 at A* = 56).
  *
  * The 2027 table matches the 2026-entry table except for the International Baccalaureate:
@@ -21,7 +22,7 @@ export const TARIFF_PAGE_URL = 'https://www.ucas.com/applying/you-apply/what-and
 export const TARIFF_CALCULATOR_URL = 'https://www.ucas.com/ucas/tariff-calculator'
 
 export type QualId =
-  | 'alevel' | 'as' | 'epq'
+  | 'alevel' | 'as' | 'epq' | 'core-maths' | 'music6' | 'music7' | 'music8'
   | 'btec-ed' | 'btec-dip' | 'btec-fd' | 'btec-ec' | 'btec-cert'
   | 'tlevel' | 'higher' | 'adv-higher' | 'asbw'
   | 'ib-hl' | 'ib-sl' | 'ib-tok' | 'ib-ee'
@@ -32,7 +33,7 @@ export interface TariffQual {
   label: string
   /** Short name for tables and the result breakdown */
   short: string
-  group: 'England, Wales and NI' | 'Vocational' | 'Scotland' | 'International Baccalaureate'
+  group: 'England, Wales and NI' | 'Vocational' | 'Scotland' | 'International Baccalaureate' | 'Music exams'
   /** Grades from best to worst with their 2027-entry Tariff points */
   grades: [string, number][]
 }
@@ -41,6 +42,8 @@ export const QUALS: TariffQual[] = [
   { id: 'alevel', label: 'A level', short: 'A level', group: 'England, Wales and NI', grades: [['A*', 56], ['A', 48], ['B', 40], ['C', 32], ['D', 24], ['E', 16]] },
   { id: 'as', label: 'AS level', short: 'AS', group: 'England, Wales and NI', grades: [['A', 20], ['B', 16], ['C', 12], ['D', 10], ['E', 6]] },
   { id: 'epq', label: 'Extended Project (EPQ)', short: 'EPQ', group: 'England, Wales and NI', grades: [['A*', 28], ['A', 24], ['B', 20], ['C', 16], ['D', 12], ['E', 8]] },
+  // Every Core Maths title in the tables except OCR's Quantitative Methods, which scores half
+  { id: 'core-maths', label: 'Core Maths', short: 'Core Maths', group: 'England, Wales and NI', grades: [['A', 20], ['B', 16], ['C', 12], ['D', 10], ['E', 6]] },
   { id: 'asbw', label: 'Advanced Skills Baccalaureate Wales', short: 'Adv. Skills Bacc Wales', group: 'England, Wales and NI', grades: [['A*', 56], ['A', 48], ['B', 40], ['C', 32], ['D', 24], ['E', 16]] },
   { id: 'btec-ed', label: 'BTEC National Extended Diploma', short: 'BTEC Ext. Diploma', group: 'Vocational', grades: [['D*D*D*', 168], ['D*D*D', 160], ['D*DD', 152], ['DDD', 144], ['DDM', 128], ['DMM', 112], ['MMM', 96], ['MMP', 80], ['MPP', 64], ['PPP', 48]] },
   { id: 'btec-dip', label: 'BTEC National Diploma', short: 'BTEC Diploma', group: 'Vocational', grades: [['D*D*', 112], ['D*D', 104], ['DD', 96], ['DM', 80], ['MM', 64], ['MP', 48], ['PP', 32]] },
@@ -54,7 +57,16 @@ export const QUALS: TariffQual[] = [
   { id: 'ib-sl', label: 'IB Standard Level subject', short: 'IB SL', group: 'International Baccalaureate', grades: [['7', 28], ['6', 24], ['5', 20], ['4', 16], ['3', 12], ['2', 8], ['1', 6]] },
   { id: 'ib-tok', label: 'IB Theory of Knowledge', short: 'IB TOK', group: 'International Baccalaureate', grades: [['A', 12], ['B', 10], ['C', 8], ['D', 6], ['E', 4]] },
   { id: 'ib-ee', label: 'IB Extended Essay', short: 'IB Extended Essay', group: 'International Baccalaureate', grades: [['A', 12], ['B', 10], ['C', 8], ['D', 6], ['E', 4]] },
+  // Practical and performance grades (ABRSM, RSL, MTB rows); theory grades are worth less
+  { id: 'music8', label: 'Music performance grade 8', short: 'Music grade 8', group: 'Music exams', grades: [['Distinction', 30], ['Merit', 27], ['Pass', 24]] },
+  { id: 'music7', label: 'Music performance grade 7', short: 'Music grade 7', group: 'Music exams', grades: [['Distinction', 16], ['Merit', 14], ['Pass', 12]] },
+  { id: 'music6', label: 'Music performance grade 6', short: 'Music grade 6', group: 'Music exams', grades: [['Distinction', 12], ['Merit', 10], ['Pass', 8]] },
 ]
+
+/** Access to HE Diploma: 45 graded credits. This reproduces all 136 grade profiles in the 2027 table. */
+export const ACCESS_CREDITS = 45
+export const accessPoints = (distinction: number, merit: number, pass: number): number =>
+  Math.round(((3 * distinction + 2 * merit + pass) * 16) / 15)
 
 /** 2026-entry IB values, for the note on what changed: HL and SL grades 5 to 1 only */
 export const IB_2026: Record<'ib-hl' | 'ib-sl', Record<string, number>> = {

@@ -21,7 +21,7 @@ function calculate(targetIncome: number, yearsInRetirement: number, statePension
   // `yearsInRetirement`. With incomeRise = 0 the income is level and never keeps up
   // with prices; a positive incomeRise grows it by that much a year (paid monthly).
   const monthlyNeed = annualShortfall / 12
-  const monthlyGrowth = growthInRetirement / 100 / 12
+  const monthlyGrowth = Math.pow(1 + growthInRetirement / 100, 1 / 12) - 1
   const monthlyRise = Math.pow(1 + incomeRise / 100, 1 / 12) - 1
   const months = yearsInRetirement * 12
   let potDrawdown: number
@@ -35,14 +35,14 @@ function calculate(targetIncome: number, yearsInRetirement: number, statePension
 }
 
 // Saving towards the 4% rule target: today's pot and a monthly payment grow at the
-// pre-retirement rate (after charges), compounded monthly, payments at each month end.
+// pre-retirement rate (a yearly rate, after charges), payments at each month end.
 // The target is in today's money, so inflation comes off the growth rate and every figure
 // here is in today's money too, with payments assumed to rise with prices.
 // The employer's payment goes in as it is: only the member's own payment gets the 20% added.
 function accumulate(currentPot: number, yearsToRetirement: number, monthlyYouPay: number, growthBefore: number, targetPot: number, inflation = 0, monthlyEmployer = 0) {
   const months = Math.round(yearsToRetirement * 12)
   if (months <= 0) return null
-  const i = (1 + growthBefore / 100 / 12) / Math.pow(1 + inflation / 100, 1 / 12) - 1
+  const i = Math.pow((1 + growthBefore / 100) / (1 + inflation / 100), 1 / 12) - 1
   const growthFactor = Math.pow(1 + i, months)
   const contributionFactor = Math.abs(i) > 1e-12 ? (growthFactor - 1) / i : months
   const monthlyIntoPot = monthlyYouPay / (1 - BASIC_RATE_RELIEF) + monthlyEmployer

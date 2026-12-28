@@ -91,7 +91,7 @@ export default function CurrencyConverter() {
           </div>
           <p className="text-xs text-center text-muted-foreground">
             {status === 'live'
-              ? `Live mid-market rates${updated ? `, updated ${updated}` : ''}. Indicative — banks and providers add a margin on top.`
+              ? `Daily mid-market rates${updated ? `, updated ${updated}` : ''}. Indicative — banks and providers add a margin on top.`
               : status === 'loading'
                 ? 'Fetching the latest rates… showing recent cached rates meanwhile.'
                 : 'Showing recent cached rates (live feed unavailable). Indicative only — check with your bank or provider.'}

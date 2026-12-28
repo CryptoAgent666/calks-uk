@@ -13,7 +13,7 @@ const FIRST_TEST = [
   { id: 'gb', name: 'Car, van or motorcycle, GB', years: 3 },
   { id: 'gb1', name: 'Taxi, ambulance or minibus, GB', years: 1 },
   { id: 'ni', name: 'Car or motorcycle, N. Ireland', years: 4 },
-  { id: 'niv', name: 'Van up to 3.5 tonnes, N. Ireland', years: 3 },
+  { id: 'niv', name: 'Van up to 3.5 tonnes, N. Ireland', years: 3 }, // by the end of the month (nidirect, How the MOT scheme works)
 ]
 
 const DAY = 86400000
@@ -32,7 +32,8 @@ export default function MOTDateCalculator() {
   const entered = parseLocalDate(tested ? certExpiry : regDate)
   const now = new Date()
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-  const due = entered && (tested ? entered : addYearsClamped(entered, first.years))
+  const firstDue = entered && addYearsClamped(entered, first.years)
+  const due = tested ? entered : firstDue && first.id === 'niv' ? new Date(firstDue.getFullYear(), firstDue.getMonth() + 1, 0) : firstDue
   const left = due ? Math.round((due.getTime() - today.getTime()) / DAY) : 0
   const overdue = left < 0
   const earliest = due && earliestMotDate(due)
@@ -93,7 +94,7 @@ export default function MOTDateCalculator() {
               <p className="text-sm text-muted-foreground mt-1">{open ? `You can test now. A pass on any day up to ${short(due)} runs to ${short(newMotExpiry(today, due))}.` : `A pass today would run only to ${short(newMotExpiry(today, due))}. A pass from ${short(earliest)} runs to ${short(newMotExpiry(earliest, due))}.`}</p>
             </div>
           )}
-          {!tested && !overdue && (
+          {!tested && !overdue && first.id !== 'niv' && (
             <div className="rounded-xl bg-primary/10 p-4 text-center">
               <p className="text-sm text-muted-foreground">Earliest first MOT that loses no days</p>
               <p className="text-lg font-bold">{fmt(earliest)}</p>
@@ -105,8 +106,9 @@ export default function MOTDateCalculator() {
           {tooFar && <p className="text-sm text-muted-foreground">An MOT lasts 13 months at most, so check the year you entered. In Northern Ireland a Temporary Exemption Certificate can add 12 months.</p>}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             {northern
-              ? <p>In Northern Ireland the DVA does the test. Book early: if no appointment is free before the date, take the first one offered and tell your insurer.</p>
+              ? <p>In Northern Ireland the DVA does the test. Book early: if no appointment is free before the date, take the first one offered and tell your insurer.{first.id === 'niv' && ' A van has until the end of the month for its first test.'}</p>
               : <p>Driving without a valid MOT can bring a fine of up to £1,000. {tested && 'If the last test was in Northern Ireland and the next is in Great Britain, or the other way round, the new date runs from the day of the test.'}</p>}
+            {tested && (open || overdue) && <p className="mt-2">In Northern Ireland, if no test is free in time, book the first one offered. The police there have agreed not to penalise a driver whose MOT has run out if the vehicle is roadworthy and insured and the driver can show the booking. This does not apply in Great Britain.</p>}
           </div>
         </div>
       )}

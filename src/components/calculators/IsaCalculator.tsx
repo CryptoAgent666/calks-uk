@@ -15,7 +15,8 @@ const TAX_BANDS: Record<string, { label: string; now: number; from2027: number; 
 function calculate(monthlyDeposit: number, annualRate: number, years: number, currentBalance: number, band: string) {
   const maxMonthly = ISA_ALLOWANCE / 12
   const effectiveMonthly = Math.min(monthlyDeposit, maxMonthly)
-  const monthlyRate = annualRate / 100 / 12
+  // The rate is a yearly one (AER): 4.5% turns £100 into £104.50 after 12 months
+  const monthlyRate = Math.pow(1 + annualRate / 100, 1 / 12) - 1
 
   const tax = TAX_BANDS[band] ?? TAX_BANDS.basic
 
@@ -49,7 +50,7 @@ export default function IsaCalculator() {
   const [band, setBand] = useState('basic')
 
   const m = parseFloat(monthly.replace(/[£,\s]/g, '')) || 0
-  const r = parseFloat(rate) || 0
+  const r = Math.max(-100, parseFloat(rate) || 0) // money cannot lose more than all of itself
   const tooLong = (yearsInput(years) || 0) > 100 // each year is a pass of the loop, so a huge number would freeze the page
   const y = tooLong ? 0 : yearsInput(years) || 0
   const c = parseFloat(current.replace(/[£,\s]/g, '')) || 0
@@ -67,6 +68,7 @@ export default function IsaCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">Annual Interest Rate (%)</label>
           <input type="number" min="0" max="20" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Interest Rate (%)" />
+          <p className="text-xs text-muted-foreground mt-1">The AER of a cash ISA, or your expected growth after charges</p>
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Time Period (years)</label>

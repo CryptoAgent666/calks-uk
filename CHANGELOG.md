@@ -4,6 +4,18 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-28 (round 47) — yearly growth rates, maintenance loans, EPC bands, energy bills by payment method, season tickets, income protection
+
+Forty-seventh `/calkcheck` pass (report: `AUDIT-2026-12-28-c.md`): the 20 pages from round 29. 52 defects, 6 HIGH, 25 MED, 21 LOW.
+
+**HIGH:** season tickets compared by a doubled single fare and a guessed price; made-up costs for each EPC band; no final year, benefits or care leaver rates in the maintenance loan; student debt without household income; a made-up income protection premium; a yearly return compounded as a monthly one, also fixed on seven other savings and pension pages.
+
+**New:** Flexi Season; Congestion Charge residents and vans; prepayment and pay-on-bill energy rates; the running cost of one LED bulb; Access to HE points; the deposit for every loan-to-value band.
+
+**Whole site:** Every calculator page compared with its own tool: 29 pages promised something the tool did not do, or did it differently (5 HIGH, 9 MED, 15 LOW).
+
+**Second look:** Four fresh reviewers found 34 defects in the changes themselves (0 HIGH, 13 MED, 21 LOW), and a fifth read the last batch and found 7 more (4 MED, 3 LOW). All fixed.
+
 ## 2026-12-28 (round 46) — overpaid tax returns, refunds with State Pension, flat rate for shops, company cars, agency pay, notice in months, tribunal limits, childcare dates, page titles, links between calculators
 
 Forty-sixth `/calkcheck` pass (report: `AUDIT-2026-12-28-b.md`): the 24 pages from round 28. 77 defects, 14 HIGH, 39 MED, 24 LOW.

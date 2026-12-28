@@ -2,7 +2,8 @@ import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent, yearsInput } from '@/utils'
 
 function calculate(initial: number, monthly: number, years: number, returnRate: number, inflationRate: number) {
-  const monthlyReturn = returnRate / 100 / 12
+  // A yearly rate: 7% turns £100 into £107 after 12 months. Payments go in at the end of each month
+  const monthlyReturn = Math.pow(1 + returnRate / 100, 1 / 12) - 1
   const months = years * 12
 
   let nominal = initial
@@ -21,8 +22,8 @@ function calculate(initial: number, monthly: number, years: number, returnRate: 
   const nominalGain = nominal - totalContributions
   const realGain = real - realContributions
   const totalReturn = totalContributions > 0 ? ((nominal - totalContributions) / totalContributions) * 100 : 0
-  // Inflation-adjusted (real) return a year. The pot compounds monthly, so 7% grows 7.23% over a year and gives 4.11% after 3% inflation
-  const realReturnRate = (Math.pow(1 + monthlyReturn, 12) / (1 + inflationRate / 100) - 1) * 100
+  // Inflation-adjusted (real) return a year: 7% with 3% inflation gives 3.88%
+  const realReturnRate = ((1 + returnRate / 100) / (1 + inflationRate / 100) - 1) * 100
 
   return { nominal, real, totalContributions, nominalGain, realGain, totalReturn, realReturnRate }
 }
@@ -39,6 +40,7 @@ export default function InvestmentReturnCalculator() {
   const y = Math.max(0, Math.min(70, yearsInput(years) || 0))
   const r = Math.max(-50, Math.min(50, parseFloat(returnRate) || 0))
   const inf = Math.max(-50, Math.min(50, parseFloat(inflation) || 0))
+  const noReturn = returnRate.trim() === ''
   const result = useMemo(() => calculate(i, m, y, r, inf), [i, m, y, r, inf])
 
   return (
@@ -47,11 +49,12 @@ export default function InvestmentReturnCalculator() {
         <div><label className="block text-sm font-medium mb-2">Initial Investment</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={initial} onChange={(e) => setInitial(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Initial Investment" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Monthly Contribution</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={monthly} onChange={(e) => setMonthly(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Contribution" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Years</label><input type="number" min="1" max="50" value={years} onChange={(e) => setYears(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Years" /></div>
-        <div><label className="block text-sm font-medium mb-2">Expected Return (%)</label><input type="number" min="0" max="20" step="0.5" value={returnRate} onChange={(e) => setReturnRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Expected Return (%)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Expected Return (%)</label><input type="number" min="0" max="20" step="0.5" value={returnRate} onChange={(e) => setReturnRate(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Expected Return (%)" /><p className="text-xs text-muted-foreground mt-1">A year, after charges</p></div>
         <div><label className="block text-sm font-medium mb-2">Inflation (%)</label><input type="number" min="0" max="10" step="0.5" value={inflation} onChange={(e) => setInflation(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Inflation (%)" /></div>
       </div>
 
-      {y > 0 && (
+      {noReturn && <p className="text-sm text-muted-foreground" role="status">Enter an expected return to see the result. It can be 0.</p>}
+      {!noReturn && y > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-primary/10 p-5 text-center"><p className="text-sm text-muted-foreground">Nominal Value</p><p className="text-2xl font-bold text-primary mt-1">{formatCurrency(result.nominal)}</p><p className="text-xs text-muted-foreground">Growth: {formatCurrency(result.nominalGain)}</p></div>

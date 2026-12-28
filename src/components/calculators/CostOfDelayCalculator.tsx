@@ -12,7 +12,8 @@ function fvFactor(monthlyReturn: number, months: number) {
 const inYears = (n: number, capital = false) => `${+n.toFixed(2)} ${capital ? 'Y' : 'y'}ear${n === 1 ? '' : 's'}`
 
 function calculate(monthlyInvestment: number, returnRate: number, delayYears: number, totalYears: number) {
-  const monthlyReturn = returnRate / 100 / 12
+  // A yearly rate: 7% turns £100 into £107 after 12 months
+  const monthlyReturn = Math.pow(1 + returnRate / 100, 1 / 12) - 1
 
   // Start now
   let balanceNow = 0
@@ -83,7 +84,7 @@ export default function CostOfDelayCalculator() {
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>To finish level with starting now, you would need to invest <span className="font-medium text-foreground">{formatCurrency(result.catchUpMonthly)}</span> a month once you start, {Math.round((result.catchUpMonthly / m - 1) * 100)}% more than {formatCurrency(m)}.</p>
-            <p className="mt-1">The return is an assumption, before charges and inflation. Investments can fall as well as rise, so waiting can also turn out cheaper than this shows.</p>
+            <p className="mt-1">The return is a yearly rate and payments go in at the end of each month. It is an assumption, before charges and inflation. Investments can fall as well as rise, so waiting can also turn out cheaper than this shows.</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

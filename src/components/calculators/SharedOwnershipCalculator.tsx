@@ -53,6 +53,7 @@ export default function SharedOwnershipCalculator() {
             <p className="text-sm text-muted-foreground">Total Monthly Cost</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.totalMonthly)}</p>
             <p className="text-sm text-muted-foreground mt-1">Mortgage: {formatCurrency(result.monthlyMortgage)} + Rent: {formatCurrency(result.monthlyRent)}</p>
+            <p className="text-xs text-muted-foreground mt-1">Service charge and any ground rent are extra.</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Your Share ({s}%)</p><p className="text-lg font-bold">{formatCurrency(result.shareValue)}</p></div>

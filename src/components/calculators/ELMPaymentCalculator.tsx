@@ -22,6 +22,10 @@ const ACTIONS = [
 type Action = (typeof ACTIONS)[number]
 
 const AGREEMENT_CAP = 100_000 // SFI26 maximum per agreement year
+// "Limited area" actions: together no more than 25% of the farm's agricultural area (SFI26 scheme rules, 4.5)
+const LIMITED = ['wildflower', 'pollen_nectar', 'winter_bird_food']
+const LIMITED_SHARE = 0.25
+const MIN_FARM_HA = 3
 
 function lineAmount(a: Action, quantity: number) {
   return (quantity / a.per) * a.rate
@@ -34,30 +38,52 @@ function annualTotal(selected: Record<string, number>) {
 export default function ELMPaymentCalculator() {
   // Keep the typed text: parsing on every keystroke would turn "0.05" into "5"
   const [typed, setTyped] = useState<Record<string, string>>({})
+  const [farm, setFarm] = useState('')
   const selected: Record<string, number> = Object.fromEntries(
     Object.entries(typed).map(([id, v]) => [id, Math.max(0, parseFloat(v) || 0)]),
   )
 
   const totalAnnual = annualTotal(selected)
+  const farmHa = Math.max(0, parseFloat(farm) || 0)
+  const farmGiven = farm.trim() !== ''
+  const limitedHa = LIMITED.reduce((sum, id) => sum + (selected[id] || 0), 0)
+  const ha = (n: number) => `${Number(n.toFixed(2)).toLocaleString('en-GB')} ha`
+  const tooSmall = farmGiven && farmHa < MIN_FARM_HA
+  const tooBig = farmGiven && ACTIONS.some(a => a.input === 'ha' && (selected[a.id] || 0) > farmHa)
+  const overLimit = farmGiven && limitedHa > farmHa * LIMITED_SHARE + 1e-9
+  const blocked = tooSmall || tooBig || overLimit
 
   return (
     <div className="space-y-6">
+      <div className="max-w-xs">
+        <label htmlFor="elm-farm" className="block text-sm font-medium mb-2">Agricultural area of the farm (ha)</label>
+        <input id="elm-farm" type="number" min="0" value={farm} onChange={(e) => setFarm(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+        <p className="mt-1 text-xs text-muted-foreground">Used to check the 3 ha minimum and the 25% limit on some actions.</p>
+      </div>
       <div className="space-y-2">
         {ACTIONS.map(a => (
           <div key={a.id} className="flex items-center gap-3 rounded-xl border border-border p-3">
-            <div className="flex-1"><p className="text-sm font-medium">{a.name}</p><p className="text-xs text-muted-foreground">{formatCurrency(a.rate)} {a.unit}</p></div>
+            <div className="flex-1"><p className="text-sm font-medium">{a.name}</p><p className="text-xs text-muted-foreground">{formatCurrency(a.rate)} {a.unit}{LIMITED.includes(a.id) ? ', limited area action' : ''}</p></div>
             <input type="number" min="0" value={typed[a.id] ?? ''} onChange={(e) => setTyped((prev) => ({ ...prev, [a.id]: e.target.value }))} placeholder="0" className="w-20 rounded-lg border border-input bg-background px-2 py-1.5 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={`${a.name}, ${a.input === 'm' ? 'metres' : 'hectares'}`} />
             <span className="text-xs text-muted-foreground w-5">{a.input}</span>
             {selected[a.id] > 0 && <span className="text-sm font-medium text-primary w-20 text-right">{formatCurrency(lineAmount(a, selected[a.id] || 0))}</span>}
           </div>
         ))}
       </div>
-      {totalAnnual > 0 && (
+      {blocked && (
+        <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="status">
+          {tooSmall && <p>SFI26 needs at least 3 ha of agricultural land.</p>}
+          {!tooSmall && tooBig && <p>One action covers more land than the farm has. Check the areas.</p>}
+          {!tooSmall && overLimit && <p>Limited area actions cover {ha(limitedHa)}. On this farm they can cover no more than {ha(farmHa * LIMITED_SHARE)}, 25% of the land, so an agreement could not include them all.</p>}
+        </div>
+      )}
+      {totalAnnual > 0 && !blocked && (
         <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center animate-fade-in-up">
           <p className="text-sm text-muted-foreground">Total Annual ELM/SFI Payment</p>
           <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(totalAnnual)}</p>
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(Math.min(totalAnnual, AGREEMENT_CAP) / 4)} a quarter (SFI26 pays in quarterly instalments)</p>
           {totalAnnual > AGREEMENT_CAP && <p className="text-sm text-muted-foreground mt-1">Above the {formatCurrency(AGREEMENT_CAP)} agreement cap. The Rural Payments service will not accept an application over it, so reduce the area.</p>}
+          {!farmGiven && limitedHa > 0 && <p className="text-sm text-muted-foreground mt-1">{ha(limitedHa)} of limited area actions needs a farm of at least {ha(limitedHa / LIMITED_SHARE)}.</p>}
         </div>
       )}
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">

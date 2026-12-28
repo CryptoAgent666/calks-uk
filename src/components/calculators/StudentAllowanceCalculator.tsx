@@ -1,24 +1,14 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import { RATES, maintenanceLoan as loanFor, type LivingSituation } from '@/data/maintenance-loan'
 
-// Student Finance England, new full-time students, 2026/27 full-year rates ("How you're
-// assessed and paid 2026 to 2027"). The loan falls by £1 for every £X of household income
-// over £25,000 until only the basic rate is left (max minus the largest income assessment).
+// Maintenance loan rates (Student Finance England, 2026/27) come from src/data/maintenance-loan.ts,
+// shared with the maintenance loan and university cost calculators.
 type Living = 'home' | 'away' | 'london'
-export const MAINTENANCE_LOAN_2026_27: Record<Living, { label: string; max: number; incomePerPound: number; maxAssessment: number }> = {
-  home: { label: 'Living with parents', max: 9_118, incomePerPound: 6.54, maxAssessment: 5_105 }, // basic rate £4,013
-  away: { label: 'Away from home, outside London', max: 10_830, incomePerPound: 6.47, maxAssessment: 5_782 }, // basic £5,048
-  london: { label: 'Away from home, in London', max: 14_135, incomePerPound: 6.36, maxAssessment: 7_096 }, // basic £7,039
-}
-const INCOME_THRESHOLD = 25_000
+const SITUATION: Record<Living, LivingSituation> = { home: 'home_parents', away: 'home_away', london: 'london' }
+export const LIVING_LABEL: Record<Living, string> = { home: 'Living with parents', away: 'Away from home, outside London', london: 'Away from home, in London' }
 const TUITION_FEE_LOAN = 9_790 // up to, 2026/27, paid to the university
 
-// Students entitled to certain benefits (lone parents, some disabled students) can borrow more:
-// £1 less for every £X of income between £25,000 and £42,875, then the normal loan above that.
-const BENEFITS_LOAN: Record<Living, { max: number; incomePerPound: number }> = {
-  home: { max: 10_757, incomePerPound: 4.088 }, away: { max: 12_345, incomePerPound: 4.179 }, london: { max: 15_415, incomePerPound: 4.37 },
-}
-const BENEFITS_TAPER_END = 42_875
 // NHS Bursary years (NHS Bursary Scheme Rules, 15th edition, 2026/27) and the reduced-rate loan
 // that goes with them (Education (Student Support) Regulations 2011, reg 80, 2026/27 amounts).
 const NHS_GRANT = 1_081
@@ -53,13 +43,10 @@ const PGCE_FROM_AUGUST_2027: Partial<Record<Study, string>> = {
 }
 
 export function maintenanceLoan(householdIncome: number, living: Living, careLeaver: boolean, benefits = false) {
-  const rates = MAINTENANCE_LOAN_2026_27[living]
-  const more = BENEFITS_LOAN[living]
+  const { max, benefitsMax } = RATES[SITUATION[living]].full
   // From 2026/27 a care leaver's household income is not used, so the maximum can be borrowed
-  if (careLeaver) return benefits ? more.max : rates.max
-  if (benefits && householdIncome <= BENEFITS_TAPER_END) return more.max - Math.floor(Math.max(0, householdIncome - INCOME_THRESHOLD) / more.incomePerPound)
-  const assessment = Math.min(Math.floor(Math.max(0, householdIncome - INCOME_THRESHOLD) / rates.incomePerPound), rates.maxAssessment)
-  return rates.max - assessment
+  if (careLeaver) return benefits ? benefitsMax : max
+  return loanFor(householdIncome, SITUATION[living], benefits ? 'benefits' : 'standard').loan
 }
 
 export function nhsBursary(householdIncome: number, living: Living) {
@@ -96,7 +83,7 @@ export default function StudentAllowanceCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label className="block text-sm font-medium mb-2">Household Income</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Household Income" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Where you will live</label><select value={living} onChange={(e) => setLiving(e.target.value as Living)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where you will live">{Object.entries(MAINTENANCE_LOAN_2026_27).map(([k, r]) => <option key={k} value={k}>{r.label}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Where you will live</label><select value={living} onChange={(e) => setLiving(e.target.value as Living)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where you will live">{Object.entries(LIVING_LABEL).map(([k, r]) => <option key={k} value={k}>{r}</option>)}</select></div>
       </div>
       <div><label htmlFor="stu-study" className="block text-sm font-medium mb-2">What you are studying</label><select id="stu-study" value={study} onChange={(e) => setStudy(e.target.value as Study)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">{(Object.keys(STUDY) as Study[]).map((k) => <option key={k} value={k}>{STUDY[k].label}</option>)}</select></div>
       <div className="space-y-3">

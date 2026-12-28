@@ -3,7 +3,7 @@ import { useState, useMemo } from 'react'
 function calculate(areaWidth: number, areaHeight: number, tileWidth: number, tileHeight: number, groutGap: number, wastePct: number) {
   const areaSqm = areaWidth * areaHeight
   const tileSqm = ((tileWidth + groutGap) * (tileHeight + groutGap)) / 10000 // cm to m
-  const tilesNeeded = tileSqm > 0 ? Math.ceil((areaSqm / tileSqm) * (1 + wastePct / 100)) : 0
+  const tilesNeeded = tileSqm > 0 ? Math.ceil(Number(((areaSqm / tileSqm) * (1 + wastePct / 100)).toFixed(6))) : 0
   const boxesNeeded = Math.ceil(tilesNeeded / 10) // typical 10 per box
 
   return { areaSqm, tilesNeeded, boxesNeeded }
