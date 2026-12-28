@@ -86,9 +86,9 @@ export default function MileageAllowanceCalculator() {
 
       <div className="grid grid-cols-3 gap-2">
         {([{v:'car' as Vehicle,l:'Car/Van',r:`${firstPence}p/25p`},{v:'motorcycle' as Vehicle,l:'Motorcycle',r:'24p'},{v:'bicycle' as Vehicle,l:'Bicycle',r:'20p'}]).map(o => (
-          <button aria-pressed={vehicle === o.v} key={o.v} onClick={() => setVehicle(o.v)} className={`px-4 py-3 rounded-xl text-sm text-left transition-colors border ${vehicle === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+          <button aria-pressed={vehicle === o.v} key={o.v} onClick={() => setVehicle(o.v)} className={`px-2 sm:px-4 py-3 rounded-xl text-sm text-left transition-colors border ${vehicle === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
             <div className="font-medium">{o.l}</div>
-            <div className={`text-xs ${vehicle === o.v ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{o.r}/mile</div>
+            <div className={`text-xs ${vehicle === o.v ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{o.r} a mile</div>
           </button>
         ))}
       </div>

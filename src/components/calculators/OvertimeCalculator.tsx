@@ -29,7 +29,8 @@ function calculate(annualSalary: number, hoursPerWeek: number, overtimeHours: nu
   return {
     hourlyRate, overtimeHourlyRate, weeklyOvertime, monthlyOvertime, annualOvertime, totalAnnual,
     taxOnOvertime, niOnOvertime, loanOnOvertime, netWeeklyOvertime,
-    belowNlw: hourlyRate > 0 && hourlyRate < NLW_21_PLUS,
+    // Rounded first: 12.71 x 38 x 52 / (38 x 52) comes back a hair under 12.71
+    belowNlw: hourlyRate > 0 && Math.round(hourlyRate * 1e6) / 1e6 < NLW_21_PLUS,
   }
 }
 
@@ -40,7 +41,9 @@ function pct(part: number, whole: number) {
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
 export default function OvertimeCalculator() {
+  const [paidBy, setPaidBy] = useState<'salary' | 'hour'>('salary')
   const [salary, setSalary] = useState('30000')
+  const [hourly, setHourly] = useState('16')
   const [hours, setHours] = useState('37.5')
   const [otHours, setOtHours] = useState('5')
   const [otRate, setOtRate] = useState('1.5')
@@ -49,8 +52,10 @@ export default function OvertimeCalculator() {
   const [loanRaw, setLoan] = useState('none')
 
   const region: TaxRegion = regionRaw === 'scotland' ? 'scotland' : 'ruk'
-  const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const h = Math.max(0, parseFloat(hours) || 0)
+  const byHour = paidBy === 'hour'
+  // An hourly wage becomes a year's basic pay on the same 52 weeks that calculate() divides by
+  const s = byHour ? (parseFloat(hourly.replace(/[£,\s]/g, '')) || 0) * h * 52 : parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const loan: LoanKey = loanRaw in LOANS ? (loanRaw as LoanKey) : 'none'
   const oh = parseFloat(otHours) || 0
   const or_ = otRate === 'custom' ? (parseFloat(customRate) || 1) : (parseFloat(otRate) || 1)
@@ -58,8 +63,14 @@ export default function OvertimeCalculator() {
 
   return (
     <div className="space-y-6">
+      <div className="grid grid-cols-2 gap-2">
+        {([['salary', 'Annual salary'], ['hour', 'Hourly rate']] as const).map(([k, label]) => (
+          <button key={k} type="button" onClick={() => setPaidBy(k)} aria-pressed={paidBy === k} className={`px-3 py-3 rounded-xl text-sm font-medium border ${paidBy === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>{label}</button>
+        ))}
+      </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div><label htmlFor="ot-salary" className="block text-sm font-medium mb-2">Annual Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="ot-salary" type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className={`${inputClass} px-8`} aria-label="Annual Salary" /></div></div>
+        {byHour ? <div><label htmlFor="ot-hourly" className="block text-sm font-medium mb-2">Pay per Hour</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="ot-hourly" type="text" inputMode="decimal" value={hourly} onChange={(e) => setHourly(e.target.value)} className={`${inputClass} px-8`} aria-label="Pay per Hour" /></div></div> :
+        <div><label htmlFor="ot-salary" className="block text-sm font-medium mb-2">Annual Salary</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="ot-salary" type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className={`${inputClass} px-8`} aria-label="Annual Salary" /></div></div>}
         <div><label htmlFor="ot-hours" className="block text-sm font-medium mb-2">Standard Hours/Week</label><input id="ot-hours" type="number" min="1" max="60" step="0.5" value={hours} onChange={(e) => setHours(e.target.value)} className={inputClass} aria-label="Standard Hours/Week" /></div>
         <div><label htmlFor="ot-othours" className="block text-sm font-medium mb-2">Overtime Hours/Week</label><input id="ot-othours" type="number" min="0" max="40" step="0.5" value={otHours} onChange={(e) => setOtHours(e.target.value)} className={inputClass} aria-label="Overtime Hours/Week" /></div>
         <div className="col-span-2"><label htmlFor="ot-rate" className="block text-sm font-medium mb-2">Overtime Rate</label><select id="ot-rate" value={otRate} onChange={(e) => setOtRate(e.target.value)} className={inputClass} aria-label="Overtime Rate"><option value="1">1x (standard)</option><option value="1.25">1.25x</option><option value="1.5">1.5x (time and a half)</option><option value="2">2x (double time)</option><option value="custom">Custom multiplier</option></select></div>
@@ -72,7 +83,7 @@ export default function OvertimeCalculator() {
 
       {s > 0 && h > 0 && result.belowNlw && (
         <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm" role="status">
-          <p className="font-medium">Your standard rate of {formatCurrency(result.hourlyRate)} an hour is below the £{NLW_21_PLUS} National Living Wage</p>
+          <p className="font-medium">Your standard rate of {result.hourlyRate >= NLW_21_PLUS - 0.005 ? `just under £${NLW_21_PLUS}` : formatCurrency(result.hourlyRate)} an hour is below the £{NLW_21_PLUS} National Living Wage</p>
           <p className="mt-1 text-muted-foreground">£{NLW_21_PLUS} applies from age 21 (£10.85 at 18 to 20, £8.00 under 18 or for apprentices in their first year or under 19). The minimum wage check averages your pay over each pay reference period, and only the basic-rate part of overtime counts towards it, not the premium.</p>
         </div>
       )}
@@ -86,7 +97,7 @@ export default function OvertimeCalculator() {
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Annual Extra (gross)</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.annualOvertime)}</p></div>
           </div>
           <div className="rounded-xl bg-primary/10 p-4 text-center">
-            <p className="text-sm text-muted-foreground">Total Annual Earnings (salary + overtime, gross)</p>
+            <p className="text-sm text-muted-foreground">Total Annual Earnings ({byHour ? 'basic pay' : 'salary'} + overtime, gross)</p>
             <p className="text-2xl font-bold text-primary">{formatCurrency(result.totalAnnual)}</p>
           </div>
           <table className="w-full text-sm">
@@ -99,7 +110,7 @@ export default function OvertimeCalculator() {
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Deductions are the extra tax and NI the overtime causes in 2026/27: income tax on the year at {region === 'scotland' ? 'Scottish' : 'England, Wales and Northern Ireland'} rates (salary plus a year of this overtime against salary alone, personal allowance taper included) and employee NI on the week (8% from £242 to £967, 2% above). No pension contribution is assumed: if yours is a share of all your pay, that share of the overtime goes into your pension too. Because PAYE is cumulative, a heavy month can be deducted at a higher rate on the payslip and settle back later in the tax year.</p>
+            <p>Deductions are the extra tax and NI the overtime causes in 2026/27: income tax on the year at {region === 'scotland' ? 'Scottish' : 'England, Wales and Northern Ireland'} rates ({byHour ? 'a year of basic pay plus this overtime against basic pay alone' : 'salary plus a year of this overtime against salary alone'}, personal allowance taper included) and employee NI on the week (8% from £242 to £967, 2% above). No pension contribution is assumed: if yours is a share of all your pay, that share of the overtime goes into your pension too. Because PAYE is cumulative, a heavy month can be deducted at a higher rate on the payslip and settle back later in the tax year.</p>
           </div>
         </div>
       )}

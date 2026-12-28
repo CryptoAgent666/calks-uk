@@ -158,6 +158,12 @@ const spread = (key: 'rent' | 'food' | 'transport' | 'utilities' | 'council') =>
 }
 const range = (key: 'rent' | 'food' | 'transport' | 'utilities' | 'council') => spread(key).map((n) => gbp(n)).join(' to ')
 
+/** The basket in every city, cheapest first, for the cost of living comparison page. */
+export function basketTableHtml() {
+  const rows = byBasket.map((c) => `<tr><td>${c}</td><td>${gbp(CITIES[c].rent)}</td><td>${gbp(cityBasket(c) - CITIES[c].rent)}</td><td><strong>${gbp(cityBasket(c))}</strong></td><td>${Math.round((cityBasket(c) / L) * 100)}</td></tr>`).join('')
+  return `<table><thead><tr><th>City</th><th>Rent</th><th>Other costs</th><th>Total a month</th><th>London = 100</th></tr></thead><tbody>${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">Rent is the ONS average for a one-bedroom home, ${RENTS_MONTH}: the Lothian area for Edinburgh and Greater Glasgow for Glasgow. Other costs are food, travel, energy, water and Council Tax, as in the calculator. Outside London, travel is 40 bus journeys at £2, the 2027 fare cap in England. The cap does not cover Edinburgh, Glasgow or Cardiff, so travel there may cost more than the table allows.</p>`
+}
+
 /** Strings for calculator-content.ts and faqs.ts. */
 export const RENT = {
   uk: gbp(AVERAGE_RENT.uk), england: gbp(AVERAGE_RENT.england), wales: gbp(AVERAGE_RENT.wales), scotland: gbp(AVERAGE_RENT.scotland),

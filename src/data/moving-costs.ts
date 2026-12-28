@@ -18,7 +18,7 @@
 
 export type Nation = 'england' | 'wales' | 'scotland' | 'ni'
 export type BuyerOptions = { ftb: boolean; additional: boolean; nonResident: boolean }
-export type CostKey = 'conveyancing' | 'searches' | 'survey' | 'mortgageFee' | 'saleConveyancing' | 'saleReport' | 'removals' | 'redirection' | 'other'
+export type CostKey = 'conveyancing' | 'searches' | 'survey' | 'mortgageFee' | 'saleConveyancing' | 'saleReport' | 'saleSearches' | 'removals' | 'redirection' | 'other'
 type Band = { from: number; to: number; rate: number }
 
 export const NATION_LABEL: Record<Nation, string> = { england: 'England', wales: 'Wales', scotland: 'Scotland', ni: 'Northern Ireland' }
@@ -120,6 +120,9 @@ export const DEFAULT_AGENT_PCT = 1 // plus VAT; averages quoted for 2026 run fro
 const REDIRECTION_12_MONTHS = 95 // Royal Mail, one person, prices from April 2026
 export const SALE_CONVEYANCING = 1_000 // HomeOwners Alliance £929, Compare My Move £1,023, VAT and disbursements included
 export const SEARCHES = 300 // HomeOwners Alliance: a package typically costs £250 to £450
+// Paid by the seller in Scotland and Northern Ireland. Scotland: £176 (Gillespie Macandrew, January 2026) and £185 (Morgan Law).
+// Northern Ireland: council property certificate £100 (April 2026) and regional property certificate £88 (nidirect).
+const SALE_SEARCHES = 180
 export const LEASEHOLD_EXTRA = 300 // HomeOwners Alliance: around £300 more in legal fees on a leasehold home
 
 /**
@@ -130,23 +133,28 @@ export const LEASEHOLD_EXTRA = 300 // HomeOwners Alliance: around £300 more in 
 export function buyerLegalFee(price: number) {
   return price < 250_000 ? 1200 : price < 500_000 ? 1500 : 2000
 }
+/** Removals by number of bedrooms, one to five. HomeOwners Alliance, December 2026, within 25 km: £330, £543, £792, £1,169, £1,590. */
+export const REMOVALS = [330, 540, 800, 1_170, 1_590]
+export const DEFAULT_BEDROOMS = 3
 const EPC = 65 // HomeOwners Alliance and Which?, 2026
 const HOME_REPORT = 450 // Scotland: Compare My Move average £433, rounded up; it includes the energy report
 
 /** Typical estimates, each of which can be replaced with a real quote. A price of 0 means that side is not happening. */
-export function defaultCosts(nation: Nation, price: number, mortgaged: boolean, salePrice = 0): Record<CostKey, number> {
+export function defaultCosts(nation: Nation, price: number, mortgaged: boolean, salePrice = 0, bedrooms = DEFAULT_BEDROOMS): Record<CostKey, number> {
   const buying = price > 0
   const selling = salePrice > 0
   return {
     conveyancing: buying ? buyerLegalFee(price) : 0,
-    searches: buying ? SEARCHES : 0,
+    // In Scotland and Northern Ireland the seller's solicitor orders the searches and passes them to the buyer's
+    searches: !buying || nation === 'scotland' || nation === 'ni' ? 0 : SEARCHES,
     // In Scotland the seller's Home Report already contains a survey. Elsewhere, HomeOwners Alliance (December 2026):
     // Level 2 averages £520 and runs from £400 to £1,000 with the price of the home.
     survey: !buying || nation === 'scotland' ? 0 : price < 250_000 ? 400 : price < 500_000 ? 600 : 1000,
     mortgageFee: buying && mortgaged ? 999 : 0, // HomeOwners Alliance assumes £1,000
     saleConveyancing: selling ? SALE_CONVEYANCING : 0,
     saleReport: !selling ? 0 : nation === 'scotland' ? HOME_REPORT : EPC,
-    removals: 800, // HomeOwners Alliance, December 2026: £792 average for three bedrooms within 25 km
+    saleSearches: selling && (nation === 'scotland' || nation === 'ni') ? SALE_SEARCHES : 0,
+    removals: REMOVALS[bedrooms - 1],
     redirection: REDIRECTION_12_MONTHS,
     other: 0,
   }
@@ -167,11 +175,11 @@ export function buyingCost(price: number, nation: Nation = 'england', buyer: Par
   return moveCost({ nation, price, buyer: { ...NO_BUYER, ...buyer }, mortgaged: true, costs: defaultCosts(nation, price, true) })
 }
 
-/** What selling adds: the agent's fee, the sale-side solicitor and the EPC or Home Report. */
+/** What selling adds: the agent's fee, the sale-side solicitor, the EPC or Home Report and, in Scotland and Northern Ireland, the searches. */
 export function sellingCost(price: number, nation: Nation = 'england') {
   const c = defaultCosts(nation, 0, false, price)
   const agent = price * (DEFAULT_AGENT_PCT / 100) * (1 + VAT)
-  return { agent, solicitor: c.saleConveyancing, report: c.saleReport, total: agent + c.saleConveyancing + c.saleReport }
+  return { agent, solicitor: c.saleConveyancing, report: c.saleReport, total: agent + c.saleConveyancing + c.saleReport + c.saleSearches }
 }
 
 const gbp = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
@@ -198,5 +206,5 @@ export function sellingCostHtml() {
     const s = sellingCost(p)
     return `<tr><td><strong>${gbp(p)}</strong></td><td>${gbp(s.agent)}</td><td>${gbp(s.solicitor)}</td><td>${gbp(s.report)}</td><td><strong>${gbp(s.total)}</strong></td><td>${gbp(sellingCost(p, 'scotland').total)}</td></tr>`
   }).join('')
-  return `<p>A seller pays the estate agent, a solicitor for the sale, and the paperwork the law requires before marketing. In England, Wales and Northern Ireland that is an EPC. In Scotland it is a Home Report, which contains a survey, an energy report and a questionnaire, so it costs more, but your buyer does not need to pay for a survey of their own. You pay no Stamp Duty, LBTT or LTT on a sale.</p><table><thead><tr><th>Sale price</th><th>Agent at ${DEFAULT_AGENT_PCT}% + VAT</th><th>Solicitor</th><th>EPC</th><th>Total</th><th>Total in Scotland (Home Report)</th></tr></thead><tbody>${rows}</tbody></table><p>To work out your own, choose "Selling only" in the calculator and enter the agent's fee you have been quoted. Removals and mail redirection come on top. A leasehold flat needs a management pack from the freeholder or managing agent, which the HomeOwners Alliance puts at £300 to £800, and a mortgage deal you leave early can carry an <a href="/calculator/mortgage-early-repayment-calculator/" class="text-primary underline">early repayment charge</a>.</p>`
+  return `<p>A seller pays the estate agent, a solicitor for the sale, and the paperwork the law requires before marketing. In England, Wales and Northern Ireland that is an EPC. In Scotland it is a Home Report, which contains a survey, an energy report and a questionnaire, so it costs more, but your buyer does not need to pay for a survey of their own. In Scotland and Northern Ireland the seller also pays for the property searches, about £180. You pay no Stamp Duty, LBTT or LTT on a sale.</p><table><thead><tr><th>Sale price</th><th>Agent at ${DEFAULT_AGENT_PCT}% + VAT</th><th>Solicitor</th><th>EPC</th><th>Total</th><th>Total in Scotland (Home Report and searches)</th></tr></thead><tbody>${rows}</tbody></table><p>To work out your own, choose "Selling only" in the calculator and enter the agent's fee you have been quoted. Removals and mail redirection come on top. A leasehold flat needs a management pack from the freeholder or managing agent, which the HomeOwners Alliance puts at £300 to £800, and a mortgage deal you leave early can carry an <a href="/calculator/mortgage-early-repayment-calculator/" class="text-primary underline">early repayment charge</a>.</p>`
 }

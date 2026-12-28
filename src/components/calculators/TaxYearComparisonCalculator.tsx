@@ -135,9 +135,9 @@ function yearResult(salary: number, dividends: number, region: Region, plan: str
     const t = taxableSalary + moved
     return [region === 'scotland' ? scotTax(t, y.scotBands) : rukTax(t), divTax(t, dividendsAfterPA - moved, y)]
   }
-  const toMove = Math.min(BASIC_BAND - taxableSalary, dividendsAfterPA - DIVIDEND_ALLOWANCE)
+  const toMove = Math.min(BASIC_BAND - taxableSalary, dividendsAfterPA - DIVIDEND_ALLOWANCE, pa, salary)
   const plain = taxWith(0)
-  const other = toMove > 0 && toMove <= Math.min(pa, salary) ? taxWith(toMove) : plain
+  const other = toMove > 0 ? taxWith(toMove) : plain
   const moved = other[0] + other[1] < plain[0] + plain[1] ? toMove : 0
   const [tax, dv] = moved > 0 ? other : plain
   const nic = ni(salary)

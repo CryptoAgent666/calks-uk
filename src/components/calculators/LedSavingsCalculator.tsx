@@ -73,12 +73,12 @@ export default function LedSavingsCalculator() {
       )}
       {r > 0 && (
         <div>
-          <p className="text-sm font-medium mb-2 break-words">What one LED bulb costs to run at {r}p per kWh</p>
+          <p className="text-sm font-medium mb-2 break-words">What one bulb costs to run at {r}p per kWh</p>
           <div className="overflow-x-auto"><table className="w-full text-sm">
             <thead><tr className="border-b border-border text-left"><th className="py-2 font-medium">Bulb</th><th className="py-2 font-medium text-right">An hour</th><th className="py-2 font-medium text-right">24 hours</th>{h > 0 && <th className="py-2 font-medium text-right">A year, {perDay}</th>}</tr></thead>
             <tbody>
-              {[3, 5, 8, 10, 15].map((w) => (
-                <tr key={w} className="border-b border-border"><td className="py-2">{w}W</td><td className="py-2 text-right">{((w * r) / 1000).toFixed(2)}p</td><td className="py-2 text-right">{((w * 24 * r) / 1000).toFixed(2)}p</td>{h > 0 && <td className="py-2 text-right">{formatCurrency((w * h * 365 * r) / 100000)}</td>}</tr>
+              {[3, 5, 8, 10, 15, 60, 100].map((w) => (
+                <tr key={w} className="border-b border-border"><td className="py-2">{w}W {w < 60 ? 'LED' : 'old bulb'}</td><td className="py-2 text-right">{((w * r) / 1000).toFixed(2)}p</td><td className="py-2 text-right">{((w * 24 * r) / 1000).toFixed(2)}p</td>{h > 0 && <td className="py-2 text-right">{formatCurrency((w * h * 365 * r) / 100000)}</td>}</tr>
               ))}
             </tbody>
           </table></div>

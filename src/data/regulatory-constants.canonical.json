@@ -50366,7 +50366,10 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/SideHustleTaxCalculator.tsx"
+        "src/components/calculators/SideHustleTaxCalculator.tsx",
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/guidance/previous-annual-repayment-thresholds",
       "status": "current",
@@ -50444,8 +50447,9 @@
       "official_value": "one full calendar month",
       "confidence": "high",
       "changes_next_fy": "",
-      "verified_date": "2026-12-25",
-      "verify_method": "calkcheck 2026-12-25 r33"
+      "verified_date": "2026-12-29",
+      "verify_method": "calkcheck round 51, checked at source",
+      "verified": "2026-12-29"
     },
     {
       "key": "premium_bonds_draw_dates_2027",
@@ -56218,7 +56222,8 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/HighIncomeChildBenefitCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/child-benefit-tax-charge/pay-the-charge",
       "status": "current",
@@ -57449,7 +57454,8 @@
       ],
       "used_by": [
         "src/components/calculators/BoilerReplacementCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://www.checkatrade.com/blog/cost-guides/new-boiler-cost/",
       "status": "current",
@@ -62548,10 +62554,885 @@
       "status": "current",
       "verified": "2026-12-29",
       "confidence": "high"
+    },
+    {
+      "key": "sa_student_loan_unearned_limit",
+      "value": "2000",
+      "unit": "GBP a year: rent, savings and dividends count for a student loan only above this; pensions always count (SI 2009/470 reg 29(5))",
+      "law": "SA110 Notes 2026, boxes K30 to K32; HMRC CSLM16035",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://assets.publishing.service.gov.uk/media/69c4fc274a06660f0854422a/SA110-Notes-2026.pdf",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "LOAN_UNEARNED_LIMIT.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "sa_payments_on_account_basis",
+      "value": "Child Benefit charge counts, student loan does not",
+      "unit": "rule",
+      "law": "SA110 Notes 2026, boxes A277, A328, A333, A334, A356",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/self-assessment.ts",
+        "src/components/calculators/SelfAssessmentCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://assets.publishing.service.gov.uk/media/69c4fc274a06660f0854422a/SA110-Notes-2026.pdf",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "child_benefit_eldest_weekly_2025_26",
+      "value": "26.05",
+      "unit": "GBP a week, 2025/26",
+      "law": "SA150 Notes 2026",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/child-benefit.ts",
+        "src/data/self-assessment.ts",
+        "src/components/calculators/HighIncomeChildBenefitCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/self-assessment-tax-return-sa100",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "CHILD_BENEFIT_LAST_YEAR.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "child_benefit_other_weekly_2025_26",
+      "value": "17.25",
+      "unit": "GBP a week, 2025/26",
+      "law": "SA150 Notes 2026",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/child-benefit.ts",
+        "src/data/self-assessment.ts",
+        "src/components/calculators/HighIncomeChildBenefitCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/self-assessment-tax-return-sa100",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "CHILD_BENEFIT_LAST_YEAR.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "child_benefit_weeks_2025_26",
+      "value": "52",
+      "unit": "Mondays in the tax year",
+      "law": "SA150 Notes 2026",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/child-benefit.ts",
+        "src/components/calculators/HighIncomeChildBenefitCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/self-assessment-tax-return-sa100",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "1,354.60 for one child, 2,251.60 for two.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "pension_credit_housing_costs_example_3",
+      "value": "41.10",
+      "unit": "GBP a week: 16.35 ground rent and service charge, savings 11,500",
+      "law": "DWP detailed guide to Pension Credit, example 3",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionCreditCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/pension-credit-technical-guidance/a-detailed-guide-to-pension-credit-for-advisers-and-others",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "Checked by the examples test.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "pension_credit_savings_credit_birth_dates",
+      "value": "men born before 6 April 1951, women before 6 April 1953",
+      "unit": "rule",
+      "law": "Pensions Act 2014; GOV.UK new State Pension eligibility",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionCreditCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/new-state-pension/eligibility",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "life_critical_illness_premium_per_100k_25y",
+      "value": "25: 16.63; 30: 22.96; 35: 31.96; 40: 49.89; 45: 73.71; 50: 124.52 (55 extrapolated: 210.35)",
+      "unit": "GBP a month, non-smoker, level cover paying once",
+      "law": "iam insured, December 2026",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CriticalIllnessCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://iaminsured.co.uk/life-insurance/guides/average-cost-of-critical-illness-cover-uk/",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "December 2027",
+      "verified": "2026-12-29",
+      "confidence": "medium"
+    },
+    {
+      "key": "life_critical_illness_smoker_premium_per_100k_25y",
+      "value": "25: 23.24; 30: 34.26; 35: 52.17; 40: 85.58; 45: 128.54; 50: 207.55 (55 extrapolated: 335.13)",
+      "unit": "GBP a month",
+      "law": "iam insured, December 2026",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CriticalIllnessCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://iaminsured.co.uk/life-insurance/guides/average-cost-of-critical-illness-cover-uk/",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "December 2027",
+      "note": "People who vape count as smokers.",
+      "verified": "2026-12-29",
+      "confidence": "medium"
+    },
+    {
+      "key": "premium_bonds_unclaimed",
+      "value": "2,900,918 prizes worth 130.5 million",
+      "unit": "GBP",
+      "law": "NS&I press release, December 2026",
+      "theme": "savings",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nsandi.com/about-us/press-releases/2026/december-premium-bonds-two-millionaires-east-riding-yorkshire-and-wiltshire",
+      "status": "current",
+      "change_frequency": "monthly",
+      "next_change": "January 2027",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "premium_bonds_first_year_draws",
+      "value": "11",
+      "unit": "draws in the first 12 months, after one full calendar month held",
+      "law": "NS&I",
+      "theme": "savings",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PremiumBondsCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nsandi.com/products/premium-bonds",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "pension_sharing_earliest_effect",
+      "value": "28 days after the order is made, or when the final order is made if later",
+      "unit": "rule",
+      "law": "SI 2000/1123 reg 9; FPR 2010 30.4",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2000/1123/regulation/9",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "England and Wales.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "pension_sharing_nhs_charge_scotland",
+      "value": "4320",
+      "unit": "GBP with VAT, standard case; 6345.60 complex",
+      "law": "SPPA pensions on divorce, 1 April 2026",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://pensions.gov.scot/sites/default/files/2026-04/SPPA_Pensions_on_Divorce_-_NHS_Teachers_1_April_2026.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-29",
+      "confidence": "high",
+      "note": "Section 12 of the leaflet, in force from 1 April 2026. Appendix 3 of the same leaflet still says 2,620 plus VAT (3,144)."
+    },
+    {
+      "key": "pension_sharing_hsc_charge_ni",
+      "value": "3142",
+      "unit": "GBP",
+      "law": "HSC Pension Service schedule of charges",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://hscpensions.hscni.net/hsc-pension-scheme/hsc-pension-members-section/pension-on-divorce-hsc/cetv-schedule-of-charges/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "small_pots_auto_consolidation_year",
+      "value": "2030",
+      "unit": "planned start; several consolidators",
+      "law": "DWP small pots consultation",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/small-pots-a-pathway-for-consolidation/small-pots-a-pathway-for-consolidation",
+      "status": "current",
+      "change_frequency": "rare",
+      "next_change": "2030",
+      "verified": "2026-12-29",
+      "confidence": "medium"
+    },
+    {
+      "key": "with_profits_market_value_reduction",
+      "value": "outside the 1% exit charge cap",
+      "unit": "rule",
+      "law": "FCA PS16/24",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.fca.org.uk/publication/policy/ps16-24.pdf",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "personal_injury_jcg_head_18th",
+      "value": "2,920-16,870 minor; 20,240-56,890; 56,890-119,860; 119,860-198,320; 198,320-289,420; 289,420-372,570; 372,570-533,720",
+      "unit": "GBP",
+      "law": "Judicial College Guidelines, 18th edition",
+      "theme": "legal",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx"
+      ],
+      "source_url": "https://connaughtlaw.com/head-injury-compensation-claim-uk-legal-guide/",
+      "status": "current",
+      "change_frequency": "every two years",
+      "next_change": "2028",
+      "note": "Also JMW. The Guidelines are a paid book.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "personal_injury_jcg_elbow_18th",
+      "value": "up to 16,640; 20,680-42,290; 51,750-72,440",
+      "unit": "GBP",
+      "law": "Judicial College Guidelines, 18th edition",
+      "theme": "legal",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx"
+      ],
+      "source_url": "https://connaughtlaw.com/elbow-injury-compensation-uk-legal-guide/",
+      "status": "current",
+      "change_frequency": "every two years",
+      "next_change": "2028",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "personal_injury_jcg_wrist_18th",
+      "value": "4,670-13,670; 16,640-32,370; 32,370-51,750; 62,910-79,080",
+      "unit": "GBP",
+      "law": "Judicial College Guidelines, 18th edition",
+      "theme": "legal",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx"
+      ],
+      "source_url": "https://connaughtlaw.com/wrist-injury-compensation-claims-uk-legal-guide/",
+      "status": "current",
+      "change_frequency": "every two years",
+      "next_change": "2028",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "personal_injury_jcg_ankle_18th",
+      "value": "up to 18,150; 18,150-35,130; 41,370-66,140; 66,140-92,090",
+      "unit": "GBP",
+      "law": "Judicial College Guidelines, 18th edition",
+      "theme": "legal",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx"
+      ],
+      "source_url": "https://www.jmw.co.uk/articles/broken-bone-and-fracture-claims/broken-bone-compensation-amounts",
+      "status": "current",
+      "change_frequency": "every two years",
+      "next_change": "2028",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "personal_injury_jcg_foot_18th",
+      "value": "up to 18,150; 18,150-33,020; 33,020-51,790; 55,450-92,520; 110,930-144,860",
+      "unit": "GBP",
+      "law": "Judicial College Guidelines, 18th edition",
+      "theme": "legal",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx"
+      ],
+      "source_url": "https://www.jmw.co.uk/articles/broken-bone-and-fracture-claims/broken-bone-compensation-amounts",
+      "status": "current",
+      "change_frequency": "every two years",
+      "next_change": "2028",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "whiplash_mixed_injury_rule",
+      "value": "tariff plus the other injury less overlap, never below the other injury alone",
+      "unit": "rule",
+      "law": "Hassam v Rabot [2024] UKSC 11",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://caselaw.nationalarchives.gov.uk/uksc/2024/11",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Shown as a range.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "no_win_no_fee_northern_ireland",
+      "value": "not allowed",
+      "unit": "rule",
+      "law": "Madden and Finucane; MTB Law",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PersonalInjuryCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://madden-finucane.com/services/personal-injury/no-win-no-fee-not-permitted-in-northern-ireland/",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "nationwide_home_improvement_uplift_2025",
+      "value": "fourth bedroom 10%; third bedroom 14%; bedroom and bathroom up to 24%",
+      "unit": "percent of value, semi-detached",
+      "law": "Nationwide House Price Index special report 2025",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/LoftConversionCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nationwide.co.uk/media/hpi/download/pjb38-5imnq-5b64i-s4xyv-solpv",
+      "status": "current",
+      "change_frequency": "yearly",
+      "note": "Detached: 3 points more for a bedroom.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "moving_searches_scotland_ni",
+      "value": "0",
+      "unit": "GBP for the buyer: the seller's solicitor orders them",
+      "law": "TLT and MOV8 price lists; Law Society of Northern Ireland leaflet",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/moving-costs.ts",
+        "src/components/calculators/MovingCostCalculator.tsx",
+        "src/components/calculators/HomeBuyingTotalCostCalculator.tsx",
+        "src/components/calculators/FirstHomeBuyerCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://lawsoc-ni.org/assets/general/files/Final-Conveyancing-Consumer-leaflet_Non-Conference.pdf",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Totals at 300,000: 8,604 Scotland, 9,639 Northern Ireland.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "removals_by_bedrooms",
+      "value": "330 / 543 / 792 / 1,169 / 1,590",
+      "unit": "GBP, one to five bedrooms, within 25 km",
+      "law": "HomeOwners Alliance, December 2026",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/moving-costs.ts",
+        "src/components/calculators/MovingCostCalculator.tsx",
+        "src/components/calculators/HomeBuyingTotalCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://hoa.org.uk/advice/guides-for-homeowners/i-am-buying/how-much-do-removals-cost/",
+      "status": "current",
+      "change_frequency": "yearly",
+      "note": "REMOVALS, rounded.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "homeworking_reimbursed_expenses_deduction",
+      "value": "relief is on the allowance less what the employer paid; the example is 1 a week",
+      "unit": "rule",
+      "law": "HMRC EIM32830",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WorkFromHomeTaxReliefCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim32830",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Checked by the examples test.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "oral_glp1_tablets_uk",
+      "value": "Wegovy tablets and Foundayo (orforglipron) approved for weight loss in 2026; not yet on the NHS",
+      "unit": "rule",
+      "law": "MHRA",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/news/first-glp-1-tablet-for-weight-loss-approved-in-the-uk",
+      "status": "current",
+      "change_frequency": "rare",
+      "next_change": "NICE decision",
+      "note": "NICE decision to come.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "nhs_weight_loss_daily_calories",
+      "value": "1400 for women, 1900 for men",
+      "unit": "kcal a day, NHS Better Health starting figures",
+      "law": "NHS",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhs.uk/better-health/lose-weight/calorie-counting/",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "watch_zone_2_share_of_maximum",
+      "value": "60 to 70",
+      "unit": "percent of maximum heart rate (Garmin, Polar)",
+      "law": "Garmin manual; Polar guide",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HeartRateZoneCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.polar.com/uk-en/guide/heart-rate-zones",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Karvonen uses heart rate reserve, which gives higher figures.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "ocr_standard_deviation_divisor",
+      "value": "A level Maths statistics: divide by n unless told otherwise; Biology and Psychology: n minus 1",
+      "unit": "rule",
+      "law": "OCR",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ocr.org.uk/blog/a-level-mathematics-why-is-standard-deviation-not-standard-across-subjects/",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "usda_cup_weights",
+      "value": "plain flour 125; US cup of 236.588 ml",
+      "unit": "grams",
+      "law": "USDA FoodData Central, SR Legacy",
+      "theme": "cooking",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/CookingConverter.tsx"
+      ],
+      "source_url": "https://fdc.nal.usda.gov",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "The other ingredients are in the component.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "average_weight_england_2024",
+      "value": "men 86.2 kg (175.8 cm); women 73.0 kg (162.1 cm)",
+      "unit": "mean, adults 16 and over",
+      "law": "Health Survey for England 2024",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://digital.nhs.uk/data-and-information/publications/statistical/health-survey-for-england/2024/adults-overweight-and-obesity",
+      "status": "current",
+      "change_frequency": "yearly",
+      "note": "Read from a copy of the release: the site shows a check for people.",
+      "verified": "2026-12-29",
+      "confidence": "medium"
+    },
+    {
+      "key": "family_court_child_order_fee",
+      "value": "270",
+      "unit": "GBP, form C100",
+      "law": "EX50 family court fees",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/family-court-fees-ex50",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "April 2027",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "family_court_application_fees",
+      "value": "195 with notice; 62 by consent or without notice",
+      "unit": "GBP, forms C2 and D11",
+      "law": "EX50 family court fees",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/family-court-fees-ex50",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "April 2027",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "part_8_claim_fee",
+      "value": "387 County Court; 663 High Court",
+      "unit": "GBP",
+      "law": "EX50 civil court fees",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/fees-in-the-civil-and-family-courts-main-fees-ex50/civil-court-fees-ex50",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "April 2027",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "tax_free_childcare_quarterly_payment",
+      "value": "2000 paid in brings 500",
+      "unit": "GBP a child every 3 months; 4,000 and 1,000 for a disabled child",
+      "law": "GOV.UK Tax-Free Childcare",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/tax-free-childcare",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "heat_pump_over_boiler_cost",
+      "value": "200 to 5700",
+      "unit": "GBP more than a gas combi of 2,300 to 3,000, after the 7,500 grant",
+      "law": "own sum",
+      "theme": "energy",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/apply-boiler-upgrade-scheme/what-you-can-get",
+      "status": "current",
+      "change_frequency": "yearly",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "overnight_incidental_expenses_limit",
+      "value": "5 a night in the UK, 10 abroad",
+      "unit": "GBP tax free",
+      "law": "HMRC EIM02730",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim02730",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "cgt_separation_window",
+      "value": "the rest of the tax year of separation and the 3 tax years after it",
+      "unit": "no gain, no loss",
+      "law": "HMRC HS281",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/husband-and-wife-civil-partners-divorce-dissolution-and-separation-hs281-self-assessment-helpsheet/hs281-capital-gains-tax-civil-partners-and-spouses-2026",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "sale_searches_scotland_ni",
+      "value": "180",
+      "unit": "GBP paid by the seller: Scotland 176 to 185; Northern Ireland 100 (council) plus 88 (regional certificate)",
+      "law": "Gillespie Macandrew, January 2026; Morgan Law; nidirect; Causeway Coast and Glens",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/data/moving-costs.ts",
+        "src/components/calculators/MovingCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/regional-property-certificates",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "April 2027",
+      "note": "SALE_SEARCHES.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "pension_sharing_ni_earliest_effect",
+      "value": "no sooner than 7 days after the time for an appeal has passed",
+      "unit": "rule",
+      "law": "SR 2000/210 reg 9 (Northern Ireland)",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionSharingDivorceCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/nisr/2000/210/regulation/9/made",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "csse_total_score_formula",
+      "value": "1.5 x (standardised maths + standardised English, each with its age adjustment); 300 is average",
+      "unit": "rule",
+      "law": "CSSE 2027 entry standardisation report",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://csse.org.uk/storage/2026/10/2027-Entry-Standardisation-Report-1.pdf",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "October 2027",
+      "verified": "2026-12-29",
+      "confidence": "high"
     }
   ],
   "status_summary": {
-    "current": 2713,
+    "current": 2756,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

@@ -100,7 +100,7 @@ export default function PensionConsolidationCalculator() {
           {result.exitCharges > 0 && (
             <p className="text-sm text-muted-foreground text-center">Exit charges of {formatCurrency(result.exitCharges)} leave {formatCurrency(result.transferValue)} to transfer.</p>
           )}
-          <p className="text-xs text-muted-foreground">Charges are taken off the growth rate each year. The calculator does not value guarantees, so check each pot for safeguarded benefits (defined benefit rights, guaranteed annuity rates, protected tax-free cash) before moving it.</p>
+          <p className="text-xs text-muted-foreground">Charges are taken off the growth rate each year. If a pot’s transfer value is lower than its fund value, for example because a with-profits fund takes off a market value reduction, enter the gap in the exit charge box as a percentage of the fund value (£1,500 on £15,000 is 10). The calculator does not value guarantees, so check each pot for safeguarded benefits (defined benefit rights, guaranteed annuity rates, protected tax-free cash) before moving it.</p>
         </div>
       )}
     </div>

@@ -30,40 +30,69 @@ export function weeksOnSameIntake(kg: number, deficit: number): number | null {
   return (-(KCAL_PER_KG / SLOWDOWN_KCAL_PER_KG) * Math.log(1 - share)) / 7
 }
 
-export interface Inputs { currentKg: number; targetKg: number; heightCm: number; age: number; sex: Sex; activity: ActivityLevel; rate: number }
+/** Daily deficit that loses `kg` in `days` while eating the same amount throughout: weeksOnSameIntake turned round. */
+export const deficitForDays = (kg: number, days: number) => (SLOWDOWN_KCAL_PER_KG * kg) / (1 - Math.exp((-SLOWDOWN_KCAL_PER_KG * days) / KCAL_PER_KG))
 
-export function assess({ currentKg: c, targetKg: t, heightCm: h, age, sex, activity, rate }: Inputs) {
+// The NHS range stops at 1 kg a week
+const TOP_CUT_KCAL = KCAL_PER_KG / 7
+
+/** Whole days from `from` to a yyyy-mm-dd date, or 0 if there is no date yet */
+export function daysUntil(date: string, from: Date | null): number {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
+  if (!m || !from) return 0
+  return Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(from.getFullYear(), from.getMonth(), from.getDate())) / 86400000)
+}
+
+/** `days` is given only when the reader picks a date; the weekly rate is then not used */
+export interface Inputs { currentKg: number; targetKg: number; heightCm: number; age: number; sex: Sex; activity: ActivityLevel; rate: number; days?: number }
+
+export function assess({ currentKg: c, targetKg: t, heightCm: h, age, sex, activity, rate, days }: Inputs) {
   let error: string | null = null
   if (!(c >= 30 && c <= 300 && t >= 30 && t <= 300)) error = 'Enter current and target weights between 30 and 300 kg (4st 10lb to 47st 3lb).'
   else if (c <= t) error = 'Your target weight needs to be below your current weight.'
   else if (!(h >= 100 && h <= 250)) error = 'Enter your height, between 100 and 250 cm (3ft 4in to 8ft 2in), so your target can be checked against the healthy weight range.'
   else if (age > 0 && age < 18) error = 'This calculator is for adults. If you are under 18, talk to a GP or school nurse before trying to lose weight.'
   else if (!(age >= 18 && age <= 90)) error = 'Enter your age, from 18 to 90.'
-  if (error) return { error, plan: null, underweight: false, tooLow: null, bmiNow: null, bmiTarget: null }
+  if (error) return { error, plan: null, underweight: false, tooLow: null, tooSoon: null, bmiNow: null, bmiTarget: null }
 
   const bmiNow = c / (h / 100) ** 2
   const bmiTarget = t / (h / 100) ** 2
-  if (bmiTarget < BMI_LOW) return { error, plan: null, underweight: true, tooLow: null, bmiNow, bmiTarget }
+  if (bmiTarget < BMI_LOW) return { error, plan: null, underweight: true, tooLow: null, tooSoon: null, bmiNow, bmiTarget }
+  // After the underweight check, so that warning never waits for a date
+  if (days !== undefined && !(days >= 7 && days <= 730)) return { error: 'Choose the date you want to reach your target by, from one week to two years from today.', plan: null, underweight: false, tooLow: null, tooSoon: null, bmiNow, bmiTarget }
 
   // Mifflin-St Jeor
   const need = (10 * c + 6.25 * h - 5 * age + (sex === 'male' ? 5 : -161)) * ACTIVITY_LEVELS[activity].pal
-  const deficit = (rate * KCAL_PER_KG) / 7
+  const deficit = days ? deficitForDays(c - t, days) : (rate * KCAL_PER_KG) / 7
+  const room = need - FLOOR_KCAL
+  const topCut = Math.min(TOP_CUT_KCAL, room)
+  if (days && deficit > topCut) {
+    const w = topCut > 0 ? weeksOnSameIntake(c - t, topCut) : null
+    const days1 = w === null ? null : Math.ceil(w * 7)
+    const earliest = days1 !== null && days1 <= 730 ? days1 : null
+    // Weekly rates that can be kept up by trimming without going under the floor: the gentlest that meets the date, or else the fastest, if it gets there sooner
+    const kept = RATES.filter((r) => need - (r.kg * KCAL_PER_KG) / 7 - SLOWDOWN_KCAL_PER_KG * (c - t) >= FLOOR_KCAL)
+    const held = kept.find((r) => wholeWeeks((c - t) / r.kg) * 7 <= days) ?? kept[kept.length - 1]
+    const heldWeeks = held ? wholeWeeks((c - t) / held.kg) : 0
+    const trim = held && heldWeeks * 7 < (earliest ?? 731) ? { kg: held.kg, weeks: heldWeeks } : null
+    return { error, plan: null, underweight: false, tooLow: null, tooSoon: { deficit, byFloor: room < TOP_CUT_KCAL, earliest, trim }, bmiNow, bmiTarget }
+  }
   const intake = need - deficit
   if (intake < FLOOR_KCAL) {
     const slower = RATES.filter((r) => r.kg < rate && need - (r.kg * KCAL_PER_KG) / 7 >= FLOOR_KCAL).map((r) => r.kg)
-    return { error, plan: null, underweight: false, tooLow: { need, slower }, bmiNow, bmiTarget }
+    return { error, plan: null, underweight: false, tooLow: { need, slower }, tooSoon: null, bmiNow, bmiTarget }
   }
 
   const toLose = c - t
   // Keeping the weekly rate up means eating less as you get lighter: only offered while that stays above the floor
-  const canHoldRate = intake - SLOWDOWN_KCAL_PER_KG * toLose >= FLOOR_KCAL
+  const canHoldRate = !days && intake - SLOWDOWN_KCAL_PER_KG * toLose >= FLOOR_KCAL
   const steady = weeksOnSameIntake(toLose, deficit)
   const span = (kg: number) => {
     const slow = weeksOnSameIntake(kg, deficit)
     return { fast: canHoldRate ? wholeWeeks(kg / rate) : null, slow: slow === null ? null : wholeWeeks(slow) }
   }
   return {
-    error, underweight: false, tooLow: null, bmiNow, bmiTarget,
+    error, underweight: false, tooLow: null, tooSoon: null, bmiNow, bmiTarget,
     plan: {
       startKg: c, need, deficit, intake, toLose, canHoldRate,
       ...span(toLose),
@@ -106,6 +135,8 @@ export default function WeightLossCalculator() {
   const [sex, setSex] = useState<Sex>('female')
   const [activity, setActivity] = useState<ActivityLevel>('average')
   const [rate, setRate] = useState('0.5')
+  const [goalDate, setGoalDate] = useState('')
+  const byDate = rate === 'date'
   // Dates depend on today, so they are filled in after the page loads
   const [today, setToday] = useState<Date | null>(null)
   useEffect(() => { setToday(new Date()) }, [])
@@ -130,15 +161,17 @@ export default function WeightLossCalculator() {
   const nowKg = fromMetric ? n(currentKg) : currentStKg
   const goalKg = fromMetric ? n(targetKg) : targetStKg
   const cm = fromMetric ? n(heightCm) : ftCm
-  const a = useMemo(() => assess({ currentKg: nowKg, targetKg: goalKg, heightCm: cm, age: n(age), sex, activity, rate: n(rate) }), [nowKg, goalKg, cm, age, sex, activity, rate])
+  const days = byDate ? daysUntil(goalDate, today) : undefined
+  const a = useMemo(() => assess({ currentKg: nowKg, targetKg: goalKg, heightCm: cm, age: n(age), sex, activity, rate: n(rate), days }), [nowKg, goalKg, cm, age, sex, activity, rate, days])
   const p = a.plan
   const show = (kg: number) => (metric ? `${kg.toFixed(1)} kg` : stLb(kg))
-  const dateIn = (weeks: number | null) => {
-    if (!today || weeks === null) return null
+  const dateInDays = (count: number | null) => {
+    if (!today || count === null) return null
     const d = new Date(today)
-    d.setDate(d.getDate() + weeks * 7)
+    d.setDate(d.getDate() + count)
     return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   }
+  const dateIn = (weeks: number | null) => dateInDays(weeks === null ? null : weeks * 7)
   const target = p ? show(p.milestones[3].weight) : ''
   const fastDate = p && dateIn(p.fast)
   const slowDate = p && dateIn(p.slow)
@@ -189,8 +222,15 @@ export default function WeightLossCalculator() {
           <label className={labelCls}>Weekly loss</label>
           <select value={rate} onChange={(e) => setRate(e.target.value)} className={`${inputCls} !text-base`} aria-label="Weekly loss">
             {RATES.map((r) => <option key={r.kg} value={r.kg}>{r.label}</option>)}
+            <option value="date">Reach my target by a date</option>
           </select>
         </div>
+        {byDate && (
+          <div>
+            <label className={labelCls} htmlFor="wl-date">Date to reach it by</label>
+            <input id="wl-date" type="date" value={goalDate} onChange={(e) => setGoalDate(e.target.value)} className={inputCls} />
+          </div>
+        )}
       </div>
 
       <div aria-live="polite" className="space-y-4">
@@ -214,30 +254,45 @@ export default function WeightLossCalculator() {
           </div>
         )}
 
+        {a.tooSoon && (
+          <div role="alert" className={warnCls}>
+            <p className="font-semibold">{a.tooSoon.earliest !== null ? 'That date is too soon to eat the same amount every day safely, so no plan is shown.' : 'Eating the same amount every day, no date within two years is safe, so no plan is shown.'}</p>
+            <p>{a.tooSoon.byFloor
+              ? `It would leave you under ${kcal(FLOOR_KCAL)} kcal a day. NICE says diets of 800 to 1,200 kcal a day should only be used with support from a specialist weight management service.`
+              : `It would take a cut of about ${kcal(a.tooSoon.deficit)} kcal a day. The NHS says to aim for 0.5 to 1 kg a week, and 1 kg a week is a cut of about ${kcal(TOP_CUT_KCAL)}.`} {a.tooSoon.earliest !== null
+              ? `Eating the same amount every day, the earliest date within that limit is about ${dateInDays(a.tooSoon.earliest)}.`
+              : 'Try a smaller first target, or ask a GP or practice nurse for help.'}</p>
+            {a.tooSoon.trim && <p>If you trim your calories as you get lighter, {a.tooSoon.trim.kg} kg a week would take about {a.tooSoon.trim.weeks} weeks and stay within the limits. Choose that rate under Weekly loss to see the plan.</p>}
+          </div>
+        )}
+
         {p && a.bmiNow !== null && a.bmiTarget !== null && (
           <div className="space-y-4 animate-fade-in-up">
             <div className="rounded-2xl bg-primary/10 p-6 text-center">
-              <p className="text-sm text-muted-foreground">Time to reach {target}</p>
-              <p className="text-3xl font-bold text-primary mt-1">{weeksText(p) ? `${weeksText(p)} weeks` : `Levels off near ${show(p.levelsOffAt ?? 0)}`}</p>
-              {p.slow !== null && slowDate && (
+              <p className="text-sm text-muted-foreground">{byDate ? `To reach ${target} by ${dateInDays(days ?? null)}, eat about` : `Time to reach ${target}`}</p>
+              <p className="text-3xl font-bold text-primary mt-1">{byDate ? `${kcal(p.intake)} kcal a day` : weeksText(p) ? `${weeksText(p)} weeks` : `Levels off near ${show(p.levelsOffAt ?? 0)}`}</p>
+              {!byDate && p.slow !== null && slowDate && (
                 <p className="text-sm text-muted-foreground mt-1">
                   {p.fast !== null && p.fast !== p.slow ? `Between ${fastDate} and ${slowDate}` : `Around ${slowDate}`}
                 </p>
               )}
               <p className="text-sm text-muted-foreground mt-1">{show(p.toLose)} to lose. BMI now {a.bmiNow.toFixed(1)}, at target {a.bmiTarget.toFixed(1)}</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Calories to start on</p><p className="text-lg font-bold">{kcal(p.intake)} kcal a day</p></div>
+            <div className={`grid grid-cols-1 ${byDate ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3`}>
+              {!byDate && <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Calories to start on</p><p className="text-lg font-bold">{kcal(p.intake)} kcal a day</p></div>}
               <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Daily calorie deficit</p><p className="text-lg font-bold">{kcal(p.deficit)} kcal</p></div>
               <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">You use now (estimate)</p><p className="text-lg font-bold">{kcal(p.need)} kcal a day</p></div>
             </div>
             <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-              <p>Weight loss slows, because a lighter body uses less: about {SLOWDOWN_KCAL_PER_KG} kcal a day less for each kilogram lost. {p.slow !== null
+              {n(age) >= 65 && <p className="font-medium text-foreground">At 65 or over, ask a GP before you start. NICE says to read BMI with caution at this age, because a slightly higher BMI may protect older people.</p>}
+              <p>Weight loss slows, because a lighter body uses less: about {SLOWDOWN_KCAL_PER_KG} kcal a day less for each kilogram lost. {byDate
+                ? `The figure above is the same amount every day until your date. You would lose about ${metric ? `${((p.deficit * 7) / KCAL_PER_KG).toFixed(1)} kg` : `${((p.deficit * 7) / KCAL_PER_KG / 0.45359237).toFixed(1)} lb`} a week at first and less later.`
+                : p.slow !== null
                 ? `Eating ${kcal(p.intake)} kcal all the way takes about ${p.slow} weeks.`
-                : `Eating ${kcal(p.intake)} kcal all the way, your weight would level off at about ${show(p.levelsOffAt ?? 0)}, so the plan needs reworking as you go.`} {p.canHoldRate
+                : `Eating ${kcal(p.intake)} kcal all the way, your weight would level off at about ${show(p.levelsOffAt ?? 0)}, so the plan needs reworking as you go.`} {byDate ? '' : p.canHoldRate
                 ? `Reaching it in ${p.fast} weeks means trimming your calories as you get lighter.`
                 : `Trimming further to keep the pace up would take you under ${kcal(FLOOR_KCAL)} kcal a day, so the faster date is not shown.`}</p>
-              {p.deficit > NHS_CUT_KCAL && <p className="font-medium text-foreground">This rate cuts more than the {NHS_CUT_KCAL} or so calories a day the NHS calls safe and sustainable. A slower rate is easier to keep to.</p>}
+              {p.deficit > NHS_CUT_KCAL && <p className="font-medium text-foreground">This {byDate ? 'plan' : 'rate'} cuts more than the {NHS_CUT_KCAL} or so calories a day the NHS calls safe and sustainable. A {byDate ? 'later date' : 'slower rate'} is easier to keep to.</p>}
               {a.bmiNow < 25 && <p className="font-medium text-foreground">Your BMI is already in the healthy range of {BMI_LOW} to {BMI_TOP}{a.bmiNow > BMI_TOP_LOWER ? ` (up to ${BMI_TOP_LOWER} for people of South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background)` : ''}, so you may not need to lose weight for your health.</p>}
               {a.bmiNow >= 25 && <p>The NHS says losing 5 to 10% of your body weight can improve your health. For you that is {show(p.startKg * 0.05)} to {show(p.startKg * 0.1)}.</p>}
             </div>

@@ -17,7 +17,8 @@ const PER_YEAR_WEEKLY = FULL_NEW_STATE_PENSION_WEEKLY / QUALIFYING_YEARS_FULL
 // (Pensions Acts 2007, 2011 and 2014). Exact dates are in the State Pension age calculator.
 function dobKey(dob: string) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dob)
-  return m ? { y: Number(m[1]), mo: Number(m[2]), d: Number(m[3]), k: Number(m[1] + m[2] + m[3]) } : null
+  // A half-typed year arrives as 0019 or 0196: not a date of birth yet
+  return m && Number(m[1]) >= 1900 ? { y: Number(m[1]), mo: Number(m[2]), d: Number(m[3]), k: Number(m[1] + m[2] + m[3]) } : null
 }
 function pensionAgeLabel(dob: string): string {
   const b = dobKey(dob)
@@ -61,6 +62,8 @@ function taxYearsLeft(dob: string): number | null {
 }
 /** Men born before 6 April 1951 and women born before 6 April 1953 get the old basic State Pension. */
 const mayBeOldSystem = (dob: string) => { const b = dobKey(dob); return !!b && b.k < 19530406 }
+/** Born before 6 April 1951: the old system for men and women alike, so no new State Pension figure is right. */
+const surelyOldSystem = (dob: string) => { const b = dobKey(dob); return !!b && b.k < 19510406 }
 
 /**
  * Years / 35 of the full rate, or the weekly amount from the person's gov.uk forecast when given. The
@@ -89,7 +92,7 @@ function calculate(qualifyingYears: number, dob: string, forecastWeekly = 0) {
   return {
     yearsLeft, yearsAtSPA, weeklyAtSPA,
     weeklyPension, monthlyPension, annualPension, yearsNeeded, fromForecast,
-    pensionAge: pensionAgeLabel(dob), oldSystem: mayBeOldSystem(dob),
+    pensionAge: pensionAgeLabel(dob), oldSystem: mayBeOldSystem(dob), oldForAll: surelyOldSystem(dob),
     percentFull: (weeklyPension / FULL_NEW_STATE_PENSION_WEEKLY) * 100,
     // Under 10 UK years: what they pay if years abroad bring the person up to the minimum
     abroadWeekly: !fromForecast && years > 0 && years < QUALIFYING_YEARS_MIN ? years * PER_YEAR_WEEKLY : 0,
@@ -105,7 +108,8 @@ export default function StatePensionCalculator() {
   const f = parseFloat(forecast.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(y, dob, f), [y, dob, f])
   // A blank box is not a 0: ask for the years unless the forecast replaces them
-  const needsYears = years.trim() === '' && f === 0
+  const needsYears = years.trim() === '' && f === 0 && !result.oldForAll
+  const showAmounts = !needsYears && !result.oldForAll
 
   return (
     <div className="space-y-6">
@@ -128,18 +132,19 @@ export default function StatePensionCalculator() {
 
       <div className="space-y-4 animate-fade-in-up">
         {needsYears && <p className="text-sm text-muted-foreground" role="status">Enter your qualifying years, or the amount on your forecast, to see your pension. Type 0 if you have no years yet.</p>}
-        {!needsYears && <div className="rounded-2xl bg-primary/10 p-6 text-center">
+        {showAmounts && <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Estimated Weekly State Pension</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.weeklyPension)}</p>
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyPension)}/month &middot; {formatCurrency(result.annualPension)}/year</p>
+          {result.oldSystem && <p className="text-sm text-foreground mt-2">This is for a man. A woman born on this date is on the old State Pension: see the note below.</p>}
         </div>}
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {!result.oldForAll && <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {!needsYears && <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">% of Full Pension</p><p className="text-lg font-bold">{result.percentFull.toFixed(0)}%</p></div>}
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Full Pension</p><p className="text-lg font-bold">{formatCurrency(FULL_NEW_STATE_PENSION_WEEKLY)}/wk</p></div>
           {!needsYears && <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Years Still Needed</p><p className="text-lg font-bold">{Math.max(0, result.yearsNeeded)}</p></div>}
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pension Age</p><p className="text-lg font-bold">{result.pensionAge}</p><a href="/calculator/state-pension-age-calculator/" className="text-xs text-primary underline">Exact date</a></div>
-        </div>
+        </div>}
 
         {!needsYears && !result.oldSystem && result.yearsLeft !== null && result.yearsNeeded > 0 && (
           <div className="rounded-xl border border-primary/40 p-4 text-sm space-y-1">
@@ -153,13 +158,15 @@ export default function StatePensionCalculator() {
         )}
 
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
-          {result.oldSystem && <p className="text-foreground">Men born before 6 April 1951 and women born before 6 April 1953 are on the old basic State Pension, £184.90 a week in full for 2026/27, plus any additional pension. This calculator covers the new State Pension only.</p>}
-          {!needsYears && result.abroadWeekly > 0 && <p className="text-foreground">Under 10 years normally pays nothing. If you have also paid into the state pension of an EEA country, Switzerland or another country with a UK social security agreement, those years can count towards the 10. You are then paid for your UK years: about {formatCurrency(result.abroadWeekly)} a week for {y}. Time lived in Canada, New Zealand or (before 5 April 2001) Australia may add to the amount too.</p>}
+          {result.oldSystem && <p className="text-foreground">Men born before 6 April 1951 and women born before 6 April 1953 are on the old basic State Pension, £184.90 a week in full for 2026/27, plus any additional pension. This calculator covers the new State Pension only. Your award letter shows what you get.</p>}
+          {showAmounts && result.abroadWeekly > 0 && <p className="text-foreground">Under 10 years normally pays nothing. If you have also paid into the state pension of an EEA country, Switzerland or another country with a UK social security agreement, those years can count towards the 10. You are then paid for your UK years: about {formatCurrency(result.abroadWeekly)} a week for {y}. Time lived in Canada, New Zealand or (before 5 April 2001) Australia may add to the amount too.</p>}
+          {!result.oldForAll && <>
           {result.fromForecast && <p>Based on your forecast, not on the number of years. Each further qualifying year adds about {formatCurrency(PER_YEAR_WEEKLY)} a week until you reach the full rate or State Pension age.</p>}
           <p>Full new State Pension: <span className="font-medium text-foreground">£{FULL_NEW_STATE_PENSION_WEEKLY.toFixed(2)}/week</span> (35 qualifying years, or more if you were contracted out)</p>
           <p>Minimum: <span className="font-medium text-foreground">10 qualifying years</span> to get any State Pension (years abroad can count towards them)</p>
           <p>You can buy voluntary NI contributions to fill gaps in your record.</p>
           <p>From April 2027: <span className="font-medium text-foreground">£{FULL_NEW_STATE_PENSION_WEEKLY_2027.toFixed(2)}/week</span> for the full new State Pension (+3.9%). The figures above use the 2026/27 rate.</p>
+          </>}
           <p>Pension Tax Allowance, 6 April 2027 to 5 April 2030: above State Pension age, total income up to {formatCurrency(PENSION_TAX_ALLOWANCE_THRESHOLD_2027)} in 2027/28 in effect pays no income tax, tapering away by {formatCurrency(PENSION_TAX_ALLOWANCE_END_2027)}.</p>
         </div>
       </div>

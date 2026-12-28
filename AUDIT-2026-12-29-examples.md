@@ -343,3 +343,17 @@ Round 50 compared the calculators with worked examples from outside the site. Th
 - `ConcreteCalculator.tsx` takes its bag counts (35, 30 and 40 bags for 2.5 m³) from Tarmac's cement calculator, which would not open for me. I could only compare them with the Paving Expert mix in the table. The `cases.json` entry for concrete (35 bags) therefore guards our own figure, not a published example.
 - Next's wallpaper chart was seen in a search result only.
 - standard-deviation and mean-median-mode use a text area, which `typed.cjs` does not wait for, so they are not in `cases.json`. The maternity case is left out because its dates pass.
+
+## Added in round 51
+
+Seventeen more examples, so `scripts/published-examples.json` has 474.
+
+| Tool | Published example | Inputs | Published | Same |
+|---|---|---|---|---|
+| pension-credit | https://www.gov.uk/government/publications/pension-credit-technical-guidance/a-detailed-guide-to-pension-credit-for-advisers-and-others, example 3 | State Pension £218.03, ground rent and service charge £16.35, savings £11,500, State Pension age before April 2016 | £41.10 | yes, with the new box |
+| heart-rate-zone | https://support.google.com/fitbit/answer/14237938 | age 45, resting 74 | moderate zone 114 to 134 | yes |
+| critical-illness | https://iaminsured.co.uk/life-insurance/guides/average-cost-of-critical-illness-cover-uk/ | life and critical illness, £100,000, age 40 | £49.89 | yes |
+| cooking-converter | https://fdc.nal.usda.gov | one US cup of plain flour | 125 g | yes |
+| work-from-home-tax-relief | https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim32830 | 2025/26, one week, employer paid £5 | relief on £1 | yes (20p of tax) |
+
+Our own sums: Self Assessment with a plan 2 loan (£10,000 profit beside £40,000 of pay) and with one child; the Child Benefit charge for 2025/26; how much critical illness cover; whiplash with a wrist injury; APR from 2% a month (26.82%) and the monthly rate of a 24.9% APR (1.870%); overtime at £17 an hour; moving a one-bedroom home; the pay that keeps up with 3.6% inflation on £35,600; a £1,000 dividend beside £49,770 of other income; the loft tool at 24%.

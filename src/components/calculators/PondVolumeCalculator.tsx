@@ -94,6 +94,8 @@ export default function PondVolumeCalculator() {
         <div><label className="block text-sm font-medium mb-2">Liner Overlap Each Side</label><select value={overlap} onChange={(e) => setOverlap(e.target.value)} className={inputCls} aria-label="Liner Overlap Each Side"><option value="30">30 cm</option><option value="50">50 cm</option></select></div>
       </div>
 
+      <p className="text-xs text-muted-foreground">Sloping sides or shelves? Measure the depth at 8 to 10 evenly spaced points, including near the edges, and use the average. The deepest point on its own gives too many litres, and too strong a dose of any treatment.</p>
+
       {error && (
         <div role="alert" className="rounded-xl border border-border p-4 text-sm text-muted-foreground">{error}</div>
       )}
@@ -107,7 +109,7 @@ export default function PondVolumeCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Liner Size</p><p className="text-lg font-bold">{result.linerLength.toFixed(1)} x {result.linerWidth.toFixed(1)}m</p>{unit === 'ft' && <p className="text-xs text-muted-foreground">{(result.linerLength / M_PER_FT).toFixed(1)} x {(result.linerWidth / M_PER_FT).toFixed(1)} ft</p>}</div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-            <p>The liner adds twice the deepest point (or the average depth, if you leave that blank) plus the overlap on each side. Check the overlap your supplier advises before ordering. A wildlife pond without fish does not need a pump or filter.</p>
+            <p>The liner adds twice the deepest point (or the average depth, if you leave that blank) plus the overlap on each side. Check the overlap your supplier advises before ordering. A pump moves less water the higher it has to lift it, so check the maker's chart for the flow at the height of your filter or waterfall. A wildlife pond without fish does not need a pump or filter.</p>
             <p className="font-medium text-foreground">Children can drown in a few centimetres of water. If young children use or visit the garden, fence the pond, cover it with a rigid metal grille or wait until they are older.</p>
           </div>
         </div>

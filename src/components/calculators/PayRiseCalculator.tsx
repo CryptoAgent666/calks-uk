@@ -94,6 +94,8 @@ export default function PayRiseCalculator() {
       </div>
       <ScottishToggle region={region} onChange={setRegion} />
 
+      {c > 0 && i > 0 && <p className="text-sm" aria-live="polite">To keep up with inflation of {i}%, {formatCurrency(c)} would need to rise to <strong>{formatCurrency(c * (1 + i / 100))}</strong>, which is {formatCurrency((c * i) / 100)} more a year before tax.</p>}
+
       {c > 0 && n > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">

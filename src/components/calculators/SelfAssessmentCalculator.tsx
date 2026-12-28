@@ -9,6 +9,8 @@ import {
   POA_DEDUCTED_SHARE,
   type SaYearId,
 } from '@/data/self-assessment'
+import { STUDENT_LOAN_PLANS, type PlanId } from '@/data/second-job'
+import { HICBC_START } from '@/data/child-benefit'
 
 // All rates, bands and the payments on account rules live in src/data/self-assessment.ts, shared
 // with the late penalty and payments on account calculators and with this page's prose.
@@ -39,14 +41,17 @@ export default function SelfAssessmentCalculator() {
   const [dividends, setDividends] = useState('')
   const [scotland, setScotland] = useState(false)
   const [pensionAge, setPensionAge] = useState(false)
+  const [plan, setPlan] = useState<PlanId>('none')
+  const [loanPaid, setLoanPaid] = useState('')
+  const [childBenefit, setChildBenefit] = useState('')
 
   const year = SA_YEARS[yearId]
   const val = parse(profit)
   const otherVal = parse(other)
   const divVal = parse(dividends)
   const r = useMemo(
-    () => saBill({ year: yearId, profit: val, otherIncome: otherVal, dividends: divVal, taxDeducted: parse(paye), poaPaid: parse(poaPaid), scottish: scotland, overPensionAge: pensionAge }),
-    [yearId, val, otherVal, divVal, paye, poaPaid, scotland, pensionAge],
+    () => saBill({ year: yearId, profit: val, otherIncome: otherVal, dividends: divVal, taxDeducted: parse(paye), poaPaid: parse(poaPaid), scottish: scotland, overPensionAge: pensionAge, loanPlan: plan, loanDeducted: parse(loanPaid), childBenefit: parse(childBenefit) }),
+    [yearId, val, otherVal, divVal, paye, poaPaid, scotland, pensionAge, plan, loanPaid, childBenefit],
   )
   const onlyProfit = r.otherIncome === 0 && r.dividends === 0 && r.taxDeducted === 0
 
@@ -83,6 +88,15 @@ export default function SelfAssessmentCalculator() {
         <Pounds id="sa-paye" label="Tax already paid through PAYE" value={paye} onChange={setPaye} placeholder="0" help="From your P60 or pension statement" />
         <Pounds id="sa-dividends" label="Dividends outside an ISA (optional)" value={dividends} onChange={setDividends} placeholder="0" help="The full amount, before the £500 allowance" />
         <Pounds id="sa-poa" label={`Payments on account made for ${year.label}`} value={poaPaid} onChange={setPoaPaid} placeholder="0" help="Leave 0 if this is your first return" />
+        <div>
+          <label htmlFor="sa-loan" className="block text-sm font-medium mb-2">Student loan</label>
+          <select id="sa-loan" value={plan} onChange={(e) => setPlan(e.target.value as PlanId)} className="w-full rounded-xl border border-input bg-background px-4 py-2.5 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Student loan">
+            {(Object.keys(STUDENT_LOAN_PLANS) as PlanId[]).map((id) => <option key={id} value={id}>{STUDENT_LOAN_PLANS[id].name}</option>)}
+          </select>
+          {plan !== 'none' && <p className="text-xs text-muted-foreground mt-1">{plan === 'plan5' && yearId === '2025-26' ? 'Plan 5 repayments only began on 6 April 2026, so nothing is due for 2025/26' : 'Choose a plan only if your repayments had begun by the end of that tax year, normally from the April after you left the course. Counts your profit, everything in the salary box, and dividends over £2,000. HMRC adds up rent, interest and dividends: it ignores them all if the total is £2,000 or less, and counts them all if it is more. Pay and pensions always count'}</p>}
+        </div>
+        {plan !== 'none' && <Pounds id="sa-loan-paid" label="Student loan taken from your pay" value={loanPaid} onChange={setLoanPaid} placeholder="0" help="From your P60. Leave 0 if you had no employer" />}
+        {r.totalIncome > HICBC_START && <Pounds id="sa-child" label={`Child Benefit received in ${year.label}`} value={childBenefit} onChange={setChildBenefit} placeholder="0" help={`Paid to you or your partner. Leave 0 if your partner's income is higher than yours. A full year is ${formatCurrency(year.childBenefit.first)} for one child or ${formatCurrency(year.childBenefit.first + year.childBenefit.other)} for two`} />}
       </div>
 
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(e) => setScotland(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I pay Scottish Income Tax (Class 4 NI is the same across the UK)</span></label>
@@ -91,7 +105,7 @@ export default function SelfAssessmentCalculator() {
       {(val > 0 || otherVal > 0 || divVal > 0) && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Self Assessment tax for {year.label}</p>
+            <p className="text-sm text-muted-foreground">Self Assessment tax{r.studentLoan > 0 ? ' and student loan' : ''} for {year.label}</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.bill)}</p>
             <p className="text-sm text-muted-foreground mt-1">
               Due by {year.deadline}: <span className="font-semibold text-foreground">{formatCurrency(r.dueJanuary)}</span>
@@ -103,6 +117,9 @@ export default function SelfAssessmentCalculator() {
           {r.otherIncome > 12_570 && r.taxDeducted === 0 && (
             <p className="text-sm rounded-xl border border-border p-4">No PAYE tax is entered, so this bill includes all the tax on your {formatCurrency(r.otherIncome)} of other income. If that is a salary or pension, add the tax shown on your P60 or P45.</p>
           )}
+          {r.studentLoan > 0 && loanPaid.trim() === '' && r.otherIncome > year.loanThresholds[plan] && (
+            <p className="text-sm rounded-xl border border-border p-4">No student loan from your pay is entered, so this bill includes the whole repayment on your {formatCurrency(r.otherIncome)} of other income. If an employer took some, add the amount shown on your P60.</p>
+          )}
 
           <table className="w-full text-sm">
             <tbody>
@@ -113,8 +130,10 @@ export default function SelfAssessmentCalculator() {
               <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">Income tax{scotland ? ' (Scottish rates)' : ''}{r.otherIncome > 0 ? (r.dividends > 0 ? ' except on dividends' : ' on all income') : ''}</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.incomeTax)}</td></tr>
               {r.dividends > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">Dividend tax ({year.dividendRates.map((x) => formatPercent(x * 100)).join(' / ')})</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.dividendTax)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">Class 4 NI (6% / 2%)</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.class4)}</td></tr>
+              {r.childBenefitCharge > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">High Income Child Benefit Charge</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.childBenefitCharge)}</td></tr>}
+              {r.studentLoan > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-destructive">Student loan{parse(loanPaid) > 0 ? ', after what your employer took' : ''}</td><td className="text-right tabular-nums text-destructive">{formatCurrency(r.studentLoan)}</td></tr>}
               {r.taxDeducted > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Less tax paid through PAYE</td><td className="text-right tabular-nums">−{formatCurrency(r.taxDeducted)}</td></tr>}
-              <tr className="border-b border-border font-semibold"><td className="py-2.5">Tax for the year through Self Assessment</td><td className="text-right tabular-nums">{formatCurrency(r.bill)}</td></tr>
+              <tr className="border-b border-border font-semibold"><td className="py-2.5">Tax{r.studentLoan > 0 ? ' and student loan' : ''} for the year through Self Assessment</td><td className="text-right tabular-nums">{formatCurrency(r.bill)}</td></tr>
               {r.poaPaid > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Less payments on account already made</td><td className="text-right tabular-nums">−{formatCurrency(r.poaPaid)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2.5">{r.balancing >= 0 ? `Balancing payment, ${year.deadline}` : 'Overpaid'}</td><td className="text-right tabular-nums">{r.balancing < 0 ? '−' : ''}{formatCurrency(Math.abs(r.balancing))}</td></tr>
               {r.poa.required && <tr className="border-b border-border/50"><td className="py-2.5">First payment on account for {year.nextLabel}</td><td className="text-right tabular-nums">{formatCurrency(r.poa.each)}</td></tr>}
@@ -122,16 +141,17 @@ export default function SelfAssessmentCalculator() {
             </tbody>
           </table>
 
+          {plan !== 'none' && r.studentLoan === 0 && Number.isFinite(year.loanThresholds[plan]) && <p className="text-xs text-muted-foreground">{parse(loanPaid) > 0 ? `Nothing is added for the student loan, because the ${formatCurrency(parse(loanPaid))} taken from your pay covers what is due. If your income for the whole year was under ${formatCurrency(year.loanThresholds[plan])}, you can ask the Student Loans Company for a refund.` : `Nothing is added for the student loan, because the income that counts is too low for a repayment. The threshold for ${year.label} is ${formatCurrency(year.loanThresholds[plan])}.`}</p>}
           {r.allowanceMoved > 0 && <p className="text-xs text-muted-foreground">{formatCurrency(r.allowanceMoved)} of your Personal Allowance is set against dividends, because that makes the whole bill smaller. It raises the income tax line a little and lowers the dividend tax by more.</p>}
 
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center">
-              <p className="text-xs text-muted-foreground">{onlyProfit ? 'Take-home from profit' : r.dividends > 0 ? 'All tax + Class 4' : 'Income tax + Class 4'}</p>
+              <p className="text-xs text-muted-foreground">{onlyProfit ? 'Take-home from profit' : r.dividends > 0 || r.childBenefitCharge > 0 ? 'All tax + Class 4' : 'Income tax + Class 4'}</p>
               <p className="text-lg font-bold">{formatCurrency(onlyProfit ? r.takeHome : r.totalTax)}</p>
               {onlyProfit && <p className="text-xs text-muted-foreground">{formatCurrency(r.takeHome / 12)}/month</p>}
             </div>
             <div className="rounded-xl bg-muted/50 p-4 text-center">
-              <p className="text-xs text-muted-foreground">Effective rate</p>
+              <p className="text-xs text-muted-foreground">{r.studentLoan > 0 ? 'Tax rate, without the loan' : 'Effective rate'}</p>
               <p className="text-lg font-bold">{formatPercent(r.effectiveRate)}</p>
             </div>
           </div>
@@ -139,7 +159,7 @@ export default function SelfAssessmentCalculator() {
           {r.poa.required ? (
             <div className="rounded-xl border border-border p-4 text-sm space-y-1">
               <p className="font-medium">Payments on account for {year.nextLabel}: 2 × {formatCurrency(r.poa.each)} ({year.deadline} and {year.julyPayment})</p>
-              <p className="text-muted-foreground">Each is half of this year&apos;s Self Assessment tax. They apply because it is {formatCurrency(POA_THRESHOLD)} or more and no more than {POA_DEDUCTED_SHARE * 100}% of your tax was collected at source. Expecting a smaller {year.nextLabel} bill? See the <a href="/calculator/payments-on-account-calculator/" className="text-primary underline">payments on account calculator</a>.</p>
+              <p className="text-muted-foreground">Each is half of this year&apos;s Self Assessment tax{r.studentLoan > 0 ? ', without the student loan' : ''}. They apply because it is {formatCurrency(POA_THRESHOLD)} or more and no more than {POA_DEDUCTED_SHARE * 100}% of your tax was collected at source. Expecting a smaller {year.nextLabel} bill? See the <a href="/calculator/payments-on-account-calculator/" className="text-primary underline">payments on account calculator</a>.</p>
             </div>
           ) : (
             <p className="text-sm text-muted-foreground">
@@ -164,7 +184,7 @@ export default function SelfAssessmentCalculator() {
           {r.otherIncome > 0 && r.class4 > 0 && (
             <p className="text-xs text-muted-foreground">If you also paid Class 1 NI on a salary, an annual maximum (regulation 100 of the Social Security (Contributions) Regulations 2001) can reduce Class 4, in some cases to 2% on all profit above £12,570. The full Class 4 shown here is due in the first instance, and HMRC refunds any excess afterwards.</p>
           )}
-          <p className="text-xs text-muted-foreground">Covers self-employed profit, a salary or pension, rental profit, and dividends. Savings interest, capital gains, student loan repayments, the High Income Child Benefit Charge, the Winter Fuel Payment charge, the 20% relief for residential mortgage interest, and pension or Gift Aid relief are not included, so a return with those will differ.</p>
+          <p className="text-xs text-muted-foreground">Covers self-employed profit, a salary or pension, rental profit, dividends, one student loan plan and the High Income Child Benefit Charge. Savings interest, capital gains, Marriage Allowance, the Winter Fuel Payment charge, the 20% relief for residential mortgage interest, and pension or Gift Aid relief are not included, so a return with those will differ. Pension payments and Gift Aid also lower the income used for the Child Benefit charge.</p>
         </div>
       )}
     </div>

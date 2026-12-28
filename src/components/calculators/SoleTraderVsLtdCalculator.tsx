@@ -47,7 +47,7 @@ function calculate(gross: number, region: TaxRegion, plan: StudentLoanPlan = 'no
     const ltdDividends = ltdCorpProfit - ltdCorpTax
     // Dividends stack on top of the £12,570 salary across the £500 allowance and the
     // 10.75% / 35.75% / 39.35% bands.
-    const ltdDivTax = ukDividendTax(ltdDividends, job + ltdSalary)
+    const ltdDivTax = ukDividendTax(ltdDividends, job + ltdSalary, 500, region === 'scotland')
     // Once salary + dividends pass £100,000 the Personal Allowance tapers, so part
     // (above £125,140, all) of the £12,570 salary becomes taxable.
     const ltdSalaryTax = incomeTaxFor(region, job + ltdSalary, ukPersonalAllowance(job + ltdSalary + ltdDividends)) - incomeTaxFor(region, job)

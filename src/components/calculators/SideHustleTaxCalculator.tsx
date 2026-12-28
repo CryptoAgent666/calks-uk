@@ -1,22 +1,11 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 import { class4WithAnnualMaximum } from '@/utils/class4'
-import { SA_YEARS, SA_YEAR_IDS, incomeTaxOnTaxable, paymentsOnAccount, personalAllowance, type SaYearId } from '@/data/self-assessment'
+import { SA_YEARS, SA_YEAR_IDS, incomeTaxOnTaxable, paymentsOnAccount, personalAllowance, studentLoanDue, type SaYearId } from '@/data/self-assessment'
 import { STUDENT_LOAN_PLANS, type PlanId } from '@/data/second-job'
 
 const TRADING_ALLOWANCE = 1_000 // 2025/26 and 2026/27
 const CHILD_BENEFIT_CHARGE_FROM = 60_000
-
-// 2025/26 student loan thresholds: gov.uk/guidance/previous-annual-repayment-thresholds. Plan 5
-// repayments only began on 6 April 2026. The 2026/27 figures are STUDENT_LOAN_PLANS.
-const LOAN_THRESHOLDS_2025_26: Record<PlanId, number> = {
-  none: 0,
-  plan1: 26_065,
-  plan2: 28_470,
-  plan4: 32_745,
-  plan5: Infinity,
-  postgrad: 21_000,
-}
 
 // Income tax bands for both years, Scottish ones included, come from src/data/self-assessment.ts
 const incomeTax = (income: number, scottish: boolean, year: SaYearId) =>
@@ -25,10 +14,7 @@ const incomeTax = (income: number, scottish: boolean, year: SaYearId) =>
 // Student loan HMRC adds through the return: repayments on all earnings, less what the employer
 // already takes from the salary. Whole pounds, as HMRC rounds them down.
 function loanOnProfit(salary: number, profit: number, plan: PlanId, year: SaYearId) {
-  const { threshold, rate } = STUDENT_LOAN_PLANS[plan]
-  const t = year === '2025-26' ? LOAN_THRESHOLDS_2025_26[plan] : threshold
-  const due = (pay: number) => Math.floor(Math.max(0, pay - t) * rate)
-  return due(salary + profit) - due(salary)
+  return studentLoanDue(salary + profit, plan, year) - studentLoanDue(salary, plan, year)
 }
 
 function calculate(income: number, employmentIncome: number, expenses: number, useAllowance: boolean, scottish: boolean, year: SaYearId = '2026-27', plan: PlanId = 'none', overPensionAge = false) {

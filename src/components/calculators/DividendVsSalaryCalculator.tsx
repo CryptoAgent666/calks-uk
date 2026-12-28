@@ -52,7 +52,7 @@ function salaryPlusDividends(profit: number, salary: number, scottish = false, a
   const pa = ukPersonalAllowance(salary + dividends)
   const salaryIT = scottish ? scottishIncomeTax(salary, pa) : ukIncomeTax(salary, pa)
   const salaryNI = calcNI(salary)
-  const divTax = ukDividendTax(dividends, salary)
+  const divTax = ukDividendTax(dividends, salary, 500, scottish)
   const takeHome = salary - salaryIT - salaryNI + dividends - divTax
   return { salary, dividends, corpTax, salaryIT, salaryNI, divTax, takeHome }
 }
