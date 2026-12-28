@@ -9265,7 +9265,8 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/HelpWithFees.tsx"
       ],
       "source_url": "",
       "status": "current",
@@ -33052,7 +33053,8 @@
       "used_by": [
         "src/components/calculators/CourtFeeCalculator.tsx",
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/HelpWithFees.tsx"
       ],
       "source_url": "https://www.gov.uk/get-help-with-court-fees/income",
       "status": "current",
@@ -49583,15 +49585,16 @@
       "used_by": [
         "src/data/calculator-content.ts"
       ],
-      "source_url": "https://www.nrscotland.gov.uk/registration/",
+      "source_url": "https://consult.gov.scot/national-records-of-scotland/registration-services-fees-review/",
       "status": "current",
       "change_frequency": "",
-      "note": "Notice each, ceremony, certificate. Higher fees proposed from 1 April 2027 (£57/£87/£18.50).",
+      "note": "Notice each, ceremony, certificate. Rise to 57, 87 and 18.50 decided on 24 November 2026; regulations due early 2027, from 1 April 2027.",
       "official_value": "45/55/10",
       "confidence": "high",
-      "changes_next_fy": "Higher fees proposed from 1 April 2027",
-      "verified_date": "2026-12-25",
-      "verify_method": "calkcheck 2026-12-25 r31"
+      "changes_next_fy": "57/87/18.50 from 1 April 2027 (decided 24 November 2026)",
+      "verified_date": "2026-12-28",
+      "verify_method": "calkcheck round 49, checked at source",
+      "verified": "2026-12-28"
     },
     {
       "key": "marriage_fees_ni_2026",
@@ -54296,7 +54299,13 @@
       ],
       "used_by": [
         "src/components/calculators/NICEFIQCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/BmiCalculator.tsx",
+        "src/components/calculators/IdealWeightCalculator.tsx",
+        "src/components/calculators/CalorieCalculator.tsx",
+        "src/components/calculators/MacroCalculator.tsx",
+        "src/components/calculators/WeightLossCalculator.tsx",
+        "src/components/calculators/WaistHipRatioCalculator.tsx"
       ],
       "source_url": "https://www.beateatingdisorders.org.uk/get-information-and-support/get-help-for-myself/i-need-support-now/helplines/",
       "status": "current",
@@ -61245,10 +61254,575 @@
       "note": "Rent 551, groceries 155, transport 73.",
       "verified": "2026-12-28",
       "confidence": "medium"
+    },
+    {
+      "key": "hwf_income_limit_child_under_14",
+      "value": "425",
+      "unit": "GBP a month added to the income limit for each child aged 13 or under",
+      "law": "Civil Proceedings Fees Order 2008 Sch 2 (as replaced by SI 2023/1094)",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HelpWithFees.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2008/1053/schedule/2",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "hwf_income_limit_child_14_plus",
+      "value": "710",
+      "unit": "GBP a month added to the income limit for each child aged 14 or over",
+      "law": "Civil Proceedings Fees Order 2008 Sch 2",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HelpWithFees.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2008/1053/schedule/2",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "hwf_income_cap_above_threshold",
+      "value": "3000",
+      "unit": "GBP a month over the limit; no help above that",
+      "law": "Civil Proceedings Fees Order 2008 Sch 2",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HelpWithFees.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2008/1053/schedule/2",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "hwf_income_bands",
+      "value": "50, 70, 90",
+      "unit": "percent of each 1,000 of monthly income over the limit goes to the fee",
+      "law": "Civil Proceedings Fees Order 2008 Sch 2",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HelpWithFees.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2008/1053/schedule/2",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Rounded down to 10.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "hwf_savings_limits",
+      "value": "4,250 for fees up to 1,420; three times the fee up to 5,000; 16,000 above that or from age 66",
+      "unit": "GBP",
+      "law": "Civil Proceedings Fees Order 2008 Sch 2",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HelpWithFees.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2008/1053/schedule/2",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "The page said 16,000 above a fee of 7,000: wrong.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "navy_body_fat_constants_cm",
+      "value": "men +30.295, women -104.912",
+      "unit": "constants for centimetres (36.76 and 78.387 are for inches)",
+      "law": "Hodgdon and Beckett 1984, Naval Health Research Center",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BodyFatCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://apps.dtic.mil/sti/pdfs/ADA143890.pdf",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "The tool used the inch constants on centimetres until round 49.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "navy_body_fat_error",
+      "value": "3 to 4",
+      "unit": "percentage points against underwater weighing",
+      "law": "National Academies review of body composition",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nap.edu/read/2031/chapter/7",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "efsa_water_pregnancy_breastfeeding_extra",
+      "value": "300 and 700",
+      "unit": "ml a day",
+      "law": "EFSA 2010, through the British Nutrition Foundation",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WaterIntakeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nutrition.org.uk/nutritional-information/hydration/",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "nice_cg32_fluid_per_kg",
+      "value": "30 to 35 (the tool uses 33)",
+      "unit": "ml per kg a day, food included",
+      "law": "NICE CG32 1.4.2",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WaterIntakeCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.nice.org.uk/guidance/cg32/chapter/recommendations",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "For adults who need nutrition support.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "minimum_unit_price_alcohol",
+      "value": "65",
+      "unit": "pence a unit in Scotland, and in Wales since 1 October 2026",
+      "law": "WSI 2026/34; mygov.scot",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/wsi/2026/34/made",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Wales was 50p.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "nhs_induction_offer_weeks",
+      "value": "41",
+      "unit": "weeks of pregnancy",
+      "law": "NHS, inducing labour",
+      "theme": "health",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/PregnancyDueDateCalculator.tsx"
+      ],
+      "source_url": "https://www.nhs.uk/pregnancy/labour-and-birth/inducing-labour/",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "antenatal_scan_weeks_northern_ireland",
+      "value": "8 to 12 and 18 to 20",
+      "unit": "weeks",
+      "law": "nidirect",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PregnancyDueDateCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nidirect.gov.uk/articles/antenatal-scans-screening-tests-and-check-ups",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Down syndrome screening tests are private there.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "scotland_agri_apprentice_rate_2026",
+      "value": "8.00 under 19 or in the first year; 12.71 at 19 or over after one year",
+      "unit": "GBP an hour",
+      "law": "Agricultural Wages (Scotland) Order No. 73, art 6",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AgricultureWorkerWageCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/agricultural-wages-scotland-order-no-73-2026/pages/2/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "The Board guide says 18 months; the Order does not.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "scotland_agri_overtime_limits",
+      "value": "8 hours a day; 39 a week, 48 in the first 26 weeks",
+      "unit": "hours",
+      "law": "Agricultural Wages (Scotland) Order No. 73, arts 8 and 9",
+      "theme": "farming",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/AgricultureWorkerWageCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/agricultural-wages-scotland-order-no-73-2026/pages/3/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "Hours under the limits are paid at the normal rate.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "seasonal_worker_poultry_butcher_pay",
+      "value": "15.88 an hour and 38,700 a year",
+      "unit": "GBP",
+      "law": "Home Office sponsor guidance SE6.4",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/workers-and-temporary-workers-guidance-for-sponsors-sponsor-a-seasonal-worker",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "farm_tenancy_claim_deadline",
+      "value": "2",
+      "unit": "months from the end of the tenancy",
+      "law": "ATA 1995 s22; AHA 1986 s83",
+      "theme": "farming",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1995/8/section/22",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Counter-notice 1 month (AHA 1986 s26); succession 3 months.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "lawn_feed_usual_rate",
+      "value": "25 to 35",
+      "unit": "g per m2 each time",
+      "law": "Labels of Miracle-Gro and Westland lawn feeds",
+      "theme": "garden",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FertiliserCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.lovethegarden.com/uk-en/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Some organic feeds up to 70. The tool starts at 35.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "levington_growmore_npk",
+      "value": "5-10-0",
+      "unit": "N-P-K",
+      "law": "Maker page",
+      "theme": "garden",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.lovethegarden.com/uk-en/product/levington-growmore-multi-purpose-plant-food",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Traditional Growmore is 7-7-7.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "skilled_worker_fee_inside_uk",
+      "value": "943 up to 3 years, 1,865 longer",
+      "unit": "GBP",
+      "law": "GOV.UK Skilled Worker visa costs",
+      "theme": "immigration",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VisaFeeCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/skilled-worker-visa/how-much-it-costs",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "Outside the UK 819 and 1,618.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "partner_visa_extension_fee_inside_uk",
+      "value": "1407",
+      "unit": "GBP, 2 years 6 months, plus 2,587.50 health surcharge",
+      "law": "GOV.UK family visas",
+      "theme": "immigration",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VisaFeeCalculator.tsx",
+        "src/components/calculators/SpouseVisaCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/uk-family-visa",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "cgt_report_gains_before_losses",
+      "value": "3000",
+      "unit": "GBP of gains before losses, if registered for Self Assessment",
+      "law": "HMRC SA108 notes 2026",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CGTOnSharesCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://assets.publishing.service.gov.uk/media/6a02e5df4fb0713aa63ea77c/SA108-Notes-2026.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "immigration_referral_marriage_notice_fee",
+      "value": "63",
+      "unit": "GBP each",
+      "law": "SI 2026/233",
+      "theme": "family",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2026/233/made",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "46.50 otherwise.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "foreign_divorce_check_fee",
+      "value": "55 at the register office, 83 at the General Register Office",
+      "unit": "GBP",
+      "law": "GOV.UK marriages and civil partnerships",
+      "theme": "family",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/marriages-civil-partnerships",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "wedding_cost_by_guests_bridebook",
+      "value": "50 guests 15,162; 70 guests 21,791; 100 guests 22,510; 120 or more 26,000",
+      "unit": "GBP",
+      "law": "Bridebook, 17 December 2026",
+      "theme": "family",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://bridebook.com/uk/article/how-much-does-a-wedding-cost-the-uk-average",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "December 2027",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "settlement_faster_service_by_route",
+      "value": "500 only: work SET(O), BNO; 1,000 only: SET(M) partner or parent, long residence, UK Ancestry, HM Forces, SET(F) child; both: Innovator Founder",
+      "unit": "GBP",
+      "law": "GOV.UK faster decisions, eligible visas",
+      "theme": "immigration",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VisaFeeCalculator.tsx",
+        "src/components/calculators/ILRCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/faster-decision-visa-settlement/eligible-visas-when-applying-inside-the-uk",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "500 service usually 30 working days for settlement; 1,000 service next working day.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "partner_visa_inside_uk_priority",
+      "value": "not offered at 500; 1,000 super priority at an appointment only",
+      "unit": "GBP",
+      "law": "GOV.UK faster decisions, eligible visas",
+      "theme": "immigration",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VisaFeeCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/faster-decision-visa-settlement/eligible-visas-when-applying-inside-the-uk",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "The first partner visa from outside the UK does have the 500 service.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "graduate_visa_priority",
+      "value": "500 and 1,000 services both offered",
+      "unit": "GBP",
+      "law": "GOV.UK faster decisions, eligible visas",
+      "theme": "immigration",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/VisaFeeCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/faster-decision-visa-settlement/eligible-visas-when-applying-inside-the-uk",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "student_loan_max_benefits_away_2026",
+      "value": "12345",
+      "unit": "GBP, living away outside London, entitled to benefits, 2026/27",
+      "law": "GOV.UK how you are assessed and paid 2026 to 2027",
+      "theme": "education",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentBudgetCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/student-finance-how-youre-assessed-and-paid/student-finance-how-youre-assessed-and-paid-2026-to-2027",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "August 2027",
+      "note": "Care leavers can have the full loan whatever the income.",
+      "verified": "2026-12-28",
+      "confidence": "high"
     }
   ],
   "status_summary": {
-    "current": 2650,
+    "current": 2678,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

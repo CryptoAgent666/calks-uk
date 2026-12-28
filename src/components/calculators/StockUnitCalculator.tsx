@@ -8,10 +8,11 @@ import { useState } from 'react'
 // management diaries, "How to calculate stocking density".
 type Scheme = 'england' | 'wales' | 'scotland'
 
-const SCHEMES: Record<Scheme, { label: string; note: string; stock: { name: string; glu: number }[] }> = {
+const SCHEMES: Record<Scheme, { label: string; area: string; note: string; stock: { name: string; glu: number }[] }> = {
   england: {
     label: 'England (SFI26, Stewardship)',
-    note: 'Compare the stocking rate with the limit in your scheme agreement. For example, the SFI26 action UPL3 (limited livestock grazing on moorland) allows no more than 0.04 GLU/ha at any time, UPL2 0.08 and UPL1 0.16.',
+    area: 'Only the land entered into the action, not the whole farm. Count only the stock on that land.',
+    note: 'Compare the stocking rate with the limit in your scheme agreement. For example, the SFI26 action UPL3 (limited livestock grazing on moorland) allows no more than 0.04 GLU/ha at any time, UPL2 0.08 and UPL1 0.16. Lowland and hill mean the breed or its crosses, not where the animals graze.',
     stock: [
       { name: 'Dairy cow (over 2 years)', glu: 1.0 },
       { name: 'Suckler cow (over 2 years)', glu: 1.0 },
@@ -31,6 +32,7 @@ const SCHEMES: Record<Scheme, { label: string; note: string; stock: { name: stri
   },
   wales: {
     label: 'Wales (Sustainable Farming)',
+    area: 'The area of the habitat type, as each has its own range. Count only the stock on that land.',
     note: 'Values from Table 4 of the Welsh scheme guidance for 2027, the same as for 2026. On open upland habitat the scheme asks for an average of at least 0.04 LU/ha from 1 April to 30 September and no more than 0.2 LU/ha from 1 October to 31 March. Other habitats have their own ranges.',
     stock: [
       { name: 'Cattle over 24 months', glu: 1.0 },
@@ -49,6 +51,7 @@ const SCHEMES: Record<Scheme, { label: string; note: string; stock: { name: stri
   },
   scotland: {
     label: 'Scotland (Agri-Environment)',
+    area: 'The eligible area of the land under the grazing plan. Count only the stock on that land.',
     note: 'Values from the Rural Payments guidance on stocking density, which gives one figure for all sheep and does not say how to treat lambs at foot. Follow the grazing plan in your contract, and ask your area office if it is not clear.',
     stock: [
       { name: 'Bull, cow or other cattle over 2 years', glu: 1.0 },
@@ -97,7 +100,7 @@ export default function StockUnitCalculator() {
 
   return (
     <div className="space-y-6">
-      <div><label className="block text-sm font-medium mb-2">Scheme</label><select value={scheme} onChange={(e) => { setScheme(e.target.value as Scheme); setCounts({}) }} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Scheme">{(Object.entries(SCHEMES) as [Scheme, typeof SCHEMES[Scheme]][]).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></div>
+      <div><label className="block text-sm font-medium mb-2">Scheme</label><select value={scheme} onChange={(e) => { setScheme(e.target.value as Scheme); setCounts({}); setLimit('') }} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Scheme">{(Object.entries(SCHEMES) as [Scheme, typeof SCHEMES[Scheme]][]).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></div>
       <div className="space-y-2">
         {STOCK_TYPES.map((stock, i) => (
           <div key={stock.name} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border p-3">
@@ -110,10 +113,11 @@ export default function StockUnitCalculator() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Forage Area (ha)</label>
-        <input type="number" min="0" step="0.1" value={hectares} onChange={(e) => setHectares(e.target.value)} placeholder="e.g. 65" aria-label="Forage area in hectares" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
-        <div><label className="block text-sm font-medium mb-2">Limit in Your Agreement (per ha, optional)</label>
-        <input type="number" min="0" step="0.01" value={limit} onChange={(e) => setLimit(e.target.value)} placeholder="e.g. 0.04" aria-label="Limit in your agreement, units per hectare" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+        <div><label className="block text-sm font-medium mb-2">Area the Limit Covers (ha)</label>
+        <input type="number" min="0" step="0.1" value={hectares} onChange={(e) => setHectares(e.target.value)} placeholder="e.g. 65" aria-label="Area the limit covers, in hectares" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+        <p className="text-xs text-muted-foreground mt-1">{SCHEMES[scheme].area}</p></div>
+        <div><label className="block text-sm font-medium mb-2">Maximum per ha in Your Agreement (optional)</label>
+        <input type="number" min="0" step="0.01" value={limit} onChange={(e) => setLimit(e.target.value)} placeholder={scheme === 'wales' ? 'e.g. 0.2' : 'e.g. 0.04'} aria-label="Maximum in your agreement, units per hectare" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
       </div>
 
       {totalHead > 0 && (
@@ -121,7 +125,7 @@ export default function StockUnitCalculator() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Total GLU</p><p className="text-2xl font-bold text-primary tabular-nums break-words">{fmtGlu(totalGLU)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Total Head</p><p className="text-lg font-bold tabular-nums break-words">{totalHead}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Forage Area</p><p className="text-lg font-bold tabular-nums break-words">{ha > 0 ? `${ha} ha` : '—'}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Area</p><p className="text-lg font-bold tabular-nums break-words">{ha > 0 ? `${ha} ha` : '—'}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Stocking Rate</p><p className="text-lg font-bold tabular-nums break-words">{ha > 0 ? `${rateText} GLU/ha` : 'Enter area'}</p></div>
           </div>
           {ha > 0 && lim > 0 && (

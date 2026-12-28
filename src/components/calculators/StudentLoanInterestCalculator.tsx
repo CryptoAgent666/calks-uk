@@ -59,6 +59,8 @@ export default function StudentLoanInterestCalculator() {
   const b = parseFloat(balance.replace(/[£,\s]/g, '')) || 0
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(plan, b, s, studying), [plan, b, s, studying])
+  // Pay always decides the repayments, but it changes the interest rate on Plan 2 only
+  const noSalary = !studying && salary.trim() === ''
 
   return (
     <div className="space-y-6">
@@ -73,18 +75,19 @@ export default function StudentLoanInterestCalculator() {
         <span className="text-sm">Still studying, or before the April after I leave the course</span>
       </label>
 
-      {b > 0 && (
+      {b > 0 && noSalary && <p className="text-sm text-muted-foreground" role="status">Enter your salary to see {result.id === 'plan2' ? 'the interest and the repayments' : 'the repayments'}. Use 0 if you have no pay.</p>}
+      {b > 0 && (!noSalary || result.id !== 'plan2') && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Your Interest Rate</p>
             <p className="text-3xl font-bold text-destructive mt-1">{formatPercent(result.interestRate)}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.annualInterest)}/year &middot; {formatCurrency(result.monthlyInterest)}/month &middot; {formatCurrency(result.dailyInterest)}/day</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {!noSalary && <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Repayments a Year</p><p className="text-lg font-bold">{formatCurrency(result.annualRepayment)}</p><p className="text-xs text-muted-foreground">{formatCurrency(result.annualRepayment / 12)} a month</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Balance After a Year</p><p className="text-lg font-bold">{formatCurrency(b + result.yearChange)}</p><p className="text-xs text-muted-foreground">{result.yearChange >= 0 ? 'up' : 'down'} {formatCurrency(Math.abs(result.yearChange))}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Balance in 5 Years</p><p className="text-lg font-bold">{formatCurrency(result.balanceIn5)}</p><p className="text-xs text-muted-foreground">at the same pay and rates</p></div>
-          </div>
+          </div>}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p className="font-medium text-foreground">{result.plan.name} interest:</p>
             {result.id === 'plan2' ? (

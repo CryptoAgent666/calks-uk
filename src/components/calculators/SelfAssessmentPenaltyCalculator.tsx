@@ -187,6 +187,7 @@ export default function SelfAssessmentPenaltyCalculator() {
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Penalties and interest</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.extra)}</p>
+            {taxStr.trim() === '' && <p className="text-sm font-medium mt-1" role="status">The tax box is blank and counts as £0. Enter the tax for the year to add the 5% penalties and the interest.</p>}
             <p className="text-sm text-muted-foreground mt-1">
               Total to pay HMRC: {formatCurrency(r.totalToPay)} ({formatCurrency(r.balancing)} {r.poaPaid > 0 ? 'balancing payment' : 'tax'} + {formatCurrency(r.extra)})
             </p>

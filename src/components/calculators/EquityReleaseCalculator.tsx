@@ -88,6 +88,7 @@ export default function EquityReleaseCalculator() {
   const req = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const r = parseFloat(rate) || 0
   const g = parseFloat(growth) || 0
+  const noRate = rate.trim() === '' // blank is not 0%: the debt would never grow
   const lt = Math.max(0, parseFloat(later.replace(/[£,\s]/g, '')) || 0)
   const ly = Math.min(COMPARE_YEAR, Math.max(0, parseInt(laterFor) || 0))
   const result = useMemo(() => calculate(v, a, m, r, g, req, couple, lt, ly), [v, a, m, r, g, req, couple, lt, ly])
@@ -141,11 +142,12 @@ export default function EquityReleaseCalculator() {
             <p className="text-2xl font-bold text-primary mt-1">{result.lowRelease > 0 ? `${whole(result.lowRelease)} to` : 'Up to'} {whole(result.maxRelease)}</p>
             {result.lowRelease <= 0 && <p className="text-sm mt-1">Not every lender would agree: at {result.lowLtv}% the loan would be {whole(v * result.lowLtv / 100)}, which does not clear your mortgage.</p>}
             <p className="text-sm text-muted-foreground mt-1">{result.lowLtv}% to {result.highLtv}% of the property value at age {a}{couple ? ' for a couple' : ''}{m > 0 ? `, after clearing your ${formatCurrency(m)} mortgage` : ''}</p>
-            <p className="text-sm mt-2">Projection below: releasing <span className="font-medium">{formatCurrency(result.release)}</span>{result.overMax || req <= 0 ? ' (the top of the range)' : ''}{result.drawn > 0 ? ` now and ${formatCurrency(result.drawn)} in later withdrawals` : ''}{m > 0 ? `, a first loan of ${formatCurrency(result.loan)} with your mortgage` : ''}</p>
+            {!noRate && <p className="text-sm mt-2">Projection below: releasing <span className="font-medium">{formatCurrency(result.release)}</span>{result.overMax || req <= 0 ? ' (the top of the range)' : ''}{result.drawn > 0 ? ` now and ${formatCurrency(result.drawn)} in later withdrawals` : ''}{m > 0 ? `, a first loan of ${formatCurrency(result.loan)} with your mortgage` : ''}</p>}
           </div>
           {lt > 0 && result.laterCut && <p className="text-sm">Your withdrawals would pass the top of the range, so only {formatCurrency(result.drawn)} of the later amounts is counted.</p>}
-          {result.drawn > 0 && <p className="rounded-xl bg-muted/50 p-4 text-sm">After {COMPARE_YEAR} years there would be {pounds(result.owedAtCompare)} to repay. Taking the whole {formatCurrency(result.release + result.drawn)} at the start would leave {pounds(result.lumpAtCompare)} to repay, {Math.round(result.lumpAtCompare) > Math.round(result.owedAtCompare) ? `${pounds(Math.round(result.lumpAtCompare) - Math.round(result.owedAtCompare))} more` : 'the same'}.{result.lumpCapped ? ' That is the value of the home by then, the most that ever has to be repaid.' : ''} This uses one rate throughout; lenders charge each withdrawal the rate on offer on the day.</p>}
-          {result.projections.length > 0 && (
+          {!noRate && result.drawn > 0 && <p className="rounded-xl bg-muted/50 p-4 text-sm">After {COMPARE_YEAR} years there would be {pounds(result.owedAtCompare)} to repay. Taking the whole {formatCurrency(result.release + result.drawn)} at the start would leave {pounds(result.lumpAtCompare)} to repay, {Math.round(result.lumpAtCompare) > Math.round(result.owedAtCompare) ? `${pounds(Math.round(result.lumpAtCompare) - Math.round(result.owedAtCompare))} more` : 'the same'}.{result.lumpCapped ? ' That is the value of the home by then, the most that ever has to be repaid.' : ''} This uses one rate throughout; lenders charge each withdrawal the rate on offer on the day.</p>}
+          {noRate && <p className="text-sm text-muted-foreground" role="status">Enter the interest rate to see how the debt grows and what would be left.</p>}
+          {!noRate && result.projections.length > 0 && (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Year</th><th className="text-right py-2 font-medium text-muted-foreground">Amount Owed</th><th className="text-right py-2 font-medium text-muted-foreground">Property Value</th><th className="text-right py-2 font-medium text-muted-foreground">Remaining Equity</th></tr></thead>
@@ -156,7 +158,7 @@ export default function EquityReleaseCalculator() {
             </div>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
-            {result.firstCappedYear > 0 && <p>* From year {result.firstCappedYear} the debt would exceed the home&apos;s value. Under the no-negative-equity guarantee the estate never repays more than the sale value, so remaining equity is shown as £0.</p>}
+            {!noRate && result.firstCappedYear > 0 && <p>* From year {result.firstCappedYear} the debt would exceed the home&apos;s value. Under the no-negative-equity guarantee the estate never repays more than the sale value, so remaining equity is shown as £0.</p>}
             <p>Equity release is a lifetime mortgage. Interest rolls up, so the amount owed grows over time. The range runs between the largest shares two lenders published for each age in August 2026: Legal &amp; General and LiveMore. These are the most they allow, and you may be offered less. Other lenders differ, some lend more to people in poor health, and some homes are not accepted. Always seek independent financial advice. Assumes {g}% annual house price growth.</p>
             <p>{couple ? 'Only the lower figure comes from a table for couples (Legal & General). LiveMore\'s table does not say how it treats two borrowers, so do not count on the top of the range.' : 'LiveMore was reported to have raised its limits for one person by 1 percentage point in November 2026, which is not included here.'}</p>
             {a > 90 && <p>Both lenders take new customers only up to age 90. Some others have no upper limit, so ask an adviser.</p>}

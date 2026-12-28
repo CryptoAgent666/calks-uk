@@ -67,13 +67,13 @@ export default function UnderfloorHeatingCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Install Cost</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.installLow)}–{formatCurrency(result.installHigh)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Annual Running</p><p className="text-lg font-bold">{formatCurrency(result.annualRunning)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Monthly Running</p><p className="text-lg font-bold">{formatCurrency(result.monthlyRunning)}</p><p className="text-xs text-muted-foreground">averaged over 12 months</p></div>
-            <div className={`rounded-xl p-4 text-center ${result.extraVsRadiator > 0 ? 'bg-destructive/10' : 'bg-muted/50'}`}><p className="text-xs text-muted-foreground">vs Gas Radiators</p><p className={`text-lg font-bold ${result.extraVsRadiator > 0 ? 'text-destructive' : ''}`}>{result.extraVsRadiator > 0 ? `${formatCurrency(result.extraVsRadiator)}/yr dearer` : 'About the same'}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Annual Running</p><p className="text-lg font-bold">{h > 0 ? formatCurrency(result.annualRunning) : 'Enter hours'}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Monthly Running</p><p className="text-lg font-bold">{h > 0 ? formatCurrency(result.monthlyRunning) : 'Enter hours'}</p><p className="text-xs text-muted-foreground">averaged over 12 months</p></div>
+            <div className={`rounded-xl p-4 text-center ${result.extraVsRadiator > 0 ? 'bg-destructive/10' : 'bg-muted/50'}`}><p className="text-xs text-muted-foreground">vs Gas Radiators</p><p className={`text-lg font-bold ${result.extraVsRadiator > 0 ? 'text-destructive' : ''}`}>{result.extraVsRadiator > 0 ? `${formatCurrency(result.extraVsRadiator)}/yr dearer` : h > 0 ? 'About the same' : 'Enter hours'}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
             <p>{result.info.description}</p>
-            <p>Running cost assumes {HEAT_W_PER_SQM} W/m² of heat for the hours you enter on {HEATING_DAYS} days a year ({Math.round(result.heatKwh).toLocaleString('en-GB')} kWh), at the January to March 2027 price cap: {ELECTRICITY_P_PER_KWH}p/kWh electricity, or {GAS_P_PER_KWH}p/kWh gas through a {BOILER_EFFICIENCY * 100}% efficient boiler. Standing charges are left out. Your home's heat loss may differ.</p>
+            <p>Running cost assumes {HEAT_W_PER_SQM} W/m² of heat for the hours you enter on {HEATING_DAYS} days a year{h > 0 && ` (${Math.round(result.heatKwh).toLocaleString('en-GB')} kWh)`}, at the January to March 2027 price cap: {ELECTRICITY_P_PER_KWH}p/kWh electricity, or {GAS_P_PER_KWH}p/kWh gas through a {BOILER_EFFICIENCY * 100}% efficient boiler. Standing charges are left out. Your home's heat loss may differ.</p>
             <p>Install rates are Checkatrade's (June 2026) and leave out floor finishes, screed or levelling, and insulation boards.</p>
           </div>
         </div>

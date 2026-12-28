@@ -101,6 +101,7 @@ export default function ILRCalculator() {
   const absenceDays = parseInt(absence) || 0
   const result = useMemo(() => calculate(route, start, absenceDays, job), [route, start, absenceDays, job])
   const info = ROUTES[route]
+  const daysMissing = info.continuousResidenceAppendix && absence.trim() === '' // blank is not 0 days away
   const remaining = result && !result.future ? (result.daysToEarliest < 60 ? `${result.daysToEarliest} days to go` : `${(result.daysToEarliest / 365.25).toFixed(1)} years to go`) : ''
 
   return (
@@ -123,9 +124,11 @@ export default function ILRCalculator() {
 
       {result && !result.future && (
         <div className="space-y-4 animate-fade-in-up">
-          <div className={`rounded-2xl p-6 text-center ${!result.absenceOk ? 'bg-destructive/10' : result.canApplyNow ? 'bg-green-100 dark:bg-green-950' : 'bg-primary/10'}`}>
+          <div className={`rounded-2xl p-6 text-center ${!result.absenceOk ? 'bg-destructive/10' : result.canApplyNow && !daysMissing ? 'bg-green-100 dark:bg-green-950' : 'bg-primary/10'}`}>
             {!result.absenceOk ? (
               <><p className="text-lg font-bold text-destructive">Continuous residence looks broken</p><p className="text-sm text-muted-foreground mt-1">More than {MAX_ABSENCE_12M} days outside the UK in a 12-month period normally restarts the qualifying period, so no date is shown. Count again from a start date that avoids that period, unless an exception applies.</p></>
+            ) : daysMissing ? (
+              <><p className="text-lg font-bold text-primary">Enter your days absent</p><p className="text-sm text-muted-foreground mt-1">Type the most days you were outside the UK in any 12 months, or 0 if you were not away. If you are within the {MAX_ABSENCE_12M}-day limit, your earliest application date is {result.earliestDate}.</p></>
             ) : result.canApplyNow ? (
               <><p className="text-lg font-bold text-green-800 dark:text-green-400">You have enough time to apply for ILR</p><p className="text-sm text-muted-foreground mt-1">Earliest application date: {result.earliestDate}. Qualifying period ends: {result.qualifyingDate}. {result.yearsOnRoute.toFixed(1)} years so far. The other requirements still apply.</p></>
             ) : (
@@ -137,7 +140,7 @@ export default function ILRCalculator() {
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Required</p><p className="text-lg font-bold">{result.years} years</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">ILR Fee</p><p className="text-lg font-bold">{result.info.noFee ? 'None' : `£${ILR_FEE.toLocaleString('en-GB')}`}</p></div>
             {result.info.continuousResidenceAppendix ? (
-              <div className={`rounded-xl p-3 text-center ${result.absenceOk ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Absence Limit (any 12 months)</p><p className={`text-lg font-bold ${result.absenceOk ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{absenceDays}/{MAX_ABSENCE_12M} days</p></div>
+              <div className={`rounded-xl p-3 text-center ${daysMissing ? 'bg-muted/50' : result.absenceOk ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Absence Limit (any 12 months)</p><p className={`text-lg font-bold ${daysMissing ? '' : result.absenceOk ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{daysMissing ? 'Not entered' : `${absenceDays}/${MAX_ABSENCE_12M} days`}</p></div>
             ) : (
               <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Absence Limit</p><p className="text-lg font-bold">No set days</p></div>
             )}

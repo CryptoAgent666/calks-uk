@@ -304,15 +304,18 @@ export default function PensionAnnualAllowanceCalculator() {
           {exceeded ? (
             <>
               <p className="text-lg font-bold text-destructive">Annual allowance exceeded</p>
-              <p className="text-2xl font-bold text-destructive mt-1">Tax charge: {formatCurrency(result.charge)}</p>
+              {pay.trim() === ''
+                ? <p className="text-sm text-muted-foreground mt-1" role="status">Enter your pay and other taxable income to see the tax charge. Type 0 if you have none.</p>
+                : <p className="text-2xl font-bold text-destructive mt-1">Tax charge: {formatCurrency(result.charge)}</p>}
               <p className="text-sm text-muted-foreground mt-1">
-                Excess {formatCurrency(result.excess)}: {result.parts.map((p) => `${formatCurrency(p.amount)} at ${+(p.rate * 100).toFixed(0)}%`).join(' + ')}
+                Excess {formatCurrency(result.excess)}{pay.trim() !== '' && ': '}{pay.trim() !== '' && result.parts.map((p) => `${formatCurrency(p.amount)} at ${+(p.rate * 100).toFixed(0)}%`).join(' + ')}
               </p>
             </>
           ) : (
             <>
               <p className="text-sm text-muted-foreground">{mpaa ? 'Left for defined contribution pensions this year' : 'Allowance left this year'}</p>
               <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.remaining)}</p>
+              {pay.trim() === '' && <p className="text-sm mt-2" role="status">The pay box is blank and counts as £0. Fill it in: with income over £200,000 your allowance can be much lower.</p>}
               {result.employerRoom < Math.floor(result.remaining) && (
                 <p className="text-sm mt-2">That is for money you pay in yourself or give up salary for. If your employer adds it on top of your pay, the most is {formatCurrency(result.employerRoom)}, because employer money raises your adjusted income and shrinks the allowance.</p>
               )}
@@ -322,7 +325,7 @@ export default function PensionAnnualAllowanceCalculator() {
         {exceeded && result.carryCouldHelp && carryMode === 'years' && pastSaved.every((v) => v.trim() === '') && (
           <p className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">This counts no carry forward, because the three past years are blank. If you were in a UK pension scheme in any of them, fill them in: unused allowance can cut this charge or remove it.</p>
         )}
-        {!exceeded && !result.overEarnings && result.reliefRoom < result.remaining && (
+        {!exceeded && pay.trim() !== '' && !result.overEarnings && result.reliefRoom < result.remaining && (
           <p className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">Tax relief is a separate limit. If all the income you entered is UK earnings (pay and self-employed profit), you get it on at most {formatCurrency(result.reliefRoom)} more of your own contributions this year, because relief stops at 100% of earnings{method === 'ras' ? ', or at £3,600 if you earn less than that' : ''}. If some of it is rent, dividends or interest, you get it on less. Employer contributions are not limited by your earnings.</p>
         )}
         {result.mpLeftOut && (
@@ -364,7 +367,7 @@ export default function PensionAnnualAllowanceCalculator() {
         {result.schemePays && (
           <p className="rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">If all of this year&apos;s savings went into one scheme, you can make that scheme pay up to {formatCurrency(result.schemeMax)} of the charge from your pension (mandatory Scheme Pays). The limit covers only the savings over £60,000 in that scheme, whatever your own allowance is. For 2026/27 tell the scheme by 31 July 2028, or before you take all your benefits from it if that is sooner. You pay the rest through Self Assessment by 31 January 2028, unless the scheme agrees to pay it voluntarily.</p>
         )}
-        {result.overEarnings && (
+        {result.overEarnings && pay.trim() !== '' && (
           <p className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">Tax relief on your own contributions is limited to 100% of your relevant UK earnings (or £3,600 gross with no earnings). Contributions above that get no relief, and carry forward does not change the limit.</p>
         )}
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">

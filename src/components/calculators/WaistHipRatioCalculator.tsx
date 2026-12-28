@@ -86,7 +86,7 @@ export default function WaistHipRatioCalculator() {
             {!result.atOrAbove && result.waistFlag && <p className="text-sm text-destructive mt-1">But your waist measurement is in a raised range, so do not read this ratio on its own.</p>}
           </div>
           {result.lowWaist && (
-            <p className="text-sm text-destructive" role="alert">A low figure here is not a target to aim for. Check your <a href="/calculator/bmi-calculator/" className="underline">BMI</a>: if it is under 18.5, or you have lost weight without trying, speak to a GP. Beat, the eating disorder charity, has a confidential helpline on 0808 801 0677.</p>
+            <p className="text-sm text-destructive" role="alert">A low figure here is not a target to aim for. Check your <a href="/calculator/bmi-calculator/" className="underline">BMI</a>: if it is under 18.5, or you have lost weight without trying, speak to a GP. Beat, the eating disorder charity, has confidential helplines: 0808 801 0677 (England), 0808 801 0432 (Scotland), 0808 801 0433 (Wales) and 0808 801 0434 (Northern Ireland).</p>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p className="font-medium text-foreground">WHO cut-off ({gender === 'male' ? 'Men' : 'Women'}): {result.cutoff.toFixed(2)}</p>

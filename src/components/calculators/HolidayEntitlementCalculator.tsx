@@ -97,6 +97,11 @@ export default function HolidayEntitlementCalculator() {
   const isNI = nation === 'northern-ireland'
   const ni = niIrregularEntitlement(num(periodHours), 52 / per.n, num(dayHours))
 
+  // The days set the legal minimum, which no contract can go below; from 28 days up the contract always wins
+  const ask = mode === 'regular'
+    ? days.trim() === '' && contractDays < MAX_DAYS ? 'Enter the days you work a week to see your holiday.' : ''
+    : !isNI && (periodHours.trim() === '' || periods.trim() === '') ? 'Enter your hours and the number of pay periods to see your holiday.' : ''
+
   const changeFreq = (v: string) => {
     setFreq(v)
     const f = pick<Frequency>(v, Object.keys(PERIODS) as Frequency[], 'weekly')
@@ -185,7 +190,9 @@ export default function HolidayEntitlementCalculator() {
         </div>
       )}
 
-      {mode === 'regular' ? (
+      {ask ? (
+        <p className="text-sm text-muted-foreground" role="status">{ask}</p>
+      ) : mode === 'regular' ? (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">{heroLabel}</p>
@@ -193,10 +200,10 @@ export default function HolidayEntitlementCalculator() {
             {reg.hoursPerDay > 0 && !joinedLate && <p className="text-sm text-muted-foreground mt-1">{fmt(Math.abs(shownDays) * reg.hoursPerDay)} hours at {fmt(reg.hoursPerDay, 2)} hours a day</p>}
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-            <p>
+            {days.trim() !== '' && <p>
               Full leave year: {fmt(d, 2)} days x {STATUTORY_WEEKS} weeks = {fmt(d * STATUTORY_WEEKS, 2)} days
               {reg.capped ? <>, capped at <span className="font-medium text-foreground">{MAX_DAYS} days</span>.</> : '.'}
-            </p>
+            </p>}
             {useContract && reg.days > 0 && <p>That is the legal minimum. The figures here use the {fmt(contractDays, 2)} days in your contract, which can set its own rules for the {fmt(contractDays - reg.days, 2)} extra days when you start or leave.</p>}
             {contractDays > 0 && contractDays < reg.days - 0.005 && <p>Your contract cannot give less than the legal minimum, so the figures here use {fmt(reg.days, 2)} days.</p>}
             {span !== 'year' && !datesOk && <p className="text-orange-600">Enter both dates to work out the part year.</p>}
@@ -275,13 +282,13 @@ export default function HolidayEntitlementCalculator() {
           </div>
         </div>
       )}
-      <ShareRow
+      {!ask && <ShareRow
         params={
           mode === 'regular'
-            ? { mode, days, hours, contract, span, leaveyear: yearStart, date, joined, taken, daypay: dayPay, nation }
-            : { mode, freq, phours: periodHours, periods, dayhours: dayHours, ppay: periodPay, nation }
+            ? { mode, days, hours: hours.trim() || '0', contract, span, leaveyear: yearStart, date, joined, taken, daypay: dayPay, nation }
+            : { mode, freq, phours: periodHours, periods, dayhours: dayHours.trim() || '0', ppay: periodPay, nation }
         }
-      />
+      />}
     </div>
   )
 }

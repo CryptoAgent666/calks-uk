@@ -86,7 +86,10 @@ export default function RadiatorBTUCalculator() {
         </select></div>
       </div>
 
-      {result.btu > 0 && (
+      {result.btu > 0 && extWalls.trim() === '' && (
+        <p className="text-sm text-muted-foreground" role="status">Enter the number of external walls, 0 for a room with none.</p>
+      )}
+      {result.btu > 0 && extWalls.trim() !== '' && (
         <div className="space-y-3 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">BTU Required</p><p className="text-xl font-bold text-primary">{result.btu.toLocaleString('en-GB')}</p></div>

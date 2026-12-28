@@ -91,6 +91,8 @@ export default function BuyToLetYieldCalculator() {
   const v = Math.min(Math.max(num(voids), 0), 52)
   const f = num(fees)
   const result = useMemo(() => calculate(p, r, dp, rt, mg, insurance, maintenance, v, f, additional, nation, taxHome, taxRate), [p, r, dp, rt, mg, insurance, maintenance, v, f, additional, nation, taxHome, taxRate])
+  // The yields need neither box; the cash flow needs both. A typed 0 still counts
+  const ask = depositPct.trim() === '' || (dp < 100 && rate.trim() === '')
 
   return (
     <div className="space-y-6">
@@ -111,7 +113,8 @@ export default function BuyToLetYieldCalculator() {
         <div className="col-span-2 sm:col-span-3 flex items-center"><label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={additional} onChange={(e) => setAdditional(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Additional property ({ADDITIONAL_LABEL[nation]})</span></label></div>
       </div>
 
-      {p > 0 && r > 0 && (
+      {p > 0 && r > 0 && ask && <p className="text-sm text-muted-foreground" role="status">Gross yield {formatPercent(result.grossYield)}, net yield {formatPercent(result.netYield)} before the mortgage. Enter the deposit and the mortgage rate to see the cash flow. Use a 100% deposit if you buy without a mortgage.</p>}
+      {p > 0 && r > 0 && !ask && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Gross Yield</p><p className="text-xl font-bold text-primary">{formatPercent(result.grossYield)}</p></div>

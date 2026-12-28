@@ -144,7 +144,8 @@ export default function OffsetMortgageCalculator() {
         </select>
         <p className="text-xs text-muted-foreground mt-1">In Scotland too, savings interest uses the UK bands: basic rate up to £50,270 of income, interest included.</p>
       </div>
-      {m > 0 && s > 0 && t > 0 && (
+      {m > 0 && s > 0 && t > 0 && rate.trim() === '' && <p className="text-sm text-muted-foreground" role="status">Enter the offset rate to see what linking your savings saves.</p>}
+      {m > 0 && s > 0 && t > 0 && rate.trim() !== '' && (
         <div className="space-y-4 animate-fade-in-up">
           {r > 0 && o > 0 && savingsRate.trim() !== '' && (
             <div className={`rounded-2xl p-6 text-center ${versus.advantage >= 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-orange-100 dark:bg-orange-950'}`}>

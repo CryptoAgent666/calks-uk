@@ -58,13 +58,13 @@ export default function LedSavingsCalculator() {
           <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center">
             <p className="text-sm text-muted-foreground">Annual Saving</p>
             <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.annualSaving)}</p>
-            <p className="text-sm text-muted-foreground mt-1">{result.savedKwh.toFixed(0)} kWh saved &middot; Payback: {result.paybackMonths.toFixed(1)} months</p>
+            <p className="text-sm text-muted-foreground mt-1">{result.savedKwh.toFixed(0)} kWh saved &middot; {cost.trim() === '' ? 'Enter the LED cost to see the payback' : `Payback: ${result.paybackMonths.toFixed(1)} months`}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.lifetimeSaving)} over a 25,000-hour LED life ({result.lifeYears.toFixed(1)} years at {perDay}), before the cost of the bulbs</p>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">Old Cost/Year</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.oldCostYear)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">LED Cost/Year</p><p className="text-lg font-bold">{formatCurrency(result.newCostYear)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">LED Purchase</p><p className="text-lg font-bold">{formatCurrency(result.totalLedCost)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">LED Purchase</p><p className="text-lg font-bold">{cost.trim() === '' ? 'Enter cost' : formatCurrency(result.totalLedCost)}</p></div>
           </div>
         </div>
       )}

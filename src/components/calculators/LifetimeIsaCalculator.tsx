@@ -53,6 +53,7 @@ export default function LifetimeIsaCalculator() {
   const property = purpose === 'property'
   const result = useMemo(() => calculate(m, a, c, g, purpose, by), [m, a, c, g, purpose, by])
   const aboveCap = property && pr > LISA_PRICE_CAP
+  const missing = growth.trim() === '' || (property && buyYears.trim() === '') // blank is not 0
   const canPay = a >= 18 && (a < LISA_OPEN_BEFORE_AGE || c > 0)
 
   return (
@@ -76,7 +77,8 @@ export default function LifetimeIsaCalculator() {
         </p>
       )}
 
-      {canPay && (m > 0 || c > 0) && (
+      {canPay && missing && <p className="text-sm text-muted-foreground" role="status">Enter a growth rate{property ? ' and the years until you buy' : ''} to see the balance. Growth can be 0.</p>}
+      {canPay && !missing && (m > 0 || c > 0) && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">{property ? `LISA balance when you buy, in ${years(result.months)}` : `Projected LISA balance at ${Math.max(a, LISA_ACCESS_AGE)}`}</p>

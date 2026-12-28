@@ -56,6 +56,8 @@ export default function CapitalGainsTaxCalculator() {
   const g = parseFloat(gain.replace(/[£,\s]/g, '')) || 0
   const inc = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(g, inc, assetType), [g, inc, assetType])
+  // A blank box is not a 0: the income decides how much of the gain is taxed at 24%
+  const needsIncome = income.trim() === '' && assetType !== 'business' && result.taxableGain > 0
 
   return (
     <div className="space-y-6">
@@ -79,7 +81,7 @@ export default function CapitalGainsTaxCalculator() {
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
             <input id="cgt-gain" type="text" inputMode="numeric" value={gain} onChange={(e) => setGain(e.target.value)} placeholder="20,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Capital Gain" aria-describedby="cgt-gain-hint" />
           </div>
-          <p id="cgt-gain-hint" className="text-xs text-muted-foreground mt-1">Sale price less what you paid and the costs of buying, selling and improving, after losses. To work it out, use the <a href="/calculator/cgt-on-shares-calculator/" className="text-primary underline">shares</a> or <a href="/calculator/property-cgt-calculator/" className="text-primary underline">property</a> calculator.</p>
+          <p id="cgt-gain-hint" className="text-xs text-muted-foreground mt-1">Sale price less what you paid and the costs of buying, selling and improving, after losses. Leave out anything held in an ISA or a pension: those gains are tax-free. To work it out, use the <a href="/calculator/cgt-on-shares-calculator/" className="text-primary underline">shares</a> or <a href="/calculator/property-cgt-calculator/" className="text-primary underline">property</a> calculator.</p>
         </div>
         <div>
           <label htmlFor="cgt-income" className="block text-sm font-medium mb-2">Annual Income (for rate band)</label>
@@ -96,11 +98,14 @@ export default function CapitalGainsTaxCalculator() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4"><p className="text-xs text-muted-foreground">Total Gain</p><p className="text-base sm:text-lg font-bold break-words">{formatCurrency(result.gain)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4"><p className="text-xs text-muted-foreground">Annual Exempt (£{ANNUAL_EXEMPT.toLocaleString('en-GB')})</p><p className="text-lg font-bold text-green-600">-{formatCurrency(Math.min(g, ANNUAL_EXEMPT))}</p></div>
-            <div className="rounded-xl bg-destructive/10 p-4"><p className="text-xs text-muted-foreground">CGT to Pay</p><p className="text-base sm:text-lg font-bold text-destructive break-words">{formatCurrency(result.cgt)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4"><p className="text-xs text-muted-foreground">Effective Rate</p><p className="text-lg font-bold">{formatPercent(result.effectiveRate)}</p></div>
+            {!needsIncome && <>
+              <div className="rounded-xl bg-destructive/10 p-4"><p className="text-xs text-muted-foreground">CGT to Pay</p><p className="text-base sm:text-lg font-bold text-destructive break-words">{formatCurrency(result.cgt)}</p></div>
+              <div className="rounded-xl bg-muted/50 p-4"><p className="text-xs text-muted-foreground">Effective Rate</p><p className="text-lg font-bold">{formatPercent(result.effectiveRate)}</p></div>
+            </>}
           </div>
+          {needsIncome && <p className="text-sm text-muted-foreground" role="status">Enter your annual income to see the tax. Type 0 if you have none.</p>}
 
-          {result.taxableGain > 0 && (
+          {result.taxableGain > 0 && !needsIncome && (
             <div className="rounded-xl border border-border p-4 text-sm space-y-1">
               <p><span className="font-medium">Taxable gain:</span> {formatCurrency(result.taxableGain)}</p>
               {result.basicRateTax > 0 && <p><span className="font-medium">At 18% ({assetType === 'business' ? 'Business Asset Disposal Relief' : 'basic rate'}):</span> {formatCurrency(result.basicRateTax)}</p>}

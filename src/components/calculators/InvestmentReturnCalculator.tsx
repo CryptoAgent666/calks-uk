@@ -40,7 +40,7 @@ export default function InvestmentReturnCalculator() {
   const y = Math.max(0, Math.min(70, yearsInput(years) || 0))
   const r = Math.max(-50, Math.min(50, parseFloat(returnRate) || 0))
   const inf = Math.max(-50, Math.min(50, parseFloat(inflation) || 0))
-  const noReturn = returnRate.trim() === ''
+  const noReturn = returnRate.trim() === '' || inflation.trim() === ''
   const result = useMemo(() => calculate(i, m, y, r, inf), [i, m, y, r, inf])
 
   return (
@@ -53,7 +53,7 @@ export default function InvestmentReturnCalculator() {
         <div><label className="block text-sm font-medium mb-2">Inflation (%)</label><input type="number" min="0" max="10" step="0.5" value={inflation} onChange={(e) => setInflation(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Inflation (%)" /></div>
       </div>
 
-      {noReturn && <p className="text-sm text-muted-foreground" role="status">Enter an expected return to see the result. It can be 0.</p>}
+      {noReturn && <p className="text-sm text-muted-foreground" role="status">Enter an expected return and an inflation rate to see the result. Either can be 0.</p>}
       {!noReturn && y > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">

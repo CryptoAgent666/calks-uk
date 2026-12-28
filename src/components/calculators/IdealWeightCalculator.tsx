@@ -9,9 +9,11 @@ type Background = 'standard' | 'lower'
 // Middle Eastern, Black African or African-Caribbean family background (NICE NG246 1.9.11).
 const HEALTHY_TOP: Record<Background, number> = { standard: BMI_TOP, lower: BMI_TOP_LOWER }
 const FIVE_FEET_CM = 152.4
+const tenth = (n: number) => Math.round(n * 10) / 10
 
 function calculate(heightCm: number, gender: Gender, background: Background) {
-  if (heightCm <= 0) return null
+  // Outside these limits a box is blank or half typed
+  if (!(heightCm >= 120 && heightCm <= 250)) return null
   const heightIn = heightCm / 2.54
   const heightOver5ft = Math.max(0, heightIn - 60)
 
@@ -56,9 +58,28 @@ export default function IdealWeightCalculator() {
   const [gender, setGender] = useState<Gender>('male')
   const [background, setBackground] = useState<Background>('standard')
 
-  const h = unit === 'cm'
-    ? parseFloat(height) || 0
-    : ((parseFloat(feet) || 0) * 12 + (parseFloat(inches) || 0)) * 2.54
+  // The unit typed in last. Its figure is carried over when the unit is changed, and the result is worked out from it.
+  const [typedIn, setTypedIn] = useState<Unit | null>(null)
+
+  const cm = parseFloat(height) || 0
+  const cmFromCm = cm < 3 ? cm * 100 : cm // 1.75 typed into the cm box means metres
+  const cmFromFt = ((parseFloat(feet) || 0) * 12 + (parseFloat(inches) || 0)) * 2.54
+  const h = (typedIn ?? unit) === 'cm' ? cmFromCm : cmFromFt
+
+  function edit(set: (v: string) => void, value: string) {
+    set(value)
+    setTypedIn(unit)
+  }
+
+  function changeUnit(to: Unit) {
+    setUnit(to)
+    if (!typedIn || typedIn === to) return
+    if (to === 'cm') return setHeight(cmFromFt ? String(tenth(cmFromFt)) : '')
+    const total = tenth(cmFromCm / 2.54)
+    setFeet(total ? String(Math.floor(total / 12)) : '')
+    setInches(total ? String(tenth(total % 12)) : '')
+  }
+
   const result = useMemo(() => calculate(h, gender, background), [h, gender, background])
 
   return (
@@ -70,23 +91,23 @@ export default function IdealWeightCalculator() {
       </div>
       <div className="grid grid-cols-2 gap-2">
         {(['cm', 'ftin'] as Unit[]).map(u => (
-          <button aria-pressed={unit === u} key={u} type="button" onClick={() => setUnit(u)} className={toggleCls(unit === u)}>{u === 'cm' ? 'Height in cm' : 'Height in ft and in'}</button>
+          <button aria-pressed={unit === u} key={u} type="button" onClick={() => changeUnit(u)} className={toggleCls(unit === u)}>{u === 'cm' ? 'Height in cm' : 'Height in ft and in'}</button>
         ))}
       </div>
       {unit === 'cm' ? (
         <div>
           <label className="block text-sm font-medium mb-2">Height (cm)</label>
-          <input type="number" min="100" max="250" value={height} onChange={(e) => setHeight(e.target.value)} className={inputCls} aria-label="Height (cm)" />
+          <input type="number" min="100" max="250" value={height} onChange={(e) => edit(setHeight, e.target.value)} className={inputCls} aria-label="Height (cm)" />
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium mb-2">Feet</label>
-            <input type="number" min="3" max="8" value={feet} onChange={(e) => setFeet(e.target.value)} className={inputCls} aria-label="Height (feet)" />
+            <input type="number" min="3" max="8" value={feet} onChange={(e) => edit(setFeet, e.target.value)} className={inputCls} aria-label="Height (feet)" />
           </div>
           <div>
             <label className="block text-sm font-medium mb-2">Inches</label>
-            <input type="number" min="0" max="11" value={inches} onChange={(e) => setInches(e.target.value)} className={inputCls} aria-label="Height (inches)" />
+            <input type="number" min="0" max="11" value={inches} onChange={(e) => edit(setInches, e.target.value)} className={inputCls} aria-label="Height (inches)" />
           </div>
         </div>
       )}
@@ -98,12 +119,16 @@ export default function IdealWeightCalculator() {
         </select>
       </div>
 
+      {!result && (
+        <p className="rounded-xl border border-border p-4 text-sm font-medium" aria-live="polite">Enter your height, {unit === 'cm' ? '120 to 250 cm' : '4 to 8 feet'}, to see the healthy weight range.</p>
+      )}
+
       {result && (
         <div className="space-y-4 animate-fade-in-up" aria-live="polite">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Healthy weight for your height</p>
             <p className="text-3xl font-bold text-primary mt-1">{result.bmiMin.toFixed(1)} to {result.bmiMax.toFixed(1)} kg</p>
-            <p className="text-lg font-semibold mt-1">{stLb(result.bmiMin)} to {stLb(result.bmiMax)}</p>
+            <p className="text-lg font-semibold mt-1">{stLb(result.bmiMin, Math.ceil)} to {stLb(result.bmiMax, Math.floor)}</p>
             <p className="text-sm text-muted-foreground mt-1">A BMI of {BMI_LOW} to {result.bmiTop.toFixed(1)}, the range the NHS uses for adults</p>
           </div>
           {!result.underFiveFeet && <>
@@ -120,7 +145,7 @@ export default function IdealWeightCalculator() {
               <p className="font-medium text-foreground">The four &ldquo;ideal weight&rdquo; formulas start at 5ft (152 cm) and give the same figure for everyone shorter, which can be above a healthy weight, so they are not shown for your height.</p>
             )}
             <p>The BMI range is for adults aged 18 and over, men and women alike. The formulas were written for drug dosing, not as health targets, and take no account of build or muscle.</p>
-            <p className="font-medium text-foreground">Do not use these figures if you are pregnant or have, or think you may have, an eating disorder. Speak to your midwife or GP. Beat has a confidential helpline on 0808 801 0677.</p>
+            <p className="font-medium text-foreground">Do not use these figures if you are pregnant or have, or think you may have, an eating disorder. Speak to your midwife or GP. The eating disorder charity Beat has confidential helplines, open 3pm to 8pm Monday to Friday: 0808 801 0677 in England, 0808 801 0432 in Scotland, 0808 801 0433 in Wales and 0808 801 0434 in Northern Ireland.</p>
           </div>
         </div>
       )}

@@ -14,9 +14,12 @@ export const BMI_TOP_LOWER = 22.9
 
 export const weightAtBmi = (bmi: number, cm: number) => bmi * (cm / 100) ** 2
 
-/** Whole pounds, carried into stones: 10st 0lb, never 9st 14lb */
-export function stLb(kg: number): string {
-  const lb = Math.round(kgToLb(kg))
+/**
+ * Whole pounds, carried into stones: 10st 0lb, never 9st 14lb. The ends of a healthy range pass Math.ceil (low end)
+ * and Math.floor (high end): rounded to the nearest pound, 5ft 9in went up to 12st 1lb, which is a BMI of 25.0.
+ */
+export function stLb(kg: number, round: (n: number) => number = Math.round): string {
+  const lb = round(kgToLb(kg))
   return `${Math.floor(lb / LB_PER_ST)}st ${lb % LB_PER_ST}lb`
 }
 
@@ -28,6 +31,23 @@ export function ftIn(cm: number): string {
   return `${ft}ft ${Math.floor(inch)}${inch % 1 ? '&frac12;' : ''}in`
 }
 
+const tenth = (n: number) => Math.round(n * 10) / 10
+
+/** Figures for the ft and in boxes when the reader changes units, to a tenth of an inch. Blank stays blank */
+export function ftInBoxes(cm: number): [string, string] {
+  const total = tenth(cm / 2.54)
+  return total > 0 ? [String(Math.floor(total / 12)), String(tenth(total % 12))] : ['', '']
+}
+
+/** Figures for the st and lb boxes when the reader changes units, to a tenth of a pound. Blank stays blank */
+export function stLbBoxes(kg: number): [string, string] {
+  const total = tenth(kgToLb(kg))
+  return total > 0 ? [String(Math.floor(total / LB_PER_ST)), String(tenth(total % LB_PER_ST))] : ['', '']
+}
+
+/** Figure for a kg or cm box: one decimal, blank for 0 */
+export const metricBox = (n: number) => (n > 0 ? String(tenth(n)) : '')
+
 const GROUPS: [number, number][] = [[145, 159], [160, 174], [175, 200]]
 
 export function healthyWeightTableHtml(): string {
@@ -37,7 +57,7 @@ export function healthyWeightTableHtml(): string {
       const lo = weightAtBmi(BMI_LOW, cm)
       const hi = weightAtBmi(BMI_TOP, cm)
       const hiLower = weightAtBmi(BMI_TOP_LOWER, cm)
-      rows += `<tr><td class="whitespace-nowrap"><strong>${cm} cm</strong><br>${ftIn(cm)}</td><td class="whitespace-nowrap"><strong>${lo.toFixed(1)} to ${hi.toFixed(1)} kg</strong><br>${stLb(lo)} to ${stLb(hi)}</td><td class="whitespace-nowrap">${hiLower.toFixed(1)} kg<br>${stLb(hiLower)}</td></tr>`
+      rows += `<tr><td class="whitespace-nowrap"><strong>${cm} cm</strong><br>${ftIn(cm)}</td><td class="whitespace-nowrap"><strong>${lo.toFixed(1)} to ${hi.toFixed(1)} kg</strong><br>${stLb(lo, Math.ceil)} to ${stLb(hi, Math.floor)}</td><td class="whitespace-nowrap">${hiLower.toFixed(1)} kg<br>${stLb(hiLower, Math.floor)}</td></tr>`
     }
     return `<table><thead><tr><th>Height</th><th>Healthy weight</th><th>Top at BMI ${BMI_TOP_LOWER}*</th></tr></thead><tbody>${rows}</tbody></table>`
   }

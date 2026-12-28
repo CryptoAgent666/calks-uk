@@ -139,6 +139,14 @@ export default function RentVsBuyCalculator() {
   const y = inputs.years
   const key = JSON.stringify(inputs)
   const noTerm = inputs.price > inputs.deposit && !(inputs.term > 0)
+  // Blank is not 0: each of these can change which side wins. A typed 0 still counts
+  const aboveZero = ['property price', 'monthly rent', 'comparison period'] // there is nothing to compare without these
+  const empty = ([[price, 'property price'], [deposit, 'deposit'], [rent, 'monthly rent'], [hGrowth, 'house price growth'], [rGrowth, 'rent growth'],
+    [years, 'comparison period'], [buyCosts, 'legal and survey fees'], [maint, 'maintenance'], [sell, 'selling costs'], [invest, 'investment return']] as const)
+    .filter(([v, name]) => v.trim() === '' || (aboveZero.includes(name) && Math.floor(num(v)) <= 0)).map(([, name]) => name)
+  const ask = noTerm ? 'Enter a mortgage term to see the comparison.'
+    : inputs.price > inputs.deposit && rate.trim() === '' ? 'Enter a mortgage rate to see the comparison.'
+      : empty.length > 0 ? `Enter the ${empty.join(' and the ')} to see the comparison.${empty.some((name) => !aboveZero.includes(name)) ? ' Use 0 for no growth or no cost.' : ''}` : ''
   const result = useMemo(() => (!noTerm && inputs.price > 0 && inputs.rent > 0 && y > 0 && y <= 40) ? calculate(inputs) : null, [key])
 
   return (
@@ -159,9 +167,9 @@ export default function RentVsBuyCalculator() {
         <div className="sm:col-span-2"><label className="block text-sm font-medium mb-2">Where You Would Buy</label><select value={nation} onChange={(e) => setNation(e.target.value as Nation)} className={inputClass} aria-label="Where You Would Buy"><option value="eni">England or Northern Ireland</option><option value="scotland">Scotland</option><option value="wales">Wales</option></select></div>
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={ftb} onChange={(e) => setFtb(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">{FTB_LABEL[nation]}</span></label>
-      {(noTerm || y > 40) && <p className="text-sm text-muted-foreground" role="status">{noTerm ? 'Enter a mortgage term to see the comparison.' : 'The comparison covers up to 40 years.'}</p>}
+      {(ask || y > 40) && <p className="text-sm text-muted-foreground" role="status">{ask || 'The comparison covers up to 40 years.'}</p>}
 
-      {result && (
+      {result && !ask && (
         <div className="space-y-4 animate-fade-in-up">
           <div className={`rounded-2xl p-6 text-center ${result.buyingBetter ? 'bg-green-100 dark:bg-green-950' : 'bg-primary/10'}`}>
             <p className="text-sm text-muted-foreground">Wealth after {y} {y === 1 ? 'year' : 'years'}</p>

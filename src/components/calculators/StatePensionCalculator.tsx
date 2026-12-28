@@ -68,6 +68,8 @@ export default function StatePensionCalculator() {
   const y = parseInt(years) || 0
   const f = parseFloat(forecast.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(y, dob, f), [y, dob, f])
+  // A blank box is not a 0: ask for the years unless the forecast replaces them
+  const needsYears = years.trim() === '' && f === 0
 
   return (
     <div className="space-y-6">
@@ -89,16 +91,17 @@ export default function StatePensionCalculator() {
       </div>
 
       <div className="space-y-4 animate-fade-in-up">
-        <div className="rounded-2xl bg-primary/10 p-6 text-center">
+        {needsYears && <p className="text-sm text-muted-foreground" role="status">Enter your qualifying years, or the amount on your forecast, to see your pension. Type 0 if you have no years yet.</p>}
+        {!needsYears && <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Estimated Weekly State Pension</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.weeklyPension)}</p>
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyPension)}/month &middot; {formatCurrency(result.annualPension)}/year</p>
-        </div>
+        </div>}
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">% of Full Pension</p><p className="text-lg font-bold">{result.percentFull.toFixed(0)}%</p></div>
+          {!needsYears && <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">% of Full Pension</p><p className="text-lg font-bold">{result.percentFull.toFixed(0)}%</p></div>}
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Full Pension</p><p className="text-lg font-bold">{formatCurrency(FULL_NEW_STATE_PENSION_WEEKLY)}/wk</p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Years Still Needed</p><p className="text-lg font-bold">{Math.max(0, result.yearsNeeded)}</p></div>
+          {!needsYears && <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Years Still Needed</p><p className="text-lg font-bold">{Math.max(0, result.yearsNeeded)}</p></div>}
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pension Age</p><p className="text-lg font-bold">{result.pensionAge}</p><a href="/calculator/state-pension-age-calculator/" className="text-xs text-primary underline">Exact date</a></div>
         </div>
 

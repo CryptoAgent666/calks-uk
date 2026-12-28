@@ -79,6 +79,8 @@ export default function LandlordTaxCalculator() {
   const ex = parseFloat(expenses.replace(/[£,\s]/g, '')) || 0
   const oi = parseFloat(other.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(ri, mi, ex, oi, region, year), [ri, mi, ex, oi, region, year])
+  // A blank box is not a 0: the other income decides the rate on the rent
+  const needsOther = other.trim() === '' && result.taxableProfit > 0
   const change = useMemo(() => calculate(ri, mi, ex, oi, region, '2027/28').netTaxOnRental - calculate(ri, mi, ex, oi, region, '2026/27').netTaxOnRental, [ri, mi, ex, oi, region])
 
   return (
@@ -108,7 +110,10 @@ export default function LandlordTaxCalculator() {
         </div>
       </div>
 
-      {ri > 0 && (
+      {ri > 0 && needsOther && (
+        <p className="text-sm text-muted-foreground" role="status">Your taxable rental profit is {formatCurrency(result.taxableProfit)}. Enter your other income to see the tax on it. Type 0 if you have none.</p>
+      )}
+      {ri > 0 && !needsOther && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Rental Profit After Interest and Tax</p>

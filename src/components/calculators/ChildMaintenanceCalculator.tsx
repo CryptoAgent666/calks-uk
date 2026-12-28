@@ -102,6 +102,7 @@ export default function ChildMaintenanceCalculator() {
   const c = parseInt(children) || 1
   const n = parseInt(nights) || 0
   const oc = Math.max(0, parseInt(otherChildren) || 0)
+  const needIncome = !onBenefit && income.trim() === ''
   const result = useMemo(() => calculate(i, c, n, oc, onBenefit), [i, c, n, oc, onBenefit])
 
   return (
@@ -124,12 +125,13 @@ export default function ChildMaintenanceCalculator() {
       <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Weekly Child Maintenance</p>
+          {needIncome ? <p className="text-sm text-muted-foreground mt-1">Enter the paying parent&apos;s gross weekly income to see an amount. Type 0 if there is none.</p> : <>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.weeklyAmount)}</p>
-          <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyAmount)}/month &middot; {formatCurrency(result.annualAmount)}/year</p>
+          <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyAmount)}/month &middot; {formatCurrency(result.annualAmount)}/year</p></>}
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>
-            {result.band === 'nil' && (result.onBenefit ? <>Nil rate: a flat-rate payer on a qualifying benefit with shared care of 52 nights a year or more pays nothing.</> : <>Nil rate: gross income under £7 a week.</>)}
+            {result.band === 'nil' && !needIncome && (result.onBenefit ? <>Nil rate: a flat-rate payer on a qualifying benefit with shared care of 52 nights a year or more pays nothing.</> : <>Nil rate: gross income under £7 a week.</>)}
             {result.band === 'flat' && (result.onBenefit ? <>Flat rate: £7 a week because the paying parent gets a qualifying benefit, whatever the number of children.</> : <>Flat rate: £7 a week, whatever the number of children.</>)}
             {result.band === 'reduced' && <>Reduced rate: £7 plus {result.reducedT}% of income over £100 for {c} child{c > 1 ? 'ren' : ''}.</>}
             {result.band === 'basic' && <>Basic rate: {result.rate}% for {c} child{c > 1 ? 'ren' : ''}.</>}

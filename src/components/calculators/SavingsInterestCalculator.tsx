@@ -126,7 +126,8 @@ export default function SavingsInterestCalculator() {
           </select>
         </div>
       </div>
-      {p > 0 && (
+      {p > 0 && (rate.trim() === '' || years.trim() === '') && <p className="text-sm text-muted-foreground" role="status">Enter an interest rate and the number of years to see the result.</p>}
+      {p > 0 && rate.trim() !== '' && years.trim() !== '' && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">{result.payout ? 'Monthly Income' : 'Final Balance'}</p><p className="text-xl font-bold text-primary">{formatCurrency(result.payout ? result.monthlyIncome : result.finalBalance)}</p>{result.payout && <p className="text-xs text-muted-foreground">Before tax. Your deposit stays {formatCurrency(p)}</p>}</div>

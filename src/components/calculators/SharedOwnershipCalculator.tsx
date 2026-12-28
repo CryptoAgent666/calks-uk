@@ -34,6 +34,8 @@ export default function SharedOwnershipCalculator() {
   const s = Math.min(100, parseFloat(share) || 0)
   const d = parseFloat(deposit.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(p, s, d, Math.min(100, parseFloat(rate)||0), Math.min(60, yearsInput(term)||25), Number.isNaN(parseFloat(rent)) ? 2.75 : parseFloat(rent)), [p, s, d, rate, term, rent])
+  // A typed 0 for the rate or the rent still counts; a blank box does not
+  const ask = share.trim() === '' || (s < 100 && rent.trim() === '') || (result.mortgage > 0 && (rate.trim() === '' || !(yearsInput(term) > 0)))
 
   return (
     <div className="space-y-6">
@@ -47,7 +49,8 @@ export default function SharedOwnershipCalculator() {
         <div><label className="block text-sm font-medium mb-2">Rent on Unsold (%/yr)</label><input type="number" min="0" max="5" step="0.25" value={rent} onChange={(e) => setRent(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Rent on Unsold (%/yr)" /></div>
       </div>
 
-      {p > 0 && (
+      {p > 0 && ask && <p className="text-sm text-muted-foreground" role="status">Enter your share, the mortgage rate, the term and the rent percentage to see the monthly cost.</p>}
+      {p > 0 && !ask && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Total Monthly Cost</p>

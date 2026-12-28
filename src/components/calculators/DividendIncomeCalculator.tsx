@@ -45,7 +45,9 @@ export default function DividendIncomeCalculator() {
   const g = parseFloat(growth) || 0
   const y = parseInt(years) || 0
   const o = Math.max(0, parseFloat(other.replace(/[£,\s]/g, '')) || 0)
-  const problem = y < 1 || y > 50
+  const problem = divYield.trim() === '' || growth.trim() === ''
+    ? 'Enter a dividend yield and capital growth to see the result. Either can be 0.'
+    : y < 1 || y > 50
     ? 'Enter between 1 and 50 years.'
     : d < 0 || d > 30
       ? 'Enter a dividend yield between 0% and 30%.'

@@ -75,11 +75,12 @@ export default function InsulationCalculator() {
         </div>
       </div>
 
+      {toNumber(fuel) <= 0 ? <p className="text-sm text-muted-foreground">Enter your heating fuel price to see the saving.</p> :
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 animate-fade-in-up">
         <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Saving a Year</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(result.annualSaving)}</p></div>
-        <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Payback</p><p className="text-lg font-bold">{result.payback === null ? 'n/a' : `${result.payback.toFixed(1)} years`}</p></div>
-        <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Net After 10 Years</p><p className={`text-lg font-bold ${result.saving10yr >= 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(result.saving10yr)}</p></div>
-      </div>
+        <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Payback</p><p className="text-lg font-bold">{!/\d/.test(cost) ? 'Enter the cost' : result.payback === null ? 'n/a' : `${result.payback.toFixed(1)} years`}</p></div>
+        <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Net After 10 Years</p><p className={`text-lg font-bold ${!/\d/.test(cost) ? '' : result.saving10yr >= 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{!/\d/.test(cost) ? 'Enter the cost' : formatCurrency(result.saving10yr)}</p></div>
+      </div>}
       <p className="text-xs text-muted-foreground">Savings are for a typical three-bedroom semi with a normal heating pattern. A flat or mid-terrace saves less, a detached house more.</p>
     </div>
   )

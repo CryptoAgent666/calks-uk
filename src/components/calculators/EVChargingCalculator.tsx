@@ -62,8 +62,8 @@ export default function EVChargingCalculator() {
       {result.kwhNeeded > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Home Charging Cost</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(result.homeCost)}</p><p className="text-xs text-muted-foreground">{perMile(result.costPerMileHome)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Public Charging Cost</p><p className="text-xl font-bold">{formatCurrency(result.publicCost)}</p><p className="text-xs text-muted-foreground">{perMile(result.costPerMilePublic)}</p></div>
+            <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Home Charging Cost</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{homeRate.trim() === '' ? 'Enter the home rate' : formatCurrency(result.homeCost)}</p><p className="text-xs text-muted-foreground">{homeRate.trim() !== '' && perMile(result.costPerMileHome)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Public Charging Cost</p><p className="text-xl font-bold">{publicRate.trim() === '' ? 'Enter the public rate' : formatCurrency(result.publicCost)}</p><p className="text-xs text-muted-foreground">{publicRate.trim() !== '' && perMile(result.costPerMilePublic)}</p></div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Electricity You Pay For</p><p className="text-lg font-bold">{result.kwhPaid.toFixed(1)} kWh</p><p className="text-xs text-muted-foreground">{result.kwhNeeded.toFixed(1)} kWh into the battery</p></div>

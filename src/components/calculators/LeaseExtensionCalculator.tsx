@@ -93,11 +93,13 @@ export default function LeaseExtensionCalculator() {
   const dr = parseFloat(deferment) || 0
   const cr = parseFloat(capRate) || 0
   const defaultRel = typicalRelativity(l)
-  const rel = relOverride !== null ? Math.min(Math.max(parseFloat(relOverride) || 0, 0), 100) : defaultRel
+  // A cleared box goes back to the typical figure; 0% would make the current lease worthless
+  const rel = relOverride !== null && relOverride.trim() !== '' ? Math.min(Math.max(parseFloat(relOverride) || 0, 0), 100) : defaultRel
   const vf = parseFloat(valuer.replace(/[£,\s]/g, '')) || 0
   const lf = parseFloat(legal.replace(/[£,\s]/g, '')) || 0
   const lc = parseFloat(landlord.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(v, l, r, dr, cr, rel, vf, lf, lc), [v, l, r, dr, cr, rel, vf, lf, lc])
+  const ask = deferment.trim() === '' || (r > 0 && capRate.trim() === '')
 
   return (
     <div className="space-y-6">
@@ -108,7 +110,7 @@ export default function LeaseExtensionCalculator() {
         <div><label className="block text-sm font-medium mb-2">Deferment rate (%)</label><input type="number" min="0" max="15" step="0.25" value={deferment} onChange={(e) => setDeferment(e.target.value)} className={inputClass} aria-label="Deferment rate (%)" /><p className="text-xs text-muted-foreground mt-1">5% is the usual rate for flats (Sportelli).</p></div>
         <div><label className="block text-sm font-medium mb-2">Capitalisation rate (%)</label><input type="number" min="0" max="15" step="0.25" value={capRate} onChange={(e) => setCapRate(e.target.value)} className={inputClass} aria-label="Capitalisation rate (%)" /><p className="text-xs text-muted-foreground mt-1">Usually 6-8%, depending on the ground rent.</p></div>
         {l > 0 && l <= MARRIAGE_VALUE_YEARS && (
-          <div><label className="block text-sm font-medium mb-2">Relativity (%)</label><input type="number" min="0" max="100" step="0.5" value={relOverride ?? String(Math.round(defaultRel * 10) / 10)} onChange={(e) => setRelOverride(e.target.value)} className={inputClass} aria-label="Relativity (%): existing lease value as a percentage of freehold value" /><p className="text-xs text-muted-foreground mt-1">Typical relativity (estimate) for {Math.round(l * 10) / 10} years: {(Math.round(defaultRel * 10) / 10).toFixed(1)}%.{relOverride !== null && <> <button type="button" onClick={() => setRelOverride(null)} className="underline">Use typical</button></>}</p></div>
+          <div><label className="block text-sm font-medium mb-2">Relativity (%)</label><input type="number" min="0" max="100" step="0.5" value={relOverride ?? String(Math.round(defaultRel * 10) / 10)} onChange={(e) => setRelOverride(e.target.value)} className={inputClass} aria-label="Relativity (%): existing lease value as a percentage of freehold value" /><p className="text-xs text-muted-foreground mt-1">Typical relativity (estimate) for {Math.round(l * 10) / 10} years: {(Math.round(defaultRel * 10) / 10).toFixed(1)}%.{relOverride !== null && relOverride.trim() === '' && ' A blank box uses this figure.'}{relOverride !== null && <> <button type="button" onClick={() => setRelOverride(null)} className="underline">Use typical</button></>}</p></div>
         )}
       </div>
 
@@ -122,7 +124,8 @@ export default function LeaseExtensionCalculator() {
         <p className="text-xs text-muted-foreground mt-2">Starting figures are the middle of the HomeOwners Alliance ranges (December 2026): £600 to £900 for a valuer and £2,000 to £4,000 for a solicitor, on each side. Replace them with your own quotes.</p>
       </div>
 
-      {v > 0 && l > 0 && (
+      {v > 0 && l > 0 && ask && <p className="text-sm text-muted-foreground" role="status">Enter the deferment rate and the capitalisation rate to see the cost.</p>}
+      {v > 0 && l > 0 && !ask && (
         <div className="space-y-4 animate-fade-in-up">
           {l < 20 && <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-sm text-orange-800 dark:text-orange-300">With under 20 years left, treat this as a rough guide only. The usual 5% deferment rate was set for leases with more than 20 years to run. Tribunals adjust it for shorter leases, and use other methods for the shortest. Ask a valuer before you rely on a figure.</div>}
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">

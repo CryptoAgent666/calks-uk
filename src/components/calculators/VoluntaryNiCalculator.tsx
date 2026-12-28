@@ -77,6 +77,10 @@ export default function VoluntaryNiCalculator() {
     [gap, cls, have, work, tax, age, spa, horizon, contractedOut, forecast],
   )
 
+  // A blank box is not a 0 or a default: the verdict turns on the record and the age
+  const needsAge = num(currentAge, 0) < 16
+  const needsRecord = !Number.isFinite(num(currentYears, NaN)) && forecast === 0
+
   const preApril2016 = age - 16 > new Date().getFullYear() - 2016
 
   // Verdict
@@ -206,7 +210,10 @@ export default function VoluntaryNiCalculator() {
         <span>My State Pension forecast shows a contracted-out pension equivalent (COPE), or my employer scheme was contracted out before 2016</span>
       </label>
 
-      <div className="space-y-4 animate-fade-in-up">
+      {(needsAge || needsRecord) && (
+        <p className="text-sm text-muted-foreground" role="status">{needsAge ? 'Enter your age now, 16 or over, to see if it is worth paying.' : 'Enter the qualifying years on your record, or your forecast, to see if it is worth paying. Type 0 if you have no years yet.'}</p>
+      )}
+      {!needsAge && !needsRecord && <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Extra State Pension from {gap} bought {gap === 1 ? 'year' : 'years'}</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.extraWeekly)}<wbr />/week</p>
@@ -296,7 +303,7 @@ export default function VoluntaryNiCalculator() {
         </div>
 
         <ShareRow params={{ years: gapYears, class: niClass, have: currentYears, work: futureYears, tax: taxRate, age: currentAge, spa: pensionAge, to: horizonAge, ...(contractedOut ? { cope: '1' } : {}), ...(forecastInput ? { forecast: forecastInput } : {}) }} />
-      </div>
+      </div>}
     </div>
   )
 }

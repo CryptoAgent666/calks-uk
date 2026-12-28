@@ -14,7 +14,7 @@ function calculate(purchasePrice: number, salePrice: number, costs: number, impr
   if (isMainHome && yearsOwned > 0 && yearsLived >= yearsOwned) return { exempt: true as const, reason: 'Private Residence Relief: fully exempt' }
 
   const gain = salePrice - purchasePrice - costs - improvements
-  if (gain <= 0) return { exempt: true as const, reason: gain === 0 ? 'No gain, so no tax' : `No gain, so no tax: a loss of ${formatCurrency(-gain)}${lived > 0 ? '' : '. Report it to HMRC within 4 years of the end of the tax year and you can set it against other gains'}` }
+  if (gain <= 0) return { exempt: true as const, reason: gain === 0 ? 'No gain, so no tax' : `No gain, so no tax: a loss of ${formatCurrency(-gain)}${isMainHome ? '' : '. Report it to HMRC within 4 years of the end of the tax year and you can set it against other gains'}` }
 
   // Partial Private Residence Relief. The final period (9 or 36 months) always counts once the
   // property has been your main home. If you lived there up to the sale they
@@ -70,7 +70,10 @@ export default function PropertyCGTCalculator() {
   const inc = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const yo = Math.max(0, parseFloat(yearsOwned) || 0)
   const yl = Math.max(0, parseFloat(yearsLived) || 0)
+  // The years decide the relief, but only when there is a gain to relieve
+  const needsYears = mainHome && (yo === 0 || yl === 0) && s - p - c - imp > 0
   const untilSale = livedUntilSale === 'yes'
+  const noIncome = income.trim() === ''
   const finalMonths = livedUntilSale === 'care' ? FINAL_PERIOD_CARE_MONTHS : FINAL_PERIOD_MONTHS
   const result = useMemo(() => calculate(p, s, c, imp, inc, mainHome, yo, yl, untilSale, finalMonths, loss), [p, s, c, imp, inc, mainHome, yo, yl, untilSale, finalMonths, loss])
 
@@ -95,18 +98,19 @@ export default function PropertyCGTCalculator() {
         </div>
       )}
 
-      {p > 0 && s > 0 && mainHome && yo === 0 && <p className="text-sm text-muted-foreground" role="status">Enter the years you owned it to work out the relief.</p>}
-      {p > 0 && s > 0 && !(mainHome && yo === 0) && (
+      {/* A blank box is not a 0: the income decides how much of the gain is taxed at 24% */}
+      {p > 0 && s > 0 && needsYears && <p className="text-sm text-muted-foreground" role="status">{yo === 0 ? 'Enter the years you owned it to work out the relief.' : 'Enter the years you lived in it as your main home to work out the relief. Months can be decimals: 0.5 is 6 months.'}</p>}
+      {p > 0 && s > 0 && !needsYears && (
         <div className="space-y-4 animate-fade-in-up">
           {result.exempt ? (
             <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center"><p className="text-lg font-bold text-green-700 dark:text-green-400">{result.reason}</p></div>
           ) : (
             <>
-              <div className="rounded-2xl bg-destructive/10 p-6 text-center">
+              {noIncome && result.taxableGain > 0 ? <p className="text-sm text-muted-foreground" role="status">Enter your other income for the tax year to see the tax. Type 0 if you have none.</p> : <div className="rounded-2xl bg-destructive/10 p-6 text-center">
                 <p className="text-sm text-muted-foreground">Capital Gains Tax on Property</p>
                 <p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(result.cgt)}</p>
                 <p className="text-sm text-muted-foreground mt-1">Effective rate: {formatPercent(result.effectiveRate)}</p>
-              </div>
+              </div>}
               <table className="w-full text-sm">
                 <tbody>
                   <tr className="border-b border-border/50"><td className="py-2">Total Gain</td><td className="text-right tabular-nums">{formatCurrency(result.gain)}</td></tr>
@@ -114,9 +118,9 @@ export default function PropertyCGTCalculator() {
                   {result.lossesUsed > 0 && <tr className="border-b border-border/50"><td className="py-2 text-green-600">Capital losses</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.lossesUsed)}</td></tr>}
                   <tr className="border-b border-border/50"><td className="py-2 text-green-600">Annual Exempt (£{CGT_ALLOWANCE.toLocaleString('en-GB')})</td><td className="text-right tabular-nums text-green-600">-{formatCurrency(result.allowanceUsed)}</td></tr>
                   <tr className="border-b border-border/50"><td className="py-2">Taxable Gain</td><td className="text-right tabular-nums">{formatCurrency(result.taxableGain)}</td></tr>
-                  {result.gainAtBasic > 0 && <tr className="border-b border-border/50"><td className="py-2">At 18% ({formatCurrency(result.gainAtBasic)})</td><td className="text-right tabular-nums">{formatCurrency(result.gainAtBasic * RESIDENTIAL_BASIC)}</td></tr>}
-                  {result.gainAtHigher > 0 && <tr className="border-b border-border/50"><td className="py-2">At 24% ({formatCurrency(result.gainAtHigher)})</td><td className="text-right tabular-nums">{formatCurrency(result.gainAtHigher * RESIDENTIAL_HIGHER)}</td></tr>}
-                  <tr className="font-semibold"><td className="py-2 text-destructive">CGT (18%/24%)</td><td className="text-right tabular-nums text-destructive">{formatCurrency(result.cgt)}</td></tr>
+                  {!noIncome && result.gainAtBasic > 0 && <tr className="border-b border-border/50"><td className="py-2">At 18% ({formatCurrency(result.gainAtBasic)})</td><td className="text-right tabular-nums">{formatCurrency(result.gainAtBasic * RESIDENTIAL_BASIC)}</td></tr>}
+                  {!noIncome && result.gainAtHigher > 0 && <tr className="border-b border-border/50"><td className="py-2">At 24% ({formatCurrency(result.gainAtHigher)})</td><td className="text-right tabular-nums">{formatCurrency(result.gainAtHigher * RESIDENTIAL_HIGHER)}</td></tr>}
+                  {!(noIncome && result.taxableGain > 0) && <tr className="font-semibold"><td className="py-2 text-destructive">CGT (18%/24%)</td><td className="text-right tabular-nums text-destructive">{formatCurrency(result.cgt)}</td></tr>}
                 </tbody>
               </table>
               <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">

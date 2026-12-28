@@ -92,6 +92,12 @@ export default function SharedParentalLeaveCalculator() {
   const p1 = parseFloat(pay1.replace(/[£,\s]/g, '')) || 0
   const p2 = parseFloat(pay2.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(mw, pw, p1, p2, due), [mw, pw, p1, p2, due])
+  // Blank pay means "not entered", not "below the earnings limit". A typed 0 is a parent with no pay
+  const ask = motherWeeks.trim() === ''
+    ? 'Enter how many weeks of leave the mother takes to see the pay.'
+    : pay1.trim() === '' || (pw > 0 && pay2.trim() === '')
+      ? 'Enter the weekly pay of each parent who takes leave to see the figures. Use 0 for a parent with no pay.'
+      : ''
 
   return (
     <div className="space-y-6">
@@ -103,7 +109,7 @@ export default function SharedParentalLeaveCalculator() {
       </div>
       <div className="max-w-sm"><label htmlFor="spl-due" className="block text-sm font-medium mb-2">Baby's due date (optional)</label><input id="spl-due" type="date" value={due} onChange={(e) => setDue(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /><p className="text-xs text-muted-foreground mt-1">For the right year's rate and earnings threshold (£{result.lel} a week{result.proposedLel ? ', proposed' : ''})</p></div>
 
-      <div className="space-y-4 animate-fade-in-up">
+      {ask ? <p className="text-sm text-muted-foreground" role="status">{ask}</p> : <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Total Statutory Pay (SMP + ShPP)</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.grandTotal)}</p>
@@ -113,11 +119,12 @@ export default function SharedParentalLeaveCalculator() {
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Mother's Pay</p><p className="text-lg font-bold">{formatCurrency(result.motherTotal)}</p><p className="text-xs text-muted-foreground">{result.mWeeks} weeks &middot; {result.motherPaidWeeks} paid</p></div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Partner's Pay</p><p className="text-lg font-bold">{formatCurrency(result.partnerTotal)}</p><p className="text-xs text-muted-foreground">{result.pWeeks} weeks &middot; {result.partnerPaidWeeks} paid</p></div>
         </div>
-        {(result.partnerCapped || !result.motherEligible || !result.partnerEligible) && (
+        <p className="text-sm text-muted-foreground">These figures assume each parent has been with the same employer for at least 26 weeks by the end of the 15th week before the due date. A parent who started the job later, or who is self-employed, gets no SMP or ShPP, though the mother may get Maternity Allowance.</p>
+        {(result.partnerCapped || !result.motherEligible || (result.pWeeks > 0 && !result.partnerEligible)) && (
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             {result.partnerCapped && <p>The partner's leave has been cut to {result.pWeeks} weeks, because the two of you cannot take more than 52 weeks in total.</p>}
             {!result.motherEligible && <p>The mother's average pay is below £{result.lel} a week, so she gets no Statutory Maternity Pay. She may qualify for Maternity Allowance instead, which this calculator does not include. The partner's ShPP shown assumes she gets Maternity Allowance and ends it early: without SMP or Maternity Allowance there is no ShPP for either parent.</p>}
-            {!result.partnerEligible && <p>The partner's average pay is below £{result.lel} a week, so their leave is unpaid (no ShPP).</p>}
+            {result.pWeeks > 0 && !result.partnerEligible && <p>The partner's average pay is below £{result.lel} a week, so their leave is unpaid (no ShPP).</p>}
           </div>
         )}
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
@@ -134,7 +141,7 @@ export default function SharedParentalLeaveCalculator() {
           )}
           <p>The partner's 2 weeks of Paternity Leave and Pay are separate from this pool. In England, Scotland and Wales they can be taken before or after shared leave. In Northern Ireland they must come first.</p>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

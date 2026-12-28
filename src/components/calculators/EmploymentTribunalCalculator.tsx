@@ -84,6 +84,7 @@ export default function EmploymentTribunalCalculator() {
   const result = useMemo(() => calculate(w, net, a, y, lw, edt), [w, net, a, y, lw, edt])
   const qualifyingMonths = QUALIFYING_MONTHS[edt]
   const qualifies = totalMonths >= qualifyingMonths
+  const noService = years.trim() === '' && m === 0 // not entered, which is not the same as 0 years
   const serviceText = `${y} ${y === 1 ? 'year' : 'years'}${m > 0 ? ` and ${m} ${m === 1 ? 'month' : 'months'}` : ''}`
 
   return (
@@ -115,10 +116,13 @@ export default function EmploymentTribunalCalculator() {
             : '6 months less one day from the day your employment ended, if that was on or after 1 October 2026. Before that date it was 3 months less one day, so a job that ended on 30 September 2026 has until 29 December 2026.'} Tell Acas first: early conciliation pauses the clock if you start it in time. In Northern Ireland the limit is 3 months less one day, and you go to the Labour Relations Agency first.
       </p>
 
-      {w > 0 && !qualifies && (
+      {(w <= 0 || (a <= 0 && qualifies)) && <p className="text-sm text-muted-foreground" role="status">Enter your {w > 0 ? 'age' : a > 0 ? 'weekly pay' : 'age and weekly pay'} to see the estimate.</p>}
+      {w > 0 && noService && <p className="text-sm text-muted-foreground" role="status">Enter your years of service to see the estimate. If it is under a year, enter 0 and fill in the months as well.</p>}
+
+      {w > 0 && !noService && !qualifies && (
         <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm animate-fade-in-up" role="status">
           <p className="font-medium">Ordinary unfair dismissal needs {edt === 'before' ? '2 years\'' : '6 months\''} continuous service</p>
-          <p className="mt-1 text-muted-foreground">With {serviceText} of service an ordinary unfair dismissal claim would fail before the merits are reached. The qualifying period is 2 years where the effective date of termination is before 1 January 2027 and 6 months where it is on or after that date (Employment Rights Act 2025 s.25). Automatically unfair reasons (whistleblowing, pregnancy, trade union activity, asserting a statutory right) and discrimination claims have no minimum service.</p>
+          <p className="mt-1 text-muted-foreground">With {serviceText} of service an ordinary unfair dismissal claim would fail before the merits are reached.{m === 0 && y * 12 + 11 >= qualifyingMonths && ' If you have also worked some months, enter them above, because they count.'} The qualifying period is 2 years where the effective date of termination is before 1 January 2027 and 6 months where it is on or after that date (Employment Rights Act 2025 s.25). Automatically unfair reasons (whistleblowing, pregnancy, trade union activity, asserting a statutory right) and discrimination claims have no minimum service.</p>
         </div>
       )}
 

@@ -118,6 +118,9 @@ function FirstHomes() {
   const ry = Math.min(Math.max(yearsInput(resaleYears) || 0, 0), 40)
   const isResale = saleType === 'resale'
   const result = useMemo(() => calculate(v, d, london, isResale, dp, s, ps, rt, tm, g, ry), [v, d, london, isResale, dp, s, ps, rt, tm, g, ry])
+  const ask = salary.trim() === '' && partner.trim() === ''
+    ? 'Enter your income to check it against the limits.'
+    : result.mortgage > 0 && rate.trim() === '' ? 'Enter the mortgage rate to see the monthly payment and your equity.' : ''
 
   return (
     <div className="space-y-6">
@@ -135,7 +138,8 @@ function FirstHomes() {
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={london} onChange={(e) => setLondon(e.target.checked)} className="h-5 w-5 rounded border-border" aria-label="Home is in London" /><span className="text-sm">Home is in London (£420,000 price cap on a first sale and £90,000 income limit)</span></label>
 
-      {v > 0 && (
+      {v > 0 && ask && <p className="text-sm text-muted-foreground" role="status">The price after the {d}% discount is {formatCurrency(result.discountedPrice)}. {ask}</p>}
+      {v > 0 && !ask && (
         <div className="space-y-4 animate-fade-in-up">
           {result.eligible ? (
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-3 text-sm text-green-800 dark:text-green-300">{isResale ? 'Meets the national First Homes income and mortgage criteria. The price cap applies only to the first sale, and the seller must pass on the percentage discount they got. Local criteria can apply for the first 3 months on the market.' : 'Meets the national First Homes price, income and mortgage criteria. Councils can set lower price caps and local criteria.'}</div>
@@ -265,6 +269,9 @@ function YourFirstHome() {
   const council = YFH_COUNCILS[area]
   const r = yourFirstHome(council, p, dp, Number(loanPct), inc, rt, tm, g, yr)
   const gbp = (n: number) => formatCurrency(Math.round(n))
+  const ask = income.trim() === ''
+    ? 'Enter the household income to check it against the limits.'
+    : r.mortgage > 0 && rate.trim() === '' ? 'Enter the mortgage rate to see the monthly cost and your equity.' : ''
 
   return (
     <div className="space-y-6">
@@ -281,7 +288,8 @@ function YourFirstHome() {
         <div><label className="block text-sm font-medium mb-2">Sell after (years)</label><input type="number" min="1" max="40" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Sell after (years)" /></div>
       </div>
 
-      {p > 0 && (
+      {p > 0 && ask && <p className="text-sm text-muted-foreground" role="status">{ask}</p>}
+      {p > 0 && !ask && (
         <div className="space-y-4 animate-fade-in-up">
           {r.reasons.length === 0 ? (
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-3 text-sm text-green-800 dark:text-green-300">Within the published price, income and deposit limits. Full rules come out before applications open, and the lender must still approve the mortgage.</div>

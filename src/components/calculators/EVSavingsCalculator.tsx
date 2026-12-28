@@ -52,6 +52,12 @@ export default function EVSavingsCalculator() {
     [miles, mpg, petrolP, evEff, homeElec, publicElec, homePct, loss, servicing],
   )
   const saves = result.totalAnnualSaving >= 0
+  // Empty boxes that fell back to a starting figure, named beside the result
+  const assumed = [
+    [parseFloat(mpg) ? mpg : '', '40 mpg'], [petrolP, `petrol at ${PETROL_P}p`], [parseFloat(evEff) ? evEff : '', '3.5 miles per kWh'],
+    [homeElec, `home electricity at ${EV_HOME_ELEC_P}p`], [publicElec, `public charging at ${EV_PUBLIC_AVG_P}p`], [homePct, '80% home charging'],
+    [loss, `${EV_LOSS_PCT}% charging losses`], [servicing, `£${EV_SERVICING_SAVING} lower servicing`],
+  ].filter(([text]) => !/\d/.test(text)).map(([, name]) => name)
 
   return (
     <div className="space-y-6">
@@ -67,7 +73,9 @@ export default function EVSavingsCalculator() {
         <div><label className="block text-sm font-medium mb-2">Lower Servicing (£/yr)</label><input type="text" inputMode="decimal" value={servicing} onChange={(e) => setServicing(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Lower servicing cost a year (£)" /></div>
       </div>
 
-      <div className="space-y-4 animate-fade-in-up">
+      {!(parseFloat(miles) > 0) && <p className="text-sm text-muted-foreground">Enter your annual miles to see the saving.</p>}
+      {parseFloat(miles) > 0 && <div className="space-y-4 animate-fade-in-up">
+        {assumed.length > 0 && <p className="text-xs text-muted-foreground">Empty boxes are counted as {assumed.join(', ')}.</p>}
         <div className={`rounded-2xl p-6 text-center ${saves ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>
           <p className="text-sm text-muted-foreground">{saves ? 'EV Saves a Year, Until April 2028' : 'EV Costs More a Year, Until April 2028'}</p>
           <p className={`text-3xl font-bold mt-1 ${saves ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(Math.abs(result.totalAnnualSaving))}</p>
@@ -89,7 +97,7 @@ export default function EVSavingsCalculator() {
           </tbody>
         </table>
         <p className="text-xs text-muted-foreground">Purchase price, insurance and finance are not included. A petrol car first registered before 1 April 2017 pays car tax by its CO2 band instead of £200, and an electric one of that age pays £20. eVED is counted at {EVED_PPM}p a mile from April 2028, before the yearly inflation rises that start in 2029/30.</p>
-      </div>
+      </div>}
     </div>
   )
 }

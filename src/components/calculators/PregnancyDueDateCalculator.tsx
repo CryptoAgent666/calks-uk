@@ -61,7 +61,8 @@ function calculate(mode: Mode, dateStr: string, cycle: number, embryoAge = 5) {
         ? `Transfer date + ${266 - embryoAge} days for a day ${embryoAge} embryo. Weeks are counted from ${fmt(start)}, so they match weeks counted from a last period.`
         : `Conception date + 266 days. Weeks are counted from ${fmt(start)}, two weeks before conception, so they match weeks counted from a last period.`,
     milestones: [
-      { week: '12', date: at(12), label: '12 weeks (dating scan is offered at 11 to 14 weeks)' },
+      { week: '10', date: at(10), label: 'Have your booking appointment by now (NICE)' },
+      { week: '12', date: at(12), label: '12 weeks (dating scan and screening are offered at 11 to 14 weeks)' },
       { week: '13', date: at(13), label: 'Second trimester starts' },
       { week: '16', date: at(16), label: 'Whooping cough vaccine from now, best before 32 weeks' },
       { week: '20', date: at(20), label: '20-week scan (offered at 18 to 21 weeks)' },
@@ -152,6 +153,12 @@ export default function PregnancyDueDateCalculator() {
             {result.startNote && <p className="text-xs text-muted-foreground mt-2">{result.startNote}</p>}
           </div>
 
+          {result.weeks >= 41 && (
+            <p className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm font-medium">{result.weeks >= 42
+              ? 'You are past 42 weeks by this date. If your baby has not been born, call your midwife or maternity unit today, even if you feel well.'
+              : 'The NHS offers induction if labour has not started by 41 weeks, because the risks to the baby rise after that. If you have not been offered it, call your midwife or maternity unit.'} If your baby moves less than usual, call them immediately, even at night.</p>
+          )}
+
           <div>
             <h3 className="text-sm font-semibold mb-3">Key dates</h3>
             <div className="space-y-2">
@@ -164,6 +171,7 @@ export default function PregnancyDueDateCalculator() {
             </div>
           </div>
           <p className="text-xs text-muted-foreground">Due date = first day of last period + 280 days (40 weeks), adjusted for cycle length, or conception + 266 days, less the embryo&rsquo;s age for an IVF transfer. {mode === 'ivf' ? 'After IVF, ask your midwife which date your maternity unit will use, because hospitals set their own rule.' : 'Your dating scan at 11 to 14 weeks gives the date the NHS will use.'}</p>
+          <p className="text-xs text-muted-foreground">Scan and screening weeks are for England, Scotland and Wales. In Northern Ireland the first scan is usually at 8 to 12 weeks and the second at 18 to 20, and screening tests for Down&rsquo;s syndrome are private and paid for by you.</p>
         </div>
       )}
     </div>

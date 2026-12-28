@@ -65,7 +65,8 @@ export default function SavingsGoalCalculator() {
         <div><label className="block text-sm font-medium mb-2">Raise Goal With Inflation (%)</label><input type="number" min="0" max="25" step="0.1" value={inflation} onChange={(e) => setInflation(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Raise Goal With Inflation (%)" /></div>
       </div>
 
-      {g > 0 && (
+      {g > 0 && rate.trim() === '' && <p className="text-sm text-muted-foreground" role="status">Enter an interest rate to see the result. It can be 0.</p>}
+      {g > 0 && rate.trim() !== '' && (
         <div className="space-y-4 animate-fade-in-up">
           {(m > 0 || c > 0) && (
             <div className="rounded-2xl bg-primary/10 p-6 text-center break-words">

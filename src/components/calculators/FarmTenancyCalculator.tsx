@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
-import { RENT_BENCHMARKS, AGREEMENTS, isWideInterval, type AgreementId } from '@/data/farm-rents'
+import { RENT_BENCHMARKS, AGREEMENTS, isWideInterval, toPerAcre, type AgreementId } from '@/data/farm-rents'
 
 // Benchmarks: Defra, Farm rents in England 2024/25, dataset table 3, held in src/data/farm-rents.ts
 // and shared with the land rent page. England only.
@@ -74,8 +74,8 @@ export default function FarmTenancyCalculator() {
       {h > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Your Rent/ha</p><p className="text-lg font-bold">{formatCurrency(result.perHa)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Defra Average/ha</p><p className="text-lg font-bold">{average === null ? 'Not published' : formatCurrency(average)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Your Rent/ha</p><p className="text-lg font-bold">{r > 0 ? formatCurrency(result.perHa) : 'n/a'}</p>{r > 0 && <p className="text-xs text-muted-foreground">{formatCurrency(toPerAcre(result.perHa))} an acre</p>}</div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Defra Average/ha</p><p className="text-lg font-bold">{average === null ? 'Not published' : formatCurrency(average)}</p>{average !== null && <p className="text-xs text-muted-foreground">{formatCurrency(toPerAcre(average))} an acre</p>}</div>
             <div className={`rounded-xl p-3 text-center ${result.difference === null ? 'bg-muted/50' : above ? 'bg-destructive/10' : 'bg-green-100 dark:bg-green-950'}`}><p className="text-xs text-muted-foreground">vs Average, per Year</p>{result.difference === null ? <p className="text-sm font-medium text-muted-foreground mt-1">{average === null ? 'No Defra average' : 'Enter your rent'}</p> : <p className={`text-lg font-bold ${above ? 'text-destructive' : 'text-green-700 dark:text-green-400'}`}>{above ? '+' : ''}{formatCurrency(result.difference)}</p>}</div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Rent as % of Crop Revenue</p>{showRevenue ? <p className="text-lg font-bold">{result.rentAsPctRevenue === null ? 'n/a' : `${result.rentAsPctRevenue.toFixed(1)}%`}</p> : <p className="text-sm font-medium text-muted-foreground mt-1">Not meaningful for grazing land</p>}</div>
           </div>

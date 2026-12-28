@@ -285,6 +285,8 @@ export default function UniversalCreditCalculator() {
           <p className="text-sm text-muted-foreground">Estimated Monthly Universal Credit</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.ucPayment)}</p>
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.annualUC)}/year</p>
+          {!(/\d/.test(earnings) && /\d/.test(savings)) && <p className="text-sm text-muted-foreground mt-1">Worked out with no {[!/\d/.test(earnings) && 'earnings', !/\d/.test(savings) && 'savings'].filter(Boolean).join(' and no ')}. Add yours above if you have any: they can lower the amount.</p>}
+          {!/\d/.test(children) && <p className="text-sm text-muted-foreground mt-1">The empty children box is counted as no children.</p>}
         </div>
         <table className="w-full text-sm">
           <tbody>

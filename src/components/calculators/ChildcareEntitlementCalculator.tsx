@@ -107,6 +107,8 @@ export default function ChildcareEntitlementCalculator() {
       </div>
 
       <div className="space-y-4 animate-fade-in-up">
+        {!(c > 0 && h > 0 && w > 0) ? <p className="text-sm text-muted-foreground">Enter your weekly childcare cost, hours a week and weeks a year to see the saving.</p> : <>
+        {weeks.trim() === '' && <p className="text-xs text-muted-foreground">An empty weeks box counts as 50 weeks a year.</p>}
         <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center">
           <p className="text-sm text-muted-foreground">Total Annual Saving</p>
           <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.totalSaving)}</p>
@@ -120,6 +122,7 @@ export default function ChildcareEntitlementCalculator() {
             <tr className="font-semibold"><td className="py-2">You Pay</td><td className="text-right tabular-nums">{formatCurrency(result.finalCost)}</td></tr>
           </tbody>
         </table>
+        </>}
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
           <p className="font-medium text-foreground">Eligibility:</p>
           <p>{result.eligible}</p>

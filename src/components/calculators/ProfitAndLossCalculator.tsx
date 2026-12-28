@@ -74,17 +74,17 @@ export default function ProfitAndLossCalculator() {
         <Input label="Other Costs" value={other} onChange={setOther} />
         <Input label="Depreciation" value={depreciation} onChange={setDepreciation} />
         <Input label="Interest Paid" value={interest} onChange={setInterest} />
-        {isCompany && <Input label="Capital Allowances (tax only)" value={allowances} onChange={setAllowances} />}
+        {isCompany && <Input label="Capital Allowances and Losses Brought Forward (tax only)" value={allowances} onChange={setAllowances} />}
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={isCompany} onChange={(e) => setIsCompany(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Limited company: estimate Corporation Tax (annual figures, 12-month accounting period)</span></label>
 
-      {r > 0 && (
+      {(r > 0 || (revenue.trim() !== '' && c + result.totalOverheads + intPaid > 0)) && (
         <div className="space-y-4 animate-fade-in-up">
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border font-medium"><td className="py-2.5">Revenue</td><td className="text-right tabular-nums">{formatCurrency(r)}</td></tr>
               {costRow('Cost of Goods Sold', c)}
-              <tr className="border-b border-border font-semibold bg-muted/30"><td className="py-2.5">Gross Profit</td><td className="text-right tabular-nums">{formatCurrency(result.grossProfit)} <span className="text-muted-foreground font-normal">({formatPercent(result.grossMargin)})</span></td></tr>
+              <tr className="border-b border-border font-semibold bg-muted/30"><td className="py-2.5">Gross Profit</td><td className="text-right tabular-nums">{formatCurrency(result.grossProfit)} {r > 0 && <span className="text-muted-foreground font-normal">({formatPercent(result.grossMargin)})</span>}</td></tr>
               {costRow('Wages', w)}
               {costRow('Rent', re)}
               {costRow('Utilities', u)}
@@ -92,18 +92,18 @@ export default function ProfitAndLossCalculator() {
               {costRow('Insurance', i)}
               {costRow('Other', o)}
               {dep > 0 && costRow('Depreciation', dep)}
-              <tr className="border-b border-border font-semibold bg-muted/30"><td className="py-2.5">Operating Profit (before interest and tax)</td><td className="text-right tabular-nums">{formatCurrency(result.operatingProfit)} <span className="text-muted-foreground font-normal">({formatPercent(result.operatingMargin)})</span></td></tr>
+              <tr className="border-b border-border font-semibold bg-muted/30"><td className="py-2.5">Operating Profit (before interest and tax)</td><td className="text-right tabular-nums">{formatCurrency(result.operatingProfit)} {r > 0 && <span className="text-muted-foreground font-normal">({formatPercent(result.operatingMargin)})</span>}</td></tr>
               {costRow('Interest', intPaid)}
               <tr className={`border-b border-border font-semibold ${isCompany ? '' : 'text-lg'}`}><td className="py-2.5">Profit Before Tax</td><td className="text-right tabular-nums">{formatCurrency(result.profitBeforeTax)}</td></tr>
               {isCompany && costRow('Corporation Tax', result.corporationTax)}
               {isCompany && (
-                <tr className={`font-bold text-lg ${result.netProfit >= 0 ? '' : 'text-destructive'}`}><td className="py-3">Net Profit (after tax)</td><td className="text-right tabular-nums">{formatCurrency(result.netProfit)} <span className="text-sm font-normal text-muted-foreground">({formatPercent(result.netMargin)})</span></td></tr>
+                <tr className={`font-bold text-lg ${result.netProfit >= 0 ? '' : 'text-destructive'}`}><td className="py-3">Net Profit (after tax)</td><td className="text-right tabular-nums">{formatCurrency(result.netProfit)} {r > 0 && <span className="text-sm font-normal text-muted-foreground">({formatPercent(result.netMargin)})</span>}</td></tr>
               )}
             </tbody>
           </table>
           <p className="text-xs text-muted-foreground">
             {isCompany
-              ? `Corporation Tax is worked out on a taxable profit of ${formatCurrency(result.taxableProfit)}: profit before tax, plus depreciation, less capital allowances. It uses the 2026 rates: 19% on profits up to £50,000, 25% from £250,000 and marginal relief in between. It assumes a 12-month accounting period and no associated companies, so it only makes sense for a full year’s figures. Client entertaining is not deductible either. Dividends are paid out of net profit, so leave them out.`
+              ? `Corporation Tax is worked out on a taxable profit of ${formatCurrency(result.taxableProfit)}: profit before tax, plus depreciation, less capital allowances and any trading losses brought forward. Most equipment and vans can be deducted in full in the year you buy them, under the £1 million annual investment allowance. Cars get 14% or 6% a year depending on their CO2 emissions, or 100% if new and electric and bought before April 2027. The estimate uses the 2026 rates: 19% on profits up to £50,000, 25% from £250,000 and marginal relief in between. It assumes a 12-month accounting period and no associated companies, so it only makes sense for a full year’s figures. Client entertaining is not deductible either. Dividends are paid out of net profit, so leave them out.`
               : 'Sole traders and partners pay Income Tax and National Insurance on their share of the profit through Self Assessment, so the statement stops at profit before tax. Leave out your own drawings: they are not an expense, and you are taxed on the profit before them.'}
           </p>
         </div>

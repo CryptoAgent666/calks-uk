@@ -14089,6 +14089,126 @@
    "was": "Band D falls around 75-110 m²",
    "now": "bands do not follow floor area",
    "what": "council tax bands and floor area"
+  },
+  {
+   "was": "limit rising in steps to £16,000 for fees over £7,000",
+   "now": "the limit is a multiple of the fee, then a ceiling",
+   "what": "Help with Fees savings limit"
+  },
+  {
+   "was": "it does not check Help with Fees eligibility",
+   "now": "the page now has a Help with Fees tab",
+   "what": "Help with Fees tab"
+  },
+  {
+   "was": "log₁₀(height) + 36.76",
+   "now": "the constants for centimetres",
+   "what": "body fat formula, men"
+  },
+  {
+   "was": "log₁₀(height) − 78.387",
+   "now": "the constants for centimetres",
+   "what": "body fat formula, women"
+  },
+  {
+   "was": "comes within roughly 3 to 4% of a DEXA scan",
+   "now": "the error found in the studies that built the formula",
+   "what": "body fat accuracy"
+  },
+  {
+   "was": "which is why the US and UK military use it",
+   "now": "no source for the UK",
+   "what": "body fat accuracy"
+  },
+  {
+   "was": "Working through the fuller bands used by the NHS and the American Council on Exercise",
+   "now": "the bands are from the American Council on Exercise only",
+   "what": "body fat bands"
+  },
+  {
+   "was": "49.2 to 66.2 kg, or 7st 10lb to 10st 6lb",
+   "now": "ends of the range are rounded inward",
+   "what": "healthy weight in stones"
+  },
+  {
+   "was": "Beat has a confidential helpline on 0808 801 0677",
+   "now": "each nation has its own number",
+   "what": "Beat helplines"
+  },
+  {
+   "was": "a little above the 25 to 30 ml NICE uses for adults in hospital",
+   "now": "NICE plans for the same amount as the rule of thumb",
+   "what": "water per kilogram"
+  },
+  {
+   "was": "multiplies 33 ml per kg by 1.0 for a desk job",
+   "now": "no source for activity factors",
+   "what": "water intake factors"
+  },
+  {
+   "was": "adds 10% for hot weather",
+   "now": "no source for a hot weather factor",
+   "what": "water intake factors"
+  },
+  {
+   "was": "had not published a decision by 25 December 2026",
+   "now": "the later check date",
+   "what": "drink-drive limit decision"
+  },
+  {
+   "was": "Apprentices are paid £8.00 an hour for their first 18 months",
+   "now": "the Order says until the first year ends if the apprentice is an adult",
+   "what": "Scottish farm apprentices"
+  },
+  {
+   "was": "Apprentices get £8.00 for their first 18 months",
+   "now": "the Order says until the first year ends if the apprentice is an adult",
+   "what": "Scottish farm apprentices"
+  },
+  {
+   "was": "Common UK lawn fertilisers recommend 35 to 70 g/m²",
+   "now": "labels of the main lawn feeds ask for less",
+   "what": "lawn feed rate"
+  },
+  {
+   "was": "Most UK lawn fertilisers call for 35 to 70 grams per square metre",
+   "now": "labels of the main lawn feeds ask for less",
+   "what": "lawn feed rate"
+  },
+  {
+   "was": "adds £4,000 to £8,000, while a finance or technology internship pays",
+   "now": "no source for internship pay",
+   "what": "student internships"
+  },
+  {
+   "was": "an internship in finance or technology pays £18,000 to £35,000 pro rata",
+   "now": "no source for internship pay",
+   "what": "student internships"
+  },
+  {
+   "was": "Tutoring pays best at £25 to £60 an hour",
+   "now": "no source, and a Student visa does not allow self-employment",
+   "what": "student work"
+  },
+  {
+   "was": "with higher fees proposed from April 2027, and Northern Ireland",
+   "now": "the rise was decided in November",
+   "what": "Scottish marriage fees"
+  },
+  {
+   "was": "An accountant charges £500 to £2,000 to handle the transition",
+   "now": "no source",
+   "what": "accountant for incorporation"
+  },
+  {
+   "was": "A business bank account costs £5 to £15 a month",
+   "now": "no source",
+   "what": "business bank account"
+  },
+  {
+   "was": "so the disposals go on a tax return even if no tax is due",
+   "now": "only for people registered for Self Assessment",
+   "what": "reporting crypto disposals"
   }
  ]
 }

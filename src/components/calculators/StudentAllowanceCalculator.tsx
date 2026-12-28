@@ -79,6 +79,8 @@ export default function StudentAllowanceCalculator() {
 
   const result = useMemo(() => calculate(i, living, careLeaver, benefits, study, hasChild), [i, living, careLeaver, benefits, study, hasChild])
 
+  const needIncome = !/\d/.test(income) && (!careLeaver || study.startsWith('nhsBursary'))
+
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -94,7 +96,8 @@ export default function StudentAllowanceCalculator() {
       </div>
       <p className="text-xs text-muted-foreground">Maintenance Loan figures are Student Finance England full-year rates for new students in 2026/27 (the final year pays less). Students from Wales, Scotland and Northern Ireland apply to their own funding body.</p>
 
-      <div className="space-y-4 animate-fade-in-up">
+      {needIncome && <p className="text-sm text-muted-foreground">Enter your household income as a number, for example 30000. Type 0 if there is none.</p>}
+      {!needIncome && <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Total Annual Support Paid to You</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.totalSupport)}</p>
@@ -116,7 +119,7 @@ export default function StudentAllowanceCalculator() {
           {hasChild && !study.startsWith('nhsBursary') && <p>Ask about Parents' Learning Allowance (£50 to £2,024 a year on a low household income) and the Childcare Grant. They are not in the total.{study === 'nhs' ? ' The NHS parental support of £2,000 is.' : ''}</p>}
           {disabled && <p>Disabled Students' Allowance pays for equipment and support you need, up to £27,783 a year. It is not cash to live on: most of it goes straight to suppliers, so it is not in the total.{study.startsWith('nhsBursary') ? ' In NHS Bursary years you apply to the NHS for it.' : ''}</p>}
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

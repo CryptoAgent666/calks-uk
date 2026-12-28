@@ -56,6 +56,9 @@ export default function BuyToLetMortgageCalculator() {
   const re = parseFloat(rent.replace(/[£,\s]/g, '')) || 0
   const t = Math.min(60, yearsInput(term) || 25)
   const result = useMemo(() => calculate(p, d, r, re, t, fix === 'five', borrower), [p, d, r, re, t, fix, borrower])
+  // The rate sets the stress rate, so a blank box cannot stand for 0%
+  const ask = p > d && (deposit.trim() === '' || rate.trim() === '')
+  const noRent = rent.trim() === '' // the payments and the rent needed do not use it
 
   return (
     <div className="space-y-6">
@@ -74,24 +77,28 @@ export default function BuyToLetMortgageCalculator() {
         </select>
       </div>
 
-      {p > 0 && (
+      {p > 0 && ask && <p className="text-sm text-muted-foreground" role="status">Enter the deposit and the interest rate to see the payments and the rental cover.</p>}
+      {p > 0 && !ask && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Interest Only</p><p className="text-xl font-bold text-primary">{formatCurrency(result.monthlyInterestOnly)}<wbr />/mo</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Repayment</p><p className="text-xl font-bold">{formatCurrency(result.monthlyRepayment)}<wbr />/mo</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Repayment</p>{yearsInput(term) > 0 ? <p className="text-xl font-bold">{formatCurrency(result.monthlyRepayment)}<wbr />/mo</p> : <p className="text-sm text-muted-foreground">Enter the term</p>}</div>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {noRent && <p className="text-sm text-muted-foreground" role="status">Enter the rent to see the cover and the cashflow.</p>}
+          <div className={`grid grid-cols-2 gap-3 ${noRent ? '' : 'sm:grid-cols-4'}`}>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">LTV</p><p className="text-lg font-bold">{formatPercent(result.ltv)}</p></div>
+            {!noRent && <>
             <div className={`rounded-xl p-3 text-center ${result.meetsStressTest ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Rental Cover at {result.stressRate.toFixed(2)}%</p><p className={`text-lg font-bold ${result.meetsStressTest ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{result.mortgage > 0 ? formatPercent(result.stressedICR) : 'No loan'}</p><p className="text-xs text-muted-foreground">{result.mortgage > 0 ? `${result.meetsStressTest ? 'Meets' : 'Below'} ${result.requiredICR}%` : 'Nothing to test'}</p></div>
             <div className={`rounded-xl p-3 text-center ${result.monthlyProfit > 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Monthly Cashflow (before costs and tax)</p><p className={`text-lg font-bold ${result.monthlyProfit > 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(result.monthlyProfit)}</p></div>
+            </>}
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Mortgage</p><p className="text-lg font-bold">{formatCurrency(result.mortgage)}</p></div>
           </div>
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Stressed interest ({result.stressRate.toFixed(2)}%)</td><td className="text-right tabular-nums">{formatCurrency(result.stressedInterest)}/month</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Rent needed for {result.requiredICR}% cover</td><td className="text-right tabular-nums">{formatCurrency(result.rentNeeded)}/month</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2">Maximum loan the rent supports (lenders also cap the LTV, typically at 75%)</td><td className="text-right tabular-nums font-semibold">{formatCurrency(result.maxLoanFromRent)}</td></tr>
-              <tr><td className="py-2">Cover at your pay rate ({r.toFixed(2)}%)</td><td className="text-right tabular-nums">{result.mortgage > 0 ? formatPercent(result.payRateCover) : 'No loan'}</td></tr>
+              {!noRent && <><tr className="border-b border-border/50"><td className="py-2">Maximum loan the rent supports (lenders also cap the LTV, typically at 75%)</td><td className="text-right tabular-nums font-semibold">{formatCurrency(result.maxLoanFromRent)}</td></tr>
+              <tr><td className="py-2">Cover at your pay rate ({r.toFixed(2)}%)</td><td className="text-right tabular-nums">{result.mortgage > 0 ? formatPercent(result.payRateCover) : 'No loan'}</td></tr></>}
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">

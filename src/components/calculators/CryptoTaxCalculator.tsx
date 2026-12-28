@@ -40,6 +40,8 @@ export default function CryptoTaxCalculator() {
   const b = parseFloat(bfLosses.replace(/[£,\s]/g, '')) || 0
   const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(g, l, i, b), [g, l, i, b])
+  // A blank box is not a 0: the income decides how much of the gain is taxed at 24%
+  const needsIncome = income.trim() === '' && result.cgt > 0
 
   return (
     <div className="space-y-6">
@@ -73,9 +75,12 @@ export default function CryptoTaxCalculator() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Net Gain</p><p className="text-lg font-bold">{formatCurrency(result.netGain)}</p></div>
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Tax-Free Allowance</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(Math.min(result.netGain, CGT_ALLOWANCE))}</p></div>
-            <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">CGT to Pay</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.cgt)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Effective Rate</p><p className="text-lg font-bold">{formatPercent(result.effectiveRate)}</p></div>
+            {!needsIncome && <>
+              <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">CGT to Pay</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.cgt)}</p></div>
+              <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Effective Rate</p><p className="text-lg font-bold">{formatPercent(result.effectiveRate)}</p></div>
+            </>}
           </div>
+          {needsIncome && <p className="text-sm text-muted-foreground" role="status">Enter your other annual income to see the tax. Type 0 if you have none.</p>}
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p className="font-medium text-foreground">UK Crypto Tax Rules:</p>

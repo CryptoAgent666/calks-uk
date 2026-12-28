@@ -16,8 +16,12 @@ const SSP_RATE_2027 = 127.55
 // Spells of sickness 8 weeks or less apart are linked and share the 28 weeks, so any
 // weeks of SSP already paid in a linked spell come off the maximum.
 function calculate(weeklyPay: number, daysOffSick: number, daysPerWeek: number, priorWeeks = 0) {
-  const qualifies = daysOffSick >= 1
-  if (!qualifies) return { qualifies, reason: 'Enter at least 1 working day off sick' }
+  // A blank box is not nil pay or a five-day week: ask for it
+  const reason = !(weeklyPay > 0) ? 'Enter your weekly pay to see your sick pay'
+    : daysPerWeek < 1 || daysPerWeek > 7 ? 'Enter the days you work in a week, from 1 to 7'
+      : 'Enter at least 1 working day off sick'
+  const qualifies = weeklyPay > 0 && daysPerWeek >= 1 && daysPerWeek <= 7 && daysOffSick >= 1
+  if (!qualifies) return { qualifies, reason }
 
   // No Lower Earnings Limit from 6 April 2026. Low earners receive the lower of the
   // flat rate or 80% of average weekly earnings; everyone else gets the flat rate.
@@ -43,7 +47,7 @@ export default function SickPayCalculator() {
   const [daysPerWeek, setDaysPerWeek] = useState('5')
   const [priorWeeks, setPriorWeeks] = useState('')
 
-  const result = useMemo(() => calculate(parseFloat(pay)||0, parseInt(days)||0, parseInt(daysPerWeek)||5, parseFloat(priorWeeks)||0), [pay, days, daysPerWeek, priorWeeks])
+  const result = useMemo(() => calculate(parseFloat(pay)||0, parseInt(days)||0, parseInt(daysPerWeek)||0, parseFloat(priorWeeks)||0), [pay, days, daysPerWeek, priorWeeks])
 
   return (
     <div className="space-y-6">

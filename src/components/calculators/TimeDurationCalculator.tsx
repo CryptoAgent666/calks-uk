@@ -38,6 +38,10 @@ export default function TimeDurationCalculator() {
   const [dh, setDh] = useState('8')
   const [dm, setDm] = useState('30')
 
+  // A blank hour is not midnight
+  const badTime = (h: string, m: string) => { const hh = parseInt(h), mm = parseInt(m) || 0; return !(hh >= 0 && hh * 60 + mm <= DAY) || mm < 0 || mm > 59 }
+  const needsTime = badTime(h1, m1) || (mode === 'between' && badTime(h2, m2))
+
   const result = useMemo(() => calculate(parseInt(h1)||0, parseInt(m1)||0, parseInt(h2)||0, parseInt(m2)||0), [h1, m1, h2, m2])
 
   // 7.5 hours is 7 hours 30 minutes, so the decimal part must not be dropped
@@ -62,7 +66,8 @@ export default function TimeDurationCalculator() {
         </>}
       </div>
 
-      {mode !== 'between' && (
+      {needsTime && <p className="text-sm text-muted-foreground text-center" role="status">Enter hours from 0 to 23 and minutes from 0 to 59. Midnight at the end of a day can be 24:00.</p>}
+      {!needsTime && mode !== 'between' && (
         <div className="rounded-2xl bg-primary/10 p-6 text-center animate-fade-in-up">
           <p className="text-sm text-muted-foreground">{mode === 'add' ? 'End Time' : 'Start Time Needed'}</p>
           <p className="text-3xl font-bold text-primary mt-1">{moved.clock}</p>
@@ -70,11 +75,11 @@ export default function TimeDurationCalculator() {
         </div>
       )}
 
-      {mode === 'between' && <><div className="rounded-2xl bg-primary/10 p-6 text-center animate-fade-in-up">
+      {mode === 'between' && <>{!needsTime && <div className="rounded-2xl bg-primary/10 p-6 text-center animate-fade-in-up">
         <p className="text-sm text-muted-foreground">Duration</p>
         <p className="text-3xl font-bold text-primary mt-1">{result.hours}h {result.minutes}m</p>
         <p className="text-sm text-muted-foreground mt-1">{result.totalMinutes} minutes &middot; {result.decimal.toFixed(2)} decimal hours</p>
-      </div>
+      </div>}
 
       <div className="flex flex-wrap gap-2 justify-center">
         {[{l:'9-5',h1:'09',m1:'00',h2:'17',m2:'00'},{l:'9-5:30',h1:'09',m1:'00',h2:'17',m2:'30'},{l:'8-4',h1:'08',m1:'00',h2:'16',m2:'00'},{l:'Night 22-6',h1:'22',m1:'00',h2:'06',m2:'00'}].map(p => (

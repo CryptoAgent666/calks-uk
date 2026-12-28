@@ -96,6 +96,8 @@ export default function PensionTaxReliefCalculator() {
   const c = parseFloat(contribution.replace(/[£,\s]/g, '')) || 0
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(c, s, scotland), [c, s, scotland])
+  // A blank box is not a 0: the salary sets both the limit on relief and the rate
+  const needsSalary = salary.trim() === ''
 
   return (
     <div className="space-y-6">
@@ -113,7 +115,10 @@ export default function PensionTaxReliefCalculator() {
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(e) => setScotland(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Scottish taxpayer (Scottish income tax bands)</span></label>
 
-      {c > 0 && (
+      {c > 0 && needsSalary && (
+        <p className="text-sm text-muted-foreground" role="status">Enter your annual salary to see the relief. Type 0 if you have no earnings.</p>
+      )}
+      {c > 0 && !needsSalary && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center">
             <p className="text-sm text-muted-foreground">Total Tax Relief</p>

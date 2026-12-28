@@ -63,7 +63,7 @@ export default function IsaCalculator() {
           <label className="block text-sm font-medium mb-2">Monthly Contribution</label>
           <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
             <input type="text" inputMode="numeric" value={monthly} onChange={(e) => setMonthly(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Contribution" /></div>
-          <p className="text-xs text-muted-foreground mt-1">Max £{(ISA_ALLOWANCE / 12).toFixed(0)}/month (£{ISA_ALLOWANCE.toLocaleString('en-GB')}/year).</p>
+          <p className="text-xs text-muted-foreground mt-1">Max £{(ISA_ALLOWANCE / 12).toFixed(0)}/month (£{ISA_ALLOWANCE.toLocaleString('en-GB')}/year).{m > ISA_ALLOWANCE / 12 + 1 ? ` Only ${formatCurrency(ISA_ALLOWANCE / 12)} a month is counted.` : ''}</p>
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Annual Interest Rate (%)</label>
@@ -89,7 +89,8 @@ export default function IsaCalculator() {
 
       {tooLong && <p className="text-sm text-destructive" role="alert">Enter 100 years or fewer.</p>}
 
-      {y > 0 && (m > 0 || c > 0) && (
+      {rate.trim() === '' && <p className="text-sm text-muted-foreground" role="status">Enter an interest rate to see the result. It can be 0.</p>}
+      {rate.trim() !== '' && y > 0 && (m > 0 || c > 0) && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">ISA Balance after {+y.toFixed(2)} year{y === 1 ? '' : 's'}</p>

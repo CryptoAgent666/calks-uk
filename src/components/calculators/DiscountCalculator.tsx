@@ -36,7 +36,8 @@ export default function DiscountCalculator() {
             <input type="number" min="0" max="100" step="0.1" value={discount} onChange={(e) => setDiscount(e.target.value)} placeholder="20" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Discount (%)" />
           </div>
         </div>
-        {p > 0 && d > 0 && (
+        {d > 100 && <p className="text-sm text-muted-foreground" role="status">Enter a discount of 100% or less.</p>}
+        {p > 0 && d > 0 && d <= 100 && (
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Sale Price</p><p className="text-xl font-bold text-primary">£{fmt(newPrice)}</p></div>
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">You Save</p><p className="text-xl font-bold text-green-700 dark:text-green-400">£{fmt(savedAmount)}</p></div>
@@ -66,7 +67,8 @@ export default function DiscountCalculator() {
               <input type="number" min="0" step="0.01" value={finalPrice} onChange={(e) => setFinalPrice(e.target.value)} placeholder="60" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Sale Price" /></div>
           </div>
         </div>
-        {ofp > 0 && fp > 0 && (
+        {ofp > 0 && fp > ofp && <p className="text-sm text-muted-foreground" role="status">The sale price is higher than the original price, so there is no discount.</p>}
+        {ofp > 0 && fp > 0 && fp <= ofp && (
           <div className="rounded-xl bg-primary/10 p-4 text-center">
             <p className="text-sm text-muted-foreground">Discount</p>
             <p className="text-3xl font-bold text-primary">{pctOff.toFixed(1)}% off</p>

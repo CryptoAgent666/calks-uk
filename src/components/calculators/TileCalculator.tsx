@@ -38,7 +38,8 @@ export default function TileCalculator() {
         <p className="col-span-2 sm:col-span-3 text-xs text-muted-foreground">Tiles per box is on the label or product page. 600 × 300 mm is often 6 and 600 × 600 mm often 4, so the box starts there for those two sizes. For any other tile, enter your own.</p>
       </div>
 
-      {result.tilesNeeded > 0 && (
+      {!(parseFloat(tw) > 0 && parseFloat(th) > 0) && <p className="text-sm text-muted-foreground">Enter the tile width and height to see how many you need.</p>}
+      {result.tilesNeeded > 0 && parseFloat(tw) > 0 && parseFloat(th) > 0 && (
         <div className="grid grid-cols-3 gap-3 animate-fade-in-up">
           <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Tiles Needed</p><p className="text-xl font-bold text-primary">{result.tilesNeeded}</p></div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">{tilesPerBox > 0 ? `Boxes (${tilesPerBox}/box)` : 'Boxes'}</p><p className="text-lg font-bold">{tilesPerBox > 0 ? result.boxesNeeded : 'Enter box size'}</p></div>

@@ -96,7 +96,11 @@ export default function BenefitsInKindCalculator() {
     accommodationCost: num(accCost),
     accommodationRent: num(accRent),
   })
+  const noSalary = salary.trim() === '' && r.total > 0 // the salary sets the tax rate, so blank cannot stand for £0
   const accEntered = num(accValue) > 0 || num(accCost) > 0
+  // As in the company car calculator: a blank CO2 box must not give a petrol car the electric rate
+  const carAsk = carMode === 'none' ? '' : carMode === 'value' ? (carValue.trim() === '' ? 'Enter the car benefit from your P11D or payslip to see the tax.' : '') : num(listPrice) <= 0 ? 'Enter the list price of the car to see the tax.'
+    : fuel !== 'electric' && c === 0 ? 'Enter the CO2 figure from the V5C to see the tax. If the car is fully electric, choose that as the fuel type.' : ''
   const anyEntered = r.total > 0 || r.loanBalance > 0 || van === 'zero' || accEntered
   // Open the loans panel when a shared link fills it; never close it while someone is typing
   const moreRef = useRef<HTMLDetailsElement>(null)
@@ -219,16 +223,19 @@ export default function BenefitsInKindCalculator() {
         <p className="text-xs text-muted-foreground mt-3">Leave blank if you need the home to do your job, or it is customary in it, as for a pub manager. Put heating, repairs, furniture and other bills your employer pays under Other benefits.</p>
       </fieldset>
 
-      {anyEntered && (
+      {carAsk && <p className="text-sm text-muted-foreground" role="status">{carAsk}</p>}
+      {anyEntered && !carAsk && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Tax on your benefits, 2026/27</p>
+            {noSalary ? <p className="text-sm text-muted-foreground mt-1" role="status">Enter your salary to see the tax. It decides the rate your benefits are taxed at.</p> : <>
             <p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(r.tax)}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(r.monthlyTax)} a month through your tax code or payroll</p>
+            </>}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Taxable value of benefits</p><p className="text-lg font-bold">{formatCurrency(r.total)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Your average tax rate on them</p><p className="text-lg font-bold">{r.total > 0 ? ratePct(r.averageRate) : '0%'}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Your average tax rate on them</p><p className="text-lg font-bold">{noSalary ? 'n/a' : r.total > 0 ? ratePct(r.averageRate) : '0%'}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Employer Class 1A NI (15%)</p><p className="text-lg font-bold">{formatCurrency(r.employerNI)}</p></div>
           </div>
 
@@ -246,7 +253,7 @@ export default function BenefitsInKindCalculator() {
             </div>
           )}
 
-          {r.slices.length > 0 && (
+          {!noSalary && r.slices.length > 0 && (
             <div className="rounded-xl border border-border p-4 text-sm space-y-2">
               <p className="font-medium">How the tax is worked out</p>
               <p className="text-muted-foreground">
@@ -279,7 +286,7 @@ export default function BenefitsInKindCalculator() {
           <p className="text-xs text-muted-foreground">
             You pay no National Insurance on benefits; your employer pays Class 1A at 15%. A bill in your own name that your employer pays (a phone or gym contract you signed) goes through payroll with Class 1 NI instead. Tax free, so leave out: one phone on your employer's contract, trivial gifts up to {gbp0(TRIVIAL_BENEFIT_LIMIT)}, staff parties up to {gbp0(STAFF_EVENT_LIMIT)} a head, employer pension contributions and cycle to work. Employers report benefits on a P11D by 6 July after the tax year, and HMRC collects the tax through your tax code. Payrolling is due to become compulsory for cars, vans, fuel and medical insurance from 6 April 2027, and for most other benefits from 6 April 2028.
           </p>
-          <ShareRow params={{ salary, region, car: carMode, ...(carMode === 'details' ? { price: listPrice, co2, fuel, range, freefuel: fuelFlag } : {}), ...(carMode === 'value' ? { carval: carValue, fuelval: carFuelValue } : {}), van, vanfuel: van === 'van' ? vanFuelFlag : '', medical, gym, phone, other, loan, loanrate: loanRate, accval: accValue, acccost: accCost, accrent: accRent }} />
+          {!noSalary && <ShareRow params={{ salary, region, car: carMode, ...(carMode === 'details' ? { price: listPrice, co2, fuel, range, freefuel: fuelFlag } : {}), ...(carMode === 'value' ? { carval: carValue, fuelval: carFuelValue } : {}), van, vanfuel: van === 'van' ? vanFuelFlag : '', medical: medical.trim() || '0', gym, phone, other, loan, loanrate: loanRate, accval: accValue, acccost: accCost, accrent: accRent }} />}
         </div>
       )}
     </div>

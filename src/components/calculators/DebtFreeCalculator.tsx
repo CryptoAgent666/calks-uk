@@ -133,6 +133,9 @@ export default function DebtFreeCalculator() {
   const owed = debts.filter((d) => d.balance > 0)
   const noMinimum = owed.length > 1 ? owed.filter((d) => d.minimum <= 0).map((d) => d.name) : []
 
+  // Blank APR is "not entered"; a typed 0 is an interest-free debt
+  const noApr = debts.filter((d, i) => d.balance > 0 && rows[i].apr.trim() === '').map((d) => d.name)
+
   const plans = result && result.error === null ? { avalanche: result.avalanche, snowball: result.snowball } : null
   const chosen = plans ? plans[strategy] : null
 
@@ -160,6 +163,7 @@ export default function DebtFreeCalculator() {
 
       <p className="text-xs text-muted-foreground">Use this plan for debts you are keeping up with, such as cards, loans and overdrafts. If you are behind on rent, a mortgage, council tax, gas, electricity, tax, a court fine or finance on a car you need, deal with that first, whatever its interest rate: falling behind can cost you your home, your energy supply or the car, or take you to court.</p>
 
+      {b <= 0 && owed.length > 0 && <p className="text-sm text-muted-foreground" role="status">Enter your total monthly budget to see the plan.</p>}
       {result && result.error === 'minimums' && (
         <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">
           Your budget must at least cover the minimum payments of {formatCurrency(result.minimums)} a month.
@@ -167,6 +171,9 @@ export default function DebtFreeCalculator() {
       )}
       {noMinimum.length > 0 && (
         <p className="text-sm text-destructive" role="status">No minimum payment is entered for: {noMinimum.join(', ')}. The plan pays nothing towards {noMinimum.length === 1 ? 'it' : 'them'} until {noMinimum.length === 1 ? 'its' : 'their'} turn comes. Enter the minimum from your statement, because a missed payment can bring charges and mark your credit file.</p>
+      )}
+      {plans && noApr.length > 0 && (
+        <p className="text-sm text-destructive" role="status">No APR is entered for: {noApr.join(', ')}. The plan counts {noApr.length === 1 ? 'it' : 'them'} as interest free, so the time and the interest may be too low. Enter the APR from your statement, or 0 for an interest-free deal.</p>
       )}
       {result && result.error === 'interest' && (
         <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">

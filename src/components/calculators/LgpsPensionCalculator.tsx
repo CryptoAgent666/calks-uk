@@ -171,11 +171,14 @@ export default function LgpsPensionCalculator() {
       </div>
 
       {tooLong && <p className="text-sm text-destructive" role="alert">Enter 100 years or fewer.</p>}
+      {(years.trim() === '' || toGo.trim() === '') && (
+        <p className="text-sm text-muted-foreground" role="status">A blank years box counts as 0. Fill in both to see your full pension.</p>
+      )}
       {!tooLong && ys > schemeYears && (
         <p className="text-sm text-muted-foreground" role="status">The career average scheme began on 1 April {startYear}, so nobody has {yearsText(ys)} in it yet. Earlier membership is final salary and is paid on top.</p>
       )}
-      {result && result.early < ye && (
-        <p className="text-sm text-muted-foreground" role="status">{result.early > 0 ? `You are ${yearsText(result.early)} from State Pension age, so this shows the pension taken now.` : 'Enter the years until your State Pension age to see the pension taken early.'}</p>
+      {result && result.early < ye && toGo.trim() !== '' && (
+        <p className="text-sm text-muted-foreground" role="status">{result.early > 0 ? `You are ${yearsText(result.early)} from State Pension age, so this shows the pension taken now.` : 'With 0 years to go you are at State Pension age, so this shows the full pension.'}</p>
       )}
 
       <label className="flex items-center gap-3 cursor-pointer">

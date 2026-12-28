@@ -44,7 +44,8 @@ export default function MarginCalculator() {
           <span className="text-sm">I am VAT-registered and this price includes 20% VAT</span>
         </label>
         {incVat && r > 0 && <p className="text-sm text-muted-foreground">Price without VAT: {formatCurrency(r)}. Enter your cost without the VAT you reclaim.</p>}
-        {r > 0 && (
+        {r > 0 && !/\d/.test(cost) && <p className="text-sm text-muted-foreground">Enter the cost to see the margin. Type 0 if there is none.</p>}
+        {r > 0 && /\d/.test(cost) && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 animate-fade-in-up">
             <div className={`rounded-xl p-4 text-center ${profit < 0 ? 'bg-destructive/10' : 'bg-green-100 dark:bg-green-950'}`}><p className="text-xs text-muted-foreground">{profit < 0 ? 'Loss' : 'Profit'}</p><p className={`text-xl font-bold ${profit < 0 ? 'text-destructive' : 'text-green-700 dark:text-green-400'}`}>{formatCurrency(Math.abs(profit))}</p></div>
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Margin</p><p className="text-xl font-bold text-primary">{formatPercent(margin)}</p></div>
@@ -59,7 +60,8 @@ export default function MarginCalculator() {
           <div><label className="block text-sm font-medium mb-2">Cost</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="decimal" value={markupCost} onChange={(e) => setMarkupCost(e.target.value)} placeholder="10" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Cost" /></div></div>
           <div><label className="block text-sm font-medium mb-2">Markup (%)</label><input type="number" min="0" step="1" value={markupPct} onChange={(e) => setMarkupPct(e.target.value)} placeholder="50" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Markup (%)" /></div>
         </div>
-        {mc > 0 && (
+        {mc > 0 && markupPct.trim() === '' && <p className="text-sm text-muted-foreground">Enter a markup to see the selling price.</p>}
+        {mc > 0 && markupPct.trim() !== '' && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 animate-fade-in-up">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Selling Price</p><p className="text-xl font-bold text-primary">{formatCurrency(markupPrice)}</p></div>
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Profit</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(markupProfit)}</p></div>
@@ -75,7 +77,8 @@ export default function MarginCalculator() {
           <div><label className="block text-sm font-medium mb-2">Target Margin (%)</label><input type="number" min="0" max="99" step="1" value={marginPct} onChange={(e) => setMarginPct(e.target.value)} placeholder="40" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Target Margin (%)" /></div>
         </div>
         {tm >= 100 && <p className="text-sm text-muted-foreground">A margin of 100% or more is not possible while the item costs you anything.</p>}
-        {tc > 0 && tm < 100 && (
+        {tc > 0 && marginPct.trim() === '' && <p className="text-sm text-muted-foreground">Enter a target margin to see the selling price.</p>}
+        {tc > 0 && marginPct.trim() !== '' && tm < 100 && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 animate-fade-in-up">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Selling Price</p><p className="text-xl font-bold text-primary">{formatCurrency(targetPrice)}</p></div>
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Profit</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(targetProfit)}</p></div>

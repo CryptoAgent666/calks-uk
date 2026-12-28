@@ -18,7 +18,7 @@ function calculate(isLondon: boolean, isSingle: boolean, monthlyBenefits: number
   const annualCap = CAPS[key]
   const monthlyCap = annualCap / 12
 
-  if (isExempt) return { capped: false, monthlyCap, annualCap, excess: 0, reduction: 0, reason: 'Exempt from the benefit cap (earnings of £881+ a month, or a qualifying disability or carer benefit)' }
+  if (isExempt) return { capped: false, monthlyCap, annualCap, excess: 0, reduction: 0, reason: 'Exempt from the benefit cap (earnings of £881+ a month, a qualifying disability or carer benefit, or State Pension age)' }
 
   const excess = Math.max(0, Math.round((monthlyBenefits - monthlyCap) * 100) / 100)
   const reduction = Math.max(0, Math.round((excess - Math.max(0, childcareElement)) * 100) / 100)
@@ -39,6 +39,7 @@ export default function BenefitCapCalculator() {
 
   const b = parseFloat(benefits) || 0
   const cc = parseFloat(childcare) || 0
+  const needBenefits = !exempt && benefits.trim() === ''
   const result = useMemo(() => calculate(london, single, b, exempt, cc), [london, single, b, exempt, cc])
 
   return (
@@ -55,10 +56,12 @@ export default function BenefitCapCalculator() {
         <button aria-pressed={!single} onClick={() => setSingle(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${!single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Couple or lone parent</button>
         <button aria-pressed={single} onClick={() => setSingle(true)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${single ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Single (no children)</button>
       </div>
-      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={exempt} onChange={(e) => setExempt(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Exempt (earning £881+ a month after tax and NI, or someone in the household gets a disability or carer benefit such as PIP, DLA or Carer's Allowance, the UC health or carer element, or Guardian's Allowance)</span></label>
+      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={exempt} onChange={(e) => setExempt(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Exempt (earning £881+ a month after tax and NI, or someone in the household gets a disability or carer benefit such as PIP, DLA or Carer's Allowance, the UC health or carer element, or Guardian's Allowance, or you and any partner are over State Pension age)</span></label>
 
-      <div className={`rounded-2xl p-6 text-center ${result.capped ? 'bg-destructive/10' : 'bg-green-100 dark:bg-green-950'}`}>
-        {result.capped ? (
+      <div className={`rounded-2xl p-6 text-center ${needBenefits ? 'bg-muted/50' : result.capped ? 'bg-destructive/10' : 'bg-green-100 dark:bg-green-950'}`}>
+        {needBenefits ? (
+          <p className="text-sm text-muted-foreground">Enter your total monthly benefits to see if the cap applies. Your cap: {formatCurrency(result.monthlyCap)}/month</p>
+        ) : result.capped ? (
           <><p className="text-lg font-bold text-destructive">Benefits Capped</p><p className="text-sm text-muted-foreground mt-1">Reduced by {formatCurrency(result.reduction)}/month ({formatCurrency(result.annualReduction || 0)}/year)</p>{cc > 0 && <p className="text-sm text-muted-foreground">Excess over the cap {formatCurrency(result.excess)} less childcare costs element {formatCurrency(cc)}</p>}<p className="text-sm text-muted-foreground">You'll receive {formatCurrency(result.monthlyAfterCap || 0)}/month instead of {formatCurrency(b)}/month</p><p className="text-sm text-muted-foreground mt-2">Stopped work or earning less? On Universal Credit the cap does not start for 9 months if you earned at least £881 a month (£846 up to March 2026) in each of the 12 months before. In Scotland, ask your council for a Discretionary Housing Payment to cover the cut. In Northern Ireland, a Welfare Supplementary Payment may cover it if you have children.</p></>
         ) : (
           <><p className="text-lg font-bold text-green-700 dark:text-green-400">{result.reason || 'Under the benefit cap'}</p><p className="text-sm text-muted-foreground mt-1">Your cap: {formatCurrency(result.monthlyCap)}/month</p></>

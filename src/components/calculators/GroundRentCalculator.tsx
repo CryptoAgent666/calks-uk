@@ -116,7 +116,9 @@ function RpiReview() {
         <MonthPicker label="RPI month for the review" year={review.year} month={review.month} onYear={(y) => setReview((b) => withYear(b, y))} onMonth={(month) => setReview((b) => ({ ...b, month }))} />
       </div>
 
-      {!result ? (
+      {rent.trim() === '' ? (
+        <p className="text-sm text-muted-foreground" role="status">Enter the rent before the review to see the new rent.</p>
+      ) : !result ? (
         <div role="alert" className="rounded-xl border border-border p-4 text-sm text-muted-foreground">The review month must be later than the month when the rent was set.</div>
       ) : (
         <div className="space-y-4 animate-fade-in-up">
@@ -169,6 +171,9 @@ function RentOverLease() {
   const asksNext = escalation === 'doubling' || (escalation !== 'fixed' && rv > 1)
   const result = useMemo(() => calculate(r, escalation, rt, p, y, rv, asksNext ? nx : null), [r, escalation, rt, p, y, rv, asksNext, nx])
   const shownBands = result.bands.slice(0, MAX_TABLE_ROWS)
+  // Blank is not 0: a rise of 0% would hide most of the cost. A typed 0 still counts
+  const needsRate = (escalation === 'rpi' || escalation === 'percentage') && rate.trim() === ''
+  const ask = rent.trim() === '' || needsRate
 
   return (
     <div className="space-y-6">
@@ -190,7 +195,8 @@ function RentOverLease() {
         </div>
       )}
 
-      {result.years > 0 && result.bands.length > 0 && (
+      {ask && <p className="text-sm text-muted-foreground" role="status">Enter the {needsRate ? `${rent.trim() === '' ? 'current ground rent and the ' : ''}yearly increase` : 'current ground rent'} to see the total over the lease.</p>}
+      {!ask && result.years > 0 && result.bands.length > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Total ground rent over the remaining {result.years} years</p>

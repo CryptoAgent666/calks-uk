@@ -70,6 +70,8 @@ export default function SharedOwnershipStaircasingCalculator() {
   const result = useMemo(() => calculate(cs, v, ts, r, t, money(rent), nation, staged, money(paid), money(fees)), [cs, v, ts, r, t, rent, nation, staged, paid, fees])
   const taxName = nation === 'wales' ? 'Land Transaction Tax' : 'Stamp Duty'
   const step = ts - cs
+  const noShare = share.trim() === ''
+  const noLoanTerms = rate.trim() === '' || !(yearsInput(term) > 0)
 
   const box = 'w-full rounded-xl border border-input bg-background py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
   const moneyField = (label: string, val: string, set: (s: string) => void, placeholder?: string) => (
@@ -94,21 +96,24 @@ export default function SharedOwnershipStaircasingCalculator() {
         {result.taxed && moneyField('Paid for Shares So Far (optional)', paid, setPaid, 'estimated from today\'s value')}
       </div>
 
-      {v > 0 && ts <= cs && (
+      {v > 0 && noShare && <p className="text-sm text-muted-foreground" role="status">Enter your current share to see the cost.</p>}
+
+      {v > 0 && !noShare && ts <= cs && (
         <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">Enter a target share above your current {cs}%.</p>
       )}
 
-      {v > 0 && ts > cs && (
+      {v > 0 && !noShare && ts > cs && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Cost to Buy Extra {result.additionalSharePct}%</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.additionalCost)}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.cashNeeded)} with fees{result.taxed ? ` and ${formatCurrency(result.landTax)} of ${taxName}` : ''}</p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Extra Mortgage</p><p className="text-lg font-bold">{formatCurrency(result.additionalMonthly)}<wbr />/mo</p></div>
+          {noLoanTerms && <p className="text-sm text-muted-foreground" role="status">Enter the mortgage rate and the term to see the extra mortgage and the net cost.</p>}
+          <div className={`grid grid-cols-2 gap-3 ${noLoanTerms ? '' : 'sm:grid-cols-4'}`}>
+            {!noLoanTerms && <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Extra Mortgage</p><p className="text-lg font-bold">{formatCurrency(result.additionalMonthly)}<wbr />/mo</p></div>}
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-3 text-center"><p className="text-xs text-muted-foreground">Rent Saving</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.rentSaving)}<wbr />/mo</p></div>
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">{result.netMonthlyCost >= 0 ? 'Net Monthly Cost' : 'Net Monthly Saving'}</p><p className="text-lg font-bold">{formatCurrency(Math.abs(result.netMonthlyCost))}</p></div>
+            {!noLoanTerms && <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">{result.netMonthlyCost >= 0 ? 'Net Monthly Cost' : 'Net Monthly Saving'}</p><p className="text-lg font-bold">{formatCurrency(Math.abs(result.netMonthlyCost))}</p></div>}
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">New Rent</p><p className="text-lg font-bold">{formatCurrency(result.newRent)}<wbr />/mo</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
