@@ -1,19 +1,11 @@
 import { useState, useMemo, useEffect } from 'react'
 import { BMI_LOW, BMI_TOP, BMI_TOP_LOWER, stLb, ftInBoxes, stLbBoxes, metricBox } from '@/data/healthy-weight'
 import { stLbToKg } from '@/data/weight-units'
+import { ACTIVITY_KEYS, ACTIVITY_LEVELS, type ActivityLevel } from '@/data/activity-levels'
 
 type Unit = 'metric' | 'imperial'
 type Sex = 'female' | 'male'
-type Activity = 'sedentary' | 'light' | 'moderate' | 'active' | 'veryActive'
 
-// Same factors as the calorie calculator
-const ACTIVITY: Record<Activity, { factor: number; label: string }> = {
-  sedentary: { factor: 1.2, label: 'Sedentary (little exercise)' },
-  light: { factor: 1.375, label: 'Light (1 to 3 days a week)' },
-  moderate: { factor: 1.55, label: 'Moderate (3 to 5 days a week)' },
-  active: { factor: 1.725, label: 'Very active (6 to 7 days)' },
-  veryActive: { factor: 1.9, label: 'Extra (physical job, athlete)' },
-}
 const RATES = [
   { kg: 0.25, label: '0.25 kg, about ½ lb (slower)' },
   { kg: 0.5, label: '0.5 kg, about 1 lb (NHS range)' },
@@ -38,7 +30,7 @@ export function weeksOnSameIntake(kg: number, deficit: number): number | null {
   return (-(KCAL_PER_KG / SLOWDOWN_KCAL_PER_KG) * Math.log(1 - share)) / 7
 }
 
-export interface Inputs { currentKg: number; targetKg: number; heightCm: number; age: number; sex: Sex; activity: Activity; rate: number }
+export interface Inputs { currentKg: number; targetKg: number; heightCm: number; age: number; sex: Sex; activity: ActivityLevel; rate: number }
 
 export function assess({ currentKg: c, targetKg: t, heightCm: h, age, sex, activity, rate }: Inputs) {
   let error: string | null = null
@@ -54,7 +46,7 @@ export function assess({ currentKg: c, targetKg: t, heightCm: h, age, sex, activ
   if (bmiTarget < BMI_LOW) return { error, plan: null, underweight: true, tooLow: null, bmiNow, bmiTarget }
 
   // Mifflin-St Jeor
-  const need = (10 * c + 6.25 * h - 5 * age + (sex === 'male' ? 5 : -161)) * ACTIVITY[activity].factor
+  const need = (10 * c + 6.25 * h - 5 * age + (sex === 'male' ? 5 : -161)) * ACTIVITY_LEVELS[activity].pal
   const deficit = (rate * KCAL_PER_KG) / 7
   const intake = need - deficit
   if (intake < FLOOR_KCAL) {
@@ -112,7 +104,7 @@ export default function WeightLossCalculator() {
   const [heightIn, setHeightIn] = useState('5')
   const [age, setAge] = useState('40')
   const [sex, setSex] = useState<Sex>('female')
-  const [activity, setActivity] = useState<Activity>('light')
+  const [activity, setActivity] = useState<ActivityLevel>('average')
   const [rate, setRate] = useState('0.5')
   // Dates depend on today, so they are filled in after the page loads
   const [today, setToday] = useState<Date | null>(null)
@@ -188,9 +180,10 @@ export default function WeightLossCalculator() {
         <NumberField label="Age" value={age} onChange={setAge} min="18" max="90" />
         <div>
           <label className={labelCls}>Activity level</label>
-          <select value={activity} onChange={(e) => setActivity(e.target.value as Activity)} className={`${inputCls} !text-base`} aria-label="Activity level">
-            {(Object.keys(ACTIVITY) as Activity[]).map((k) => <option key={k} value={k}>{ACTIVITY[k].label}</option>)}
+          <select value={activity} onChange={(e) => setActivity(e.target.value as ActivityLevel)} className={`${inputCls} !text-base`} aria-label="Activity level">
+            {ACTIVITY_KEYS.map((k) => <option key={k} value={k}>{ACTIVITY_LEVELS[k].label}</option>)}
           </select>
+          <p className="text-xs text-muted-foreground mt-1">{ACTIVITY_LEVELS[activity].hint}</p>
         </div>
         <div>
           <label className={labelCls}>Weekly loss</label>

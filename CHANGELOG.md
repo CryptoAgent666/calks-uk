@@ -1,5 +1,11 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-28 (after round 49) — activity levels from SACN, no starting rate for employers' liability
+
+- Calorie, macro and weight loss calculators: the activity factors 1.2 / 1.375 / 1.55 / 1.725 / 1.9 had no official source. They now use SACN's 1.49 / 1.63 / 1.78, then 1.89 and 2.09 (1.49 plus SACN's additions for a daily run and for daily competitive training). One module, `src/data/activity-levels.ts`. Each option says in words what it means. Default is the average, 1.63. Examples and answers recalculated.
+- Employers' liability: no more £0.15 per £100 at the start. The rate box is empty and waits for the one on a quote; two building trades stay as labelled examples to pick. The worked example is now a building firm.
+- Ledger: two entries updated. Guards: 9 added.
+
 ## 2026-12-28 (round 49) — what each calculator says when a box is empty, Help with Fees, body fat formula, units kept when you switch, Scottish overtime
 
 Forty-ninth `/calkcheck` pass (report: `AUDIT-2026-12-28-e.md`): the 20 pages from round 31, and an empty-box test of all 342 calculators (1,376 boxes). 173 defects, 28 HIGH, 95 MED, 50 LOW.
