@@ -2,23 +2,23 @@ import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
 
 type AreaUnit = 'sqm' | 'ha' | 'acre'
-type Crop = { kind: 'garden' | 'field'; yield: number; price: number }
+type Crop = { kind: 'garden' | 'field'; yield: number; price?: number }
 
 const SQM: Record<AreaUnit, number> = { sqm: 1, ha: 10_000, acre: 4046.86 }
 
 // Garden crops: kg per m², median of growers' records in the University of Sheffield MYHarvest data (2017 to 2022).
-// Field crops: tonnes per hectare. UK 2026 harvest from Defra, potatoes 2025. Prices are starting points: £ per kg or £ per tonne.
+// Field crops: tonnes per hectare. UK 2026 harvest from Defra, potatoes 2025. Farm prices are starting points in £ per tonne. Garden crops have none, the reader types the shop price.
 const CROPS: Record<string, Crop> = {
-  'Potatoes': { kind: 'garden', yield: 3.3, price: 1.5 },
-  'Tomatoes': { kind: 'garden', yield: 5.2, price: 1.5 },
-  'Carrots': { kind: 'garden', yield: 3.2, price: 1.5 },
-  'Onions': { kind: 'garden', yield: 2, price: 1.5 },
-  'Courgettes': { kind: 'garden', yield: 7, price: 1.5 },
-  'Runner beans': { kind: 'garden', yield: 4.4, price: 1.5 },
-  'Lettuce and salad leaves': { kind: 'garden', yield: 2, price: 1.5 },
-  'Beetroot': { kind: 'garden', yield: 4.4, price: 1.5 },
-  'Peas': { kind: 'garden', yield: 1.2, price: 1.5 },
-  'Strawberries': { kind: 'garden', yield: 1.2, price: 1.5 },
+  'Potatoes': { kind: 'garden', yield: 3.3 },
+  'Tomatoes': { kind: 'garden', yield: 5.2 },
+  'Carrots': { kind: 'garden', yield: 3.2 },
+  'Onions': { kind: 'garden', yield: 2 },
+  'Courgettes': { kind: 'garden', yield: 7 },
+  'Runner beans': { kind: 'garden', yield: 4.4 },
+  'Lettuce and salad leaves': { kind: 'garden', yield: 2 },
+  'Beetroot': { kind: 'garden', yield: 4.4 },
+  'Peas': { kind: 'garden', yield: 1.2 },
+  'Strawberries': { kind: 'garden', yield: 1.2 },
   'Wheat': { kind: 'field', yield: 7.3, price: 200 },
   'Winter barley': { kind: 'field', yield: 6.7, price: 180 },
   'Spring barley': { kind: 'field', yield: 5.2, price: 180 },
@@ -43,7 +43,7 @@ export default function CropYieldCalculator() {
   const [area, setArea] = useState('20')
   const [unit, setUnit] = useState<AreaUnit>('sqm')
   const [yieldRate, setYieldRate] = useState('3.3')
-  const [price, setPrice] = useState('1.50')
+  const [price, setPrice] = useState('')
   const [cost, setCost] = useState('')
 
   const info = CROPS[crop]
@@ -58,10 +58,13 @@ export default function CropYieldCalculator() {
       setCost('')
     }
     setYieldRate(String(next.yield))
-    setPrice(next.price.toFixed(next.kind === 'field' ? 0 : 2))
+    setPrice(next.price === undefined ? '' : String(next.price))
     setCrop(name)
   }
 
+  const hasYield = yieldRate.trim() !== '' // blank is not 0
+  const hasPrice = price.trim() !== ''
+  const showMargin = field && hasPrice && toNumber(cost) > 0
   const result = useMemo(() => calculate(CROPS[crop], toNumber(area), unit, toNumber(yieldRate), toNumber(price), toNumber(cost)), [crop, area, unit, yieldRate, price, cost])
 
   return (
@@ -101,11 +104,13 @@ export default function CropYieldCalculator() {
           </div>
         )}
       </div>
-      {result && (
-        <div className={`grid grid-cols-1 gap-3 animate-fade-in-up ${field && toNumber(cost) > 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+      {!result && <p className="text-sm text-muted-foreground" role="status">Enter a growing area to see the harvest.</p>}
+      {result && !(hasYield && hasPrice) && <p className="text-sm text-muted-foreground" role="status">{hasYield ? `Add a price per ${field ? 'tonne' : 'kg'} to see what the harvest is worth.` : 'Enter a yield to see the harvest.'}</p>}
+      {result && hasYield && (
+        <div className={`grid grid-cols-1 gap-3 animate-fade-in-up ${showMargin ? 'sm:grid-cols-3' : hasPrice ? 'sm:grid-cols-2' : ''}`}>
           <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Expected Yield</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{result.amount.toLocaleString('en-GB', { maximumFractionDigits: 1 })} {weight}</p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Estimated Value</p><p className="text-lg font-bold">{formatCurrency(result.value)}</p></div>
-          {field && toNumber(cost) > 0 && <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Gross Margin</p><p className="text-lg font-bold">{formatCurrency(result.margin)}</p></div>}
+          {hasPrice && <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Estimated Value</p><p className="text-lg font-bold">{formatCurrency(result.value)}</p></div>}
+          {showMargin && <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Gross Margin</p><p className="text-lg font-bold">{formatCurrency(result.margin)}</p></div>}
         </div>
       )}
     </div>

@@ -24,14 +24,19 @@ const CONTRIBUTION_RATES: Record<Nation, [number, number][]> = {
   ni: [[36_199, 7.4], [48_728, 8.87], [57_777, 9.9], [76_573, 10.52], [104_414, 11.65], [Infinity, 12.06]],
 }
 
-// Early retirement from active service, career average section. GAD factors in force from 1 September 2026
-// (England and Wales, table ER7, by age when the pension starts), after a standard reduction of 3% for each
-// year between 65 and Normal Pension Age, 3 years at most.
-const ER7: Record<number, number> = { 55: 0.637, 56: 0.663, 57: 0.691, 58: 0.721, 59: 0.753, 60: 0.787, 61: 0.824, 62: 0.863, 63: 0.906, 64: 0.952 }
+// Early retirement from active service, career average section, by age when the pension starts. GAD table x-407
+// (ER7) for each scheme, after a standard reduction of 3% for each year between 65 and Normal Pension Age,
+// 3 years at most. In force from 1 September 2026 (England and Wales, Scotland) and 30 June 2023 (Northern Ireland).
+// Source: gadfactorguidancehub.co.uk, consolidated factor workbooks tps_ew, tps_s and tps_ni.
+const ER7: Record<Nation, Record<number, number>> = {
+  ew: { 55: 0.637, 56: 0.663, 57: 0.691, 58: 0.721, 59: 0.753, 60: 0.787, 61: 0.824, 62: 0.863, 63: 0.906, 64: 0.952 },
+  scotland: { 55: 0.631, 56: 0.658, 57: 0.686, 58: 0.716, 59: 0.748, 60: 0.783, 61: 0.82, 62: 0.861, 63: 0.904, 64: 0.951 },
+  ni: { 55: 0.648, 56: 0.673, 57: 0.7, 58: 0.729, 59: 0.76, 60: 0.793, 61: 0.829, 62: 0.867, 63: 0.909, 64: 0.953 },
+}
 const FIRST_AGE = 55
-export function earlyFactor(takeAt: number, npa: number) {
+export function earlyFactor(takeAt: number, npa: number, nation: Nation = 'ew') {
   const standard = 1 - 0.03 * Math.min(3, Math.max(0, npa - Math.max(takeAt, 65)))
-  return standard * (ER7[takeAt] ?? 1)
+  return standard * (ER7[nation][takeAt] ?? 1)
 }
 
 function calculate(salary: number, yearsService: number, yearsToRetirement: number, nation: Nation, npa: number, takeAt: number) {
@@ -58,7 +63,7 @@ function calculate(salary: number, yearsService: number, yearsToRetirement: numb
   }
 
   // Taken before Normal Pension Age: the reduction comes off first, then any lump sum is worked out
-  const factor = earlyFactor(takeAt, npa)
+  const factor = earlyFactor(takeAt, npa, nation)
   const fullPension = totalPension
   totalPension *= factor
   todayPension *= factor
@@ -124,7 +129,7 @@ export default function TeachersPensionCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Pension If You Take the Max Lump Sum</p><p className="text-lg font-bold">{formatCurrency(result.reducedPension)}/yr</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Career average scheme: 1/57th of pensionable salary accrued each year, revalued annually by CPI + 1.6% while you are an active member (5.4% in April 2026), and by CPI alone if you leave before retiring; this projection assumes 3.2% a year and continuous service. Normal Pension Age is your own State Pension age, or 65 if that is higher. The reduction for taking the pension sooner uses the factors in force since 1 September 2026 for teachers who retire straight from teaching in England and Wales; Scotland and Northern Ireland use slightly different ones. If you stop teaching before the age you take the pension, the reduction is larger: 32.4% instead of 28.4% at 60 with a Normal Pension Age of 68. An increase for starting after Normal Pension Age is not included. There is no automatic lump sum: you can give up £1 of pension for every £12 of lump sum, up to 25% of the total value of your benefits, and the tax-free part is limited by the £268,275 Lump Sum Allowance (less any you have used elsewhere). All service is treated as career average at your current salary, so final salary service before April 2015 (1/80th plus an automatic lump sum, or 1/60th) is not modelled separately. That part has its own Normal Pension Age, 60 if you joined before 2007 or 65 if later, and is paid in full from then, so the reduction shown is not right for it. You can take it at that age and leave the career average part until later. This is a simplified projection.</p>
+            <p>Career average scheme: 1/57th of pensionable salary accrued each year, revalued annually by CPI + 1.6% while you are an active member (5.4% in April 2026), and by CPI alone if you leave before retiring; this projection assumes 3.2% a year and continuous service. Normal Pension Age is your own State Pension age, or 65 if that is higher. The reduction for taking the pension sooner uses the factors for teachers who retire straight from teaching in the nation you choose, in force since 1 September 2026 in England, Wales and Scotland and since June 2023 in Northern Ireland. If you stop teaching before the age you take the pension, the reduction is larger: in England and Wales, 32.4% instead of 28.4% at 60 with a Normal Pension Age of 68. An increase for starting after Normal Pension Age is not included. There is no automatic lump sum: you can give up £1 of pension for every £12 of lump sum, up to 25% of the total value of your benefits, and the tax-free part is limited by the £268,275 Lump Sum Allowance (less any you have used elsewhere). All service is treated as career average at your current salary, so final salary service before April 2015 (1/80th plus an automatic lump sum, or 1/60th) is not modelled separately. That part has its own Normal Pension Age, 60 if you joined before 2007 or 65 if later, and is paid in full from then, so the reduction shown is not right for it. You can take it at that age and leave the career average part until later. This is a simplified projection.</p>
           </div>
         </div>
       )}

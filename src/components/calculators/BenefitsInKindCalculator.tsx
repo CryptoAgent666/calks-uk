@@ -146,6 +146,7 @@ export default function BenefitsInKindCalculator() {
               <div>
                 <label htmlFor="bik-car-co2" className="block text-sm font-medium mb-2">CO2 emissions (g/km)</label>
                 <input id="bik-car-co2" type="text" inputMode="numeric" value={co2} onChange={(e) => setCo2(e.target.value)} placeholder="120" className={plainInputClass} />
+                {fuel === 'hybrid' && c > 50 && <p className="text-xs text-muted-foreground mt-1">Registered from 1 Jan 2025 with a Euro status other than 6d-ISC-FCM or 6e? It is taxed as 1 g/km: enter 1, then choose its electric range.</p>}
               </div>
             )}
             {needsRange && (
@@ -188,6 +189,7 @@ export default function BenefitsInKindCalculator() {
             <span className="text-sm">My employer pays for fuel I use privately ({gbp0(VAN_FUEL_BENEFIT)})</span>
           </label>
         )}
+        <p className="text-xs text-muted-foreground">A double cab pick-up is usually taxed as a car: enter it under Company car. It is a van only if your employer bought, leased or ordered it before 6 April 2025 and it can carry 1 tonne or more.</p>
         <p className="text-xs text-muted-foreground">Used only for work and commuting, with no more than insignificant private use? There is no charge: choose No van. If several employees share a van, the charge is split between them; enter your share under other benefits instead.</p>
       </fieldset>
 
@@ -273,6 +275,11 @@ export default function BenefitsInKindCalculator() {
           {r.allowanceLost > 0 && (
             <p className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm">
               Your benefits count towards the £100,000 limit, so they cut your Personal Allowance from {formatCurrency(r.allowanceBefore)} to {formatCurrency(r.allowanceAfter)}. That is why part of them is taxed at {region === 'scotland' ? '67.5%' : '60%'}. A pension contribution can bring the allowance back: see the <a href="/calculator/sixty-percent-tax-trap-calculator/" className="text-primary underline">60% tax trap calculator</a>.
+            </p>
+          )}
+          {!noSalary && r.total > 0 && ((r.income > 60_000 && r.salary < 80_000) || (r.income > 100_000 && r.salary <= 100_000)) && (
+            <p className="rounded-xl border border-border p-4 text-sm">
+              If you have children: {r.income > 60_000 && r.salary < 80_000 ? 'benefits also count for the High Income Child Benefit Charge, which runs from £60,000 to £80,000 of income. ' : ''}{r.income > 100_000 && r.salary <= 100_000 ? (r.income > 60_000 && r.salary < 80_000 ? 'Your' : 'your') + ' benefits take you over £100,000, where Tax-Free Childcare stops, and in England the funded hours for working parents as well. ' : ''}That cost is not in the figure above.
             </p>
           )}
           {r.loanExempt && (

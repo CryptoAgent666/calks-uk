@@ -10,8 +10,9 @@ const MARGINAL_FRACTION = 3 / 200 // 3/200ths
 
 // Both limits are divided by (1 + associated companies) and reduced in
 // proportion for an accounting period shorter than 12 months (days / 365).
-// Marginal relief uses the standard fraction; profits that include exempt
-// distributions (augmented profits) need the longer formula and are ignored.
+// Marginal relief uses the standard fraction. Dividends from companies outside the
+// group are exempt but count towards both limits: the relief is worked out on profit
+// plus dividends and then scaled by profit / (profit + dividends) (CTM03925).
 function limitsFor(associates: number, days: number) {
   const companies = 1 + Math.max(0, Math.floor(associates))
   const period = Math.min(Math.max(days, 1), 365) / 365
@@ -41,22 +42,23 @@ function deadlines(end: string, days: number) {
   return { pay: text(later(next, 9)), firstPay: text(later(secondPeriod, 9)), file: text(file) }
 }
 
-function calculate(profit: number, associates = 0, days = 365) {
+function calculate(profit: number, associates = 0, days = 365, received = 0) {
   const { lowerLimit, upperLimit } = limitsFor(associates, days)
+  const augmented = profit + received
   let tax: number
   let effectiveRate: number
   let marginalRelief = 0
 
-  if (profit <= lowerLimit) {
+  if (augmented <= lowerLimit) {
     tax = profit * SMALL_PROFITS_RATE
     effectiveRate = 19
-  } else if (profit >= upperLimit) {
+  } else if (augmented >= upperLimit) {
     tax = profit * MAIN_RATE
     effectiveRate = 25
   } else {
     // Marginal relief
     const mainTax = profit * MAIN_RATE
-    marginalRelief = (upperLimit - profit) * MARGINAL_FRACTION
+    marginalRelief = (upperLimit - augmented) * MARGINAL_FRACTION * (augmented > 0 ? profit / augmented : 1)
     tax = mainTax - marginalRelief
     effectiveRate = profit > 0 ? (tax / profit) * 100 : 0
   }
@@ -69,18 +71,20 @@ export default function CorporationTaxCalculator() {
   const [associates, setAssociates] = useState('0')
   const [days, setDays] = useState('365')
   const [periodEnd, setPeriodEnd] = useState('')
+  const [dividendsIn, setDividendsIn] = useState('')
   const val = parseFloat(profit.replace(/[£,\s]/g, '')) || 0
   const assoc = Math.max(0, parseInt(associates) || 0)
+  const received = Math.max(0, parseFloat(dividendsIn.replace(/[£,\s]/g, '')) || 0)
   const typedDays = parseInt(days) || 0
   const periodDays = typedDays < 1 ? 365 : Math.min(typedDays, 365)
   const tooLong = typedDays > 366 // 366: twelve months that include 29 February
-  const result = useMemo(() => calculate(val, assoc, periodDays), [val, assoc, periodDays])
+  const result = useMemo(() => calculate(val, assoc, periodDays, received), [val, assoc, periodDays, received])
   const due = deadlines(periodEnd, typedDays)
   // Large companies pay in instalments (gov.uk: over £1.5m a year, shared between associated companies, and at least £10,000 of tax a year)
   const largeLimit = (1_500_000 / (1 + assoc)) * (periodDays / 365)
-  const large = val > largeLimit && result.tax >= 10_000 * (periodDays / 365)
+  const large = val + received > largeLimit && result.tax >= 10_000 * (periodDays / 365)
   // In its first year over the limit a company still pays on the normal date, if profit is no more than £10m a year
-  const oneGo = !tooLong && val <= (10_000_000 / (1 + assoc)) * (periodDays / 365)
+  const oneGo = !tooLong && val + received <= (10_000_000 / (1 + assoc)) * (periodDays / 365)
 
   return (
     <div className="space-y-6">
@@ -110,6 +114,15 @@ export default function CorporationTaxCalculator() {
           {typedDays < 1 && <p role="status" className="text-xs font-medium text-destructive mt-1">Enter the number of days in the period. Until you do, this result uses 365.</p>}
           {tooLong && <p role="status" className="text-xs font-medium text-destructive mt-1">An accounting period cannot be longer than 12 months, so this result uses 365 days. If your accounts cover more, you file two returns: work out the first 12 months here, then the remaining days with their own profit.</p>}
         </div>
+      </div>
+
+      <div>
+        <label htmlFor="ct-dividends" className="block text-sm font-medium mb-2">Dividends your company received (optional)</label>
+        <div className="relative">
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
+          <input id="ct-dividends" type="text" inputMode="numeric" value={dividendsIn} onChange={(e) => setDividendsIn(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+        </div>
+        <p className="text-xs text-muted-foreground mt-1">From shares the company owns. They are normally exempt from Corporation Tax, so leave them out of the profit above, but they count towards the £50,000 and £250,000 limits. Leave out dividends from companies in the same group.</p>
       </div>
 
       <div>
@@ -154,10 +167,13 @@ export default function CorporationTaxCalculator() {
             <p>Profits of {formatCurrency(result.upperLimit)} or more — <span className="font-medium text-foreground">25%</span> (main rate)</p>
             <p>A family company that mainly holds shares or savings (a close investment-holding company) pays 25% on all its profit.</p>
             {result.marginalRelief > 0 && (
-              <p>Your marginal relief: ({formatCurrency(result.upperLimit)} − {formatCurrency(val)}) × 3/200 = <span className="font-medium text-foreground">{formatCurrency(result.marginalRelief)}</span>, taken off {formatCurrency(val * MAIN_RATE)} at 25%.</p>
+              <p>Your marginal relief: ({formatCurrency(result.upperLimit)} − {formatCurrency(val + received)}) × 3/200{received > 0 ? ` × ${formatCurrency(val)} ÷ ${formatCurrency(val + received)}` : ''} = <span className="font-medium text-foreground">{formatCurrency(result.marginalRelief)}</span>, taken off {formatCurrency(val * MAIN_RATE)} at 25%.</p>
+            )}
+            {received > 0 && (
+              <p>The dividends are not taxed here, but the limits apply to your profit plus the dividends, {formatCurrency(val + received)}.</p>
             )}
             {large && (
-              <p>Your profit is over {formatCurrency(largeLimit)}, the large company limit for this period, so the tax is normally due in quarterly instalments. The first falls 6 months and 13 days after the period starts, and earlier still if profits are over £20 million a year. A company in its first year over the limit still pays in one go if its profit is no more than £10 million a year. Associated companies share these limits.</p>
+              <p>Your profit{received > 0 ? ' plus dividends' : ''} is over {formatCurrency(largeLimit)}, the large company limit for this period, so the tax is normally due in quarterly instalments. The first falls 6 months and 13 days after the period starts, and earlier still if profits are over £20 million a year. A company in its first year over the limit still pays in one go if its profit is no more than £10 million a year. Associated companies share these limits.</p>
             )}
             {(assoc > 0 || periodDays < 365) && (
               <p>The £50,000 and £250,000 limits are divided by {1 + assoc} (your company plus {assoc} associated)

@@ -47,13 +47,21 @@ function calculate(salary: number, dividends: number, selfEmployment: number, re
   // Income Tax on non-dividend income (uses the personal allowance first)
   const nonDivIncome = salary + selfEmployment + rentalIncome
   const nonDivTaxable = Math.max(0, nonDivIncome - pa)
-  const incomeTax = scottish ? scottishTax(nonDivTaxable, extension) : slice(0, nonDivTaxable, [0.20, 0.40, 0.45])
+  const nonDivTax = (taxable: number) => scottish ? scottishTax(taxable, extension) : slice(0, taxable, [0.20, 0.40, 0.45])
 
   // Dividends sit on top: any unused allowance covers them first, then the £500
   // dividend allowance (taxed at 0% but still using band room)
   const divTaxable = Math.max(0, dividends - Math.max(0, pa - nonDivIncome))
-  const divAllowance = Math.min(500, divTaxable)
-  const dividendTax = slice(nonDivTaxable + divAllowance, divTaxable - divAllowance, [0.1075, 0.3575, 0.3935])
+  // `moved` is allowance taken from other income and set against dividends
+  const taxWith = (moved: number) => {
+    const divAllowance = Math.min(500, divTaxable - moved)
+    return [nonDivTax(nonDivTaxable + moved), slice(nonDivTaxable + moved + divAllowance, divTaxable - moved - divAllowance, [0.1075, 0.3575, 0.3935])]
+  }
+  // The allowance is used in the way that cuts the whole bill most (ITA 2007 s25(2)): moving just enough of it to
+  // dividends to fill the basic-rate band with other income can be cheaper
+  const toMove = Math.min(basicLimit - nonDivTaxable, divTaxable - 500)
+  const [incomeTax, dividendTax] = [taxWith(0), ...(toMove > 0 && toMove <= Math.min(pa, nonDivIncome) ? [taxWith(toMove)] : [])].reduce((a, b) => (b[0] + b[1] < a[0] + a[1] ? b : a))
+  const allowanceMoved = incomeTax > taxWith(0)[0] ? toMove : 0
 
   // NI
   let employeeNI = 0
@@ -76,7 +84,7 @@ function calculate(salary: number, dividends: number, selfEmployment: number, re
   const paidOut = pensionContrib * 0.8 + giftAid
   const takeHome = totalGross - totalTax - paidOut
 
-  return { totalIncome, pa, incomeTax, dividendTax, employeeNI, class4NI, class4Capped, cgt, totalTax, takeHome, paidOut, taxAndNI: totalTax - cgt, effectiveRate: totalGross > 0 ? (totalTax / totalGross) * 100 : 0 }
+  return { totalIncome, pa, allowanceMoved, incomeTax, dividendTax, employeeNI, class4NI, class4Capped, cgt, totalTax, takeHome, paidOut, taxAndNI: totalTax - cgt, effectiveRate: totalGross > 0 ? (totalTax / totalGross) * 100 : 0 }
 }
 
 // HMRC's split of public spending for the Annual Tax Summary, 2024/25 (the latest; gov.uk page checked 27 December 2026), in %.
@@ -142,6 +150,7 @@ export default function AnnualTaxSummaryCalculator() {
             {result.paidOut > 0 && <tr className="border-t border-border/50"><td className="py-2 text-muted-foreground">Your pension payment and gifts</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.paidOut)}</td></tr>}
           </tbody>
         </table>
+        {result.allowanceMoved > 0 && <p className="text-xs text-muted-foreground">{formatCurrency(result.allowanceMoved)} of your Personal Allowance is set against dividends, because that makes the whole bill smaller. It raises the Income Tax line a little and lowers the Dividend Tax by more.</p>}
         {result.class4Capped && <p className="text-xs text-muted-foreground">Class 4 is shown after the annual maximum, because you also pay Class 1 NI on your salary (assumed to be one job for the whole year). HMRC's manual says any Class 4 paid above the maximum is due back as a refund.</p>}
         {result.taxAndNI > 0 && (
           <details className="rounded-xl border border-border p-4 text-sm">

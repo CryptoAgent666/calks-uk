@@ -105,7 +105,7 @@ export default function VoluntaryNiCalculator() {
   } else if (r.belowMinimumEvenAfter) {
     verdictTitle = 'Not worth it on its own'
     verdictTone = 'border-amber-500/40 bg-amber-500/10'
-    reasons.push(`Even after buying ${gap} ${gap === 1 ? 'year' : 'years'} you would have ${r.withYears} qualifying years, below the ${QUALIFYING_YEARS_MIN}-year minimum, so no State Pension would be paid. You would need ${QUALIFYING_YEARS_MIN - r.baseYears} years in total to unlock any entitlement.`)
+    reasons.push(`Even after buying ${gap} ${gap === 1 ? 'year' : 'years'} you would have ${r.withYears} qualifying years, below the ${QUALIFYING_YEARS_MIN}-year minimum, so no State Pension would be paid. You would need ${QUALIFYING_YEARS_MIN - r.baseYears} years in total to unlock any entitlement. The exception: years paid into the state pension of an EEA country, Switzerland or another country with a UK social security agreement can count towards the ${QUALIFYING_YEARS_MIN}. If yours bring you up to it, each year you buy adds ${formatCurrency(PER_YEAR_WEEKLY)} a week.`)
   } else if (r.beyondHorizon) {
     verdictTitle = 'Probably not worth it on these assumptions'
     verdictTone = 'border-amber-500/40 bg-amber-500/10'
@@ -125,7 +125,7 @@ export default function VoluntaryNiCalculator() {
     )
   }
   if (gap > 0 && r.unlocksMinimum) {
-    reasons.push(`These years lift the record from ${r.baseYears} to ${r.withYears} qualifying years, crossing the ${QUALIFYING_YEARS_MIN}-year floor, so the gain is the whole pension rather than 1/${QUALIFYING_YEARS_FULL} per year.`)
+    reasons.push(`These years lift the record from ${r.baseYears} to ${r.withYears} qualifying years, crossing the ${QUALIFYING_YEARS_MIN}-year floor, so the gain is the whole pension rather than 1/${QUALIFYING_YEARS_FULL} per year. The exception: if years paid into the state pension of an EEA country, Switzerland or another country with a UK social security agreement already bring you up to ${QUALIFYING_YEARS_MIN}, your UK years are paid anyway and each year you buy adds only ${formatCurrency(PER_YEAR_WEEKLY)} a week.`)
   }
   if (gap > 0 && work > 0 && r.mode === 'years' && !r.onTrackWithoutPaying && have + work + gap > QUALIFYING_YEARS_FULL) {
     reasons.push('Future working years and bought years both count towards the same cap, so check whether more years of work could fill the gap at no cost before you pay.')

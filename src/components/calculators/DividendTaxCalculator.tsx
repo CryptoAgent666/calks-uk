@@ -34,13 +34,13 @@ function otherIncomeTax(taxable: number, region: TaxRegion, year: DividendYear) 
   return scottishSliceTax(0, taxable, '2026/27') + (year === '2025/26' ? 0.01 * (between(2_827, 3_967) + between(14_921, 16_956)) : 0)
 }
 
-function calculate(dividends: number, otherIncome: number, year: DividendYear = '2026/27', region: TaxRegion = 'ruk') {
+function split(dividends: number, otherIncome: number, year: DividendYear, region: TaxRegion, moved: number) {
   const RATES = YEARS[year]
   const pct = (r: number) => `${(r * 100).toFixed(2)}%`
-  // Personal Allowance goes to other (non-savings) income first, then to dividends; tapered on total income
+  // Personal Allowance goes to other (non-savings) income first, except the part `moved` to dividends; tapered on total income
   const pa = personalAllowance(otherIncome + dividends)
-  const coveredByPA = Math.min(dividends, Math.max(0, pa - otherIncome))
-  const taxableOther = Math.max(0, otherIncome - pa)
+  const coveredByPA = Math.min(dividends, Math.max(0, pa - otherIncome)) + moved
+  const taxableOther = Math.max(0, otherIncome - pa) + moved
   const afterPA = dividends - coveredByPA
   const allowanceUsed = Math.min(afterPA, DIVIDEND_ALLOWANCE)
   const taxableDividends = afterPA - allowanceUsed
@@ -60,7 +60,21 @@ function calculate(dividends: number, otherIncome: number, year: DividendYear = 
   const taperCost = Math.max(0, otherTaxWith - otherTaxWithout)
 
   const tax = bands.tax
-  return { dividends, coveredByPA, allowanceUsed, taxableDividends, tax, taperCost, effectiveRate: dividends > 0 ? ((tax + taperCost) / dividends) * 100 : 0, breakdown }
+  return { dividends, moved, coveredByPA, allowanceUsed, taxableDividends, tax, taperCost, effectiveRate: dividends > 0 ? ((tax + taperCost) / dividends) * 100 : 0, breakdown }
+}
+
+// Only up to 2026/27: from 2027/28 the allowance must go to pay, pensions and profits first (s25(3A), Finance Act 2026 s6(6)).
+// The allowance is set against income in the way that cuts the whole bill most (ITA 2007 s25(2)). Other income normally
+// takes it all. Moving just enough to dividends to fill the basic-rate band with other income can beat that, because the
+// £500 allowance then covers dividends that would be taxed at the higher rate.
+function calculate(dividends: number, otherIncome: number, year: DividendYear = '2026/27', region: TaxRegion = 'ruk') {
+  const plain = split(dividends, otherIncome, year, region, 0)
+  const pa = personalAllowance(otherIncome + dividends)
+  const toMove = Math.min(BASIC_BAND - Math.max(0, otherIncome - pa), plain.taxableDividends)
+  if (toMove <= 0 || toMove > Math.min(pa, otherIncome)) return { ...plain, saved: 0 }
+  const other = split(dividends, otherIncome, year, region, toMove)
+  const saved = plain.tax + plain.taperCost - other.tax - other.taperCost
+  return saved >= 0.005 ? { ...other, saved } : { ...plain, saved: 0 }
 }
 
 export default function DividendTaxCalculator() {
@@ -118,16 +132,17 @@ export default function DividendTaxCalculator() {
             <table className="w-full text-sm">
               <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Band</th><th className="text-right py-2 font-medium text-muted-foreground">Amount</th><th className="text-right py-2 font-medium text-muted-foreground">Tax</th></tr></thead>
               <tbody>
-                {result.coveredByPA > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-600">Unused Personal Allowance</td><td className="text-right tabular-nums">{formatCurrency(result.coveredByPA)}</td><td className="text-right tabular-nums">{formatCurrency(0)}</td></tr>}
+                {result.coveredByPA > 0 && <tr className="border-b border-border/50"><td className="py-2.5 text-green-600">{result.moved > 0 ? 'Personal Allowance set against dividends' : 'Unused Personal Allowance'}</td><td className="text-right tabular-nums">{formatCurrency(result.coveredByPA)}</td><td className="text-right tabular-nums">{formatCurrency(0)}</td></tr>}
                 <tr className="border-b border-border/50"><td className="py-2.5 text-green-600">Dividend Allowance</td><td className="text-right tabular-nums">{formatCurrency(result.allowanceUsed)}</td><td className="text-right tabular-nums">{formatCurrency(0)}</td></tr>
                 {result.breakdown.map((b) => (
                   <tr key={b.band} className="border-b border-border/50"><td className="py-2.5">{b.band}</td><td className="text-right tabular-nums">{formatCurrency(b.amount)}</td><td className="text-right tabular-nums font-medium">{formatCurrency(b.tax)}</td></tr>
                 ))}
-                {result.taperCost > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Extra tax on other income (Personal Allowance taper)</td><td className="text-right tabular-nums"></td><td className="text-right tabular-nums font-medium">{formatCurrency(result.taperCost)}</td></tr>}
+                {result.taperCost > 0 && <tr className="border-b border-border/50"><td className="py-2.5">Extra tax on other income ({result.moved > 0 ? 'less Personal Allowance left for it' : 'Personal Allowance taper'})</td><td className="text-right tabular-nums"></td><td className="text-right tabular-nums font-medium">{formatCurrency(result.taperCost)}</td></tr>}
               </tbody>
             </table>
           )}
-          {result.taperCost > 0 && <p className="text-xs text-muted-foreground">Total income is over £100,000, so the Personal Allowance shrinks by £1 for every £2 above it. The extra tax falls on your other income (shown at {region === 'scotland' ? 'Scottish' : 'England, Wales and NI'} rates) and is included in the effective rate.</p>}
+          {result.moved > 0 && <p className="text-xs text-muted-foreground">The Personal Allowance is set against income in the way that cuts your whole bill most. Here {formatCurrency(result.moved)} of it goes to your dividends, so {formatCurrency(result.moved)} more of your other income is taxed. That is {formatCurrency(result.saved)} cheaper than using it all on other income. This stops on 6 April 2027, when the allowance has to be used on pay, pensions and profits first.</p>}
+          {o + d > TAPER_THRESHOLD && result.taperCost > 0 && <p className="text-xs text-muted-foreground">Total income is over £100,000, so the Personal Allowance shrinks by £1 for every £2 above it. The extra tax falls on your other income (shown at {region === 'scotland' ? 'Scottish' : 'England, Wales and NI'} rates) and is included in the effective rate.</p>}
         </div>
       )}
     </div>

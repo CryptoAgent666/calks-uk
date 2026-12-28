@@ -244,6 +244,8 @@ export interface SaBill {
   /** Income tax on everything except dividends */
   incomeTax: number
   dividendTax: number
+  /** Personal Allowance taken from other income and set against dividends, because the whole bill is smaller that way */
+  allowanceMoved: number
   class4: number
   /** Income tax, dividend tax and Class 4 NI */
   totalTax: number
@@ -275,10 +277,15 @@ export function saBill(input: SaBillInput): SaBill {
   const totalIncome = profit + otherIncome + dividends
   const pa = personalAllowance(totalIncome)
   const taxable = Math.max(0, totalIncome - pa)
-  // The allowance covers profit and pay first; dividends sit on top
+  // Only up to 2026/27: from 2027/28 the allowance must go to profit and pay first (s25(3A), Finance Act 2026 s6(6)).
+  // The allowance covers profit and pay first; dividends sit on top. It must be used in the way that cuts the whole bill
+  // most (ITA 2007 s25(2)), so part of it moves to dividends when filling the basic-rate band with other income is cheaper
   const taxableOther = Math.max(0, profit + otherIncome - pa)
-  const incomeTax = incomeTaxOnTaxable(taxableOther, !!input.scottish, input.year)
-  const divTax = dividendTax(taxableOther, taxable - taxableOther, input.year)
+  const taxWith = (other: number) => [incomeTaxOnTaxable(other, !!input.scottish, input.year), dividendTax(other, taxable - other, input.year)]
+  const filled = Math.min(BASIC_BAND, taxable - DIVIDEND_ALLOWANCE)
+  const canFill = filled > taxableOther && filled <= profit + otherIncome
+  const [incomeTax, divTax] = [taxWith(taxableOther), ...(canFill ? [taxWith(filled)] : [])].reduce((a, b) => (b[0] + b[1] < a[0] + a[1] ? b : a))
+  const allowanceMoved = incomeTax > taxWith(taxableOther)[0] ? filled - taxableOther : 0
   const c4 = input.overPensionAge ? 0 : class4(profit)
   const totalTax = incomeTax + divTax + c4
   const poa = paymentsOnAccount(totalTax, taxDeducted)
@@ -297,6 +304,7 @@ export function saBill(input: SaBillInput): SaBill {
     taxable,
     incomeTax,
     dividendTax: divTax,
+    allowanceMoved,
     class4: c4,
     totalTax,
     taxDeducted,

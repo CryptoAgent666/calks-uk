@@ -34,9 +34,11 @@ function getBmiCategory(bmi: number, bg: Background) {
 }
 
 // NICE NG246 1.9.14: 0.4 to 0.49 healthy, 0.5 to 0.59 increased risk, 0.6 or more further increased.
-// Cut down, not rounded up, so 0.496 is still "less than half your height".
+// To the nearest hundredth (NICE Box 1: 96.5 over 170 is 0.57), but never up to a cut-off: 0.496 is 0.49, still "less than half your height".
 function waistRatio(waistM: number, heightM: number) {
-  const ratio = Math.floor((waistM / heightM) * 100 + 1e-6) / 100
+  const exact = (waistM / heightM) * 100
+  const near = Math.round(exact)
+  const ratio = ([40, 50, 60].includes(near) && exact < near - 1e-6 ? near - 1 : near) / 100
   const label = ratio >= 0.6 ? 'further increased health risks'
     : ratio >= 0.5 ? 'increased health risks'
     : ratio >= 0.4 ? 'healthy, no increased health risks'

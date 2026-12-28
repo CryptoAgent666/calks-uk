@@ -73,6 +73,19 @@ export function employeeNI(pay: number, period: keyof typeof NI_PERIODS): number
   return (Math.min(pay, uel) - pt) * NI_MAIN_RATE + Math.max(0, pay - uel) * NI_UPPER_RATE
 }
 
+/** Take-home pay by salary for the take-home pay page: income tax and employee NI only, no pension or student loan. */
+export function takeHomeTableHtml(): string {
+  const gbp = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`
+  const rows = [25_000, 27_000, 30_000, 35_000, 40_000, 45_000, 50_000, 60_000, 70_000, 80_000, 100_000, 125_000].map((s) => {
+    const tax = incomeTax(s)
+    const ni = employeeNI(s, 'annual')
+    const net = s - tax - ni
+    const scot = s - incomeTax(s, 'scotland') - ni
+    return `<tr><td>${gbp(s)}</td><td>${gbp(tax)}</td><td>${gbp(ni)}</td><td><strong>${gbp(net)}</strong></td><td>${gbp(net / 12)}</td><td>${gbp(scot / 12)}</td></tr>`
+  })
+  return `<table><thead><tr><th>Salary</th><th>Income tax</th><th>National Insurance</th><th>Take-home a year</th><th>A month</th><th>A month in Scotland</th></tr></thead><tbody>${rows.join('')}</tbody></table><p>With no pension contribution or student loan. All but the last column are for England, Wales and Northern Ireland.</p>`
+}
+
 /** Student and postgraduate loan thresholds 2026/27, as gov.uk publishes them for each period. */
 export const STUDENT_LOANS = {
   none: { label: 'No student loan', annual: 0, monthly: 0, weekly: 0, rate: 0 },

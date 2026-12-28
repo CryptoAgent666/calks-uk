@@ -4,6 +4,18 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-29 (round 50) — calculators checked against published examples, offset mortgages, benefits in kind, solar panels, care, pensions
+
+Fiftieth `/calkcheck` pass (report: `AUDIT-2026-12-29.md`): the 20 pages from round 32, and worked examples from outside the site typed into the calculators. 70 defects, 4 HIGH, 32 MED, 34 LOW.
+
+**HIGH:** the offset mortgage worked out the lower payment as if the loan were smaller, which no offset lender does; plug-in hybrids registered since 2025 could be taxed at three times the right figure; double cab pick-ups were entered as vans; the solar price stayed at £7,100 for any size.
+
+**New:** `npm run check:examples` types 457 worked examples into 235 calculators of a built site (420 published by GOV.UK, HMRC, DWP, Age UK, NICE, lenders and others, 37 our own sums). The version before this round fails 16 of the published ones. Sources: `AUDIT-2026-12-29-examples.md`. Also: pension on qualifying earnings and a table of take-home pay by salary; dividends a company receives; a landlord's unused interest; other profits in the R&D credit; some of the children staying overnight; diesel and electric cars in the commute tool; car tax in the EV comparison.
+
+**Whole site:** a "More Calculators" block on the homepage links 29 pages, among them 22 that Google had not found.
+
+**Second look:** Four fresh reviewers read the changes and found 32 more defects: 1 HIGH (the new R&D box recommended the scheme that can pay less), 12 MED, 19 LOW. Two more read those fixes: 0 HIGH, 2 MED, 7 LOW. All are fixed.
+
 ## 2026-12-28 (after round 49) — activity levels from SACN, no starting rate for employers' liability
 
 - Calorie, macro and weight loss calculators: the activity factors 1.2 / 1.375 / 1.55 / 1.725 / 1.9 had no official source. They now use SACN's 1.49 / 1.63 / 1.78, then 1.89 and 2.09 (1.49 plus SACN's additions for a daily run and for daily competitive training). One module, `src/data/activity-levels.ts`. Each option says in words what it means. Default is the average, 1.63. Examples and answers recalculated.

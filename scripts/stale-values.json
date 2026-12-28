@@ -14254,6 +14254,186 @@
    "was": "an example rate of 15p per £100 for office staff",
    "now": "no starting rate: the reader types the one on a quote",
    "what": "employers liability rate"
+  },
+  {
+   "was": "Enter your actual meter readings or an estimate",
+   "now": "a gas meter does not count kWh",
+   "what": "energy bill"
+  },
+  {
+   "was": "put the median installed price at £1,780 per kW",
+   "now": "that median is per kW of inverter output, not of panels",
+   "what": "solar cost"
+  },
+  {
+   "was": "put the median at £1,780 per kW for",
+   "now": "that median is per kW of inverter output, not of panels",
+   "what": "solar cost"
+  },
+  {
+   "was": "about £6,200 for 3.5 kW, £7,100 for 4 kW",
+   "now": "retrofit averages by size",
+   "what": "solar cost"
+  },
+  {
+   "was": "about £6,300 after 25 years",
+   "now": "two inverters wear out in that time",
+   "what": "solar return"
+  },
+  {
+   "was": "below that the record pays nothing",
+   "now": "years worked abroad can help a person qualify",
+   "what": "state pension"
+  },
+  {
+   "was": "years is the floor below which nothing is paid at all",
+   "now": "years worked abroad can help a person qualify",
+   "what": "state pension"
+  },
+  {
+   "was": "age, currently 66 and rising to 67",
+   "now": "nobody reaches it at the old age today",
+   "what": "state pension age"
+  },
+  {
+   "was": "excluding both the day of the act and the day of expiry",
+   "now": "the last day is left out only when the period ends with an event",
+   "what": "CPR clear days"
+  },
+  {
+   "was": "A single courgette plant produces 8-15kg",
+   "now": "worked out from MYHarvest medians and RHS spacing",
+   "what": "crop yield per plant"
+  },
+  {
+   "was": "Each seed potato returns 1-1.5kg as an early or 2-3kg as a maincrop",
+   "now": "worked out from MYHarvest medians and RHS spacing",
+   "what": "crop yield per plant"
+  },
+  {
+   "was": "A cordon tomato gives 4-6kg",
+   "now": "no source",
+   "what": "crop yield per plant"
+  },
+  {
+   "was": "a cordon tomato gives 4-6kg",
+   "now": "no source",
+   "what": "crop yield per plant"
+  },
+  {
+   "was": "while the M&S chart stops at 4XL",
+   "now": "the chart goes one size further",
+   "what": "M&S sizes"
+  },
+  {
+   "was": "and the M&S chart stops at 4XL",
+   "now": "the chart goes one size further",
+   "what": "M&S sizes"
+  },
+  {
+   "was": "meaningful amount on fuel, road tax and maintenance",
+   "now": "car tax is the same standard rate for most cars",
+   "what": "EV savings"
+  },
+  {
+   "was": "costs 4 to 7p per mile to run on home charging",
+   "now": "with charging losses, from fuel-prices.ts",
+   "what": "EV pence a mile"
+  },
+  {
+   "was": "the same battery, roughly 7p a mile",
+   "now": "with charging losses, from fuel-prices.ts",
+   "what": "EV pence a mile"
+  },
+  {
+   "was": "£50 a fill or 21p a mile",
+   "now": "with charging losses",
+   "what": "EV rapid pence a mile"
+  },
+  {
+   "was": "There is no road tax saving, because",
+   "now": "cars over the list price limit differ",
+   "what": "EV car tax"
+  },
+  {
+   "was": "Lower payments: £1,353.03 a month instead of £1,610.75",
+   "now": "the lender takes the interest saved off the normal payment",
+   "what": "offset example"
+  },
+  {
+   "was": "the balance left at the end of the term equals your savings, which clear it",
+   "now": "the loan is repaid in full and the savings stay",
+   "what": "offset method"
+  },
+  {
+   "was": "covers £218.20, so savings fall by",
+   "now": "the savings disregard comes off too",
+   "what": "care cost example"
+  },
+  {
+   "was": "draw about £1,082 a week from savings",
+   "now": "the savings disregard comes off too",
+   "what": "care cost example"
+  },
+  {
+   "was": "no home would pay about £89,000",
+   "now": "the savings disregard comes off too",
+   "what": "care cost example"
+  },
+  {
+   "was": "they would pay about £334,000",
+   "now": "the savings disregard comes off too",
+   "what": "care cost example"
+  },
+  {
+   "was": "The council can count it, but must leave you enough for the extra costs of your disability",
+   "now": "take housing and disability costs off the income first",
+   "what": "care at home"
+  },
+  {
+   "was": "rice 200g and of milk 240g",
+   "now": "a US cup of milk weighs a little more",
+   "what": "cup of milk"
+  },
+  {
+   "was": "rice 200g and milk 240g",
+   "now": "a US cup of milk weighs a little more",
+   "what": "cup of milk"
+  },
+  {
+   "was": "Scotland and Northern Ireland use slightly different ones",
+   "now": "each nation has its own table in the tool",
+   "what": "teachers factors"
+  },
+  {
+   "was": "will be capped at £2 from 1 January",
+   "now": "the cap has started",
+   "what": "bus fares"
+  },
+  {
+   "was": "keep: 34.10",
+   "now": "the current allowance from the Department of Health circular",
+   "what": "Northern Ireland care home personal allowance, uprated each April"
+  },
+  {
+   "was": "due to rise by 2 points",
+   "now": "the points from the Budget overview",
+   "what": "savings tax rates planned for April 2027"
+  },
+  {
+   "was": "Starts at £1,775 per kWp",
+   "now": "the averages by size band",
+   "what": "solar starting price"
+  },
+  {
+   "was": "HMRC’s example of a rent that high",
+   "now": "a little over that rent",
+   "what": "the example rent is under the limit"
+  },
+  {
+   "was": "HMRC\\'s example of a rent that high",
+   "now": "a little over that rent",
+   "what": "the example rent is under the limit"
   }
  ]
 }

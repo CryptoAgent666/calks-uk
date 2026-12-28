@@ -2,7 +2,7 @@
 import Layout from '@/layouts/Layout.astro'
 import { CATEGORIES, CATEGORY_IDS } from '@/data/categories'
 import { CALCULATORS } from '@/data/calculators'
-import { RATES_VERIFIED, POPULAR_SLUGS } from '@/data/site'
+import { RATES_VERIFIED, POPULAR_SLUGS, HOME_LINKS } from '@/data/site'
 import { getOrganizationSchema, getWebSiteSchema, getWebPageSchema } from '@/utils/seo'
 import HomeSearch from '@/components/HomeSearch'
 import RecentsRow from '@/components/RecentsRow'
@@ -13,6 +13,11 @@ const bySlug = new Map(CALCULATORS.map((c) => [c.slug, c]))
 const popularCalculators = POPULAR_SLUGS
   .map((slug) => bySlug.get(slug))
   .filter((c): c is CalculatorMeta => Boolean(c))
+
+const homeLinks = HOME_LINKS.map(({ title, slugs }) => ({
+  title,
+  links: slugs.map((slug) => bySlug.get(slug)).filter((c): c is CalculatorMeta => Boolean(c)),
+}))
 
 const schemas = [
   getOrganizationSchema(),
@@ -112,6 +117,26 @@ const schemas = [
           )
         })}
       </div>
+    </div>
+  </section>
+
+  <!-- More calculators, as plain links -->
+  <section class="pb-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold mb-6">More Calculators</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 sm:gap-x-6 gap-y-8">
+        {homeLinks.map(({ title, links }) => (
+          <div>
+            <h3 class="text-sm font-semibold mb-2">{title}</h3>
+            <ul>
+              {links.map((calc) => (
+                <li><a href={`/calculator/${calc.slug}/`} class="block py-2.5 sm:py-1.5 text-sm text-primary hover:underline">{calc.title.split(' — ')[0]}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-sm"><a href="/calculators/" class="text-primary hover:underline">See all {CALCULATORS.length} calculators</a></p>
     </div>
   </section>
 

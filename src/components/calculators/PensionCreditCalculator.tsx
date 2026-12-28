@@ -44,8 +44,10 @@ function calculate(isSingle: boolean, weeklyIncome: number, weeklyPension: numbe
   if (savingsCreditAge) {
     const threshold = isSingle ? SC_THRESHOLD_SINGLE : SC_THRESHOLD_COUPLE
     const maximum = isSingle ? SC_MAX_SINGLE : SC_MAX_COUPLE
-    const amountA = Math.min(maximum, Math.max(0, assessableIncome - threshold) * 0.6)
-    const amountB = Math.max(0, assessableIncome - totalGuarantee) * 0.4
+    // Part pennies go in the claimant's favour (reg 7): the 60% amount up, the 40% amount down
+    const pence = (pounds: number) => Number((pounds * 100).toFixed(4))
+    const amountA = Math.min(maximum, Math.ceil(pence(Math.max(0, assessableIncome - threshold) * 0.6)) / 100)
+    const amountB = Math.floor(pence(Math.max(0, assessableIncome - totalGuarantee) * 0.4)) / 100
     savingsCredit = Math.max(0, amountA - amountB)
   }
 

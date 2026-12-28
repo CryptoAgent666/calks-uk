@@ -119,6 +119,9 @@ export const FUEL = {
   commute: gbp(commuteFuel),
   commuteTotal: gbp(commuteFuel + 1_440),
   commuteDay: gbp((commuteFuel + 1_440) / 192, 2),
+  // One day in London: 190 miles there and back, plus the £18 Congestion Charge.
+  dayTrip: gbp(fuelCost(190, 40), 2),
+  dayTripCharge: gbp(fuelCost(190, 40) + 18, 2),
   commuterLow: gbp(near(fuelCost(3_600, 40), 10)),
   commuterHigh: gbp(near(fuelCost(7_200, 40), 10)),
 

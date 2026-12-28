@@ -83,10 +83,10 @@ export default function StudentLoanInterestCalculator() {
             <p className="text-3xl font-bold text-destructive mt-1">{formatPercent(result.interestRate)}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.annualInterest)}/year &middot; {formatCurrency(result.monthlyInterest)}/month &middot; {formatCurrency(result.dailyInterest)}/day</p>
           </div>
-          {!noSalary && <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {!noSalary && <div className={`grid grid-cols-1 gap-3 ${studying ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Repayments a Year</p><p className="text-lg font-bold">{formatCurrency(result.annualRepayment)}</p><p className="text-xs text-muted-foreground">{formatCurrency(result.annualRepayment / 12)} a month</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Balance After a Year</p><p className="text-lg font-bold">{formatCurrency(b + result.yearChange)}</p><p className="text-xs text-muted-foreground">{result.yearChange >= 0 ? 'up' : 'down'} {formatCurrency(Math.abs(result.yearChange))}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Balance in 5 Years</p><p className="text-lg font-bold">{formatCurrency(result.balanceIn5)}</p><p className="text-xs text-muted-foreground">at the same pay and rates</p></div>
+            {!studying && <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Balance in 5 Years</p><p className="text-lg font-bold">{formatCurrency(result.balanceIn5)}</p><p className="text-xs text-muted-foreground">at the same pay and rates</p></div>}
           </div>}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p className="font-medium text-foreground">{result.plan.name} interest:</p>
