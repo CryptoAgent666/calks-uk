@@ -106,6 +106,7 @@ export default function UKCitizenshipCalculator() {
 
   const a = parseInt(absence) || 0
   const a12 = parseInt(absence12) || 0
+  const daysMissing = absence.trim() === '' || absence12.trim() === '' // blank is not 0 days away
   const result = useMemo(() => calculate({ route, startDate, ilrDate, absenceDays: a, absenceLast12: a12, hasLifeInUK: lifeInUK, hasEnglish: english, illegalEntry, badRecord }),
     [route, startDate, ilrDate, a, a12, lifeInUK, english, illegalEntry, badRecord])
 
@@ -128,9 +129,11 @@ export default function UKCitizenshipCalculator() {
       {!result.ready && <p className="rounded-2xl bg-muted/50 p-6 text-center text-sm text-muted-foreground">Enter both dates to see the earliest day you can apply. Holding ILR for a year is not enough by itself: you also need {result.rules.years} years of living in the UK.</p>}
       {result.ready && (
         <div className="space-y-4 animate-fade-in-up">
-          <div data-result-main className={`rounded-2xl p-6 text-center ${result.eligible ? 'bg-green-100 dark:bg-green-950' : 'bg-primary/10'}`}>
+          <div data-result-main className={`rounded-2xl p-6 text-center ${result.eligible && !daysMissing ? 'bg-green-100 dark:bg-green-950' : 'bg-primary/10'}`}>
             {result.characterRisk ? (
-              <><p className="text-lg font-bold text-primary">Get legal advice before you pay</p><p className="text-sm text-muted-foreground mt-1">{illegalEntry ? 'The Home Office normally refuses citizenship after illegal entry, however long ago it was. There are exceptions, for example for people who were trafficked.' : 'The Home Office weighs this under its good character rules and may refuse.'} The time rules are met from {result.eligibleDate}.</p></>
+              <><p className="text-lg font-bold text-primary">Get legal advice before you pay</p><p className="text-sm text-muted-foreground mt-1">{illegalEntry ? 'The Home Office normally refuses citizenship after illegal entry, however long ago it was. There are exceptions, for example for people who were trafficked.' : 'The Home Office weighs this under its good character rules and may refuse.'} The waiting time {result.waitOver ? 'has been over since' : 'ends on'} {result.eligibleDate}.{daysMissing && ' Enter your days absent to check them against the limits.'}</p></>
+            ) : daysMissing ? (
+              <><p className="text-lg font-bold text-primary">Enter your days absent</p><p className="text-sm text-muted-foreground mt-1">Fill in both day counts, or 0 if you were not away. The waiting time {result.waitOver ? 'has been over since' : 'ends on'} {result.eligibleDate}.</p></>
             ) : result.eligible ? (
               <><p className="text-lg font-bold text-green-800 dark:text-green-400">You meet the time rules checked here</p><p className="text-sm text-muted-foreground mt-1">Since {result.eligibleDate}. The Home Office decides.</p></>
             ) : result.waitOver ? (
@@ -155,9 +158,9 @@ export default function UKCitizenshipCalculator() {
             </tbody>
           </table>
 
-          <div className={`rounded-xl p-3 text-center text-sm ${result.absenceOk ? 'bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-400' : 'bg-destructive/10 text-destructive'}`}>
+          {!daysMissing && <div className={`rounded-xl p-3 text-center text-sm ${result.absenceOk ? 'bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-400' : 'bg-destructive/10 text-destructive'}`}>
             Absence: {a} / {result.rules.maxAbsence} days in {result.rules.years} years, {a12} / {MAX_ABSENCE_LAST_12M} in the last 12 months {result.absenceOk ? '(within limits)' : result.absenceOverlooked ? '(just over, but normally overlooked if you meet every other rule)' : '(over a limit)'}
-          </div>
+          </div>}
           <p className="text-xs text-muted-foreground">This calculator does not check breaks in your right to be here, whether your ILR has lapsed through more than 2 years away (5 for EU settled status, 4 for Swiss citizens), or your plans to stay. The Home Office decides every case.</p>
         </div>
       )}

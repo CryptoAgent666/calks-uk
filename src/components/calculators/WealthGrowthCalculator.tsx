@@ -62,7 +62,8 @@ export default function WealthGrowthCalculator() {
 
       {tooLong && <p className="text-sm text-destructive" role="alert">Enter 100 years or fewer.</p>}
 
-      {y > 0 && (
+      {growth.trim() === '' && <p className="text-sm text-muted-foreground" role="status">Enter a growth rate to see the result. It can be 0.</p>}
+      {growth.trim() !== '' && y > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Projected Wealth in {y} {y === 1 ? 'Year' : 'Years'}</p>

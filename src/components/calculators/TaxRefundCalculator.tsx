@@ -27,7 +27,6 @@ const REBATE_CHECKLIST = [
 ]
 
 function calculate(paidToDate: number, taxToDate: number, furtherIncome: number, region: Region, year: SaYearId) {
-  if (paidToDate <= 0 && taxToDate <= 0) return null
   const annualTotal = paidToDate + furtherIncome
   const due = annualTax(annualTotal, region, year)
   const refund = taxToDate - due
@@ -46,6 +45,8 @@ export default function TaxRefundCalculator() {
   const t = parseFloat(tax.replace(/[£,\s]/g, '')) || 0
   const f = Math.max(0, parseFloat(further.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(p, t, f, region, year), [p, t, f, region, year])
+  // A blank box is not a 0: no pay would read as a full refund, no tax as a debt to HMRC
+  const needsFigures = [paid, tax, further].some((v) => v.trim() === '')
 
   return (
     <div className="space-y-6">
@@ -86,7 +87,11 @@ export default function TaxRefundCalculator() {
         <button aria-pressed={region === 'scotland'} onClick={() => setRegion('scotland')} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${region === 'scotland' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border'}`}>Scotland</button>
       </div>
 
-      {result && (
+      {needsFigures && (
+        <p className="text-sm text-muted-foreground" role="status">Enter your pay, the tax deducted and any other taxable income to see the result. Type 0 where there is none.</p>
+      )}
+
+      {!needsFigures && result && (
         <div className="space-y-4 animate-fade-in-up">
           <div className={`rounded-2xl p-6 text-center ${result.refund > 0 ? 'bg-green-100/60 dark:bg-green-950/60' : 'bg-muted/50 border border-border'}`}>
             <p className="text-sm text-muted-foreground">
@@ -101,8 +106,11 @@ export default function TaxRefundCalculator() {
             </p>
             {f > 0 && current && (
               <p className="text-sm text-muted-foreground mt-2">
-                If the other income is pay from a new job, your new employer taxes it through your tax code and the difference normally works itself out in your payslips. No tax is taken from State Pension, Jobseeker&apos;s Allowance or company benefits when you get them, so HMRC collects that tax through a tax code or after the year ends.
+                If the other income is pay still to come, from this job or a new one, your employer taxes it through your tax code and the difference normally works itself out in your payslips. No tax is taken from State Pension, Jobseeker&apos;s Allowance or company benefits when you get them, so HMRC collects that tax through a tax code or after the year ends.
               </p>
+            )}
+            {current && f === 0 && result.refund > 0 && (
+              <p className="text-sm text-muted-foreground mt-2">This counts no more pay before 5 April 2027. Still working, or about to start a job? Add the pay to come to Other Taxable Income. Your tax-free allowance is spread over the year, so there is often nothing to claim yet.</p>
             )}
             {result.refund < 0 && !(f > 0 && current) && (
               <p className="text-sm text-muted-foreground mt-2">HMRC normally collects an underpayment of less than £3,000 by changing your tax code. For a larger amount, or if you have no wages or pension to take it from, it writes to you about how to pay.</p>

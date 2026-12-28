@@ -93,6 +93,7 @@ export default function WinterFuelPaymentCalculator() {
   const [inHomeSinceJune, setInHomeSinceJune] = useState(false)
 
   const inc = parseFloat(income.replace(/[£,\s]/g, '')) || 0
+  const needIncome = household !== 'pension-credit' && !/\d/.test(income)
   const badIncome = !/^[\d.]*$/.test(income.replace(/[£,\s]/g, ''))
   const result = useMemo(() => calculate(dob, household, inc, partner80, scotland, careHome, inHomeSinceJune), [dob, household, inc, partner80, scotland, careHome, inHomeSinceJune])
   const paymentName = scotland ? 'Pension Age Winter Heating Payment' : 'Winter Fuel Payment'
@@ -184,6 +185,8 @@ export default function WinterFuelPaymentCalculator() {
                       : <>It is too late to opt out for winter 2026/27, but you can opt out of 2027/28 now: online <strong>before 11:59pm on 19 September 2027</strong>, or by phone or post by 17 September. If HMRC collects through your tax code, do it before April 2027, when it starts taking back the 2027 payment in advance from people who have not opted out. You only need to opt out once.</>}
                   </p>
                 </div>
+              ) : needIncome ? (
+                <p className="rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">Enter your total income to see if you keep it. HMRC takes back the whole payment if your income is over {formatCurrency(INCOME_LIMIT)}.</p>
               ) : (
                 <div className="rounded-xl bg-green-100/60 dark:bg-green-950/60 p-4 text-sm text-green-800 dark:text-green-300">
                   <p className="font-semibold">{household === 'pension-credit' ? 'You keep it: the income test does not apply if you were entitled to one of these benefits in the qualifying week' : `You keep it: your income is at or below ${formatCurrency(INCOME_LIMIT)}`}</p>

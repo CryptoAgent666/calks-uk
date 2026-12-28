@@ -10,6 +10,9 @@ const PROCEEDS_LIMIT = 50_000 // disposals above this go on a return even with n
 interface Trade { buyPrice: string; sellPrice: string; quantity: string }
 
 const num = (s: string) => Math.max(0, parseFloat(s.replace(/[£,\s]/g, '')) || 0)
+// A row counts only once all three boxes are filled: a blank sale price would read as a total loss
+const isBlank = (t: Trade) => !t.buyPrice.trim() && !t.sellPrice.trim() && !t.quantity.trim()
+const isFull = (t: Trade) => Boolean(t.buyPrice.trim() && t.sellPrice.trim() && t.quantity.trim())
 const gainOf = (t: Trade) => (num(t.sellPrice) - num(t.buyPrice)) * num(t.quantity)
 
 function calculate(trades: Trade[], income: number) {
@@ -17,7 +20,7 @@ function calculate(trades: Trade[], income: number) {
   let totalLosses = 0
   let proceeds = 0
 
-  trades.forEach(t => {
+  trades.filter(isFull).forEach(t => {
     const gain = gainOf(t)
     proceeds += num(t.sellPrice) * num(t.quantity)
     if (gain > 0) totalGains += gain
@@ -47,6 +50,11 @@ export default function CryptoTaxCARFCalculator() {
   const updateTrade = (i: number, field: keyof Trade, value: string) => setTrades(trades.map((t, idx) => idx === i ? { ...t, [field]: value } : t))
 
   const result = useMemo(() => calculate(trades, num(income)), [trades, income])
+  // A blank box is not a 0: the income decides how much of the gain is taxed at 24%
+  const needsIncome = income.trim() === '' && result.taxableGain > 0
+
+  const none = !trades.some(isFull)
+  const partRows = trades.flatMap((t, i) => (!isFull(t) && !isBlank(t) ? [i + 1] : []))
 
   const field = (i: number, key: keyof Trade, label: string, width: string) => (
     <label className="flex items-center gap-1"><span className="text-xs text-muted-foreground">{label}</span><input type="text" inputMode="decimal" value={trades[i][key]} onChange={(e) => updateTrade(i, key, e.target.value)} aria-label={`${label}, disposal ${i + 1}`} className={`${width} rounded-lg border border-input bg-background px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring`} /></label>
@@ -64,11 +72,12 @@ export default function CryptoTaxCARFCalculator() {
               {field(i, 'buyPrice', 'Cost £', 'w-24')}
               {field(i, 'sellPrice', 'Sold £', 'w-24')}
               {field(i, 'quantity', 'Coins', 'w-24')}
-              <span className={`text-sm font-medium w-24 text-right ${gain >= 0 ? 'text-green-600' : 'text-destructive'}`}>{formatCurrency(gain)}</span>
+              <span className={`text-sm font-medium w-24 text-right ${!isFull(t) ? 'text-muted-foreground' : gain >= 0 ? 'text-green-600' : 'text-destructive'}`}>{isFull(t) ? formatCurrency(gain) : 'Not counted'}</span>
               <button type="button" onClick={() => removeTrade(i)} aria-label={`Remove disposal ${i + 1}`} className="px-2 py-1.5 rounded-lg bg-muted hover:bg-destructive/10 text-xs">x</button>
             </div>
           )
         })}
+        {partRows.length > 0 && <p className="text-sm text-muted-foreground" role="status">Disposal {partRows.join(', ')}: fill in the cost, the price and the number of coins. A row counts once all three are there. Type 0 if the coins cost you nothing.</p>}
         <p className="text-xs text-muted-foreground">Prices are per coin. For the cost, use the average cost of your pool of that coin, or the price you paid for coins bought the same day or in the 30 days after the sale.</p>
       </div>
 
@@ -81,12 +90,22 @@ export default function CryptoTaxCARFCalculator() {
         </div>
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">Capital Gains Tax for 2026/27</p>
-          <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.cgt)}</p>
-          {result.taxableGain > 0 && <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.atBasic)} at 18% and {formatCurrency(result.atHigher)} at 24%</p>}
+          {none
+            ? <p className="text-sm text-muted-foreground mt-1">Fill in at least one disposal to see the tax.</p>
+            : needsIncome
+            ? <p className="text-sm text-muted-foreground mt-1" role="status">Enter your income to see the tax. Type 0 if you have none.</p>
+            : <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.cgt)}</p>}
+          {result.taxableGain > 0 && !needsIncome && <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.atBasic)} at 18% and {formatCurrency(result.atHigher)} at 24%</p>}
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          <p>{result.mustReport
-            ? 'These disposals need to be reported to HMRC, because your gains before losses are over £3,000 or your proceeds are over £50,000.'
+          <p>{none
+            ? 'Once a disposal is filled in, this box says whether you have to report it to HMRC.'
+            : result.taxableGain > 0
+            ? 'You have tax to pay, so these disposals need to be reported to HMRC.'
+            : result.totalGains > CGT_ALLOWANCE
+            ? 'No tax is due, but only because of your losses, and a loss counts only once you have claimed it. Put the gains and the losses on your tax return or, if you do not file one, write to HMRC, within 4 years of the end of the tax year.'
+            : result.mustReport
+            ? 'No tax is due. If you are registered for Self Assessment you still report these disposals, because your proceeds are over £50,000. If you are not registered, you report only to claim a loss.'
             : 'On these figures alone you do not have to report, unless you want to claim a loss or have other gains this tax year.'}</p>
         </div>
         <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">

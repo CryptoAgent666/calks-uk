@@ -116,6 +116,7 @@ export default function ChildcareCostCalculator() {
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.finalCost)}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyCost)}/month</p>
           </div>
+          {!(parseFloat(hours) && parseFloat(weeks) && parseInt(children)) && <p className="text-xs text-muted-foreground">Boxes left empty or at 0 are counted as {[!parseFloat(hours) && '50 hours a week', !parseFloat(weeks) && '50 weeks a year', !parseInt(children) && '1 child'].filter(Boolean).join(', ')}.</p>}
           {result.totalSaving > 0 && (
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center">
               <p className="text-xs text-muted-foreground">Total Saving from Govt Support</p>

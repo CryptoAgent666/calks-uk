@@ -113,6 +113,11 @@ export default function VatFlatRateCalculator() {
               Zero-rated and exempt sales are part of your turnover, so they cannot be more than it. This result counts {formatCurrency(t)} of them. Check both figures.
             </p>
           )}
+          {inputVat.trim() === '' && (
+            <p className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="status">
+              The input VAT box is blank and counts as £0. Enter the VAT you could reclaim, or this result makes the flat rate look better than it is.
+            </p>
+          )}
           {OFTEN_NO_VAT.includes(sector) && noVat.trim() === '' && (
             <p className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="status">
               Sales in this trade are often zero-rated or exempt. Enter them above (0 if you have none), or this result makes the flat rate look better than it is.

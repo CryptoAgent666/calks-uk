@@ -64,6 +64,7 @@ export default function EnergyBillCalculator() {
   ]
   // A blank rate is not 0p: ask for it. A typed 0 is fine (a tariff with no standing charge)
   const blankRate = ownRates && rateFields.some(([key]) => rateText(key).trim() === '')
+  const blankUse = elec.trim() === '' || (!noGas && gas.trim() === '')
 
   return (
     <div className="space-y-6">
@@ -113,7 +114,9 @@ export default function EnergyBillCalculator() {
       </div>
 
       <div className="space-y-4 animate-fade-in-up">
-        {blankRate ? (
+        {blankUse ? (
+          <div className="rounded-xl border border-border p-4 text-center text-sm">Enter your {noGas ? 'electricity use' : 'electricity and gas use'} for the year to see the total. If you used none, enter 0.</div>
+        ) : blankRate ? (
           <div className="rounded-xl border border-border p-4 text-center text-sm">Fill in every rate from your bill to see the total. If your tariff has no standing charge, enter 0.</div>
         ) : (<>
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
@@ -140,7 +143,7 @@ export default function EnergyBillCalculator() {
         </>)}
 
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
-          {ownRates && !blankRate && <p>The result uses your own rates. For comparison:</p>}
+          {ownRates && !blankRate && !blankUse && <p>The result uses your own rates. For comparison:</p>}
           <p className="font-medium text-foreground">Ofgem price cap rates, 1 October to 31 December 2026 ({PAY_LABEL[pay]}, GB average):</p>
           <p>Electricity: {cap.elecUnit.toFixed(2)}p/kWh + {cap.elecStanding.toFixed(2)}p/day standing charge</p>
           {!noGas && <p>Gas: {cap.gasUnit.toFixed(2)}p/kWh + {cap.gasStanding.toFixed(2)}p/day standing charge</p>}

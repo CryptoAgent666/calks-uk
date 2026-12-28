@@ -79,6 +79,11 @@ export default function StandingChargeSavingsCalculator() {
     hasGas,
   ), [elec, gas, elecRate, gasRate, elecKwh, gasKwh, elecCut, gasCut, elecPremium, gasPremium, hasGas])
 
+  // Blank is not 0: a missing use, cut or extra would turn a cost into a saving. A typed 0 is fine
+  const empty = (boxes: string[]) => boxes.some((v) => v.trim() === '')
+  const noStanding = empty(hasGas ? [elec, gas] : [elec])
+  const missing = noStanding || empty([elecRate, elecKwh, elecCut, elecPremium, ...(hasGas ? [gasRate, gasKwh, gasCut, gasPremium] : [])])
+
   const saves = result.net > 0.005
   const costs = result.net < -0.005
 
@@ -113,19 +118,19 @@ export default function StandingChargeSavingsCalculator() {
       </div>
 
       <div className="space-y-4 animate-fade-in-up">
-        <div className="rounded-2xl bg-muted/50 p-6 text-center">
+        {!noStanding && <div className="rounded-2xl bg-muted/50 p-6 text-center">
           <p className="text-sm text-muted-foreground">Annual Standing Charges</p>
           <p className="text-3xl font-bold mt-1">{formatCurrency(result.annualStanding)}</p>
           <p className="text-sm text-muted-foreground mt-1">{result.dailyTotal.toFixed(2)}p a day, {formatCurrency(result.monthlyStanding)}/month, paid even with zero usage</p>
-        </div>
-        <div className={`rounded-xl p-4 text-center ${saves ? 'bg-green-100 dark:bg-green-950' : 'bg-muted/50'}`}>
+        </div>}
+        {missing ? <p className="text-sm text-muted-foreground" role="status">Fill in every box to compare the two tariffs. Enter 0 where there is no charge, cut or extra.</p> : <div className={`rounded-xl p-4 text-center ${saves ? 'bg-green-100 dark:bg-green-950' : 'bg-muted/50'}`}>
           <p className="text-sm text-muted-foreground">Lower standing charge tariff at your usage</p>
           <p className={`text-xl font-bold ${saves ? 'text-green-700 dark:text-green-400' : ''}`}>
             {saves ? `Saves ${formatCurrency(result.net)}/year` : costs ? `Costs ${formatCurrency(-result.net)}/year more` : 'Costs the same'}
           </p>
           <p className="text-sm text-muted-foreground mt-1">Bill {formatCurrency(result.currentBill)} now, {formatCurrency(result.newBill)} on the lower standing charge tariff</p>
-        </div>
-        <table className="w-full text-sm">
+        </div>}
+        <table hidden={missing} className="w-full text-sm">
           <thead><tr className="border-b border-border"><td className="py-2"></td><th className="text-right py-2 font-medium text-muted-foreground">Electricity</th>{result.g && <th className="text-right py-2 font-medium text-muted-foreground">Gas</th>}</tr></thead>
           <tbody>
             <tr className="border-b border-border/50"><td className="py-2">Standing charge now</td><td className="text-right tabular-nums">{formatCurrency(result.e.standingYear)}</td>{result.g && <td className="text-right tabular-nums">{formatCurrency(result.g.standingYear)}</td>}</tr>

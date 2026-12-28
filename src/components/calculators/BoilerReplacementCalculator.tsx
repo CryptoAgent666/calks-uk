@@ -37,6 +37,7 @@ export default function BoilerReplacementCalculator() {
   const g = parseFloat(gasBill.replace(/[£,\s]/g, '')) || 0
   const sc = parseFloat(standing.replace(/[£,\s]/g, '')) || 0
   const q = parseFloat(quote.replace(/[£,\s]/g, '')) || 0
+  const missing = gasBill.trim() === '' || standing.trim() === '' // blank is not £0
   const result = useMemo(() => calculate(type, oldEff, g, sc, q), [type, oldEff, g, sc, q])
 
   return (
@@ -49,7 +50,8 @@ export default function BoilerReplacementCalculator() {
         <div><label htmlFor="boiler-quote" className="block text-sm font-medium mb-2">Your Quote (optional)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="boiler-quote" type="text" inputMode="numeric" value={quote} placeholder={String(INSTALL_COSTS[type])} onChange={(e) => setQuote(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div></div>
       </div>
 
-      <div className="space-y-4 animate-fade-in-up">
+      {missing && <p className="text-sm text-muted-foreground" role="status">Enter your annual gas bill and its standing charge to see the saving and the payback time.</p>}
+      {!missing && <div className="space-y-4 animate-fade-in-up">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="rounded-xl bg-destructive/10 p-4 text-center"><p className="text-xs text-muted-foreground">{q > 0 ? 'Your Quote' : 'Typical Cost Fitted'}</p><p className="text-xl font-bold text-destructive">{formatCurrency(result.installCost)}</p></div>
           <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Annual Saving</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(result.annualSaving)}</p></div>
@@ -61,7 +63,7 @@ export default function BoilerReplacementCalculator() {
           <p className="mt-1">The saving applies to the {formatCurrency(result.unitCost)} spent on gas units, not the standing charge, which you pay whatever the boiler. New annual bill: about {formatCurrency(result.newBill)}. Default standing charge: 29.68p a day at the Ofgem cap from 1 October 2026.</p>
           {q <= 0 && <p className="mt-1">The cost is a typical price for a straight swap.{type === 'combi' ? ' Published averages for a fitted gas combi in 2026 are about £2,300 to £3,000.' : ' Checkatrade put a new system or regular boiler at about £3,000 fitted in March 2026. A new hot water cylinder is extra.'} Type in your own quote for a better answer.</p>}
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

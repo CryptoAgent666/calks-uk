@@ -102,6 +102,9 @@ export default function TeachersPensionCalculator() {
         <div><label className="block text-sm font-medium mb-2">Age You Take the Pension</label><select value={String(takeAt)} onChange={(e) => setAgeChoice(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Age You Take the Pension">{Array.from({ length: npa - FIRST_AGE + 1 }, (_, i) => FIRST_AGE + i).map((a) => <option key={a} value={a}>{a}</option>)}</select><p className="text-xs text-muted-foreground mt-1">{takeAt - tr >= 18 ? `Assumes you are ${takeAt - tr} now and teach until this age` : 'Years to Retirement is too long for this age'}</p></div>
       </div>
 
+      {(years.trim() === '' || toRetire.trim() === '') && (
+        <p className="text-sm text-muted-foreground" role="status">A blank years box counts as 0. Fill in both to see your full pension.</p>
+      )}
       {s > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">

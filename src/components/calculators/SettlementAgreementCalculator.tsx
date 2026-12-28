@@ -75,6 +75,10 @@ export default function SettlementAgreementCalculator() {
   const region: TaxRegion = nation === 'scotland' ? 'scotland' : 'ruk'
   const weeklyCap = nation === 'ni' ? 783 : 751
   const noticePaid = noticePaidRaw !== 'no'
+  // Statutory redundancy pay needs both, but under 2 years there is none at any age. A typed 0 still counts
+  const ask = isRedundancy && (years.trim() === '' || (parseInt(years) >= 2 && age.trim() === ''))
+    ? 'Enter your age and years of service to see the settlement. Statutory redundancy pay depends on both.'
+    : notice.trim() === '' ? 'Enter the weeks of notice you will not work to see the settlement. Use 0 if you will work all of it.' : ''
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const y = parseInt(years) || 0
   const a = parseInt(age) || 0
@@ -101,7 +105,8 @@ export default function SettlementAgreementCalculator() {
         <div><label className="block text-sm font-medium mb-2">Ex-gratia Offered</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={exGratia} onChange={(e) => setExGratia(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Ex-gratia Offered" /></div></div>
       </div>
 
-      {s > 0 && (
+      {s > 0 && ask && <p className="text-sm text-muted-foreground" role="status">{ask}</p>}
+      {s > 0 && !ask && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Estimated Net Settlement</p>

@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency } from '@/utils'
+import CalcTabs from '@/components/CalcTabs'
+import HelpWithFees, { HELP_WITH_FEES_START } from './HelpWithFees'
 
 // Civil court fees England & Wales (EX50; issue fees checked against gov.uk/make-court-claim-for-money/court-fees, 27 Sep 2026)
 const MONEY_CLAIM_FEES: ({ upTo: number; fee: number } | { upTo: number; feePct: number })[] = [
@@ -65,8 +67,9 @@ export default function CourtFeeCalculator() {
   const [days, setDays] = useState('')
   const overdue = Math.max(parseInt(days.replace(/[,\s]/g, '')) || 0, 0)
   const result = useMemo(() => calculate(val, overdue), [val, overdue])
+  const [help, setHelp] = useState(HELP_WITH_FEES_START)
 
-  return (
+  const fees = (
     <div className="space-y-6">
       <div>
         <label className="block text-sm font-medium mb-2">Claim Amount</label>
@@ -96,10 +99,20 @@ export default function CourtFeeCalculator() {
             {result.interest > 0 && <p className="mb-1">Interest at 8% for {overdue.toLocaleString('en-GB')} {overdue === 1 ? 'day' : 'days'}: {formatCurrency(result.interest)}. The issue fee is worked out on {formatCurrency(result.claimAmount)}, the debt plus the interest.</p>}
             <p className="mb-1">The hearing fee is due only if the claim is defended and gets a hearing date. An injury claim can leave the small claims track below £10,000, and its hearing fee is then £619.</p>
             <p>Court fees for money claims in England & Wales. The same fees apply online (Money Claim Online) and on paper. Fees differ for other claim types.</p>
-            <p className="mt-1">Help with Fees may reduce or waive the fee on benefits or a low income: full help with gross monthly income up to £1,420 single or £2,130 for a couple, plus allowances for children, some help above that depending on the fee, and savings under the limit for your fee (£4,250 for fees up to £1,420). If you win, the court can order the other side to repay your fees. This calculator does not check eligibility.</p>
+            <p className="mt-1">On a low income or certain benefits you may pay less or nothing: <a href="#help-with-fees" className="text-primary underline">check Help with Fees</a>. If you win, the court can order the other side to repay your fees.</p>
           </div>
         </div>
       )}
     </div>
+  )
+
+  return (
+    <CalcTabs
+      label="Court fee calculators"
+      tabs={[
+        { id: 'court-fee', label: 'Court Fee', render: () => fees },
+        { id: 'help-with-fees', label: 'Help with Fees', render: () => <HelpWithFees value={help} onChange={setHelp} issueFee={val > 0 ? result.issueFee : 0} /> },
+      ]}
+    />
   )
 }

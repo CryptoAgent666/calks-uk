@@ -68,6 +68,7 @@ export default function CarLeaseVsBuyCalculator() {
   const [electric, setElectric] = useState(false)
 
   const p = parseFloat(price.replace(/[£,\s]/g, '')) || 0
+  const needed = [parseFloat(leaseM) > 0 ? '' : 'monthly lease rental', rate.trim() === '' && (parseFloat(buyDep.replace(/[£,\s]/g, '')) || 0) < p ? 'APR (0 for interest-free finance)' : ''].filter(Boolean)
   const result = useMemo(() => calculate(p, parseFloat(leaseM)||0, Math.min(120, parseInt(leaseT)||36), parseFloat(leaseDep.replace(/[£,\s]/g, ''))||0, parseFloat(buyDep.replace(/[£,\s]/g, ''))||0, Math.min(100, parseFloat(rate)||0), Math.min(120, parseInt(finTerm)||36), dep.trim() === '' ? 20 : Math.min(100, Math.max(0, parseFloat(dep) || 0)), electric, parseFloat(balloon.replace(/[£,\s]/g, ''))||0), [p, leaseM, leaseT, leaseDep, buyDep, rate, finTerm, dep, electric, balloon])
 
   return (
@@ -88,8 +89,10 @@ export default function CarLeaseVsBuyCalculator() {
         <div className="col-span-2 sm:col-span-4"><label className="block text-sm font-medium mb-2">Final Payment (PCP)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={balloon} onChange={(e) => setBalloon(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Final Payment (PCP)" /></div><p className="text-xs text-muted-foreground mt-1">The optional or balloon payment on a PCP quote. Leave at 0 for hire purchase</p></div>
       </div>
 
-      {p > 0 && (
+      {p > 0 && needed.length > 0 && <p className="text-sm text-muted-foreground">Enter the {needed.join(' and the ')} to compare the two.</p>}
+      {p > 0 && needed.length === 0 && (
         <div className="space-y-4 animate-fade-in-up">
+          {[leaseT, finTerm, dep].some((v) => v.trim() === '') && <p className="text-xs text-muted-foreground">An empty term counts as 36 months and empty depreciation as 20% a year.</p>}
           <div className="grid grid-cols-2 gap-4">
             <div className={`rounded-2xl p-5 text-center ${result.leaseBetter ? 'bg-green-100 dark:bg-green-950 border-2 border-green-300 dark:border-green-800' : 'border border-border'}`}>
               <p className="text-sm font-medium">Lease</p>

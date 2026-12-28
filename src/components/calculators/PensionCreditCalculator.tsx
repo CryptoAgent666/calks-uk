@@ -76,6 +76,8 @@ export default function PensionCreditCalculator() {
   const result = useMemo(() => calculate(single, i, p, hasSavings, hasSavings ? s : 0, disabledCount, carers, savingsCreditAge), [single, i, p, hasSavings, s, disabledCount, carers, savingsCreditAge])
   // A couple qualifies only if both have reached State Pension age, or one gets Housing Benefit for people over that age
   const coupleBlocked = !single && coupleAge === 'blocked'
+  // An empty box is not £0 (a typed 0 is)
+  const needed = [['State Pension', pension], ['other weekly income', income], ['savings', hasSavings ? savings : '0']].filter(([, text]) => !/\d/.test(text)).map(([label]) => label)
 
   return (
     <div className="space-y-6">
@@ -109,9 +111,11 @@ export default function PensionCreditCalculator() {
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={savingsCreditAge} onChange={(e) => setSavingsCreditAge(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">{single ? 'Reached State Pension age before 6 April 2016 (Savings Credit)' : 'We both reached State Pension age before 6 April 2016, or one of us did and we have had Savings Credit without a break since before then (Savings Credit)'}</span></label>
       </div>
 
-      <div className={`rounded-2xl p-6 text-center ${result.eligible && !coupleBlocked ? 'bg-green-100 dark:bg-green-950' : 'bg-muted/50'}`}>
+      <div className={`rounded-2xl p-6 text-center ${result.eligible && !coupleBlocked && needed.length === 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-muted/50'}`}>
         {coupleBlocked ? (
           <p className="text-lg font-medium text-muted-foreground">A couple can usually get Pension Credit only if both partners have reached State Pension age, or one of them gets Housing Benefit for people over State Pension age</p>
+        ) : needed.length > 0 ? (
+          <p className="text-sm text-muted-foreground">Enter your {needed.join(' and ')} to see an amount. Type 0 if you have none.</p>
         ) : result.eligible ? (
           <>
             <p className="text-sm text-muted-foreground">Estimated Weekly Pension Credit</p>
@@ -125,6 +129,7 @@ export default function PensionCreditCalculator() {
       </div>
 
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
+        {single && <p className="mb-1">This assumes you have reached <a href="/calculator/state-pension-age-calculator/" className="text-primary underline">State Pension age</a>. Below it you cannot get Pension Credit.</p>}
         <p>Guarantee Credit tops up weekly income to {formatCurrency(single ? SINGLE_GUARANTEE : COUPLE_GUARANTEE)}{single ? ' (single)' : ' (couple)'}.</p>
         <p className="mt-1">No upper savings limit (unlike Universal Credit). Savings over £10,000: £1/week deemed income for every £500 or part of £500.</p>
         <p className="mt-1">Savings Credit treats all income entered as qualifying, although a few benefits such as incapacity benefit and maternity allowance do not count. This estimate leaves out extra amounts for children and young people and for housing costs such as ground rent or service charges, so you may still qualify even if it shows nothing.</p>

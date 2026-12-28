@@ -67,7 +67,7 @@ function calculate(monthlyNet: number, years: number, growthRate: number, relief
     pensionNet,
     isaPot,
     isaNet,
-    pensionAdvantage: pensionNet - isaNet,
+    pensionAdvantage: Math.round((pensionNet - isaNet) * 100) / 100,
   }
 }
 
@@ -88,6 +88,8 @@ export default function PensionVsIsaCalculator() {
   const y = Math.min(60, Math.max(0, yearsInput(years) || 0))
   const g = Math.min(100, Math.max(0, parseFloat(growth) || 0))
   const rt = Math.min(60, Math.max(0, parseFloat(retirementRate) || 0)) / 100
+  // An empty rate must not count as 0% tax or 0% growth
+  const missing = growth.trim() === '' || retirementRate.trim() === ''
   const result = useMemo(() => calculate(a, y, g, bandDef.relief, rt, em), [a, y, g, bandDef.relief, rt, em])
 
   const changeRegion = (r: Region) => {
@@ -103,13 +105,14 @@ export default function PensionVsIsaCalculator() {
         <div><label className="block text-sm font-medium mb-2">Monthly Amount (net cost to you)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Monthly Amount (net cost to you)" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Employer pays into the pension (a month)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={employer} onChange={(e) => setEmployer(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Employer pays into the pension (a month)" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Years</label><input type="number" min="1" max="40" value={years} onChange={(e) => setYears(e.target.value)} className={inputClass} aria-label="Years" /></div>
-        <div><label className="block text-sm font-medium mb-2">Growth (% a year)</label><input type="number" min="0" max="12" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className={inputClass} aria-label="Growth (% a year)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Growth (% a year, after charges)</label><input type="number" min="0" max="12" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className={inputClass} aria-label="Growth (% a year, after charges)" /></div>
         <div><label className="block text-sm font-medium mb-2">Where you pay Income Tax</label><select value={region} onChange={(e) => changeRegion(e.target.value as Region)} className={inputClass} aria-label="Where you pay Income Tax"><option value="ruk">England, Wales or NI</option><option value="scotland">Scotland</option></select></div>
         <div><label className="block text-sm font-medium mb-2">Tax Band (now)</label><select value={bandDef.value} onChange={(e) => setBand(e.target.value)} className={inputClass} aria-label="Tax Band (now)">{bands.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}</select></div>
         <div><label className="block text-sm font-medium mb-2">Tax rate in retirement (%)</label><input type="number" min="0" max="48" step="1" value={retirementRate} onChange={(e) => setRetirementRate(e.target.value)} className={inputClass} aria-label="Tax rate in retirement (%)" /></div>
       </div>
 
-      {a > 0 && y > 0 && (
+      {a > 0 && y > 0 && missing && <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">Enter a growth rate and the tax rate you expect to pay in retirement (0 if you expect to pay none).</p>}
+      {a > 0 && y > 0 && !missing && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-4">
             <div className={`rounded-2xl p-6 text-center ${result.pensionAdvantage > 0 ? 'bg-green-100 dark:bg-green-950 border-2 border-green-300 dark:border-green-800' : 'border border-border'}`}>
@@ -118,20 +121,26 @@ export default function PensionVsIsaCalculator() {
               <p className="text-xs text-muted-foreground mt-1">Pot: {formatCurrency(result.pensionPot)}</p>
               {result.pensionAdvantage > 0 && <span className="inline-block mt-2 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Better by {formatCurrency(result.pensionAdvantage)}</span>}
             </div>
-            <div className={`rounded-2xl p-6 text-center ${result.pensionAdvantage <= 0 ? 'bg-green-100 dark:bg-green-950 border-2 border-green-300 dark:border-green-800' : 'border border-border'}`}>
+            <div className={`rounded-2xl p-6 text-center ${result.pensionAdvantage < 0 ? 'bg-green-100 dark:bg-green-950 border-2 border-green-300 dark:border-green-800' : 'border border-border'}`}>
               <p className="text-sm font-medium">ISA</p>
               <p className="text-2xl font-bold mt-1">{formatCurrency(result.isaNet)}</p>
               <p className="text-xs text-muted-foreground mt-1">All tax-free</p>
-              {result.pensionAdvantage <= 0 && <span className="inline-block mt-2 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Better by {formatCurrency(-result.pensionAdvantage)}</span>}
+              {result.pensionAdvantage < 0 && <span className="inline-block mt-2 text-xs bg-green-700 text-white px-2 py-0.5 rounded-full">Better by {formatCurrency(-result.pensionAdvantage)}</span>}
             </div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm space-y-1">
             <p>Gross pension contribution: <strong>{formatCurrency(result.pensionMonthly)}</strong> a month ({formatCurrency(a)} from you plus {formatCurrency(result.reliefMonthly)} of tax relief at {Number((bandDef.relief * 100).toFixed(1))}%{em > 0 ? `, plus ${formatCurrency(em)} from your employer` : ''}).</p>
             <p>Tax-free lump sum: {formatCurrency(result.pensionLumpSum)}. Tax on the rest at {Math.round(rt * 100)}%: {formatCurrency(result.pensionTax)}.</p>
+            <p>Counted over {+y.toFixed(2)} {y === 1 ? 'year' : 'years'} at {g}% a year. The totals are in the money of that time, not in today&apos;s prices.</p>
           </div>
           {a * 12 > ISA_ALLOWANCE && (
             <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950 p-4 text-sm">
               <p>{formatCurrency(a * 12)} a year is more than the £20,000 ISA allowance, so the ISA side could not take all of it in one tax year.</p>
+            </div>
+          )}
+          {bandDef.value === 'taper' && (a + result.reliefMonthly) * 12 > 25_140 && (
+            <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950 p-4 text-sm">
+              <p>Only income between £100,000 and £125,140 gets {Number((bandDef.relief * 100).toFixed(1))}% relief, which is £25,140 a year at most. Your own gross contribution here is {formatCurrency((a + result.reliefMonthly) * 12)} a year, so part of it gets a lower rate and the pension figure above is too high.</p>
             </div>
           )}
           {result.pensionAnnualGross > ANNUAL_ALLOWANCE && (

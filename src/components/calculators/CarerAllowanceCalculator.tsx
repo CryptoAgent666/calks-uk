@@ -109,10 +109,14 @@ export default function CarerAllowanceCalculator() {
   const [pension, setPension] = useState('0')
   const [scotland, setScotland] = useState(false)
 
-  const h = Math.min(168, Math.max(0, parseInt(hours) || 0)) // a week has 168 hours
+  const h = hours.trim() === '' ? 35 : Math.min(168, Math.max(0, parseInt(hours) || 0)) // a week has 168 hours; an empty box is asked for below
   const e = num(earnings)
   const p = num(pension)
   const result = useMemo(() => calculate(h, e, benefit, studying, p, scotland), [h, e, benefit, studying, p, scotland])
+  const needHours = hours.trim() === ''
+  const needEarnings = !/\d/.test(earnings)
+  // Ask only when the empty box decides the answer: other bars already give a firm no
+  const ask = (needHours || needEarnings) && calculate(needHours ? 35 : h, e, benefit, studying, p, scotland).qualifies
   const benefitName = scotland ? 'Carer Support Payment' : "Carer's Allowance"
 
   return (
@@ -128,8 +132,10 @@ export default function CarerAllowanceCalculator() {
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={studying} onChange={(e) => setStudying(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I am in full-time education, or study 21 hours a week or more</span></label>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(e) => setScotland(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">I live in Scotland</span></label>
 
-      <div className={`rounded-2xl p-6 text-center ${result.qualifies ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>
-        {result.qualifies ? (
+      <div className={`rounded-2xl p-6 text-center ${ask ? 'bg-muted/50' : result.qualifies ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>
+        {ask ? (
+          <p className="text-sm text-muted-foreground">Enter your {needHours ? 'hours of caring a week' : ''}{needHours && needEarnings ? ' and ' : ''}{needEarnings ? 'net weekly earnings' : ''} to see if you qualify.{needEarnings ? ' Type 0 if you do not earn.' : ''}</p>
+        ) : result.qualifies ? (
           result.weeklyCA > 0 ? (
             <>
               <p className="text-sm text-muted-foreground">You may qualify for {benefitName}</p>

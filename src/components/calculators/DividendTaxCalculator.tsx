@@ -72,6 +72,8 @@ export default function DividendTaxCalculator() {
   const d = parseFloat(dividends.replace(/[£,\s]/g, '')) || 0
   const o = Math.max(0, parseFloat(otherIncome.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(d, o, year, region), [d, o, year, region])
+  // A blank box is not a 0: the other income decides the rate, and over £100,000 even £500 of dividends costs tax
+  const needsOther = otherIncome.trim() === '' && d > 0
 
   return (
     <div className="space-y-6">
@@ -82,6 +84,7 @@ export default function DividendTaxCalculator() {
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span>
             <input id="div-amount" type="text" inputMode="numeric" value={dividends} onChange={(e) => setDividends(e.target.value)} placeholder="30,000" className="w-full rounded-xl border border-input bg-background px-8 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total Dividends" />
           </div>
+          <p className="text-xs text-muted-foreground mt-1">Leave out dividends from shares in an ISA or a pension: they are tax-free</p>
         </div>
         <div>
           <label htmlFor="div-other" className="block text-sm font-medium mb-2">Other Income (salary, etc.)</label>
@@ -100,7 +103,10 @@ export default function DividendTaxCalculator() {
       </div>
       <ScottishToggle region={region} onChange={setRegion} note="changes the tax on your other income, not on dividends" />
 
-      {d > 0 && (
+      {needsOther && (
+        <p className="text-sm text-muted-foreground" role="status">Enter your other income to see the tax on your dividends. Type 0 if you have none.</p>
+      )}
+      {d > 0 && !needsOther && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Dividends</p><p className="text-lg font-bold">{formatCurrency(result.dividends)}</p></div>

@@ -97,7 +97,7 @@ export default function MacroCalculator() {
           {/* rounded down so a value just under the line never shows as 18.5 */}
           {result.underweightNoPlan && <p className="mt-2 text-muted-foreground">Your BMI is about {(Math.floor(result.bmi * 10) / 10).toFixed(1)}, which is underweight: the healthy range starts at {BMI_LOW}. {goal === 'gain'
             ? 'At a BMI this low, eating much more needs medical support, because the body can react badly after a time of eating very little.'
-            : 'So no calorie or macro target is shown for losing weight or staying at this weight.'} If you are worried about your weight or the way you eat, Beat, the eating disorder charity, has a confidential helpline on 0808 801 0677.</p>}
+            : 'So no calorie or macro target is shown for losing weight or staying at this weight.'} If you are worried about your weight or the way you eat, Beat, the eating disorder charity, has confidential helplines: 0808 801 0677 (England), 0808 801 0432 (Scotland), 0808 801 0433 (Wales) and 0808 801 0434 (Northern Ireland).</p>}
           {result.veryLowTarget && <p className="mt-2 text-muted-foreground">This would fall under {VERY_LOW_CALORIES.toLocaleString('en-GB')} kcal a day. NICE says diets of 800 to 1,200 kcal should only be used with support from a specialist weight management service.{goal === 'lose' && !result.underweightNoPlan && <> The <a href="/calculator/weight-loss-calculator/" className="text-primary underline">weight loss calculator</a> shows whether a slower rate keeps you above that.</>}</p>}
         </div>
       )}
@@ -115,7 +115,7 @@ export default function MacroCalculator() {
             <div className="rounded-xl bg-blue-100 dark:bg-blue-950 p-4 text-center"><p className="text-xs text-muted-foreground">Fat ({result.fat.pct}%)</p><p className="text-2xl font-bold text-blue-700 dark:text-blue-400">{result.fat.grams}g</p><p className="text-xs text-muted-foreground">{result.fat.cals} kcal</p></div>
           </div>
           {result.healthyAndLosing && (
-            <p className="text-sm text-destructive" role="alert">Your BMI is {(Math.floor(result.bmi * 10) / 10).toFixed(1)}, already in the healthy range of {BMI_LOW} to {BMI_TOP}{result.bmi > BMI_TOP_LOWER ? ` (up to ${BMI_TOP_LOWER} for people of South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background)` : ''}, so you may not need to lose weight for your health. Under {weightAtBmi(BMI_LOW, h).toFixed(1)} kg ({stLb(weightAtBmi(BMI_LOW, h))}) you would be underweight at your height.</p>
+            <p className="text-sm text-destructive" role="alert">Your BMI is {(Math.floor(result.bmi * 10) / 10).toFixed(1)}, already in the healthy range of {BMI_LOW} to {BMI_TOP}{result.bmi > BMI_TOP_LOWER ? ` (up to ${BMI_TOP_LOWER} for people of South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background)` : ''}, so you may not need to lose weight for your health. Under {weightAtBmi(BMI_LOW, h).toFixed(1)} kg ({stLb(weightAtBmi(BMI_LOW, h), Math.ceil)}) you would be underweight at your height.</p>
           )}
           {result.underweight && (
             <p className="text-sm text-destructive" role="alert">Your BMI is about {(Math.floor(result.bmi * 10) / 10).toFixed(1)}, which is underweight. The NHS suggests gaining gradually, by adding around 300 to 500 calories a day. Speak to a GP first if you have lost weight without trying, or control what you eat to cope with your feelings.</p>
@@ -130,7 +130,7 @@ export default function MacroCalculator() {
       )}
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
         <p>For adults only. Do not use this if you are pregnant or breastfeeding, or have or have had an eating disorder. Talk to a GP first if you have kidney disease or another medical condition, or take medicine for diabetes or blood pressure: eating less, or fewer carbohydrates, can mean your dose needs to change, and with insulin or tablets such as gliclazide it can cause a hypo.</p>
-        <p>Beat, the eating disorder charity, has a confidential helpline on 0808 801 0677.</p>
+        <p>Beat, the eating disorder charity, has confidential helplines: 0808 801 0677 (England), 0808 801 0432 (Scotland), 0808 801 0433 (Wales) and 0808 801 0434 (Northern Ireland).</p>
       </div>
       <p className="text-xs text-muted-foreground">Calories use the Mifflin-St Jeor equation. Protein is set by bodyweight at 1.0 to 1.6 g/kg, a working figure rather than an official target; fat is 30% of calories and carbohydrate takes the rest.</p>
     </div>

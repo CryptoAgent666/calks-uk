@@ -253,6 +253,9 @@ export default function DegreeClassificationCalculator() {
           <p className="text-sm text-muted-foreground">Weighted average on the marks entered</p>
           <p className="text-3xl font-bold text-primary mt-1">{avg !== null ? `${avg.toFixed(2)}%` : 'Enter some marks'}</p>
           {band && <p className="text-lg font-semibold mt-1">{band.label}</p>}
+          {avg !== null && LEVELS.map((lvl, n) => weightPct[n] > 0 && summaries[n].average === null && (
+            <p key={lvl} className="text-sm text-muted-foreground mt-1">Level {lvl} has no marks yet, so its {weightPct[n].toFixed(0)}% of the degree is left out of this figure.</p>
+          ))}
           {avg !== null && next && (
             <p className="text-sm text-muted-foreground mt-1">
               {next.distance.toFixed(2)} marks below the {next.band.short} boundary ({next.band.min}%)

@@ -35,14 +35,18 @@ function calculate(lastPeriod: string, cycleLength: number) {
   })
 
   const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
-  const fmtLong = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' })
+  const fmtLong = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })
   const first = cycles[0]
+  const now = new Date()
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
 
   return {
     ovulationDay: fmtLong(first.ovulation),
     cycleDay: cycleLength - LUTEAL_DAYS + 1,
     fertileWindow: `${fmt(first.fertileStart)} – ${fmt(first.fertileEnd)}`,
     nextPeriod: fmtLong(first.nextPeriod),
+    late: first.nextPeriod < today,
+    future: lmp > today,
     // NHS: ovulation usually happens 10 to 16 days before the next period
     likelyRange: `${fmt(addDays(first.nextPeriod, -16))} to ${fmt(addDays(first.nextPeriod, -10))}`,
     cycles: cycles.map(c => ({ start: fmt(c.cycleStart), ovulation: fmt(c.ovulation), fertile: `${fmt(c.fertileStart)} – ${fmt(c.fertileEnd)}` })),
@@ -55,6 +59,7 @@ export default function OvulationCalculator() {
 
   const parsed = parseInt(cycle)
   const c = Number.isFinite(parsed) ? parsed : 28
+  const blankCycle = !Number.isFinite(parsed)
   const cycleOk = c >= MIN_CYCLE && c <= MAX_CYCLE
   const result = useMemo(() => (cycleOk ? calculate(lmp, c) : null), [lmp, c, cycleOk])
 
@@ -64,6 +69,7 @@ export default function OvulationCalculator() {
         <div><label className="block text-sm font-medium mb-2">First Day of Last Period</label><input type="date" value={lmp} onChange={(e) => setLmp(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="First Day of Last Period" /></div>
         <div><label className="block text-sm font-medium mb-2">Average Cycle Length (days)</label><input type="number" min={MIN_CYCLE} max={MAX_CYCLE} value={cycle} onChange={(e) => setCycle(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Average Cycle Length (days)" />
           <div className="flex gap-2 mt-2">{[26, 28, 30, 32].map(v => <button aria-pressed={parseInt(cycle)===v} key={v} type="button" onClick={() => setCycle(v.toString())} className={`px-3 py-1 rounded-lg text-xs font-medium ${parseInt(cycle)===v ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent'}`}>{v}</button>)}</div>
+          {blankCycle && <p className="text-xs text-muted-foreground mt-2">Using 28 days, the average. Enter your own for a closer estimate.</p>}
           {!cycleOk && <p className="text-sm text-destructive mt-2" role="alert">Enter an average cycle length between {MIN_CYCLE} and {MAX_CYCLE} days. This calendar method cannot estimate ovulation for cycles outside that range. The NHS advises seeing a GP if your periods come less than 21 or more than 35 days apart.</p>}
         </div>
       </div>
@@ -74,6 +80,12 @@ export default function OvulationCalculator() {
 
       {result && (
         <div className="space-y-4 animate-fade-in-up" aria-live="polite">
+          {result.late && (
+            <p className="rounded-xl border border-border p-4 text-sm font-medium">Your next period was due on {result.nextPeriod}, so this cycle&rsquo;s dates have passed. If it has started, enter its first day instead. If it has not and you have had unprotected sex, take a pregnancy test: most work from the first day of a missed period.</p>
+          )}
+          {result.future && (
+            <p className="rounded-xl border border-border p-4 text-sm font-medium">That date is in the future. The dates below hold only if your period starts on that day.</p>
+          )}
           <div className="rounded-2xl bg-pink-100 dark:bg-pink-950 p-6 text-center">
             <p className="text-sm text-muted-foreground">Estimated Ovulation</p>
             <p className="text-2xl font-bold text-pink-700 dark:text-pink-400 mt-1">{result.ovulationDay}</p>

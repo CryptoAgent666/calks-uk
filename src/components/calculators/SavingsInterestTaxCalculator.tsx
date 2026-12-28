@@ -146,6 +146,7 @@ export default function SavingsInterestTaxCalculator() {
   const r = parseFloat(rate) || 0
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const d = Math.max(0, parseFloat(dividends.replace(/[£,\s]/g, '')) || 0)
+  const missing = rate.trim() === '' || salary.trim() === '' // a blank salary is not £0: that would show no tax
   const result = useMemo(() => calculate(b, r, s, d), [b, r, s, d])
   const bandLabel = result.band === 'basic' ? 'basic-rate' : result.band === 'higher' ? 'higher-rate' : 'additional-rate'
 
@@ -158,7 +159,8 @@ export default function SavingsInterestTaxCalculator() {
         <div><label className="block text-sm font-medium mb-2">Dividends Outside an ISA (optional)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" placeholder="0" value={dividends} onChange={(e) => setDividends(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Dividends Outside an ISA (optional)" /></div></div>
       </div>
 
-      {b > 0 && (
+      {b > 0 && missing && <p className="text-sm text-muted-foreground" role="status">Enter the interest rate and your salary to see the tax. If you have no salary or other income, enter 0.</p>}
+      {b > 0 && !missing && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Annual Interest</p><p className="text-lg font-bold">{formatCurrency(result.annualInterest)}</p></div>

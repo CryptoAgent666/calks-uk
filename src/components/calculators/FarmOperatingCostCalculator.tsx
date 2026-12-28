@@ -31,6 +31,7 @@ export default function FarmOperatingCostCalculator() {
 
   const num = (v: string) => Math.max(0, parseFloat(v) || 0) // a minus sign would turn a cost into income
   const h = num(ha)
+  const noOutput = yld.trim() === '' || price.trim() === '' // blank is not a crop worth £0
   const result = useMemo(() => calculate(h, num(rent), num(seed), num(fert), num(spray), num(fuel), num(labour), num(machinery), num(ins), num(other), num(yld), num(price)), [ha,rent,seed,fert,spray,fuel,labour,machinery,ins,other,yld,price])
 
   return (
@@ -53,18 +54,18 @@ export default function FarmOperatingCostCalculator() {
 
       {h > 0 && (
         <div className="space-y-4 animate-fade-in-up">
-          <div className={`rounded-2xl p-6 text-center ${result.profit >= 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>
+          {noOutput ? <p className="text-sm text-muted-foreground" role="status">Enter a yield and a price to see the profit or loss.</p> : <div className={`rounded-2xl p-6 text-center ${result.profit >= 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>
             <p className="text-sm text-muted-foreground">{result.profit >= 0 ? 'Estimated Profit' : 'Estimated Loss'}</p>
             <p className={`text-3xl font-bold mt-1 ${result.profit >= 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{formatCurrency(result.profit)}</p>
-          </div>
+          </div>}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Total Costs</p><p className="text-lg font-bold">{formatCurrency(result.totalCosts)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Revenue</p><p className="text-lg font-bold">{formatCurrency(result.totalRevenue)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Revenue</p><p className="text-lg font-bold">{noOutput ? 'n/a' : formatCurrency(result.totalRevenue)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Full Cost/Tonne (Break-Even Price)</p><p className="text-lg font-bold">{result.fullCostPerTonne === null ? 'n/a' : `${formatCurrency(result.fullCostPerTonne)}/t`}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Seed, Fertiliser and Sprays/Tonne</p><p className="text-lg font-bold">{result.variableCostPerTonne === null ? 'n/a' : `${formatCurrency(result.variableCostPerTonne)}/t`}</p></div>
           </div>
-          <p className="text-sm">Full cost: <span className="font-semibold">{formatCurrency(result.fullCostPerHa)} a hectare</span>, or {formatCurrency(result.fullCostPerHa / 2.47105)} an acre. {result.profit >= 0 ? 'Profit' : 'Loss'}: {formatCurrency(Math.abs(result.profit) / h)} a hectare, or {formatCurrency(Math.abs(result.profit) / h / 2.47105)} an acre.</p>
-          {result.fullCostPerTonne === null && <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">Enter a yield above zero to see costs per tonne and a break-even price.</div>}
+          <p className="text-sm">Full cost: <span className="font-semibold">{formatCurrency(result.fullCostPerHa)} a hectare</span>, or {formatCurrency(result.fullCostPerHa / 2.47105)} an acre.{!noOutput && <> {result.profit >= 0 ? 'Profit' : 'Loss'}: {formatCurrency(Math.abs(result.profit) / h)} a hectare, or {formatCurrency(Math.abs(result.profit) / h / 2.47105)} an acre.</>}</p>
+          {result.fullCostPerTonne === null && yld.trim() !== '' && <div className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive">Enter a yield above zero to see costs per tonne and a break-even price.</div>}
           <p className="text-xs text-muted-foreground">The figures filled in are illustrative. They exclude unpaid labour and overheads unless you add them under Labour and Other. For context, Defra's Farm Business Survey put the average winter wheat production cost at about £295 a tonne against a selling price of about £189 for the 2024 harvest, on its own enterprise costing.</p>
         </div>
       )}

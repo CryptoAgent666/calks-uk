@@ -92,7 +92,9 @@ export default function NonDomTaxCalculator() {
 
   const uk = parseFloat(ukIncome.replace(/[£,\s]/g, '')) || 0
   const fi = parseFloat(foreignIncome.replace(/[£,\s]/g, '')) || 0
-  const y = parseInt(years) || 1
+  const y = parseInt(years) || 0
+  // A blank box is not year 1 or a nil income: both decide whether a claim pays
+  const needsFigures = y < 1 || ukIncome.trim() === '' || foreignIncome.trim() === ''
   const result = useMemo(() => calculate(uk, fi, y, foreignType, region), [uk, fi, y, foreignType, region])
 
   const status = !result.eligible
@@ -114,7 +116,8 @@ export default function NonDomTaxCalculator() {
       </div>
       <ScottishToggle region={region} onChange={setRegion} note="changes the tax on pay and rents, not on interest or dividends" />
 
-      <div className="space-y-4 animate-fade-in-up">
+      {needsFigures && <p className="text-sm text-muted-foreground" role="status">{y < 1 ? 'Enter your year of UK residence, 1 for the first, to see the tax.' : ukIncome.trim() === '' ? 'Enter your UK income to see the tax. Type 0 if you have none.' : 'Enter your foreign income to see the tax. Type 0 if you have none.'}</p>}
+      {!needsFigures && <div className="space-y-4 animate-fade-in-up">
         <div className={`rounded-xl p-3 text-center text-sm font-medium ${result.eligible ? 'bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-400' : 'bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-400'}`}>
           {status}
         </div>
@@ -148,7 +151,7 @@ export default function NonDomTaxCalculator() {
           <p className="font-medium text-foreground">New rules from April 2025:</p>
           <p>The old remittance basis is abolished and domicile no longer matters. In your first 4 years of UK residence after at least 10 years abroad you can claim the Foreign Income and Gains (FIG) regime, year by year, on your Self Assessment return. A claim exempts the foreign income and gains you choose to claim on, but any claim costs you the Personal Allowance and the Capital Gains Tax annual exempt amount for that year, plus the Marriage Allowance, Married Couple&apos;s Allowance and Blind Person&apos;s Allowance if you would otherwise get them, and the claimed income still counts towards adjusted net income for the High Income Child Benefit Charge and childcare support. Foreign employment earnings are not covered, though Overseas Workday Relief can exempt pay for work done abroad in the same four years, up to the lower of £300,000 and 30% of employment income, at the cost of the same allowances. The time limit for a claim is 31 January 2028 for 2025/26 and 31 January 2029 for 2026/27. After 4 years, all worldwide income is taxable. No more £30K/£60K annual charges. Figures use 2026/27 rates, tax foreign dividends and interest at their own rates and allowances, and ignore foreign tax credit relief.</p>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

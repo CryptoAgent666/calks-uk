@@ -101,7 +101,8 @@ export default function BonusTaxCalculator() {
         </label>
       </div>
 
-      {b > 0 && (
+      {b > 0 && salary.trim() === '' && <p className="text-sm text-muted-foreground" role="status">Enter your salary to see what you keep. It decides the tax and National Insurance on the bonus.</p>}
+      {b > 0 && salary.trim() !== '' && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Bonus you take home</p>

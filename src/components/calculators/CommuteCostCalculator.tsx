@@ -58,7 +58,9 @@ export default function CommuteCostCalculator() {
   const [bike, setBike] = useState('200')
 
   const num = (s: string) => Math.max(0, parseFloat(s.replace(/[£,\s]/g, '')) || 0)
-  const ready = num(days) > 0 && num(weeks) > 0 && (mode !== 'car' || (num(fuel) > 0 && num(mpg) > 0))
+  const noTrain = train.trim() === '' // blank is not a free ticket, a typed 0 is
+  const noBus = bus.trim() === ''
+  const ready = num(days) > 0 && num(weeks) > 0 && (mode !== 'car' || (num(distance) > 0 && num(fuel) > 0 && num(mpg) > 0)) && !(mode === 'train' && noTrain) && !(mode === 'bus' && noBus)
   const result = useMemo(
     () => calculate(num(distance), Math.min(7, num(days)), Math.min(52, num(weeks)), mode, num(fuel) || PETROL_P, num(mpg) || 40, num(parking), num(train), trainTicket, num(bus), busTicket, num(bike), num(carOther)),
     [distance, days, weeks, mode, fuel, mpg, parking, train, trainTicket, bus, busTicket, bike, carOther],
@@ -90,7 +92,7 @@ export default function CommuteCostCalculator() {
 
       {mode === 'car' && <p className="text-xs text-muted-foreground">Other costs are insurance, servicing and depreciation. 15p a mile is an example to change, not an average. Enter 0 to count fuel and parking only.</p>}
 
-      {!ready && <p className="text-sm text-muted-foreground">Enter your days a week and weeks a year{mode === 'car' ? ', fuel price and mpg' : ''} to see a cost.</p>}
+      {!ready && <p className="text-sm text-muted-foreground">Enter your {mode === 'car' ? 'distance, days a week, weeks a year, fuel price and mpg' : mode === 'cycle' ? 'days a week and weeks a year' : 'days a week, weeks a year and ticket price'} to see a cost.</p>}
 
       {ready && <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
@@ -102,12 +104,12 @@ export default function CommuteCostCalculator() {
 
         <h3 className="text-sm font-semibold">Compare All Modes</h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className={`rounded-xl p-4 text-center ${mode === 'car' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">Car</p><p className="text-lg font-bold">{formatCurrency(result.carTotal)}/yr</p></div>
-          <div className={`rounded-xl p-4 text-center ${mode === 'train' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">Train</p><p className="text-lg font-bold">{formatCurrency(result.trainTotal)}/yr</p></div>
-          <div className={`rounded-xl p-4 text-center ${mode === 'bus' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">Bus</p><p className="text-lg font-bold">{formatCurrency(result.busTotal)}/yr</p></div>
+          <div className={`rounded-xl p-4 text-center ${mode === 'car' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">Car</p><p className="text-lg font-bold">{num(distance) <= 0 ? 'Enter distance' : num(fuel) > 0 && num(mpg) > 0 ? `${formatCurrency(result.carTotal)}/yr` : 'Enter fuel and mpg'}</p></div>
+          <div className={`rounded-xl p-4 text-center ${mode === 'train' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">Train</p><p className="text-lg font-bold">{noTrain ? 'Enter price' : `${formatCurrency(result.trainTotal)}/yr`}</p></div>
+          <div className={`rounded-xl p-4 text-center ${mode === 'bus' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">Bus</p><p className="text-lg font-bold">{noBus ? 'Enter price' : `${formatCurrency(result.busTotal)}/yr`}</p></div>
           <div className={`rounded-xl p-4 text-center ${mode === 'cycle' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">Cycle/Walk</p><p className="text-lg font-bold">{formatCurrency(result.cycleTotal)}/yr</p></div>
         </div>
-        <p className="text-xs text-muted-foreground">Train and bus use the prices on their own tabs, now {formatCurrency(num(train))} {ticketName(trainTicket)} and {formatCurrency(num(bus))} {ticketName(busTicket)}. Change them to what you would pay.{mode !== 'car' && ` The car figure includes ${num(carOther)}p a mile for insurance, servicing and depreciation. Set your own on the Car tab.`}</p>
+        <p className="text-xs text-muted-foreground">Train and bus use the prices on their own tabs{!noTrain && !noBus && `, now ${formatCurrency(num(train))} ${ticketName(trainTicket)} and ${formatCurrency(num(bus))} ${ticketName(busTicket)}`}. Change them to what you would pay.{mode !== 'car' && ` The car figure includes ${num(carOther)}p a mile for insurance, servicing and depreciation. Set your own on the Car tab.`}</p>
         {mode === 'train' && <p className="text-xs text-muted-foreground">A Flexi Season covers any 8 days in 28 between two named stations, but not journeys wholly inside London Zones 1 to 6.</p>}
         {mode === 'bus' && <p className="text-xs text-muted-foreground">Single bus fares on participating services in England outside London will be capped at £2 from 1 January to 31 December 2027 (Department for Transport, 22 July 2026), replacing the £3 cap. Scotland caps them at £2 in the Highlands and Islands and Strathclyde, and in the North East from April 2027. Wales has a £1 single fare for ages 5 to 21 only.</p>}
       </div>}

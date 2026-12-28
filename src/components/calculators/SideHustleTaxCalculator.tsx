@@ -87,6 +87,8 @@ export default function SideHustleTaxCalculator() {
   const ex = Math.max(0, parseFloat(expenses.replace(/[£,\s]/g, '')) || 0)
   const year = SA_YEARS[yearId]
   const result = useMemo(() => calculate(i, e, ex, useAllowance, scotland, yearId, plan, pensionAge), [i, e, ex, useAllowance, scotland, yearId, plan, pensionAge])
+  // A blank box is not a 0: the pay from the job uses up the tax-free allowance first
+  const needsJob = empIncome.trim() === ''
   const options = useMemo(() => compareOptions(i, e, ex, scotland, yearId, plan, pensionAge), [i, e, ex, scotland, yearId, plan, pensionAge])
 
   return (
@@ -104,7 +106,7 @@ export default function SideHustleTaxCalculator() {
         <button aria-pressed={!useAllowance} onClick={() => setUseAllowance(false)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${!useAllowance ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Claim Actual Expenses</button>
       </div>
 
-      {i > TRADING_ALLOWANCE && (
+      {i > TRADING_ALLOWANCE && !needsJob && (
         <p className="text-sm text-muted-foreground">
           {options.better === 'same'
             ? 'Both options leave the same taxable profit on these figures.'
@@ -130,6 +132,8 @@ export default function SideHustleTaxCalculator() {
               <p className="text-lg font-bold text-green-700 dark:text-green-400">No Tax to Pay!</p>
               <p className="text-sm text-muted-foreground mt-1">Gross side hustle income of £1,000 or less is covered by the trading allowance, so normally there is nothing to report.</p>
             </div>
+          ) : needsJob ? (
+            <p className="text-sm text-muted-foreground" role="status">Enter your employment income to see the tax. If you have a pension, add it here too. Type 0 only if you have neither.</p>
           ) : (
             <>
               <div className="rounded-2xl bg-primary/10 p-6 text-center">
@@ -157,7 +161,7 @@ export default function SideHustleTaxCalculator() {
                 </p>
               )}
               {result.totalOwed > 0 && result.totalOwed < 3_000 && result.totalOwed <= result.payeTax && <p className="text-sm">HMRC normally collects a bill under £3,000 through your tax code instead if your online return is in by 30 December {year.paperDeadline.slice(-4)}. Then this bill is not due in January and does not lead to payments on account. If you would rather pay it directly, say so on the return. File after that date and it is due by {year.deadline}.</p>}
-              {result.class4Capped && <p className="text-xs text-muted-foreground">Class 4 is shown after the annual maximum, because you also pay Class 1 NI on your salary (assumed to be one job for the whole year). Without it the figure would be {formatCurrency(result.class4Uncapped)}. HMRC's manual says any Class 4 paid above the maximum is due back as a refund.</p>}
+              {result.class4Capped && <p className="text-xs text-muted-foreground">Class 4 is shown after the annual maximum, because you also pay Class 1 NI on your salary (assumed to be one job for the whole year). Without it the figure would be {formatCurrency(result.class4Uncapped)}. HMRC's manual says any Class 4 paid above the maximum is due back as a refund. A pension has no National Insurance, so if that income is a pension, the higher figure applies.</p>}
               {plan === 'plan5' && yearId === '2025-26' && <p className="text-xs text-muted-foreground">Plan 5 repayments only began on 6 April 2026, so nothing is due for 2025/26.</p>}
               {result.totalIncome > CHILD_BENEFIT_CHARGE_FROM && <p className="text-xs text-muted-foreground">Your income is over £60,000. If you or your partner gets Child Benefit, the profit can also add to the <a href="/calculator/high-income-child-benefit-calculator/" className="text-primary underline">High Income Child Benefit Charge</a>, which is not included here.</p>}
               {result.needsSelfAssessment && <p className="text-xs text-orange-600">Your gross income is over £1,000, so you'll need to file a self-assessment tax return, even if expenses wipe out the profit. The {year.label} return and payment are due by {year.deadline}.</p>}

@@ -35,6 +35,7 @@ export default function SolarPanelCalculator() {
   const er = parseFloat(elecRate) || 0
   const xr = parseFloat(exportRate) || 0
   const su = parseFloat(selfUse) || 0
+  const missing = [elecRate, exportRate, selfUse].some((v) => v.trim() === '') // blank is not 0
   // East and west roofs make 15 to 20% less than south, Energy Saving Trust
   const perKwp = (REGIONS.find(([name]) => name === region)?.[1] ?? 874) * (roof === 'eastwest' ? 0.83 : 1)
   const result = useMemo(() => calculate(sz, perKwp, c, er, xr, su), [sz, perKwp, c, er, xr, su])
@@ -51,7 +52,8 @@ export default function SolarPanelCalculator() {
         <div><label className="block text-sm font-medium mb-2">Self-Consumption (%)</label><input type="number" min="0" max="100" value={selfUse} onChange={(e) => setSelfUse(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Self-Consumption (%)" /><p className="text-xs text-muted-foreground mt-1">Without a battery, about 20% if you are out all day and 33% if you are home</p></div>
       </div>
 
-      {sz > 0 && c > 0 && (
+      {sz > 0 && c > 0 && missing && <p className="text-sm text-muted-foreground" role="status">Enter your electricity rate, export rate and self-consumption to see the saving. If you will not be paid for export, enter 0.</p>}
+      {sz > 0 && c > 0 && !missing && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Annual Saving</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.annualBenefit)}</p></div>

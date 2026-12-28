@@ -786,7 +786,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'pregnancy-due-date-calculator',
     title: 'Pregnancy Due Date Calculator',
-    description: 'Work out your due date from your last period, adjusted for cycle length, or from a conception date, with weeks pregnant, trimesters and scan dates.',
+    description: 'Work out your due date from your last period, conception date or IVF transfer, with weeks pregnant, trimesters, booking and scan dates.',
     category: 'health',
     icon: 'Heart',
     keywords: ['pregnancy', 'due date', 'pregnancy calculator', 'maternity'],
@@ -909,11 +909,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'court-fee-calculator',
     title: 'Court Fee Calculator',
-    description: 'Calculate court issue fees and hearing fees for money claims in England and Wales.',
+    description: 'Work out the court issue fee and hearing fee for a money claim in England and Wales, and check how much Help with Fees (EX160) would take off.',
     category: 'legal',
     icon: 'Scale',
-    keywords: ['court fees', 'money claim', 'small claims', 'court costs'],
-    metaTitle: 'Court Fee Calculator: Money Claims, England and Wales',
+    keywords: ['court fees', 'money claim', 'small claims', 'court costs', 'help with fees', 'fee remission', 'EX160'],
+    metaTitle: 'Court Fee Calculator with Help with Fees Check (EX160)',
     priority: 1,
   },
   {
@@ -1077,7 +1077,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'water-intake-calculator',
     title: 'Water Intake Calculator',
-    description: 'The NHS advises 6 to 8 cups or glasses of fluid a day. Work out a figure for your weight, activity and hot weather, and see which drinks count.',
+    description: 'The NHS advises 6 to 8 cups or glasses of fluid a day. Work out a figure for your weight, or for pregnancy or breastfeeding, and see which drinks count.',
     category: 'health',
     icon: 'Heart',
     keywords: ['water intake', 'hydration', 'daily water', 'how much water'],

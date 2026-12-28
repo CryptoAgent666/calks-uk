@@ -215,6 +215,7 @@ export default function CarImportDutyCalculator() {
   const approvalExempt = result.over10 || reason === 'return'
   const byEngine = result.byEngine
   const newerCar = result.era === 'new' || result.era === 'from2017'
+  const needCo2 = !byEngine && result.era !== 'from2017' && fuel !== 'electric' && c <= 0
 
   return (
     <div className="space-y-6">
@@ -248,8 +249,9 @@ export default function CarImportDutyCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Total UK Landing Cost</p>
+            {needCo2 ? <p className="text-sm text-muted-foreground mt-1">Enter the car&apos;s CO2 figure to see the total. The vehicle tax depends on it.</p> : <>
             <p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(result.totalCost)}</p>
-            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.totalOnTop)} in costs above purchase price</p>
+            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.totalOnTop)} in costs above purchase price</p></>}
           </div>
           <table className="w-full text-sm">
             <tbody>
@@ -257,10 +259,10 @@ export default function CarImportDutyCalculator() {
               <tr className="border-b border-border/50"><td className="py-2">Shipping and insurance</td><td className="text-right tabular-nums">{formatCurrency(s)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Import Duty ({result.dutyRate}%)</td><td className="text-right tabular-nums">{formatCurrency(result.importDuty)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Import VAT ({result.effectiveVatRate === 20 ? '20%' : result.effectiveVatRate === 0 ? 'none due' : 'effective 5%'})</td><td className="text-right tabular-nums">{formatCurrency(result.vat)}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2">{result.vedLabel}</td><td className="text-right tabular-nums">{formatCurrency(result.ved)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-2">{needCo2 ? 'Vehicle tax' : result.vedLabel}</td><td className="text-right tabular-nums">{needCo2 ? 'Enter CO2' : formatCurrency(result.ved)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">{result.approvalLabel}</td><td className="text-right tabular-nums">{formatCurrency(result.typeApproval)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">DVLA First Registration</td><td className="text-right tabular-nums">{formatCurrency(result.registration)}</td></tr>
-              <tr className="font-semibold"><td className="py-2">Total</td><td className="text-right tabular-nums">{formatCurrency(result.totalCost)}</td></tr>
+              <tr className="font-semibold"><td className="py-2">Total</td><td className="text-right tabular-nums">{needCo2 ? 'Enter CO2' : formatCurrency(result.totalCost)}</td></tr>
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">

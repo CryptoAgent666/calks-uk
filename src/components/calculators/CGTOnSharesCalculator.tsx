@@ -59,9 +59,11 @@ export default function CGTOnSharesCalculator() {
   const lo = parseAmount(lossesOld)
   const result = useMemo(() => calculate(p, s, f, i, og, ln, lo), [p, s, f, i, og, ln, lo])
 
-  // A purchase price of £0 is valid (free or gifted shares), so show results once
+  // A purchase price of £0 is valid (bonus shares), so show results once
   // the field has been filled in rather than only when it is above zero.
   const ready = purchase.trim() !== '' && s > 0
+  // An empty income box must not fall through to the 18% rate
+  const askIncome = ready && income.trim() === '' && result.taxableGain > 0
 
   const inputClass = 'w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
@@ -76,8 +78,10 @@ export default function CGTOnSharesCalculator() {
         <div><label className="block text-sm font-medium mb-2">Losses made this tax year</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={lossesNow} onChange={(e) => setLossesNow(e.target.value)} className={inputClass} aria-label="Losses made this tax year" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Losses brought forward</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={lossesOld} onChange={(e) => setLossesOld(e.target.value)} className={inputClass} aria-label="Losses brought forward" /></div><p className="text-xs text-muted-foreground mt-1">Already reported to HMRC</p></div>
       </div>
+      <p className="text-xs text-muted-foreground">Cost to enter: the average cost of your pool for the number you sold. For any of them you bought on the day of the sale or in the 30 days after it, use the price of those shares instead. For shares you inherited, use their value at the date of death. For a gift, use the market value on the day you got it or, if it came from your husband, wife or civil partner, what they paid. Shares from a work scheme have their own rules (HMRC helpsheet HS287).</p>
 
-      {ready && (
+      {askIncome && <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">Enter your taxable income for the year (0 if you had none). It decides how much of the gain is taxed at 18% and how much at 24%.</p>}
+      {ready && !askIncome && (
         <div className="space-y-4 animate-fade-in-up">
           {result.hasGain ? (
             <>
@@ -95,11 +99,16 @@ export default function CGTOnSharesCalculator() {
               </div>
             </>
           ) : (
-            <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center"><p className="text-lg font-bold text-green-700 dark:text-green-400">No gain, so no CGT to pay</p><p className="text-sm text-muted-foreground mt-1">{result.gain < 0 ? `Loss of ${formatCurrency(Math.abs(result.gain))}. It is set against other gains in the same tax year first; any unused part carries forward only if you claim it within 4 years of the end of the tax year.` : 'No profit on this sale'}</p></div>
+            <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center"><p className="text-lg font-bold text-green-700 dark:text-green-400">No gain on this sale, so no CGT on it</p><p className="text-sm text-muted-foreground mt-1">{result.gain < 0 ? `Loss of ${formatCurrency(Math.abs(result.gain))}. It is set against other gains in the same tax year first; any unused part carries forward only if you claim it within 4 years of the end of the tax year.` : 'No profit on this sale'}</p></div>
           )}
           {result.hasGain && result.cgt > 0 && (
             <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950 p-4 text-sm">
               <p>The tax is due by 31 January after the end of the tax year in which you sold. Report the gain on your Self Assessment return or, if you do not file one, through HMRC&apos;s real-time Capital Gains Tax service by 31 December after the end of the tax year.</p>
+            </div>
+          )}
+          {result.hasGain && (ln > 0 || lo > 0) && og + result.gain > CGT_ALLOWANCE && (
+            <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950 p-4 text-sm">
+              <p>This result uses your losses. A loss counts only once you have claimed it: put it on your tax return or, if you do not file one, write to HMRC, within 4 years of the end of the tax year you made it in. If you are registered for Self Assessment, you must also report your gains when they come to more than £3,000 before losses, even if the losses leave no tax to pay.</p>
             </div>
           )}
           {s > REPORTING_PROCEEDS && (

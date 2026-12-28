@@ -97,6 +97,8 @@ export default function PensionEmergencyTaxCalculator() {
   const w = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const oi = Math.max(0, parseFloat(otherIncome.replace(/[£,\s]/g, '')) || 0)
   const result = useMemo(() => calculate(w, taxFreeIncluded, oi, potEmptied, region), [w, taxFreeIncluded, oi, potEmptied, region])
+  // A blank box is not a 0: the other income decides the tax due and the form
+  const needsOther = otherIncome.trim() === ''
 
   return (
     <div className="space-y-6">
@@ -141,11 +143,12 @@ export default function PensionEmergencyTaxCalculator() {
               {result.taxFree > 0 ? ` (${formatCurrency(result.taxFree)} tax-free)` : ''}
             </p>
             {region === 'scotland' && (
-              <p className="text-xs text-muted-foreground mt-2">The emergency code 1257L has no S prefix, so the rest-of-UK bands are used here. Your Scottish rates are in the tax due below.</p>
+              <p className="text-xs text-muted-foreground mt-2">The emergency code 1257L has no S prefix, so the rest-of-UK bands are used here.{!needsOther && ' Your Scottish rates are in the tax due below.'}</p>
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          {needsOther && <p className="text-sm text-muted-foreground" role="status">Enter your other taxable income this tax year to see the refund and the form to use. Type 0 if you have none.</p>}
+          {!needsOther && <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center">
               <p className="text-xs text-muted-foreground">Tax Actually Due</p>
               <p className="text-lg font-bold">{formatCurrency(result.actual)}</p>
@@ -156,9 +159,9 @@ export default function PensionEmergencyTaxCalculator() {
                 {formatCurrency(result.overpaid > 0 ? result.overpaid : result.underpaid)}
               </p>
             </div>
-          </div>
+          </div>}
 
-          {result.overpaid > 0 && (
+          {!needsOther && result.overpaid > 0 && (
             <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
               <p className="font-medium text-foreground">How to reclaim: form {result.form}</p>
               <p className="mt-1">

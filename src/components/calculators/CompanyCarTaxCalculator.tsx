@@ -82,6 +82,8 @@ export default function CompanyCarTaxCalculator() {
   const needsRange = fuel !== 'electric' && c > 0 && c <= 50
   // Only an electric car is 0 g/km: a blank or 0 here would otherwise be taxed at the electric rate
   const needsCo2 = fuel !== 'electric' && c === 0
+  // A blank salary is not a 0: it would show the car as free of tax
+  const needsSalary = salary.trim() === ''
   // With days taken off, the tax and the salary given up belong to part of the year: no "a year" or true monthly figure
   const partYear = num(unavailable) > 0
   const yearLabel = TAX_YEARS.find((t) => t.id === year)!.label.replace(' (current)', '')
@@ -159,7 +161,11 @@ export default function CompanyCarTaxCalculator() {
         <p className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm" role="status">Enter the CO2 figure from the V5C to see the tax. If the car is fully electric, choose that as the fuel type.</p>
       )}
 
-      {lp > 0 && !needsCo2 && (
+      {lp > 0 && !needsCo2 && needsSalary && (
+        <p className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm" role="status">The BiK rate is {r.percent}% and the taxable value of the car is {formatCurrency(r.taxableCar)}. Enter your salary and other taxable pay to see the tax. Type 0 if you have none.</p>
+      )}
+
+      {lp > 0 && !needsCo2 && !needsSalary && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Company car tax {yearLabel}</p>

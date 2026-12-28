@@ -96,7 +96,11 @@ export default function InheritanceTaxPensionCalculator() {
       </div>
       <div className="sm:w-64"><label className="block text-sm font-medium mb-2">Beneficiary&apos;s income tax rate (%), for death at 75+</label><input type="number" min="0" max="48" value={taxRate} onChange={(ev) => setTaxRate(ev.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Beneficiary's income tax rate (%), for death at 75 or over" /></div>
 
-      {(e > 0 || p > 0) && (
+      {/* A blank box is not a 0: without the rest of the estate the pension looks free of tax */}
+      {estate.trim() === '' && (
+        <p className="text-sm text-muted-foreground" role="status">Enter the value of your estate without the pension to see the tax. Type 0 if there is nothing else.</p>
+      )}
+      {estate.trim() !== '' && (e > 0 || p > 0) && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-4">
             <div className="rounded-xl bg-muted/50 p-5 text-center"><p className="text-sm font-medium">Current Rules</p><p className="text-xl font-bold mt-1">{formatCurrency(result.currentIHT)}</p><p className="text-xs text-muted-foreground">Pension outside estate</p></div>

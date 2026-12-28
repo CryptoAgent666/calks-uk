@@ -13,7 +13,7 @@ const SUPER_PRIORITY_FEE = 1000
 const CEREMONY_FEE = 130 // citizenship ceremony, per adult
 const CHILD_REGISTRATION_FEE = 1000 // registration of a child as a British citizen
 
-type Duration = { id: string; label: string; fee: number; ihsYears: number }
+type Duration = { id: string; label: string; fee: number; ihsYears: number; noPriority?: boolean } // noPriority: the £500 service is not offered
 type Visa = {
   id: string
   name: string
@@ -28,8 +28,10 @@ type Visa = {
 
 const VISA_TYPES: Visa[] = [
   { id: 'skilled_worker', name: 'Skilled Worker Visa', durations: [
-    { id: '3', label: 'Up to 3 years', fee: 819, ihsYears: 3 },
-    { id: '5', label: 'Over 3 years (up to 5)', fee: 1618, ihsYears: 5 },
+    { id: '3', label: 'From outside the UK, up to 3 years', fee: 819, ihsYears: 3 },
+    { id: '5', label: 'From outside the UK, over 3 years (up to 5)', fee: 1618, ihsYears: 5 },
+    { id: '3in', label: 'From inside the UK, up to 3 years', fee: 943, ihsYears: 3 },
+    { id: '5in', label: 'From inside the UK, over 3 years (up to 5)', fee: 1865, ihsYears: 5 },
   ], ihsAdult: IHS_STANDARD, ihsChild: IHS_REDUCED, priority: true, superPriority: true },
   { id: 'health_care', name: 'Health and Care Worker Visa', durations: [
     { id: '3', label: 'Up to 3 years', fee: 324, ihsYears: 3 },
@@ -44,7 +46,8 @@ const VISA_TYPES: Visa[] = [
   ], ihsAdult: IHS_REDUCED, ihsChild: IHS_REDUCED, priority: true, superPriority: true },
   // Initial partner visa is 2 years 9 months: the 9-month part-year is charged as a full year of IHS.
   { id: 'spouse', name: 'Spouse / Partner Visa', durations: [
-    { id: '33m', label: 'Initial 2 years 9 months', fee: 2064, ihsYears: 3 },
+    { id: '33m', label: 'First visa from outside the UK, 2 years 9 months', fee: 2064, ihsYears: 3 },
+    { id: '30m', label: 'Extend or switch inside the UK, 2 years 6 months', fee: 1407, ihsYears: 2.5, noPriority: true },
   ], ihsAdult: IHS_STANDARD, ihsChild: IHS_REDUCED, priority: true, superPriority: true },
   { id: 'ilr', name: 'Indefinite Leave to Remain (ILR)', durations: [
     { id: 'perm', label: 'Permanent', fee: 3226, ihsYears: 0 },
@@ -64,7 +67,7 @@ const VISA_TYPES: Visa[] = [
     { id: '2', label: '2 years (apply by 31 Dec 2026)', fee: 937, ihsYears: 2 },
     { id: '3', label: '3 years (PhD graduates)', fee: 937, ihsYears: 3 },
     { id: '1.5', label: '18 months (apply from 1 Jan 2027)', fee: 937, ihsYears: 1.5 },
-  ], ihsAdult: IHS_STANDARD, ihsChild: IHS_REDUCED, priority: false, superPriority: false },
+  ], ihsAdult: IHS_STANDARD, ihsChild: IHS_REDUCED, priority: true, superPriority: true },
 ]
 
 function calculate(visaId: string, durationId: string, speed: string, adultDependants: number, childDependants: number) {
@@ -82,7 +85,7 @@ function calculate(visaId: string, durationId: string, speed: string, adultDepen
   const childIhs = childDependants * visa.ihsChild * duration.ihsYears
 
   const perApplicationPriority = speed === 'super' && visa.superPriority ? SUPER_PRIORITY_FEE
-    : speed === 'priority' && visa.priority ? PRIORITY_FEE : 0
+    : speed === 'priority' && visa.priority && !duration.noPriority ? PRIORITY_FEE : 0
   const applications = 1 + adultDependants + childDependants
   const priorityFee = perApplicationPriority * applications
 
@@ -103,8 +106,15 @@ export default function VisaFeeCalculator() {
   const changeVisa = (id: string) => {
     const next = VISA_TYPES.find(v => v.id === id) ?? VISA_TYPES[0]
     setVisa(next.id)
-    setDuration(next.durations[0].id)
+    // Graduate: 18 months is the usual length for applications from 1 January 2027
+    setDuration(next.id === 'graduate' && new Date() >= new Date(2027, 0, 1) ? '1.5' : next.durations[0].id)
     if ((priority === 'priority' && !next.priority) || (priority === 'super' && !next.superPriority)) setPriority('standard')
+  }
+
+  const noPriority = !!selected.durations.find(d => d.id === duration)?.noPriority
+  const changeDuration = (id: string) => {
+    setDuration(id)
+    if (priority === 'priority' && selected.durations.find(d => d.id === id)?.noPriority) setPriority('standard')
   }
 
   const a = Math.max(0, parseInt(adultDeps) || 0)
@@ -119,13 +129,13 @@ export default function VisaFeeCalculator() {
             {VISA_TYPES.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}
           </select></div>
         <div><label className="block text-sm font-medium mb-2">Duration</label>
-          <select value={duration} onChange={(e) => setDuration(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Duration">
+          <select value={duration} onChange={(e) => changeDuration(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Duration">
             {selected.durations.map(d => <option key={d.id} value={d.id}>{d.label}</option>)}
           </select></div>
         <div><label className="block text-sm font-medium mb-2">Processing Speed</label>
           <select value={priority} onChange={(e) => setPriority(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Processing Speed">
             <option value="standard">Standard</option>
-            {selected.priority && <option value="priority">Priority (+£500 per applicant)</option>}
+            {selected.priority && !noPriority && <option value="priority">Priority (+£500 per applicant)</option>}
             {selected.superPriority && <option value="super">Super Priority (+£1,000 per applicant)</option>}
           </select></div>
         <div><label className="block text-sm font-medium mb-2">Adult Dependants (partner)</label>
@@ -151,6 +161,8 @@ export default function VisaFeeCalculator() {
               <tr className="font-semibold"><td className="py-2">Grand Total</td><td className="text-right tabular-nums text-destructive">{formatCurrency(result.grandTotal)}</td></tr>
             </tbody>
           </table>
+          {noPriority && <p className="text-xs text-muted-foreground">The £500 priority service is not offered for a partner visa applied for inside the UK. The £1,000 super priority service is, if you prove your identity at an appointment.</p>}
+          {visa === 'ilr' && <p className="text-xs text-muted-foreground">Most routes to settlement have only one of the two faster services. Work routes on form SET(O) have the £500 service, which usually takes 30 working days. Partners, parents, long residence and UK Ancestry have the £1,000 one, usually decided by the end of the next working day.</p>}
           {visa === 'health_care' && <p className="text-xs text-muted-foreground">Health and Care Worker visa holders and their dependants are exempt from the Immigration Health Surcharge.</p>}
           {visa === 'graduate' && <p className="text-xs text-muted-foreground">Budget 2026 says the Graduate visa will last two years for people who graduate from high-compliance universities with strong labour market outcomes, without giving a start date. Otherwise the 18 months for applications from 1 January 2027 stands.</p>}
           {visa === 'citizenship' && <p className="text-xs text-muted-foreground">Adults pay the naturalisation fee plus the ceremony fee. Children register as British citizens for {formatCurrency(CHILD_REGISTRATION_FEE)} each. Super priority is not available for citizenship.</p>}

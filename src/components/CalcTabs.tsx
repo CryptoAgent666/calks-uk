@@ -28,11 +28,22 @@ export default function CalcTabs({ tabs, label }: { tabs: CalcTab[]; label: stri
     }
     // A link in the page text can open a tab too, so bring the tabs into view.
     const onHashChange = () => {
-      if (fromHash()) document.getElementById(`tab-${window.location.hash.slice(1)}`)?.scrollIntoView({ block: 'center' })
+      // Back to the address without a hash is back to the first tab
+      if (window.location.hash === '') setActive(tabs[0].id)
+      else if (fromHash()) document.getElementById(`tab-${window.location.hash.slice(1)}`)?.scrollIntoView({ block: 'center' })
     }
     fromHash()
+    // A link to the tab that is already open changes no hash, so the browser fires no event for it
+    const onClick = (e: MouseEvent) => {
+      const a = e.target instanceof Element ? e.target.closest('a') : null
+      if (a && a.hash && a.hash === window.location.hash && a.pathname === window.location.pathname) onHashChange()
+    }
     window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener('hashchange', onHashChange)
+      document.removeEventListener('click', onClick)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

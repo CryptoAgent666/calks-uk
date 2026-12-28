@@ -21,6 +21,7 @@ export default function ChildBenefitCalculator() {
   const c = parseInt(children) || 0
   const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(c, i), [c, i])
+  const needIncome = !/\d/.test(income)
 
   return (
     <div className="space-y-6">
@@ -40,11 +41,12 @@ export default function ChildBenefitCalculator() {
       {c > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Child Benefit for 2026/27 (net)</p>
+            <p className="text-sm text-muted-foreground">Child Benefit for 2026/27 ({needIncome ? 'before any charge' : 'net'})</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.netBenefit)}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.weeklyBenefit)}/week &middot; {formatCurrency(result.weeklyBenefit * 4)} every 4 weeks &middot; {formatCurrency(result.monthlyBenefit)}/month on average</p>
           </div>
 
+          {needIncome && <p className="text-sm text-muted-foreground">Enter the higher earner&apos;s income to see if some of this has to be repaid. The charge starts above £{HICBC_START.toLocaleString('en-GB')}.</p>}
           {result.hicbcRate > 0 && (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm">
               <p className="font-medium text-orange-800 dark:text-orange-300">High Income Child Benefit Charge applies</p>
@@ -55,7 +57,7 @@ export default function ChildBenefitCalculator() {
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Weekly</p><p className="text-lg font-bold">{formatCurrency(result.weeklyBenefit)}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Annual</p><p className="text-lg font-bold">{formatCurrency(result.annualBenefit)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">HICBC Charge</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.hicbcCharge)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">HICBC Charge</p><p className={`text-lg font-bold ${needIncome ? '' : 'text-destructive'}`}>{needIncome ? 'Enter income' : formatCurrency(result.hicbcCharge)}</p></div>
           </div>
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">

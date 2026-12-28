@@ -50,6 +50,7 @@ export default function CostOfDelayCalculator() {
   const r = Math.min(MAX_RETURN, Math.max(0, parseFloat(returnRate) || 0))
   const d = Math.min(MAX_YEARS, Math.max(0, yearsInput(delay) || 0))
   const t = Math.min(MAX_YEARS, Math.max(0, yearsInput(total) || 0))
+  const missing = [returnRate, delay, total].some((v) => v.trim() === '') // blank is not 0
   const bounded = parseFloat(returnRate) < 0 || parseFloat(returnRate) > MAX_RETURN || yearsInput(delay) < 0 || yearsInput(delay) > MAX_YEARS || yearsInput(total) > MAX_YEARS
   const result = useMemo(() => calculate(m, r, d, t), [m, r, d, t])
   const comparison = useMemo(() => [0, 1, 5, 10, d].filter((x, i, a) => x < t && a.indexOf(x) === i).sort((a, b) => a - b).map(delay => ({ delay, ...calculate(m, r, delay, t) })), [m, r, d, t])
@@ -63,15 +64,16 @@ export default function CostOfDelayCalculator() {
         <div><label className="block text-sm font-medium mb-2">Total Horizon (years)</label><input type="number" min="1" max={MAX_YEARS} value={total} onChange={(e) => setTotal(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Total Horizon (years)" /></div>
       </div>
 
-      {bounded && <p className="text-sm text-muted-foreground">Worked out at {r}% a year, a delay of {inYears(d)} and a horizon of {inYears(t)}. The calculator covers returns of 0% to {MAX_RETURN}% and up to {MAX_YEARS} years.</p>}
+      {bounded && !missing && <p className="text-sm text-muted-foreground">Worked out at {r}% a year, a delay of {inYears(d)} and a horizon of {inYears(t)}. The calculator covers returns of 0% to {MAX_RETURN}% and up to {MAX_YEARS} years.</p>}
 
-      {m > 0 && t <= d && (
+      {missing && <p className="text-sm text-muted-foreground" role="status">Enter a return, a delay and a horizon to see the cost of waiting. The return can be 0.</p>}
+      {!missing && m > 0 && t <= d && (
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>The delay has to be shorter than the total horizon: waiting {inYears(d)} out of {inYears(t)} leaves no time to invest. Shorten the delay or extend the horizon.</p>
         </div>
       )}
 
-      {m > 0 && t > d && (
+      {!missing && m > 0 && t > d && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Cost of Waiting {inYears(d, true)}</p>

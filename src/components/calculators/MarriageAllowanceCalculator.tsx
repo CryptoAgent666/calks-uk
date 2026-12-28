@@ -61,6 +61,8 @@ export default function MarriageAllowanceCalculator() {
   const i1 = parseFloat(income1.replace(/[£,\s]/g, '')) || 0
   const i2 = parseFloat(income2.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(i1, i2, region), [i1, i2, region])
+  // A blank box is not a 0: both incomes decide the answer
+  const needsBoth = income1.trim() === '' || income2.trim() === ''
 
   return (
     <div className="space-y-6">
@@ -85,7 +87,10 @@ export default function MarriageAllowanceCalculator() {
         </div>
       </div>
 
-      {(i1 > 0 || i2 > 0) && (
+      {needsBoth && (
+        <p className="text-sm text-muted-foreground" role="status">Enter both incomes to see if you can claim. Type 0 for a partner with no income.</p>
+      )}
+      {!needsBoth && (
         <div className="space-y-4 animate-fade-in-up">
           {result.eligible && result.saving > 0 ? (
             <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center">

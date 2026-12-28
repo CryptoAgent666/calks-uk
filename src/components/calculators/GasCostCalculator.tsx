@@ -34,6 +34,7 @@ export default function GasCostCalculator() {
   const s = parseFloat(standing) || 0
   const d = toNumber(days)
   const fullYear = d === 365
+  const missing = [kwh, days, rate, standing, ...(unit === 'kwh' ? [] : [calorificValue])].some((v) => v.trim() === '') // blank is not 0
   const result = useMemo(() => calculate(k, r, s, d), [k, r, s, d])
 
   return (
@@ -45,7 +46,7 @@ export default function GasCostCalculator() {
             <input id="gas-used" type="text" inputMode="decimal" value={kwh} onChange={(e) => setKwh(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
             <select value={unit} onChange={(e) => setUnit(e.target.value as MeterUnit)} aria-label="Gas unit" className="rounded-xl border border-input bg-background px-3 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"><option value="kwh">kWh</option><option value="m3">m³</option><option value="ft3">100 ft³</option></select>
           </div>
-          <p className="text-xs text-muted-foreground mt-1">{unit === 'kwh' ? 'Ofgem typical: 9,500 kWh a year' : `That is ${Math.round(k).toLocaleString('en-GB')} kWh`}</p>
+          <p className="text-xs text-muted-foreground mt-1">{unit === 'kwh' ? 'Ofgem typical: 9,500 kWh a year' : kwh.trim() === '' ? 'Units used, from your meter' : `That is ${Math.round(k).toLocaleString('en-GB')} kWh`}</p>
         </div>
         <div><label htmlFor="gas-days" className="block text-sm font-medium mb-2">Days covered</label><input id="gas-days" type="text" inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /><p className="text-xs text-muted-foreground mt-1">365 for a year, or the days between two readings</p></div>
         {unit !== 'kwh' && <div><label htmlFor="gas-cv" className="block text-sm font-medium mb-2">Calorific value</label><input id="gas-cv" type="text" inputMode="decimal" value={calorificValue} onChange={(e) => setCalorificValue(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /><p className="text-xs text-muted-foreground mt-1">On your bill, normally 38 to 41</p></div>}
@@ -53,7 +54,8 @@ export default function GasCostCalculator() {
         <div><label className="block text-sm font-medium mb-2">Standing Charge (p/day)</label><input type="number" min="0" max="100" step="0.01" value={standing} onChange={(e) => setStanding(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Standing Charge (p/day)" /></div>
       </div>
 
-      {d > 0 && result.total > 0 && (
+      {missing && <p className="text-sm text-muted-foreground" role="status">Fill in every box to see the bill. If your tariff has no standing charge, enter 0.</p>}
+      {!missing && d > 0 && result.total > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up">
           <div className="rounded-xl bg-blue-100 dark:bg-blue-950 p-4 text-center"><p className="text-xs text-muted-foreground">{fullYear ? 'Annual Gas Bill' : `Bill for ${d} Days`}</p><p className="text-xl font-bold text-blue-700 dark:text-blue-400">{formatCurrency(result.total)}</p></div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">{fullYear ? 'Monthly' : 'Per Day'}</p><p className="text-lg font-bold">{formatCurrency(fullYear ? result.monthly : result.daily)}</p></div>

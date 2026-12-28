@@ -118,6 +118,8 @@ export default function DebtConsolidationCalculator() {
   const f = Math.max(0, parseFloat(fee.replace(/[£,\s]/g, '')) || 0)
   const loanOk = a >= 0 && a <= 300 && t > 0
   const result = useMemo(() => calculate(debts.filter(d => d.balance > 0), loanOk ? a : 0, loanOk ? t : 1, f), [debts, a, t, f, loanOk])
+  // The APR boxes hold numbers, so blank and 0 look the same here: say how the debt is counted either way
+  const zeroApr = debts.map((d, i) => ({ ...d, n: i + 1 })).filter(d => d.balance > 0 && !(d.apr > 0))
   const neverRepaid = debts.map((d, i) => ({ ...d, n: i + 1, ...payOffDebt(d.balance, d.apr, d.monthly) })).filter(d => d.balance > 0 && d.neverRepays)
 
   return (
@@ -152,6 +154,7 @@ export default function DebtConsolidationCalculator() {
       {result.totalBalance > 0 && !loanOk && <p className="text-sm text-muted-foreground" role="status">Enter an interest rate from 0% to 300% and the term of the consolidation loan to compare it.</p>}
       {result.totalBalance > 0 && loanOk && (
         <div className="space-y-4 animate-fade-in-up">
+          {zeroApr.length > 0 && <p className="text-sm text-muted-foreground" role="status">{zeroApr.map(d => `Debt ${d.n}`).join(', ')} {zeroApr.length === 1 ? 'is' : 'are'} counted at 0% APR. Enter the APR from your statement unless the debt is interest free, because it changes the comparison.</p>}
           {neverRepaid.length > 0 && (
             <div role="alert" className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive space-y-1">
               {neverRepaid.map(d => <p key={d.n}>Debt {d.n}: {d.monthly > 0 ? `${formatCurrency(d.monthly)} a month does not cover the ${formatCurrency(d.firstMonthInterest)} of monthly interest` : 'no monthly payment is entered'}, so this debt would never be repaid at that payment.</p>)}

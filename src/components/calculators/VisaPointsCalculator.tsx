@@ -82,6 +82,8 @@ function assess(input: CheckInput) {
     salaryProblem = 'Enter the going rate for your occupation code from Appendix Skilled Occupations.'
   }
 
+  if (!salaryProblem && option !== 'health_education' && !(hours > 0)) salaryProblem = 'Enter your weekly hours. The going rate depends on them.'
+
   const required = Math.max(threshold, goingRate)
   const salaryMet = !salaryProblem && salary >= required
 
@@ -125,7 +127,7 @@ export default function VisaPointsCalculator() {
     manualRate: typedNumber(manualRate),
     option,
     lowerRates,
-    hours: parseFloat(hours) || STANDARD_HOURS,
+    hours: parseFloat(hours) || 0,
     salary: typedNumber(salary),
     sponsor,
     skillTick,

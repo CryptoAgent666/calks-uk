@@ -25,9 +25,15 @@ function summary(rows: Row[]) {
   }
   const count = grades.length
   const total = grades.reduce((s, g) => s + g, 0)
-  const best = (t: SubjectType[]) => Math.max(0, ...rows.filter((r) => t.includes(r.type)).map(rowPoints))
-  const bestEnglish = best(['englang', 'englit'])
-  const bestMaths = best(['maths'])
+  const core = (t: SubjectType[]) => {
+    const own = rows.filter((r) => t.includes(r.type))
+    return { best: Math.max(0, ...own.map(rowPoints)), entered: own.length > 0, open: own.some(isUnknown) }
+  }
+  const english = core(['englang', 'englit'])
+  const maths = core(['maths'])
+  const both = (g: number) => english.best >= g && maths.best >= g
+  // A subject that is known, below 4 and has no grade still to come settles the question
+  const missed = [english, maths].some((c) => c.best < 4 && !c.open)
   return {
     count,
     unknown,
@@ -35,8 +41,7 @@ function summary(rows: Row[]) {
     average: count ? total / count : 0,
     pass4: grades.filter((g) => g >= 4).length,
     strong5: grades.filter((g) => g >= 5).length,
-    englishMaths4: bestEnglish >= 4 && bestMaths >= 4,
-    englishMaths5: bestEnglish >= 5 && bestMaths >= 5,
+    englishMaths: both(5) ? '5+ both' : both(4) ? '4+ both' : !english.entered || !maths.entered ? 'Not entered' : missed ? 'Below 4' : 'Not yet known',
   }
 }
 
@@ -67,16 +72,21 @@ export default function GCSEGradeCalculator() {
   const a8 = useMemo(() => attainment8(rows), [rows])
   const s = useMemo(() => summary(rows), [rows])
   const vsNational = a8.total - NATIONAL_A8
+  // Missing grades can only add points, so a lead is safe to show and a gap is not
+  const canCompare = rows.length > 0 && (!s.unknown || vsNational >= 0)
   const targetNum = Math.min(90, Math.max(0, parseFloat(target) || 0))
   const need = useMemo(() => gradesNeeded(rows, targetNum), [rows, targetNum])
   // Bisection lands a hair above the exact grade (7.0000000000045), so round before showing it or deciding the whole-grade hint
-  const needed = need.needed === null ? null : Math.round(need.needed * 10) / 10
+  // Round up, never down: 5.03 shown as 5.0 would promise a target that grade 5s miss
+  const needed = need.needed === null ? null : Math.ceil(need.needed * 10 - 1e-6) / 10
+  const typed = parseFloat(target)
+  const status = Number.isFinite(typed) ? need.status : 'blank'
   // Which real grades would do it: a technical award has no grade 9 and no grades between its own steps
   const awards = rows.filter((r) => isUnknown(r) && isTechnical(r.type))
   const enough = (() => {
     if (need.needed === null || needed === null) return ''
     const exact = need.needed - 1e-6
-    if (!awards.length) return needed > Math.floor(needed) && Math.ceil(needed) <= 9 ? `grade ${Math.ceil(needed)} in each of them` : ''
+    if (!awards.length) return needed > Math.floor(needed) && Math.ceil(needed) <= 9 ? `grade ${Math.ceil(needed)}${need.unknown === 1 ? '' : ' in each of them'}` : ''
     const points = techPoints(awards[0].type)
     const award = `${gradesFor(awards[0].type).filter((g) => points[g] >= exact).pop() ?? 'L2 D*'} in ${awards.length === 1 ? 'the' : 'each'} technical award`
     return need.unknown > awards.length ? `grade ${Math.ceil(exact)} in each GCSE and ${award}` : award
@@ -108,7 +118,7 @@ export default function GCSEGradeCalculator() {
           </div>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground">For a BTEC Tech Award, Cambridge National or NCFE award choose Technical award. For a WJEC or LIBF award choose WJEC award: its Level 1 grades are worth less. L2 D* is a Level 2 Distinction*, L1 P a Level 1 Pass. They count towards the open slots of Attainment 8, not towards the GCSE counts below.</p>
+      <p className="text-xs text-muted-foreground">For a BTEC Tech Award, Cambridge National or NCFE award choose Technical award. For a WJEC or LIBF award choose WJEC award: its Level 1 grades are worth less. L2 D* is a Level 2 Distinction*, L1 P a Level 1 Pass. They count towards the open slots of Attainment 8, not towards the GCSE counts below. One graded music exam can count there too: enter it as a Technical award, L2 D for a pass at grade 6 or 7, or L2 D* for a merit or distinction at those grades or any pass at grade 8.</p>
 
       {mode === 'target' && (
         <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 space-y-3">
@@ -126,11 +136,13 @@ export default function GCSEGradeCalculator() {
           </div>
           <p className="text-xs text-muted-foreground">Set the grade of every subject you have not sat yet to <strong>Not yet known</strong>. English and maths slots are double weighted, so an unknown grade there moves the total twice as far.</p>
           <div className="rounded-lg bg-background border border-border p-3 text-sm" aria-live="polite">
-            {need.status === 'none' && <p>Mark at least one subject as Not yet known. Your known grades give <strong>{fmt(need.banked)}</strong> Attainment 8 points against a target of {targetNum}.</p>}
-            {need.status === 'reached' && <p>Your known grades already give <strong>{fmt(need.banked)}</strong> points, which meets the target of {targetNum}{need.unknown ? `, whatever the ${need.unknown} remaining ${need.unknown === 1 ? 'subject brings' : 'subjects bring'}` : ''}.</p>}
-            {need.status === 'impossible' && <p><strong>Not reachable.</strong> The top grade in every one of the {need.unknown} remaining {need.unknown === 1 ? 'subject' : 'subjects'} would give {fmt(need.ceiling)} points, short of {targetNum}. Lower the target or add the subjects that are missing.</p>}
-            {need.status === 'possible' && needed !== null && (
-              <p>You need an average of <strong>grade {needed.toFixed(1)}</strong> across the {need.unknown} remaining {need.unknown === 1 ? 'subject' : 'subjects'}{enough ? `, so ${enough} would do it` : ''}. Known grades bank {fmt(need.banked)} points; the top grade in every remaining subject would reach {fmt(need.ceiling)}.</p>
+            {status === 'blank' && <p>Enter a target between 0 and 90.</p>}
+            {Number.isFinite(typed) && typed !== targetNum && <p className="text-xs text-muted-foreground mb-1">Attainment 8 runs from 0 to 90, so {targetNum} is used.</p>}
+            {status === 'none' && <p>Mark at least one subject as Not yet known. Your known grades give <strong>{fmt(need.banked)}</strong> Attainment 8 points against a target of {targetNum}.</p>}
+            {status === 'reached' && <p>Your known grades already give <strong>{fmt(need.banked)}</strong> points, which meets the target of {targetNum}{need.unknown ? `, whatever the ${need.unknown} remaining ${need.unknown === 1 ? 'subject brings' : 'subjects bring'}` : ''}.</p>}
+            {status === 'impossible' && <p><strong>Not reachable.</strong> The top grade in {need.unknown === 1 ? 'the remaining subject' : `every one of the ${need.unknown} remaining subjects`} would give {fmt(need.ceiling)} points, short of {targetNum}. Lower the target or add the subjects that are missing.</p>}
+            {status === 'possible' && needed !== null && (
+              <p>You need {need.unknown === 1 ? '' : 'an average of '}<strong>grade {needed.toFixed(1)}</strong> {need.unknown === 1 ? 'in the remaining subject' : `across the ${need.unknown} remaining subjects`}{enough ? `, so ${enough} would do it` : ''}. Known grades bank {fmt(need.banked)} points; the top grade in every remaining subject would reach {fmt(need.ceiling)}.</p>
             )}
           </div>
         </div>
@@ -139,9 +151,9 @@ export default function GCSEGradeCalculator() {
       <div className="space-y-4 animate-fade-in-up">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">{s.unknown ? 'Attainment 8 (known grades)' : 'Attainment 8'}</p><p className="text-xl font-bold text-primary">{fmt(a8.total)} <span className="text-sm font-normal text-muted-foreground">/ 90</span></p></div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">vs national average ({NATIONAL_A8})</p><p className={`text-xl font-bold ${vsNational >= 0 ? 'text-green-700 dark:text-green-400' : ''}`}>{vsNational >= 0 ? '+' : ''}{vsNational.toFixed(1)}</p></div>
+          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">vs national average ({NATIONAL_A8})</p>{canCompare ? <p className={`text-xl font-bold ${vsNational >= 0 ? 'text-green-700 dark:text-green-400' : ''}`}>{vsNational >= 0 ? '+' : ''}{vsNational.toFixed(1)}</p> : <p className="text-sm font-medium mt-1">{rows.length ? 'Shown once every grade is in' : 'Add your grades'}</p>}</div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Average point score per entry</p><p className="text-xl font-bold">{s.average.toFixed(1)}</p>{s.average >= 4 && <a href={`/calculator/a-level-grade-calculator/?gcse=${s.average.toFixed(2)}#from-gcse`} className="text-xs text-primary underline">What A-levels does this point to?</a>}</div>
-          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">English & Maths</p><p className="text-xl font-bold">{s.englishMaths5 ? '5+ both' : s.englishMaths4 ? '4+ both' : 'Below 4'}</p></div>
+          <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">English & Maths</p><p className="text-xl font-bold">{s.englishMaths}</p></div>
         </div>
 
         <div className="rounded-xl border border-border overflow-hidden">

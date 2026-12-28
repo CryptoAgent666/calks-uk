@@ -17,6 +17,11 @@ const BACKGROUNDS: { value: Background; label: string }[] = [
 ]
 
 const UNDERWEIGHT_BELOW = 18.5
+const KG_PER_LB = 0.453592
+const tenth = (n: number) => Math.round(n * 10) / 10
+
+// Outside these limits a box is blank or half typed, so no BMI is shown.
+const plausible = (heightM: number, kg: number) => heightM >= 1.2 && heightM <= 2.5 && kg >= 20 && kg <= 400
 
 function getBmiCategory(bmi: number, bg: Background) {
   const t = THRESHOLDS[bg]
@@ -43,8 +48,9 @@ function fmtRange(lo: number, hi: number) {
   return `${lo.toFixed(1)} – ${hi.toFixed(1)}`
 }
 
-function toStLb(kg: number) {
-  const totalLb = Math.round(kg / 0.453592)
+// The low end of the range is rounded up and the high end down, so that both weights give a healthy BMI when typed in.
+function toStLb(kg: number, round: (n: number) => number) {
+  const totalLb = round(kg / KG_PER_LB)
   return `${Math.floor(totalLb / 14)} st ${totalLb % 14} lb`
 }
 
@@ -61,22 +67,53 @@ export default function BmiCalculator() {
   const [weightLb, setWeightLb] = useState('10')
   const [waistCm, setWaistCm] = useState('')
   const [waistIn, setWaistIn] = useState('')
+  // The unit typed in last. Its figures are carried over when the unit is changed, and the result is worked out from them.
+  const [typedIn, setTypedIn] = useState<Unit | null>(null)
+  const source = typedIn ?? unit
+
+  function edit(set: (v: string) => void, value: string) {
+    set(value)
+    setTypedIn(unit)
+  }
+
+  function changeUnit(to: Unit) {
+    setUnit(to)
+    if (!typedIn || typedIn === to) return
+    if (to === 'imperial') {
+      const h = parseFloat(heightCm) || 0
+      const inches = tenth((h < 3 ? h * 100 : h) / 2.54)
+      const lb = tenth((parseFloat(weightKg) || 0) / KG_PER_LB)
+      const waist = parseFloat(waistCm) || 0
+      setHeightFt(inches ? String(Math.floor(inches / 12)) : '')
+      setHeightIn(inches ? String(tenth(inches % 12)) : '')
+      setWeightSt(lb ? String(Math.floor(lb / 14)) : '')
+      setWeightLb(lb ? String(tenth(lb % 14)) : '')
+      setWaistIn(waist ? String(tenth(waist / 2.54)) : '')
+    } else {
+      const inches = (parseFloat(heightFt) || 0) * 12 + (parseFloat(heightIn) || 0)
+      const lb = (parseFloat(weightSt) || 0) * 14 + (parseFloat(weightLb) || 0)
+      const waist = parseFloat(waistIn) || 0
+      setHeightCm(inches ? String(tenth(inches * 2.54)) : '')
+      setWeightKg(lb ? String(tenth(lb * KG_PER_LB)) : '')
+      setWaistCm(waist ? String(tenth(waist * 2.54)) : '')
+    }
+  }
 
   const result = useMemo(() => {
     let heightM: number
     let weightKgVal: number
 
-    if (unit === 'metric') {
+    if (source === 'metric') {
       const h = parseFloat(heightCm) || 0
       heightM = h < 3 ? h : h / 100 // 1.75 typed into the cm box means metres
       weightKgVal = parseFloat(weightKg) || 0
     } else {
       const totalInches = (parseFloat(heightFt) || 0) * 12 + (parseFloat(heightIn) || 0)
       heightM = totalInches * 0.0254
-      weightKgVal = ((parseFloat(weightSt) || 0) * 14 + (parseFloat(weightLb) || 0)) * 0.453592
+      weightKgVal = ((parseFloat(weightSt) || 0) * 14 + (parseFloat(weightLb) || 0)) * KG_PER_LB
     }
 
-    if (heightM <= 0 || weightKgVal <= 0) return null
+    if (!plausible(heightM, weightKgVal)) return null
 
     const bmi = weightKgVal / (heightM * heightM)
     const shown = Math.round(bmi * 10) / 10
@@ -86,11 +123,11 @@ export default function BmiCalculator() {
     const healthyMin = UNDERWEIGHT_BELOW * heightM * heightM
     const healthyMax = healthyTop * heightM * heightM
 
-    const waistM = unit === 'metric' ? (parseFloat(waistCm) || 0) / 100 : (parseFloat(waistIn) || 0) * 0.0254
+    const waistM = source === 'metric' ? (parseFloat(waistCm) || 0) / 100 : (parseFloat(waistIn) || 0) * 0.0254
     const waist = waistM >= 0.4 && waistM <= 2 ? waistRatio(waistM, heightM) : null // same 40 to 200 cm range as the waist to hip calculator
 
     return { bmi: shown, category, healthyTop, healthyMin, healthyMax, waist }
-  }, [unit, background, heightCm, weightKg, heightFt, heightIn, weightSt, weightLb, waistCm, waistIn])
+  }, [source, background, heightCm, weightKg, heightFt, heightIn, weightSt, weightLb, waistCm, waistIn])
 
   return (
     <div className="space-y-6">
@@ -100,7 +137,7 @@ export default function BmiCalculator() {
           <button aria-pressed={unit === u}
             key={u}
             type="button"
-            onClick={() => setUnit(u)}
+            onClick={() => changeUnit(u)}
             className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${
               unit === u ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'
             }`}
@@ -115,30 +152,30 @@ export default function BmiCalculator() {
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium mb-2">Height (cm)</label>
-            <input type="number" min="0" value={heightCm} onChange={(e) => setHeightCm(e.target.value)} placeholder="175" className={inputCls} aria-label="Height (cm)" />
+            <input type="number" min="0" value={heightCm} onChange={(e) => edit(setHeightCm, e.target.value)} placeholder="175" className={inputCls} aria-label="Height (cm)" />
           </div>
           <div>
             <label className="block text-sm font-medium mb-2">Weight (kg)</label>
-            <input type="number" min="0" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} placeholder="75" className={inputCls} aria-label="Weight (kg)" />
+            <input type="number" min="0" value={weightKg} onChange={(e) => edit(setWeightKg, e.target.value)} placeholder="75" className={inputCls} aria-label="Weight (kg)" />
           </div>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div>
             <label className="block text-sm font-medium mb-2">Feet</label>
-            <input type="number" min="0" value={heightFt} onChange={(e) => setHeightFt(e.target.value)} placeholder="5" className={inputCls} aria-label="Feet" />
+            <input type="number" min="0" value={heightFt} onChange={(e) => edit(setHeightFt, e.target.value)} placeholder="5" className={inputCls} aria-label="Feet" />
           </div>
           <div>
             <label className="block text-sm font-medium mb-2">Inches</label>
-            <input type="number" min="0" value={heightIn} onChange={(e) => setHeightIn(e.target.value)} placeholder="9" className={inputCls} aria-label="Inches" />
+            <input type="number" min="0" value={heightIn} onChange={(e) => edit(setHeightIn, e.target.value)} placeholder="9" className={inputCls} aria-label="Inches" />
           </div>
           <div>
             <label className="block text-sm font-medium mb-2">Stone</label>
-            <input type="number" min="0" value={weightSt} onChange={(e) => setWeightSt(e.target.value)} placeholder="11" className={inputCls} aria-label="Stone" />
+            <input type="number" min="0" value={weightSt} onChange={(e) => edit(setWeightSt, e.target.value)} placeholder="11" className={inputCls} aria-label="Stone" />
           </div>
           <div>
             <label className="block text-sm font-medium mb-2">Pounds</label>
-            <input type="number" min="0" value={weightLb} onChange={(e) => setWeightLb(e.target.value)} placeholder="10" className={inputCls} aria-label="Pounds" />
+            <input type="number" min="0" value={weightLb} onChange={(e) => edit(setWeightLb, e.target.value)} placeholder="10" className={inputCls} aria-label="Pounds" />
           </div>
         </div>
       )}
@@ -154,17 +191,22 @@ export default function BmiCalculator() {
       <div>
         <label className="block text-sm font-medium mb-2">{unit === 'metric' ? 'Waist (cm), optional' : 'Waist (inches), optional'}</label>
         {unit === 'metric'
-          ? <input type="number" min="0" value={waistCm} onChange={(e) => setWaistCm(e.target.value)} placeholder="85" className={inputCls} aria-label="Waist (cm), optional" />
-          : <input type="number" min="0" value={waistIn} onChange={(e) => setWaistIn(e.target.value)} placeholder="34" className={inputCls} aria-label="Waist (inches), optional" />}
+          ? <input type="number" min="0" value={waistCm} onChange={(e) => edit(setWaistCm, e.target.value)} placeholder="85" className={inputCls} aria-label="Waist (cm), optional" />
+          : <input type="number" min="0" value={waistIn} onChange={(e) => edit(setWaistIn, e.target.value)} placeholder="34" className={inputCls} aria-label="Waist (inches), optional" />}
         <p className="text-xs text-muted-foreground mt-1">Measure midway between the bottom of your ribs and the top of your hips. Aim for less than half your height.</p>
       </div>
 
       <div className="rounded-xl border border-border p-4 text-sm space-y-1">
         <p>Do not use this calculator if you are pregnant, have or think you may have an eating disorder, or have a condition that affects your height. Ask your midwife or GP instead.</p>
-        <p className="text-muted-foreground">Beat, the eating disorder charity, has a confidential helpline on 0808 801 0677.</p>
+        <p className="text-muted-foreground">Beat, the eating disorder charity, has confidential helplines, open 3pm to 8pm Monday to Friday: 0808 801 0677 in England, 0808 801 0432 in Scotland, 0808 801 0433 in Wales and 0808 801 0434 in Northern Ireland.</p>
       </div>
 
       {/* Results */}
+      {!result && (
+        <p className="rounded-xl border border-border p-4 text-sm font-medium" aria-live="polite">{unit === 'metric'
+          ? 'Enter your height (120 to 250 cm) and your weight (20 to 400 kg) to see your BMI.'
+          : 'Enter your height (4 to 8 feet) and your weight (4 to 62 stone) to see your BMI.'}</p>
+      )}
       {result && (
         <div className="space-y-4 animate-fade-in-up" aria-live="polite">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
@@ -175,10 +217,13 @@ export default function BmiCalculator() {
           {result.bmi < UNDERWEIGHT_BELOW && (
             <p className="rounded-xl border border-border p-4 text-sm">Being underweight can mean you are missing out on nutrients or have a health condition. Speak to a GP, especially if you have lost weight without trying or use food to cope with feelings.</p>
           )}
+          {result.bmi >= THRESHOLDS[background].obese && (
+            <p className="rounded-xl border border-border p-4 text-sm">BMI is a first check, not a diagnosis. The NHS says to see a GP if you want help to lose weight, if your waist is more than half your height, or if you have a condition such as diabetes, high blood pressure or sleep apnoea.</p>
+          )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p>Healthy BMI range: <span className="font-medium text-foreground">18.5 – {result.healthyTop.toFixed(1)}</span></p>
             <p>Healthy weight for your height: <span className="font-medium text-foreground">{fmtRange(result.healthyMin, result.healthyMax)} kg</span>
-              {unit === 'imperial' && <span className="font-medium text-foreground"> ({toStLb(result.healthyMin)} – {toStLb(result.healthyMax)})</span>}
+              {unit === 'imperial' && <span className="font-medium text-foreground"> ({toStLb(result.healthyMin, Math.ceil)} – {toStLb(result.healthyMax, Math.floor)})</span>}
             </p>
             {result.waist && (result.bmi < 35
               ? <p>Waist to height ratio: <span className="font-medium text-foreground">{result.waist.ratio.toFixed(2)}, {result.waist.label}</span></p>

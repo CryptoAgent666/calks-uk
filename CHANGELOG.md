@@ -1,5 +1,15 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-28 (round 49) — what each calculator says when a box is empty, Help with Fees, body fat formula, units kept when you switch, Scottish overtime
+
+Forty-ninth `/calkcheck` pass (report: `AUDIT-2026-12-28-e.md`): the 20 pages from round 31, and an empty-box test of all 342 calculators (1,376 boxes). 173 defects, 28 HIGH, 95 MED, 50 LOW.
+
+**HIGH:** the body fat formula mixed inches and centimetres; switching units on the BMI page went back to the starting figures; sole trader vs limited company ignored pay from a job; Scottish farm overtime was paid at 1.5 times from the first hour; 24 calculators gave a verdict or a bill with a box empty (care costs, Housing Benefit, Pension Credit, citizenship, settlement, child maintenance, VAT threshold, rent vs buy and others).
+
+**New:** a Help with Fees check on the court fee page; inside or outside the UK for visa fees; Back between tabs returns to the first tab.
+
+**Second look:** Six fresh reviewers read the changes and found 71 more defects: 2 HIGH, 24 MED, 45 LOW. Two more then read those fixes: 0 HIGH, 2 MED, 13 LOW. All are fixed.
+
 ## 2026-12-28 (round 48) — where each number comes from, home and travel insurance, car depreciation, pension carry forward, Council Tax Reduction
 
 Forty-eighth `/calkcheck` pass (report: `AUDIT-2026-12-28-d.md`): the 19 pages from round 30, and a source check of the starting figures in about 300 other calculators. 101 defects, 16 HIGH, 48 MED, 37 LOW.

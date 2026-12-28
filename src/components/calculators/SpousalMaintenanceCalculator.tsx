@@ -55,7 +55,10 @@ export default function SpousalMaintenanceCalculator() {
       </div>
       <p className="text-xs text-muted-foreground">Income is after tax and National Insurance and includes benefits, such as Child Benefit, but not child maintenance. Leave out the receiver&apos;s Universal Credit: it falls by £1 for every £1 of spousal maintenance, so counting it hides part of the shortfall. Living costs are a realistic budget for each new home: rent or mortgage, bills, food, travel and debts. Put the children&apos;s costs in the budget of the parent they live with.</p>
 
-      {pi > 0 && pb > 0 && rb > 0 && (
+      {!(pi > 0 && pb > 0 && rb > 0 && receiverIncome.trim() !== '') && (
+        <p className="text-sm text-muted-foreground">Fill in both incomes and both living costs to see a result. Type 0 if the receiver has no income of their own. The other three must be more than 0.</p>
+      )}
+      {pi > 0 && pb > 0 && rb > 0 && receiverIncome.trim() !== '' && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Maintenance these budgets support</p>

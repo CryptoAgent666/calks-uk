@@ -165,6 +165,9 @@ export default function CareCostCalculator() {
   const q = money(quoted)
   const result = useMemo(() => calculate(type, s, i, p, ownsHome, someoneInHome, pensionAge, nation, fncHigher, q), [type, s, i, p, ownsHome, someoneInHome, pensionAge, nation, fncHigher, q])
   const council = nation === 'ni' ? 'trust' : 'council'
+  // An empty box is not £0: the means test needs a figure, and a typed 0 is one
+  const missing = result.mode !== 'means_test' ? [] : [[savings, 'savings'], [income, 'weekly income'], [result.propertyCounted ? property : '0', 'property value']]
+    .filter(([text]) => !/\d/.test(text)).map(([, name]) => name)
 
   const nations: { key: Nation; label: string }[] = [
     { key: 'england', label: 'England' },
@@ -208,10 +211,12 @@ export default function CareCostCalculator() {
             ? <p className="text-2xl font-bold text-destructive mt-1">Personal care is free</p>
             : result.mode === 'ni_home'
             ? <p className="text-2xl font-bold text-destructive mt-1">Not worked out here</p>
+            : missing.length > 0
+            ? <p className="text-sm text-muted-foreground mt-1">Enter the {missing.join(' and ')} to see what you would pay.{missing[0] !== 'property value' && ' Type 0 if there is none.'}</p>
             : <p className="text-3xl font-bold text-destructive mt-1">{result.youPayIsMaximum ? 'Up to ' : ''}{formatCurrency(result.youPay)}<wbr />/week</p>}
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.weeklyFee)}/week, {formatCurrency(result.annualCost)}/year total cost{result.nhsNursing > 0 ? `, of which ${formatCurrency(result.nhsNursing)}/week is free care` : ''}</p>
         </div>
-        <div className="rounded-xl bg-muted/50 p-4 text-center text-sm">
+        {missing.length === 0 && <div className="rounded-xl bg-muted/50 p-4 text-center text-sm">
           <p className="font-medium">{result.fundingType}</p>
           {result.nhsNursing > 0 && <p className="text-muted-foreground mt-1">{nation === 'scotland' ? `Free personal${type === 'nursing' ? ' and nursing' : ''} care: ${formatCurrency(result.nhsNursing)}/week from the council, whatever your savings` : nation === 'ni' ? `Nursing care: ${formatCurrency(result.nhsNursing)}/week from the Health and Social Care Trust` : `NHS-funded nursing care: ${formatCurrency(result.nhsNursing)}/week, paid by the NHS straight to the home`}</p>}
           {result.councilPays > 0 && <p className="text-muted-foreground mt-1">The {council} {result.nhsNursing > 0 && nation === 'scotland' ? 'adds' : 'contributes'}: {formatCurrency(result.councilPays)}/week</p>}
@@ -219,7 +224,7 @@ export default function CareCostCalculator() {
           {result.first12 && <p className="text-muted-foreground mt-1">Weeks 1 to 12, while your home is disregarded: you pay {formatCurrency(result.first12.youPay)}/week and the {council} {formatCurrency(result.first12.councilPays)}/week. After that your home counts.{nation !== 'ni' && ' A deferred payment lets you put off selling it, but it is a loan that the council gets back from your home.'}</p>}
           {result.yearsCapitalLasts > 0 && result.yearsCapitalLasts < 50 && <p className="text-muted-foreground mt-1">Capital falls to £{result.capitalLimit.toLocaleString('en-GB')} in ~{result.yearsCapitalLasts.toFixed(1)} years{result.first12 ? ', counting the 12 disregarded weeks' : ''}, when help from the {council} starts</p>}
           {result.fiveYears !== null && <p className="text-muted-foreground mt-1">Five years at today's prices: fees of {formatCurrency(result.weeklyFee * FIVE_YEARS)}, of which you would pay about {formatCurrency(Math.round(result.fiveYears))}</p>}
-        </div>
+        </div>}
         {!result.isHomeCare && (
           <div className="rounded-xl bg-muted/50 p-4 text-sm">
             <p className="font-medium">{nation === 'scotland' ? 'Attendance Allowance in a Scottish care home' : 'Paying the whole fee yourself?'}</p>

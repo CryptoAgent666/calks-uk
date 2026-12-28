@@ -38,7 +38,9 @@ export default function PlasterCalculator() {
   const [type, setType] = useState<PlasterType>('skim')
 
   const result = useMemo(() => calculate(num(height), num(width), Math.floor(num(walls)), num(dw), num(ceiling), type), [height, width, walls, dw, ceiling, type])
-  const message = result.wallArea < 0
+  const message = result.wallArea < 0 && result.grossWalls <= 0
+    ? 'Enter the wall height, width and number of walls. For a ceiling only, set the doors and windows to 0.'
+    : result.wallArea < 0
     ? 'The doors and windows come to more than the wall area. Check the sizes.'
     : result.totalArea <= 0 ? 'Enter the wall height, width and number of walls, or a ceiling area.' : ''
 

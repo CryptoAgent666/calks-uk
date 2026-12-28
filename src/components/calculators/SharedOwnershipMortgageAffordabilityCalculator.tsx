@@ -91,6 +91,9 @@ export default function SharedOwnershipMortgageAffordabilityCalculator() {
   const stress = RENT_STRESS[lease]
   const result = useMemo(() => calculate(v, sh, d, s, ps, r, rp, sc, london, cm, stress), [v, sh, d, s, ps, r, rp, sc, london, cm, stress])
 
+  // A blank rate or rent is not 0%: both decide the verdict. A typed 0 still counts
+  const ask = rentPct.trim() === '' || (result.mortgage > 0 && rate.trim() === '')
+
   const problems: string[] = []
   if (!result.multipleOk) problems.push(`mortgage ${formatCurrency(result.mortgage)} is over ${MAX_MULTIPLE}× income (${formatCurrency(result.maxBorrow)})`)
   if (!result.housingOk) problems.push(result.netMonthly <= 0 ? 'no income entered' : london ? (result.housingPct > MAX_HOUSING_PCT_LONDON ? `housing costs are ${result.housingPct.toFixed(1)}% of take-home pay (London guide: ${MAX_HOUSING_PCT_LONDON}%)` : 'commitments and housing costs use up the take-home pay') : result.leftForMortgage > 0 ? `the mortgage is ${result.mortgagePct.toFixed(1)}% of the income left after commitments, rent and service charge (guide: ${MAX_MORTGAGE_PCT}%)` : 'commitments, rent and service charge use up the take-home pay')
@@ -113,7 +116,8 @@ export default function SharedOwnershipMortgageAffordabilityCalculator() {
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={london} onChange={(e) => setLondon(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Home is in London (income limit £90,000 instead of £80,000, and London&apos;s own cost guide)</span></label>
       <p className="text-xs text-muted-foreground">These are the rules for England. Wales: household income £60,000 or less and a first share of 25% to 75%. Northern Ireland: Co-Ownership, a first share of 50% to 90% of a home worth up to £215,000 (£230,000 if new build). Scotland: with New Supply Shared Equity you usually pay 60% to 80% of the cost of a new build from a housing association or council; the Open Market Shared Equity scheme has stopped taking applications for 2026 to 2027.</p>
 
-      {v > 0 && (
+      {v > 0 && ask && <p className="text-sm text-muted-foreground" role="status">Enter the mortgage rate and the rent percentage to see the cost and check it against the guides.</p>}
+      {v > 0 && !ask && (
         <div className="space-y-4 animate-fade-in-up">
           <div className={`rounded-xl p-3 text-center text-sm font-medium ${result.eligible && result.affordable ? 'bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-400' : 'bg-destructive/10 text-destructive'}`}>
             {!result.eligible

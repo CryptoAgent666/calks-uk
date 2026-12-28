@@ -155,6 +155,7 @@ export default function HousingBenefitCalculator() {
 
   const group = result.ageGroup
   const needsLha = result.appliesLha && l <= 0
+  const needed = result.passported ? [] : [['weekly income', income], ['savings', savings]].filter(([, text]) => !/\d/.test(text)).map(([label]) => label)
   const unreadable = [['Weekly Rent', rent], ['LHA Rate', result.appliesLha ? lhaText : ''], ['Weekly Income', income], ['Weekly Earnings', earnings], ['Savings', savings]]
     .filter(([, text]) => money(text) === null).map(([label]) => label)
 
@@ -242,6 +243,8 @@ export default function HousingBenefitCalculator() {
         <div className="rounded-2xl bg-muted/50 border border-border p-6 text-center text-sm text-muted-foreground">Enter your weekly rent.</div>
       ) : needsLha ? (
         <div className="rounded-2xl bg-muted/50 border border-border p-6 text-center text-sm text-muted-foreground">Enter the LHA rate for your area and the number of bedrooms you are allowed.</div>
+      ) : needed.length > 0 ? (
+        <div className="rounded-2xl bg-muted/50 border border-border p-6 text-center text-sm text-muted-foreground">Enter your {needed.join(' and ')}. Type 0 if you have none.</div>
       ) : (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">

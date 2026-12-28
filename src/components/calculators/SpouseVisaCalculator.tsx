@@ -81,6 +81,7 @@ export default function SpouseVisaCalculator() {
   const pi = parseFloat(partIncome.replace(/[£,\s]/g, '')) || 0
   const s = parseFloat(savings.replace(/[£,\s]/g, '')) || 0
   const nc = Math.max(0, parseInt(numChildren) || 0)
+  const incomeMissing = appIncome.trim() === '' // blank is not £0
   const result = useMemo(() => calculate(ai, pi, s, children, nc, route, transitional, selfEmployed), [ai, pi, s, children, nc, route, transitional, selfEmployed])
 
   return (
@@ -99,12 +100,14 @@ export default function SpouseVisaCalculator() {
       {route === 'inside' && <label className="flex items-start gap-3 cursor-pointer"><input type="checkbox" checked={transitional} onChange={(e) => setTransitional(e.target.checked)} className="h-5 w-5 mt-0.5 shrink-0 rounded border-border" /><span className="text-sm">First granted a partner (or fiancé) visa on an application made before 11 April 2024, and extending with the same partner (old £18,600 threshold)</span></label>}
       <label className="flex items-start gap-3 cursor-pointer"><input type="checkbox" checked={selfEmployed} onChange={(e) => setSelfEmployed(e.target.checked)} className="h-5 w-5 mt-0.5 shrink-0 rounded border-border" /><span className="text-sm">Relying on self-employment, or on pay or dividends from your own or a family limited company (savings cannot be added to this income)</span></label>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={children} onChange={(e) => setChildren(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Applying with dependent children</span></label>
-      {children && <div><label className="block text-sm font-medium mb-2">Number of Children</label><input type="number" min="1" max="5" value={numChildren} onChange={(e) => setNumChildren(e.target.value)} className="w-32 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number of Children" /></div>}
+      {children && <div><label className="block text-sm font-medium mb-2">Number of Children</label><input type="number" min="1" max="5" value={numChildren} onChange={(e) => setNumChildren(e.target.value)} className="w-32 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number of Children" />{nc < 1 && <p className="text-sm text-muted-foreground mt-1" role="status">Enter the number of children. Until then the figures below leave them out.</p>}</div>}
 
       <div className="space-y-4 animate-fade-in-up">
-        <div className={`rounded-2xl p-6 text-center ${result.meetsWithSavings ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}>
+        <div className={`rounded-2xl p-6 text-center ${result.meetsWithSavings ? 'bg-green-100 dark:bg-green-950' : incomeMissing ? 'bg-primary/10' : 'bg-destructive/10'}`}>
           {result.meetsWithSavings ? (
             <><p className="text-lg font-bold text-green-700 dark:text-green-400">You meet the income requirement!</p><p className="text-sm text-muted-foreground mt-1">Effective income: {formatCurrency(result.effectiveIncome)} (min: £{result.required.toLocaleString('en-GB')})</p></>
+          ) : incomeMissing ? (
+            <><p className="text-lg font-bold text-primary">Enter your UK partner's income</p><p className="text-sm text-muted-foreground mt-1">Type 0 if they have none. The minimum is £{result.required.toLocaleString('en-GB')} a year.</p></>
           ) : (
             <><p className="text-lg font-bold text-destructive">Income requirement not met</p><p className="text-sm text-muted-foreground mt-1">Minimum: £{result.required.toLocaleString('en-GB')}. Shortfall: {formatCurrency(result.shortfall)}/year. You would need {formatCurrency(result.savingsNeeded)} in savings in total, {formatCurrency(result.extraSavings)} more than you have.</p></>
           )}

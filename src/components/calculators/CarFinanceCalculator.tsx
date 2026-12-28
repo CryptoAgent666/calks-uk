@@ -67,6 +67,8 @@ export default function CarFinanceCalculator() {
   const selectedApr = type === 'loan' ? la : a
   const result = useMemo(() => calculate(p, d, type, selectedApr, t, b), [p, d, type, selectedApr, t, b])
   const comparison = useMemo(() => compareOptions(p, d, a, la, t, b), [p, d, a, la, t, b])
+  // A blank box is not 0%: an option is shown once its own boxes are filled in. A typed 0 still counts
+  const ready: Record<FinanceType, boolean> = { pcp: apr.trim() !== '' && balloon.trim() !== '', hp: apr.trim() !== '', loan: loanApr.trim() !== '' }
 
   return (
     <div className="space-y-6">
@@ -88,9 +90,10 @@ export default function CarFinanceCalculator() {
         <div><label className="block text-sm font-medium mb-2">PCP Balloon (% of car price)</label><input type="number" min="10" max="60" value={balloon} onChange={(e) => setBalloon(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="PCP Balloon (% of car price)" />{p > 0 && b > 0 && <p className="text-xs text-muted-foreground mt-1">{formatCurrency(p * b / 100)}, called the GFV on your quote</p>}</div>
       </div>
 
-      {p > 0 && t > 0 && (
+      {p > 0 && t > 0 && !ready[type] && <p className="text-sm text-muted-foreground" role="status">Enter the {type === 'loan' ? 'personal loan' : 'PCP / HP'} APR{type === 'pcp' ? ' and the balloon' : ''} to see the payments. Use 0 for an interest-free deal.</p>}
+      {p > 0 && t > 0 && ready[type] && (
         <div className="space-y-4 animate-fade-in-up">
-          {comparison[0].balloonTooHigh && (
+          {ready.pcp && comparison[0].balloonTooHigh && (
             <div role="alert" className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">The PCP balloon ({formatCurrency(p * b / 100)}) is more than the amount you are borrowing ({formatCurrency(result.amountFinanced)}), so it has been capped at the amount borrowed. Lower the balloon percentage or the deposit.</div>
           )}
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
@@ -116,7 +119,7 @@ export default function CarFinanceCalculator() {
                 </tr>
               </thead>
               <tbody>
-                {comparison.map(o => (
+                {comparison.filter(o => ready[o.v]).map(o => (
                   <tr key={o.v} className={`border-b border-border/50 ${o.v === type ? 'font-semibold' : ''}`}>
                     <td className="py-2">{o.l}{o.v === 'pcp' ? ` (+ ${formatCurrency(o.balloon)} balloon)` : ''}</td>
                     <td className="text-right tabular-nums">{o.apr}%</td>
@@ -127,7 +130,7 @@ export default function CarFinanceCalculator() {
                 ))}
               </tbody>
             </table>
-            <p className="text-xs text-muted-foreground mt-2">Total cost includes the deposit, and for PCP the balloon you pay if you keep the car. Hand a PCP car back instead and you pay {formatCurrency(comparison[0].totalPayments)} but own nothing. Monthly rates are worked out from the APR as an annual effective rate, with no fees added.</p>
+            <p className="text-xs text-muted-foreground mt-2">Total cost includes the deposit, and for PCP the balloon you pay if you keep the car.{ready.pcp && <> Hand a PCP car back instead and you pay {formatCurrency(comparison[0].totalPayments)} but own nothing.</>} Monthly rates are worked out from the APR as an annual effective rate, with no fees added.</p>
           </div>
         </div>
       )}

@@ -36,7 +36,7 @@ const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-
 export default function FertiliserCalculator() {
   const [length, setLength] = useState('10')
   const [width, setWidth] = useState('8')
-  const [rate, setRate] = useState(String(RATES.npk.gPerSqm))
+  const [rate, setRate] = useState(String(RATES.lawn.gPerSqm))
   const [apps, setApps] = useState('2')
   const [pack, setPack] = useState('20')
   const [npk, setNpk] = useState('')
@@ -68,12 +68,13 @@ export default function FertiliserCalculator() {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         <div><label className="block text-sm font-medium mb-2">Length (m)</label><input type="number" min="0" step="0.1" value={length} onChange={(e) => setLength(e.target.value)} className={inputClass} aria-label="Length (m)" /></div>
         <div><label className="block text-sm font-medium mb-2">Width (m)</label><input type="number" min="0" step="0.1" value={width} onChange={(e) => setWidth(e.target.value)} className={inputClass} aria-label="Width (m)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Rate (g/m²)</label><input type="number" min="0" step="1" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label="Application rate (grams per square metre)" /><p className="text-xs text-muted-foreground mt-1">= {(g * 10).toFixed(0)} kg/ha</p></div>
+        <div><label className="block text-sm font-medium mb-2">Rate (g/m²)</label><input type="number" min="0" step="1" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label="Application rate (grams per square metre)" /><p className="text-xs text-muted-foreground mt-1">= {(g * 10).toFixed(0)} kg/ha ({(g * 4.0468564224).toFixed(0)} kg an acre)</p></div>
         <div><label className="block text-sm font-medium mb-2">Applications/Year</label><input type="number" min="1" max="12" value={apps} onChange={(e) => setApps(e.target.value)} className={inputClass} aria-label="Applications/Year" /></div>
         <div><label className="block text-sm font-medium mb-2">Pack Size (kg)</label><input type="number" min="0.1" step="0.1" value={pack} onChange={(e) => setPack(e.target.value)} className={inputClass} aria-label="Pack size (kg)" /></div>
         <div><label className="block text-sm font-medium mb-2">N-P-K on Pack (optional)</label><input type="text" value={npk} onChange={(e) => setNpk(e.target.value)} placeholder="e.g. 7-7-7" className={inputClass} aria-label="N-P-K on the pack (optional)" /></div>
       </div>
-      {result.area > 0 && (
+      {g <= 0 && <p className="text-sm text-muted-foreground">Enter the rate from your pack in g/m² to see how much you need.</p>}
+      {result.area > 0 && g > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up">
           <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Per Application</p><p className="text-xl font-bold text-primary">{fmtWeight(result.perApplication)}</p><p className="text-xs text-muted-foreground">{fmtArea(result.area)} m² at {g} g/m²</p></div>
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Total ({n}x)</p><p className="text-lg font-bold">{fmtWeight(result.total)}</p></div>

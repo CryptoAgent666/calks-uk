@@ -25,6 +25,7 @@ export default function RealReturnCalculator() {
   const y = parseFloat(years) || 0
   const taxRate = Math.min(100, Math.max(0, parseFloat(tax) || 0))
   const result = useMemo(() => calculate(n, i, a, y, taxRate), [n, i, a, y, taxRate])
+  const missing = nominal.trim() === '' || inflation.trim() === '' // blank is not 0%
   const valid = n >= -100 && n <= 100 && i >= -20 && i <= 100 && y >= 0 && y <= 100 && Math.max(result.nominalFinal, result.realFinal) < 1e12
 
   return (
@@ -38,7 +39,8 @@ export default function RealReturnCalculator() {
       </div>
 
       {!valid && <p role="alert" className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-center text-sm text-orange-800 dark:text-orange-300">These figures are outside what this tool can show. Use a return from -100% to 100%, inflation from -20% to 100% and up to 100 years.</p>}
-      {valid && <div className="space-y-4 animate-fade-in-up">
+      {missing && <p className="text-sm text-muted-foreground" role="status">Enter a nominal return and an inflation rate to see the real return. Either can be 0.</p>}
+      {valid && !missing && <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">{taxRate > 0 ? 'Real Return (after inflation and tax)' : 'Real Return (after inflation, before tax)'}</p>
           <p className="text-4xl font-bold text-primary mt-1">{formatPercent(result.realReturn)}</p>

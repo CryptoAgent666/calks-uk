@@ -115,6 +115,8 @@ export default function FreeschoolMealsCalculator() {
   const other = nation === 'england' ? null : otherNation(nation, activeStage, benefit, e)
   const showEarnings = benefit === 'uc' && (nation === 'england' || nation === 'ni' || (nation === 'scotland' && activeStage === 'secondary') || (nation === 'wales' && activeStage === 'y9-13'))
 
+  const needEarnings = showEarnings && !/\d/.test(earnings)
+
   const changeNation = (n: Nation) => {
     setNation(n)
     if (n === 'scotland' || n === 'wales') setStage(STAGES[n][0].id)
@@ -139,9 +141,9 @@ export default function FreeschoolMealsCalculator() {
 
       {other && (
         <>
-          <div className={`rounded-2xl p-6 text-center ${other.status === 'yes' ? 'bg-green-100 dark:bg-green-950' : 'bg-muted/50'}`}>
-            <p className={`text-lg font-bold ${other.status === 'yes' ? 'text-green-700 dark:text-green-400' : 'text-foreground'}`}>Free school meals in {NATION_NAMES[nation]}: {other.status === 'yes' ? 'yes' : other.status === 'maybe' ? 'possibly' : 'no'}</p>
-            <p className="text-sm text-muted-foreground mt-2">{other.reason}</p>
+          <div className={`rounded-2xl p-6 text-center ${other.status === 'yes' && !needEarnings ? 'bg-green-100 dark:bg-green-950' : 'bg-muted/50'}`}>
+            <p className={`text-lg font-bold ${other.status === 'yes' && !needEarnings ? 'text-green-700 dark:text-green-400' : 'text-foreground'}`}>Free school meals in {NATION_NAMES[nation]}: {needEarnings ? 'enter your earnings' : other.status === 'yes' ? 'yes' : other.status === 'maybe' ? 'possibly' : 'no'}</p>
+            <p className="text-sm text-muted-foreground mt-2">{needEarnings ? 'On Universal Credit the answer depends on your household earnings. Type 0 if nobody in the household earns.' : other.reason}</p>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p>The saving figure, the £2.66 meal rate, pupil premium and the Targeted and Expanded FSM split are England rules, so this calculator shows the saving for England only. Meal prices in {NATION_NAMES[nation]} are set by each council.</p>
@@ -167,9 +169,10 @@ export default function FreeschoolMealsCalculator() {
 
       {result.eligible && (
         <div className="rounded-xl bg-muted/50 p-4 text-sm">
-          <p className="font-medium">Pupil premium and linked help: {result.pupilPremium === 'yes' ? 'yes' : result.pupilPremium === 'maybe' ? 'possibly' : 'usually no'}</p>
+          <p className="font-medium">Pupil premium and linked help: {needEarnings ? 'enter your earnings' : result.pupilPremium === 'yes' ? 'yes' : result.pupilPremium === 'maybe' ? 'possibly' : 'usually no'}</p>
           <p className="text-muted-foreground mt-1">
-            {result.pupilPremium === 'yes' && 'Your children count as Targeted FSM, so registering also brings pupil premium into the school (£1,550 per primary pupil, £1,100 per secondary pupil) and opens holiday activities and food places and extended free school travel.'}
+            {needEarnings && 'On Universal Credit this depends on household net earnings of £7,400 a year or less. Type 0 if nobody in the household earns.'}
+            {result.pupilPremium === 'yes' && !needEarnings && 'Your children count as Targeted FSM, so registering also brings pupil premium into the school (£1,550 per primary pupil, £1,100 per secondary pupil) and opens holiday activities and food places and extended free school travel.'}
             {result.pupilPremium === 'maybe' && 'DfE guidance says households on this benefit may also be eligible for Targeted FSM, which brings pupil premium, holiday activities and food places and extended free school travel. The school or council will confirm.'}
             {result.pupilPremium === 'no' && 'With net earnings over £7,400 a year your children get Expanded FSM: the meals only. The exception is a child recorded as eligible before September 2026, or for Targeted FSM since: the school keeps getting pupil premium for that child for 6 years. Pupil premium, holiday activities and food places and extended free school travel go to the Targeted FSM group.'}
           </p>

@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react'
-import { BMI_LOW, BMI_TOP, BMI_TOP_LOWER, stLb } from '@/data/healthy-weight'
+import { BMI_LOW, BMI_TOP, BMI_TOP_LOWER, stLb, ftInBoxes, stLbBoxes, metricBox } from '@/data/healthy-weight'
 import { stLbToKg } from '@/data/weight-units'
 
 type Unit = 'metric' | 'imperial'
@@ -120,12 +120,25 @@ export default function WeightLossCalculator() {
 
   const metric = unit === 'metric'
   const n = (s: string) => parseFloat(s) || 0
-  const a = useMemo(() => assess({
-    currentKg: metric ? n(currentKg) : stLbToKg(n(currentSt), n(currentLb)),
-    targetKg: metric ? n(targetKg) : stLbToKg(n(targetSt), n(targetLb)),
-    heightCm: metric ? n(heightCm) : (n(heightFt) * 12 + n(heightIn)) * 2.54,
-    age: n(age), sex, activity, rate: n(rate),
-  }), [metric, currentKg, targetKg, heightCm, currentSt, currentLb, targetSt, targetLb, heightFt, heightIn, age, sex, activity, rate])
+  // The unit typed in last. Its figures are carried over when the unit is changed, and the result is worked out from them
+  const [typedIn, setTypedIn] = useState<Unit | null>(null)
+  const fromMetric = (typedIn ?? unit) === 'metric'
+  const ftCm = (n(heightFt) * 12 + n(heightIn)) * 2.54
+  const currentStKg = stLbToKg(n(currentSt), n(currentLb))
+  const targetStKg = stLbToKg(n(targetSt), n(targetLb))
+  const edit = (set: (v: string) => void) => (v: string) => { set(v); setTypedIn(unit) }
+  const changeUnit = (to: Unit) => {
+    setUnit(to)
+    if (!typedIn || typedIn === to) return
+    if (to === 'imperial') {
+      const [ft, inch] = ftInBoxes(n(heightCm)), [cs, cl] = stLbBoxes(n(currentKg)), [ts, tl] = stLbBoxes(n(targetKg))
+      setHeightFt(ft); setHeightIn(inch); setCurrentSt(cs); setCurrentLb(cl); setTargetSt(ts); setTargetLb(tl)
+    } else { setHeightCm(metricBox(ftCm)); setCurrentKg(metricBox(currentStKg)); setTargetKg(metricBox(targetStKg)) }
+  }
+  const nowKg = fromMetric ? n(currentKg) : currentStKg
+  const goalKg = fromMetric ? n(targetKg) : targetStKg
+  const cm = fromMetric ? n(heightCm) : ftCm
+  const a = useMemo(() => assess({ currentKg: nowKg, targetKg: goalKg, heightCm: cm, age: n(age), sex, activity, rate: n(rate) }), [nowKg, goalKg, cm, age, sex, activity, rate])
   const p = a.plan
   const show = (kg: number) => (metric ? `${kg.toFixed(1)} kg` : stLb(kg))
   const dateIn = (weeks: number | null) => {
@@ -142,24 +155,24 @@ export default function WeightLossCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
         {(['metric', 'imperial'] as Unit[]).map((u) => (
-          <button aria-pressed={unit === u} key={u} type="button" onClick={() => setUnit(u)} className={toggleCls(unit === u)}>{u === 'metric' ? 'Kilograms and cm' : 'Stone and feet'}</button>
+          <button aria-pressed={unit === u} key={u} type="button" onClick={() => changeUnit(u)} className={toggleCls(unit === u)}>{u === 'metric' ? 'Kilograms and cm' : 'Stone and feet'}</button>
         ))}
       </div>
 
       {metric ? (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <NumberField label="Current weight (kg)" value={currentKg} onChange={setCurrentKg} min="30" max="300" step="0.1" />
-          <NumberField label="Target weight (kg)" value={targetKg} onChange={setTargetKg} min="30" max="300" step="0.1" />
-          <NumberField label="Height (cm)" value={heightCm} onChange={setHeightCm} min="100" max="250" />
+          <NumberField label="Current weight (kg)" value={currentKg} onChange={edit(setCurrentKg)} min="30" max="300" step="0.1" />
+          <NumberField label="Target weight (kg)" value={targetKg} onChange={edit(setTargetKg)} min="30" max="300" step="0.1" />
+          <NumberField label="Height (cm)" value={heightCm} onChange={edit(setHeightCm)} min="100" max="250" />
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-          <NumberField label="Current weight (st)" value={currentSt} onChange={setCurrentSt} min="4" max="47" />
-          <NumberField label="Current weight (lb)" value={currentLb} onChange={setCurrentLb} min="0" max="13.9" step="0.1" />
-          <NumberField label="Target weight (st)" value={targetSt} onChange={setTargetSt} min="4" max="47" />
-          <NumberField label="Target weight (lb)" value={targetLb} onChange={setTargetLb} min="0" max="13.9" step="0.1" />
-          <NumberField label="Height (ft)" value={heightFt} onChange={setHeightFt} min="3" max="8" />
-          <NumberField label="Height (in)" value={heightIn} onChange={setHeightIn} min="0" max="11.5" step="0.5" />
+          <NumberField label="Current weight (st)" value={currentSt} onChange={edit(setCurrentSt)} min="4" max="47" />
+          <NumberField label="Current weight (lb)" value={currentLb} onChange={edit(setCurrentLb)} min="0" max="13.9" step="0.1" />
+          <NumberField label="Target weight (st)" value={targetSt} onChange={edit(setTargetSt)} min="4" max="47" />
+          <NumberField label="Target weight (lb)" value={targetLb} onChange={edit(setTargetLb)} min="0" max="13.9" step="0.1" />
+          <NumberField label="Height (ft)" value={heightFt} onChange={edit(setHeightFt)} min="3" max="8" />
+          <NumberField label="Height (in)" value={heightIn} onChange={edit(setHeightIn)} min="0" max="11.9" step="any" />
         </div>
       )}
 
@@ -194,7 +207,7 @@ export default function WeightLossCalculator() {
           <div role="alert" className={warnCls}>
             {/* rounded down so a value just under the line never shows as 18.5 */}
             <p className="font-semibold">That target is a BMI of about {(Math.floor(a.bmiTarget * 10) / 10).toFixed(1)} at this height, which is underweight.</p>
-            <p>An adult BMI under {BMI_LOW} counts as underweight, so no date or calorie figure is shown. If you are worried about your weight or the way you eat, please speak to a GP. Beat, the eating disorder charity, has a confidential helpline on 0808 801 0677.</p>
+            <p>An adult BMI under {BMI_LOW} counts as underweight, so no date or calorie figure is shown. If you are worried about your weight or the way you eat, please speak to a GP. Beat, the eating disorder charity, has confidential helplines: 0808 801 0677 (England), 0808 801 0432 (Scotland), 0808 801 0433 (Wales) and 0808 801 0434 (Northern Ireland).</p>
           </div>
         )}
 
@@ -253,7 +266,7 @@ export default function WeightLossCalculator() {
 
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
         <p>For adults only. Do not use this if you are pregnant or breastfeeding, or have or have had an eating disorder. Talk to a GP first if you have a medical condition, or take medicine for diabetes or blood pressure, as the dose may need to change as you lose weight.</p>
-        <p>Beat, the eating disorder charity, has a confidential helpline on 0808 801 0677.</p>
+        <p>Beat, the eating disorder charity, has confidential helplines: 0808 801 0677 (England), 0808 801 0432 (Scotland), 0808 801 0433 (Wales) and 0808 801 0434 (Northern Ireland).</p>
       </div>
     </div>
   )

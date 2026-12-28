@@ -155,7 +155,10 @@ export default function SecondJobTaxCalculator() {
         <span className="text-sm">I am over State Pension age (no employee National Insurance)</span>
       </label>
 
-      {j1 + j2 > 0 && (
+      {(job1.trim() === '' || job2.trim() === '') && (
+        <p className="text-sm text-muted-foreground" role="status">Enter the yearly pay from both jobs to see the tax.</p>
+      )}
+      {job1.trim() !== '' && job2.trim() !== '' && j1 + j2 > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 min-w-0 px-2 py-4 sm:p-4">

@@ -65,6 +65,8 @@ export default function NoticeCalculator() {
   const c = Math.max(0, (unit === 'months' ? parseInt(contract) : parseFloat(contract)) || 0)
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(y, c, unit, s, giver), [y, c, unit, s, giver])
+  // Service sets the notice an employer must give; it makes no difference to someone resigning
+  const noYears = giver === 'employer' && years.trim() === ''
   const notice = length(result.actual, result.governingUnit)
   const endDate = noticeDate ? (result.governingUnit === 'months' ? addMonths : addWeeks)(noticeDate, result.actual) : ''
 
@@ -109,11 +111,12 @@ export default function NoticeCalculator() {
         </div>
       </div>
 
-      <div className="space-y-4 animate-fade-in-up">
+      {noYears ? <p className="text-sm text-muted-foreground" role="status">Enter your years of service to see the notice you are owed. Use 0 if it is under a year.</p> : <div className="space-y-4 animate-fade-in-up">
         <div className="rounded-2xl bg-primary/10 p-6 text-center">
           <p className="text-sm text-muted-foreground">{giver === 'employee' ? 'Notice you must give' : 'Notice your employer must give you'}</p>
           <p className="text-3xl font-bold text-primary mt-1">{notice}</p>
           <p className="text-sm text-muted-foreground mt-1">{result.contractGoverns ? 'Based on your contract' : 'Based on statutory minimum'}</p>
+          {contract.trim() === '' && <p className="text-sm mt-1" role="status">This is only the legal minimum. Enter the notice in your contract, because a longer period there applies instead. Use 0 if it gives none.</p>}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="rounded-xl border border-border p-4 text-center">
@@ -125,7 +128,7 @@ export default function NoticeCalculator() {
           </div>
           <div className="rounded-xl border border-border p-4 text-center">
             <p className="text-xs text-muted-foreground">Contractual</p>
-            <p className="text-lg font-bold">{length(c, unit)}</p>
+            {contract.trim() === '' ? <p className="text-sm text-muted-foreground">Not entered</p> : <p className="text-lg font-bold">{length(c, unit)}</p>}
           </div>
         </div>
         {(s > 0 || endDate) && (
@@ -149,7 +152,7 @@ export default function NoticeCalculator() {
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>Statutory minimum from an employer: 1 week after 1 month's service (none before that); from 2 years, 1 week per complete year, up to 12 weeks. From an employee who resigns: 1 week once employed for a month, whatever the length of service. Either way the longer of statutory or contractual notice applies, so a contract that says one month binds you when you resign. If your employer pays in lieu of notice (PILON), which needs a contract term or your agreement, the notice pay figure is what you would receive instead of working the notice, taxed as earnings like normal pay.</p>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

@@ -58,6 +58,8 @@ export default function VATThresholdCalculator() {
     return calculate(monthly, base.avgMonthly, n30)
   }, [simpleMode, key, n30])
 
+  const needTurnover = !result.forwardLook && (simpleMode ? !/\d/.test(simpleMonthly) : revenues.every((v) => !/\d/.test(v)))
+
   const updateMonth = (i: number, val: string) => {
     const next = [...revenues]
     next[i] = val
@@ -101,6 +103,10 @@ export default function VATThresholdCalculator() {
           <p className="text-lg font-bold text-destructive">The £{VAT_THRESHOLD.toLocaleString('en-GB')} threshold does not apply to you</p>
           <p className="text-sm text-muted-foreground mt-1">A business with no UK base must register if it makes any taxable sales in the UK, or expects to in the next 30 days, whatever the amount. You may not need to if all your UK sales are zero-rated, go to consumers through an online marketplace, or go to VAT-registered businesses in Great Britain that account for the VAT themselves.</p>
         </div>
+      ) : needTurnover ? (
+        <div className="rounded-2xl bg-muted/50 p-6 text-center animate-fade-in-up">
+          <p className="text-sm text-muted-foreground">Enter your {simpleMode ? 'average monthly taxable turnover' : 'taxable turnover for the months you have traded'} to see how close you are to the £{VAT_THRESHOLD.toLocaleString('en-GB')} threshold.</p>
+        </div>
       ) : (
       <div className="space-y-4 animate-fade-in-up">
         <div className={`rounded-2xl p-6 text-center ${result.mustRegister || result.forwardLook ? 'bg-destructive/10' : result.pctOfThreshold > 80 ? 'bg-orange-100 dark:bg-orange-950' : 'bg-green-100 dark:bg-green-950'}`}>
@@ -121,11 +127,11 @@ export default function VATThresholdCalculator() {
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">% of Threshold</p><p className="text-lg font-bold">{result.pctOfThreshold.toFixed(0)}%</p></div>
           <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Avg Monthly</p><p className="text-lg font-bold">{formatCurrency(simpleMode ? sm : result.avgMonthly)}</p></div>
-          {!result.mustRegister && (
+          {!result.mustRegister && !result.forwardLook && (
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Goes Over Threshold</p><p className="text-lg font-bold">{result.monthsToThreshold === null ? 'Never at this run-rate' : `In ${result.monthsToThreshold} month${result.monthsToThreshold !== 1 ? 's' : ''}`}</p></div>
           )}
         </div>
-        {!result.mustRegister && (
+        {!result.mustRegister && !result.forwardLook && (
           <p className="text-xs text-muted-foreground">
             Projection assumes each future month brings in {formatCurrency(simpleMode ? sm : result.avgMonthly)}{simpleMode ? '' : ', your average since you started trading'}. The rolling total is always the latest 12 months, so a steady business only goes over if it averages more than £{(VAT_THRESHOLD / 12).toLocaleString('en-GB')} a month.
           </p>

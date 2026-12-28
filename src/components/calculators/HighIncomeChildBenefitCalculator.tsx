@@ -22,6 +22,7 @@ export default function HighIncomeChildBenefitCalculator() {
   const c = parseInt(children) || 0
   const i = parseFloat(income.replace(/[£,\s]/g, '')) || 0
   const result = useMemo(() => calculate(c, i, true), [c, i])
+  const needIncome = !/\d/.test(income)
 
   return (
     <div className="space-y-6">
@@ -33,10 +34,11 @@ export default function HighIncomeChildBenefitCalculator() {
       {c > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Full Benefit</p><p className="text-lg font-bold">{formatCurrency(result.totalBenefit)}/yr</p></div>
-            <div className={`rounded-xl p-4 text-center ${result.clawback > 0 ? 'bg-destructive/10' : 'bg-green-100 dark:bg-green-950'}`}><p className="text-xs text-muted-foreground">HICBC Clawback</p><p className={`text-lg font-bold ${result.clawback > 0 ? 'text-destructive' : 'text-green-700 dark:text-green-400'}`}>{result.clawback > 0 ? formatCurrency(result.clawback) : 'None'}</p></div>
-            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Net Benefit</p><p className="text-lg font-bold text-primary">{formatCurrency(result.netBenefit)}/yr</p></div>
+            <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Full Benefit</p><p className="text-lg font-bold">{formatCurrency(result.totalBenefit)}<wbr />/yr</p></div>
+            <div className={`rounded-xl p-4 text-center ${needIncome ? 'bg-muted/50' : result.clawback > 0 ? 'bg-destructive/10' : 'bg-green-100 dark:bg-green-950'}`}><p className="text-xs text-muted-foreground">HICBC Clawback</p><p className={`text-lg font-bold ${needIncome ? '' : result.clawback > 0 ? 'text-destructive' : 'text-green-700 dark:text-green-400'}`}>{needIncome ? 'Enter income' : result.clawback > 0 ? formatCurrency(result.clawback) : 'None'}</p></div>
+            <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Net Benefit</p><p className="text-lg font-bold text-primary">{needIncome ? 'Enter income' : <>{formatCurrency(result.netBenefit)}<wbr />/yr</>}</p></div>
           </div>
+          {needIncome && <p className="text-sm text-muted-foreground">Enter the higher earner&apos;s adjusted net income to see the charge. It starts above £{HICBC_START.toLocaleString('en-GB')}.</p>}
 
           <p className="text-xs text-muted-foreground">2026/27 has 53 Child Benefit weeks (Mondays 6 April 2026 to 5 April 2027), all counted for the charge. All 53 are paid at the 2026/27 rates, because the next rise starts on 12 April 2027.</p>
 

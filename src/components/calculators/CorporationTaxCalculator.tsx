@@ -71,8 +71,8 @@ export default function CorporationTaxCalculator() {
   const [periodEnd, setPeriodEnd] = useState('')
   const val = parseFloat(profit.replace(/[£,\s]/g, '')) || 0
   const assoc = Math.max(0, parseInt(associates) || 0)
-  const periodDays = Math.min(Math.max(parseInt(days) || 365, 1), 365)
   const typedDays = parseInt(days) || 0
+  const periodDays = typedDays < 1 ? 365 : Math.min(typedDays, 365)
   const tooLong = typedDays > 366 // 366: twelve months that include 29 February
   const result = useMemo(() => calculate(val, assoc, periodDays), [val, assoc, periodDays])
   const due = deadlines(periodEnd, typedDays)
@@ -107,6 +107,7 @@ export default function CorporationTaxCalculator() {
           <label htmlFor="ct-days" className="block text-sm font-medium mb-2">Accounting Period (days)</label>
           <input id="ct-days" type="number" min="1" max="365" step="1" value={days} onChange={(e) => setDays(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
           <p className="text-xs text-muted-foreground mt-1">365 for a full year. A shorter period reduces both limits in proportion; enter the profit for that period, not an annual figure.</p>
+          {typedDays < 1 && <p role="status" className="text-xs font-medium text-destructive mt-1">Enter the number of days in the period. Until you do, this result uses 365.</p>}
           {tooLong && <p role="status" className="text-xs font-medium text-destructive mt-1">An accounting period cannot be longer than 12 months, so this result uses 365 days. If your accounts cover more, you file two returns: work out the first 12 months here, then the remaining days with their own profit.</p>}
         </div>
       </div>

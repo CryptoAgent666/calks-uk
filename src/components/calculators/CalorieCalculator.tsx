@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { stLbToKg } from '@/data/weight-units'
 
-import { stLb } from '@/data/healthy-weight'
+import { stLb, ftInBoxes, stLbBoxes, metricBox } from '@/data/healthy-weight'
 
 type Gender = 'male' | 'female'
 type Activity = 'sedentary' | 'light' | 'moderate' | 'active' | 'veryActive'
@@ -55,8 +55,22 @@ export default function CalorieCalculator() {
   const a = parseInt(age) || 0
   const metric = unit === 'metric'
   const num = (v: string) => parseFloat(v) || 0
-  const h = metric ? num(height) : (num(heightFt) * 12 + num(heightIn)) * 2.54
-  const w = metric ? num(weight) : stLbToKg(num(weightSt), num(weightLb))
+  // The unit typed in last. Its figures are carried over when the unit is changed, and the result is worked out from them
+  const [typedIn, setTypedIn] = useState<'metric' | 'imperial' | null>(null)
+  const cmFromFt = (num(heightFt) * 12 + num(heightIn)) * 2.54
+  const kgFromSt = stLbToKg(num(weightSt), num(weightLb))
+  const fromMetric = (typedIn ?? unit) === 'metric'
+  const h = fromMetric ? num(height) : cmFromFt
+  const w = fromMetric ? num(weight) : kgFromSt
+  const edit = (set: (v: string) => void, value: string) => { set(value); setTypedIn(unit) }
+  const changeUnit = (to: 'metric' | 'imperial') => {
+    setUnit(to)
+    if (!typedIn || typedIn === to) return
+    if (to === 'imperial') {
+      const [ft, inch] = ftInBoxes(num(height)), [st, lb] = stLbBoxes(num(weight))
+      setHeightFt(ft); setHeightIn(inch); setWeightSt(st); setWeightLb(lb)
+    } else { setHeight(metricBox(cmFromFt)); setWeight(metricBox(kgFromSt)) }
+  }
   const inRange = a <= 120 && h >= 50 && h <= 250 && w >= 20 && w <= 300
   const result = useMemo(() => (a > 0 && inRange) ? calculate(gender, a, h, w, activity) : null, [gender, a, h, w, activity, inRange])
 
@@ -70,18 +84,19 @@ export default function CalorieCalculator() {
 
       <div className="grid grid-cols-2 gap-2">
         {(['metric', 'imperial'] as const).map((u) => (
-          <button aria-pressed={unit === u} key={u} type="button" onClick={() => setUnit(u)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${unit === u ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{u === 'metric' ? 'Kilograms and cm' : 'Stone and feet'}</button>
+          <button aria-pressed={unit === u} key={u} type="button" onClick={() => changeUnit(u)} className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border ${unit === u ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{u === 'metric' ? 'Kilograms and cm' : 'Stone and feet'}</button>
         ))}
       </div>
 
       <div className={`grid ${metric ? 'grid-cols-1' : 'grid-cols-2'} sm:grid-cols-3 gap-4`}>
         <div className={metric ? '' : 'col-span-2 sm:col-span-1'}><label className="block text-sm font-medium mb-2">Age</label><input type="number" min="1" max="120" value={age} onChange={(e) => setAge(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Age" /></div>
         {!metric && ([['Height (ft)', heightFt, setHeightFt, '8'], ['Height (in)', heightIn, setHeightIn, '11.5'], ['Weight (st)', weightSt, setWeightSt, '47'], ['Weight (lb)', weightLb, setWeightLb, '13.9']] as const).map(([label, value, set, max]) => (
-          <div key={label}><label className="block text-sm font-medium mb-2">{label}</label><input type="number" min="0" max={max} step="any" value={value} onChange={(e) => set(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={label} /></div>
+          <div key={label}><label className="block text-sm font-medium mb-2">{label}</label><input type="number" min="0" max={max} step="any" value={value} onChange={(e) => edit(set, e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={label} /></div>
         ))}
-        {metric && <><div><label className="block text-sm font-medium mb-2">Height (cm)</label><input type="number" min="50" max="250" value={height} onChange={(e) => setHeight(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Height (cm)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Weight (kg)</label><input type="number" min="20" max="300" value={weight} onChange={(e) => setWeight(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Weight (kg)" /></div></>}
+        {metric && <><div><label className="block text-sm font-medium mb-2">Height (cm)</label><input type="number" min="50" max="250" value={height} onChange={(e) => edit(setHeight, e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Height (cm)" /></div>
+        <div><label className="block text-sm font-medium mb-2">Weight (kg)</label><input type="number" min="20" max="300" value={weight} onChange={(e) => edit(setWeight, e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Weight (kg)" /></div></>}
       </div>
+      {!(a > 0 && h > 0 && w > 0) && <p className="text-sm text-muted-foreground" role="status">Enter your age, height and weight to see a figure.</p>}
       {a > 0 && h > 0 && w > 0 && !inRange && (
         <p className="text-sm text-orange-600" role="status">{a > 120 ? 'Check your age: it needs to be 120 or less.' : metric ? 'Check your height and weight. The height needs to be 50 to 250 cm and the weight 20 to 300 kg. For feet or stone, choose "Stone and feet" above.' : 'Check your height and weight. The height needs to be 1 ft 8 in to 8 ft 2 in and the weight 3 st 3 lb to 47 st 3 lb.'}</p>
       )}
@@ -120,13 +135,13 @@ export default function CalorieCalculator() {
           )}
           {result.underweight && (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="alert">
-              Please talk to a GP about your weight, especially if you have lost weight without trying. If you are worried about the way you eat, Beat, the eating disorder charity, has a confidential helpline on <a href="tel:08088010677" className="underline whitespace-nowrap">0808 801 0677</a>. Your BMI is about {(Math.floor(result.bmi * 10) / 10).toFixed(1)}, which is under 18.5, the NHS underweight threshold, so no weight-loss targets are shown.
+              Please talk to a GP about your weight, especially if you have lost weight without trying. If you are worried about the way you eat, Beat, the eating disorder charity, has confidential helplines: <a href="tel:08088010677" className="underline whitespace-nowrap">0808 801 0677</a> (England), <a href="tel:08088010432" className="underline whitespace-nowrap">0808 801 0432</a> (Scotland), <a href="tel:08088010433" className="underline whitespace-nowrap">0808 801 0433</a> (Wales) and <a href="tel:08088010434" className="underline whitespace-nowrap">0808 801 0434</a> (Northern Ireland). Your BMI is about {(Math.floor(result.bmi * 10) / 10).toFixed(1)}, which is under 18.5, the NHS underweight threshold, so no weight-loss targets are shown.
             </div>
           )}
           {!result.under18 && !result.underweight && result.bmi < 25 && result.loseSlow >= 1200 && (
-            <p className="text-sm text-muted-foreground">Your BMI is already below 25. At your height you would be underweight below {(18.5 * (h / 100) ** 2).toFixed(1)} kg ({stLb(18.5 * (h / 100) ** 2)}), a BMI of 18.5, so do not aim to go under that.</p>
+            <p className="text-sm text-muted-foreground">Your BMI is already below 25. At your height you would be underweight below {(18.5 * (h / 100) ** 2).toFixed(1)} kg ({stLb(18.5 * (h / 100) ** 2, Math.ceil)}), a BMI of 18.5, so do not aim to go under that.</p>
           )}
-          <p className="text-xs text-muted-foreground">Not for use in pregnancy or while breastfeeding, when energy needs change: ask your midwife, health visitor or GP. Do not use it if you have or have had an eating disorder. If you think you may have one, see a GP as soon as you can, or call the charity Beat on <a href="tel:08088010677" className="underline whitespace-nowrap">0808 801 0677</a>. If you take medicine for diabetes or blood pressure, talk to a GP before cutting calories, as your dose may need to change.</p>
+          <p className="text-xs text-muted-foreground">Not for use in pregnancy or while breastfeeding, when energy needs change: ask your midwife, health visitor or GP. Do not use it if you have or have had an eating disorder. If you think you may have one, see a GP as soon as you can, or call the charity Beat: <a href="tel:08088010677" className="underline whitespace-nowrap">0808 801 0677</a> (England), <a href="tel:08088010432" className="underline whitespace-nowrap">0808 801 0432</a> (Scotland), <a href="tel:08088010433" className="underline whitespace-nowrap">0808 801 0433</a> (Wales) or <a href="tel:08088010434" className="underline whitespace-nowrap">0808 801 0434</a> (Northern Ireland). If you take medicine for diabetes or blood pressure, talk to a GP before cutting calories, as your dose may need to change.</p>
           {!result.under18 && !result.underweight && result.warning !== 'none' && (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="alert">
               {result.loseSlow >= 1200 ? 'Losing about 0.5 kg a week' : 'Losing weight at either rate'} would leave you under 1,200 kcal a day, so no target is shown for that. NICE says diets of 800 to 1,200 kcal should only be used with support from a specialist weight management service, and diets under 800 kcal only when there is a clinically assessed need. A GP can help you find a safe way to lose weight.
