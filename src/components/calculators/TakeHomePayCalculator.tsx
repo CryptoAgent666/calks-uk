@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { formatCurrency, formatPercent } from '@/utils'
 import ShareRow from '@/components/ShareRow'
+import { NMW_RATES } from '@/data/minimum-wage'
 
 // 2026/27 rates
 const PERSONAL_ALLOWANCE = 12_570
@@ -22,6 +23,14 @@ const NI_PT = 12_570
 const NI_UEL = 50_270
 const NI_MAIN = 0.08
 const NI_ADDITIONAL = 0.02
+
+// Automatic enrolment qualifying earnings 2026/27 (gov.uk/workplace-pensions)
+const QE_LOWER = 6_240
+const QE_UPPER = 50_270
+
+// National Living Wage (21 and over) for a year at 37.5 hours a week: £24,784.50 in 2026/27
+const NLW = NMW_RATES['21plus'].rate
+const NLW_YEAR = NLW * 37.5 * 52
 
 const STUDENT_LOAN_PLANS: Record<string, { threshold: number; rate: number }> = {
   none: { threshold: 0, rate: 0 },
@@ -69,6 +78,8 @@ interface Inputs {
   bonus: number
   region: Region
   pensionPct: number
+  /** Pension counted on earnings between £6,240 and £50,270 only */
+  banded?: boolean
   sacrifice: boolean
   studentLoan: string
   /** A Postgraduate Loan as well as the undergraduate plan above */
@@ -78,7 +89,8 @@ interface Inputs {
 
 function calculate(i: Inputs) {
   const gross = i.salary + i.bonus
-  const pension = gross * (i.pensionPct / 100)
+  const pensionable = i.banded ? Math.max(0, Math.min(gross, QE_UPPER) - QE_LOWER) : gross
+  const pension = pensionable * (i.pensionPct / 100)
 
   // Salary sacrifice reduces the base for tax, NI AND student loan.
   // Net-pay pension reduces taxable pay only (NI and SL stay on full gross).
@@ -107,6 +119,8 @@ function calculate(i: Inputs) {
 
   return {
     gross, tax, ni, pension, studentLoanRepayment, totalDeductions, takeHome,
+    // Salary without its share of the pension. A yearly bonus counts for the minimum wage only around the month it is paid (NMWM09050)
+    salaryAfterPension: gross > 0 ? i.salary * (1 - pension / gross) : 0,
     effectiveRate: gross > 0 ? (totalDeductions / gross) * 100 : 0,
   }
 }
@@ -139,6 +153,7 @@ export default function TakeHomePayCalculator() {
   const [bonus, setBonus] = useState('')
   const [region, setRegion] = useState<Region>('ruk')
   const [pensionPct, setPensionPct] = useState('5')
+  const [banded, setBanded] = useState(false)
   const [sacrifice, setSacrifice] = useState(false)
   const [studentLoan, setStudentLoan] = useState('none')
   const [postgradToo, setPostgradToo] = useState(false)
@@ -155,6 +170,7 @@ export default function TakeHomePayCalculator() {
     const b = g('bonus'); if (b) setBonus(b)
     if (g('region') === 'scotland') setRegion('scotland')
     const p = g('pension'); if (p) setPensionPct(p)
+    if (g('qe') === '1') setBanded(true)
     if (g('sac') === '1') setSacrifice(true)
     const sl = g('sl'); if (sl && sl in STUDENT_LOAN_PLANS) setStudentLoan(sl)
     if (g('pg') === '1') setPostgradToo(true)
@@ -167,7 +183,7 @@ export default function TakeHomePayCalculator() {
   const pct = Math.min(Math.max(parseFloat(pensionPct) || 0, 0), 100)
 
   const hasUndergradLoan = studentLoan !== 'none' && studentLoan !== 'postgrad'
-  const base = { bonus: bon, region, pensionPct: pct, sacrifice, studentLoan, postgradToo, overSPA }
+  const base = { bonus: bon, region, pensionPct: pct, banded, sacrifice, studentLoan, postgradToo, overSPA }
 
   const result = useMemo(() => {
     if (mode === 'net') {
@@ -179,12 +195,13 @@ export default function TakeHomePayCalculator() {
     if (salary <= 0) return null
     return { need: 0, ...calculate({ ...base, salary }) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, salary, tgt, bon, region, pct, sacrifice, studentLoan, postgradToo, overSPA])
+  }, [mode, salary, tgt, bon, region, pct, banded, sacrifice, studentLoan, postgradToo, overSPA])
 
   const shareParams: Record<string, string> = {
     mode, region, pension: pensionPct, sl: studentLoan,
     ...(mode === 'net' ? { target } : { salary: income }),
     ...(bonus ? { bonus } : {}),
+    ...(banded ? { qe: '1' } : {}),
     ...(sacrifice ? { sac: '1' } : {}),
     ...(postgradToo && hasUndergradLoan ? { pg: '1' } : {}),
     ...(overSPA ? { spa: '1' } : {}),
@@ -265,7 +282,11 @@ export default function TakeHomePayCalculator() {
             <input type="checkbox" checked={sacrifice} onChange={(e) => setSacrifice(e.target.checked)} className="h-4 w-4 rounded border-border" />
             <span>Via salary sacrifice <span className="text-muted-foreground">(also saves NI)</span></span>
           </label>
-          <p className="text-xs text-muted-foreground mt-1">Taken from your whole pay, before income tax. Most automatic enrolment schemes only count earnings between £6,240 and £50,270, so compare with your payslip.</p>
+          <label className="flex items-center gap-2 mt-2 cursor-pointer text-sm">
+            <input type="checkbox" checked={banded} onChange={(e) => setBanded(e.target.checked)} className="h-4 w-4 rounded border-border" />
+            <span>Only on earnings between £6,240 and £50,270</span>
+          </label>
+          <p className="text-xs text-muted-foreground mt-1">Most automatic enrolment schemes use that band; others count your whole pay. Taken before income tax. If your payslip shows 4% with tax relief added later (relief at source), enter 5%. Above the basic rate your payslip will then show less than this, until you claim the rest of the relief from HMRC.</p>
         </div>
 
         <div>
@@ -312,7 +333,7 @@ export default function TakeHomePayCalculator() {
             <p className="text-sm text-muted-foreground">Annual Take-Home Pay</p>
             <p className={`text-3xl font-bold mt-1 ${mode === 'net' ? '' : 'text-primary'}`}>{formatCurrency(result.takeHome)}</p>
             <p className="text-sm text-muted-foreground mt-2">
-              {formatCurrency(result.takeHome / 12)}/month &middot; {formatCurrency(result.takeHome / 52)}/week
+              {formatCurrency(result.takeHome / 12)}/month &middot; {formatCurrency(result.takeHome / 13)} every 4 weeks &middot; {formatCurrency(result.takeHome / 52)}/week
               {region === 'scotland' ? ' · Scottish rates' : ''}
             </p>
           </div>
@@ -344,7 +365,7 @@ export default function TakeHomePayCalculator() {
                 </tr>
                 {result.pension > 0 && (
                   <tr className="border-b border-border/50">
-                    <td className="py-2.5 text-muted-foreground">Pension ({pct}%{sacrifice ? ', salary sacrifice' : ''})</td>
+                    <td className="py-2.5 text-muted-foreground">Pension ({pct}%{banded ? ' of £6,240 to £50,270' : ''}{sacrifice ? ', salary sacrifice' : ''})</td>
                     <td className="text-right py-2.5 tabular-nums">-{formatCurrency(result.pension)}</td>
                     <td className="text-right py-2.5 tabular-nums">-{formatCurrency(result.pension / 12)}</td>
                   </tr>
@@ -364,6 +385,10 @@ export default function TakeHomePayCalculator() {
               </tbody>
             </table>
           </div>
+
+          {sacrifice && result.pension > 0 && result.gross > bon && result.salaryAfterPension < NLW_YEAR && (
+            <p className="rounded-xl border border-border p-4 text-sm">Salary sacrifice cannot take your pay below the minimum wage. At 21 and over that is {formatCurrency(NLW)} an hour, or {formatCurrency(NLW_YEAR)} a year at 37.5 hours a week. After the sacrifice you would be on {formatCurrency(result.salaryAfterPension)}{bon > 0 ? ' without the bonus, which counts only around the month it is paid' : ''}, so check your hours with the <a href="/calculator/salary-sacrifice-calculator/" className="text-primary underline">salary sacrifice calculator</a>.</p>
+          )}
 
           <p className="text-xs text-muted-foreground text-center">
             Total deductions: {formatPercent(result.effectiveRate)} of gross salary

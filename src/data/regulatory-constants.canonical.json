@@ -911,7 +911,9 @@
         "src/data/faqs.ts",
         "src/components/calculators/PayrollCalculator.tsx",
         "src/components/calculators/ContractorVsPermCalculator.tsx",
-        "src/components/calculators/WorkplacePensionCalculator.tsx"
+        "src/components/calculators/WorkplacePensionCalculator.tsx",
+        "src/components/calculators/TakeHomePayCalculator.tsx",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-2027-to-2028",
       "status": "current",
@@ -941,7 +943,9 @@
         "src/data/faqs.ts",
         "src/components/calculators/PayrollCalculator.tsx",
         "src/components/calculators/ContractorVsPermCalculator.tsx",
-        "src/components/calculators/WorkplacePensionCalculator.tsx"
+        "src/components/calculators/WorkplacePensionCalculator.tsx",
+        "src/components/calculators/TakeHomePayCalculator.tsx",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-2027-to-2028",
       "status": "current",
@@ -4908,7 +4912,9 @@
       ],
       "used_by": [
         "src/data/faqs.ts",
-        "src/components/calculators/ULEZCalculator.tsx"
+        "src/components/calculators/ULEZCalculator.tsx",
+        "src/data/fuel-prices.ts",
+        "src/data/calculator-content.ts"
       ],
       "source_url": "",
       "status": "current",
@@ -4927,7 +4933,8 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/data/fuel-prices.ts"
       ],
       "source_url": "https://tfl.gov.uk/modes/driving/congestion-charge",
       "status": "current",
@@ -29332,7 +29339,8 @@
         "computed"
       ],
       "used_by": [
-        "src/components/calculators/CarTaxCalculator.tsx"
+        "src/components/calculators/CarTaxCalculator.tsx",
+        "src/components/calculators/EVSavingsCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/vehicle-tax-rate-tables",
       "status": "current",
@@ -55367,9 +55375,9 @@
     },
     {
       "key": "care_ni_2026",
-      "value": "limits 23250 / 14250; keeps 34.10 a week; nursing 100 a week",
+      "value": "limits 23250 / 14250; keeps 36.62 a week; nursing 100 a week",
       "unit": "GBP",
-      "law": "nidirect",
+      "law": "Department of Health circular HSC (CHU) 1/2026",
       "theme": "care",
       "surfaces": [
         "computed",
@@ -55380,15 +55388,16 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.nidirect.gov.uk/articles/paying-your-residential-care-or-nursing-home-fees",
+      "source_url": "https://www.health-ni.gov.uk/publications/guidance-charging-residential-accommodation",
       "status": "current",
       "change_frequency": "annually",
-      "note": "Northern Ireland care home charges. Another site quotes £36.62 for the personal allowance from HSC (CHU) 1/2026; that circular would not open on 26 December 2026.",
-      "official_value": "limits 23250 / 14250; keeps 34.10 a week; nursing 100 a week",
-      "confidence": "medium",
+      "note": "Northern Ireland care home charges. nidirect still showed the 2025/26 allowance of 34.10 on 29 December 2026; the circular sets 36.62 from 6 April 2026.",
+      "official_value": "limits 23250 / 14250; keeps 36.62 a week; nursing 100 a week",
+      "confidence": "high",
       "changes_next_fy": "April 2027",
-      "verified_date": "2026-12-26",
-      "verify_method": "calkcheck 2026-12-26 r39"
+      "verified_date": "2026-12-29",
+      "verify_method": "calkcheck round 50, circular opened",
+      "verified": "2026-12-29"
     },
     {
       "key": "nhs_funded_nursing_care_england_2026",
@@ -57304,9 +57313,11 @@
       "status": "current",
       "change_frequency": "irregular",
       "next_change": "April 2027",
-      "note": "Leavers lose more: 0.676 at 60 with 68.",
-      "verified": "2026-12-27",
-      "confidence": "high"
+      "note": "England and Wales. Scotland 0.783 and Northern Ireland 0.793 at 60: separate entries. Leavers lose more: 0.676 at 60 with 68.",
+      "verified": "2026-12-29",
+      "confidence": "high",
+      "verified_date": "2026-12-29",
+      "verify_method": "calkcheck round 50, checked at source"
     },
     {
       "key": "tps_minimum_pension_age_2028",
@@ -59339,7 +59350,8 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/BenefitsInKindCalculator.tsx"
       ],
       "source_url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim23151",
       "status": "current",
@@ -61819,10 +61831,727 @@
       "note": "Care leavers can have the full loan whatever the income.",
       "verified": "2026-12-28",
       "confidence": "high"
+    },
+    {
+      "key": "phev_deemed_co2_1g",
+      "value": "1",
+      "unit": "g/km for company car tax: plug-in hybrids registered 1 January 2025 to 5 April 2028 under a standard other than Euro 6d-ISC-FCM or Euro 6e",
+      "law": "Budget 2026 OOTLAR Annex A",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BenefitsInKindCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
+      "status": "current",
+      "change_frequency": "rare",
+      "next_change": "5 April 2028",
+      "note": "The hint was on the company car page only.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "state_pension_under_10_years_abroad",
+      "value": "EEA, Switzerland and agreement countries can fill the 10 years; only UK years are paid",
+      "unit": "rule",
+      "law": "GOV.UK new State Pension, living and working overseas",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StatePensionCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/new-state-pension/living-and-working-overseas",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Own example: 7 UK years, 48.26 a week.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "state_pension_last_qualifying_year",
+      "value": "the tax year before the one in which State Pension age is reached",
+      "unit": "rule",
+      "law": "SSCBA 1992 Sch 3 para 5(8); Pensions Act 2014 s2(4)",
+      "theme": "pension",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/StatePensionCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1992/4/schedule/3",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "CURRENT_TAX_YEAR in StatePensionCalculator.tsx rolls each April.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "nhs_costs_pension_credit",
+      "value": "Guarantee Credit part only",
+      "unit": "rule",
+      "law": "GOV.UK Pension Credit",
+      "theme": "benefits",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/pension-credit",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "tps_early_retirement_factors_er7_scotland",
+      "value": "55 0.631 / 56 0.658 / 57 0.686 / 58 0.716 / 59 0.748 / 60 0.783 / 61 0.82 / 62 0.861 / 63 0.904 / 64 0.951",
+      "unit": "factor before the 3% a year reduction from Normal Pension Age to 65",
+      "law": "GAD consolidated factors TPS_S 2026-04, x-407",
+      "theme": "pension",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/TeachersPensionCalculator.tsx"
+      ],
+      "source_url": "https://gadfactorguidancehub.co.uk/guidance/tps_s/",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "In force from 1 September 2026.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "tps_early_retirement_factors_er7_ni",
+      "value": "55 0.648 / 56 0.673 / 57 0.7 / 58 0.729 / 59 0.76 / 60 0.793 / 61 0.829 / 62 0.867 / 63 0.909 / 64 0.953",
+      "unit": "factor before the 3% a year reduction from Normal Pension Age to 65",
+      "law": "GAD consolidated factors TPS_NI 2026-01, x-407",
+      "theme": "pension",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/TeachersPensionCalculator.tsx"
+      ],
+      "source_url": "https://gadfactorguidancehub.co.uk/guidance/tps_ni/",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "In force from 30 June 2023; a 2026 set may follow.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "unqualified_teacher_range_2026",
+      "value": "23,732 to 36,494; Inner London 29,336 to 42,429",
+      "unit": "GBP a year, England from September 2026",
+      "law": "School teachers pay and conditions document 2026, Table 11",
+      "theme": "education",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://assets.publishing.service.gov.uk/media/6ad21656dfa45fcb6753cb0b/School_teachers_pay_and_conditions_document_and_guidance_2026.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "September 2027",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "sdlt_staircasing_topup",
+      "value": "each step above 80% raises the rate on the earlier steps above 80%",
+      "unit": "rule",
+      "law": "HMRC SDLT shared ownership guidance, example 2; Wales LTTA 2017 Sch 15 para 6",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SharedOwnershipStaircasingCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/sdlt-shared-ownership-property",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Last step of the example: 619 in all.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "older_persons_shared_ownership_max_share",
+      "value": "75",
+      "unit": "percent; no rent on the rest at 75%",
+      "law": "GOV.UK shared ownership, who can apply",
+      "theme": "housing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SharedOwnershipStaircasingCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/shared-ownership-scheme/who-can-apply",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "England.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "lifetime_isa_first_12_months",
+      "value": "25",
+      "unit": "percent charge on any withdrawal in the first 12 months, a home included",
+      "law": "ISA Regulations 1998 Sch para 6(11) and 6A",
+      "theme": "savings",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/LifetimeIsaCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/1998/1870/schedule",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "The provider pays the conveyancer (para 6(12)).",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "sdlt_new_lease_rent",
+      "value": "1",
+      "unit": "percent of the net present value of the rent above 125,000 on a new residential lease",
+      "law": "GOV.UK SDLT residential rates",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Not on assigned leases.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "corporation_tax_exempt_distributions_in_limits",
+      "value": "count towards both marginal relief limits and the 1.5 million instalment limit",
+      "unit": "rule",
+      "law": "HMRC CTM03915, CTM03925, CTM92520",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CorporationTaxCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/company-taxation-manual/ctm03925",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "90,000 profit and 8,000 dividends: relief 2,094, tax 20,406.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "personal_allowance_split_order",
+      "value": "set against income in the way that cuts tax most",
+      "unit": "rule",
+      "law": "Income Tax Act 2007 s25(2)",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/DividendTaxCalculator.tsx",
+        "src/components/calculators/AnnualTaxSummaryCalculator.tsx",
+        "src/data/self-assessment.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2007/3/section/25",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "HMRC dividend factsheet, example 6.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "landlord_unused_finance_costs",
+      "value": "added to the next year's interest for the 20% credit",
+      "unit": "rule",
+      "law": "ITTOIA 2005 s274AA",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/LandlordTaxCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/changes-to-tax-relief-for-residential-landlords-how-its-worked-out-including-case-studies",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Example 4 (Brian).",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "eris_other_profits",
+      "value": "come off the loss that can be surrendered, used or not",
+      "unit": "rule",
+      "law": "CTA 2009 s1056; HMRC CIRD122000",
+      "theme": "business",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RDTaxCreditCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird122000",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Company B: 5,220 instead of 19,720.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "care_savings_disregard_england",
+      "value": "7.30",
+      "unit": "GBP a week, single care home resident of pension age with income above 238",
+      "law": "SI 2014/2672 Sch 1 para 40",
+      "theme": "care",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CareCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2014/2672/schedule/1",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "Age UK factsheet 10, example 2.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "care_savings_disregard_scotland",
+      "value": "8.95",
+      "unit": "GBP a week",
+      "law": "Scottish charging guidance para 08030, 2026/27",
+      "theme": "care",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/CareCostCalculator.tsx"
+      ],
+      "source_url": "https://www.renfrewshire.gov.uk/sites/default/files/2026-06/Guidance%20on%20charging%20for%20residential%20accommodation.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "cms_shared_care_some_children",
+      "value": "fractions are added up child by child and divided by the number of children",
+      "unit": "rule",
+      "law": "Child Support Act 1991 Sch 1 para 7",
+      "theme": "family",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/ChildMaintenanceCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/1991/48/schedule/1",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "DWP example Stephen: 63.21.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "offset_mortgage_lower_payment_method",
+      "value": "normal payment less savings x rate / 12",
+      "unit": "method",
+      "law": "Coventry Building Society offset page",
+      "theme": "mortgage",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/OffsetMortgageCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.coventrybuildingsociety.co.uk/member/help/mortgages/offset.html",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "100,000 at 4.40% with 20,000: 550.17 falls to 476.84.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "cpr_clear_days",
+      "value": "the first day is left out; the last only when the period ends with an event",
+      "unit": "rule",
+      "law": "CPR 2.8",
+      "theme": "legal",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "5 days or less: weekends and bank holidays do not count.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "nice_waist_height_example",
+      "value": "96.5 / 170 = 0.57",
+      "unit": "rounded to two places",
+      "law": "NICE NG246 Box 1",
+      "theme": "health",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/BmiCalculator.tsx",
+        "src/components/calculators/WaistHipRatioCalculator.tsx"
+      ],
+      "source_url": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "desnz_solar_retrofit_mean_2025_26",
+      "value": "2108.65 up to 4 kW; 1651.40 from 4 to 10 kW; 1319.52 from 10 to 50 kW; 1816.74 over all sizes",
+      "unit": "GBP per kW of panels, homes already built",
+      "law": "DESNZ solar PV cost data, 2025/26, new build costs (TIC) sheet",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SolarPanelCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/solar-pv-cost-data",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "May 2027",
+      "note": "The page multiplied the median per kW of inverter output (1,780) by the panel size.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "solar_cost_start_per_kwp",
+      "value": "2,110 to 3 kWp; straight line to 1,775 at 4 kWp and 1,650 at 5 kWp; 1,650 to 10 kWp; 1,320 above, never under 16,500",
+      "unit": "GBP per kWp, our starting price from the DESNZ averages",
+      "law": "DESNZ solar PV cost data",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SolarPanelCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/solar-pv-cost-data",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "May 2027",
+      "note": "7,100 for 4 kWp.",
+      "verified": "2026-12-29",
+      "confidence": "medium"
+    },
+    {
+      "key": "rhs_spacing_potato_courgette_onion",
+      "value": "maincrop potatoes 37 x 75 cm; earlies 30 x 60 cm; courgettes 90 cm; onion sets 10 to 15 cm in rows 20 to 30 cm",
+      "unit": "cm",
+      "law": "RHS grow your own",
+      "theme": "garden",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.rhs.org.uk/vegetables/potatoes/grow-your-own",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "With the MYHarvest medians: 0.9, 0.6 and 5.7 kg a plant.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "mens_ms_5xl",
+      "value": "chest 142 to 147, waist 130 to 135",
+      "unit": "cm",
+      "law": "M&S size guides",
+      "theme": "clothing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ClothingSizeConverter.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.marksandspencer.com/us/sizeguides/?cid=sizeguidemens-casualshirts",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "The page said the chart stops at 4XL.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "german_womens_size_offset",
+      "value": "UK = DE minus 26",
+      "unit": "DE 32 is UK 6, DE 38 is UK 12",
+      "law": "PUMA size chart",
+      "theme": "clothing",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ClothingSizeConverter.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://eu.puma.com/de/de/help/size-guide",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "EU numbers minus 28.",
+      "verified": "2026-12-29",
+      "confidence": "medium"
+    },
+    {
+      "key": "bus_fare_wales_young_people",
+      "value": "1",
+      "unit": "GBP a single fare with mytravelpass, aged 5 to 21",
+      "law": "Welsh Government, 11 September 2026",
+      "theme": "transport",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CommuteCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.wales/1-bus-fares-young-people-extended-march-2027",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "31 March 2027",
+      "note": "Funded to 31 March 2027.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "wltp_efficiency_includes_charging_losses",
+      "value": "measured at the socket",
+      "unit": "rule",
+      "law": "UN Regulation No 154, Annex B8, 3.4.4.3.2",
+      "theme": "motoring",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/EVChargingCalculator.tsx",
+        "src/components/calculators/EVSavingsCalculator.tsx"
+      ],
+      "source_url": "https://www.mdpi.com/2624-8921/3/4/43/htm",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Set losses to 0 with an official figure.",
+      "verified": "2026-12-29",
+      "confidence": "medium"
+    },
+    {
+      "key": "electricity_vat_northern_ireland",
+      "value": "5",
+      "unit": "percent on home electricity; the zero rate to 30 June 2027 is for Great Britain",
+      "law": "HMRC, 28 October 2026",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/vat-and-climate-change-levy-on-electric-vehicle-charging-deemed-not-to-be-for-domestic-use-public-ev-charging/vat-and-climate-change-levy-on-electric-vehicle-charging-points-not-for-public-use",
+      "status": "current",
+      "change_frequency": "rare",
+      "next_change": "30 June 2027",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "care_savings_disregard_wales",
+      "value": "5.75",
+      "unit": "GBP a week, no partner, on top of the 46.35 minimum income amount",
+      "law": "WSI 2015/1844 Sch 1 para 40",
+      "theme": "care",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CareCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/wsi/2015/1844/schedule/1",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "Age Cymru factsheet 10w, May 2026: not raised. Example 3: 318.65.",
+      "status": "current",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "care_savings_disregard_ni",
+      "value": "5.75",
+      "unit": "GBP a week for one person, 8.60 for a couple",
+      "law": "Circular HSC (CHU) 1/2026",
+      "theme": "care",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CareCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.health-ni.gov.uk/publications/guidance-charging-residential-accommodation",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "status": "current",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "personal_allowance_split_from_2027",
+      "value": "pay, pensions and profits first from 2027/28",
+      "unit": "rule",
+      "law": "Income Tax Act 2007 s25(3A), Finance Act 2026 s6(6)",
+      "theme": "tax",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/DividendTaxCalculator.tsx",
+        "src/components/calculators/AnnualTaxSummaryCalculator.tsx",
+        "src/components/calculators/TaxYearComparisonCalculator.tsx",
+        "src/data/self-assessment.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2007/3/section/25",
+      "change_frequency": "rare",
+      "next_change": "6 April 2027",
+      "note": "Take out the split of the allowance when 2027/28 is added.",
+      "status": "current",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "eris_extra_deduction_other_profits",
+      "value": "saves 19 to 26.5 percent Corporation Tax on the other profits it covers",
+      "unit": "rule",
+      "law": "HMRC CIRD122000",
+      "theme": "business",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RDTaxCreditCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/corporate-intangibles-research-and-development-manual/cird122000",
+      "change_frequency": "rare",
+      "status": "current",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "state_pension_canada_new_zealand_australia",
+      "value": "time lived there (Australia before 5 April 2001) may add to the amount for people living in the UK",
+      "unit": "rule",
+      "law": "GOV.UK new State Pension, living and working overseas",
+      "theme": "pension",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StatePensionCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/new-state-pension/living-and-working-overseas",
+      "change_frequency": "rare",
+      "status": "current",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "sdlt_lease_rent_first_time_buyer",
+      "value": "no tax on the rent when first-time buyer relief is claimed on a shared ownership lease",
+      "unit": "rule",
+      "law": "Finance Act 2003 Sch 9 para 15A(3)",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/14/schedule/9",
+      "change_frequency": "rare",
+      "status": "current",
+      "verified": "2026-12-29",
+      "confidence": "high"
     }
   ],
   "status_summary": {
-    "current": 2678,
+    "current": 2713,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

@@ -26,24 +26,24 @@ const WOMEN: Row[] = [
   { size: '32', ms: [150, 134, 157], nx: null },
 ]
 
-// Top of each range in cm from the M&S and Next men's guides, read December 2026: [chest, waist]. M&S lists chest only.
-const MEN: (Row & { chestMs: string; chestNx: string; waistNx: string })[] = [
-  { size: 'XS', ms: [86], nx: [89, 73.5], chestMs: '81-86', chestNx: '84-89', waistNx: '68.5-73.5' },
-  { size: 'S', ms: [94], nx: [96.5, 81.5], chestMs: '87-94', chestNx: '91.5-96.5', waistNx: '76-81.5' },
-  { size: 'M', ms: [102], nx: [104, 89], chestMs: '97-102', chestNx: '99-104', waistNx: '84-89' },
-  { size: 'L', ms: [109], nx: [112, 96.5], chestMs: '104-109', chestNx: '106.5-112', waistNx: '91.5-96.5' },
-  { size: 'XL', ms: [117], nx: [119.5, 104], chestMs: '112-117', chestNx: '114.5-119.5', waistNx: '99-104' },
-  { size: '2XL', ms: [125], nx: [127, 112], chestMs: '119-125', chestNx: '122-127', waistNx: '106.5-112' },
-  { size: '3XL', ms: [132], nx: [134.5, 119.5], chestMs: '126-132', chestNx: '129.5-134.5', waistNx: '114.5-119.5' },
-  { size: '4XL', ms: [137], nx: [142, 127], chestMs: '132-137', chestNx: '137-142', waistNx: '122-127' },
-  { size: '5XL', ms: null, nx: [150], chestMs: 'none', chestNx: '145-150', waistNx: 'none' },
+// Top of each range in cm, read December 2026: [chest, waist]. M&S chest is from its casual shirts guide and waist from its casual trousers guide.
+const MEN: (Row & { chestMs: string; waistMs: string; chestNx: string; waistNx: string })[] = [
+  { size: 'XS', ms: [86, 71], nx: [89, 73.5], chestMs: '81-86', waistMs: '66-71', chestNx: '84-89', waistNx: '68.5-73.5' },
+  { size: 'S', ms: [94, 82], nx: [96.5, 81.5], chestMs: '87-94', waistMs: '76-82', chestNx: '91.5-96.5', waistNx: '76-81.5' },
+  { size: 'M', ms: [102, 89], nx: [104, 89], chestMs: '97-102', waistMs: '84-89', chestNx: '99-104', waistNx: '84-89' },
+  { size: 'L', ms: [109, 97], nx: [112, 96.5], chestMs: '104-109', waistMs: '92-97', chestNx: '106.5-112', waistNx: '91.5-96.5' },
+  { size: 'XL', ms: [117, 104], nx: [119.5, 104], chestMs: '112-117', waistMs: '99-104', chestNx: '114.5-119.5', waistNx: '99-104' },
+  { size: '2XL', ms: [125, 112], nx: [127, 112], chestMs: '119-125', waistMs: '107-112', chestNx: '122-127', waistNx: '106.5-112' },
+  { size: '3XL', ms: [132, 119], nx: [134.5, 119.5], chestMs: '126-132', waistMs: '114-119', chestNx: '129.5-134.5', waistNx: '114.5-119.5' },
+  { size: '4XL', ms: [137, 127], nx: [142, 127], chestMs: '132-137', waistMs: '122-127', chestNx: '137-142', waistNx: '122-127' },
+  { size: '5XL', ms: [147, 135], nx: [150], chestMs: '142-147', waistMs: '130-135', chestNx: '145-150', waistNx: '–' },
 ]
 
 // What each letter means, read December 2026. Women's: UK sizes at Next (M&S is the same from S to XXL), at Nike,
 // a US brand, and at Hugo Boss, a European one. Men's: chest in cm at Nike, and Hugo Boss's EU jacket number.
 const LETTERS: { l: string; uk?: string; us?: string; eu: string; menUs?: string; menEu?: string }[] = [
   { l: 'XXS', us: '2', eu: '4' },
-  { l: 'XS', uk: '6 (Next)', us: '4 to 6', eu: '6', menEu: '44' },
+  { l: 'XS', uk: '6 (Next)', us: '4 to 6', eu: '6', menUs: '80-89', menEu: '44' },
   { l: 'S', uk: '8 to 10', us: '8 to 10', eu: '8', menUs: '89-95', menEu: '46' },
   { l: 'M', uk: '12 to 14', us: '12 to 14', eu: '10', menUs: '95-104', menEu: '48' },
   { l: 'L', uk: '16 to 18', us: '16 to 18', eu: '12', menUs: '104-112', menEu: '50' },
@@ -98,19 +98,18 @@ function convert(g: Gender, from: From, size: string): { tiles: Tile[]; note: st
     const others = [from !== 'eu' && `EU ${base + 28}`, from !== 'us' && `US ${base - 4}`, from !== 'it' && base <= 26 && `Italy ${base + 32}`].filter(Boolean) as string[]
     return {
       tiles: from === 'uk' ? others.map((o) => ({ title: o.split(' ')[0] === 'Italy' ? 'Italian size' : `${o.split(' ')[0]} size`, main: o })) : [{ title: 'UK size', main: `UK ${base}`, sub: others.join(', ') }],
-      note: base <= 18 ? `${body} French labels can run one size higher: Hugo Boss sells its EU ${base + 28} as a French ${base + 30}.` : body,
+      note: base <= 18 ? `${body} French labels can run one size higher: Hugo Boss sells its EU ${base + 28} as a French ${base + 30}.${from === 'eu' ? ` A German DE size can differ too: PUMA sells its DE ${base + 28} as a UK ${base + 2}.` : ''}` : body,
     }
   }
   const jacket: Tile = { title: 'Jackets and coats', main: from === 'us' ? `EU ${base + 10}` : `UK ${base}`, sub: `${base} in chest, ${Math.round(base * 2.54)} cm. M&S size ${msJacket(base)}` }
   const waist = base - 6
   const trousers: Tile = { title: 'Trousers and jeans', main: from === 'waist' ? `EU ${waist + 16}` : `W${waist}`, sub: `${waist} in waist, ${Math.round(waist * 2.54)} cm` }
-  const nike = waist >= 30 && waist <= 38
   return {
     tiles: from === 'us' ? [jacket] : from === 'waist' ? [trousers] : [jacket, trousers],
     note: from === 'waist'
-      ? `The W number is the same in the UK and the US. ${nike ? `Nike labels its W${waist} as EU ${waist + 18}, one size higher than Hugo Boss and Lands’ End do.` : ''}`
+      ? `The W number is the same in the UK and the US. Nike labels its W${waist} as EU ${waist + 18}, one size higher than Hugo Boss and Lands’ End do.`
       : from === 'us' ? 'The jacket number is the chest in inches and is the same in the UK and the US.'
-        : `These are the Hugo Boss conversions, and Lands’ End uses the same ones for trousers.${waist >= 32 && waist <= 40 ? ` Nike trousers in EU ${size} are W${waist - 2}.` : ''}`,
+        : `These are the Hugo Boss conversions, and Lands’ End uses the same ones for trousers. Nike trousers in EU ${size} are W${waist - 2}.`,
   }
 }
 
@@ -226,10 +225,10 @@ export default function ClothingSizeConverter() {
           </table>
         ) : (
           <table className="w-full text-sm">
-            <caption className="pb-2 text-left text-xs text-muted-foreground">Body measurements in cm</caption>
-            <thead><tr className="border-b border-border">{['Size', 'M&S chest', 'Next chest', 'Next waist'].map((h, i) => <th key={h} scope="col" className={`py-2 font-medium text-muted-foreground ${i === 0 ? 'text-left' : 'text-center'}`}>{h}</th>)}</tr></thead>
+            <caption className="pb-2 text-left text-xs text-muted-foreground">Body measurements in cm, M&S first, then Next</caption>
+            <thead><tr className="border-b border-border">{['Size', 'Chest', 'Waist'].map((h, i) => <th key={h} scope="col" className={`py-2 font-medium text-muted-foreground ${i === 0 ? 'text-left' : 'text-center'}`}>{h}</th>)}</tr></thead>
             <tbody>{MEN.map((s) => (
-              <tr key={s.size} className="border-b border-border/50 hover:bg-accent/50"><td className="py-2.5 font-bold">{s.size}</td><td className="py-2.5 text-center text-muted-foreground">{s.chestMs}</td><td className="py-2.5 text-center text-muted-foreground">{s.chestNx}</td><td className="py-2.5 text-center text-muted-foreground">{s.waistNx}</td></tr>
+              <tr key={s.size} className="border-b border-border/50 hover:bg-accent/50"><td className="py-2.5 font-bold">{s.size}</td><td className="py-2.5 text-center text-muted-foreground">{s.chestMs} / {s.chestNx}</td><td className="py-2.5 text-center text-muted-foreground">{s.waistMs} / {s.waistNx}</td></tr>
             ))}</tbody>
           </table>
         )}

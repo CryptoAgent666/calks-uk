@@ -78,7 +78,7 @@ export default function CryptoTaxCARFCalculator() {
           )
         })}
         {partRows.length > 0 && <p className="text-sm text-muted-foreground" role="status">Disposal {partRows.join(', ')}: fill in the cost, the price and the number of coins. A row counts once all three are there. Type 0 if the coins cost you nothing.</p>}
-        <p className="text-xs text-muted-foreground">Prices are per coin. For the cost, use the average cost of your pool of that coin, or the price you paid for coins bought the same day or in the 30 days after the sale.</p>
+        <p className="text-xs text-muted-foreground">Prices are per coin, in pounds. For the cost, use the average cost of your pool of that coin, or the price you paid for coins bought the same day or in the 30 days after the sale. Add buying fees to the cost and take selling fees off the price. For a swap, a payment or a gift, the price is what the coin was worth that day. Leave out gifts to your husband, wife, civil partner or a charity, and moves between your own wallets.</p>
       </div>
 
       <div className="space-y-4 animate-fade-in-up">
@@ -96,6 +96,7 @@ export default function CryptoTaxCARFCalculator() {
             ? <p className="text-sm text-muted-foreground mt-1" role="status">Enter your income to see the tax. Type 0 if you have none.</p>
             : <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.cgt)}</p>}
           {result.taxableGain > 0 && !needsIncome && <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.atBasic)} at 18% and {formatCurrency(result.atHigher)} at 24%</p>}
+          <p className="text-xs text-muted-foreground mt-1">The rates, the allowance and the income bands were the same in 2025/26.</p>
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
           <p>{none
@@ -107,6 +108,7 @@ export default function CryptoTaxCARFCalculator() {
             : result.mustReport
             ? 'No tax is due. If you are registered for Self Assessment you still report these disposals, because your proceeds are over £50,000. If you are not registered, you report only to claim a loss.'
             : 'On these figures alone you do not have to report, unless you want to claim a loss or have other gains this tax year.'}</p>
+          {!none && result.netGain > 0 && <p className="mt-2">This counts only the disposals above. The £3,000 allowance covers all your gains in the year, so if shares or other assets have used it, up to {formatCurrency(Math.min(result.netGain, CGT_ALLOWANCE))} more of this gain is taxed: {formatCurrency(Math.min(result.netGain, CGT_ALLOWANCE) * CGT_BASIC)} at 18% or {formatCurrency(Math.min(result.netGain, CGT_ALLOWANCE) * CGT_HIGHER)} at 24%. Other gains can also use up your 18% band.{result.netGain > CGT_ALLOWANCE ? ' Unused losses from earlier years, if you have claimed them, can bring the gain down to £3,000.' : ''}</p>}
         </div>
         <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300">
           <p className="font-medium">CARF reporting</p>

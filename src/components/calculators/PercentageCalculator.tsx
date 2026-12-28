@@ -35,6 +35,9 @@ export default function PercentageCalculator() {
   const [revPct, setRevPct] = useState('20')
   const [top, setTop] = useState('1')
   const [bottom, setBottom] = useState('13750')
+  const [ofTop, setOfTop] = useState('2')
+  const [ofBottom, setOfBottom] = useState('3')
+  const [ofWhole, setOfWhole] = useState('10')
 
   const ofResult = (num(ofPct) / 100) * num(ofNum)
   const whatResult = (num(part) / num(whole)) * 100
@@ -44,6 +47,9 @@ export default function PercentageCalculator() {
   const revFactor = 1 + ((revDir === 'up' ? 1 : -1) * num(revPct)) / 100
   const original = revFactor > 0 ? num(revNum) / revFactor : NaN
   const fraction = (num(top) / num(bottom)) * 100
+  // "1 in 13750", "1/13750" or "1:137,500" typed into one box
+  const wholeRatio = [top, bottom].some((s) => /[a-z/:]/i.test(s) && Number.isNaN(num(s)))
+  const share = (num(ofTop) / num(ofBottom)) * num(ofWhole)
 
   const card = 'rounded-xl border border-border p-5 space-y-3'
   const row = 'flex items-center gap-2 flex-wrap'
@@ -125,6 +131,20 @@ export default function PercentageCalculator() {
           <Field value={bottom} set={setBottom} label="Bottom of the fraction" wide />
           <span className={TEXT}>=</span>
           <span className={answer} aria-live="polite">{pct(fraction)}</span>
+        </div>
+        {wholeRatio && <p className={TEXT}>Put one number in each box: for 1 in 13,750 that is 1 and 13750.</p>}
+      </div>
+
+      <div className={card}>
+        <h3 className="font-semibold">Fraction of a number</h3>
+        <div className={row}>
+          <Field value={ofTop} set={setOfTop} label="Top of the fraction to take" />
+          <span className={TEXT}>/</span>
+          <Field value={ofBottom} set={setOfBottom} label="Bottom of the fraction to take" />
+          <span className={TEXT}>of</span>
+          <Field value={ofWhole} set={setOfWhole} label="Number to take the fraction of" wide />
+          <span className={TEXT}>=</span>
+          <span className={answer} aria-live="polite">{fmt(share)}</span>
         </div>
       </div>
     </div>

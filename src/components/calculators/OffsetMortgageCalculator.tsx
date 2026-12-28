@@ -15,6 +15,24 @@ function payment(principal: number, monthlyRate: number, months: number) {
   return principal * (monthlyRate * f) / (f - 1)
 }
 
+// Lower payments with the savings left in the offset account: the loan is repaid on the normal schedule and each month's
+// interest is charged only on (balance - savings). Returns the interest saved over the whole term and in the first year, and
+// how many payments stay at their lowest: once the balance is below the savings, the saving shrinks and the payment rises.
+function savedWithLowerPayments(mortgage: number, savings: number, monthlyRate: number, monthlyPayment: number, payments: number) {
+  let balance = mortgage
+  let saved = 0
+  let firstYear = 0
+  let lowestFor = 0
+  for (let k = 0; k < payments && balance > 0; k++) {
+    const off = Math.min(balance, savings) * monthlyRate
+    saved += off
+    if (k < 12) firstYear += off
+    if (balance >= savings) lowestFor++
+    balance += balance * monthlyRate - monthlyPayment
+  }
+  return { saved, firstYear, lowestFor }
+}
+
 // Keep paying the full standard payment with the savings left in the offset account:
 // interest is charged only on (balance - savings), so the loan clears early.
 function payOffWithOffset(mortgage: number, savings: number, monthlyRate: number, monthlyPayment: number) {
@@ -40,12 +58,14 @@ function calculate(mortgage: number, savings: number, rate: number, term: number
   const normalMonthly = payment(mortgage, monthlyRate, payments)
   const normalInterest = normalMonthly * payments - mortgage
 
-  // Option 1: lower payments. The payment is worked out on the net balance (mortgage - savings);
-  // at the end of the term the savings clear the balance they were offsetting.
-  const offsetMonthly = payment(mortgage - offset, monthlyRate, payments)
-  const offsetInterest = offsetMonthly * payments - (mortgage - offset)
-  const interestSaved = normalInterest - offsetInterest
-  const monthlySaving = normalMonthly - offsetMonthly
+  // Option 1: lower payments. The lender takes the interest saved each month off the normal payment (Coventry BS:
+  // £100,000 at 4.40% over 25 years with £20,000 offset, £550.17 falls to £476.84). The loan is repaid in full over
+  // the term and the savings are not used.
+  const monthlySaving = offset * monthlyRate
+  const offsetMonthly = normalMonthly - monthlySaving
+  const lower = savedWithLowerPayments(mortgage, offset, monthlyRate, normalMonthly, payments)
+  const interestSaved = lower.saved
+  const offsetInterest = normalInterest - interestSaved
 
   // Option 2: same payments, shorter term (savings kept intact throughout)
   const shorter = payOffWithOffset(mortgage, offset, monthlyRate, normalMonthly)
@@ -63,8 +83,10 @@ function calculate(mortgage: number, savings: number, rate: number, term: number
 
   return {
     normalMonthly, offsetMonthly, monthlySaving, normalInterest, offsetInterest, interestSaved,
-    averageYearlySaving: term > 0 ? interestSaved / term : 0,
-    monthsSaved, interestSavedShorter, firstYearSaving, grossEquivalent, grossEquivalentWithPSA,
+    averageYearlySaving: interestSaved / Math.max(1, term), // a term under a year is not scaled up
+    monthsSaved, interestSavedShorter, savedInFirstYear: lower.firstYear, grossEquivalent, grossEquivalentWithPSA,
+    // Months until the payment starts to rise, or 0 if it never does
+    risesAfter: monthlySaving > 0 && lower.lowestFor < payments ? lower.lowestFor : 0, payments,
     effectiveMortgage: mortgage - offset,
   }
 }
@@ -100,7 +122,9 @@ function compareFirstYear(mortgage: number, savings: number, offsetRate: number,
 function yearsMonths(months: number) {
   const y = Math.floor(months / 12)
   const m = months % 12
-  return `${y} year${y === 1 ? '' : 's'} ${m} month${m === 1 ? '' : 's'}`
+  const years = `${y} year${y === 1 ? '' : 's'}`
+  const rest = `${m} month${m === 1 ? '' : 's'}`
+  return y === 0 ? rest : m === 0 ? years : `${years} ${rest}`
 }
 
 export default function OffsetMortgageCalculator() {
@@ -157,7 +181,7 @@ export default function OffsetMortgageCalculator() {
           <div className="rounded-2xl bg-muted/50 p-6 text-center">
             <p className="text-sm text-muted-foreground">Interest Saved by Linking Your Savings (lower payments)</p>
             <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.interestSaved)}</p>
-            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlySaving)}/month lower payment &middot; about {formatCurrency(result.firstYearSaving)} of interest saved in the first year, {formatCurrency(result.averageYearlySaving)} a year on average, against the same {r}% mortgage with no savings linked</p>
+            <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlySaving)}/month lower payment{result.risesAfter > 0 && result.risesAfter < result.payments / 2 ? ' at first' : ''} &middot; about {formatCurrency(result.savedInFirstYear)} of interest saved in the first year, {formatCurrency(result.averageYearlySaving)} a year on average, against the same {r}% mortgage with no savings linked</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Normal Monthly</p><p className="text-lg font-bold">{formatCurrency(result.normalMonthly)}</p></div>
@@ -175,7 +199,7 @@ export default function OffsetMortgageCalculator() {
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>{band.psa > 0
               ? `If your £${band.psa.toLocaleString('en-GB')} Personal Savings Allowance is otherwise unused, a savings account would need ${result.grossEquivalentWithPSA.toFixed(2)}% gross on this balance to match the offset.`
-              : 'Additional-rate taxpayers have no Personal Savings Allowance, so all savings interest is taxed.'} Figures assume the savings balance stays the same for the whole term and the rate does not change. With lower payments, the balance left at the end of the term equals your savings, which clear it.</p>
+              : 'Additional-rate taxpayers have no Personal Savings Allowance, so all savings interest is taxed.'} Figures assume the savings balance stays the same for the whole term and the rate does not change. With lower payments, the interest your savings save comes off each monthly payment. The loan is still repaid over the full term and you keep the savings.{result.risesAfter > 0 ? ` After ${yearsMonths(result.risesAfter)} the balance is smaller than your savings, and from then on the payment rises back towards the normal one.` : ''}</p>
           </div>
         </div>
       )}

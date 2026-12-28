@@ -35,7 +35,7 @@ function incomeTax(otherIncome: number, profit: number, region: Region, year: Ye
   return ukSliceTax(0, otherTaxable, SALARY_RATES) + ukSliceTax(otherTaxable, taxable, year === '2026/27' ? SALARY_RATES : PROPERTY_RATES_FROM_2027)
 }
 
-function calculate(rentalIncome: number, mortgageInterest: number, expenses: number, otherIncome: number, region: Region = 'ruk', year: Year = '2026/27') {
+function calculate(rentalIncome: number, mortgageInterest: number, expenses: number, otherIncome: number, region: Region = 'ruk', year: Year = '2026/27', broughtForward = 0) {
   const profit = rentalIncome - expenses
   const taxableProfit = Math.max(0, profit)
   // A property loss is not set against other income: it is carried forward against future rental profits
@@ -50,10 +50,12 @@ function calculate(rentalIncome: number, mortgageInterest: number, expenses: num
 
   // Section 24: a credit on the LOWEST of finance costs, property profits and
   // adjusted total income above the Personal Allowance. Finance costs above
-  // that limit are carried forward to the next year.
+  // that limit are carried forward to the next year, and unused costs from earlier
+  // years join this year's (ITTOIA 2005 s274AA).
   const incomeAbovePA = Math.max(0, totalIncome - ukPersonalAllowance(totalIncome))
-  const relievedInterest = Math.min(Math.max(0, mortgageInterest), taxableProfit, incomeAbovePA)
-  const carriedForward = Math.max(0, mortgageInterest - relievedInterest)
+  const financeCosts = Math.max(0, mortgageInterest) + broughtForward
+  const relievedInterest = Math.min(financeCosts, taxableProfit, incomeAbovePA)
+  const carriedForward = Math.max(0, financeCosts - relievedInterest)
   const mortgageRelief = Math.min(relievedInterest * CREDIT_RATE[year], totalTax)
   const netTaxOnRental = Math.max(0, taxOnRental - mortgageRelief)
 
@@ -71,6 +73,7 @@ export default function LandlordTaxCalculator() {
   const [mortgage, setMortgage] = useState('7,200')
   const [expenses, setExpenses] = useState('4,000')
   const [other, setOther] = useState('60,000')
+  const [unused, setUnused] = useState('')
   const [region, setRegion] = useState<Region>('ruk')
   const [year, setYear] = useState<Year>('2026/27')
 
@@ -78,10 +81,11 @@ export default function LandlordTaxCalculator() {
   const mi = parseFloat(mortgage.replace(/[£,\s]/g, '')) || 0
   const ex = parseFloat(expenses.replace(/[£,\s]/g, '')) || 0
   const oi = parseFloat(other.replace(/[£,\s]/g, '')) || 0
-  const result = useMemo(() => calculate(ri, mi, ex, oi, region, year), [ri, mi, ex, oi, region, year])
+  const bf = Math.max(0, parseFloat(unused.replace(/[£,\s]/g, '')) || 0)
+  const result = useMemo(() => calculate(ri, mi, ex, oi, region, year, bf), [ri, mi, ex, oi, region, year, bf])
   // A blank box is not a 0: the other income decides the rate on the rent
   const needsOther = other.trim() === '' && result.taxableProfit > 0
-  const change = useMemo(() => calculate(ri, mi, ex, oi, region, '2027/28').netTaxOnRental - calculate(ri, mi, ex, oi, region, '2026/27').netTaxOnRental, [ri, mi, ex, oi, region])
+  const change = useMemo(() => calculate(ri, mi, ex, oi, region, '2027/28', bf).netTaxOnRental - calculate(ri, mi, ex, oi, region, '2026/27', bf).netTaxOnRental, [ri, mi, ex, oi, region, bf])
 
   return (
     <div className="space-y-6">
@@ -90,6 +94,7 @@ export default function LandlordTaxCalculator() {
         <div><label className="block text-sm font-medium mb-2">Mortgage Interest (annual)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={mortgage} onChange={(e) => setMortgage(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Mortgage Interest (annual)" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Allowable Expenses</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={expenses} onChange={(e) => setExpenses(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Allowable Expenses" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Other Income (salary etc.)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={other} onChange={(e) => setOther(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Other Income (salary etc.)" /></div></div>
+        <div><label htmlFor="ll-unused" className="block text-sm font-medium mb-2">Unused interest from earlier years (optional)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="ll-unused" type="text" inputMode="numeric" value={unused} onChange={(e) => setUnused(e.target.value)} placeholder="0" className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div><p className="text-xs text-muted-foreground mt-1">Interest that got no credit in an earlier year because your rental profit or income was too low</p></div>
       </div>
       <p className="text-xs text-muted-foreground">Own it with someone else? Enter only your share of the rent, interest and expenses. Married couples and civil partners who live together are normally taxed on half each.</p>
 
@@ -135,7 +140,7 @@ export default function LandlordTaxCalculator() {
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Under Section 24, mortgage interest is not deducted from rental profit. Instead you get a tax credit, 20% in 2026/27, limited to the lower of the interest, your rental profit and your income above the Personal Allowance. Interest that misses out is carried forward.</p>
+            <p>Under Section 24, mortgage interest is not deducted from rental profit. Instead you get a tax credit, 20% in 2026/27, limited to the lowest of the interest (with any unused interest from earlier years), your rental profit and your income above the Personal Allowance. Interest that misses out is carried forward.</p>
             <p className="mt-2">{region === 'scotland' ? 'From 6 April 2027 rent in Scotland is due to have its own rates: 25%, 26%, 27%, 48%, 51% and 54%, proposed in the Scottish Budget of 3 December 2026, with a credit of 24% on the interest, the same as in the rest of the UK.' : 'From 6 April 2027 rent has its own rates. Finance Act 2026 set them at 22%, 42% and 47% in England, Wales and Northern Ireland, and Budget 2026 plans to raise them to 24%, 44% and 49%, with a credit of 24% on the interest.'} The 2027/28 figures here use the planned rates, which are not law yet. {change >= 0.005 ? `On these figures the tax on your rent would be ${formatCurrency(change)} ${year === '2027/28' ? 'more than in 2026/27' : 'more in 2027/28'}.` : change <= -0.005 ? `On these figures the tax on your rent would be ${formatCurrency(-change)} ${year === '2027/28' ? 'less than in 2026/27' : 'less in 2027/28'}.` : 'On these figures the tax on your rent would not change.'}</p>
             <p className="mt-2">The figures use actual expenses; the £1,000 property allowance, which replaces expenses and cannot be combined with the finance cost credit, is not modelled.</p>
           </div>

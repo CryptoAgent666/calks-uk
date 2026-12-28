@@ -122,6 +122,8 @@ export default function SelfAssessmentCalculator() {
             </tbody>
           </table>
 
+          {r.allowanceMoved > 0 && <p className="text-xs text-muted-foreground">{formatCurrency(r.allowanceMoved)} of your Personal Allowance is set against dividends, because that makes the whole bill smaller. It raises the income tax line a little and lowers the dividend tax by more.</p>}
+
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-muted/50 p-4 text-center">
               <p className="text-xs text-muted-foreground">{onlyProfit ? 'Take-home from profit' : r.dividends > 0 ? 'All tax + Class 4' : 'Income tax + Class 4'}</p>

@@ -66,7 +66,7 @@ export default function RoadTripCostCalculator() {
       </div>
 
       <p className="text-xs text-muted-foreground">{electric
-        ? `Starts at the average rapid charger price, ${EV_PUBLIC_RAPID_P}p in November 2026 (Zapmap). Chargers of 3 to 49 kW averaged ${EV_PUBLIC_STANDARD_P}p. If you charge at home first, enter a mix. The cost allows for ${EV_LOSS_PCT}% of the electricity being lost in charging.`
+        ? `Starts at the average rapid charger price, ${EV_PUBLIC_RAPID_P}p in November 2026 (Zapmap). Chargers of 3 to 49 kW averaged ${EV_PUBLIC_STANDARD_P}p. If you charge at home first, enter a mix. The cost allows for ${EV_LOSS_PCT}% of the electricity being lost in charging, so use the miles per kWh on the car's display. An official (WLTP) figure already includes the losses.`
         : 'Starts at the UK average pump price for the fuel you choose.'}</p>
 
       {problem && <p className="text-sm text-destructive" role="alert">{problem}</p>}

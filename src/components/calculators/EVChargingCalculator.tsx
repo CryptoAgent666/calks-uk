@@ -34,6 +34,9 @@ export default function EVChargingCalculator() {
   const l = Math.min(50, Math.max(0, parseFloat(loss) || 0))
   const pub = parseFloat(publicRate) || 0
   const result = useMemo(() => calculate(b, c, t, parseFloat(homeRate)||0, pub, Math.max(0, parseFloat(efficiency)||0), l), [b, c, t, homeRate, pub, efficiency, l])
+  // An empty box is not a 0: ask for it. A typed 0% charge or 0% losses is a real answer.
+  const missing = [[battery, 'battery size'], [current, 'current charge'], [target, 'target charge'], [loss, 'charging losses']]
+    .filter(([text, name]) => (name === 'battery size' ? !(parseFloat(text) > 0) : Number.isNaN(parseFloat(text)))).map(([, name]) => name)
   const perMile = (v: number | null) => (v === null ? 'Enter mi/kWh for the cost per mile' : `${(v * 100).toFixed(1)}p/mile`)
 
   return (
@@ -53,13 +56,15 @@ export default function EVChargingCalculator() {
         <div><label className="block text-sm font-medium mb-2">Efficiency (mi/kWh)</label><input type="number" min="1" max="6" step="0.1" value={efficiency} onChange={(e) => setEfficiency(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Efficiency (mi/kWh)" /></div>
         <div><label className="block text-sm font-medium mb-2">Charging Losses (%)</label><input type="number" min="0" max="50" step="1" value={loss} onChange={(e) => setLoss(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Charging Losses (%)" /></div>
       </div>
-      <p className="text-xs text-muted-foreground">Public prices are Zapmap&apos;s UK pay-as-you-go averages for November 2026: standard is up to 49 kW, rapid is 50 kW and faster. Losses are electricity you pay for that never reaches the battery: tests by the German motoring club ADAC found 5 to 7% on an 11 kW wallbox and 13 to 24% on a household socket.</p>
+      <p className="text-xs text-muted-foreground">Public prices are Zapmap&apos;s UK pay-as-you-go averages for November 2026: standard is up to 49 kW, rapid is 50 kW and faster. Losses are electricity you pay for that never reaches the battery: tests by the German motoring club ADAC found 5 to 7% on an 11 kW wallbox, 13 to 24% on a household socket and 1 to 10% in the car on a rapid charger. Use the miles per kWh on your car&apos;s display. An official (WLTP) figure already includes charging losses, so with it the cost per mile here comes out too high. The rapid time assumes a steady 50 kW, and charging slows down above about 80%.</p>
 
-      {b > 0 && t <= c && (
+      {missing.length > 0 && <p className="text-sm text-muted-foreground">Enter the {missing.join(', ')} to see a cost.</p>}
+
+      {missing.length === 0 && t <= c && (
         <p className="text-sm text-muted-foreground">Set the target charge above the current charge to see a cost.</p>
       )}
 
-      {result.kwhNeeded > 0 && (
+      {missing.length === 0 && result.kwhNeeded > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Home Charging Cost</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{homeRate.trim() === '' ? 'Enter the home rate' : formatCurrency(result.homeCost)}</p><p className="text-xs text-muted-foreground">{homeRate.trim() !== '' && perMile(result.costPerMileHome)}</p></div>

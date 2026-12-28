@@ -22,11 +22,14 @@ const MINIMUM_WEEKLY = 7
 
 type Band = 'nil' | 'flat' | 'reduced' | 'basic' | 'basic plus'
 
-function calculate(grossWeeklyIncome: number, children: number, nightsOption: number, otherChildren: number, onBenefit = false) {
+function calculate(grossWeeklyIncome: number, children: number, nightsOption: number, otherChildren: number, onBenefit = false, childrenStaying = Infinity) {
   // Gross weekly income over £3,000 is ignored (Sch 1 para 10(3)); above that the court can top up
   const gross = Math.min(grossWeeklyIncome, 3000)
   const allKids = Math.max(Math.floor(children) || 1, 1)
   const kids = Math.min(allKids, 3)
+  // Sch 1 para 7: the fractions are added up child by child and divided by the number of children
+  const staying = Math.min(allKids, Math.max(1, childrenStaying))
+  const share = staying / allKids
 
   // Deduction for other children living with the paying parent (basic and basic-plus rates)
   const otherChildReduction = otherChildren === 1 ? 0.11 : otherChildren === 2 ? 0.14 : otherChildren >= 3 ? 0.16 : 0
@@ -66,22 +69,27 @@ function calculate(grossWeeklyIncome: number, children: number, nightsOption: nu
 
   // Shared care reduction (reduced and basic rates only), then the £7 a week floor
   let sharedCareNote = ''
+  const equalCare = staying < allKids
+    ? 'If a child’s care by day as well as by night is truly equal, nothing is due for that child. To see what is due for the others, leave that child out and choose only the nights the others stay.'
+    : 'If care by day as well as by night is truly equal, nothing is due.'
+  // SI 2012/2677 reg 6: a part penny is rounded to the nearest penny at this step too, as in the DWP examples
+  if (nightsOption >= 1) weeklyAmount = Math.round(Number((weeklyAmount * 100).toFixed(4))) / 100
   let floored = false
   if (nightsOption >= 1 && (band === 'reduced' || band === 'basic' || band === 'basic plus')) {
     if (nightsOption >= EQUAL_CARE_OPTION) {
-      const perChild = EQUAL_CARE_PER_CHILD * allKids
-      weeklyAmount = weeklyAmount * 0.5 - perChild
-      sharedCareNote = `175 or more nights a year: halved, then a further £${perChild} a week off for ${allKids} child${allKids > 1 ? 'ren' : ''}. If care by day as well as by night is truly equal, nothing is due.`
+      const perChild = EQUAL_CARE_PER_CHILD * staying
+      weeklyAmount = weeklyAmount * (1 - 0.5 * share) - perChild
+      sharedCareNote = `175 or more nights a year: ${staying < allKids ? `half off the share for ${staying} of ${allKids} children` : 'halved'}, then a further £${perChild} a week off for ${staying} child${staying > 1 ? 'ren' : ''}. ${equalCare}`
     } else {
-      weeklyAmount *= 1 - SHARED_CARE_FRACTION[nightsOption]
-      sharedCareNote = `Shared care: reduced by ${nightsOption}/7.`
+      weeklyAmount *= 1 - SHARED_CARE_FRACTION[nightsOption] * share
+      sharedCareNote = staying < allKids ? `Shared care: ${nightsOption}/7 off the share for ${staying} of ${allKids} children.` : `Shared care: reduced by ${nightsOption}/7.`
     }
     if (weeklyAmount < MINIMUM_WEEKLY) {
       weeklyAmount = MINIMUM_WEEKLY
       floored = true
     }
   } else if (band === 'flat' && nightsOption >= EQUAL_CARE_OPTION) {
-    sharedCareNote = 'Nights do not reduce the £7 flat rate. If care by day as well as by night is truly equal, nothing is due.'
+    sharedCareNote = `Nights do not reduce the £7 flat rate. ${equalCare}`
   }
 
   return {
@@ -97,13 +105,16 @@ export default function ChildMaintenanceCalculator() {
   const [nights, setNights] = useState('0')
   const [otherChildren, setOtherChildren] = useState('0')
   const [onBenefit, setOnBenefit] = useState(false)
+  const [staying, setStaying] = useState('all')
 
   const i = parseFloat(income) || 0
   const c = parseInt(children) || 1
   const n = parseInt(nights) || 0
   const oc = Math.max(0, parseInt(otherChildren) || 0)
   const needIncome = !onBenefit && income.trim() === ''
-  const result = useMemo(() => calculate(i, c, n, oc, onBenefit), [i, c, n, oc, onBenefit])
+  const chosen = parseInt(staying)
+  const k = chosen < c ? chosen : c // "all" is not a number, and a choice above the number of children means all
+  const result = useMemo(() => calculate(i, c, n, oc, onBenefit, k), [i, c, n, oc, onBenefit, k])
 
   return (
     <div className="space-y-6">
@@ -117,6 +128,10 @@ export default function ChildMaintenanceCalculator() {
           <option value="3">156–174 nights (3/7 off)</option>
           <option value="4">175 nights or more (half, less £7)</option>
         </select></div>
+        {c > 1 && n >= 1 && !onBenefit && <div><label className="block text-sm font-medium mb-2">Children Who Stay Those Nights</label><select value={k < c ? String(k) : 'all'} onChange={(e) => setStaying(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Children Who Stay Those Nights">
+          <option value="all">All {c}</option>
+          {Array.from({ length: Math.min(c, 20) - 1 }, (_, x) => <option key={x + 1} value={x + 1}>{x + 1} of {c}</option>)}
+        </select></div>}
         <div><label className="block text-sm font-medium mb-2">Other Children in Household</label><input type="number" min="0" max="10" value={otherChildren} onChange={(e) => setOtherChildren(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Other Children in Household" /></div>
       </div>
 
@@ -141,7 +156,7 @@ export default function ChildMaintenanceCalculator() {
             {result.capped && <> Income over £3,000 a week is ignored; the receiving parent can ask a court for more.</>}
           </p>
           <p className="mt-1">CMS rate bands (gross weekly income): under £7 = nil rate; £7–£100 = flat rate (£7/week); £100.01–£199.99 = reduced rate (£7 plus 17%/25%/31% of income over £100 for 1/2/3+ children, less if other children live with you); £200–£800 = basic rate (12%/16%/19%); £800.01–£3,000 = basic-plus (the basic rate on the first £800, then 9%/12%/15% on the excess).</p>
-          <p className="mt-1">Shared care (reduced and basic rates): 52–103 nights a year takes off 1/7, 104–155 nights 2/7, 156–174 nights 3/7, and 175 or more halves the amount and takes a further £7 a week off for each child. The result cannot fall below £7 a week.</p>
+          <p className="mt-1">Shared care (reduced and basic rates): 52–103 nights a year takes off 1/7, 104–155 nights 2/7, 156–174 nights 3/7, and 175 or more halves the amount and takes a further £7 a week off for each child. The result cannot fall below £7 a week. If only some of the children stay, only their share is reduced. If they stay for different numbers of nights, the CMS adds up the fractions and divides by the number of children.</p>
           <p className="mt-1">Paying privately for another child who lives elsewhere? With income of more than £100 a week and no shared care, enter all the children, divide the result by that number and multiply by the children in the CMS case.</p>
         </div>
       </div>

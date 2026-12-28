@@ -78,7 +78,7 @@ export default function EnergyBillCalculator() {
           <div>
             <label className="block text-sm font-medium mb-2">Annual Gas Usage (kWh)</label>
             <input type="number" min="0" value={gas} onChange={(e) => setGas(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Annual Gas Usage (kWh)" />
-            <p className="text-xs text-muted-foreground mt-1">Ofgem typical: 9,500 kWh/year</p>
+            <p className="text-xs text-muted-foreground mt-1">Ofgem typical: 9,500 kWh/year. Use the kWh on your bill: a gas meter counts cubic metres or cubic feet.</p>
           </div>
         )}
       </div>

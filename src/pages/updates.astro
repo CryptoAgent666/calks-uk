@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getWebPageSchema, getBreadcrumbSchema } from '@/utils/seo'
 
 const schemas = [
-  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-28'),
+  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-29'),
   getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Updates', url: '/updates/' },
@@ -24,6 +24,71 @@ const schemas = [
     <p class="text-sm text-muted-foreground mb-8">Rate changes, new calculators and site improvements</p>
 
     <div class="space-y-8">
+      <!-- 29 December 2026 — calkcheck round 50, outside worked examples, offset mortgage, benefits in kind, solar, care, take-home pay, State Pension -->
+      <article class="relative pl-8 border-l-2 border-primary/20">
+        <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+        <div class="mb-2">
+          <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+            December 2026
+          </span>
+        </div>
+        <h2 class="text-lg font-semibold mb-2">Calculators checked against published examples, offset mortgages, solar panels, pay and pensions</h2>
+        <ul class="text-sm text-muted-foreground space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Checked against outside examples.</strong> We typed more than 400 worked examples published by GOV.UK, HMRC, the DWP, Age UK, NICE, lenders and others into more than 200 calculators. All but 16 of the examples gave the published answer. The calculators behind those 16 are fixed, and the main changes are listed below. We will run the same examples again after future changes.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Offset mortgages.</strong> The <a href="/calculator/offset-mortgage-calculator/" class="text-primary hover:underline">offset mortgage</a> calculator now works out the lower monthly payment the way lenders do: the interest your savings save comes off your normal payment. Before, it showed payments that were too low and interest savings that were far too small.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Benefits in kind.</strong> The <a href="/calculator/benefits-in-kind-calculator/" class="text-primary hover:underline">benefits in kind</a> calculator now says when a plug-in hybrid is taxed as if it emitted 1 g/km, and that most double cab pick-ups are now taxed as cars, not vans. Both can change the tax by thousands of pounds.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Solar panels.</strong> In the <a href="/calculator/solar-panel-calculator/" class="text-primary hover:underline">solar panel</a> calculator the cost now follows the size you enter. Before, it stayed at the price of a 4 kWp system, so large systems seemed to pay for themselves too quickly. The prices now follow the averages homeowners paid for each size, and two new inverters are counted over 25 years, not one.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Paying for care.</strong> The <a href="/calculator/care-cost-calculator/" class="text-primary hover:underline">care cost</a> calculator now counts the savings disregard, a small amount that many older residents can keep: £7.30 a week in England, £8.95 in Scotland and £5.75 in Wales and Northern Ireland. It uses this year’s personal allowance for Northern Ireland, £36.62 a week, and says what to take off your income for care at home.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Child maintenance.</strong> You can now say that only some of the children stay overnight in the <a href="/calculator/child-maintenance-calculator/" class="text-primary hover:underline">child maintenance</a> calculator.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Take-home pay.</strong> The <a href="/calculator/take-home-pay-calculator/" class="text-primary hover:underline">take-home pay</a> calculator can now count your pension on earnings between £6,240 and £50,270 only, as many workplace schemes do. It also has a table of take-home pay by salary, a four-weekly figure and a warning when salary sacrifice takes you below the minimum wage.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">State Pension.</strong> Give your date of birth and the <a href="/calculator/state-pension-calculator/" class="text-primary hover:underline">State Pension</a> calculator now shows what you could get by State Pension age if you add every year still open to you. It also explains how years worked abroad can help if you have fewer than 10 in the UK.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Landlords, companies and dividends.</strong> The <a href="/calculator/landlord-tax-calculator/" class="text-primary hover:underline">landlord tax</a> calculator now takes unused mortgage interest from earlier years, and the <a href="/calculator/corporation-tax-calculator/" class="text-primary hover:underline">Corporation Tax</a> calculator takes dividends your company received. The <a href="/calculator/dividend-tax-calculator/" class="text-primary hover:underline">dividend tax</a> calculator now uses your Personal Allowance in the cheapest way, as the law requires. The <a href="/calculator/rd-tax-credit-calculator/" class="text-primary hover:underline">R&D tax credit</a> calculator asks about other profits.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Lifetime ISA and shared ownership.</strong> The <a href="/calculator/lifetime-isa-calculator/" class="text-primary hover:underline">Lifetime ISA</a> calculator now shows the right charge if you buy within 12 months of opening the account. The <a href="/calculator/staircasing-calculator/" class="text-primary hover:underline">staircasing</a> calculator can add the extra Stamp Duty on earlier steps above 80%.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Travel and electric cars.</strong> The <a href="/calculator/commute-cost-calculator/" class="text-primary hover:underline">commute cost</a> calculator now has buttons for petrol, diesel and electric. The <a href="/calculator/ev-savings-calculator/" class="text-primary hover:underline">EV savings</a> calculator lets you enter the car tax for each car.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Teachers.</strong> The <a href="/calculator/teachers-pension-calculator/" class="text-primary hover:underline">teachers’ pension</a> calculator now uses the early retirement figures of Scotland and Northern Ireland when you choose them.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Garden crops and clothes.</strong> The <a href="/calculator/crop-yield-calculator/" class="text-primary hover:underline">crop yield</a> page now has realistic harvests per plant. The <a href="/calculator/clothing-size-converter/" class="text-primary hover:underline">clothing size</a> converter has M&S sizes up to 5XL for men, German labels and a table from centimetres to UK sizes.</span>
+          </li>
+        </ul>
+      </article>
+
       <!-- 28 December 2026 — calkcheck round 49, empty boxes, Help with Fees, body fat formula, unit switches -->
       <article class="relative pl-8 border-l-2 border-primary/20">
         <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>

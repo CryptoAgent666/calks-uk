@@ -401,7 +401,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'state-pension-calculator',
     title: 'State Pension Calculator',
-    description: 'Calculate your UK State Pension entitlement based on your NI record. Full new State Pension is £241.30/week (£12,547.60/year) for 2026/27.',
+    description: 'How much State Pension will you get? Work it out from your NI years, now and at State Pension age. Full rate: £241.30 a week (£12,547.60 a year) in 2026/27.',
     category: 'pension',
     icon: 'PiggyBank',
     keywords: ['state pension', 'new state pension', 'pension age', 'NI record'],
@@ -1130,7 +1130,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'savings-goal-calculator',
     title: 'Savings Goal Calculator',
-    description: 'Calculate how long to reach your savings goal or how much to save monthly to hit a target date.',
+    description: 'Work out how much to save each month to reach a goal by a set date, or how long your current saving will take, with interest at the rate your account pays.',
     category: 'investment',
     icon: 'TrendingUp',
     keywords: ['savings goal', 'save for', 'savings target', 'how long to save'],
@@ -1468,7 +1468,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'lifetime-isa-calculator',
     title: 'Lifetime ISA Calculator',
-    description: 'Can you pay more than £4,000 into a Lifetime ISA? No: £4,000 a tax year is the limit, earning a 25% bonus of up to £1,000. See growth for a first home or age 60.',
+    description: 'See what a cash or stocks and shares Lifetime ISA will be worth with the 25% bonus, for a first home or at 60. You can pay in up to £4,000 a tax year.',
     category: 'investment',
     icon: 'TrendingUp',
     keywords: ['LISA', 'lifetime ISA', 'government bonus', 'first home', 'help to buy ISA'],
@@ -1801,7 +1801,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'raised-bed-calculator', title: 'Raised Bed Soil Calculator', description: 'Work out the litres, bags and weight of soil for a raised bed, the RHS soil mix and the sleepers for the frame. Common bed sizes included.', category: 'gardening', icon: 'Flower2', keywords: ['raised bed', 'garden bed', 'soil calculator', 'sleepers'], priority: 1 , metaTitle: 'Raised Bed Soil Calculator UK' },
   { slug: 'fence-paint-calculator', title: 'Fence Paint Calculator', description: 'Work out the litres and tins of fence paint you need, how many panels 5 or 9 litres will cover, and what it costs to have a fence painted.', category: 'gardening', icon: 'Flower2', keywords: ['fence paint', 'fence stain', 'garden fence', 'fence treatment'], priority: 2, metaTitle: 'Fence Paint Calculator UK: Litres, Panels and Cost' },
   // TOOLS
-  { slug: 'clothing-size-converter', title: 'Clothing Size Converter (UK/EU/US)', description: 'Convert EU, US and Italian clothing sizes to UK sizes for women and men, or find your UK size from a bust, waist, hip or chest measurement.', category: 'tools', icon: 'Wrench', keywords: ['clothing size', 'dress size', 'UK to EU', 'size chart', 'size converter'], priority: 2 , metaTitle: 'EU and US to UK Clothing Size Converter, Women and Men' },
+  { slug: 'clothing-size-converter', title: 'Clothing Size Converter (UK/EU/US)', description: 'What is a US XXL, an EU 40 or a 72 cm waist in UK sizes? Convert women\'s and men\'s clothes sizes, or type your bust, waist, hips or chest.', category: 'tools', icon: 'Wrench', keywords: ['clothing size', 'dress size', 'UK to EU', 'size chart', 'size converter'], priority: 2 , metaTitle: 'EU and US to UK Clothing Size Converter, Women and Men' },
   { slug: 'volume-converter', noindex: true, title: 'Volume Converter — Litres, Gallons & More', description: 'Convert between ml, litres, pints, gallons, cups, tablespoons and cubic metres.', category: 'tools', icon: 'Wrench', keywords: ['volume converter', 'litres to pints', 'ml to cups', 'gallons'], priority: 2 , metaTitle: 'Volume Converter — Litres/Pints/Gallons' },
   { slug: 'birthday-calculator', noindex: true, title: 'Birthday Calculator', description: 'Find your day of birth, star sign, Chinese zodiac, days alive and upcoming milestone birthdays.', category: 'tools', icon: 'Wrench', keywords: ['birthday', 'star sign', 'zodiac', 'born on', 'days alive'], priority: 2 , metaTitle: 'Birthday Calculator — Next Birthday Countdown' },
   // INSURANCE
@@ -1810,7 +1810,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'home-insurance-calculator', title: 'Home Insurance Cost Calculator', description: 'Average UK home insurance is £389 a year for buildings and contents. See prices by home type and bedrooms, and check your cover would pay a claim in full.', category: 'insurance', icon: 'ShieldCheck', keywords: ['home insurance', 'buildings insurance', 'contents insurance', 'house insurance'], priority: 2 , metaTitle: 'Average Home Insurance Cost UK 2026' },
   { slug: 'critical-illness-calculator', title: 'Critical Illness Cover Calculator', description: 'Estimate critical illness insurance premiums over 25 years by age, cover amount, type of cover and smoker status.', category: 'insurance', icon: 'ShieldCheck', keywords: ['critical illness', 'CI cover', 'serious illness', 'cancer cover'], priority: 2 , metaTitle: 'Critical Illness Cover Calculator UK' },
   // AUTO
-  { slug: 'ev-savings-calculator', title: 'EV vs Petrol Running Cost Calculator', description: 'Compare the yearly running cost of an electric car and a petrol one: home and public charging, fuel, servicing and eVED from April 2028, with a five-year total.', category: 'auto', icon: 'Car', keywords: ['EV vs petrol', 'electric car savings', 'EV running cost', 'petrol vs electric'], priority: 1, metaTitle: 'EV vs Petrol Running Cost Calculator UK' },
+  { slug: 'ev-savings-calculator', title: 'EV vs Petrol Running Cost Calculator', description: 'Compare the yearly running cost of an electric car and a petrol one: charging at home and in public, fuel, servicing, car tax and the planned eVED, over five years.', category: 'auto', icon: 'Car', keywords: ['EV vs petrol', 'electric car savings', 'EV running cost', 'petrol vs electric'], priority: 1, metaTitle: 'EV vs Petrol Running Cost Calculator UK' },
   // TAX
   { slug: 'blind-persons-allowance-calculator', title: "Blind Person's Allowance Calculator", description: "Work out the tax saved by Blind Person's Allowance in 2026/27: £3,250 added to your Personal Allowance, for England, Wales, NI and Scottish taxpayers.", category: 'tax', icon: 'Receipt', keywords: ['blind person', 'BPA', 'sight impaired', 'disability allowance'], priority: 2 , metaTitle: 'Blind Person\'s Allowance Calculator UK 2026/27' },
   { slug: 'property-cgt-calculator', title: 'Capital Gains Tax on Property Calculator', description: 'Calculate CGT on residential property sales with PPR relief, costs and improvements deductions.', category: 'tax', icon: 'Receipt', keywords: ['property CGT', 'house sale tax', 'PPR relief', 'residential CGT'], priority: 1 , metaTitle: 'Property CGT Calculator UK 2026/27 (24% Higher Rate)' },
@@ -1836,7 +1836,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { slug: 'house-price-sqft-calculator', title: 'House Price per Square Foot Calculator', description: 'Work out price per square foot or square metre for any UK home, compare it with a UK average of about £265/sq ft and see what a local £/sq ft implies.', category: 'mortgage', icon: 'Home', keywords: ['price per sqft', 'price per square foot', 'property value', 'house price'], priority: 2 , metaTitle: 'UK House Price per Sq Ft Calculator' },
   { slug: 'lease-extension-calculator', title: 'Leasehold Extension Calculator', description: 'Estimate lease extension premium including marriage value, ground rent and professional fees.', category: 'mortgage', icon: 'Home', keywords: ['lease extension', 'leasehold', 'marriage value', 'ground rent', 'lease premium'], priority: 2 , metaTitle: 'Lease Extension Calculator UK — 90-Year Premium' },
   // LOANS
-  { slug: 'student-loan-interest-calculator', title: 'Student Loan Interest Calculator', description: 'Calculate your student loan interest rate by income. See how fast your balance grows with compound interest.', category: 'loans', icon: 'CreditCard', keywords: ['student loan interest', 'RPI', 'loan balance', 'interest rate'], priority: 2 , metaTitle: 'Student Loan Interest Calculator UK 2026/27' },
+  { slug: 'student-loan-interest-calculator', title: 'Student Loan Interest Calculator', description: 'Student loan interest is 4.1% on Plans 1, 4 and 5, 4.1% to 6% on Plan 2 and 6% on Postgraduate Loans. Enter your balance and pay to see what it adds.', category: 'loans', icon: 'CreditCard', keywords: ['student loan interest', 'RPI', 'loan balance', 'interest rate'], priority: 2 , metaTitle: 'Student Loan Interest Rates 2026/27 and Calculator UK' },
   { slug: 'debt-consolidation-calculator', title: 'Debt Consolidation Calculator', description: 'Compare current debt payments vs a consolidation loan. See if you save on monthly payments and total interest.', category: 'loans', icon: 'CreditCard', keywords: ['debt consolidation', 'combine debts', 'consolidation loan', 'one payment'], priority: 2 , metaTitle: 'Debt Consolidation Calculator UK' },
   { slug: 'postgraduate-loan-calculator', title: 'Postgraduate Loan Repayment Calculator', description: 'Calculate postgraduate loan repayments at 6% above £21,000. See if your balance is growing or shrinking.', category: 'loans', icon: 'CreditCard', keywords: ['postgraduate loan', 'masters loan', 'PG loan', 'postgrad repayment'], priority: 2 , metaTitle: 'Postgraduate Loan Calculator UK 2026/27 (£21k)' },
   // ENERGY

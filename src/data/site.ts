@@ -40,3 +40,14 @@ const SEASONAL_SLUGS =
     : []
 
 export const POPULAR_SLUGS = [...SEASONAL_SLUGS, ...POPULAR_BY_CLICKS].slice(0, POPULAR_BY_CLICKS.length)
+
+// Short link lists on the homepage. Google reads the homepage about once a day, and on 28 December 2026
+// it still did not know 22 of these pages (Search Console, URL inspection) although /calculators/ links to
+// them all. Review the list when they are indexed.
+export const HOME_LINKS: { title: string; slugs: string[] }[] = [
+  { title: 'Pay and work', slugs: ['salary-sacrifice-calculator', 'holiday-entitlement-calculator', 'employer-cost-calculator', 'umbrella-company-calculator', 'company-car-tax-calculator', 'student-loan-repayment-calculator', 'mtd-readiness-calculator'] },
+  { title: 'Savings and loans', slugs: ['inflation-calculator', 'savings-interest-tax-calculator', 'personal-loan-calculator', 'sipp-calculator', 'pension-vs-isa-calculator', 'dividend-income-calculator', 'life-insurance-calculator'] },
+  { title: 'Car and travel', slugs: ['fuel-cost-calculator', 'ev-charging-calculator', 'ev-savings-calculator', 'car-lease-vs-buy-calculator', 'road-trip-cost-calculator', 'visa-fee-calculator'] },
+  { title: 'Home and family', slugs: ['shared-ownership-affordability-calculator', 'lbtt-ltt-calculator', 'standing-charge-savings-calculator', 'childcare-entitlement-calculator', 'bmi-children-calculator'] },
+  { title: 'DIY and garden', slugs: ['decking-calculator', 'fencing-calculator', 'plaster-calculator', 'lawn-seed-calculator'] },
+]

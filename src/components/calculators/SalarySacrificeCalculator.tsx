@@ -66,14 +66,16 @@ const LOANS: Record<Loan, { label: string; annual: number; rate: number }> = { .
 /** Student loan repayments on a year's pay. Sacrificed pay does not count, relief at source does. */
 const loanRepayment = (income: number, loan: Loan) => Math.max(0, income - LOANS[loan].annual) * LOANS[loan].rate
 
-function calculate(salary: number, amount: number, mode: Mode, scotland = false, loan: Loan = 'none', hours = 37.5) {
+function calculate(salary: number, amount: number, mode: Mode, scotland = false, loan: Loan = 'none', hours = 37.5, overSPA = false) {
+  // No employee NI from State Pension age; the employer still pays
+  const employeeNI = (income: number) => (overSPA ? 0 : calcNI(income))
   // A benefit other than a pension is sacrificed the same way; only the pension rules
   // (the 2029 NI cap and the annual allowance) differ
   const isSacrifice = mode !== 'relief'
   const isPension = mode !== 'benefit'
 
   const taxBefore = incomeTax(salary, scotland)
-  const niBefore = calcNI(salary)
+  const niBefore = employeeNI(salary)
   const loanBefore = loanRepayment(salary, loan)
   const takeHomeBefore = salary - taxBefore - niBefore - loanBefore
   let loanSaving = 0
@@ -87,7 +89,7 @@ function calculate(salary: number, amount: number, mode: Mode, scotland = false,
     // Salary sacrifice: gross pay falls, so income tax and both kinds of NI fall with it
     newGross = salary - amount
     const taxAfter = incomeTax(newGross, scotland)
-    const niAfter = calcNI(newGross)
+    const niAfter = employeeNI(newGross)
     const loanAfter = loanRepayment(newGross, loan)
     loanSaving = loanBefore - loanAfter
     takeHomeAfter = newGross - taxAfter - niAfter - loanAfter
@@ -96,7 +98,7 @@ function calculate(salary: number, amount: number, mode: Mode, scotland = false,
     employerNISaving = calcEmployerNI(salary) - calcEmployerNI(newGross)
     // From 6 April 2029 only the first £2,000 a year stays free of NI (at today's NI rates)
     const niFree = Math.min(amount, NI_FREE_SACRIFICE_2029)
-    niSaving2029 = niBefore - calcNI(salary - niFree)
+    niSaving2029 = niBefore - employeeNI(salary - niFree)
     employerNISaving2029 = calcEmployerNI(salary) - calcEmployerNI(salary - niFree)
   } else {
     // Relief at source: you pay 80% from net pay and the provider adds 20% basic-rate relief.
@@ -117,7 +119,7 @@ function calculate(salary: number, amount: number, mode: Mode, scotland = false,
     takeHomeBefore, takeHomeAfter, takeHomeDrop, taxSaving, niSaving, totalSaving, effectiveCost, reliefRate,
     pensionContrib: amount, employerNISaving, reliefAtSource, selfAssessmentRelief, niSaving2029, employerNISaving2029,
     newGross, loanSaving,
-    belowLEL: isSacrifice && newGross < LOWER_EARNINGS_LIMIT,
+    belowLEL: isSacrifice && !overSPA && newGross < LOWER_EARNINGS_LIMIT,
     wageFloor: NLW_HOURLY * hours * 52,
     wageFloor2027: NLW_HOURLY_2027 * hours * 52,
     nearMinimumWage: isSacrifice && newGross < NLW_HOURLY_2027 * hours * 52,
@@ -139,11 +141,12 @@ export default function SalarySacrificeCalculator() {
   const [scotland, setScotland] = useState(false)
   const [loan, setLoan] = useState<Loan>('none')
   const [hours, setHours] = useState('37.5')
+  const [overSPA, setOverSPA] = useState(false)
 
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
   const a = parseFloat(amount.replace(/[£,\s]/g, '')) || 0
   const h = parseFloat(hours) || 0
-  const result = useMemo(() => calculate(s, Math.min(a, s), type, scotland, loan, h), [s, a, type, scotland, loan, h])
+  const result = useMemo(() => calculate(s, Math.min(a, s), type, scotland, loan, h, overSPA), [s, a, type, scotland, loan, h, overSPA])
   const isSacrifice = type !== 'relief'
   const isBenefit = type === 'benefit'
   const amountLabel = isBenefit ? 'Annual Amount Sacrificed' : 'Annual Pension Contribution (gross)'
@@ -173,6 +176,7 @@ export default function SalarySacrificeCalculator() {
         </div>
       </div>
       <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={scotland} onChange={(e) => setScotland(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Scottish taxpayer (Scottish income tax bands)</span></label>
+      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={overSPA} onChange={(e) => setOverSPA(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Over State Pension age (no employee National Insurance)</span></label>
 
       {s > 0 && a > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -208,8 +212,8 @@ export default function SalarySacrificeCalculator() {
             {isBenefit
               ? <p>A cycle-to-work bike and a workplace nursery place carry no benefit-in-kind tax. A car taken through salary sacrifice is taxed as a company car, which this figure leaves out: see the <a href="/calculator/company-car-tax-calculator/" className="text-primary underline">company car tax calculator</a>. The 2029 National Insurance cap applies to pension sacrifice only.</p>
               : isSacrifice
-              ? <p>From 6 April 2029 only the first £2,000 a year of sacrificed pay stays free of National Insurance (employee and employer). {result.capFrom2029 ? `At today's rates your NI saving would fall to ${formatCurrency(result.niSaving2029)} and your employer's to ${formatCurrency(result.employerNISaving2029)}. ` : ''}Income tax relief is unaffected.</p>
-              : <p>You pay {formatCurrency(result.pensionContrib * 0.8)} from net pay. After-tax take-home includes the extra relief you reclaim through Self Assessment or directly from HMRC. Relief at source never saves National Insurance.</p>}
+              ? <p>From 6 April 2029 only the first £2,000 a year of sacrificed pay stays free of National Insurance (employee and employer). {result.capFrom2029 ? `At today's rates ${overSPA ? '' : `your NI saving would fall to ${formatCurrency(result.niSaving2029)} and `}your employer's${overSPA ? ' NI saving would fall' : ''} to ${formatCurrency(result.employerNISaving2029)}. ` : ''}Income tax relief is unaffected.</p>
+              : <p>You pay {formatCurrency(result.pensionContrib * 0.8)} from net pay. After-tax take-home includes the extra relief you reclaim through Self Assessment or directly from HMRC. Relief at source never saves National Insurance.{overSPA ? ' From age 75 your own contributions get no tax relief at all.' : ''}</p>}
             {result.loanSaving > 0 && <p>Your student loan repayments fall by {formatCurrency(result.loanSaving)} a year, which is already in the cost above. It is not a tax saving: the loan goes down more slowly.{result.capFrom2029 ? ' As the law stands, from April 2029 the part of a pension sacrifice above £2,000 will count for these repayments again.' : ''}</p>}
             {result.belowLEL && <p className="text-destructive">Pay after sacrifice ({formatCurrency(result.newGross)}) is below the lower earnings limit of £6,708, so the year would not count towards your State Pension and Statutory Maternity Pay or contribution-based benefits could be lost.</p>}
             {isSacrifice && h <= 0 && <p>Enter the hours you work a week to check this sacrifice against the minimum wage.</p>}

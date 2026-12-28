@@ -129,15 +129,24 @@ function yearResult(salary: number, dividends: number, region: Region, plan: str
   const pa = taperedPA(salary + dividends)
   const taxableSalary = Math.max(0, salary - pa)
   const dividendsAfterPA = Math.max(0, dividends - Math.max(0, pa - salary))
-  const tax = region === 'scotland' ? scotTax(taxableSalary, y.scotBands) : rukTax(taxableSalary)
+  // The allowance is used in the way that cuts the whole bill most (ITA 2007 s25(2), both years here): moving just enough
+  // of it from the salary to dividends to fill the basic-rate band with salary can be cheaper
+  const taxWith = (moved: number) => {
+    const t = taxableSalary + moved
+    return [region === 'scotland' ? scotTax(t, y.scotBands) : rukTax(t), divTax(t, dividendsAfterPA - moved, y)]
+  }
+  const toMove = Math.min(BASIC_BAND - taxableSalary, dividendsAfterPA - DIVIDEND_ALLOWANCE)
+  const plain = taxWith(0)
+  const other = toMove > 0 && toMove <= Math.min(pa, salary) ? taxWith(toMove) : plain
+  const moved = other[0] + other[1] < plain[0] + plain[1] ? toMove : 0
+  const [tax, dv] = moved > 0 ? other : plain
   const nic = ni(salary)
   const slBase = salary + (dividends > SL_UNEARNED_LIMIT ? dividends : 0)
   const sl = y.slPlans[plan] && slBase > y.slPlans[plan].threshold
     ? (slBase - y.slPlans[plan].threshold) * y.slPlans[plan].rate
     : 0
-  const dv = divTax(taxableSalary, dividendsAfterPA, y)
   const takeHome = salary + dividends - tax - nic - sl - dv
-  return { tax, nic, sl, dv, takeHome }
+  return { tax, nic, sl, dv, takeHome, moved }
 }
 
 export default function TaxYearComparisonCalculator() {
@@ -243,6 +252,8 @@ export default function TaxYearComparisonCalculator() {
               </tbody>
             </table>
           </div>
+
+          {result.b.moved > 0 && <p className="text-xs text-muted-foreground">In {result.a.moved > 0 ? 'both years' : '2026/27'} {formatCurrency(result.b.moved)} of your Personal Allowance is set against dividends, because that makes the whole bill smaller. It raises the income tax line a little and lowers the dividend tax by more.{result.a.moved > 0 ? '' : ' In 2025/26 that would have made the bill bigger, so it is not done there. That is why income tax goes up although its rates and bands are the same.'}</p>}
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p className="font-medium text-foreground">What actually changed in April 2026:</p>

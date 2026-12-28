@@ -64,7 +64,7 @@ export default function MarginCalculator() {
         {mc > 0 && markupPct.trim() !== '' && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 animate-fade-in-up">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Selling Price</p><p className="text-xl font-bold text-primary">{formatCurrency(markupPrice)}</p></div>
-            <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Profit</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(markupProfit)}</p></div>
+            <div className={`rounded-xl p-4 text-center ${markupProfit < 0 ? 'bg-destructive/10' : 'bg-green-100 dark:bg-green-950'}`}><p className="text-xs text-muted-foreground">{markupProfit < 0 ? 'Loss' : 'Profit'}</p><p className={`text-xl font-bold ${markupProfit < 0 ? 'text-destructive' : 'text-green-700 dark:text-green-400'}`}>{formatCurrency(Math.abs(markupProfit))}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Margin</p><p className="text-xl font-bold">{formatPercent(markupMargin)}</p></div>
           </div>
         )}
@@ -81,7 +81,7 @@ export default function MarginCalculator() {
         {tc > 0 && marginPct.trim() !== '' && tm < 100 && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 animate-fade-in-up">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Selling Price</p><p className="text-xl font-bold text-primary">{formatCurrency(targetPrice)}</p></div>
-            <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Profit</p><p className="text-xl font-bold text-green-700 dark:text-green-400">{formatCurrency(targetProfit)}</p></div>
+            <div className={`rounded-xl p-4 text-center ${targetProfit < 0 ? 'bg-destructive/10' : 'bg-green-100 dark:bg-green-950'}`}><p className="text-xs text-muted-foreground">{targetProfit < 0 ? 'Loss' : 'Profit'}</p><p className={`text-xl font-bold ${targetProfit < 0 ? 'text-destructive' : 'text-green-700 dark:text-green-400'}`}>{formatCurrency(Math.abs(targetProfit))}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">With 20% VAT Added</p><p className="text-xl font-bold">{formatCurrency(targetPrice * (1 + VAT_RATE))}</p></div>
           </div>
         )}

@@ -9,13 +9,17 @@ const CM_PER_IN = 2.54
 const WHO_WHR_CUTOFF: Record<Gender, number> = { male: 0.90, female: 0.85 }
 
 const inRange = (value: number, min: number, max: number) => value >= min && value <= max
-// Cut down, not rounded up, so 0.896 is still below a 0.90 cut-off
-const twoDp = (value: number) => Math.floor(value * 100 + 1e-6) / 100
+// To the nearest hundredth, but never up to a cut-off: 0.896 is 0.89, still below 0.90
+const twoDp = (value: number, cutoffs: number[]) => {
+  const near = Math.round(value * 100)
+  const reachesCutoff = cutoffs.some((c) => Math.round(c * 100) === near)
+  return (reachesCutoff && value * 100 < near - 1e-6 ? near - 1 : near) / 100
+}
 
 function calculate(waist: number, hip: number, gender: Gender, height: number) {
   if (!inRange(waist, 40, 200) || !inRange(hip, 50, 200)) return null
-  const ratio = twoDp(waist / hip)
   const cutoff = WHO_WHR_CUTOFF[gender]
+  const ratio = twoDp(waist / hip, [cutoff])
   const atOrAbove = ratio >= cutoff
 
   // Waist figures from the same WHO report, Table A1, which notes they came from a European sample
@@ -28,8 +32,8 @@ function calculate(waist: number, hip: number, gender: Gender, height: number) {
   let whtr: number | null = null
   let whtrClass = ''
   if (inRange(height, 100, 250)) {
-    // Cut down, not rounded up, so 0.496 is still "less than half your height" (same rule as the BMI page).
-    whtr = twoDp(waist / height)
+    // NICE Box 1: 96.5 over 170 is 0.57. 0.496 stays 0.49, "less than half your height" (same rule as the BMI page).
+    whtr = twoDp(waist / height, [0.4, 0.5, 0.6])
     if (whtr >= 0.6) whtrClass = 'High central adiposity'
     else if (whtr >= 0.5) whtrClass = 'Increased central adiposity'
     else if (whtr >= 0.4) whtrClass = 'Healthy central adiposity'

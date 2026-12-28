@@ -130,7 +130,7 @@ export default function CarFinanceCalculator() {
                 ))}
               </tbody>
             </table>
-            <p className="text-xs text-muted-foreground mt-2">Total cost includes the deposit, and for PCP the balloon you pay if you keep the car.{ready.pcp && <> Hand a PCP car back instead and you pay {formatCurrency(comparison[0].totalPayments)} but own nothing.</>} Monthly rates are worked out from the APR as an annual effective rate, with no fees added.</p>
+            <p className="text-xs text-muted-foreground mt-2">Total cost includes the deposit, and for PCP the balloon you pay if you keep the car.{ready.pcp && <> Hand a PCP car back instead and you pay {formatCurrency(comparison[0].totalPayments)} but own nothing.</>} Monthly rates are worked out from the APR as an annual effective rate, with no fees added.{ready.pcp && <> The PCP figure assumes the balloon is due with the last monthly payment. Many quotes have one payment fewer and then the balloon, or the balloon a month later, so the monthly payment on a quote can be slightly higher.</>}</p>
           </div>
         </div>
       )}
