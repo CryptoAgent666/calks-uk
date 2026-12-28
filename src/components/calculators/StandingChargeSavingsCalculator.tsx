@@ -109,7 +109,7 @@ export default function StandingChargeSavingsCalculator() {
             <Field id="sc-gas-prem" label="Extra on gas unit rate (p/kWh)" value={gasPremium} onChange={setGasPremium} step="0.1" />
           </>}
         </div>
-        <p className="text-xs text-muted-foreground mt-2">Defaults follow the Ofgem pilot (about £150 a year off for dual fuel) and E.ON&apos;s pilot unit rates (about +3.5p electricity, +1p gas). Set the cut to your whole standing charge to model a zero standing charge tariff. To test the plan to abolish gas standing charges, set both electricity boxes to 0 and enter 108 and 1.14 for gas.</p>
+        <p className="text-xs text-muted-foreground mt-2">Defaults follow the Ofgem pilot (about £150 a year off for dual fuel) and E.ON&apos;s pilot unit rates (about +3.5p electricity, +1p gas). EDF&apos;s trial gives the cut with no rise in unit rates, so set both extras to 0 for it. It is only for customers on a FreePhase tariff who use 666 to 1,800 kWh of electricity a year. Set the cut to your whole standing charge to model a zero standing charge tariff. To test the plan to abolish gas standing charges, set both electricity boxes to 0 and enter 108 and 1.14 for gas.</p>
       </div>
 
       <div className="space-y-4 animate-fade-in-up">

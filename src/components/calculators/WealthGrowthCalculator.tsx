@@ -86,7 +86,7 @@ export default function WealthGrowthCalculator() {
               ))}</tbody>
             </table>
           </div>
-          <p className="text-xs text-muted-foreground">{g}% is a yearly rate, so £100 becomes {formatCurrency(100 + g)} after a year, and savings go in at the end of each month. Figures are before fees, tax and inflation: for a result in today's money, enter your expected return less inflation and fees.</p>
+          <p className="text-xs text-muted-foreground">{g}% is a yearly rate, so £100 becomes {formatCurrency(100 + g)} after a year, and savings go in at the end of each month. Figures are before fees, tax and inflation: for a result in today's money, enter your expected return less inflation and fees. The 7% it starts with is an example, not a forecast: the average stocks and shares ISA fund grew 5.8% a year from November 2010 to November 2025 (Moneyfacts).</p>
         </div>
       )}
     </div>

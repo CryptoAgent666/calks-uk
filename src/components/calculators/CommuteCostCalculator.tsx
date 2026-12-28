@@ -19,7 +19,7 @@ function ticketYear(price: number, ticket: Ticket, commuteDays: number, weeksPer
   return ticket === 'monthly' ? price * 12 : price
 }
 
-function calculate(distanceMiles: number, daysPerWeek: number, weeksPerYear: number, mode: string, fuelPriceP: number, mpg: number, parkingPerDay: number, trainPrice: number, trainTicket: Ticket, busPrice: number, busTicket: Ticket, bikeYear: number) {
+function calculate(distanceMiles: number, daysPerWeek: number, weeksPerYear: number, mode: string, fuelPriceP: number, mpg: number, parkingPerDay: number, trainPrice: number, trainTicket: Ticket, busPrice: number, busTicket: Ticket, bikeYear: number, carOtherP: number) {
   const commuteDays = daysPerWeek * weeksPerYear
   const annualMiles = distanceMiles * 2 * commuteDays
 
@@ -27,7 +27,7 @@ function calculate(distanceMiles: number, daysPerWeek: number, weeksPerYear: num
   const gallons = annualMiles / mpg
   const litres = gallons * 4.54609
   const fuelCost = litres * (fuelPriceP / 100)
-  const carOther = annualMiles * 0.15 // insurance, maintenance, depreciation ~15p/mile
+  const carOther = annualMiles * (carOtherP / 100) // insurance, servicing, depreciation: the reader's own figure
   const parkingYear = parkingPerDay * commuteDays
   const carTotal = fuelCost + carOther + parkingYear
 
@@ -54,13 +54,14 @@ export default function CommuteCostCalculator() {
   const [trainTicket, setTrainTicket] = useState<Ticket>('monthly')
   const [busTicket, setBusTicket] = useState<Ticket>('monthly')
   const [parking, setParking] = useState('0')
+  const [carOther, setCarOther] = useState('15') // example to overwrite, not an average
   const [bike, setBike] = useState('200')
 
   const num = (s: string) => Math.max(0, parseFloat(s.replace(/[£,\s]/g, '')) || 0)
   const ready = num(days) > 0 && num(weeks) > 0 && (mode !== 'car' || (num(fuel) > 0 && num(mpg) > 0))
   const result = useMemo(
-    () => calculate(num(distance), Math.min(7, num(days)), Math.min(52, num(weeks)), mode, num(fuel) || PETROL_P, num(mpg) || 40, num(parking), num(train), trainTicket, num(bus), busTicket, num(bike)),
-    [distance, days, weeks, mode, fuel, mpg, parking, train, trainTicket, bus, busTicket, bike],
+    () => calculate(num(distance), Math.min(7, num(days)), Math.min(52, num(weeks)), mode, num(fuel) || PETROL_P, num(mpg) || 40, num(parking), num(train), trainTicket, num(bus), busTicket, num(bike), num(carOther)),
+    [distance, days, weeks, mode, fuel, mpg, parking, train, trainTicket, bus, busTicket, bike, carOther],
   )
   const ticketName = (t: Ticket) => ({ day: 'a day', flexi: 'per 8 days', weekly: 'a week', monthly: 'a month', annual: 'a year' })[t]
 
@@ -79,12 +80,15 @@ export default function CommuteCostCalculator() {
         {mode === 'car' && <div><label className="block text-sm font-medium mb-2">Fuel (p/litre)</label><input type="number" min="0" value={fuel} onChange={(e) => setFuel(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Fuel (p/litre)" /></div>}
         {mode === 'car' && <div><label className="block text-sm font-medium mb-2">MPG</label><input type="number" min="10" max="100" value={mpg} onChange={(e) => setMpg(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="MPG" /></div>}
         {mode === 'car' && <div><label className="block text-sm font-medium mb-2">Parking, Tolls (£/day)</label><input type="text" inputMode="decimal" value={parking} onChange={(e) => setParking(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Parking, tolls and charges a day (£)" /></div>}
+        {mode === 'car' && <div><label className="block text-sm font-medium mb-2">Other Costs (p/mile)</label><input type="text" inputMode="decimal" value={carOther} onChange={(e) => setCarOther(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Insurance, servicing and depreciation (pence a mile)" /></div>}
         {mode === 'train' && <div><label className="block text-sm font-medium mb-2">Ticket</label><select value={trainTicket} onChange={(e) => setTrainTicket(e.target.value as Ticket)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Train ticket type">{TRAIN_TICKETS.map(o => <option key={o.v} value={o.v}>{o.l}</option>)}</select></div>}
         {mode === 'train' && <div><label className="block text-sm font-medium mb-2">Ticket Price (£)</label><input type="text" inputMode="decimal" value={train} onChange={(e) => setTrain(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Train ticket price (£)" /></div>}
         {mode === 'bus' && <div><label className="block text-sm font-medium mb-2">Ticket</label><select value={busTicket} onChange={(e) => setBusTicket(e.target.value as Ticket)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Bus ticket type">{BUS_TICKETS.map(o => <option key={o.v} value={o.v}>{o.l}</option>)}</select></div>}
         {mode === 'bus' && <div><label className="block text-sm font-medium mb-2">Ticket Price (£)</label><input type="text" inputMode="decimal" value={bus} onChange={(e) => setBus(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Bus ticket price (£)" /></div>}
         {mode === 'cycle' && <div><label className="block text-sm font-medium mb-2">Bike Upkeep (£/year)</label><input type="text" inputMode="decimal" value={bike} onChange={(e) => setBike(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Bike upkeep a year (£)" /></div>}
       </div>
+
+      {mode === 'car' && <p className="text-xs text-muted-foreground">Other costs are insurance, servicing and depreciation. 15p a mile is an example to change, not an average. Enter 0 to count fuel and parking only.</p>}
 
       {!ready && <p className="text-sm text-muted-foreground">Enter your days a week and weeks a year{mode === 'car' ? ', fuel price and mpg' : ''} to see a cost.</p>}
 
@@ -93,7 +97,7 @@ export default function CommuteCostCalculator() {
           <p className="text-sm text-muted-foreground">Annual Commute Cost ({mode === 'cycle' ? 'cycle or walk' : mode})</p>
           <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.activeCost)}</p>
           <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthlyCost)}/month &middot; {formatCurrency(result.dailyCost)}/day over {result.commuteDays.toLocaleString('en-GB', { maximumFractionDigits: 1 })} days</p>
-          {mode === 'car' && <p className="text-xs text-muted-foreground mt-1">Fuel {formatCurrency(result.fuelCost)}, insurance, servicing and depreciation at 15p a mile {formatCurrency(result.carOther)}, parking and tolls {formatCurrency(result.parkingYear)}</p>}
+          {mode === 'car' && <p className="text-xs text-muted-foreground mt-1">Fuel {formatCurrency(result.fuelCost)}, insurance, servicing and depreciation at {num(carOther)}p a mile {formatCurrency(result.carOther)}, parking and tolls {formatCurrency(result.parkingYear)}</p>}
         </div>
 
         <h3 className="text-sm font-semibold">Compare All Modes</h3>
@@ -103,7 +107,7 @@ export default function CommuteCostCalculator() {
           <div className={`rounded-xl p-4 text-center ${mode === 'bus' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">Bus</p><p className="text-lg font-bold">{formatCurrency(result.busTotal)}/yr</p></div>
           <div className={`rounded-xl p-4 text-center ${mode === 'cycle' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">Cycle/Walk</p><p className="text-lg font-bold">{formatCurrency(result.cycleTotal)}/yr</p></div>
         </div>
-        <p className="text-xs text-muted-foreground">Train and bus use the prices on their own tabs, now {formatCurrency(num(train))} {ticketName(trainTicket)} and {formatCurrency(num(bus))} {ticketName(busTicket)}. Change them to what you would pay.</p>
+        <p className="text-xs text-muted-foreground">Train and bus use the prices on their own tabs, now {formatCurrency(num(train))} {ticketName(trainTicket)} and {formatCurrency(num(bus))} {ticketName(busTicket)}. Change them to what you would pay.{mode !== 'car' && ` The car figure includes ${num(carOther)}p a mile for insurance, servicing and depreciation. Set your own on the Car tab.`}</p>
         {mode === 'train' && <p className="text-xs text-muted-foreground">A Flexi Season covers any 8 days in 28 between two named stations, but not journeys wholly inside London Zones 1 to 6.</p>}
         {mode === 'bus' && <p className="text-xs text-muted-foreground">Single bus fares on participating services in England outside London will be capped at £2 from 1 January to 31 December 2027 (Department for Transport, 22 July 2026), replacing the £3 cap. Scotland caps them at £2 in the Highlands and Islands and Strathclyde, and in the North East from April 2027. Wales has a £1 single fare for ages 5 to 21 only.</p>}
       </div>}

@@ -1077,11 +1077,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'water-intake-calculator',
     title: 'Water Intake Calculator',
-    description: 'Estimate how much water an adult needs a day from weight, activity and hot weather, split into total water and drinks, with NHS and EFSA guidance.',
+    description: 'The NHS advises 6 to 8 cups or glasses of fluid a day. Work out a figure for your weight, activity and hot weather, and see which drinks count.',
     category: 'health',
     icon: 'Heart',
     keywords: ['water intake', 'hydration', 'daily water', 'how much water'],
-    metaTitle: 'Water Intake Calculator UK — Daily Hydration',
+    metaTitle: 'How Much Water Should I Drink a Day? UK Calculator',
     priority: 2,
   },
   // LOANS (additional)
@@ -1575,7 +1575,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'payroll-calculator',
     title: 'Payroll Calculator — UK PAYE & NI',
-    description: 'Run a monthly payroll calculation showing payslip breakdown, tax, NI, pension and employer costs.',
+    description: 'Work out a monthly payslip with tax, NI, pension and employer costs, and see the payroll cut-off and Bacs dates for every month of 2027.',
     category: 'business',
     icon: 'Briefcase',
     keywords: ['payroll', 'payslip', 'run payroll', 'PAYE', 'employer costs'],
@@ -1648,7 +1648,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: 'car-depreciation-calculator',
     title: 'Car Depreciation Calculator',
-    description: 'Estimate what a new or used car will be worth year by year on an average UK depreciation curve, with the annual loss and the total value lost.',
+    description: 'See what a new or used car could be worth each year with your mileage, on published UK averages: about 42% lost after three years and 60% after five.',
     category: 'auto',
     icon: 'Car',
     keywords: ['car depreciation', 'car value', 'vehicle depreciation', 'resale value'],
@@ -1677,7 +1677,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   },
   // INSURANCE (additional)
   { slug: 'income-protection-calculator', title: 'Income Protection Calculator', description: 'See what income protection would pay each month, what sick pay covers while you wait, and real quotes by age and job to compare with your own.', category: 'insurance', icon: 'ShieldCheck', keywords: ['income protection', 'income insurance', 'sick cover', 'disability insurance'], priority: 2 , metaTitle: 'Income Protection Calculator UK' },
-  { slug: 'travel-insurance-calculator', title: 'Travel Insurance Calculator', description: 'Estimate UK travel insurance premiums for single trips or annual cover in Europe or worldwide, by cover level, trip length and travellers aged 65 or over.', category: 'insurance', icon: 'ShieldCheck', keywords: ['travel insurance', 'holiday insurance', 'medical cover', 'trip insurance'], priority: 2 , metaTitle: 'Travel Insurance Calculator UK' },
+  { slug: 'travel-insurance-calculator', title: 'Travel Insurance Calculator', description: 'Single trip or annual travel insurance? Type your quotes and trips to see which costs less, and check average UK prices by age and medical condition.', category: 'insurance', icon: 'ShieldCheck', keywords: ['travel insurance', 'holiday insurance', 'medical cover', 'trip insurance'], priority: 2 , metaTitle: 'Travel Insurance Calculator: Single or Annual' },
   // LEGAL (additional)
   { slug: 'spousal-maintenance-calculator', title: 'Spousal Maintenance Calculator', description: 'Rough guide to spousal maintenance after divorce in England, Wales, Scotland or Northern Ireland: what one side is short each month against what the other can afford.', category: 'legal', icon: 'Scale', keywords: ['spousal maintenance', 'alimony', 'divorce maintenance', 'spousal support'], priority: 2 , metaTitle: 'Spousal Maintenance Calculator UK' },
   // EDUCATION (additional)
@@ -1807,7 +1807,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // INSURANCE
   { slug: 'employers-liability-calculator', title: "Employers' Liability Insurance Calculator", description: "What does employers' liability insurance cost? Published example prices run from £60 to £750 a year for one to five staff. Work out yours from the wage bill.", category: 'insurance', icon: 'ShieldCheck', keywords: ['employers liability', 'EL insurance', 'business insurance', 'employee insurance'], priority: 2 , metaTitle: 'Employers\' Liability Insurance Cost Calculator UK' },
   { slug: 'car-insurance-estimate-calculator', title: 'Car Insurance Estimate Calculator', description: 'How much will my car insurance be? A free UK estimate by age, area, no-claims years, insurance group, cover and mileage, with no personal details needed.', category: 'insurance', icon: 'ShieldCheck', keywords: ['car insurance', 'motor insurance', 'NCB', 'insurance group', 'insurance quote', 'average car insurance', 'young driver insurance'], priority: 1 , metaTitle: 'Car Insurance Estimate Calculator UK: No Personal Details', related: ['driving-test-cost-calculator', 'car-tax-calculator', 'car-finance-calculator', 'fuel-cost-calculator'] },
-  { slug: 'home-insurance-calculator', title: 'Home Insurance Estimate Calculator', description: 'Estimate UK home insurance premiums for buildings, contents or combined cover by property type, rebuild cost and contents value, based on ABI averages.', category: 'insurance', icon: 'ShieldCheck', keywords: ['home insurance', 'buildings insurance', 'contents insurance', 'house insurance'], priority: 2 , metaTitle: 'Home Insurance Calculator UK' },
+  { slug: 'home-insurance-calculator', title: 'Home Insurance Cost Calculator', description: 'Average UK home insurance is £389 a year for buildings and contents. See prices by home type and bedrooms, and check your cover would pay a claim in full.', category: 'insurance', icon: 'ShieldCheck', keywords: ['home insurance', 'buildings insurance', 'contents insurance', 'house insurance'], priority: 2 , metaTitle: 'Average Home Insurance Cost UK 2026' },
   { slug: 'critical-illness-calculator', title: 'Critical Illness Cover Calculator', description: 'Estimate critical illness insurance premiums over 25 years by age, cover amount, type of cover and smoker status.', category: 'insurance', icon: 'ShieldCheck', keywords: ['critical illness', 'CI cover', 'serious illness', 'cancer cover'], priority: 2 , metaTitle: 'Critical Illness Cover Calculator UK' },
   // AUTO
   { slug: 'ev-savings-calculator', title: 'EV vs Petrol Running Cost Calculator', description: 'Compare the yearly running cost of an electric car and a petrol one: home and public charging, fuel, servicing and eVED from April 2028, with a five-year total.', category: 'auto', icon: 'Car', keywords: ['EV vs petrol', 'electric car savings', 'EV running cost', 'petrol vs electric'], priority: 1, metaTitle: 'EV vs Petrol Running Cost Calculator UK' },
@@ -1819,7 +1819,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   // IMMIGRATION
   { slug: 'cost-of-living-comparison-calculator', title: 'UK Cost of Living Comparison', description: 'Compare the cost of living in two UK cities: rent, food, travel, bills and Council Tax, and the salary that leaves you as well off.', category: 'tools', icon: 'Globe', keywords: ['cost of living', 'city comparison', 'relocation', 'UK cities'], priority: 2 , metaTitle: 'UK Cost of Living Comparison Calculator' },
   // PENSION
-  { slug: 'pension-annual-allowance-calculator', title: 'Pension Annual Allowance Calculator', description: 'Check your 2026/27 pension annual allowance: £60,000 standard, tapered allowance, MPAA and carry forward, and the tax charge on any excess at your rates.', category: 'pension', icon: 'PiggyBank', keywords: ['annual allowance', 'pension limit', 'taper', 'MPAA', 'pension tax charge'], priority: 2, financialYear: '2026-27', metaTitle: 'Pension Annual Allowance & Carry Forward 2026/27' },
+  { slug: 'pension-annual-allowance-calculator', title: 'Pension Annual Allowance Calculator', description: 'Work out the unused pension allowance you can carry forward from the last 3 years, your 2026/27 annual allowance with taper or MPAA, and any tax charge.', category: 'pension', icon: 'PiggyBank', keywords: ['annual allowance', 'pension limit', 'taper', 'MPAA', 'pension tax charge'], priority: 2, financialYear: '2026-27', metaTitle: 'Pension Carry Forward & Annual Allowance Calculator 2026/27' },
   { slug: 'state-pension-age-calculator', title: 'State Pension Age Calculator', description: 'Find your State Pension age and the exact date you reach it from your date of birth, including the 2026 to 2028 rise to 67, with days remaining.', category: 'pension', icon: 'PiggyBank', keywords: ['state pension age', 'SPA', 'pension age', 'when can I retire'], priority: 1, metaTitle: 'UK State Pension Age Calculator — Check Your Pension Date' },
   // LOANS
   // PENSION

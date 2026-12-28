@@ -6,7 +6,7 @@ const APPLIANCES = [
   { name: 'Fridge-Freezer (avg)', watts: 30, hours: 24, always: true },
   { name: 'Washing Machine', watts: 500, hours: 1, always: false },
   { name: 'Tumble Dryer', watts: 2500, hours: 0.5, always: false },
-  { name: 'Dishwasher', watts: 1800, hours: 1, always: false },
+  { name: 'Dishwasher (average draw)', watts: 900, hours: 1, always: false },
   { name: 'Oven/Hob', watts: 2000, hours: 0.5, always: false },
   { name: 'Kettle', watts: 3000, hours: 0.1, always: false },
   { name: 'TV', watts: 100, hours: 4, always: false },
@@ -58,7 +58,7 @@ export default function SmartMeterCalculator() {
       </div>
       <p className="text-xs text-muted-foreground">Rates start at the Ofgem cap average for Direct Debit, January to March 2027. Appliance rows show usage only.</p>
 
-      <p className="text-xs text-muted-foreground">Change the watts to the figure on your own appliance's label or in its manual, and the hours to your own use.</p>
+      <p className="text-xs text-muted-foreground">The rows are examples, so change them to match your home. For a kettle, TV or lamp, enter the watts on its label. A fridge, washing machine, dishwasher or dryer uses much less on average than its label watts, so work from the kWh on its energy label. That figure is for a year or for 100 cycles, as the label says, so divide it by 365 or by 100 first. Then enter the result as watts for 1 hour: 0.85 kWh is 850 watts.</p>
 
       <div className="space-y-2">
         {items.map((item, i) => (

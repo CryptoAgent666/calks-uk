@@ -4,6 +4,16 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-28 (round 48) — where each number comes from, home and travel insurance, car depreciation, pension carry forward, Council Tax Reduction
+
+Forty-eighth `/calkcheck` pass (report: `AUDIT-2026-12-28-d.md`): the 19 pages from round 30, and a source check of the starting figures in about 300 other calculators. 101 defects, 16 HIGH, 48 MED, 37 LOW.
+
+**HIGH:** home insurance, travel insurance and car depreciation ran on figures of our own and were rebuilt on published prices; Council Tax Reduction showed £0 to everyone on a low income; the pension annual allowance ignored employer money under the taper and the first year of the £10,000 limit; term-time pay in Northern Ireland; LPG, tribunal, speeding solicitor and learner insurance prices far too low; United States debt-to-income bands; fever limits the NHS does not give; tile prices and boxes.
+
+**New:** carry forward from the last three years; under-insurance in a claim; payroll cut-off dates for 2027; hourly rates both ways; an inflation box in compound interest.
+
+**Second look:** Six fresh reviewers read the changes and found 54 more defects: 2 HIGH, 23 MED, 29 LOW. All are fixed.
+
 ## 2026-12-28 (round 47) — yearly growth rates, maintenance loans, EPC bands, energy bills by payment method, season tickets, income protection
 
 Forty-seventh `/calkcheck` pass (report: `AUDIT-2026-12-28-c.md`): the 20 pages from round 29. 52 defects, 6 HIGH, 25 MED, 21 LOW.

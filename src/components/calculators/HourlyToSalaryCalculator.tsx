@@ -76,7 +76,7 @@ export default function HourlyToSalaryCalculator() {
   const [mode, setMode] = useState<'hourly' | 'annual'>('hourly')
   const [region, setRegion] = useState<Region>('ruk')
   const [hourly, setHourly] = useState('18.50') // matches the worked example on the page
-  const [annual, setAnnual] = useState('')
+  const [annual, setAnnual] = useState('32,000') // matches the quick answer on the page
   const [hours, setHours] = useState('37.5')
   const [days, setDays] = useState('5')
   const [weeks, setWeeks] = useState('52')
@@ -137,7 +137,7 @@ export default function HourlyToSalaryCalculator() {
         <div>
           <label className="block text-sm font-medium mb-2">Paid Weeks per Year</label>
           <input type="number" min="1" max={MAX_WEEKS} step="any" value={weeks} onChange={(e) => setWeeks(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Paid Weeks per Year" />
-          <p className="text-xs text-muted-foreground mt-1">Term-time job: weeks worked plus paid holiday, about 44.6</p>
+          <p className="text-xs text-muted-foreground mt-1">39-week term-time job: about 43.7 with paid holiday (44.6 in Northern Ireland)</p>
         </div>
       </div>
 

@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react'
 
-// Fallback rates (per £1 GBP) — used until the live feed loads, or if it's unreachable.
+// Fallback rates (per £1 GBP), used until the live feed loads or if it is unreachable.
+// Taken from open.er-api.com on the date below, which the reader sees: change the two together.
+const FALLBACK_DATE = '28 December 2026'
 const FALLBACK_RATES: Record<string, number> = {
-  GBP: 1, EUR: 1.17, USD: 1.27, AUD: 1.93, CAD: 1.73, CHF: 1.12,
-  JPY: 192.5, CNY: 9.21, INR: 107.5, PLN: 5.08, SEK: 13.2, NOK: 13.8,
-  DKK: 8.73, NZD: 2.11, SGD: 1.71, HKD: 9.91, ZAR: 23.1, AED: 4.67,
-  TRY: 41.2, BRL: 7.15, MXN: 21.8, KRW: 1685, THB: 44.2,
+  GBP: 1, EUR: 1.195, USD: 1.279, AUD: 1.964, CAD: 1.834, CHF: 1.103,
+  JPY: 207.1, CNY: 8.546, INR: 118.7, PLN: 5.29, SEK: 13.42, NOK: 12.73,
+  DKK: 8.935, NZD: 2.372, SGD: 1.662, HKD: 10.02, ZAR: 22.69, AED: 4.697,
+  TRY: 66.05, BRL: 7.225, MXN: 25.4, KRW: 1707, THB: 43.48,
 }
 const CURRENCIES = Object.keys(FALLBACK_RATES)
 
@@ -93,8 +95,8 @@ export default function CurrencyConverter() {
             {status === 'live'
               ? `Daily mid-market rates${updated ? `, updated ${updated}` : ''}. Indicative — banks and providers add a margin on top.`
               : status === 'loading'
-                ? 'Fetching the latest rates… showing recent cached rates meanwhile.'
-                : 'Showing recent cached rates (live feed unavailable). Indicative only — check with your bank or provider.'}
+                ? `Fetching the latest rates… showing rates from ${FALLBACK_DATE} meanwhile.`
+                : `The live rates are unavailable, so these are from ${FALLBACK_DATE} and may be well out. Check with your bank or provider.`}
           </p>
         </div>
       )}

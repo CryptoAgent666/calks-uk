@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 
 type Activity = 'sedentary' | 'light' | 'moderate' | 'heavy' | 'athlete'
+// Our own rule of thumb, with no published source: the tool note and the page say so. Same for HOT_WEATHER_UPLIFT.
 const MULTIPLIERS: Record<Activity, number> = { sedentary: 1, light: 1.1, moderate: 1.2, heavy: 1.35, athlete: 1.5 }
 
 const ML_PER_KG = 33
@@ -65,7 +66,7 @@ export default function WaterIntakeCalculator() {
             {result.limited === 'capped' && <p className="font-medium text-foreground">Capped at 3 litres before activity: 33 ml per kg overstates what people with larger bodies need.</p>}
             <p>Spread drinks through the day and do not force them down. Drinking more than about a litre an hour for several hours can make the salt in your blood fall dangerously low.</p>
             <p>For comparison, the NHS suggests aiming for 6 to 8 cups or glasses of fluid a day, which the British Nutrition Foundation puts at about 1.2 litres of drinks (150 to 200 ml glasses). The European Food Safety Authority&rsquo;s adequate intake is 2.0 litres of total water a day for women and 2.5 litres for men, including food.</p>
-            <p>This is a weight-based estimate for adults. It does not add extra for pregnancy, breastfeeding, a fever or long exercise sessions, and people with heart or kidney conditions may be told to limit fluids, so follow medical advice.</p>
+            <p>This is a rule-of-thumb estimate for adults. The amounts it adds for activity (10% to 50%) and hot weather (10%) are this calculator&rsquo;s own, not NHS or EFSA figures, so go by thirst and pale pee as well. It does not add extra for pregnancy, breastfeeding, a fever or long exercise sessions, and people with heart or kidney conditions may be told to limit fluids, so follow medical advice.</p>
           </div>
         </div>
       )}

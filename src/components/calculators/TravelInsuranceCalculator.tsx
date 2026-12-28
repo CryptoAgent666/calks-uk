@@ -1,104 +1,103 @@
-import { useState, useMemo } from 'react'
+import { useState } from 'react'
 import { formatCurrency } from '@/utils'
 
-type TripType = 'single' | 'annual'
-type Destination = 'europe' | 'worldwide_exc_us' | 'worldwide_inc_us'
-type CoverLevel = 'basic' | 'standard' | 'premium'
+// Middle (median) prices paid through Go.Compare, summer 2026: £22 for a single trip
+// policy and £59 for annual multi-trip cover. Starting figures only: the reader types their own.
+const MEDIAN_SINGLE = 22
+const MEDIAN_ANNUAL = 59
+// Common limit on the length of each trip under an annual policy (Confused.com, July 2026).
+const USUAL_TRIP_LIMIT = 31
 
-// Indicative per-person prices for a traveller under 65. Single-trip prices
-// are for a trip of 11-17 days; DURATION_BANDS scales them for other lengths.
-const BASE_COSTS: Record<TripType, Record<Destination, Record<CoverLevel, number>>> = {
-  single: {
-    europe: { basic: 12, standard: 25, premium: 45 },
-    worldwide_exc_us: { basic: 25, standard: 45, premium: 75 },
-    worldwide_inc_us: { basic: 35, standard: 65, premium: 110 },
-  },
-  annual: {
-    europe: { basic: 30, standard: 55, premium: 95 },
-    worldwide_exc_us: { basic: 55, standard: 95, premium: 160 },
-    worldwide_inc_us: { basic: 75, standard: 130, premium: 220 },
-  },
+// Average price on Confused.com by age, all trip types and policies together, April 2026.
+const BY_AGE = [
+  { age: '17 to 24', none: 23.60, medical: 33.14 },
+  { age: '25 to 34', none: 25.92, medical: 42.63 },
+  { age: '35 to 44', none: 28.41, medical: 49.67 },
+  { age: '45 to 54', none: 31.67, medical: 56.03 },
+  { age: '55 to 64', none: 36.79, medical: 70.98 },
+  { age: 'Over 65', none: 65.15, medical: 134.45 },
+]
+
+/** NaN for a blank box, so that blank and a typed 0 stay different. */
+const num = (v: string) => {
+  const n = parseFloat(v.replace(/[£,\s]/g, ''))
+  return Number.isFinite(n) ? Math.max(0, n) : NaN
 }
 
-// Each traveller aged 65 or over is priced at this multiple of the base price.
-const OVER_65_LOADING = 2.5
-
-// Single-trip length bands: 1-5 days 60%, 6-10 days 80%, 11-17 days 100%,
-// then another 50% for each extra week (or part week) beyond 17 days.
-function durationBand(days: number): { factor: number; label: string } {
-  if (days <= 5) return { factor: 0.6, label: '1-5 days: 60% of the 11-17 day price' }
-  if (days <= 10) return { factor: 0.8, label: '6-10 days: 80% of the 11-17 day price' }
-  if (days <= 17) return { factor: 1, label: '11-17 days: full price' }
-  const extraWeeks = Math.ceil((days - 17) / 7)
-  const factor = 1 + extraWeeks * 0.5
-  return { factor, label: `${days} days: ${extraWeeks} extra ${extraWeeks === 1 ? 'week' : 'weeks'} beyond 17 days, ${Math.round(factor * 100)}% of the 11-17 day price` }
-}
-
-const COVER_AMOUNTS: Record<CoverLevel, { medical: string; cancellation: string; baggage: string }> = {
-  basic: { medical: '£2M', cancellation: '£1,000', baggage: '£500' },
-  standard: { medical: '£10M', cancellation: '£3,000', baggage: '£1,500' },
-  premium: { medical: '£15M', cancellation: '£5,000', baggage: '£2,500' },
-}
-
-function calculate(tripType: TripType, dest: Destination, cover: CoverLevel, travellers: number, olderTravellers: number, daysTrip: number) {
-  const base = BASE_COSTS[tripType][dest][cover]
-  const band = tripType === 'single' ? durationBand(daysTrip) : null
-  const factor = band ? band.factor : 1
-  const youngerPrice = base * factor
-  const olderPrice = youngerPrice * OVER_65_LOADING
-  const younger = travellers - olderTravellers
-  const total = youngerPrice * younger + olderPrice * olderTravellers
-
-  // Basic cover outside Europe still carries at least £5 million of medical cover.
-  const covers = cover === 'basic' && dest !== 'europe'
-    ? { ...COVER_AMOUNTS.basic, medical: '£5M' }
-    : COVER_AMOUNTS[cover]
-
-  return { total, youngerPrice, olderPrice, bandLabel: band?.label, covers }
-}
+const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const moneyClass = 'w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
 export default function TravelInsuranceCalculator() {
-  const [type, setType] = useState<TripType>('single')
-  const [dest, setDest] = useState<Destination>('europe')
-  const [cover, setCover] = useState<CoverLevel>('standard')
-  const [travellers, setTravellers] = useState('2')
-  const [days, setDays] = useState('7')
-  const [over65, setOver65] = useState('0')
+  const [trips, setTrips] = useState('2')
+  const [single, setSingle] = useState(String(MEDIAN_SINGLE))
+  const [annual, setAnnual] = useState(String(MEDIAN_ANNUAL))
+  const [longest, setLongest] = useState('14')
+  const [limit, setLimit] = useState(String(USUAL_TRIP_LIMIT))
+  const [ageRow, setAgeRow] = useState('2')
+  const [medical, setMedical] = useState(false)
 
-  const t = Math.min(10, Math.max(1, parseInt(travellers) || 1))
-  const o = Math.min(t, Math.max(0, parseInt(over65) || 0))
-  const d = Math.min(365, Math.max(1, parseInt(days) || 7))
-  const result = useMemo(() => calculate(type, dest, cover, t, o, d), [type, dest, cover, t, o, d])
+  const n = Math.floor(num(trips))
+  const s = num(single)
+  const a = num(annual)
+  const days = num(longest)
+  const max = num(limit)
+  const ready = n >= 1 && s > 0 && a > 0
+  const tooLong = days > 0 && max > 0 && days > max
+  // A trip over the limit needs its own policy with either choice, so its price cancels out
+  const compared = tooLong ? n - 1 : n
+  const singles = compared * s
+  const diff = singles - a // above 0: annual costs less
+  const same = Math.abs(diff) < 0.005
+  const firstTrip = Math.floor(a / s + 1e-9) + 1 // first number of trips at which annual costs less
+
+  const row = BY_AGE[Number(ageRow)]
+  const average = medical ? row.medical : row.none
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Trip Type</label><select value={type} onChange={(e) => setType(e.target.value as TripType)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Trip Type"><option value="single">Single Trip</option><option value="annual">Annual Multi-Trip</option></select></div>
-        <div><label className="block text-sm font-medium mb-2">Destination</label><select value={dest} onChange={(e) => setDest(e.target.value as Destination)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Destination"><option value="europe">Europe</option><option value="worldwide_exc_us">Worldwide (excl. USA, Canada and Caribbean)</option><option value="worldwide_inc_us">Worldwide (incl. USA, Canada and Caribbean)</option></select></div>
-        <div><label className="block text-sm font-medium mb-2">Cover Level</label><select value={cover} onChange={(e) => setCover(e.target.value as CoverLevel)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Cover Level"><option value="basic">Basic</option><option value="standard">Standard</option><option value="premium">Premium</option></select></div>
-        <div><label className="block text-sm font-medium mb-2">Travellers</label><input type="number" min="1" max="10" value={travellers} onChange={(e) => setTravellers(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Travellers" /></div>
-        <div><label className="block text-sm font-medium mb-2">Travellers aged 65 or over</label><input type="number" min="0" max={t} value={over65} onChange={(e) => setOver65(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Travellers aged 65 or over" /></div>
-        {type === 'single' && <div><label className="block text-sm font-medium mb-2">Trip Length (days)</label><input type="number" min="1" max="365" value={days} onChange={(e) => setDays(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Trip Length (days)" /></div>}
+    <div className="space-y-8">
+      <div className="space-y-4">
+        <p className="text-sm font-semibold">Single trip policies or one annual policy?</p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div><label htmlFor="ti-trips" className="block text-sm font-medium mb-2">Trips in the next 12 months</label><input id="ti-trips" type="number" min="1" step="1" value={trips} onChange={(e) => setTrips(e.target.value)} className={inputClass} /></div>
+          <div><label htmlFor="ti-single" className="block text-sm font-medium mb-2">Single trip quote, each trip</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="ti-single" type="text" inputMode="decimal" value={single} onChange={(e) => setSingle(e.target.value)} className={moneyClass} /></div></div>
+          <div><label htmlFor="ti-annual" className="block text-sm font-medium mb-2">Annual policy quote</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="ti-annual" type="text" inputMode="decimal" value={annual} onChange={(e) => setAnnual(e.target.value)} className={moneyClass} /></div></div>
+          <div><label htmlFor="ti-longest" className="block text-sm font-medium mb-2">Longest trip (days)</label><input id="ti-longest" type="number" min="1" value={longest} onChange={(e) => setLongest(e.target.value)} className={inputClass} /></div>
+          <div><label htmlFor="ti-limit" className="block text-sm font-medium mb-2">Annual policy limit per trip (days)</label><input id="ti-limit" type="number" min="1" value={limit} onChange={(e) => setLimit(e.target.value)} className={inputClass} /></div>
+        </div>
+        <p className="text-xs text-muted-foreground">Starting prices are the middle prices paid through Go.Compare in summer 2026. Type your own quotes, both for the same people, places and cover.</p>
+
+        {ready ? (
+          <div className="space-y-3 animate-fade-in-up">
+            <div className="rounded-2xl bg-primary/10 p-6 text-center">
+              <p className="text-sm text-muted-foreground">{n} {n === 1 ? 'trip' : 'trips'} in 12 months</p>
+              <p className="text-2xl font-bold text-primary mt-1">{same ? 'Both cost the same' : diff > 0 ? `Annual costs ${formatCurrency(diff)} less` : `Single trip cover costs ${formatCurrency(-diff)} less`}</p>
+              <p className="text-sm text-muted-foreground mt-1">{formatCurrency(singles)} for single trip cover, {formatCurrency(a)} for the annual policy{tooLong && ', leaving out the longest trip'}</p>
+              <p className="text-sm text-muted-foreground mt-1">At these prices annual cover costs less from trip {firstTrip.toLocaleString('en-GB')}{tooLong && ' within its limit'}</p>
+            </div>
+            {tooLong && (
+              <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm">
+                <p className="font-medium">The annual policy would not cover your longest trip.</p>
+                <p className="mt-1">{days} days is over its limit of {max} days for each trip. You need a single trip or long-stay policy for that trip with either choice, so the comparison leaves it out. If other trips are over the limit too, take them off the number of trips. Or ask for a higher limit and compare that price.</p>
+              </div>
+            )}
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">Enter at least one trip and both quotes to compare them.</p>
+        )}
+        <p className="text-xs text-muted-foreground">Annual cover protects you against cancelling only from its start date. If a trip is already booked, start the policy on the day you buy it, not the day you travel.</p>
       </div>
 
-      <div className="space-y-4 animate-fade-in-up">
-        <div className="rounded-2xl bg-primary/10 p-6 text-center">
-          <p className="text-sm text-muted-foreground">Estimated Premium ({t} {t === 1 ? 'traveller' : 'travellers'}{o > 0 ? `, ${o} aged 65+` : ''})</p>
-          <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.total)}</p>
-          <p className="text-sm text-muted-foreground mt-1">
-            {o === 0 ? `${formatCurrency(result.youngerPrice)} per person` : o === t ? `${formatCurrency(result.olderPrice)} per person aged 65+` : `${formatCurrency(result.youngerPrice)} each under 65, ${formatCurrency(result.olderPrice)} each aged 65+`}
-          </p>
-          {result.bandLabel && <p className="text-xs text-muted-foreground mt-1">Trip length band: {result.bandLabel}</p>}
+      <div className="space-y-4">
+        <p className="text-sm font-semibold">What travellers of your age pay</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label htmlFor="ti-age" className="block text-sm font-medium mb-2">Age</label><select id="ti-age" value={ageRow} onChange={(e) => setAgeRow(e.target.value)} className={inputClass}>{BY_AGE.map((r, i) => <option key={r.age} value={i}>{r.age}</option>)}</select></div>
+          <label className="flex items-center gap-3 cursor-pointer sm:mt-7"><input type="checkbox" checked={medical} onChange={(e) => setMedical(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Medical condition to declare</span></label>
         </div>
-        <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">Medical Cover</p><p className="text-lg font-bold">{result.covers.medical}</p></div>
-          <div className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">Cancellation</p><p className="text-lg font-bold">{result.covers.cancellation}</p></div>
-          <div className="rounded-xl border border-border p-3 text-center"><p className="text-xs text-muted-foreground">Baggage</p><p className="text-lg font-bold">{result.covers.baggage}</p></div>
+        <div className="rounded-xl bg-muted/50 p-4 text-center">
+          <p className="text-2xl font-bold">{formatCurrency(average)}</p>
+          <p className="text-sm text-muted-foreground mt-1">Average on Confused.com for age {row.age.toLowerCase()}, {medical ? 'with a declared medical condition' : 'no medical conditions'}, April 2026</p>
         </div>
-        <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          {type === 'annual' && <p className="mb-2">Annual cover protects you against cancelling only from its start date. If you already have a trip booked, start it on the day you buy it, not the day you travel.</p>}
-          <p>Indicative premiums only. Each traveller is priced separately, and each one aged 65 or over at {OVER_65_LOADING} times the standard price. Actual costs vary by provider, age band, medical history and trip details, and some insurers sell couple or family policies. Many set an upper age limit, often lower for annual cover (75 at the Post Office, 90 at Admiral). Always compare quotes.</p>
-        </div>
+        <p className="text-xs text-muted-foreground">An average of single trip and annual policies to all destinations, not a quote. Trips that include the USA, longer trips and serious conditions cost more. Many policies have an upper age limit, often lower for annual cover.</p>
       </div>
     </div>
   )

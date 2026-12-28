@@ -1,94 +1,142 @@
-import { useState, useMemo } from 'react'
+import { useState } from 'react'
 import { formatCurrency } from '@/utils'
 
-type PropertyType = 'detached' | 'semi' | 'terrace' | 'flat'
-type CoverType = 'buildings' | 'contents' | 'combined'
+type Cover = 'combined' | 'buildings' | 'contents'
+type Home = 'detached' | 'semi' | 'terrace' | 'flat' | 'bungalow' | 'maisonette'
 
-// Annual premiums including 12% Insurance Premium Tax. The semi row is the ABI
-// Property Insurance Premium Tracker average premium paid in Q3 2026: buildings
-// only £310, contents only £118, combined £389. Other property types are scaled
-// from it (detached above, terrace and flat below) as an indicative assumption.
-const BASE: Record<PropertyType, { buildings: number; contents: number }> = {
-  detached: { buildings: 380, contents: 140 },
-  semi: { buildings: 310, contents: 118 },
-  terrace: { buildings: 280, contents: 110 },
-  flat: { buildings: 220, contents: 100 },
+// Average premium paid across the UK, July to September 2026, including Insurance Premium Tax:
+// ABI property insurance premium tracker.
+const UK_AVERAGE: Record<Cover, number> = { combined: 389, buildings: 310, contents: 118 }
+
+// Middle (median) prices paid by Confused.com customers, as published on its home, buildings and
+// contents insurance pages. Combined: September to November 2026. Buildings by bedrooms: April to
+// June 2026. Contents by property type: July to September 2026. Nothing here is scaled or estimated:
+// a home the site does not publish a figure for shows none.
+const PERIOD: Record<Cover, string> = { combined: 'September to November 2026', buildings: 'April to June 2026', contents: 'July to September 2026' }
+const ALL_HOMES: Record<Cover, number> = { combined: 165, buildings: 159, contents: 47 }
+const BY_BEDROOMS: Record<Cover, Record<string, number>> = {
+  combined: { '2': 126, '3': 144, '4': 211, '5': 319 },
+  buildings: { '2': 128, '3': 146, '4': 197, '5': 289 },
+  contents: {},
 }
-
-// Combined cover costs less than the two bought separately: £389 against
-// £310 + £118 = £428 in the ABI Q3 2026 averages.
-const COMBINED_RATIO = 389 / (310 + 118)
-
-// Reference sums insured. Half of each part of the premium is treated as fixed
-// and half moves in line with the sum insured, up or down.
-const REF_REBUILD = 250_000
-const REF_CONTENTS = 50_000
-const sumFactor = (sum: number, ref: number) => 0.5 + 0.5 * (sum / ref)
-
-function calculate(propType: PropertyType, cover: CoverType, bedrooms: number, rebuildCost: number, contentsCover: number, hasAlarm: boolean, claims: number) {
-  const base = BASE[propType]
-  const buildingsPart = base.buildings * sumFactor(rebuildCost, REF_REBUILD)
-  const contentsPart = base.contents * sumFactor(contentsCover, REF_CONTENTS)
-  const core = cover === 'buildings' ? buildingsPart
-    : cover === 'contents' ? contentsPart
-    : (buildingsPart + contentsPart) * COMBINED_RATIO
-
-  const bedroomFactor = 1 + (bedrooms - 3) * 0.08
-  const alarmDiscount = hasAlarm ? 0.9 : 1
-  const claimsFactor = 1 + claims * 0.25
-
-  const premium = core * bedroomFactor * alarmDiscount * claimsFactor
-  return { premium, monthly: premium / 12 }
+const BY_HOME: Record<Cover, Partial<Record<Home, number>>> = {
+  combined: { detached: 204, semi: 147, terrace: 141, flat: 174, bungalow: 179, maisonette: 190 },
+  buildings: {},
+  contents: { detached: 59, semi: 49, terrace: 48, flat: 45, bungalow: 46, maisonette: 48 },
 }
+const HOME_LABEL: Record<Home, string> = {
+  detached: 'Detached house', semi: 'Semi-detached house', terrace: 'Terraced house', flat: 'Flat', bungalow: 'Detached bungalow', maisonette: 'Maisonette',
+}
+const COVER_LABEL: Record<Cover, string> = { combined: 'buildings and contents', buildings: 'buildings only', contents: 'contents only' }
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
-const money = (v: string, blank: number) => {
+/** NaN for a blank box, so that blank and a typed 0 stay different. */
+const money = (v: string) => {
   const n = parseFloat(v.replace(/[£,\s]/g, ''))
-  return Number.isFinite(n) ? n : blank
+  return Number.isFinite(n) ? Math.max(0, n) : NaN
+}
+
+/** What a claim pays where the insurer scales it down for underinsurance, before and after the excess. */
+function claimPayout(sum: number, full: number, claim: number, excess: number) {
+  const share = Math.min(1, sum / full)
+  const scaled = Math.min(claim * share, sum)
+  const paid = Math.max(0, scaled - excess)
+  return { share, paid, short: Math.max(0, claim - paid) }
+}
+
+const selectClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+const moneyClass = 'w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
+
+function Money({ id, label, value, onChange, placeholder }: { id: string; label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium mb-2">{label}</label>
+      <div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id={id} type="text" inputMode="decimal" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={moneyClass} /></div>
+    </div>
+  )
 }
 
 export default function HomeInsuranceCalculator() {
-  const [prop, setProp] = useState<PropertyType>('semi')
-  const [cover, setCover] = useState<CoverType>('combined')
+  const [cover, setCover] = useState<Cover>('combined')
+  const [home, setHome] = useState<Home>('semi')
   const [beds, setBeds] = useState('3')
-  const [rebuild, setRebuild] = useState('250000')
-  const [contents, setContents] = useState('50000')
-  const [alarm, setAlarm] = useState(false)
-  const [claims, setClaims] = useState('0')
+  const [quote, setQuote] = useState('')
+  const [sum, setSum] = useState('200000')
+  const [full, setFull] = useState('250000')
+  const [claim, setClaim] = useState('20000')
+  const [excess, setExcess] = useState('250')
 
-  const b = clamp(parseInt(beds) || 3, 1, 6)
-  const c = clamp(parseInt(claims) || 0, 0, 5)
-  const rb = clamp(money(rebuild, REF_REBUILD), 50_000, 2_000_000)
-  const ct = clamp(money(contents, REF_CONTENTS), 5_000, 500_000)
+  const average = UK_AVERAGE[cover]
+  const rows = [
+    { label: 'All homes', price: ALL_HOMES[cover] as number | undefined },
+    ...(cover === 'buildings' ? [] : [{ label: HOME_LABEL[home], price: BY_HOME[cover][home] }]),
+    ...(cover === 'contents' ? [] : [{ label: `${beds} bedrooms`, price: BY_BEDROOMS[cover][beds] }]),
+  ]
+  const q = money(quote)
+  const against = (other: number) => {
+    const d = q - other
+    return Math.abs(d) < 0.5 ? 'the same as' : `${formatCurrency(Math.abs(d))} ${d > 0 ? 'above' : 'below'}`
+  }
 
-  const result = useMemo(() => calculate(prop, cover, b, rb, ct, alarm, c), [prop, cover, b, rb, ct, alarm, c])
+  const s = money(sum), f = money(full), c = money(claim)
+  const x = Number.isNaN(money(excess)) ? 0 : money(excess)
+  const ready = s >= 0 && f > 0 && c >= 0
+  const pay = ready ? claimPayout(s, f, c, x) : null
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="sm:col-span-2"><label className="block text-sm font-medium mb-2">Property Type</label><select value={prop} onChange={(e) => setProp(e.target.value as PropertyType)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Property Type"><option value="detached">Detached</option><option value="semi">Semi</option><option value="terrace">Terrace</option><option value="flat">Flat</option></select></div>
-        <div className="sm:col-span-2"><label className="block text-sm font-medium mb-2">Cover</label><select value={cover} onChange={(e) => setCover(e.target.value as CoverType)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Cover"><option value="combined">Buildings + Contents</option><option value="buildings">Buildings Only</option><option value="contents">Contents Only</option></select></div>
-        <div><label className="block text-sm font-medium mb-2">Bedrooms</label><input type="number" min="1" max="6" value={beds} onChange={(e) => setBeds(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Bedrooms" /></div>
-        <div><label className="block text-sm font-medium mb-2">Claims (5 years)</label><input type="number" min="0" max="5" value={claims} onChange={(e) => setClaims(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Claims (5 years)" /></div>
-        {cover !== 'contents' && (
-          <div className="col-span-2"><label className="block text-sm font-medium mb-2">Rebuild Cost</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={rebuild} onChange={(e) => setRebuild(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Rebuild Cost" /></div></div>
+    <div className="space-y-8">
+      <div className="space-y-4">
+        <p className="text-sm font-semibold">What home insurance costs</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label htmlFor="hi-cover" className="block text-sm font-medium mb-2">Cover</label><select id="hi-cover" value={cover} onChange={(e) => setCover(e.target.value as Cover)} className={selectClass}><option value="combined">Buildings and contents</option><option value="buildings">Buildings only</option><option value="contents">Contents only</option></select></div>
+          {cover !== 'buildings' && <div><label htmlFor="hi-home" className="block text-sm font-medium mb-2">Property Type</label><select id="hi-home" value={home} onChange={(e) => setHome(e.target.value as Home)} className={selectClass}>{(Object.keys(HOME_LABEL) as Home[]).map((h) => <option key={h} value={h}>{HOME_LABEL[h]}</option>)}</select></div>}
+          {cover !== 'contents' && <div><label htmlFor="hi-beds" className="block text-sm font-medium mb-2">Bedrooms</label><select id="hi-beds" value={beds} onChange={(e) => setBeds(e.target.value)} className={selectClass}>{['2', '3', '4', '5'].map((n) => <option key={n} value={n}>{n}</option>)}</select></div>}
+          <Money id="hi-quote" label="Your quote or renewal, a year (optional)" value={quote} onChange={setQuote} placeholder="e.g. 240" />
+        </div>
+        {home === 'flat' && cover === 'combined' && (
+          <p className="text-sm text-muted-foreground">Leasehold flat? Your landlord usually insures the building and charges you through the service charge. If so, choose Contents only.</p>
         )}
-        {cover !== 'buildings' && (
-          <div className="col-span-2"><label className="block text-sm font-medium mb-2">Contents Value</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={contents} onChange={(e) => setContents(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Contents Value" /></div></div>
-        )}
-      </div>
-      {prop === 'flat' && cover !== 'contents' && (
-        <p className="text-sm text-muted-foreground">Leasehold flat? Your landlord usually insures the building and charges you through the service charge. If so, choose Contents Only.</p>
-      )}
-      <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={alarm} onChange={(e) => setAlarm(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Burglar alarm (-10%)</span></label>
 
-      <div className="rounded-2xl bg-primary/10 p-6 text-center animate-fade-in-up">
-        <p className="text-sm text-muted-foreground">Estimated Annual Premium</p>
-        <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.premium)}</p>
-        <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.monthly)} a month on average, before any interest for paying monthly</p>
+        <div className="rounded-2xl bg-primary/10 p-6 text-center animate-fade-in-up">
+          <p className="text-sm text-muted-foreground">Average UK premium, {COVER_LABEL[cover]}</p>
+          <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(average)} a year</p>
+          <p className="text-sm text-muted-foreground mt-1">{formatCurrency(average / 12)} a month. Average paid in July to September 2026 (ABI)</p>
+        </div>
+        <table className="w-full text-sm">
+          <caption className="text-left text-sm text-muted-foreground pb-2">Middle price paid by Confused.com customers, {PERIOD[cover]}</caption>
+          <thead><tr className="border-b border-border"><th className="text-left py-2 font-medium text-muted-foreground">Home</th><th className="text-right py-2 font-medium text-muted-foreground">A year</th><th className="text-right py-2 font-medium text-muted-foreground">A month</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.label} className="border-b border-border/50"><td className="py-2">{r.label}</td><td className="text-right tabular-nums font-medium">{r.price ? formatCurrency(r.price) : 'not published'}</td><td className="text-right tabular-nums">{r.price ? `£${(r.price / 12).toFixed(2)}` : ''}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        {q > 0 && (
+          <div className="rounded-xl bg-muted/50 p-4 text-sm">
+            <p className="font-medium">Your quote of {formatCurrency(q)} is {against(average)} the UK average.</p>
+            {rows.filter((r) => r.price).map((r) => <p key={r.label} className="text-muted-foreground mt-1">It is {against(r.price!)} the Confused.com middle price of {formatCurrency(r.price!)} ({r.label.toLowerCase()}).</p>)}
+          </div>
+        )}
+        <p className="text-xs text-muted-foreground">These are published prices, not a quote. The ABI figure covers all policies, renewals included. The Confused.com figures are for people who compared quotes, so they are lower. Your own price depends on postcode, flood and subsidence risk, the age of the home, past claims and the excess. The monthly figures are the yearly price divided by 12; paying monthly usually costs more.</p>
       </div>
-      <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-        <p>Indicative estimate including 12% Insurance Premium Tax. A 3-bed semi at the reference sums insured (£250,000 rebuild, £50,000 contents), no claims and no alarm matches the ABI average premium paid in Q3 2026. Rebuild cost and contents value scale the price up or down from there. Actual premiums depend on postcode, flood risk, security, building age and provider. Always compare quotes.</p>
+
+      <div className="space-y-4">
+        <p className="text-sm font-semibold">Would your cover pay in full?</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Money id="hi-sum" label="Sum insured on your policy" value={sum} onChange={setSum} />
+          <Money id="hi-full" label="Full cost to rebuild (or replace contents)" value={full} onChange={setFull} />
+          <Money id="hi-claim" label="Claim" value={claim} onChange={setClaim} />
+          <Money id="hi-excess" label="Excess" value={excess} onChange={setExcess} />
+        </div>
+        {pay ? (
+          <div className="rounded-xl bg-muted/50 p-4 text-center">
+            <p className="text-sm text-muted-foreground">{pay.share < 1 ? `You are insured for ${(Math.floor(pay.share * 1000 + 1e-6) / 10).toLocaleString('en-GB')}% of the full cost. Under an average clause the insurer could pay` : 'Your sum insured covers the full cost, so the insurer would pay'}</p>
+            <p className="text-2xl font-bold mt-1">{formatCurrency(pay.paid)}</p>
+            <p className="text-sm text-muted-foreground mt-1">You would pay {formatCurrency(pay.short)} of the {formatCurrency(c)} claim yourself</p>
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">Enter the sum insured, the full cost and a claim to see what would be paid.</p>
+        )}
+        <p className="text-xs text-muted-foreground">The figures above are examples, so type your own. The sum is the usual average clause: claim × sum insured ÷ full cost, less the excess. Insurers use it on any claim, not only a total loss. You can challenge it. The <a href="https://www.financial-ombudsman.org.uk/businesses/complaints-deal/insurance/home-buildings-insurance/underinsurance-home-insurance-complaints" target="_blank" rel="noopener noreferrer" className="text-primary underline">Financial Ombudsman Service</a> says it rarely agrees to its use. It usually expects full payment if your figure was a reasonable answer to the insurer's question, or if the premium would have been the same. If the premium would have been higher, it accepts a cut in line with the premium: pay £400 where £500 was right and you get 80%. The rebuild cost is not the sale price. Get yours free from the <a href="https://abi.bcis.co.uk/" target="_blank" rel="noopener noreferrer" className="text-primary underline">ABI and BCIS rebuild calculator</a>.</p>
       </div>
     </div>
   )

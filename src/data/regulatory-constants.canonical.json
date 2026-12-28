@@ -37501,7 +37501,8 @@
       ],
       "used_by": [
         "src/data/calculator-content.ts",
-        "src/data/faqs.ts"
+        "src/data/faqs.ts",
+        "src/components/calculators/CouncilTaxReductionCalculator.tsx"
       ],
       "source_url": "https://www.legislation.gov.uk/uksi/2012/2885/schedule/1",
       "status": "current",
@@ -60486,10 +60487,768 @@
       "next_change": "March 2027",
       "verified": "2026-12-28",
       "confidence": "high"
+    },
+    {
+      "key": "home_insurance_abi_average_combined",
+      "value": "389 (buildings 310, contents 118)",
+      "unit": "GBP a year",
+      "law": "ABI premium tracker, July to September 2026",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HomeInsuranceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.abi.org.uk/policy-and-guidance/insurance/personal-insurance/home-insurance",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "next_change": "February 2027",
+      "note": "All policies, renewals included.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "home_insurance_confused_medians",
+      "value": "all 165; detached 204, semi 147, terrace 141, flat 174; 2 bed 126, 3 bed 144, 4 bed 211, 5 bed 319",
+      "unit": "GBP a year",
+      "law": "Confused.com, September to November 2026",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HomeInsuranceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.confused.com/compare-home-insurance",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "next_change": "March 2027",
+      "note": "Median price paid by people who compared quotes. Buildings-only and contents-only sets are in the component; maisonette contents 48.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "travel_insurance_gocompare_medians",
+      "value": "22 single trip, 59 annual",
+      "unit": "GBP",
+      "law": "Go.Compare, summer 2026",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TravelInsuranceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gocompare.com/travel-insurance/",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "next_change": "March 2027",
+      "note": "Read from search text and a second site: the page refuses scripts.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "travel_insurance_confused_by_age",
+      "value": "23.60 at 17 to 24 up to 65.15 over 65; with a medical condition 33.14 to 134.45",
+      "unit": "GBP",
+      "law": "Confused.com, April 2026",
+      "theme": "insurance",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TravelInsuranceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.confused.com/travel-insurance",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "travel_insurance_medical_signpost_threshold",
+      "value": "200",
+      "unit": "GBP of extra premium",
+      "law": "FCA ICOBS 6A.4, FCA 2025/45, from 1 January 2026",
+      "theme": "insurance",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://api-handbook.fca.org.uk/files/instrument/ICOBS/FCA%202025/45-2026-01-01.pdf",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Was 100.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "car_value_left_webuyanycar",
+      "value": "81, 69, 58, 49, 40",
+      "unit": "percent of new price after 1 to 5 years",
+      "law": "webuyanycar",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CarDepreciationCalculator.tsx",
+        "src/components/calculators/CarLeaseVsBuyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.webuyanycar.com/car-valuation/car-value-after-3-years/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "From year 6 the tool takes 15 percent a year (Auto Express rule of thumb).",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "car_value_trade_forecast_3_years",
+      "value": "46 (electric 43); ten best 62, ten worst 29 in the middle",
+      "unit": "percent of new price after 3 years and 36,000 miles",
+      "law": "Auto Express and CDL, September 2026",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CarDepreciationCalculator.tsx",
+        "src/components/calculators/CarLeaseVsBuyCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.autoexpress.co.uk/exclusive/370471/chinese-cars-now-beat-mainstream-models-depreciation-just-about",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "car_value_mileage_effect",
+      "value": "20 per 20,000 miles; 10,000 miles a year as the average",
+      "unit": "percent",
+      "law": "Motorway guide",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CarDepreciationCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://motorway.co.uk/sell-my-car/guides/how-much-does-mileage-affect-car-value",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "ctr_pension_age_applicable_amount_2026_27",
+      "value": "England 238 single, 363.25 couple (256 and 383.35 if State Pension age before 1 April 2021); Wales and Scotland 256 and 383.35",
+      "unit": "GBP a week",
+      "law": "SI 2012/2885 Sch 2 as amended for 2026/27; WSI 2013/3029; SSI 2012/319",
+      "theme": "benefits",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/CouncilTaxReductionCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/uksi/2012/2885/schedule/2",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "Income above it cuts the reduction by 20 percent a week.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "term_time_holiday_northern_ireland",
+      "value": "5.6",
+      "unit": "weeks at least, part-year workers included",
+      "law": "Harpur Trust v Brazel [2022] UKSC 21; Labour Relations Agency",
+      "theme": "employment",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ProRataSalaryCalculator.tsx",
+        "src/components/calculators/HourlyToSalaryCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://lra.org.uk/Latest-News/calculation-holiday-entitlement-term-timepart-year-workers-0",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "The 12.07 percent rule is for Great Britain only.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "ctr_scotland_second_reduction_income",
+      "value": "321 single without children, 479 anyone else",
+      "unit": "GBP a week",
+      "law": "SSI 2021/249 reg 14; SSI 2012/319 reg 14A",
+      "theme": "benefits",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/CouncilTaxReductionCalculator.tsx"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ssi/2021/249/regulation/14",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "Bands E to H only: a smaller reduction for people whose income is too high for the main one.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "neonatal_care_leave_max",
+      "value": "12",
+      "unit": "weeks, 1 for every 7 days in neonatal care, taken within 68 weeks of birth",
+      "law": "Neonatal Care (Leave and Pay) Act 2023",
+      "theme": "family",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/neonatal-care-pay-leave",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Great Britain.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "state_pension_claim_window",
+      "value": "phone from 4 months before; arrears at most 52 weeks",
+      "law": "GOV.UK, new State Pension: how to claim",
+      "theme": "pensions",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StatePensionAgeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/new-state-pension/how-to-claim",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "bacs_cycle_days",
+      "value": "3",
+      "unit": "working days, file by 22:30 on day 1",
+      "law": "Pay.UK, Bacs processing cycle",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://wise.com/gb/blog/bacs-vs-faster-payments-payroll",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "December 2027",
+      "note": "The payroll page has a table of dates for 2027: new table each December.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "mpaa_first_year_split",
+      "value": "only money paid in after the first flexible withdrawal is tested",
+      "law": "FA 2004 s.227F; PTM056540",
+      "theme": "pensions",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PensionAnnualAllowanceCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm056540",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Other savings are tested against the alternative annual allowance (allowance less 10,000).",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "pension_input_cpi_2026_27",
+      "value": "3.8",
+      "unit": "percent, CPI for September 2025",
+      "law": "PTM053301; ONS D7G7",
+      "theme": "pensions",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm053301",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "note": "3.5 (September 2026) applies to 2027/28.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "erc_allowance_on_full_repayment",
+      "value": "HSBC takes the 10 percent allowance off first, Santander does not",
+      "law": "HSBC and Santander mortgage pages",
+      "theme": "mortgages",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MortgageEarlyRepaymentCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.hsbc.co.uk/mortgages/fees/",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "blind_persons_allowance_past_years",
+      "value": "2,600 (2022/23), 2,870 (2023/24), 3,070 (2024/25), 3,130 (2025/26)",
+      "unit": "GBP",
+      "law": "HMRC income tax rates and allowances",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "April 2027",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "sdlt_shared_ownership_ftb_test",
+      "value": "500000",
+      "unit": "GBP, on the full market value of the home",
+      "law": "FA 2003 Sch 9 para 15A with Sch 6ZA para 1",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StampDutyFTBCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.legislation.gov.uk/ukpga/2003/14/schedule/9",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "sdlt_non_resident_day_test",
+      "value": "183",
+      "unit": "days in the UK in the 12 months before the purchase",
+      "law": "GOV.UK, rates of SDLT for non-UK residents",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StampDutyFTBCalculator.tsx",
+        "src/components/calculators/StampDutyAdditionalCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "lpg_price_per_kwh",
+      "value": "13.4",
+      "unit": "pence",
+      "law": "Sutherland Tables, October 2026, through Uswitch",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HeatPumpCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.uswitch.com/gas-electricity/guides/heating-fuel/",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "next_change": "January 2027",
+      "note": "Was 8.5p with no source.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "home_heat_demand_per_m2",
+      "value": "90",
+      "unit": "kWh a year",
+      "law": "DESNZ NEED 2026, median gas use per m2 after boiler losses",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/HeatPumpCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/national-energy-efficiency-data-framework-need-consumption-data-tables-2026",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "June 2027",
+      "note": "Median gas use 104.9 kWh per m2.",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "solicitor_tribunal_fee",
+      "value": "10000",
+      "unit": "GBP plus VAT, simple unfair dismissal claim to a hearing",
+      "law": "Published price sheets of Mills and Reeve, Stephens Scown, Rothera Bray",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SolicitorFeeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.stephens-scown.co.uk/app/uploads/2026/07/Employment-Pricing-Sheet-JULY26.pdf",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Was 3,000.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "solicitor_divorce_fixed_fee",
+      "value": "700",
+      "unit": "GBP plus VAT",
+      "law": "Hugh James and Slater and Gordon fixed fees",
+      "theme": "legal",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SolicitorFeeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.hughjames.com/services/family/fixed-fee-divorce-solicitors/",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "debt_to_income_bands_experian",
+      "value": "under 30 good, 30 to 40 OK, 40 to 50 high side, over 50 high",
+      "unit": "percent",
+      "law": "Experian UK guide",
+      "theme": "debt",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DebtToIncomeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.experian.co.uk/consumer/guides/debt-to-income-ratio.html",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "US lending bands were removed.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "nhs_fever_limits",
+      "value": "38C under 3 months, 39C at 3 to 6 months, 38C or more in adults and children",
+      "law": "NHS",
+      "theme": "health",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.nhs.uk/symptoms/fever-in-children/",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "learner_car_insurance_median",
+      "value": "737.50 a year on the learner page; 252.02 on a parent car",
+      "unit": "GBP",
+      "law": "Confused.com",
+      "theme": "motoring",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DrivingTestCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.confused.com/car-insurance/learner",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Not clear whether the price is for a year.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "speeding_solicitor_contested_fee",
+      "value": "not guilty trial 1,750 to 5,250 (Hugh James), 2,500 to 5,000 (Lawtons); one hearing with a guilty plea about 1,000 to 1,500",
+      "unit": "GBP plus VAT",
+      "law": "Published fees of Hugh James and Lawtons, December 2026",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.lawtonslaw.co.uk/driving-offences-our-fees",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "boiler_system_regular_fitted",
+      "value": "3000",
+      "unit": "GBP",
+      "law": "UK Energy Partnership and Checkatrade guides, 2026",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BoilerReplacementCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://ukenergypartnership.co.uk/boiler-replacement-cost",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "No bedroom surcharge any more.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "bathroom_tiling_average",
+      "value": "1900",
+      "unit": "GBP, walls and floor",
+      "law": "MyJobQuote, 2026",
+      "theme": "home",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.myjobquote.co.uk/costs/tiling-a-bathroom",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "wedding_budget_shares_bridebook",
+      "value": "51 venue and catering, 19 attire, 10 photo and video, 7 flowers and decor, 7 entertainment, 6 other",
+      "unit": "percent",
+      "law": "Bridebook wedding report 2026",
+      "theme": "family",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/WeddingBudgetCalculator.tsx",
+        "src/components/calculators/WeddingCostCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://bridebook.com/uk/article/the-ultimate-wedding-budget-breakdown",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "December 2027",
+      "note": "Average spend 20,604 without honeymoon and ring.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "ltd_company_accountancy_range",
+      "value": "900 to 1,428 a year plus VAT (starting figure 1,200)",
+      "unit": "GBP",
+      "law": "ByteStart, 8 December 2026",
+      "theme": "business",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/SoleTraderVsLtdCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.bytestart.co.uk/uncategorized/limited-company-accountants-cost/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Sole trader plans 294 to 720 a year (Sleek).",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "tips_law_transfer_estimate",
+      "value": "200 million a year, about 1 million workers",
+      "unit": "GBP",
+      "law": "Department for Business and Trade, 1 October 2024",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/news/millions-to-take-home-more-cash-as-tipping-laws-come-into-force",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-28",
+      "confidence": "high"
+    },
+    {
+      "key": "lease_extension_professional_fees",
+      "value": "surveyor 600 to 900, solicitor 2,000 to 4,000, on each side",
+      "unit": "GBP",
+      "law": "HomeOwners Alliance, 15 December 2026",
+      "theme": "property",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/LeaseExtensionCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://hoa.org.uk/advice/guides-for-homeowners/for-owners/lease-extension-costs/",
+      "status": "current",
+      "change_frequency": "annual",
+      "note": "Starting figures 750, 3,000 and 3,750.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "uk_safe_withdrawal_rate_estimates",
+      "value": "3.7 to 3.9",
+      "unit": "percent in the first year, before fees",
+      "law": "Rathbones review, 10 July 2026",
+      "theme": "pensions",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.rathbones.com/en-gb/wealth-management/financial-adviser/knowledge-and-insight/does-bengens-4-rule-work-uk",
+      "status": "current",
+      "change_frequency": "annual",
+      "verified": "2026-12-28",
+      "confidence": "medium"
+    },
+    {
+      "key": "student_spending_survey_2026",
+      "value": "1,146 a month; 1,326 in London; gap to the loan 467",
+      "unit": "GBP",
+      "law": "Save the Student, National Student Money Survey 2026",
+      "theme": "education",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StudentBudgetCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://studentloancalculator.uk/news/student-money-survey-2026/",
+      "status": "current",
+      "change_frequency": "annual",
+      "next_change": "September 2027",
+      "note": "Rent 551, groceries 155, transport 73.",
+      "verified": "2026-12-28",
+      "confidence": "medium"
     }
   ],
   "status_summary": {
-    "current": 2614,
+    "current": 2650,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

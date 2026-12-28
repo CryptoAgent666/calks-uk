@@ -14,7 +14,7 @@ import MortgageOverpaymentCalculator from './MortgageOverpaymentCalculator'
 // Measured at the end of the ERC period, A minus B equals
 //   mortgage interest over the period - ERC - interest the savings earn over the period.
 // With no ERC left, the same comparison runs over the next 12 months.
-function calculate(balance: number, rate: number, remainingYears: number, ercPct: number, ercYearsLeft: number, savingsRate: number) {
+function calculate(balance: number, rate: number, remainingYears: number, ercPct: number, ercYearsLeft: number, savingsRate: number, freePct: number) {
   const months = Math.round(remainingYears * 12)
   if (balance <= 0 || months <= 0) return null
 
@@ -23,7 +23,9 @@ function calculate(balance: number, rate: number, remainingYears: number, ercPct
   const totalInterest = monthly * months - balance
 
   const ercMonths = Math.min(months, Math.round(Math.max(0, ercYearsLeft) * 12))
-  const erc = ercMonths > 0 ? balance * Math.max(0, ercPct) / 100 : 0
+  // Some lenders (HSBC) charge only the part above the yearly overpayment allowance, others (Santander) all of it
+  const charged = balance * (1 - Math.min(100, Math.max(0, freePct)) / 100)
+  const erc = ercMonths > 0 ? charged * Math.max(0, ercPct) / 100 : 0
   const horizon = ercMonths > 0 ? ercMonths : Math.min(12, months)
 
   // Savings rate is an annual equivalent rate after tax, converted to a monthly rate
@@ -45,7 +47,7 @@ function calculate(balance: number, rate: number, remainingYears: number, ercPct
   const netBenefit = mortgageInterest - erc - savingsInterest // > 0: repaying now is ahead
 
   return {
-    monthly, totalInterest, erc, totalToPayOff: balance + erc, horizon, ercMonths,
+    monthly, totalInterest, erc, charged, totalToPayOff: balance + erc, horizon, ercMonths,
     mortgageInterest, savingsInterest, balanceAtEnd: bal, netBenefit,
   }
 }
@@ -67,6 +69,7 @@ function RepayInFull() {
   const [years, setYears] = useState('20')
   const [ercPct, setErcPct] = useState('2')
   const [ercYears, setErcYears] = useState('1')
+  const [free, setFree] = useState('0')
   const [savingsRate, setSavingsRate] = useState('4')
 
   const b = Math.max(0, parseFloat(balance.replace(/[£,\s]/g, '')) || 0)
@@ -75,7 +78,10 @@ function RepayInFull() {
   const ep = parseFloat(ercPct) || 0
   const ey = parseFloat(ercYears) || 0
   const sr = Math.min(100, parseFloat(savingsRate) || 0)
-  const result = useMemo(() => calculate(b, r, y, ep, ey, sr), [b, r, y, ep, ey, sr])
+  const fr = parseFloat(free) || 0
+  // A blank box is not a 0: a blank rate or charge would decide the comparison on its own
+  const missing = [balance, rate, years, ercPct, ercYears, savingsRate].some((v) => v.trim() === '')
+  const result = useMemo(() => (missing ? null : calculate(b, r, y, ep, ey, sr, fr)), [missing, b, r, y, ep, ey, sr, fr])
 
   const ahead = result ? Math.abs(result.netBenefit) : 0
   const close = ahead < 50
@@ -89,7 +95,10 @@ function RepayInFull() {
         <div><label htmlFor="erc-pct" className="block text-sm font-medium mb-2">ERC Rate (%)</label><input id="erc-pct" type="number" min="0" max="10" step="0.5" value={ercPct} onChange={(e) => setErcPct(e.target.value)} className={inputClass} /></div>
         <div><label htmlFor="erc-years" className="block text-sm font-medium mb-2">ERC Years Left</label><input id="erc-years" type="number" min="0" max="10" step="0.25" value={ercYears} onChange={(e) => setErcYears(e.target.value)} className={inputClass} /></div>
         <div><label htmlFor="erc-savings" className="block text-sm font-medium mb-2">Savings Interest After Tax (%)</label><input id="erc-savings" type="number" min="0" max="10" step="0.1" value={savingsRate} onChange={(e) => setSavingsRate(e.target.value)} className={inputClass} /></div>
+        <div><label htmlFor="erc-free" className="block text-sm font-medium mb-2">Allowance Taken Off First (%)</label><input id="erc-free" type="number" min="0" max="100" step="1" value={free} onChange={(e) => setFree(e.target.value)} className={inputClass} /></div>
       </div>
+      <p className="text-xs text-muted-foreground">Allowance taken off first: the share of the balance your lender lets you repay free before it works out the charge on a full repayment. HSBC takes off your yearly 10%, so type only what is left of it if you have already overpaid this year. Santander takes off nothing. Leave 0 if you are not sure.</p>
+      {missing && <p className="rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">Fill in every box to see the comparison. Type 0 where a figure does not apply.</p>}
 
       {result && (
         <div className="space-y-4 animate-fade-in-up">
@@ -110,7 +119,7 @@ function RepayInFull() {
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-2">Balance to repay now</td><td className="text-right tabular-nums">{formatCurrency(b)}</td></tr>
-              {result.erc > 0 && <tr className="border-b border-border/50"><td className="py-2">Early repayment charge ({ep}%)</td><td className="text-right tabular-nums">{formatCurrency(result.erc)}</td></tr>}
+              {result.erc > 0 && <tr className="border-b border-border/50"><td className="py-2">Early repayment charge ({ep}%{result.charged < b ? ` of ${formatCurrency(result.charged)}` : ''})</td><td className="text-right tabular-nums">{formatCurrency(result.erc)}</td></tr>}
               <tr className="border-b border-border/50 font-medium"><td className="py-2">Cash needed to repay now</td><td className="text-right tabular-nums">{formatCurrency(result.totalToPayOff)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Mortgage interest over the next {period(result.horizon)} if you keep it</td><td className="text-right tabular-nums">{formatCurrency(result.mortgageInterest)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Savings interest on that cash over the same {period(result.horizon)}</td><td className="text-right tabular-nums">{formatCurrency(result.savingsInterest)}</td></tr>
@@ -120,7 +129,7 @@ function RepayInFull() {
               <tr className="border-b border-border/50"><td className="py-2 text-muted-foreground">Interest over the whole remaining term ({plural(y, 'year')})</td><td className="text-right tabular-nums text-muted-foreground">{formatCurrency(result.totalInterest)}</td></tr>
             </tbody>
           </table>
-          <p className="text-xs text-muted-foreground">These figures assume a repayment mortgage. Waiting means keeping the cash in savings, paying the mortgage from it, and clearing the balance once the ERC period ends. The charge is applied to the whole balance, as many lenders do on a full repayment; paying off up to your yearly overpayment allowance (often 10%) is usually free. Enter the savings rate you would actually keep after tax. The FSCS protects up to £120,000 per person with each bank, so split a larger sum between banks.</p>
+          <p className="text-xs text-muted-foreground">These figures assume a repayment mortgage. Waiting means keeping the cash in savings, paying the mortgage from it, and clearing the balance once the ERC period ends. If your charge falls by a step soon, the best date can be just after the drop, which this comparison does not test. Enter the savings rate you would actually keep after tax. The FSCS protects up to £120,000 per person with each bank, so split a larger sum between banks.</p>
         </div>
       )}
     </div>

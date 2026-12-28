@@ -9,10 +9,10 @@ type MatterType = 'conveyancing_buy' | 'conveyancing_sell' | 'divorce' | 'will' 
 const MATTERS: Record<MatterType, { name: string; baseFee: number; description: string }> = {
   conveyancing_buy: { name: 'Conveyancing (Buying)', baseFee: 0, description: 'Legal fees for purchasing a property' },
   conveyancing_sell: { name: 'Conveyancing (Selling)', baseFee: 0, description: 'Legal fees for selling a property' },
-  divorce: { name: 'Divorce (uncontested)', baseFee: 1000, description: 'No-fault divorce proceedings' },
+  divorce: { name: 'Divorce (uncontested)', baseFee: 700, description: 'No-fault divorce proceedings' },
   will: { name: 'Simple Will', baseFee: 250, description: 'Standard single will' },
   probate: { name: 'Probate Application', baseFee: 2500, description: 'Flat estimate for a simple estate: grant of probate + estate administration' },
-  employment: { name: 'Employment Tribunal', baseFee: 3000, description: 'Representation at employment tribunal' },
+  employment: { name: 'Employment Tribunal', baseFee: 10000, description: 'Simple unfair dismissal claim taken to a hearing, before any barrister' },
 }
 
 const DIVORCE_COURT_FEE = 628 // gov.uk/divorce
@@ -63,10 +63,10 @@ function calculate(matter: MatterType, propertyValue: number, estateValue: numbe
 const NOTES: Record<MatterType, string> = {
   conveyancing_buy: 'Solicitor fee, searches and bank transfer fee are estimates. The HomeOwners Alliance puts the average buyer at £1,509 with VAT, searches and registration (December 2026), so this leaves some room. The Land Registry fee is the HM Land Registry online rate for a transfer of a whole registered title in England and Wales. Scotland and Northern Ireland have their own registration fees, which the home buying cost calculator uses. Stamp Duty is separate.',
   conveyancing_sell: 'One flat estimate at any price, close to the averages published for sellers: £929 (HomeOwners Alliance) and £1,023 (Compare My Move), VAT and disbursements included. Above £500,000 expect more: the HomeOwners Alliance gives £1,150 to £1,800 or higher. A leasehold seller also pays the managing agent £300 to £800 for an information pack, which is not in the total.',
-  divorce: 'Solicitor fee is a rough estimate, not an official or survey figure. The court fee is the one for England and Wales. In Scotland a simplified divorce costs £156 in the sheriff court and an ordinary one £191 to start. In Northern Ireland the county court fees come to £856: £326 for the petition, £407 to set it down and £123 for the final certificate.',
-  will: 'Solicitor fee is a rough estimate, not an official or survey figure.',
-  probate: 'The solicitor fee is one flat rough estimate for a simple estate and does not rise with the value you enter. Some firms charge a percentage of the estate instead, which can cost far more on a large estate. The estate value only decides the GOV.UK application fee: £526 over £5,000 and nothing at or below it, in England and Wales. Confirmation in Scotland is free up to £50,000, £351 up to £250,000 and £705 above. A Northern Ireland grant is free up to £10,000 and £326 above, plus £81 if you apply without a solicitor.',
-  employment: 'Solicitor fee and expenses are rough estimates, not official or survey figures. There is no fee to make an employment tribunal claim.',
+  divorce: 'The solicitor fee is set from fixed fees that firms publish, £600 to £900 with VAT in 2026, for a divorce with no dispute over money or children. The court fee is the one for England and Wales. In Scotland a simplified divorce costs £156 in the sheriff court and an ordinary one £191 to start. In Northern Ireland the county court fees come to £856: £326 for the petition, £407 to set it down and £123 for the final certificate.',
+  will: 'The estimate is £300 with VAT. In a Which? survey of May 2025, people who used a lawyer to write their will paid £328 on average.',
+  probate: 'The solicitor fee is one flat rough estimate for a simple estate, £3,000 with VAT, and does not rise with the value you enter. The average spent on professional fees to administer an estate was £2,635 in the SunLife Cost of Dying report 2026. Some firms charge a percentage of the estate instead, which can cost far more on a large estate. The estate value only decides the GOV.UK application fee: £526 over £5,000 and nothing at or below it, in England and Wales. Confirmation in Scotland is free up to £50,000, £351 up to £250,000 and £705 above. A Northern Ireland grant is free up to £10,000 and £326 above, plus £81 if you apply without a solicitor.',
+  employment: 'The solicitor fee is set from price lists read in December 2026 for a simple unfair dismissal claim: £6,000 to £14,000 plus VAT at Rothera Bray and £9,000 to £12,000 plus VAT at Stephens Scown. A barrister for the hearing is extra, about £1,500 to £3,500 plus VAT for the first day. Paying for less help costs less: in a 2018 government survey, claimants who paid for advice or representation paid a median of £2,500. The £200 for expenses is a rough allowance. There is no fee to make an employment tribunal claim.',
 }
 
 export default function SolicitorFeeCalculator() {

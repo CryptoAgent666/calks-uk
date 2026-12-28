@@ -82,9 +82,10 @@ export default function LeaseExtensionCalculator() {
   const [deferment, setDeferment] = useState('5')
   const [capRate, setCapRate] = useState('7')
   const [relOverride, setRelOverride] = useState<string | null>(null)
-  const [valuer, setValuer] = useState('1500')
-  const [legal, setLegal] = useState('1500')
-  const [landlord, setLandlord] = useState('2500')
+  // Middle of the ranges in the HomeOwners Alliance guide (updated 15 December 2026): surveyor £600-£900, solicitor £2,000-£4,000, each side
+  const [valuer, setValuer] = useState('750')
+  const [legal, setLegal] = useState('3000')
+  const [landlord, setLandlord] = useState('3750')
 
   const v = parseFloat(value.replace(/[£,\s]/g, '')) || 0
   const l = Math.min(Math.max(parseFloat(lease) || 0, 0), 999)
@@ -118,6 +119,7 @@ export default function LeaseExtensionCalculator() {
           <div><label className="block text-sm font-medium mb-2">Your solicitor</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={legal} onChange={(e) => setLegal(e.target.value)} className={moneyInputClass} aria-label="Your solicitor's fee" /></div></div>
           <div><label className="block text-sm font-medium mb-2">Freeholder's valuation and legal costs</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={landlord} onChange={(e) => setLandlord(e.target.value)} className={moneyInputClass} aria-label="Freeholder's reasonable valuation and legal costs" /></div></div>
         </div>
+        <p className="text-xs text-muted-foreground mt-2">Starting figures are the middle of the HomeOwners Alliance ranges (December 2026): £600 to £900 for a valuer and £2,000 to £4,000 for a solicitor, on each side. Replace them with your own quotes.</p>
       </div>
 
       {v > 0 && l > 0 && (
