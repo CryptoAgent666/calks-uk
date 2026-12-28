@@ -94,7 +94,7 @@ export default function PensionLumpSumCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-5 text-center"><p className="text-sm text-muted-foreground">Lump Sum (net)</p><p className="text-2xl font-bold text-green-700 dark:text-green-400">{formatCurrency(result.netLumpSum)}</p><p className="text-xs text-muted-foreground">{formatCurrency(result.taxFree)} tax-free{result.tax > 0 ? ` + ${formatCurrency(result.taxable - result.tax)} after tax` : ''}</p></div>
-            <div className="rounded-2xl bg-primary/10 p-5 text-center"><p className="text-sm text-muted-foreground">Remaining Pot</p><p className="text-2xl font-bold text-primary">{formatCurrency(result.remainingPot)}</p><p className="text-xs text-muted-foreground">{formatCurrency(result.monthlyDrawdown)}/month before tax (4% rule)</p></div>
+            <div className="rounded-2xl bg-primary/10 p-5 text-center"><p className="text-sm text-muted-foreground">Remaining Pot</p><p className="text-2xl font-bold text-primary">{formatCurrency(result.remainingPot)}</p><p className="text-xs text-muted-foreground">{formatCurrency(result.monthlyDrawdown)}/month before tax at 4% a year (a rule of thumb, not a guarantee)</p></div>
           </div>
           {result.taxable > 0 && (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-3 text-center text-sm text-orange-800 dark:text-orange-300">

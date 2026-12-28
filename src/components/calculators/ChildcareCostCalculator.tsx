@@ -105,6 +105,7 @@ export default function ChildcareCostCalculator() {
         </div>
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={tfc} onChange={(e) => setTfc(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Tax-Free Childcare (up to £2,000/child/year from govt)</span></label>
         {tfc && <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={disabled} onChange={(e) => setDisabled(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">{c >= 2 ? 'Each child is disabled' : 'My child is disabled'} (Tax-Free Childcare up to £4,000/child/year)</span></label>}
+        {weekly === '250' && <p className="text-xs text-muted-foreground">£250 is only an example. The Coram survey for 2026 found an average of £189 for 25 hours of nursery in England for a child under two with no funded hours. Type in your own fee.</p>}
         {c >= 2 && <p className="text-xs text-muted-foreground">This treats every child the same. If their fees, hours or support differ, work out each child separately and add the results.</p>}
       </div>
 

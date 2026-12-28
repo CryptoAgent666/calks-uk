@@ -10,15 +10,17 @@ const DEFAULT_INCOME = [
   { id: 'savings', label: 'Savings', amount: 0 },
 ]
 
+// UK averages from Save the Student's National Student Money Survey 2026 (1,419 students, published 15 September 2026).
+// Phone and gym are examples: the survey figures we have do not list them.
 const DEFAULT_EXPENSES = [
-  { id: 'rent', label: 'Rent', amount: 550 },
-  { id: 'food', label: 'Food & Groceries', amount: 160 },
-  { id: 'bills', label: 'Bills (if not included)', amount: 50 },
-  { id: 'transport', label: 'Transport', amount: 60 },
+  { id: 'rent', label: 'Rent', amount: 551 },
+  { id: 'food', label: 'Food & Groceries', amount: 155 },
+  { id: 'bills', label: 'Bills (if not included)', amount: 68 },
+  { id: 'transport', label: 'Transport', amount: 73 },
   { id: 'phone', label: 'Phone', amount: 20 },
-  { id: 'social', label: 'Social / Going Out', amount: 80 },
-  { id: 'clothes', label: 'Clothes', amount: 30 },
-  { id: 'course', label: 'Course Materials', amount: 15 },
+  { id: 'social', label: 'Social / Going Out', amount: 105 }, // going out £60 + takeaways and eating out £45
+  { id: 'clothes', label: 'Clothes', amount: 33 },
+  { id: 'course', label: 'Course Materials', amount: 16 },
   { id: 'gym', label: 'Gym / Subscriptions', amount: 25 },
   { id: 'other', label: 'Other', amount: 0 },
 ]
@@ -143,7 +145,7 @@ export default function StudentBudgetCalculator() {
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-muted-foreground">Monthly amounts are turned into weekly ones at 12 months to 52 weeks, so 52 weeks is exactly 12 months of rent.</p>
+      <p className="text-xs text-muted-foreground">Monthly amounts are turned into weekly ones at 12 months to 52 weeks, so 52 weeks is exactly 12 months of rent. The starting costs are UK averages from Save the Student's 2026 survey, except phone and gym, which are examples. Everything together averaged £1,146 a month in that survey, or £1,326 in London.</p>
     </div>
   )
 }

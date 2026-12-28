@@ -18,24 +18,29 @@ const MAX_WEEKS_WORKED = 46
 const NLW_21_PLUS = 12.71
 const NMW_18_20 = 10.85
 const NMW_UNDER_18_APPRENTICE = 8.0
+const NLW_21_PLUS_APRIL_2027 = 13.21
 
 type Mode = 'part-time' | 'term-time'
 
-function calculate(fte: number, ftHours: number, hours: number, weeksWorked: number, mode: Mode, holidayAllowance = STATUTORY_HOLIDAY_WEEKS) {
+function calculate(fte: number, ftHours: number, hours: number, weeksWorked: number, mode: Mode, holidayAllowance = STATUTORY_HOLIDAY_WEEKS, northernIreland = false) {
   // Full-time paid holiday in weeks, never below the statutory minimum. It accrues at holiday / (52 - holiday).
   const holiday = Math.min(Math.max(holidayAllowance, STATUTORY_HOLIDAY_WEEKS), 12)
   const maxWeeks = Math.min(MAX_WEEKS_WORKED, Math.floor(PAY_WEEKS - holiday))
   if (fte <= 0 || ftHours <= 0 || hours <= 0) return { error: 'Enter a full-time salary, full-time weekly hours and your weekly hours, all above zero.', result: null }
+  if (ftHours > 168 || hours > 168) return { error: 'A week has 168 hours. Enter hours a week, not hours a year.', result: null }
   if (mode === 'term-time' && (weeksWorked <= 0 || weeksWorked > maxWeeks)) {
     return { error: `Enter between 1 and ${maxWeeks} weeks worked a year. A school year is typically 38 to 39 weeks.`, result: null }
   }
-  const hoursRatio = Math.min(hours / ftHours, 2)
+  const hoursRatio = hours / ftHours
 
   let annual: number
   let paidWeeks = YEAR_WEEKS
   let holidayWeeks = 0
   if (mode === 'term-time') {
     holidayWeeks = weeksWorked * holiday / (PAY_WEEKS - holiday)
+    // Northern Ireland did not adopt the 12.07% rule: part-year staff get at least 5.6 weeks
+    // (Harpur Trust v Brazel [2022] UKSC 21; NJC Circular on Part 4.12, 13 March 2024, para 6.1)
+    if (northernIreland) holidayWeeks = Math.max(holidayWeeks, STATUTORY_HOLIDAY_WEEKS)
     paidWeeks = weeksWorked + holidayWeeks
     annual = fte * hoursRatio * (paidWeeks / YEAR_WEEKS)
   } else {
@@ -52,8 +57,9 @@ function calculate(fte: number, ftHours: number, hours: number, weeksWorked: num
   const pence = Math.round(hourly * 100)
   const belowNLW = pence < Math.round(NLW_21_PLUS * 100)
   const belowAllNMW = pence < Math.round(NMW_UNDER_18_APPRENTICE * 100)
+  const belowNLW2027 = !belowNLW && pence < Math.round(NLW_21_PLUS_APRIL_2027 * 100)
 
-  return { error: null, result: { annual, monthly, weekly, hourly, fteFraction, paidWeeks, holidayWeeks, holidayHours, belowNLW, belowAllNMW } }
+  return { error: null, result: { annual, monthly, weekly, hourly, fteFraction, paidWeeks, holidayWeeks, holidayHours, belowNLW, belowAllNMW, belowNLW2027 } }
 }
 
 export default function ProRataSalaryCalculator() {
@@ -63,13 +69,14 @@ export default function ProRataSalaryCalculator() {
   const [hours, setHours] = useState('22.5')
   const [weeks, setWeeks] = useState('39')
   const [holidayWks, setHolidayWks] = useState('5.6')
+  const [ni, setNi] = useState(false)
 
   const f = parseFloat(fte.replace(/[£,\s]/g, '')) || 0
   const fh = parseFloat(ftHours) || 0
   const h = parseFloat(hours) || 0
   const w = parseFloat(weeks) || 0
   const hol = parseFloat(holidayWks) || 5.6
-  const { result, error } = useMemo(() => calculate(f, fh, h, w, mode, hol), [f, fh, h, w, mode, hol])
+  const { result, error } = useMemo(() => calculate(f, fh, h, w, mode, hol, ni), [f, fh, h, w, mode, hol, ni])
 
   return (
     <div className="space-y-6">
@@ -105,10 +112,20 @@ export default function ProRataSalaryCalculator() {
           <div>
             <label className="block text-sm font-medium mb-2">Full-Time Holiday (weeks)</label>
             <input type="number" min="5.6" max="12" step="0.1" value={holidayWks} onChange={(e) => setHolidayWks(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Full-Time Holiday in Weeks" />
-            <p className="text-xs text-muted-foreground mt-1">With bank holidays. 5.6 is the legal minimum; 25 days plus 8 is 6.6</p>
+            <p className="text-xs text-muted-foreground mt-1">With bank holidays. 5.6 is the legal minimum; 25 days plus 8 is 6.6. School support staff on council (NJC) terms get at least 6.6</p>
+          </div>
+        )}
+        {mode === 'term-time' && (
+          <div>
+            <label className="block text-sm font-medium mb-2">Where You Work</label>
+            <select value={ni ? 'ni' : 'gb'} onChange={(e) => setNi(e.target.value === 'ni')} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where You Work">
+              <option value="gb">England, Scotland or Wales</option>
+              <option value="ni">Northern Ireland</option>
+            </select>
           </div>
         )}
       </div>
+      {mode === 'part-time' && <p className="text-xs text-muted-foreground">Counting in days? 3 days of a 5-day, 37.5-hour week is 22.5 hours.</p>}
 
       {error && (
         <div className="rounded-xl border border-orange-300 bg-orange-50 dark:bg-orange-950/40 dark:border-orange-900 p-4 text-sm text-orange-800 dark:text-orange-300" role="alert">{error}</div>
@@ -139,11 +156,17 @@ export default function ProRataSalaryCalculator() {
             </div>
           )}
 
+          {result.belowNLW2027 && (
+            <p className="text-xs text-muted-foreground">The National Living Wage rises to £{NLW_21_PLUS_APRIL_2027.toFixed(2)} on 1 April 2027, so £{result.hourly.toFixed(2)} an hour will be too low for anyone aged 21 or over from that date.</p>
+          )}
+
           {mode === 'term-time' ? (
             <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
               <p>
                 Paid for <strong className="text-foreground">{result.paidWeeks.toFixed(1)} weeks</strong>: {w} weeks worked + {result.holidayWeeks.toFixed(1)} weeks of paid holiday
-                (full-time holiday ÷ (52 − full-time holiday) of worked weeks, taken during school holidays).
+                {' '}{ni && result.holidayWeeks <= STATUTORY_HOLIDAY_WEEKS
+                  ? '(the legal minimum in Northern Ireland, even if you work only part of the year).'
+                  : '(full-time holiday ÷ (52 − full-time holiday) of worked weeks, taken during school holidays).'}
               </p>
               <p className="mt-1">Formula: FTE × (your hours ÷ full-time hours) × (paid weeks ÷ 52.14). Some employers use slightly different divisors, so check your contract.</p>
             </div>
@@ -151,7 +174,7 @@ export default function ProRataSalaryCalculator() {
             <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
               <p>
                 Statutory minimum holiday: <strong className="text-foreground">{result.holidayHours.toFixed(0)} hours</strong> per year
-                (5.6 weeks × {h} hours) — the same 5.6-week entitlement as full-time staff, pro-rated by your hours.
+                (5.6 weeks × {h} hours), the same 5.6 weeks as full-time staff, and never more than 28 days.
               </p>
               <p className="mt-1">This is gross pay. See your net pay with the <a href="/calculator/take-home-pay-calculator/" className="text-primary underline">take-home pay calculator</a>.</p>
             </div>

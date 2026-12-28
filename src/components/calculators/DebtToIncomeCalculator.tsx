@@ -8,11 +8,11 @@ function calculate(monthlyIncome: number, mortgagePayment: number, carPayment: n
 
   let assessment: string
   let color: string
-  if (dti <= 28) { assessment = 'Healthy — well within most lender limits'; color = 'text-green-800 dark:text-green-400' }
-  else if (dti <= 36) { assessment = 'Manageable — most lenders comfortable'; color = 'text-green-800 dark:text-green-400' }
-  else if (dti <= 43) { assessment = 'Stretched — may limit borrowing options'; color = 'text-orange-800 dark:text-orange-400' }
-  else if (dti <= 50) { assessment = 'High — lenders may decline applications'; color = 'text-red-800 dark:text-red-400' }
-  else { assessment = 'Very High — seek debt advice'; color = 'text-red-800 dark:text-red-400' }
+  // Bands: Experian UK's general guide, read 28 December 2026 (experian.co.uk/consumer/guides/debt-to-income-ratio.html)
+  if (dti < 30) { assessment = 'Good: a ratio below 30% can help you get better deals'; color = 'text-green-800 dark:text-green-400' }
+  else if (dti <= 40) { assessment = 'OK: acceptable to many lenders'; color = 'text-green-800 dark:text-green-400' }
+  else if (dti < 50) { assessment = 'Stretched: fewer lenders, though some accept up to 49%'; color = 'text-orange-800 dark:text-orange-400' }
+  else { assessment = 'High: too risky for many lenders. If you are struggling, get free debt advice'; color = 'text-red-800 dark:text-red-400' }
 
   const remaining = monthlyIncome - totalDebt
 
@@ -59,9 +59,10 @@ export default function DebtToIncomeCalculator() {
             <p className={`text-sm font-medium mt-1 ${result.color}`}>{result.assessment}</p>
           </div>
           <div className="w-full bg-muted rounded-full h-4 overflow-hidden">
-            <div className={`h-4 rounded-full transition-all ${result.dti <= 36 ? 'bg-green-500' : result.dti <= 43 ? 'bg-orange-500' : 'bg-red-500'}`} style={{ width: `${Math.min(result.dti, 100)}%` }} />
+            <div className={`h-4 rounded-full transition-all ${result.dti <= 40 ? 'bg-green-500' : result.dti < 50 ? 'bg-orange-500' : 'bg-red-500'}`} style={{ width: `${Math.min(result.dti, 100)}%` }} />
           </div>
-          <div className="flex justify-between text-xs text-muted-foreground"><span>0%</span><span className="text-green-600">28%</span><span className="text-orange-600">43%</span><span className="text-red-700 dark:text-red-400">50%+</span></div>
+          <div className="flex justify-between text-xs text-muted-foreground"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          <p className="text-xs text-muted-foreground">The bands follow Experian&rsquo;s general guide (read December 2026). There is no official limit, and each lender sets its own.</p>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Monthly Debts</p><p className="text-lg font-bold text-destructive">{formatCurrency(result.totalDebt)}</p></div>
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">DTI (excl. mortgage)</p><p className="text-lg font-bold">{formatPercent(result.dtiExMortgage)}</p></div>

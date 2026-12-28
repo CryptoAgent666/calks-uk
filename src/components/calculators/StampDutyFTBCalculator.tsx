@@ -63,10 +63,13 @@ export default function StampDutyFTBCalculator() {
         </div>
       </div>
 
-      <label className="flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" checked={nonResident} onChange={(e) => setNonResident(e.target.checked)} className="h-5 w-5 rounded border-border" />
-        <span className="text-sm">Non-UK resident (adds 2% of the whole price)</span>
-      </label>
+      <div>
+        <label className="flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" checked={nonResident} onChange={(e) => setNonResident(e.target.checked)} className="h-5 w-5 rounded border-border" />
+          <span className="text-sm">Non-UK resident (adds 2% of the whole price)</span>
+        </label>
+        <p className="mt-1 ml-8 text-xs text-muted-foreground">Stamp Duty has its own test, whatever your nationality. Tick this if you, or anyone buying with you, were in the UK for fewer than 183 days in the 12 months before completion. A married couple or civil partners buying together pass if either of them was here for 183 days.</p>
+      </div>
 
       {val > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -103,6 +106,8 @@ export default function StampDutyFTBCalculator() {
             <p>0% on the first £300,000</p>
             <p>5% on £300,001 to £500,000</p>
             <p>Properties over £500,000 pay standard rates.</p>
+            <p>Everyone buying must be a first-time buyer who will live there. If one of you has owned a home before, the standard figure applies, or the <a href="/calculator/stamp-duty-additional-property-calculator/" className="text-primary underline">additional property rates</a> if one of you will still own another home.</p>
+            <p>Shared ownership: the £500,000 limit applies to the full market value of the home, not to the price of your share. Above it you get no relief, so use the standard figure for your share.</p>
             <p>England and Northern Ireland only. A £300,000 first home costs £4,000 of LBTT in Scotland and £4,500 of LTT in Wales: use the <a href="/calculator/lbtt-ltt-calculator/" className="text-primary underline">LBTT and LTT calculator</a>.</p>
             <p>Non-UK residents pay an extra 2% on the whole price on top of these rates, repayable if you spend 183 days in the UK in a continuous 365-day period within the year either side of completion (claim within 2 years). SDLT is rounded down to the whole pound.</p>
           </div>

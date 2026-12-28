@@ -13,9 +13,10 @@ const ELEC_VAT_RETURNS = Date.parse('2027-07-01')
 // Default fuel prices in pence per kWh of fuel.
 // Heating oil: BoilerJuice UK average kerosene 94.68p per litre excluding VAT, 2 Dec 2026 (1,000 litres),
 // 99.4p including 5% VAT, at about 10.35 kWh per litre = 9.6p/kWh. https://www.boilerjuice.com/heating-oil-prices/
-// LPG: assumed bulk-tank price, users should enter their own quote.
+// LPG: average 95p per litre in September 2026 (Sutherland Tables, quoted by Which? and Uswitch), at 7.1 kWh per litre = 13.4p/kWh.
+// https://www.uswitch.com/gas-electricity/guides/heating-fuel/
 const DEFAULT_OIL = 9.6
-const DEFAULT_LPG = 8.5
+const DEFAULT_LPG = 13.4
 
 function busGrant(currentFuel: string, useGrant: boolean, uplift: number) {
   if (!useGrant) return 0
@@ -23,8 +24,9 @@ function busGrant(currentFuel: string, useGrant: boolean, uplift: number) {
 }
 
 function calculate(houseSize: number, currentFuel: string, boilerEfficiency: number, copASHP: number, elecRate: number, gasRate: number, oilRate: number, lpgRate: number, installCost: number, useGrant: boolean, uplift: number) {
-  // Typical heat demand kWh/m²/year for UK
-  const heatDemand = houseSize * 120 // ~120 kWh/m²/year average UK home
+  // Houses in England and Wales used a median 104.9 kWh of gas per m² in 2024 (DESNZ NEED, June 2026, table 1.2).
+  // At 85% boiler efficiency that is about 90 kWh of heat per m² a year.
+  const heatDemand = houseSize * 90
 
   const fuelRates: Record<string, number> = { gas: gasRate, oil: oilRate, electric: elecRate, lpg: lpgRate }
   const currentRate = fuelRates[currentFuel] ?? gasRate
@@ -102,14 +104,14 @@ export default function HeatPumpCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div><label className="block text-sm font-medium mb-2">House Size (m²)</label><input type="number" min="20" max="500" value={size} onChange={(e) => setSize(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="House Size (m²)" /><p className="text-xs text-muted-foreground mt-1">Heat demand assumed at 120 kWh per m² a year</p></div>
+        <div><label className="block text-sm font-medium mb-2">House Size (m²)</label><input type="number" min="20" max="500" value={size} onChange={(e) => setSize(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="House Size (m²)" /><p className="text-xs text-muted-foreground mt-1">Heat demand assumed at 90 kWh per m² a year, about what a typical gas-heated house uses</p></div>
         <div><label className="block text-sm font-medium mb-2">Current Heating</label><select value={fuel} onChange={(e) => setFuel(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Current Heating"><option value="gas">Gas Boiler</option><option value="oil">Oil Boiler</option><option value="electric">Electric Heating</option><option value="lpg">LPG Boiler</option></select></div>
         {fuel !== 'electric' && <div><label className="block text-sm font-medium mb-2">Boiler Efficiency (%)</label><input type="number" min="50" max="100" value={boilerEff} onChange={(e) => setBoilerEff(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Boiler Efficiency (%)" /></div>}
         <div><label className="block text-sm font-medium mb-2">Heat Pump COP</label><input type="number" min="2" max="5" step="0.1" value={cop} onChange={(e) => setCop(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Heat Pump COP" /></div>
         <div><label className="block text-sm font-medium mb-2">Electricity (p/kWh)</label><input type="number" min="0" step="0.1" value={elec} onChange={(e) => setElec(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Electricity (p/kWh)" /></div>
         {fuel === 'gas' && <div><label className="block text-sm font-medium mb-2">Gas (p/kWh)</label><input type="number" min="0" step="0.1" value={gas} onChange={(e) => setGas(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Gas (p/kWh)" /></div>}
         {fuel === 'oil' && <div><label className="block text-sm font-medium mb-2">Heating Oil (p/kWh)</label><input type="number" min="0" step="0.1" value={oil} onChange={(e) => setOil(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Heating Oil (p/kWh)" /><p className="text-xs text-muted-foreground mt-1">Kerosene at 99.4p a litre is about 9.6p/kWh (BoilerJuice, 2 December 2026, 1,000 litres including VAT)</p></div>}
-        {fuel === 'lpg' && <div><label className="block text-sm font-medium mb-2">LPG (p/kWh)</label><input type="number" min="0" step="0.1" value={lpg} onChange={(e) => setLpg(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="LPG (p/kWh)" /><p className="text-xs text-muted-foreground mt-1">Assumed bulk-tank price. Enter the rate from your own supplier</p></div>}
+        {fuel === 'lpg' && <div><label className="block text-sm font-medium mb-2">LPG (p/kWh)</label><input type="number" min="0" step="0.1" value={lpg} onChange={(e) => setLpg(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="LPG (p/kWh)" /><p className="text-xs text-muted-foreground mt-1">Average for September 2026 (Sutherland Tables), about 95p a litre. Enter the rate from your own supplier</p></div>}
         <div><label htmlFor="hp-used" className="block text-sm font-medium mb-2">Energy used a year (kWh)</label><input id="hp-used" type="text" inputMode="numeric" value={used} onChange={(e) => setUsed(e.target.value)} placeholder="Optional" className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /><p className="text-xs text-muted-foreground mt-1">{fuel === 'oil' ? 'Optional: replaces the floor-area estimate. A litre of heating oil is about 10.35 kWh' : fuel === 'electric' ? 'Optional: heating and hot water only. Replaces the floor-area estimate' : 'Optional: from your bill. Replaces the floor-area estimate'}</p></div>
         {fuel === 'gas' && <div><label htmlFor="hp-standing" className="block text-sm font-medium mb-2">Gas standing charge saved (p/day)</label><input id="hp-standing" type="text" inputMode="decimal" value={standing} onChange={(e) => setStanding(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /><p className="text-xs text-muted-foreground mt-1">From your bill, if you would stop using gas. Leave 0 if you will still cook with it</p></div>}
         <div><label className="block text-sm font-medium mb-2">Installation Cost</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={installCost} onChange={(e) => setInstallCost(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Installation Cost" /></div></div>

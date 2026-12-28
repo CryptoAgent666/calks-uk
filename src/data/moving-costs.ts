@@ -140,12 +140,13 @@ export function defaultCosts(nation: Nation, price: number, mortgaged: boolean, 
   return {
     conveyancing: buying ? buyerLegalFee(price) : 0,
     searches: buying ? SEARCHES : 0,
-    // In Scotland the seller's Home Report already contains a survey
+    // In Scotland the seller's Home Report already contains a survey. Elsewhere, HomeOwners Alliance (December 2026):
+    // Level 2 averages £520 and runs from £400 to £1,000 with the price of the home.
     survey: !buying || nation === 'scotland' ? 0 : price < 250_000 ? 400 : price < 500_000 ? 600 : 1000,
-    mortgageFee: buying && mortgaged ? 999 : 0,
+    mortgageFee: buying && mortgaged ? 999 : 0, // HomeOwners Alliance assumes £1,000
     saleConveyancing: selling ? SALE_CONVEYANCING : 0,
     saleReport: !selling ? 0 : nation === 'scotland' ? HOME_REPORT : EPC,
-    removals: 800,
+    removals: 800, // HomeOwners Alliance, December 2026: £792 average for three bedrooms within 25 km
     redirection: REDIRECTION_12_MONTHS,
     other: 0,
   }

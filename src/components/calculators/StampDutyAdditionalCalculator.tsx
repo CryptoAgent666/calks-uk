@@ -58,6 +58,7 @@ function calculate(price: number, buyer: Buyer, nonResident: boolean) {
   return {
     total, standard, extra: total - standard, flatRate, flatTotalRate, breakdown,
     nonResAmount: wholePounds(price * nonRes),
+    onlyHome: wholePounds(standardSDLT + price * nonRes), // no other home: standard rates, plus the 2% for a non-resident
     effectiveRate: price > 0 ? (total / price) * 100 : 0,
   }
 }
@@ -91,10 +92,13 @@ export default function StampDutyAdditionalCalculator() {
         </select>
       </div>
 
-      <label className="flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" checked={nonResident} onChange={(e) => setNonResident(e.target.checked)} className="h-5 w-5 rounded border-border" />
-        <span className="text-sm">Non-UK resident (adds 2% on top of the higher rates)</span>
-      </label>
+      <div>
+        <label className="flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" checked={nonResident} onChange={(e) => setNonResident(e.target.checked)} className="h-5 w-5 rounded border-border" />
+          <span className="text-sm">Non-UK resident (adds 2% on top of the other rates)</span>
+        </label>
+        <p className="mt-1 ml-8 text-xs text-muted-foreground">Stamp Duty has its own test, whatever your nationality. Tick this if you, or anyone buying with you, were in the UK for fewer than 183 days in the 12 months before completion. A married couple or civil partners buying together pass if either of them was here for 183 days. A company counts if it is not UK resident, and so do some UK companies controlled by non-residents.</p>
+      </div>
 
       {val > 0 && (
         <div className="space-y-4 animate-fade-in-up">
@@ -119,11 +123,11 @@ export default function StampDutyAdditionalCalculator() {
             <p className="text-sm text-muted-foreground">Includes the non-resident surcharge of {formatCurrency(result.nonResAmount)} (2% of {formatCurrency(val)}).</p>
           )}
           {buyer === 'replacing' && (
-            <p className="rounded-xl bg-muted/50 p-4 text-sm">No 5% surcharge, even if you still own other homes. This applies if you sold your old main home in the 3 years before this purchase, lived in it as your main home at some point in those 3 years and kept no share of it.</p>
+            <p className="rounded-xl bg-muted/50 p-4 text-sm">No 5% surcharge, even if you still own other homes, but only if you will live in the new home as your main home. You must have sold your old main home in the 3 years before this purchase, lived in it as your main home at some point in those 3 years, kept no share of it and not bought another main home in between. Anyone buying with you, and a husband, wife or civil partner you live with, must pass the same test or own no other home. If one of them does not, the 5% is due on the whole price.</p>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-1">
             <p>England and Northern Ireland only. Scotland adds an 8% Additional Dwelling Supplement to LBTT and Wales has its own higher rates: a £300,000 second home costs £28,600 in Scotland and £19,950 in Wales. Use the <a href="/calculator/lbtt-ltt-calculator/" className="text-primary underline">LBTT and LTT calculator</a>.</p>
-            <p>5% surcharge applies to buy-to-let, second homes and additional properties from October 2024, on purchases of £40,000 or more. Effective rate: {formatPercent(result.effectiveRate)}. SDLT is rounded down to the whole pound.</p>
+            <p>The 5% surcharge applies to purchases of £40,000 or more if you, your husband, wife or civil partner, or anyone buying with you will own another home worth £40,000 or more, anywhere in the world, unless you are replacing your main home. It also applies if you buy 2 to 5 homes at once. If this will be the only home you own, even as a buy-to-let, you pay the standard figure{buyer === 'individual' && result.nonResAmount > 0 && <> plus the 2% for non-residents, {formatCurrency(result.onlyHome)} in all</>}. The total at the top is {formatPercent(result.effectiveRate)} of the price. SDLT is rounded down to the whole pound.</p>
             <p>Companies pay the higher rates on any dwelling from £40,000. A company buying a dwelling for over £500,000 pays a flat 17% of the whole price unless a relief applies, for example for a property rental business. Non-UK residents pay 2% on top of all these rates.</p>
           </div>
         </div>

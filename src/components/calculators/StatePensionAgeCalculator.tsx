@@ -111,7 +111,14 @@ function calculate(dob: string, gender: string) {
 
   const fmt = (dt: Date) => dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
-  return { spaAge: ageLabel, spaDate: fmt(spaDate), daysUntil, yearsUntil, reached }
+  // The new State Pension can be claimed by phone from 4 months before the date (gov.uk/new-state-pension/how-to-claim)
+  const claimFrom = addYearsMonths(spaDate.getUTCFullYear(), spaDate.getUTCMonth() + 1, spaDate.getUTCDate(), 0, -4)
+
+  return {
+    spaAge: ageLabel, spaDate: fmt(spaDate), daysUntil, yearsUntil, reached,
+    claimFrom: today >= claimFrom.getTime() ? '' : fmt(claimFrom),
+    newStatePension: spaDate.getTime() >= Date.UTC(2016, 3, 6),
+  }
 }
 
 export default function StatePensionAgeCalculator() {
@@ -132,9 +139,15 @@ export default function StatePensionAgeCalculator() {
             {result.reached ? (
               <><p className="text-lg font-bold text-green-800 dark:text-green-400">You've reached State Pension age!</p><p className="text-sm text-muted-foreground mt-1">You reached it on {result.spaDate}, at {result.spaAge}</p></>
             ) : (
-              <><p className="text-sm text-muted-foreground">Your State Pension Age</p><p className="text-4xl font-bold text-primary mt-1">{result.spaAge}</p><p className="text-sm text-muted-foreground mt-1">{result.spaDate}</p><p className="text-sm text-muted-foreground">{result.daysUntil.toLocaleString('en-GB')} days ({result.yearsUntil} years) to go</p></>
+              <><p className="text-sm text-muted-foreground">Your State Pension Age</p><p className="text-4xl font-bold text-primary mt-1">{result.spaAge}</p><p className="text-sm text-muted-foreground mt-1">{result.spaDate}</p><p className="text-sm text-muted-foreground">{result.daysUntil.toLocaleString('en-GB')} {result.daysUntil === 1 ? 'day' : 'days'}{result.daysUntil >= 365 && ` (${result.yearsUntil} years)`} to go</p></>
             )}
           </div>
+          <p className="rounded-xl border border-border p-4 text-sm">
+            {result.reached
+              ? <>If you are not getting your State Pension yet, you have to claim it, because it does not start by itself. See {result.newStatePension ? 'gov.uk/new-state-pension' : 'gov.uk/state-pension'} or phone the Pension Service.{result.newStatePension && ' If you claim late, arrears go back 52 weeks at most, and any longer wait is paid as a higher weekly amount.'}</>
+              : <>Your State Pension will not start by itself. You can claim by phone {result.claimFrom ? <>from <strong>{result.claimFrom}</strong>, 4 months before you reach the age</> : 'now, as you are within 4 months of the date'}, or online with the code in your invitation letter (gov.uk/new-state-pension).</>}
+            {' '}Northern Ireland has its own claim route on nidirect.gov.uk.
+          </p>
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p className="font-medium text-foreground">Current UK State Pension ages:</p>
             <p>Born 6 October 1954 – 5 April 1960: <span className="font-medium text-foreground">66</span></p>

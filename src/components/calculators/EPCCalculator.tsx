@@ -138,7 +138,7 @@ export default function EPCCalculator() {
             </div>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground mt-2">Points are for each upgrade on its own, so they do not simply add up. Typical Great Britain costs and savings from the Energy Saving Trust, read November 2026; your quotes will differ.</p>
+        <p className="text-xs text-muted-foreground mt-2">Points are for each upgrade on its own, so they do not simply add up. The points for heating controls and LED lighting are rough figures of ours, not worked out for your home. Typical Great Britain costs and savings from the Energy Saving Trust, read November 2026; your quotes will differ.</p>
       </div>
 
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">

@@ -14,6 +14,15 @@ export default function Rule72Calculator() {
   const exact = doubles ? Math.log(2) / Math.log(1 + r / 100) : 0
   const rateNeeded = y > 0 ? 72 / y : 0
   const exactNeeded = y > 0 ? (Math.pow(2, 1 / y) - 1) * 100 : 0
+  const blank = rate.trim() === ''
+  // The rule is a poor guide at high and very low rates: say so once it is more than 2% out
+  const offBy = (rule: number, real: number) => {
+    const pct = real > 0 ? (rule / real - 1) * 100 : 0
+    return Math.abs(pct) > 2 ? `The rule is ${Math.round(Math.abs(pct))}% too ${pct > 0 ? 'high' : 'low'} here, so use the exact figure` : ''
+  }
+  const yearsOff = offBy(doublingYears, exact)
+  // Beside a rate "3% too high" would read as percentage points, so no number here
+  const rateOff = offBy(rateNeeded, exactNeeded) ? `The rule gives too ${rateNeeded > exactNeeded ? 'high' : 'low'} a rate here, so use the exact figure` : ''
 
   return (
     <div className="space-y-6">
@@ -25,15 +34,16 @@ export default function Rule72Calculator() {
       <div className="space-y-4 animate-fade-in-up">
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">At {r}%, your money doubles in</p>
-            {doubles ? (
+            <p className="text-sm text-muted-foreground">{blank ? 'Enter a rate to see how long your money takes to double' : doubles ? `At ${r}%, your money doubles in` : `At ${r}%, your money`}</p>
+            {blank ? null : doubles ? (
               <>
                 <p className="text-3xl font-bold text-primary mt-1">{doublingYears.toFixed(1)} years</p>
                 <p className="text-xs text-muted-foreground mt-1">Exact: {exact.toFixed(2)} years</p>
+                {yearsOff && <p className="text-xs text-muted-foreground mt-1">{yearsOff}</p>}
               </>
             ) : (
               <>
-                <p className="text-3xl font-bold text-primary mt-1">Never</p>
+                <p className="text-3xl font-bold text-primary mt-1">Never doubles</p>
                 <p className="text-xs text-muted-foreground mt-1">At 0% or below, money does not grow</p>
               </>
             )}
@@ -42,6 +52,7 @@ export default function Rule72Calculator() {
             <p className="text-sm text-muted-foreground">To double in {y > 0 ? y : '—'} years, you need</p>
             <p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{y > 0 ? `${rateNeeded.toFixed(1)}%` : '—'}</p>
             <p className="text-xs text-muted-foreground mt-1">annual return{y > 0 ? `. Exact: ${exactNeeded.toFixed(2)}%` : ''}</p>
+            {rateOff && <p className="text-xs text-muted-foreground mt-1">{rateOff}</p>}
           </div>
         </div>
 

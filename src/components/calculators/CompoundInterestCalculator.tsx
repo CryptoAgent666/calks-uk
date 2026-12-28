@@ -10,7 +10,7 @@ const COMPOUNDING: { value: number; label: string }[] = [
   { value: 365, label: 'Daily' },
   { value: 12, label: 'Monthly' },
   { value: 4, label: 'Quarterly' },
-  { value: 1, label: 'Annually' },
+  { value: 1, label: 'Annually (use this for an AER)' },
 ]
 
 function calculate(principal: number, monthlyDeposit: number, annualRate: number, years: number, periodsPerYear = 12) {
@@ -51,6 +51,7 @@ export default function CompoundInterestCalculator() {
   const [rate, setRate] = useState('5')
   const [years, setYears] = useState('10')
   const [frequency, setFrequency] = useState('12')
+  const [inflation, setInflation] = useState('')
 
   // Negative entries are treated as 0; the term is capped at 100 years.
   const p = Math.max(0, parseFloat(principal.replace(/[£,\s]/g, '')) || 0)
@@ -61,6 +62,11 @@ export default function CompoundInterestCalculator() {
 
   const result = useMemo(() => calculate(p, m, r, y, n), [p, m, r, y, n])
   const termYears = Math.round((result.months / 12) * 100) / 100
+  // A blank box is not a 0: ask for it
+  const missing = rate.trim() === '' || years.trim() === ''
+  // Value of the final balance at today's prices, if prices rise by the same rate every year
+  const inf = Math.min(100, Math.max(0, parseFloat(inflation) || 0))
+  const realBalance = result.finalBalance / Math.pow(1 + inf / 100, result.months / 12)
 
   return (
     <div className="space-y-6">
@@ -93,14 +99,21 @@ export default function CompoundInterestCalculator() {
             {COMPOUNDING.map((c) => <option key={c.value} value={String(c.value)}>{c.label}</option>)}
           </select>
         </div>
+        <div>
+          <label htmlFor="ci-inflation" className="block text-sm font-medium mb-2">Inflation (% a year, optional)</label>
+          <input id="ci-inflation" type="number" min="0" max="50" step="0.1" value={inflation} onChange={(e) => setInflation(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+        </div>
       </div>
-      <p className="text-xs text-muted-foreground">If your rate is an AER, choose Annually: AER already includes the effect of compounding. Use the other settings with a gross rate. Monthly contributions are added at the end of each month. Part years are allowed and are rounded to the nearest month.</p>
+      <p className="text-xs text-muted-foreground">Savings accounts quote an AER. If your rate is an AER, choose Annually: AER already includes the effect of compounding. Use the other settings with a gross rate. Monthly contributions are added at the end of each month. Part years are allowed and are rounded to the nearest month.</p>
 
-      {result.months > 0 && (
+      {missing && <p className="rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">Enter an interest rate and a number of years to see the result.</p>}
+
+      {!missing && result.months > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Final Balance after {termYears} {termYears === 1 ? 'year' : 'years'}</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.finalBalance)}</p>
+            {inf > 0 && <p className="text-sm text-muted-foreground mt-1">Buys what {formatCurrency(realBalance)} buys today, if prices rise by {inf}% a year</p>}
           </div>
 
           <div className="grid grid-cols-3 gap-3">

@@ -26,7 +26,7 @@
    "was": "3070",
    "now": "3130",
    "what": "blind_persons_allowance_prior_year",
-   "ctx": "^(?!.*£3,070 in 2024/25)"
+   "ctx": "^(?!.*(£3,070 in 2024/25|2024/25</td><td>£3,070))"
   },
   {
    "was": "1902",
@@ -13883,6 +13883,151 @@
    "was": "a full charge of a 60 kWh battery costs about £15.80",
    "now": "charging losses are counted",
    "what": "home charging cost"
+  },
+  {
+   "was": "takes 25% off. Contents",
+   "now": "published prices, not a formula",
+   "what": "home insurance formula"
+  },
+  {
+   "was": "adds 8% for each bedroom above three",
+   "now": "published prices, not a formula",
+   "what": "home insurance formula"
+  },
+  {
+   "was": "lands at £150,000-£250,000 depending on location",
+   "now": "the published average for a semi",
+   "what": "rebuild cost of a semi"
+  },
+  {
+   "was": "Trip length works in bands: 1-5 days costs 60% of the 11-17 day price",
+   "now": "published prices, not a formula",
+   "what": "travel insurance formula"
+  },
+  {
+   "was": "adds £100 or more to the price because of one, FCA rules",
+   "now": "the limit doubled in January",
+   "what": "travel insurance signposting"
+  },
+  {
+   "was": "put the average loss after three years at 43 to 45% in late 2026",
+   "now": "the published yearly figures",
+   "what": "car depreciation"
+  },
+  {
+   "was": "taking 25% in the first year, 48% after three and 59% after five",
+   "now": "the published yearly figures",
+   "what": "car depreciation"
+  },
+  {
+   "was": "calls a ratio up to 28% healthy",
+   "now": "the bands Experian UK gives",
+   "what": "debt-to-income bands"
+  },
+  {
+   "was": "The UK household average in 2025 was about 33%",
+   "now": "no source",
+   "what": "debt-to-income average"
+  },
+  {
+   "was": "A solicitor for a contested case runs £300 to £800",
+   "now": "published fees are several times higher",
+   "what": "speeding solicitor"
+  },
+  {
+   "was": "need provisional insurance at £80 to £200 a year",
+   "now": "published prices are several times higher",
+   "what": "learner insurance"
+  },
+  {
+   "was": "39.5°C (103.1°F) and above as a high fever",
+   "now": "the NHS gives no such line",
+   "what": "NHS fever limits"
+  },
+  {
+   "was": "anything past 40°C (104°F) as heatstroke",
+   "now": "the NHS gives no such line",
+   "what": "NHS heatstroke"
+  },
+  {
+   "was": "tends to pay from about 2-3 properties or £30k of rental income",
+   "now": "no source",
+   "what": "company for buy-to-let"
+  },
+  {
+   "was": "tends to pay off from 2-3 properties",
+   "now": "no source",
+   "what": "company for buy-to-let"
+  },
+  {
+   "was": "ONS estimates put the whole UK tipping economy at roughly £3 billion",
+   "now": "the government estimate for the tipping law",
+   "what": "tips in the UK"
+  },
+  {
+   "was": "Boxes are counted at 10 tiles each",
+   "now": "the reader types the number on the box",
+   "what": "tiles in a box"
+  },
+  {
+   "was": "typically lands at £3,500-£5,000",
+   "now": "the published average",
+   "what": "bathroom tiling price"
+  },
+  {
+   "was": "UK research from Cazalet and the PFS argues 3.5% is safer",
+   "now": "the Rathbones review",
+   "what": "safe withdrawal rate"
+  },
+  {
+   "was": "with fees of £5,500 (your valuer £1,500",
+   "now": "the middle of the published ranges",
+   "what": "lease extension fees"
+  },
+  {
+   "was": "Professional indemnity insurance is £60 to £200 a year",
+   "now": "the starting price AXA publishes",
+   "what": "professional indemnity price"
+  },
+  {
+   "was": "Operating costs usually come to 5 to 8% of revenue",
+   "now": "no source",
+   "what": "contractor costs"
+  },
+  {
+   "was": "PCP accounts for roughly 80% of new car finance",
+   "now": "no source",
+   "what": "share of PCP"
+  },
+  {
+   "was": "assumes a heat demand of 120 kWh per m²",
+   "now": "the median from official meter data",
+   "what": "heat demand of a home"
+  },
+  {
+   "was": "The average UK worker holds 11 jobs over a career",
+   "now": "the estimate is from the Pensions Policy Institute",
+   "what": "jobs over a career"
+  },
+  {
+   "was": "many lenders now include pet costs at around £100 a month",
+   "now": "no source",
+   "what": "pets and mortgage checks"
+  },
+  {
+   "was": "annual salary multiplied by 1.6 and divided by 220 working days",
+   "now": "salary divided by two hundred",
+   "what": "day rate rule of thumb"
+  },
+  {
+   "was": "Practical UK uses run from pension projections to mortgage payoff times",
+   "now": "the rule does not fit a repayment mortgage",
+   "what": "rule of 72 and mortgages"
+  },
+  {
+   "was": "Band D falls around 75-110 m²",
+   "now": "bands do not follow floor area",
+   "what": "council tax bands and floor area"
   }
  ]
 }

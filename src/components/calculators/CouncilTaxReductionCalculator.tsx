@@ -27,7 +27,7 @@ const CARE_LEAVER_NOTE: Record<Nation, string> = {
 
 // Discounts apply in turn, each to what is left of the bill: the disabled band reduction, then the
 // single person discount, then Council Tax Reduction at the maximum rate your scheme allows
-function calculate(annualCT: number, nation: Nation, band: string, isSingle: boolean, isStudent: boolean, isDisabled: boolean, isOnBenefits: boolean, ctrPct: number, isCareLeaver: boolean, allDisregarded: boolean, allSmi: boolean) {
+function calculate(annualCT: number, nation: Nation, band: string, isSingle: boolean, isStudent: boolean, isDisabled: boolean, isOnBenefits: boolean, ctrPct: number, incomeOver: number, isCareLeaver: boolean, allDisregarded: boolean, allSmi: boolean) {
   const reasons: string[] = []
   let bill = annualCT
   let exempt = false
@@ -52,7 +52,15 @@ function calculate(annualCT: number, nation: Nation, band: string, isSingle: boo
     }
     if (allDisregarded) { bill *= 0.5; reasons.push('Every adult is disregarded (50% discount)') }
     else if (isSingle) { bill *= 0.75; reasons.push('Only one adult counts (25% discount)') }
-    if (isOnBenefits && ctrPct > 0) { bill -= bill * Math.min(ctrPct, 100) / 100; reasons.push(`Council Tax Reduction at ${Math.min(ctrPct, 100)}% (the maximum; a means test can lower it)`) }
+    if (isOnBenefits && ctrPct > 0) {
+      // The maximum, less 2 6/7% a day (20p in the £1 a week) of weekly income above the applicable amount:
+      // SI 2012/2885 Sch 1 para 3 (pension age, England), WSI 2013/3029 reg 23, SSI 2012/319 reg 14, SSI 2021/249
+      const maximum = bill * Math.min(ctrPct, 100) / 100
+      const award = Math.max(0, maximum - Math.max(0, incomeOver) * 0.2 * 365 / 7)
+      bill -= award
+      if (incomeOver > 0) reasons.push(award > 0 ? `Council Tax Reduction of ${formatCurrency(award)} (the full amount less 20p a week for each £1 of weekly income over your limit)` : 'No Council Tax Reduction, because 20p a week for each £1 of weekly income over your limit comes to more than the bill' + (nation === 'scotland' ? '. In Bands E to H you may still get a smaller one: see the note above' : ''))
+      else reasons.push(`Council Tax Reduction at ${Math.min(ctrPct, 100)}% (the maximum; income, savings or other adults in the home can lower it)`)
+    }
   }
 
   const finalBill = Math.max(0, bill)
@@ -70,14 +78,24 @@ export default function CouncilTaxReductionCalculator() {
   const [allDisregarded, setAllDisregarded] = useState(false)
   const [allSmi, setAllSmi] = useState(false)
   const [band, setBand] = useState('D')
-  const [ctrPct, setCtrPct] = useState('100')
+  const [ctrPct, setCtrPct] = useState('')
+  const [pensionAge, setPensionAge] = useState(false)
+  const [incomeOver, setIncomeOver] = useState('')
 
   const c = parseFloat(ct.replace(/[£,\s]/g, '')) || 0
-  const pct = parseFloat(ctrPct) || 0
+  // One national scheme, with a 100% maximum, for every age in Scotland and Wales and at pension age in England
+  const national = nation !== 'england' || pensionAge
+  const overTyped = parseFloat(incomeOver.replace(/[£,\s]/g, ''))
+  // A blank box is not a 0: leave the reduction out and ask, instead of showing the best case
+  const needsIncome = benefits && national && Number.isNaN(overTyped)
+  const pct = national ? (needsIncome ? 0 : 100) : parseFloat(ctrPct) || 0
+  const over = national ? overTyped || 0 : 0
+  const needsPct = benefits && !national && ctrPct.trim() === ''
+  const bestCase = benefits && !national && pct > 0
   const bands = Object.keys(BAND_RATIOS[nation])
   // Band I exists only in Wales; switching nation away from Wales falls back to Band H
   const activeBand = bands.includes(band) ? band : 'H'
-  const result = useMemo(() => calculate(c, nation, activeBand, single, student, disabled, benefits, pct, careleaver, allDisregarded, allSmi), [c, nation, activeBand, single, student, disabled, benefits, pct, careleaver, allDisregarded, allSmi])
+  const result = useMemo(() => calculate(c, nation, activeBand, single, student, disabled, benefits, pct, over, careleaver, allDisregarded, allSmi), [c, nation, activeBand, single, student, disabled, benefits, pct, over, careleaver, allDisregarded, allSmi])
 
   return (
     <div className="space-y-6">
@@ -85,7 +103,7 @@ export default function CouncilTaxReductionCalculator() {
         <p className="block text-sm font-medium mb-2">Where is the property?</p>
         <div className="grid grid-cols-3 gap-2" role="group" aria-label="Nation">
           {NATIONS.map(n => (
-            <button key={n.id} type="button" onClick={() => setNation(n.id)} aria-pressed={nation === n.id} className={`px-3 py-2.5 rounded-xl text-sm font-medium border ${nation === n.id ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{n.label}</button>
+            <button key={n.id} type="button" onClick={() => { if ((n.id === 'england') !== (nation === 'england')) setIncomeOver(''); setNation(n.id) }} aria-pressed={nation === n.id} className={`px-3 py-2.5 rounded-xl text-sm font-medium border ${nation === n.id ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{n.label}</button>
           ))}
         </div>
       </div>
@@ -100,7 +118,20 @@ export default function CouncilTaxReductionCalculator() {
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={disabled} onChange={(e) => setDisabled(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Disabled resident, and the home has an extra bathroom, kitchen or other room, or extra wheelchair space, that they need (band reduction)</span></label>
         {disabled && <div className="pl-8"><label className="block text-sm font-medium mb-2">Council Tax Band</label><select value={activeBand} onChange={(e) => setBand(e.target.value)} className="w-32 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Council Tax Band">{bands.map(b => <option key={b} value={b}>Band {b}</option>)}</select></div>}
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={benefits} onChange={(e) => setBenefits(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">On a low income or benefits (Council Tax Reduction)</span></label>
-        {benefits && <div className="pl-8"><label className="block text-sm font-medium mb-2">Maximum reduction in your area (%)</label><input type="number" min="0" max="100" value={ctrPct} onChange={(e) => setCtrPct(e.target.value)} className="w-32 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Maximum reduction in your area (%)" /><p className="text-xs text-muted-foreground mt-1">100% for pension-age claimants and in Scotland and Wales. Working-age schemes in England are set by each council, so check yours.</p></div>}
+        {benefits && <div className="pl-8 space-y-3">
+          {nation === 'england' && <div className="grid grid-cols-2 gap-2" role="group" aria-label="Age group for Council Tax Reduction">
+            <button type="button" onClick={() => setPensionAge(false)} aria-pressed={!pensionAge} className={`px-3 py-2.5 rounded-xl text-sm font-medium border ${!pensionAge ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Working age</button>
+            <button type="button" onClick={() => setPensionAge(true)} aria-pressed={pensionAge} className={`px-3 py-2.5 rounded-xl text-sm font-medium border ${pensionAge ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>State Pension age</button>
+          </div>}
+          {national ? (
+            <div><label className="block text-sm font-medium mb-2">Weekly income over your limit (£)</label><input type="text" inputMode="decimal" value={incomeOver} onChange={(e) => setIncomeOver(e.target.value)} className="w-32 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Weekly income over your limit" />
+              <p className="text-xs text-muted-foreground mt-1">{nation === 'england'
+                ? 'The limit for 2026/27 is £238 a week if you are single and £363.25 for a couple, or £256 and £383.35 if you or your partner reached State Pension age before 1 April 2021.'
+                : 'The limit at State Pension age for 2026/27 is £256 a week if you are single and £383.35 for a couple. Working-age limits are lower: ask your council for yours.'} It is higher for carers, severe disability and children. You lose 20p a week of the reduction for each £1 over it. Enter 0 if your income is below it or you get Guarantee Credit. Otherwise savings over £16,000 normally rule you out.{nation === 'scotland' && ' In Bands E to H you can still get a smaller reduction with income of up to £321 a week if you are single without children, or £479 for anyone else, and part of it a little above that. It is not in this figure, so ask your council.'}</p></div>
+          ) : (
+            <div><label className="block text-sm font-medium mb-2">Maximum reduction in your area (%)</label><input type="number" min="0" max="100" value={ctrPct} onChange={(e) => setCtrPct(e.target.value)} className="w-32 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Maximum reduction in your area (%)" /><p className="text-xs text-muted-foreground mt-1">Each council in England sets its own for working-age claims, and many ask everyone to pay a share. Look for Council Tax Reduction or Support on your council's website.</p></div>
+          )}
+        </div>}
         <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={careleaver} onChange={(e) => setCareleaver(e.target.checked)} className="h-5 w-5 rounded border-border" /><span className="text-sm">Care leaver under {nation === 'scotland' ? 26 : 25}, and every other adult in the home is a care leaver or otherwise disregarded</span></label>
       </div>
 
@@ -109,12 +140,13 @@ export default function CouncilTaxReductionCalculator() {
           {result.exempt ? (
             <p className="text-lg font-bold text-green-700 dark:text-green-400">Exempt from Council Tax!</p>
           ) : result.discount > 0 ? (
-            <><p className="text-sm text-muted-foreground">You Pay</p><p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.finalBill)}<wbr />/year</p><p className="text-sm text-muted-foreground mt-1">Saving {formatCurrency(result.discount)} a year &middot; you pay {formatCurrency(result.monthly)} a month over 10 months (you can ask your council for 12)</p></>
+            <><p className="text-sm text-muted-foreground">{!careleaver && bestCase ? 'The least you would pay' : 'You Pay'}</p><p className="text-3xl font-bold text-green-700 dark:text-green-400 mt-1">{formatCurrency(result.finalBill)}<wbr />/year</p><p className="text-sm text-muted-foreground mt-1">Saving {formatCurrency(result.discount)} a year &middot; you pay {formatCurrency(result.monthly)} a month over 10 months (you can ask your council for 12)</p></>
           ) : (
             <><p className="text-sm text-muted-foreground">No discounts apply</p><p className="text-2xl font-bold mt-1">{formatCurrency(c)}<wbr />/year</p></>
           )}
         </div>
         {result.reason && <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground"><p>{result.reason}</p></div>}
+        {(needsPct || needsIncome) && !careleaver && !result.exempt && <div className="rounded-xl border border-orange-300 bg-orange-50 dark:bg-orange-950/40 dark:border-orange-900 p-4 text-sm text-orange-800 dark:text-orange-300" role="alert">Council Tax Reduction is not in this figure yet. {needsPct ? 'Enter the maximum your council gives, or choose State Pension age.' : 'Enter how far your weekly income is over your limit, or 0 if it is below it.'}</div>}
       </div>
     </div>
   )
