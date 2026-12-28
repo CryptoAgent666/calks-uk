@@ -1,11 +1,10 @@
 import { useState, useMemo } from 'react'
 import { BMI_LOW, BMI_TOP, BMI_TOP_LOWER, stLb, weightAtBmi } from '@/data/healthy-weight'
+import { ACTIVITY_KEYS, ACTIVITY_LEVELS, type ActivityLevel } from '@/data/activity-levels'
 
 type Goal = 'lose' | 'maintain' | 'gain'
 type Gender = 'male' | 'female'
-type Activity = 'sedentary' | 'light' | 'moderate' | 'active' | 'very_active'
 
-const ACTIVITY_MULT: Record<Activity, number> = { sedentary: 1.2, light: 1.375, moderate: 1.55, active: 1.725, very_active: 1.9 }
 const GOAL_ADJ: Record<Goal, number> = { lose: -500, maintain: 0, gain: 500 }
 
 // Protein set by bodyweight. Working figures between the 0.75 g/kg UK RNI and the 1.6 g/kg
@@ -23,17 +22,17 @@ const REFEEDING_RISK_BMI = 16
 // above BMI 30 and 65% above BMI 50. Using the weight at BMI 30 gives a similar cut without a sudden step.
 const PROTEIN_TOP_BMI = 30
 
-function calculate(gender: Gender, age: number, height: number, weight: number, activity: Activity, goal: Goal) {
+function calculate(gender: Gender, age: number, height: number, weight: number, activity: ActivityLevel, goal: Goal) {
   // Mifflin-St Jeor (1990)
   let bmr: number
   if (gender === 'male') bmr = 10 * weight + 6.25 * height - 5 * age + 5
   else bmr = 10 * weight + 6.25 * height - 5 * age - 161
 
-  const tdee = bmr * ACTIVITY_MULT[activity]
+  const tdee = bmr * ACTIVITY_LEVELS[activity].pal
   const targetCals = Math.round(tdee + GOAL_ADJ[goal])
   const bmi = weight / (height / 100) ** 2
 
-  const proteinPerKg = goal === 'maintain' && activity === 'sedentary' ? SEDENTARY_MAINTAIN_PROTEIN_PER_KG : PROTEIN_PER_KG[goal]
+  const proteinPerKg = goal === 'maintain' && activity === 'less' ? SEDENTARY_MAINTAIN_PROTEIN_PER_KG : PROTEIN_PER_KG[goal]
   const proteinWeight = Math.min(weight, weightAtBmi(PROTEIN_TOP_BMI, height))
   const proteinCals = proteinWeight * proteinPerKg * 4
   const fatCals = targetCals * FAT_SHARE
@@ -62,7 +61,7 @@ export default function MacroCalculator() {
   const [age, setAge] = useState('30')
   const [height, setHeight] = useState('175')
   const [weight, setWeight] = useState('80')
-  const [activity, setActivity] = useState<Activity>('moderate')
+  const [activity, setActivity] = useState<ActivityLevel>('average')
   const [goal, setGoal] = useState<Goal>('maintain')
 
   const a = parseInt(age) || 0
@@ -83,8 +82,10 @@ export default function MacroCalculator() {
         <div><label className="block text-sm font-medium mb-2">Age</label><input type="number" min="18" max="90" value={age} onChange={(e) => setAge(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Age" /></div>
         <div><label className="block text-sm font-medium mb-2">Height (cm)</label><input type="number" min="100" max="250" value={height} onChange={(e) => setHeight(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Height (cm)" /></div>
         <div><label className="block text-sm font-medium mb-2">Weight (kg)</label><input type="number" min="30" max="250" value={weight} onChange={(e) => setWeight(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Weight (kg)" /></div>
-        <div className="col-span-2 sm:col-span-1"><label className="block text-sm font-medium mb-2">Activity</label><select value={activity} onChange={(e) => setActivity(e.target.value as Activity)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Activity"><option value="sedentary">Sedentary</option><option value="light">Light (1-3x/wk)</option><option value="moderate">Moderate (3-5x/wk)</option><option value="active">Active (6-7x/wk)</option><option value="very_active">Very Active</option></select></div>
-        <div className="col-span-2 sm:col-span-1"><label className="block text-sm font-medium mb-2">Goal</label><select value={goal} onChange={(e) => setGoal(e.target.value as Goal)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Goal"><option value="lose">Lose Weight (-500 cal)</option><option value="maintain">Maintain Weight</option><option value="gain">Gain Weight (+500 cal)</option></select></div>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div><label className="block text-sm font-medium mb-2">Activity</label><select value={activity} onChange={(e) => setActivity(e.target.value as ActivityLevel)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Activity">{ACTIVITY_KEYS.map((k) => <option key={k} value={k}>{ACTIVITY_LEVELS[k].label}</option>)}</select><p className="text-xs text-muted-foreground mt-1">{ACTIVITY_LEVELS[activity].hint}</p></div>
+        <div><label className="block text-sm font-medium mb-2">Goal</label><select value={goal} onChange={(e) => setGoal(e.target.value as Goal)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Goal"><option value="lose">Lose Weight (-500 cal)</option><option value="maintain">Maintain Weight</option><option value="gain">Gain Weight (+500 cal)</option></select></div>
       </div>
 
       {!valid && (
@@ -106,8 +107,8 @@ export default function MacroCalculator() {
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Daily Target</p>
-            <p className="text-3xl font-bold text-primary mt-1">{result.targetCals} kcal</p>
-            <p className="text-sm text-muted-foreground mt-1">TDEE: {result.tdee} &middot; BMR: {result.bmr}</p>
+            <p className="text-3xl font-bold text-primary mt-1">{result.targetCals.toLocaleString('en-GB')} kcal</p>
+            <p className="text-sm text-muted-foreground mt-1">TDEE: {result.tdee.toLocaleString('en-GB')} &middot; BMR: {result.bmr.toLocaleString('en-GB')}</p>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-red-100 dark:bg-red-950 p-4 text-center"><p className="text-xs text-muted-foreground">Protein ({result.protein.pct}%)</p><p className="text-2xl font-bold text-red-700 dark:text-red-400">{result.protein.grams}g</p><p className="text-xs text-muted-foreground">{result.proteinPerKg} g/kg &middot; {result.protein.cals} kcal</p></div>
@@ -132,7 +133,7 @@ export default function MacroCalculator() {
         <p>For adults only. Do not use this if you are pregnant or breastfeeding, or have or have had an eating disorder. Talk to a GP first if you have kidney disease or another medical condition, or take medicine for diabetes or blood pressure: eating less, or fewer carbohydrates, can mean your dose needs to change, and with insulin or tablets such as gliclazide it can cause a hypo.</p>
         <p>Beat, the eating disorder charity, has confidential helplines: 0808 801 0677 (England), 0808 801 0432 (Scotland), 0808 801 0433 (Wales) and 0808 801 0434 (Northern Ireland).</p>
       </div>
-      <p className="text-xs text-muted-foreground">Calories use the Mifflin-St Jeor equation. Protein is set by bodyweight at 1.0 to 1.6 g/kg, a working figure rather than an official target; fat is 30% of calories and carbohydrate takes the rest.</p>
+      <p className="text-xs text-muted-foreground">Calories use the Mifflin-St Jeor equation times an activity level based on SACN's figures, {ACTIVITY_LEVELS[activity].pal} for this setting. Protein is set by bodyweight at 1.0 to 1.6 g/kg, a working figure rather than an official target; fat is 30% of calories and carbohydrate takes the rest.</p>
     </div>
   )
 }

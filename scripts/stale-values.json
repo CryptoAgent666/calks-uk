@@ -14209,6 +14209,51 @@
    "was": "so the disposals go on a tax return even if no tax is due",
    "now": "only for people registered for Self Assessment",
    "what": "reporting crypto disposals"
+  },
+  {
+   "was": "running from 1.2 for sedentary through 1.375 for lightly active",
+   "now": "the levels are from SACN",
+   "what": "activity levels"
+  },
+  {
+   "was": "by an activity factor between 1.2 for sedentary and 1.9 for extra active",
+   "now": "the levels are from SACN",
+   "what": "activity levels"
+  },
+  {
+   "was": "multiplied by an activity factor of 1.2 for sedentary, 1.375 for lightly active",
+   "now": "the levels are from SACN",
+   "what": "activity levels"
+  },
+  {
+   "was": "sedentary: 1.2, light: 1.375",
+   "now": "the levels are in activity-levels.ts",
+   "what": "activity levels"
+  },
+  {
+   "was": "who trains moderately needs about 2,760 kcal",
+   "now": "the sum with the SACN level",
+   "what": "calories example"
+  },
+  {
+   "was": "training moderately lands at about 2,760 kcal",
+   "now": "the sum with the SACN level",
+   "what": "calories example"
+  },
+  {
+   "was": "A lightly active woman of 40 who is 75 kg and 165 cm uses about 1,950 kcal",
+   "now": "the sum with the SACN level",
+   "what": "calories example"
+  },
+  {
+   "was": "15p per £100 for office and management staff",
+   "now": "no starting rate: the reader types the one on a quote",
+   "what": "employers liability rate"
+  },
+  {
+   "was": "an example rate of 15p per £100 for office staff",
+   "now": "no starting rate: the reader types the one on a quote",
+   "what": "employers liability rate"
   }
  ]
 }

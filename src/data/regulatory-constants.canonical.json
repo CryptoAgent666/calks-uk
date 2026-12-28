@@ -57210,7 +57210,7 @@
     },
     {
       "key": "employers_liability_example_rates",
-      "value": "0.15 office / 1.80 site trades / 4.50 roofers",
+      "value": "1.80 site trades / 4.50 roofers",
       "unit": "GBP per 100 GBP of wages",
       "law": "Archdesk",
       "theme": "insurance",
@@ -57226,7 +57226,7 @@
       "source_url": "https://archdesk.com/glossary/employers-liability-insurance",
       "status": "current",
       "change_frequency": "irregular",
-      "note": "Examples only: the reader types the rate from a quote. Swoop example premiums in the same tool.",
+      "note": "Examples to pick only: the tool starts with an empty rate and the reader types the one on a quote. The 0.15 for office staff was taken out on 28 December 2026. Swoop example premiums in the same tool.",
       "verified": "2026-12-27",
       "confidence": "medium"
     },
@@ -57408,7 +57408,7 @@
     },
     {
       "key": "sacn_physical_activity_levels",
-      "value": "1.49 less active / 1.63 middle / 1.78 more active",
+      "value": "1.49 less active / 1.63 middle / 1.78 more active / 1.89 = 1.49 + 0.4 / 2.09 = 1.49 + 0.6",
       "unit": "times BMR",
       "law": "SACN Dietary Reference Values for Energy 2011",
       "theme": "health",
@@ -57417,13 +57417,17 @@
         "prose"
       ],
       "used_by": [
+        "src/data/activity-levels.ts",
         "src/components/calculators/CalorieCalculator.tsx",
-        "src/data/calculator-content.ts"
+        "src/components/calculators/MacroCalculator.tsx",
+        "src/components/calculators/WeightLossCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
       ],
       "source_url": "https://assets.publishing.service.gov.uk/media/5a7edb37ed915d74e33f2d8f/SACN_Dietary_Reference_Values_for_Energy.pdf",
       "status": "current",
-      "note": "Shown beside the older activity factors, which the tool keeps.",
-      "verified": "2026-12-27",
+      "note": "Paragraphs S43, 24, 126 and table 13. The only factors in the calorie, macro and weight loss tools since 28 December 2026. Building work: FAO/WHO/UNU Human energy requirements, table 5.3, 1.70 to 1.99.",
+      "verified": "2026-12-28",
       "confidence": "high"
     },
     {

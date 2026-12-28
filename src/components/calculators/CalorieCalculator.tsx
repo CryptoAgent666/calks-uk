@@ -1,22 +1,18 @@
 import { useState, useMemo } from 'react'
 import { stLbToKg } from '@/data/weight-units'
+import { ACTIVITY_KEYS, ACTIVITY_LEVELS, type ActivityLevel } from '@/data/activity-levels'
 
 import { stLb, ftInBoxes, stLbBoxes, metricBox } from '@/data/healthy-weight'
 
 type Gender = 'male' | 'female'
-type Activity = 'sedentary' | 'light' | 'moderate' | 'active' | 'veryActive'
 
-const ACTIVITY_MULTIPLIERS: Record<Activity, number> = {
-  sedentary: 1.2, light: 1.375, moderate: 1.55, active: 1.725, veryActive: 1.9,
-}
-
-function calculate(gender: Gender, age: number, heightCm: number, weightKg: number, activity: Activity) {
+function calculate(gender: Gender, age: number, heightCm: number, weightKg: number, activity: ActivityLevel) {
   // Mifflin-St Jeor
   let bmr: number
   if (gender === 'male') bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5
   else bmr = 10 * weightKg + 6.25 * heightCm - 5 * age - 161
 
-  const tdee = bmr * ACTIVITY_MULTIPLIERS[activity]
+  const tdee = bmr * ACTIVITY_LEVELS[activity].pal
 
   const loseSlow = Math.round(tdee - 250)
   const loseFast = Math.round(tdee - 500)
@@ -31,8 +27,6 @@ function calculate(gender: Gender, age: number, heightCm: number, weightKg: numb
   const underweight = !under18 && bmi < 18.5
 
   return {
-    // Physical activity levels: SACN, Dietary Reference Values for Energy (2011), quartiles and median
-    sacn: [1.49, 1.63, 1.78].map((pal) => Math.round(bmr * pal).toLocaleString('en-GB')), factor: ACTIVITY_MULTIPLIERS[activity],
     bmr: Math.round(bmr), tdee: Math.round(tdee),
     loseSlow, loseFast,
     gain: Math.round(tdee + 500),
@@ -50,7 +44,7 @@ export default function CalorieCalculator() {
   const [heightIn, setHeightIn] = useState('9')
   const [weightSt, setWeightSt] = useState('11')
   const [weightLb, setWeightLb] = useState('11')
-  const [activity, setActivity] = useState<Activity>('moderate')
+  const [activity, setActivity] = useState<ActivityLevel>('average')
 
   const a = parseInt(age) || 0
   const metric = unit === 'metric'
@@ -103,13 +97,10 @@ export default function CalorieCalculator() {
 
       <div>
         <label className="block text-sm font-medium mb-2">Activity Level</label>
-        <select value={activity} onChange={(e) => setActivity(e.target.value as Activity)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Activity Level">
-          <option value="sedentary">Sedentary (office job, little exercise)</option>
-          <option value="light">Lightly Active (1-3 days/week)</option>
-          <option value="moderate">Moderately Active (3-5 days/week)</option>
-          <option value="active">Very Active (6-7 days/week)</option>
-          <option value="veryActive">Extra Active (athlete / physical job)</option>
+        <select value={activity} onChange={(e) => setActivity(e.target.value as ActivityLevel)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Activity Level">
+          {ACTIVITY_KEYS.map((k) => <option key={k} value={k}>{ACTIVITY_LEVELS[k].label}</option>)}
         </select>
+        <p className="text-xs text-muted-foreground mt-1">{ACTIVITY_LEVELS[activity].hint}</p>
       </div>
 
       {result && (
@@ -120,7 +111,7 @@ export default function CalorieCalculator() {
             <p className="text-sm text-muted-foreground mt-1">{Math.round(result.tdee * 4.184).toLocaleString('en-GB')} kJ. BMR: {result.bmr.toLocaleString('en-GB')} kcal</p>
           </div>
           {!result.under18 && (
-            <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">As a check, SACN, which advises the government on nutrition, uses BMR times 1.49 for less active adults, 1.63 for the middle and 1.78 for more active ones. For you that is {result.sacn[0]}, {result.sacn[1]} or {result.sacn[2]} kcal a day.{result.factor < 1.49 ? ' Your activity setting is lower than any of these, so the figure above may be too low for you.' : ''}</p>
+            <p className="rounded-xl border border-border p-4 text-sm text-muted-foreground">This is your resting use times {ACTIVITY_LEVELS[activity].pal}, based on figures from SACN, which advises the government on nutrition. People with the same habits can differ by about 15% either way, so use it as a start: weigh yourself for two to three weeks and adjust. If illness or age keeps you from moving much, you may need less than the lowest setting.</p>
           )}
           {result.under18 ? (
             <div className="rounded-xl bg-orange-100 dark:bg-orange-950 p-4 text-sm text-orange-800 dark:text-orange-300" role="alert">
