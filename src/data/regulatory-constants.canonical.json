@@ -42092,28 +42092,6 @@
       "verify_method": "calkcheck round 23 2026-12-02, checked at source"
     },
     {
-      "key": "protein_cost_per_50g_2026_12",
-      "value": "lentils £0.55-0.85, chicken £1.30-1.80, whey £1.75-2.50, eggs about £2.30",
-      "unit": "GBP (indicative)",
-      "law": "Supermarket listings via trolley.co.uk",
-      "theme": "health",
-      "surfaces": [
-        "prose"
-      ],
-      "used_by": [
-        "src/data/calculator-content.ts"
-      ],
-      "source_url": "https://www.trolley.co.uk/",
-      "status": "current",
-      "change_frequency": "annual",
-      "note": "",
-      "official_value": "lentils £0.55-0.85, chicken £1.30-1.80, whey £1.75-2.50, eggs about £2.30",
-      "confidence": "high",
-      "changes_next_fy": "",
-      "verified_date": "2026-12-02",
-      "verify_method": "calkcheck round 23 2026-12-02, checked at source"
-    },
-    {
       "key": "ons_uk_house_price_annual_change_oct_2026",
       "value": "1.1",
       "unit": "%",
@@ -51212,8 +51190,8 @@
     },
     {
       "key": "wraparound_extension_rate_2026",
-      "value": "2300 to 2900",
-      "unit": "£ per m², before VAT, fees and kitchen",
+      "value": "2000 to 2800",
+      "unit": "GBP per m2, VAT INCLUDED, without kitchen or fees",
       "law": "BestBuilders, 12 December 2026",
       "theme": "building",
       "surfaces": [
@@ -51225,15 +51203,16 @@
         "src/data/calculator-content.ts",
         "src/data/faqs.ts"
       ],
-      "source_url": "https://www.bestbuilders.co.uk/guides/costs/house-extension-cost-per-m2-uk",
+      "source_url": "https://www.bestbuilders.co.uk/guides/costs/extension-build-cost-per-m2-august-2026-uk",
       "status": "current",
       "change_frequency": "annual",
-      "note": "The tool uses 2,600. The older £2,800 to £3,500 already includes VAT.",
-      "official_value": "2300 to 2900",
+      "note": "BestBuilders rates include VAT, so they must not be used as the tool rate before VAT. The tool uses 2,400 (Checkatrade average for house extensions).",
+      "official_value": "2000 to 2800",
       "confidence": "medium",
       "changes_next_fy": "",
-      "verified_date": "2026-12-25",
-      "verify_method": "calkcheck 2026-12-25 r34"
+      "verified_date": "2026-12-29",
+      "verify_method": "calkcheck round 52, checked at source",
+      "verified": "2026-12-29"
     },
     {
       "key": "stair_limits_scotland",
@@ -63429,10 +63408,396 @@
       "next_change": "October 2027",
       "verified": "2026-12-29",
       "confidence": "high"
+    },
+    {
+      "key": "double_storey_extension_rate_checkatrade_2026",
+      "value": "1900",
+      "unit": "GBP per m2 before VAT, average for standard quality (1,650 to 2,150)",
+      "law": "Checkatrade double-storey extension guide, August 2026",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ExtensionCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.checkatrade.com/blog/cost-guides/cost-double-storey-extension/",
+      "status": "current",
+      "change_frequency": "yearly",
+      "note": "Checkatrade blocks automated reading: read through search results.",
+      "verified": "2026-12-29",
+      "confidence": "medium"
+    },
+    {
+      "key": "house_extension_rate_range_checkatrade_2026",
+      "value": "1800 to 3000, average 2400",
+      "unit": "GBP per m2 before VAT",
+      "law": "Checkatrade house extension cost guide, December 2026",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ExtensionCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.checkatrade.com/blog/cost-guides/house-extension-cost/",
+      "status": "current",
+      "change_frequency": "yearly",
+      "note": "PUBLISHED_RANGE, shown under the total.",
+      "verified": "2026-12-29",
+      "confidence": "medium"
+    },
+    {
+      "key": "extension_professional_fees_vat",
+      "value": "20",
+      "unit": "% whatever the rate on the building work",
+      "law": "VAT Notice 708, paragraph 8.4",
+      "theme": "tax",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ExtensionCostCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/buildings-and-construction-vat-notice-708",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "extension_permitted_development_by_type",
+      "value": "two storeys 3 m back and 7 m from the boundary opposite (England, NI), 4 m ground / 3 m above and 10.5 m (Wales), 10 m from any boundary (Scotland); side 4 m high and half the width of the house (England, NI), 50% wider (Wales), 4 m high, eaves 3 m, footprint (Scotland)",
+      "unit": "rule",
+      "law": "GPDO Class A guidance; Wales extensions page; Scottish circular 1/2024; SR 2015/70",
+      "theme": "building",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/ExtensionCostCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/permitted-development-rights-for-householders-technical-guidance",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "stair_rises_in_one_flight",
+      "value": "16 in Scotland and Northern Ireland; 36 and then a turn in England and Wales",
+      "unit": "rises",
+      "law": "Scottish Domestic Handbook April 2026, 4.3.4; NI Technical Booklet H, 3.16; ADK 1.17",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/StaircaseCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.scot/publications/building-standards-technical-handbook-domestic-april-2026-pdf/",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "maxRises.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "nhs_scotland_full_time_hours",
+      "value": "36",
+      "unit": "hours a week from 1 April 2026 (37.5 in the rest of the UK)",
+      "law": "PCS(AFC)2026/2",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NightShiftCalculator.tsx",
+        "src/components/calculators/NHSPayCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.publications.scot.nhs.uk/files/pcs-afc-2026-02.pdf",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "police_unsocial_hours_hourly_basis",
+      "value": "6/125200 of annual pay an hour (10% on a 40-hour week)",
+      "unit": "rule",
+      "law": "Home Office circular 011/2026, Annex U",
+      "theme": "pay",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/NightShiftCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/circular-0112026-police-remuneration",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Night shift page: use 40 hours for the police.",
+      "verified": "2026-12-29",
+      "confidence": "medium"
+    },
+    {
+      "key": "landlord_epc_c_plan_2030",
+      "value": "band C or equivalent by 1 October 2030, up to 10,000 GBP a home (10% of value under 100,000)",
+      "unit": "plan, not law",
+      "law": "Government response of 21 January 2026, updated 19 October 2026",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/consultations/improving-the-energy-performance-of-privately-rented-homes-2025-update/outcome/improving-the-energy-performance-of-privately-rented-homes-government-response-html",
+      "status": "current",
+      "change_frequency": "watch",
+      "next_change": "2027 regulations",
+      "note": "England and Wales.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "employer_training_spend_trainee_wages_share",
+      "value": "49",
+      "unit": "% of training spend that is the wages of trainees (26.2bn of 53.0bn)",
+      "law": "Employer Skills Survey 2024, Table 7-13",
+      "theme": "employment",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://assets.publishing.service.gov.uk/media/6a1eef8d050971fbebf3bd92/Employer_Skills_Survey_2024_UK_report.pdf",
+      "status": "current",
+      "change_frequency": "2 years",
+      "note": "1,700 a head less that share is about 870.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "public_sector_employer_pension_median_2024",
+      "value": "27 for men, 26 for women",
+      "unit": "% of qualifying earnings",
+      "law": "ONS, Employee workplace pensions, 10 March 2026",
+      "theme": "pension",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/workplacepensions/bulletins/annualsurveyofhoursandearningspensiontables/latest",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "March 2027",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "qs_supplies_radiator_factors",
+      "value": "single glazing +40, triple -15, new build -30, older poorly insulated +20, Victorian or pre-1920s +50, north-facing +10 to 15, exposed +15",
+      "unit": "%",
+      "law": "QS Supplies BTU guide, 20 May 2026",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RadiatorBTUCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.qssupplies.co.uk/btu-calculator-how-to-size-your-radiator-for-any-room.html",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "GLAZING_FACTORS, INSULATION_FACTORS.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "stelrad_green_compact_600_outputs",
+      "value": "Type 11 3,345, Type 21 4,590, Type 22 5,911 BTU/h at 1,000 mm",
+      "unit": "BTU/h at delta T50, 600 mm high",
+      "law": "Stelrad Green Compact data sheet",
+      "theme": "energy",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RadiatorBTUCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.stelrad.com/",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "RADIATORS holds every length. Read from the Green Compact PDF data sheet; the shop link in report D opens another product.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "concrete_volume_batching_limit",
+      "value": "ST1, ST2 and ST3 (C15) only",
+      "unit": "rule",
+      "law": "BS 8500-2 standardised prescribed concrete, as reproduced by Pavingexpert (Table 5)",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ConcreteCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://pavingexpert.com/concmix1",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "1:2:4 by volume with 32.5 cement is between C10 and C15, not C20.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "idf_waist_south_asian_men",
+      "value": "90",
+      "unit": "cm (94 for Europid men, 80 for all women)",
+      "law": "WHO waist report 2011, Table A2 (International Diabetes Federation)",
+      "theme": "health",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/WaistHipRatioCalculator.tsx"
+      ],
+      "source_url": "https://apps.who.int/iris/bitstream/handle/10665/44583/9789241501491_eng.pdf",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "overIdfAsian.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "protein_range_losing_weight",
+      "value": "1.2 to 1.6",
+      "unit": "g per kg a day, on no more than the weight at a BMI of 30",
+      "law": "Leidy et al. 2015; PENG table 3.10 and a review of protein in obesity for the BMI limit",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ProteinIntakeCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:25926512&resultType=core",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "No range under a BMI of 18.5.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "macro_protein_by_goal",
+      "value": "1.2 to lose, maintain or gain; 1.6 to build muscle",
+      "unit": "g per kg a day",
+      "law": "Site choice; Morton et al. 2018 for 1.6 with resistance training",
+      "theme": "health",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/MacroCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:28698222&resultType=core",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "PROTEIN_PER_KG.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "highway_code_sleepy_driver",
+      "value": "stop in a safe place, not in an emergency area or on a hard shoulder of a motorway",
+      "unit": "rule",
+      "law": "Highway Code rule 91",
+      "theme": "motoring",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/the-highway-code/rules-for-drivers-and-motorcyclists-89-to-102",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "us_kids_shoe_size_rule",
+      "value": "UK size plus half, starting again at 1 after 13.5",
+      "unit": "rule",
+      "law": "Clarks and Nike children charts",
+      "theme": "tools",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/ShoeSizeConverter.tsx"
+      ],
+      "source_url": "https://www.nike.com/gb/size-fit/kids-footwear",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "childUs.",
+      "verified": "2026-12-29",
+      "confidence": "high"
+    },
+    {
+      "key": "footing_minimum_thickness",
+      "value": "150",
+      "unit": "mm",
+      "law": "Approved Document A",
+      "theme": "building",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/ConcreteCalculator.tsx"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/structure-approved-document-a",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "maybeCm: a warning below 100 mm.",
+      "verified": "2026-12-29",
+      "confidence": "high"
     }
   ],
   "status_summary": {
-    "current": 2756,
+    "current": 2774,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

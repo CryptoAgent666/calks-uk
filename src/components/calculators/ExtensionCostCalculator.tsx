@@ -3,9 +3,9 @@ import { formatCurrency } from '@/utils'
 
 // Rates per m² of total floor area, before VAT. Checkatrade house extension cost guide, table last
 // updated December 2026: £1,800-£3,000 per m² for single-storey and side extensions, and £108,000-£180,000
-// for a 60 m² two-storey (so the double-storey rate here is at the low end). Wrap-around: BestBuilders
-// cost per m² guide, 12 December 2026, £2,300-£2,900 per m² for a standard build, without kitchen or fees.
-// Its older wrap-around guide (£2,800-£3,500) already includes VAT, so it must not be used here. Kitchen and bathroom sit in Checkatrade's
+// for a 60 m² two-storey, average £2,400 per m² (used here for a wrap-around). Double-storey: £1,900 is the
+// average for standard quality in its double-storey guide, August 2026 (£1,650-£2,150). BestBuilders' wrap-around
+// rates include VAT, so they must not be used here. Kitchen and bathroom sit in Checkatrade's
 // add-on ranges (£15k-£35k and £5.5k-£9k, December 2026).
 // Fees and contingency: BestBuilders extension cost per m² guide, 2026: fees commonly 8-15% of build
 // cost, contingency 10-15% for a straightforward extension.
@@ -22,37 +22,58 @@ const VAT_OPTIONS: Record<string, { rate: number; label: string }> = {
 // England: SI 2026/1192, in force 8 December 2026 (up 3.5% on 1 April 2027). Wales: fees from 1 December 2025
 // (£630 from 1 April 2027). Scotland: planning circular 1/2026. Northern Ireland: Fees Regulations as amended 2025.
 type Nation = 'england' | 'wales' | 'scotland' | 'ni'
-const NATIONS: Record<Nation, { name: string; fee: number; rule: string }> = {
-  england: { name: 'England', fee: 575, rule: 'A single-storey rear extension can go 4 m back on a detached house or 3 m on any other without a planning application, or 8 m and 6 m with prior approval (£310). The work needs building regulations approval.' },
-  wales: { name: 'Wales', fee: 585, rule: 'A single-storey rear extension can go 4 m back without a planning application. The work needs building regulations approval.' },
-  scotland: { name: 'Scotland', fee: 371, rule: 'Within 1 m of a boundary, a single-storey extension can go 3 m back on a terraced house or 4 m on any other without a planning application. You must have a building warrant before work starts: starting without one is an offence.' },
-  ni: { name: 'Northern Ireland', fee: 347, rule: 'A single-storey rear extension can go 4 m back on a detached house or 3 m on any other without a planning application. The work needs building control approval from the council.' },
+const NATIONS: Record<Nation, { name: string; fee: number; rule: string; double: string; side: string; wrap: string; approval: string }> = {
+  england: { name: 'England', fee: 575, rule: 'A single-storey rear extension can go 4 m back on a detached house or 3 m on any other without a planning application, or 8 m and 6 m with prior approval (£310).',
+    double: 'A rear extension of more than one storey can go 3 m back without a planning application, if it stays at least 7 m from the boundary behind the house.',
+    side: 'A side extension needs no planning application if it is single storey, no more than 4 m high and no wider than half the original house. A side return that fills the corner beside a rear projection must also keep to the rear limit: 4 m back on a detached house or 3 m on any other, or 8 m and 6 m with prior approval (£310).',
+    wrap: 'The side and rear limits both apply: single storey, no more than 4 m high, 4 m back on a detached house or 3 m on any other (8 m and 6 m with prior approval, £310), and no wider in total than half the original house. One that runs across the whole rear needs a planning application.',
+    approval: 'The work needs building regulations approval.' },
+  wales: { name: 'Wales', fee: 585, rule: 'A single-storey rear extension can go 4 m back without a planning application.',
+    double: 'A rear extension of more than one storey can go 4 m back at ground level and 3 m above without a planning application, if it stays at least 10.5 m from the rear boundary.',
+    side: 'A single-storey side extension needs no planning application if it is no more than 4 m high and makes the house no more than 50% wider than the original.',
+    wrap: 'The side and rear limits both apply: single storey, no more than 4 m high, 4 m back, and the house no more than 50% wider than the original.',
+    approval: 'The work needs building regulations approval.' },
+  scotland: { name: 'Scotland', fee: 371, rule: 'Within 1 m of a boundary, a single-storey extension can go 3 m back on a terraced house or 4 m on any other without a planning application.',
+    double: 'An extension of more than one storey needs a planning application unless every part is at least 10 m from the boundaries.',
+    side: 'A single-storey side extension needs no planning application if it is no more than 4 m high, with eaves up to 3 m, and no larger in footprint than the original house.',
+    wrap: 'A single-storey wrap-around can be up to 4 m high, with eaves up to 3 m, and no larger in footprint than the original house. Within 1 m of a boundary it can go 3 m back on a terraced house or 4 m on any other without a planning application.',
+    approval: 'You must have a building warrant before work starts: starting without one is an offence.' },
+  ni: { name: 'Northern Ireland', fee: 347, rule: 'A single-storey rear extension can go 4 m back on a detached house or 3 m on any other without a planning application.',
+    double: 'A rear extension of more than one storey can go 3 m back without a planning application, if it stays at least 7 m from the boundary behind the house.',
+    side: 'A side extension needs no planning application if it is single storey, no more than 4 m high and no wider than half the original house.',
+    wrap: 'The side and rear limits both apply: single storey, no more than 4 m high, 4 m back on a detached house or 3 m on any other, and no wider in total than half the original house. One that runs across the whole rear needs a planning application.',
+    approval: 'The work needs building control approval from the council.' },
 }
+const RULE_FOR = { single_rear: 'rule', double_rear: 'double', side: 'side', wrap_around: 'wrap' } as const
 const DEFAULT_UPLIFT = '8'
+const PUBLISHED_RANGE = [1_800, 3_000] // Checkatrade, December 2026, per m² before VAT
 
 type ExtType = 'single_rear' | 'double_rear' | 'side' | 'wrap_around'
 const EXT_TYPES: Record<ExtType, { name: string; costPerSqm: number; description: string }> = {
   single_rear: { name: 'Single-Storey Rear', costPerSqm: 2200, description: 'Kitchen/dining extension' },
-  double_rear: { name: 'Double-Storey Rear', costPerSqm: 1800, description: 'Ground + first floor' },
+  double_rear: { name: 'Double-Storey Rear', costPerSqm: 1900, description: 'Ground + first floor' },
   side: { name: 'Side Return', costPerSqm: 2500, description: 'Infill side passage' },
-  wrap_around: { name: 'Wrap-Around', costPerSqm: 2600, description: 'Side + rear combined' },
+  wrap_around: { name: 'Wrap-Around', costPerSqm: 2400, description: 'Side + rear combined' },
 }
 
-function calculate(type: ExtType, sqm: number, propertyValue: number, hasKitchen: boolean, hasBathroom: boolean, upliftPct: number, vatRate: number, planningFee: number) {
+function calculate(type: ExtType, sqm: number, propertyValue: number, hasKitchen: boolean, hasBathroom: boolean, upliftPct: number, vatRate: number, planningFee: number, costPerSqm = EXT_TYPES[type].costPerSqm) {
   const info = EXT_TYPES[type]
-  const baseCost = sqm * info.costPerSqm
+  const baseCost = sqm * costPerSqm
   const kitchenCost = hasKitchen ? 15_000 : 0
   const bathroomCost = hasBathroom ? 8_000 : 0
   const professionalFees = baseCost * PROFESSIONAL_FEES // architect, structural engineer, building regs
   const contingency = baseCost * CONTINGENCY
   const subtotal = baseCost + kitchenCost + bathroomCost + professionalFees + contingency
-  const vat = subtotal * vatRate
+  // Fees carry 20% whatever the rate on the work: VAT Notice 708, paragraph 8.4
+  const feeVat = professionalFees * 0.2
+  const workVat = (subtotal - professionalFees) * vatRate
+  const vat = workVat + feeVat
   const totalCost = subtotal + vat + planningFee // the council's fee carries no VAT
 
   const valueAdded = propertyValue * (upliftPct / 100)
   const roi = totalCost > 0 ? ((valueAdded - totalCost) / totalCost) * 100 : 0
 
-  return { baseCost, kitchenCost, bathroomCost, professionalFees, contingency, subtotal, vat, totalCost, valueAdded, roi, info }
+  return { baseCost, kitchenCost, bathroomCost, professionalFees, contingency, subtotal, vat, workVat, feeVat, totalCost, valueAdded, roi, info }
 }
 
 export default function ExtensionCostCalculator() {
@@ -72,6 +93,8 @@ export default function ExtensionCostCalculator() {
   const vatRate = VAT_OPTIONS[vatKey].rate
   const planningFee = needsPlanning ? NATIONS[nation].fee : 0
   const result = useMemo(() => calculate(type, s, v, kitchen, bathroom, u, vatRate, planningFee), [type, s, v, kitchen, bathroom, u, vatRate, planningFee])
+  // The same extension at both ends of the published range, to the nearest £1,000
+  const [low, high] = PUBLISHED_RANGE.map((rate) => Math.round(calculate(type, s, v, kitchen, bathroom, u, vatRate, planningFee, rate).totalCost / 1000) * 1000)
   const selectClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
   return (
@@ -108,6 +131,7 @@ export default function ExtensionCostCalculator() {
           <div className="rounded-2xl bg-destructive/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Estimated Total Cost</p>
             <p className="text-3xl font-bold text-destructive mt-1">{formatCurrency(result.totalCost)}</p>
+            <p className="text-sm text-muted-foreground mt-1">About {formatCurrency(low)} to {formatCurrency(high)} at Checkatrade's range of £1,800 to £3,000 per m²</p>
           </div>
           <table className="w-full text-sm">
             <tbody>
@@ -116,20 +140,23 @@ export default function ExtensionCostCalculator() {
               {result.bathroomCost > 0 && <tr className="border-b border-border/50"><td className="py-2">Bathroom</td><td className="text-right tabular-nums">{formatCurrency(result.bathroomCost)}</td></tr>}
               <tr className="border-b border-border/50"><td className="py-2">Professional Fees (~12% of build)</td><td className="text-right tabular-nums">{formatCurrency(result.professionalFees)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-2">Contingency (10% of build)</td><td className="text-right tabular-nums">{formatCurrency(result.contingency)}</td></tr>
-              {result.vat > 0 && <tr className="border-b border-border/50"><td className="py-2">VAT at {vatRate * 100}%</td><td className="text-right tabular-nums">{formatCurrency(result.vat)}</td></tr>}
+              {vatRate === 0.2 ? <tr className="border-b border-border/50"><td className="py-2">VAT at 20%</td><td className="text-right tabular-nums">{formatCurrency(result.vat)}</td></tr> : <>
+                {result.workVat > 0 && <tr className="border-b border-border/50"><td className="py-2">VAT at {vatRate * 100}% on the building work</td><td className="text-right tabular-nums">{formatCurrency(result.workVat)}</td></tr>}
+                <tr className="border-b border-border/50"><td className="py-2">VAT at 20% on professional fees</td><td className="text-right tabular-nums">{formatCurrency(result.feeVat)}</td></tr>
+              </>}
               {planningFee > 0 && <tr className="border-b border-border/50"><td className="py-2">Planning application fee, {NATIONS[nation].name}</td><td className="text-right tabular-nums">{formatCurrency(planningFee)}</td></tr>}
-              <tr className="font-semibold"><td className="py-2">Total{result.vat > 0 ? ' including VAT' : ' before VAT'}</td><td className="text-right tabular-nums">{formatCurrency(result.totalCost)}</td></tr>
+              <tr className="font-semibold"><td className="py-2">Total including VAT</td><td className="text-right tabular-nums">{formatCurrency(result.totalCost)}</td></tr>
             </tbody>
           </table>
-          {v > 0 && (
+          {v > 0 && uplift.trim() !== '' && (
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-green-100 dark:bg-green-950 p-4 text-center"><p className="text-xs text-muted-foreground">Value Added at {u}%</p><p className="text-lg font-bold text-green-700 dark:text-green-400">{formatCurrency(result.valueAdded)}</p></div>
               <div className={`rounded-xl p-4 text-center ${result.roi > 0 ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">ROI</p><p className={`text-lg font-bold ${result.roi > 0 ? 'text-green-700 dark:text-green-400' : 'text-destructive'}`}>{result.roi.toFixed(0)}%</p></div>
             </div>
           )}
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-            <p>Rates are mid-market guides before VAT, with no regional adjustment. Checkatrade's range is £1,800 to £3,000 per m² (December 2026), so the double-storey rate is at the low end; BestBuilders puts a standard wrap-around at £2,300 to £2,900 (December 2026). Get quotes before relying on these.</p>
-            <p className="mt-2"><strong className="text-foreground">{NATIONS[nation].name}:</strong> {NATIONS[nation].rule} These limits have other conditions and do not cover flats, listed buildings or conservation areas in the same way, so check with the council.</p>
+            <p>Rates are guides before VAT, with no regional adjustment. Checkatrade's range for house extensions is £1,800 to £3,000 per m², £2,400 on average (December 2026), and its double-storey guide averages £1,900 for standard quality (August 2026). Get quotes before relying on these.</p>
+            <p className="mt-2"><strong className="text-foreground">{NATIONS[nation].name}:</strong> {NATIONS[nation][RULE_FOR[type]]} {NATIONS[nation].approval} These limits have other conditions and do not cover flats, listed buildings or conservation areas in the same way, so check with the council.</p>
           </div>
         </div>
       )}

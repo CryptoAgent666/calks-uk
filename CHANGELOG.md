@@ -1,5 +1,15 @@
 # CHANGELOG — Calks.uk
 
+## 2026-12-30 (round 52) — our own examples typed into our own calculators, employer costs, radiators, extensions, protein
+
+Fifty-second `/calkcheck` pass (report: `AUDIT-2026-12-29-c.md`): the 20 pages from round 34, every box of every calculator changed one at a time, and every example, table and sum in the text typed into the calculator beside it. 72 defects, 2 HIGH, 30 MED, 40 LOW.
+
+**HIGH:** the employer cost tool took off the full Employment Allowance even when other staff had used it; radiators came out up to 31% too small for old houses with single glazing.
+
+**New:** `npm run check:examples` also runs 2,468 cases from our own pages and fails when a tool no longer gives the figure in the text beside it. Radiator lengths; a protein goal for losing weight; macros in stones and feet; your own prices in the kitchen tool; several post holes at once; the month of the first income in cash flow; planning limits for each extension type and nation; children's US shoe sizes; bedtimes for each wake-up time.
+
+**Second look:** Three fresh reviewers read the changes and found 25 more defects: 0 HIGH, 3 MED, 22 LOW. Two more read those fixes and the new test: 0 HIGH, 3 MED, 8 LOW. All are fixed.
+
 ## 2026-12-29 (round 51) — what people type into Google, Self Assessment with student loans, Pension Credit for leaseholders, critical illness, moving, injury claims
 
 Fifty-first `/calkcheck` pass (report: `AUDIT-2026-12-29-b.md`): the 20 pages from round 33, and the Search Console queries of every page Google shows, read against the page and the tool. 107 defects, 1 HIGH, 49 MED, 57 LOW.

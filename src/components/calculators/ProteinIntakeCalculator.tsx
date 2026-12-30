@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react'
-import { stLbToKg, kgToLb, LB_PER_ST } from '@/data/weight-units'
+import { stLbToKg } from '@/data/weight-units'
+import { BMI_LOW, BMI_TOP, BMI_TOP_LOWER, ftInBoxes, metricBox, stLb, stLbBoxes, weightAtBmi } from '@/data/healthy-weight'
 
 type Unit = 'metric' | 'imperial'
-type Goal = 'general' | 'active' | 'muscle' | 'athlete'
+type Goal = 'general' | 'lose' | 'active' | 'muscle' | 'athlete'
 // UK Reference Nutrient Intake for adults (COMA 1991), g per kg a day
 const RNI_PER_KG = 0.75
 // General health starts at the RNI. Hard training sits inside the American College of Sports Medicine's 1.2 to 2.0.
@@ -10,6 +11,8 @@ const RNI_PER_KG = 0.75
 // Endurance: the International Society of Sports Nutrition range quoted by the British Nutrition Foundation.
 const RATES: Record<Goal, { min: number; max: number; name: string }> = {
   general: { min: RNI_PER_KG, max: 1.0, name: 'General health' },
+  // Leidy et al., American Journal of Clinical Nutrition, 2015: a review of weight-loss studies
+  lose: { min: 1.2, max: 1.6, name: 'Losing weight' },
   active: { min: 1.2, max: 1.6, name: 'Hard training' },
   muscle: { min: 1.6, max: 2.2, name: 'Building muscle' },
   athlete: { min: 1.4, max: 2.0, name: 'Endurance sport' },
@@ -22,8 +25,16 @@ const MIN_WEIGHT_KG = 30
 const MAX_WEIGHT_KG = 200
 // Department of Health advice: avoid more than twice the 0.75 g/kg RNI (British Nutrition Foundation)
 const HIGH_PROTEIN_PER_KG = 1.5
+// Grams per kg overstate need at a high weight. UK dietitians (PENG, 2018) take about 75% of the figure above BMI 30.
+// The weight at BMI 30 gives a similar cut without a sudden step, and is what the macro calculator uses.
+const PROTEIN_TOP_BMI = 30
+const MIN_HEIGHT_CM = 100
+const MAX_HEIGHT_CM = 250
 
-function calculate(weightKg: number, goal: Goal, age: number, meals = 4) {
+// heightCm is 0 when the reader has not given a height
+function calculate(fullKg: number, goal: Goal, age: number, meals: number, heightCm: number) {
+  const bmi = heightCm > 0 ? fullKg / (heightCm / 100) ** 2 : null
+  const weightKg = heightCm > 0 ? Math.min(fullKg, weightAtBmi(PROTEIN_TOP_BMI, heightCm)) : fullKg
   const over65 = goal === 'general' && age > 65
   const rate = over65 ? OVER_65 : RATES[goal]
   const minG = weightKg * rate.min
@@ -43,7 +54,7 @@ function calculate(weightKg: number, goal: Goal, age: number, meals = 4) {
     { name: 'Whey Protein', gPer100g: 80, serving: '1 scoop (30g)', gPerServing: 24 },
   ]
 
-  return { minG, maxG, avgG, perMealMin, perMealMax, meals, rate, over65, rniG: weightKg * RNI_PER_KG, sources }
+  return { minG, maxG, avgG, perMealMin, perMealMax, meals, rate, over65, rniG: weightKg * RNI_PER_KG, sources, bmi, usedKg: weightKg, capped: weightKg < fullKg }
 }
 
 export default function ProteinIntakeCalculator() {
@@ -51,6 +62,9 @@ export default function ProteinIntakeCalculator() {
   const [weight, setWeight] = useState('75')
   const [stone, setStone] = useState('11')
   const [pounds, setPounds] = useState('11')
+  const [height, setHeight] = useState('')
+  const [heightFt, setHeightFt] = useState('')
+  const [heightIn, setHeightIn] = useState('')
   const [age, setAge] = useState('40')
   const [goal, setGoal] = useState<Goal>('general')
   const [meals, setMeals] = useState('4')
@@ -58,22 +72,36 @@ export default function ProteinIntakeCalculator() {
   const w = unit === 'metric' ? parseFloat(weight) || 0 : stLbToKg(parseFloat(stone) || 0, parseFloat(pounds) || 0)
   const a = parseFloat(age) || 0
   const m = parseInt(meals) || 4
-  const result = useMemo(() => calculate(w, goal, a, m), [w, goal, a, m])
-  // Carry the typed weight over when the unit changes, to the nearest 0.1 lb or 0.1 kg
+  const h = unit === 'metric' ? parseFloat(height) || 0 : ((parseFloat(heightFt) || 0) * 12 + (parseFloat(heightIn) || 0)) * 2.54
+  const heightTyped = unit === 'metric' ? height !== '' : heightFt !== '' || heightIn !== ''
+  const validHeight = h >= MIN_HEIGHT_CM && h <= MAX_HEIGHT_CM
+  const usedHeight = validHeight ? h : 0
+  const result = useMemo(() => calculate(w, goal, a, m, usedHeight), [w, goal, a, m, usedHeight])
+  // Carry the typed figures over when the unit changes, to the nearest 0.1. A blank stays blank, and a figure out of range
+  // is dropped: 12.5 and 5.9 typed here are stones and feet, not 12.5 kg and 5.9 cm. If the boxes of the other unit
+  // already come to the same, they are the reader's own figures and stay: 171 cm must not come back as 170.9
   const switchUnit = (u: Unit) => {
-    if (u !== unit && w > 0) {
-      if (u === 'imperial') {
-        const tenths = Math.round(kgToLb(w) * 10)
-        const st = Math.floor(tenths / (LB_PER_ST * 10))
-        setStone(String(st))
-        setPounds(String((tenths - st * LB_PER_ST * 10) / 10))
-      } else setWeight(String(Math.round(w * 10) / 10))
+    if (u === unit) return
+    const kg = validWeight ? w : 0
+    if (u === 'imperial') {
+      const [ft, inches] = ftInBoxes(usedHeight), [st, lb] = stLbBoxes(kg)
+      if (metricBox(((parseFloat(heightFt) || 0) * 12 + (parseFloat(heightIn) || 0)) * 2.54) !== height) { setHeightFt(ft); setHeightIn(inches) }
+      if (metricBox(stLbToKg(parseFloat(stone) || 0, parseFloat(pounds) || 0)) !== weight) { setStone(st); setPounds(lb) }
+    } else {
+      if (ftInBoxes(parseFloat(height) || 0).join() !== [heightFt, heightIn].join()) setHeight(metricBox(usedHeight))
+      if (stLbBoxes(parseFloat(weight) || 0).join() !== [stone, pounds].join()) setWeight(metricBox(kg))
     }
     setUnit(u)
   }
   const validWeight = w >= MIN_WEIGHT_KG && w <= MAX_WEIGHT_KG
   const validAge = a >= 18 && a <= 120
   const under18 = a > 0 && a < 18
+  const checked = validWeight && validAge
+  const underweight = checked && result.bmi !== null && result.bmi < BMI_LOW
+  // The range for losing weight depends on BMI: none without a height, none when underweight
+  const needHeight = goal === 'lose' && !validHeight
+  const showRange = checked && !needHeight && !(goal === 'lose' && underweight)
+  const bmiText = result.bmi === null ? '' : (Math.floor(result.bmi * 10) / 10).toFixed(1)
   const inputCls = 'w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
   return (
@@ -92,6 +120,14 @@ export default function ProteinIntakeCalculator() {
             <div><label className="block text-sm font-medium mb-2">and (lb)</label><input type="number" min="0" max="13.9" step="0.1" value={pounds} onChange={(e) => setPounds(e.target.value)} className={inputCls} aria-label="Weight (pounds)" /></div>
           </div>
         )}
+        {unit === 'metric' ? (
+          <div><label className="block text-sm font-medium mb-2">Height (cm, optional)</label><input type="number" min="100" max="250" step="0.1" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="170" className={inputCls} aria-label="Height (cm, optional)" /></div>
+        ) : (
+          <div className="grid grid-cols-2 gap-2">
+            <div><label className="block text-sm font-medium mb-2">Height (ft)</label><input type="number" min="3" max="8" value={heightFt} onChange={(e) => setHeightFt(e.target.value)} placeholder="5" className={inputCls} aria-label="Height (feet, optional)" /></div>
+            <div><label className="block text-sm font-medium mb-2">and (in)</label><input type="number" min="0" max="11.9" step="0.1" value={heightIn} onChange={(e) => setHeightIn(e.target.value)} placeholder="7" className={inputCls} aria-label="Height (inches, optional)" /></div>
+          </div>
+        )}
         <div><label className="block text-sm font-medium mb-2">Age</label><input type="number" min="18" max="120" value={age} onChange={(e) => setAge(e.target.value)} className={inputCls} aria-label="Age" /></div>
         <div><label className="block text-sm font-medium mb-2">Goal</label><select value={goal} onChange={(e) => setGoal(e.target.value as Goal)} className={`${inputCls} !text-base`} aria-label="Goal">{Object.entries(RATES).map(([k, v]) => <option key={k} value={k}>{v.name} ({v.min} to {v.max} g/kg)</option>)}</select></div>
         <div><label className="block text-sm font-medium mb-2">Meals per Day</label><select value={meals} onChange={(e) => setMeals(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Meals per Day">{MEAL_OPTIONS.map((n) => <option key={n} value={n}>{n} meals</option>)}</select></div>
@@ -107,19 +143,36 @@ export default function ProteinIntakeCalculator() {
         <p className="text-sm text-destructive" role="alert">Enter your age, 18 or over.</p>
       )}
 
-      {validWeight && validAge && (
+      {heightTyped && !validHeight && !under18 && (
+        <p className="text-sm text-destructive" role="alert">Enter a height from 100 to 250 cm (3ft 4in to 8ft 2in){goal === 'lose' ? '.' : ', or leave it blank.'}</p>
+      )}
+      {checked && needHeight && !heightTyped && (
+        <p className="text-sm text-destructive" role="alert">Enter your height too. The range for losing weight depends on your BMI, so none is shown without it.</p>
+      )}
+      {underweight && (
+        <p className="text-sm text-destructive" role="alert">Your BMI is about {bmiText}, which is underweight: the healthy range starts at {BMI_LOW}.{goal === 'lose' ? ' So no range is shown for losing weight.' : ''} Speak to a GP, especially if you have lost weight without trying. If you are worried about the way you eat, Beat, the eating disorder charity, has confidential helplines: 0808 801 0677 (England), 0808 801 0432 (Scotland), 0808 801 0433 (Wales) and 0808 801 0434 (Northern Ireland).</p>
+      )}
+
+      {showRange && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
             <p className="text-sm text-muted-foreground">Daily Protein Target</p>
             <p className="text-3xl font-bold text-primary mt-1">{Math.round(result.minG)} – {Math.round(result.maxG)}g</p>
             <p className="text-sm text-muted-foreground mt-1">{result.rate.min} to {result.rate.max} g per kg of body weight{result.over65 ? ', for people over 65' : ''}</p>
-            <p className="text-sm text-muted-foreground mt-1">UK reference intake at this weight: {Math.round(result.rniG)}g a day</p>
+            {result.capped && <p className="text-sm text-muted-foreground mt-1">Worked out on {result.usedKg.toFixed(0)} kg{unit === 'imperial' ? ` (${stLb(result.usedKg)})` : ''}, the weight that gives a BMI of {PROTEIN_TOP_BMI} at your height, because grams per kg of a higher weight overstate what you need</p>}
+            <p className="text-sm text-muted-foreground mt-1">UK reference intake at {result.capped ? 'that' : 'this'} weight: {Math.round(result.rniG)}g a day{goal === 'general' && !result.over65 && !result.capped && !underweight ? ', enough for nearly all adults who weigh the same' : ''}</p>
           </div>
           <div className="rounded-xl bg-muted/50 p-4 text-center">
             <p className="text-xs text-muted-foreground">Per Meal ({result.meals} meals)</p>
             <p className="text-xl font-bold">{Math.round(result.perMealMin)} – {Math.round(result.perMealMax)}g</p>
             <p className="text-xs text-muted-foreground mt-1">Your daily range divided evenly across your meals</p>
           </div>
+          {goal === 'lose' && result.bmi !== null && result.bmi < 25 && (
+            <p className="text-sm text-destructive" role="alert">Your BMI is {bmiText}, already in the healthy range of {BMI_LOW} to {BMI_TOP}{result.bmi > BMI_TOP_LOWER ? ` (up to ${BMI_TOP_LOWER} for people of South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background)` : ''}, so you may not need to lose weight for your health. Under {weightAtBmi(BMI_LOW, h).toFixed(1)} kg ({stLb(weightAtBmi(BMI_LOW, h), Math.ceil)}) you would be underweight at your height.</p>
+          )}
+          {goal === 'lose' && a >= 65 && (
+            <p className="text-sm text-destructive" role="alert">At 65 or over, ask a GP before you start to lose weight. NICE says to read BMI with caution at this age, because a slightly higher BMI may protect older people.</p>
+          )}
           {result.rate.max > HIGH_PROTEIN_PER_KG && (
             <p className="text-sm text-destructive" role="alert">The top of this range is above {HIGH_PROTEIN_PER_KG} g/kg, twice the UK reference intake. The Department of Health advised adults to avoid going above that level, although no upper limit has been set.</p>
           )}
@@ -138,8 +191,8 @@ export default function ProteinIntakeCalculator() {
         </div>
       )}
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground space-y-2">
-        <p>If you have kidney disease, do not raise your protein without asking your GP or kidney dietitian: when your kidneys do not work well, too much protein can strain them. People on dialysis need different advice. If you are pregnant or breastfeeding, talk to your GP or midwife first.</p>
-        <p>If your BMI is over 30, these figures are too high, because they are based on your full weight. A UK dietitians&apos; guide takes about 75% of the figure above a BMI of 30.</p>
+        <p>If you have kidney disease, do not raise your protein without asking your GP or kidney dietitian: when your kidneys do not work well, too much protein can strain them. People on dialysis need different advice. If you are pregnant or breastfeeding, talk to your GP or midwife first. Do not use this page to lose weight if you are pregnant or breastfeeding, or have or have had an eating disorder.</p>
+        {showRange && !validHeight && <p>Add your height if you can. Above a BMI of 30, grams per kg of your full weight overstate what you need, and with your height the calculator allows for that.</p>}
       </div>
     </div>
   )

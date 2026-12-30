@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { formatCurrency, yearsInput } from '@/utils'
 import CalcTabs from '@/components/CalcTabs'
+import { MORTGAGE_AVG } from '@/data/mortgage-rates'
 
 // First Homes national criteria (gov.uk/first-homes-scheme)
 const PRICE_CAP = 250_000
@@ -64,7 +65,7 @@ function calculate(
 
   const reasons: string[] = []
   // The national price cap applies only to the first sale of a First Home (gov.uk/guidance/first-homes)
-  if (!isResale && discountedPrice > priceCap) reasons.push(`The price after the discount, ${formatCurrency(discountedPrice)}, is over the ${formatCurrency(priceCap)} cap${london ? ' for London' : ' (£420,000 in London)'}.`)
+  if (!isResale && Math.round(discountedPrice) > priceCap) reasons.push(`The price after the discount, ${formatCurrency(discountedPrice)}, is over the ${formatCurrency(priceCap)} cap${london ? ' for London' : ' (£420,000 in London)'}.`)
   if (householdIncome > incomeCap) reasons.push(`Household income of ${formatCurrency(householdIncome)} is over the ${formatCurrency(incomeCap)} limit${london ? ' for London' : ' (£90,000 in London)'}.`)
   if (mortgage < discountedPrice * MIN_MORTGAGE_SHARE) reasons.push(`The mortgage must cover at least half the price, ${formatCurrency(discountedPrice * MIN_MORTGAGE_SHARE)}, so the deposit can be no more than ${formatCurrency(discountedPrice * (1 - MIN_MORTGAGE_SHARE))}.`)
   const eligible = reasons.length === 0
@@ -131,7 +132,7 @@ function FirstHomes() {
         <div><label className="block text-sm font-medium mb-2">Deposit</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={deposit} onChange={(e) => setDeposit(e.target.value)} className={moneyInputClass} aria-label="Deposit" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Your income (before tax)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value)} className={moneyInputClass} aria-label="Your income before tax" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Joint buyer's income (before tax)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={partner} onChange={(e) => setPartner(e.target.value)} className={moneyInputClass} aria-label="Joint buyer's income before tax" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">Mortgage rate (%)</label><input type="number" min="0" max="15" step="0.05" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label="Mortgage rate (%)" /><p className="text-xs text-muted-foreground mt-1">Typical late-2026 rate at 90% loan to value; check lenders.</p></div>
+        <div><label className="block text-sm font-medium mb-2">Mortgage rate (%)</label><input type="number" min="0" max="15" step="0.05" value={rate} onChange={(e) => setRate(e.target.value)} className={inputClass} aria-label="Mortgage rate (%)" /><p className="text-xs text-muted-foreground mt-1">Average at 90% loan to value: {MORTGAGE_AVG.ltv[90].two.toFixed(2)}% fixed for 2 years, {MORTGAGE_AVG.ltv[90].five.toFixed(2)}% for 5 (Moneyfacts, {MORTGAGE_AVG.month}).</p></div>
         <div><label className="block text-sm font-medium mb-2">Mortgage term (years)</label><input type="number" min="5" max="40" value={term} onChange={(e) => setTerm(e.target.value)} className={inputClass} aria-label="Mortgage term (years)" /></div>
         <div><label className="block text-sm font-medium mb-2">House price growth (% a year)</label><input type="number" min="-10" max="15" step="0.5" value={growth} onChange={(e) => setGrowth(e.target.value)} className={inputClass} aria-label="House price growth (% a year)" /></div>
         <div><label className="block text-sm font-medium mb-2">Sell after (years)</label><input type="number" min="1" max="40" value={resaleYears} onChange={(e) => setResaleYears(e.target.value)} className={inputClass} aria-label="Sell after (years)" /></div>
@@ -157,7 +158,7 @@ function FirstHomes() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Mortgage needed</p><p className="text-lg font-bold">{formatCurrency(result.mortgage)}</p></div>
             <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Monthly payment ({+tm.toFixed(2)} years)</p><p className="text-lg font-bold text-primary">{formatCurrency(Math.round(result.monthly * 100) / 100)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Stamp duty (first-time buyer)</p><p className="text-lg font-bold">{formatCurrency(result.sdlt)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">{result.discountedPrice > FTB_MAX_PRICE ? 'Stamp duty (no first-time relief over £500,000)' : 'Stamp duty (first-time buyer)'}</p><p className="text-lg font-bold">{formatCurrency(result.sdlt)}</p></div>
             <div className={`rounded-xl p-3 text-center ${result.canAfford ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">{result.canAfford ? 'Within 4.5× income' : 'Over 4.5× income'}</p><p className="text-sm font-bold">Max: {formatCurrency(result.maxBorrow)}</p></div>
           </div>
           <div className="rounded-xl border border-border p-4 text-sm">
@@ -307,14 +308,14 @@ function YourFirstHome() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Mortgage needed</p><p className="text-lg font-bold">{gbp(r.mortgage)}</p></div>
             <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Equity loan ({loanPct}%)</p><p className="text-lg font-bold text-primary">{gbp(r.loan)}</p></div>
-            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">Stamp duty (first-time buyer)</p><p className="text-lg font-bold">{gbp(r.sdlt)}</p></div>
+            <div className="rounded-xl bg-muted/50 p-3 text-center"><p className="text-xs text-muted-foreground">{p > FTB_MAX_PRICE ? 'Stamp duty (no first-time relief over £500,000)' : 'Stamp duty (first-time buyer)'}</p><p className="text-lg font-bold">{gbp(r.sdlt)}</p></div>
             <div className={`rounded-xl p-3 text-center ${r.mortgage <= inc * INCOME_MULTIPLE ? 'bg-green-100 dark:bg-green-950' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">{r.mortgage <= inc * INCOME_MULTIPLE ? 'Within 4.5× income' : 'Over 4.5× income'}</p><p className="text-sm font-bold">Max: {gbp(inc * INCOME_MULTIPLE)}</p></div>
           </div>
           <table className="w-full text-sm">
             <tbody>
               <tr className="border-b border-border/50"><td className="py-1.5 text-muted-foreground">Year 6: mortgage plus 1.5% loan interest</td><td className="text-right tabular-nums">{gbp(r.monthly + r.interest6)} a month</td></tr>
               <tr className="border-b border-border/50"><td className="py-1.5 text-muted-foreground">Year 7 on: mortgage plus 3% loan interest</td><td className="text-right tabular-nums">{gbp(r.monthly + r.interest7)} a month</td></tr>
-              <tr className="border-b border-border/50"><td className="py-1.5 text-muted-foreground">Value after {yr} years at {g}% a year</td><td className="text-right tabular-nums">{gbp(r.futureValue)}</td></tr>
+              <tr className="border-b border-border/50"><td className="py-1.5 text-muted-foreground">Value after {+yr.toFixed(2)} {yr === 1 ? 'year' : 'years'} at {g}% a year</td><td className="text-right tabular-nums">{gbp(r.futureValue)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-1.5 text-muted-foreground">Equity loan repaid ({loanPct}% of that value)</td><td className="text-right tabular-nums">{gbp(r.loanRepaid)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-1.5 text-muted-foreground">Mortgage still owed</td><td className="text-right tabular-nums">{gbp(r.balance)}</td></tr>
               <tr className="border-b border-border/50"><td className="py-1.5 text-muted-foreground">Loan interest paid by then</td><td className="text-right tabular-nums">{gbp(r.interestPaid)}</td></tr>

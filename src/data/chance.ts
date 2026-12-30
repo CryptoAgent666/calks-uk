@@ -29,7 +29,7 @@ function readNumber(text: string): number {
   return m ? Number(m[1]) * (m[2] ? SCALE[m[2]] : 1) : NaN
 }
 export function parseChance(value: string, mode: ChanceMode): number | null {
-  const text = value.toLowerCase().replace(/[,\s]/g, '')
+  const text = value.toLowerCase().replace(/[,\s]|chances?/g, '')
   const ratio = text.match(/^([^a-z:/]+)(?:in|outof|:|\/)(.+)$/)
   if (ratio) {
     const a = readNumber(ratio[1])
@@ -52,12 +52,20 @@ export function inARow(p: number, times: number): string {
   return `1 in ${(10 ** (log10 % 1)).toFixed(2)} × 10^${Math.floor(log10)}`
 }
 
+// "How rare is that?": the nearest run of heads, and the tries for an even chance of one success
+export function howRare(p: number): string | null {
+  const heads = Math.round(-Math.log2(p))
+  if (heads < 3 || heads > 40) return null
+  const tries = Math.ceil(Math.log(0.5) / Math.log1p(-p))
+  return `A ${fmtOneIn(p)} chance is about as rare as tossing ${heads} heads in a row (1 in ${(2 ** heads).toLocaleString('en-GB')}). It takes about ${tries.toLocaleString('en-GB', { maximumSignificantDigits: 3 })} tries to have an even chance of seeing it at least once.`
+}
+
 // Chance of at least one success in a number of independent tries
 export function atLeastOnce(p: number, tries: number): number {
   return -Math.expm1(tries * Math.log1p(-p))
 }
 
-const TABLE_ODDS = [2, 3, 4, 5, 6, 10, 20, 30, 50, 52, 100, 200, 500, 1_000, 5_000, 10_000, 13_000, 50_000, 100_000, 137_500, 1_000_000]
+const TABLE_ODDS = [2, 3, 4, 5, 6, 10, 20, 30, 50, 52, 100, 200, 500, 1_000, 5_000, 10_000, 13_000, 50_000, 68_750, 100_000, 137_500, 1_000_000]
 
 export function chanceTableHtml(): string {
   const rows = TABLE_ODDS.map((n) => {

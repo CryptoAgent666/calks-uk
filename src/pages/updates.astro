@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getWebPageSchema, getBreadcrumbSchema } from '@/utils/seo'
 
 const schemas = [
-  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-29'),
+  getWebPageSchema('Updates', 'Rate changes, new calculators and improvements to Calks.uk. Stay up to date with our latest updates.', '/updates/', '2026-12-30'),
   getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Updates', url: '/updates/' },
@@ -24,6 +24,55 @@ const schemas = [
     <p class="text-sm text-muted-foreground mb-8">Rate changes, new calculators and site improvements</p>
 
     <div class="space-y-8">
+      <!-- 30 December 2026: calkcheck round 52, radiators, employer cost, extension, stairs, protein, macros, night shift, page examples -->
+      <article class="relative pl-8 border-l-2 border-primary/20">
+        <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+        <div class="mb-2">
+          <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+            December 2026
+          </span>
+        </div>
+        <h2 class="text-lg font-semibold mb-2">Radiators, employer costs, extensions, protein, and examples checked against the calculators</h2>
+        <ul class="text-sm text-muted-foreground space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Radiators.</strong> The <a href="/calculator/radiator-btu-calculator/" class="text-primary hover:underline">radiator</a> calculator now adds 40% for single glazing and takes off 15% for triple, as the published guide does, and more for Victorian homes. It also turns the heat you need into radiator lengths.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Employing someone.</strong> The <a href="/calculator/employer-cost-calculator/" class="text-primary hover:underline">employer cost</a> calculator now asks how much of the Employment Allowance your other staff already use. Before, it could take off the full £10,500 twice. The <a href="/calculator/employer-pension-contribution-calculator/" class="text-primary hover:underline">employer pension</a> calculator explains why 4% on a payslip is the 5% minimum.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Extensions and stairs.</strong> The <a href="/calculator/extension-cost-calculator/" class="text-primary hover:underline">extension</a> calculator uses lower rates for two storeys and wrap-arounds, adds VAT to professional fees, and gives the planning limits for each type in each nation. The <a href="/calculator/staircase-calculator/" class="text-primary hover:underline">staircase</a> calculator checks how many steps one flight may have.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Protein and macros.</strong> The <a href="/calculator/protein-intake-calculator/" class="text-primary hover:underline">protein</a> calculator has a goal for losing weight and an optional height, so people with a higher weight are no longer told to eat too much protein. The <a href="/calculator/macro-calculator/" class="text-primary hover:underline">macro</a> calculator has a separate goal for building muscle and takes stones and feet.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Night shifts.</strong> The <a href="/calculator/night-shift-calculator/" class="text-primary hover:underline">night shift</a> calculator says which weekly hours to use: 37.5 in the NHS, 36 in NHS Scotland since April 2026 and 40 in the police.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Company or sole trader with a job.</strong> If you also have a job, the <a href="/calculator/sole-trader-vs-ltd-calculator/" class="text-primary hover:underline">sole trader or limited company</a> calculator now finds the company salary that costs the least tax.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Sleep.</strong> The <a href="/calculator/sleep-calculator/" class="text-primary hover:underline">sleep</a> page starts with a table of bedtimes for each wake-up time.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Smaller changes.</strong> Your own prices in the <a href="/calculator/kitchen-cost-calculator/" class="text-primary hover:underline">kitchen</a> calculator, with a warning about asbestos in older homes; several post holes at once in the <a href="/calculator/concrete-calculator/" class="text-primary hover:underline">concrete</a> calculator; a later first income in the <a href="/calculator/cash-flow-calculator/" class="text-primary hover:underline">cash flow</a> calculator; fractions and percentages in the <a href="/calculator/probability-calculator/" class="text-primary hover:underline">probability</a> calculator; children’s US sizes in the <a href="/calculator/shoe-size-converter/" class="text-primary hover:underline">shoe size</a> converter; and decimal credits in the <a href="/calculator/gpa-calculator/" class="text-primary hover:underline">GPA</a> calculator.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 shrink-0"></span>
+            <span><strong class="text-foreground">Examples checked.</strong> We typed the examples and tables on our pages into the calculators beside them, and corrected the few that did not agree.</span>
+          </li>
+        </ul>
+      </article>
+
       <!-- 29 December 2026 — calkcheck round 51, Self Assessment, Pension Credit, critical illness, moving, injury, loft, weight loss, heart rate -->
       <article class="relative pl-8 border-l-2 border-primary/20">
         <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>

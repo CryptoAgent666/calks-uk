@@ -165,7 +165,7 @@ export function inflationRateByYearTableHtml() {
   const rows = [...RATE_TABLE_YEARS].reverse().map((y) =>
     `<tr><td>${y}</td>${SERIES_ORDER.map((s) => `<td>${pct1(ANNUAL_RATE[s][y])}</td>`).join('')}</tr>`,
   ).join('')
-  return `<table><thead><tr><th>Year</th><th>CPI</th><th>CPIH</th><th>RPI</th></tr></thead><tbody>${latest}${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">Annual average rates published by the ONS (series D7G7, L55O and CZBH); the top row is the 12-month rate for the latest month.</p>`
+  return `<table><thead><tr><th>Year</th><th>CPI</th><th>CPIH</th><th>RPI</th></tr></thead><tbody>${latest}${rows}</tbody></table><p class="text-xs text-muted-foreground mt-2">Annual average rates published by the ONS (series D7G7, L55O and CZBH); the top row is the 12-month rate for the latest month. The calculator works from the published index, which is rounded to one decimal place, so for a single year it can differ by 0.1. From ${LATEST_INDEX_MONTH.year - 1} to ${LATEST_INDEX_MONTH.year} it compares ${LATEST_INDEX_MONTH.label} with the average for ${LATEST_INDEX_MONTH.year - 1}, which is not the 12-month rate.</p>`
 }
 
 const L = LATEST_INDEX_MONTH

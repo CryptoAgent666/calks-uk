@@ -22,7 +22,7 @@ type NiCategory = 'standard' | 'under21' | 'apprentice' | 'veteran' | 'freeport'
 const NI_CATEGORIES: Record<NiCategory, { label: string; from: number; band: NmwBand; note?: string }> = {
   standard: { label: 'Standard: 15% above £5,000', from: 5_000, band: '21plus' },
   under21: { label: 'Under 21: 0% to £50,270', from: 50_270, band: '18to20', note: 'The 0% rate ends on the 21st birthday. Automatic enrolment starts at 22, so the employer pension is due only if they ask to join.' },
-  apprentice: { label: 'Apprentice under 25: 0% to £50,270', from: 50_270, band: 'apprentice', note: 'The 0% rate ends when the apprenticeship does or on the 25th birthday. The apprentice minimum wage applies under 19 or in the first year; after that the rate for their age applies.' },
+  apprentice: { label: 'Apprentice under 25: 0% to £50,270', from: 50_270, band: 'apprentice', note: 'The 0% rate ends when the apprenticeship does or on the 25th birthday. The apprentice minimum wage applies under 19 or in the first year; after that the rate for their age applies. Under 22 they are not enrolled automatically, so the employer pension is due only if they ask to join.' },
   veteran: { label: 'Veteran, first year: 0% to £50,270', from: 50_270, band: '21plus', note: 'The 0% rate lasts 12 months from the first day of the first civilian job since leaving the forces, and the relief ends on 5 April 2028.' },
   freeport: { label: 'Freeport or Investment Zone', from: 25_000, band: '21plus', note: 'The 0% rate runs up to £25,000 for the first 36 months, for a new employee who spends at least 60% of working time at the tax site.' },
 }
@@ -39,13 +39,13 @@ type PensionBasis = 'qualifying' | 'whole'
 
 interface Inputs {
   salary: number; pensionPct: number; pensionBasis: PensionBasis; category: NiCategory; hours: number; days: number
-  benefits: number; training: number; equipment: number; recruitment: number; claimAllowance: boolean; payBillOver3m: boolean
+  benefits: number; training: number; equipment: number; recruitment: number; allowanceLeft: number; payBillOver3m: boolean
 }
 
-function calculate({ salary, pensionPct, pensionBasis, category, hours, days, benefits, training, equipment, recruitment, claimAllowance, payBillOver3m }: Inputs) {
+function calculate({ salary, pensionPct, pensionBasis, category, hours, days, benefits, training, equipment, recruitment, allowanceLeft, payBillOver3m }: Inputs) {
   const employerNI = Math.max(0, salary - NI_CATEGORIES[category].from) * EMPLOYER_NI_RATE
   // The allowance covers Class 1 only, so it never reduces the Class 1A on benefits
-  const employmentAllowance = claimAllowance ? Math.min(employerNI, EMPLOYMENT_ALLOWANCE) : 0
+  const employmentAllowance = Math.min(employerNI, allowanceLeft)
   const qualifyingEarnings = Math.max(0, Math.min(salary, QE_UPPER) - QE_LOWER)
   const pensionablePay = pensionBasis === 'qualifying' ? qualifyingEarnings : salary
   const pension = pensionablePay * (pensionPct / 100)
@@ -76,11 +76,12 @@ const between = (v: string, max: number, fallback: number) => { const n = parseF
 export default function EmployerCostCalculator() {
   const [salary, setSalary] = useState('35000')
   const [pension, setPension] = useState('3')
-  const [training, setTraining] = useState('500')
-  const [equipment, setEquipment] = useState('1000')
-  const [recruitment, setRecruitment] = useState('3000')
+  const [training, setTraining] = useState('0')
+  const [equipment, setEquipment] = useState('0')
+  const [recruitment, setRecruitment] = useState('0')
   const [benefits, setBenefits] = useState('0')
   const [claimAllowance, setClaimAllowance] = useState(false)
+  const [otherNI, setOtherNI] = useState('')
   const [pensionBasis, setPensionBasis] = useState<PensionBasis>('qualifying')
   const [levy, setLevy] = useState(false)
   const [category, setCategory] = useState<NiCategory>('standard')
@@ -91,10 +92,14 @@ export default function EmployerCostCalculator() {
   const h = between(hours, 80, 37.5)
   const d = between(days, 7, 5)
   const pensionPct = Math.min(100, Math.max(0, parseFloat(pension) || 0))
+  // The allowance is one sum for the whole business, so only what the other staff leave of it counts for this
+  // job. A pay bill over £3m has always used it up. A blank box is not 0: ask, and take nothing off meanwhile.
+  const askOtherNI = claimAllowance && !levy && otherNI.trim() === ''
+  const allowanceLeft = !claimAllowance || levy || askOtherNI ? 0 : Math.max(0, EMPLOYMENT_ALLOWANCE - money(otherNI))
   const result = useMemo(() => calculate({
     salary: s, pensionPct, pensionBasis, category, hours: h, days: d, benefits: money(benefits), training: money(training),
-    equipment: money(equipment), recruitment: money(recruitment), claimAllowance, payBillOver3m: levy,
-  }), [s, pensionPct, pensionBasis, category, h, d, benefits, training, equipment, recruitment, claimAllowance, levy])
+    equipment: money(equipment), recruitment: money(recruitment), allowanceLeft, payBillOver3m: levy,
+  }), [s, pensionPct, pensionBasis, category, h, d, benefits, training, equipment, recruitment, allowanceLeft, levy])
 
   const cat = NI_CATEGORIES[category]
   const minNow = NMW_RATES[cat.band].rate
@@ -120,6 +125,10 @@ export default function EmployerCostCalculator() {
       </div>
       <div className="space-y-2">
         <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={claimAllowance} onChange={(e) => setClaimAllowance(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-input" /><span>Claim the Employment Allowance (up to £10,500 off employer NI)</span></label>
+        {claimAllowance && !levy && (
+          <div className="pl-7"><label htmlFor="ec-other-ni" className="block text-sm font-medium mb-2">Employer NI on Your Other Staff (£/yr)</label><input id="ec-other-ni" type="text" inputMode="decimal" value={otherNI} onChange={(e) => setOtherNI(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /><p className="text-xs text-muted-foreground mt-1">From your payroll, directors included. Enter 0 if no one else has employer NI</p></div>
+        )}
+        {claimAllowance && allowanceLeft === 0 && <p className="pl-7 text-sm text-muted-foreground" role="status">{levy ? 'With a pay bill over £3m your other staff already use the whole allowance, so nothing comes off this job.' : askOtherNI ? 'Enter that figure to take off what is left of the allowance.' : 'Your other staff already use the whole £10,500, so nothing comes off this job.'}</p>}
         <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={levy} onChange={(e) => setLevy(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-input" /><span>Pay bill over £3m (Apprenticeship Levy of 0.5% applies)</span></label>
       </div>
 
@@ -129,6 +138,7 @@ export default function EmployerCostCalculator() {
             <p className="text-sm text-muted-foreground">True Annual Cost of Employment</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(result.totalCost)}</p>
             <p className="text-sm text-muted-foreground mt-1">{formatCurrency(result.costPerDay)}/paid day &middot; {formatCurrency(result.costPerDayWorked)}/day worked &middot; {formatCurrency(result.costPerHour)}/paid hour &middot; {result.overheadPct.toFixed(0)}% overhead</p>
+            {result.totalCost === result.statutoryCost && <p className="text-xs text-muted-foreground mt-1">Salary and statutory costs only. Add your own benefits, training, equipment and recruitment costs above.</p>}
           </div>
           {belowNow && (
             <p className="rounded-xl bg-destructive/10 p-4 text-sm">This salary is {formatCurrency(result.hourlyPay)} an hour, below the {formatCurrency(minNow)} minimum wage for this choice. On {h} hours a week the lowest legal salary is {formatCurrency(annualMin(minNow))}, or {formatCurrency(annualMin(min2027))} from {NMW_2027_EFFECTIVE_FROM}.{category === 'standard' ? ' Lower rates apply under 21 and to some apprentices.' : category === 'under21' ? ` Under 18 the minimum is ${formatCurrency(NMW_RATES.under18.rate)}.` : ''}</p>
@@ -146,15 +156,15 @@ export default function EmployerCostCalculator() {
               <tr className="border-b border-border font-medium"><td className="py-2">Salary plus statutory costs</td><td className="text-right tabular-nums">{formatCurrency(result.statutoryCost)}</td></tr>
               {result.class1A > 0 && <tr className="border-b border-border/50"><td className="py-2">Taxable benefits</td><td className="text-right tabular-nums">{formatCurrency(money(benefits))}</td></tr>}
               {result.class1A > 0 && <tr className="border-b border-border/50"><td className="py-2">Class 1A NI on benefits (15%)</td><td className="text-right tabular-nums">{formatCurrency(result.class1A)}</td></tr>}
-              <tr className="border-b border-border/50"><td className="py-2">Training</td><td className="text-right tabular-nums">{formatCurrency(money(training))}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2">Equipment</td><td className="text-right tabular-nums">{formatCurrency(money(equipment))}</td></tr>
-              <tr className="border-b border-border/50"><td className="py-2">Recruitment (a third of the cost)</td><td className="text-right tabular-nums">{formatCurrency(result.recruitmentAmortised)}</td></tr>
+              {money(training) > 0 && <tr className="border-b border-border/50"><td className="py-2">Training</td><td className="text-right tabular-nums">{formatCurrency(money(training))}</td></tr>}
+              {money(equipment) > 0 && <tr className="border-b border-border/50"><td className="py-2">Equipment</td><td className="text-right tabular-nums">{formatCurrency(money(equipment))}</td></tr>}
+              {result.recruitmentAmortised > 0 && <tr className="border-b border-border/50"><td className="py-2">Recruitment (a third of the cost)</td><td className="text-right tabular-nums">{formatCurrency(result.recruitmentAmortised)}</td></tr>}
               <tr className="font-semibold"><td className="py-2">Total</td><td className="text-right tabular-nums">{formatCurrency(result.totalCost)}</td></tr>
             </tbody>
           </table>
           <div className="rounded-xl border border-border p-4 text-xs text-muted-foreground space-y-1">
-            <p>The Employment Allowance applies once to the whole business, so tick it only if your other staff have not used it up. You cannot claim if more than half your work is in the public sector (charities excepted), if your company&rsquo;s sole director is its only employee liable for employer NI, or for household staff other than care or support workers. It covers NI on pay, not the Class 1A on benefits.</p>
-            {cat.note && <p>{cat.note}{category === 'under21' && s >= AE_TRIGGER && result.pension > 0 ? ` Without it the total is ${formatCurrency(result.totalCost - result.pension)}.` : ''}</p>}
+            <p>The Employment Allowance applies once to the whole business, so only what your other staff leave of it comes off this job. You cannot claim if more than half your work is in the public sector (charities excepted), if your company&rsquo;s sole director is its only employee liable for employer NI, or for household staff other than care or support workers. It covers NI on pay, not the Class 1A on benefits.</p>
+            {cat.note && <p>{cat.note}{(category === 'under21' || category === 'apprentice') && s >= AE_TRIGGER && result.pension > 0 ? ` Without it the total is ${formatCurrency(result.totalCost - result.pension)}.` : ''}</p>}
             {s < AE_TRIGGER && result.pension > 0 && (
               <p>Below the £10,000 auto-enrolment earnings trigger the worker is not enrolled automatically. {s > QE_LOWER ? 'The employer pension is due only if they opt in.' : `At £${QE_LOWER.toLocaleString('en-GB')} or less you do not have to contribute even if they join.`} Without it the total is {formatCurrency(result.totalCost - result.pension)}.</p>
             )}

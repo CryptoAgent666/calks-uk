@@ -23,16 +23,19 @@ type System = 'uk' | 'eu' | 'us_m' | 'us_w' | 'cm'
 const SYSTEM_LABEL: Record<System, string> = { uk: 'UK', eu: 'EU', us_m: "US men's", us_w: "US women's", cm: 'foot length (cm)' }
 
 function findSize(system: System, value: number) {
+  // A foot longer than the listed length needs the next size up
+  if (system === 'cm') return SIZES.find((s) => s.cm >= value - 1e-9) ?? SIZES[SIZES.length - 1]
   let closest = SIZES[0]
   let minDiff = Infinity
   for (const s of SIZES) {
     const diff = Math.abs(s[system] - value)
-    if (diff < minDiff) { minDiff = diff; closest = s }
+    // Halfway between two sizes, take the larger
+    if (diff <= minDiff) { minDiff = diff; closest = s }
   }
   return closest
 }
 
-// Half a size of slack on foot length, which rarely lands exactly on a listed length
+// Half a size of slack below the shortest foot length. None above the longest: that foot needs a bigger shoe
 function rangeFor(system: System) {
   const slack = system === 'cm' ? 0.4 : 0
   return { min: SIZES[0][system], max: SIZES[SIZES.length - 1][system], slack }
@@ -40,7 +43,13 @@ function rangeFor(system: System) {
 
 function inRange(system: System, value: number) {
   const { min, max, slack } = rangeFor(system)
-  return value >= min - slack && value <= max + slack
+  return value >= min - slack && value <= max + 1e-9
+}
+
+// US children's sizes are half a size up on both the Clarks and the Nike chart, and start again at 1 after 13.5
+function childUs(uk: string) {
+  const us = parseFloat(uk) + 0.5
+  return us > 13.5 ? us - 13 : us
 }
 
 function ChildSizes() {
@@ -50,17 +59,18 @@ function ChildSizes() {
     <div className="rounded-xl border border-border p-5 space-y-4">
       <h3 className="font-semibold">Children's Sizes</h3>
       <div>
-        <label htmlFor="child-size" className="block text-sm font-medium mb-2">Children's UK size</label>
+        <label htmlFor="child-size" className="block text-sm font-medium mb-2">Children's UK or EU size</label>
         <select id="child-size" value={row} onChange={(e) => setRow(Number(e.target.value))} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring">
-          {CHILD.map(([size, , length], i) => <option key={size} value={i}>UK {size}, {(length / 10).toFixed(1)} cm</option>)}
+          {CHILD.map(([size, euSize, length], i) => <option key={size} value={i}>UK {size}, EU {euSize}, {(length / 10).toFixed(1)} cm</option>)}
         </select>
       </div>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="rounded-xl bg-primary/10 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">UK</p><p className="text-lg font-bold text-primary">{uk.replace(' (older)', '')}</p></div>
         <div className="rounded-xl bg-muted/50 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">EU</p><p className="text-lg font-bold">{eu}</p></div>
+        <div className="rounded-xl bg-muted/50 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">US kids</p><p className="text-lg font-bold">{childUs(uk)}</p></div>
         <div className="rounded-xl bg-muted/50 px-2 py-4 text-center"><p className="text-xs text-muted-foreground">Foot (cm)</p><p className="text-lg font-bold">{(mm / 10).toFixed(1)}</p></div>
       </div>
-      <p className="text-xs text-muted-foreground">From the Clarks children's chart. Foot length is heel to longest toe: measure both feet and use the longer one.</p>
+      <p className="text-xs text-muted-foreground">From the Clarks children's chart, with US sizes half a size up, as Clarks and Nike list them. Foot length is heel to longest toe: measure both feet and use the longer one.</p>
     </div>
   )
 }
@@ -74,6 +84,8 @@ export default function ShoeSizeConverter() {
   const covered = inRange(system, v)
   const { min, max } = rangeFor(system)
   const exact = Math.abs(result[system] - v) < 0.001
+  const below = [...SIZES].reverse().find((s) => s[system] < v)
+  const above = SIZES.find((s) => s[system] > v)
 
   return (
     <div className="space-y-6">
@@ -95,7 +107,7 @@ export default function ShoeSizeConverter() {
       </div>
 
       {v > 0 && !covered && (
-        <p className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive" role="alert">That is outside the adult range this tool covers ({system === 'uk' ? 'UK 3 to 14' : `${SYSTEM_LABEL[system]} ${min} to ${max}, which is UK 3 to 14`}). For a child, use the children's sizes below.</p>
+        <p className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive" role="alert">That is outside the adult range this tool covers ({system === 'uk' ? 'UK 3 to 14' : `${SYSTEM_LABEL[system]} ${min} to ${max}, which is UK 3 to 14`}).{v < min && " For a child, use the children's sizes below."}</p>
       )}
 
       {v > 0 && covered && (
@@ -107,7 +119,11 @@ export default function ShoeSizeConverter() {
             <div className={`rounded-xl p-4 text-center ${system === 'us_w' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">US Women's</p><p className="text-xl font-bold">{result.us_w}</p></div>
             <div className={`rounded-xl p-4 text-center ${system === 'cm' ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`}><p className="text-xs text-muted-foreground">Foot (cm, approx.)</p><p className="text-xl font-bold">{result.cm}</p></div>
           </div>
-          {!exact && <p className="text-sm text-muted-foreground">Nearest listed size to {SYSTEM_LABEL[system]} {v}.</p>}
+          {!exact && <p className="text-sm text-muted-foreground">{!below || !above
+            ? `Nearest listed size to ${SYSTEM_LABEL[system]} ${v}.`
+            : system === 'cm'
+              ? `A ${v} cm foot is between UK ${below.uk} (${below.cm} cm) and UK ${above.uk} (${above.cm} cm), so this is the larger one.`
+              : `${SYSTEM_LABEL[system]} ${v} is not on the Clarks chart. It falls between ${system === 'uk' ? `UK ${below.uk} and UK ${above.uk}` : `${below[system]} (UK ${below.uk}) and ${above[system]} (UK ${above.uk})`}. The ${result === above ? 'larger' : 'smaller'} one is shown.`}</p>}
           <p className="text-xs text-muted-foreground">An indicative guide based on the Clarks chart, and brands differ: Nike lists UK 8 as EU 42.5 and UK 9 as EU 44. Check the maker's own chart before buying.</p>
         </div>
       )}
