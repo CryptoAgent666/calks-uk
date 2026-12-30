@@ -27,6 +27,8 @@ function calculate(waist: number, hip: number, gender: Gender, height: number) {
   let waistRisk = 'Not above the increased-risk figure'
   if (waist > waistSubstantial) waistRisk = 'Substantially increased risk'
   else if (waist > waistIncreased) waistRisk = 'Increased risk'
+  // Same report, Table A2: the International Diabetes Federation uses 90 cm for South Asian, Chinese and Japanese men
+  const overIdfAsian = gender === 'male' && waist > 90 && waist <= waistIncreased
 
   // NICE NG246 recommendation 1.9.14: waist-to-height classes
   let whtr: number | null = null
@@ -44,7 +46,7 @@ function calculate(waist: number, hip: number, gender: Gender, height: number) {
   const waistFlag = waist > waistIncreased || (whtr !== null && whtr >= 0.5)
   const lowWaist = whtr !== null && whtr < 0.4
 
-  return { ratio, cutoff, atOrAbove, waistRisk, whtr, whtrClass, waistFlag, lowWaist }
+  return { ratio, cutoff, atOrAbove, waistRisk, whtr, whtrClass, waistFlag, lowWaist, overIdfAsian }
 }
 
 export default function WaistHipRatioCalculator() {
@@ -54,11 +56,31 @@ export default function WaistHipRatioCalculator() {
   const [gender, setGender] = useState<Gender>('male')
   const [unit, setUnit] = useState<Unit>('cm')
 
-  const toCm = (value: string) => (parseFloat(value) || 0) * (unit === 'in' ? CM_PER_IN : 1)
+  // A figure carried over from the other unit keeps its exact length: 90 cm shows as 35.43 inches, and 35.43 inches
+  // alone is 89.99 cm, which took a ratio of 0.90 down to 0.89 when the reader only changed the unit
+  const [carried, setCarried] = useState<Record<string, number>>({})
+  const toCm = (value: string) => carried[value + unit] ?? (parseFloat(value) || 0) * (unit === 'in' ? CM_PER_IN : 1)
   const w = toCm(waist)
   const h = toCm(hip)
   const ht = toCm(height)
   const result = useMemo(() => calculate(w, h, gender, ht), [w, h, gender, ht])
+  // Convert figures that already made sense in the old unit. Others stay: the reader typed first and chose the unit after
+  const switchUnit = (to: Unit) => {
+    if (to !== unit && result) {
+      const lengths: Record<string, number> = {}
+      const convert = (value: string) => {
+        const cm = toCm(value)
+        if (!(cm > 0)) return value
+        const text = String(Math.round((to === 'in' ? cm / CM_PER_IN : cm) * 100) / 100)
+        lengths[text + to] = cm
+        return text
+      }
+      setWaist(convert(waist)); setHip(convert(hip))
+      if (!heightOutOfRange) setHeight(convert(height))
+      setCarried(lengths)
+    }
+    setUnit(to)
+  }
   const measurementsOutOfRange = waist !== '' && hip !== '' && !result
   const heightOutOfRange = height !== '' && !inRange(ht, 100, 250)
 
@@ -69,7 +91,7 @@ export default function WaistHipRatioCalculator() {
           <button aria-pressed={gender === g} key={g} onClick={() => setGender(g)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${gender === g ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{g === 'male' ? 'Male' : 'Female'}</button>
         ))}
         {(['cm', 'in'] as Unit[]).map(u => (
-          <button key={u} type="button" onClick={() => setUnit(u)} aria-pressed={unit === u} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${unit === u ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{u === 'cm' ? 'Centimetres' : 'Inches'}</button>
+          <button key={u} type="button" onClick={() => switchUnit(u)} aria-pressed={unit === u} className={`px-4 py-2.5 rounded-xl text-sm font-medium border ${unit === u ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{u === 'cm' ? 'Centimetres' : 'Inches'}</button>
         ))}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -96,6 +118,8 @@ export default function WaistHipRatioCalculator() {
             <p className="font-medium text-foreground">WHO cut-off ({gender === 'male' ? 'Men' : 'Women'}): {result.cutoff.toFixed(2)}</p>
             <p>At or above it, WHO lists a substantially increased risk of metabolic complications.</p>
             <p className="mt-2">Waist circumference ({waist} {unit}): <span className="font-medium text-foreground">{result.waistRisk}</span></p>
+            {result.overIdfAsian && <p className="mt-1 text-foreground">If your family background is South Asian, Chinese or Japanese, it is above the lower figure of 90 cm (35.4 inches) that the International Diabetes Federation uses for men.</p>}
+            {result.whtr === null && <p className="mt-2">Add your height to see the NICE waist-to-height class, the check the NHS uses.{!result.atOrAbove && !result.waistFlag && ' Its healthy range has a lower end too: a small waist is not a target to aim for, and nor is a low ratio.'}</p>}
             {result.whtr !== null && (
               <p className="mt-2">Waist-to-height ratio {result.whtr.toFixed(2)} (NICE): <span className="font-medium text-foreground">{result.whtrClass}</span></p>
             )}

@@ -4,12 +4,12 @@ import { useState, useMemo } from 'react'
 // England: Approved Document K (2013), Table 1.1. Wales: Approved Document K, Table 1. Scotland: Technical
 // Handbook, Domestic, April 2026, Table 4.3. Northern Ireland: Technical Booklet H (2012), Table 3.1.
 type Nation = 'england' | 'wales' | 'scotland' | 'ni'
-type Limits = { name: string; doc: string; minRise: number; maxRise: number; minGoing: number; maxGoing: number }
+type Limits = { name: string; doc: string; minRise: number; maxRise: number; minGoing: number; maxGoing: number; maxRises: number }
 const LIMITS: Record<Nation, Limits> = {
-  england: { name: 'England', doc: 'Approved Document K', minRise: 150, maxRise: 220, minGoing: 220, maxGoing: 300 },
-  wales: { name: 'Wales', doc: 'Approved Document K (Wales)', minRise: 0, maxRise: 220, minGoing: 220, maxGoing: Infinity },
-  scotland: { name: 'Scotland', doc: 'Domestic Technical Handbook, 4.3', minRise: 100, maxRise: 220, minGoing: 225, maxGoing: Infinity },
-  ni: { name: 'Northern Ireland', doc: 'Technical Booklet H', minRise: 75, maxRise: 220, minGoing: 220, maxGoing: Infinity },
+  england: { name: 'England', doc: 'Approved Document K', minRise: 150, maxRise: 220, minGoing: 220, maxGoing: 300, maxRises: 36 }, // 1.17, then a turn
+  wales: { name: 'Wales', doc: 'Approved Document K (Wales)', minRise: 0, maxRise: 220, minGoing: 220, maxGoing: Infinity, maxRises: 36 }, // 1.14, then a turn
+  scotland: { name: 'Scotland', doc: 'Domestic Technical Handbook, 4.3', minRise: 100, maxRise: 220, minGoing: 225, maxGoing: Infinity, maxRises: 16 }, // 4.3.4
+  ni: { name: 'Northern Ireland', doc: 'Technical Booklet H', minRise: 75, maxRise: 220, minGoing: 220, maxGoing: Infinity, maxRises: 16 }, // 3.16
 }
 const HEADROOM = 2000 // mm, measured straight up from the pitch line
 
@@ -29,11 +29,12 @@ function calculate(floorHeightMm: number, riserHeight: number, goingDepth: numbe
   const riserOk = actualRiser >= limits.minRise && actualRiser <= limits.maxRise
   const goingOk = goingDepth >= limits.minGoing && goingDepth <= limits.maxGoing
   const pitchOk = pitch <= 42
+  const flightOk = risers <= limits.maxRises // more rises than this need a landing
   // The rise and going must also fit together, so 2R+G counts towards the verdict
   const twiceRiserPlusGoing = 2 * actualRiser + goingDepth
   const twiceRiserPlusGoingOk = twiceRiserPlusGoing >= 550 && twiceRiserPlusGoing <= 700
 
-  return { risers, treads, totalGoing, actualRiser, pitch, stringerLength, opening, riserOk, goingOk, pitchOk, twiceRiserPlusGoing, twiceRiserPlusGoingOk, compliant: riserOk && goingOk && pitchOk && twiceRiserPlusGoingOk }
+  return { risers, treads, totalGoing, actualRiser, pitch, stringerLength, opening, riserOk, goingOk, pitchOk, flightOk, twiceRiserPlusGoing, twiceRiserPlusGoingOk, compliant: riserOk && goingOk && pitchOk && twiceRiserPlusGoingOk }
 }
 
 const range = (min: number, max: number) => (max === Infinity ? `at least ${min}mm` : min === 0 ? `up to ${max}mm` : `${min}-${max}mm`)
@@ -65,17 +66,18 @@ export default function StaircaseCalculator() {
         <div><label className="block text-sm font-medium mb-2">Upper Floor Thickness (mm)</label><input type="number" min="0" max="600" value={upperFloor} onChange={(e) => setUpperFloor(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Upper Floor Thickness (mm)" /><p className="text-xs text-muted-foreground mt-1">Ceiling to floor surface, for the headroom sum</p></div>
       </div>
 
+      {h > 0 && (h < 1000 || h > 6000) && <p className="rounded-xl bg-muted/50 p-4 text-sm" role="status">Height read as {h / 1000} m. If that is wrong, type it in metres (2.6) or millimetres (2600).</p>}
       {h > 0 && !(r > 0 && g > 0) && <p className="rounded-xl bg-muted/50 p-4 text-sm">Enter a riser height and a going above zero.</p>}
       {h > 0 && r > 0 && g > 0 && (
         <div className="space-y-4 animate-fade-in-up">
-          <div className={`rounded-xl p-3 text-center text-sm font-medium ${result.compliant ? 'bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-400' : 'bg-destructive/10 text-destructive'}`}>
-            {result.compliant ? `Rise, going and pitch fit the limits for ${limits.name}` : `Outside the limits for a private stair in ${limits.name}`}
+          <div className={`rounded-xl p-3 text-center text-sm font-medium ${result.compliant && result.flightOk ? 'bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-400' : 'bg-destructive/10 text-destructive'}`}>
+            {result.compliant ? result.flightOk ? `Rise, going and pitch fit the limits for ${limits.name}` : `Needs a landing${limits.maxRises === 36 ? ' and a turn' : ''}: ${result.risers} rises, and the limit for one flight in ${limits.name} is ${limits.maxRises}` : `Outside the limits for a private stair in ${limits.name}`}
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Risers</p><p className="text-xl font-bold text-primary">{result.risers}</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Treads</p><p className="text-xl font-bold">{result.treads}</p></div>
-            <div className={`rounded-xl p-4 text-center ${result.pitchOk ? 'bg-muted/50' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Pitch</p><p className={`text-lg font-bold ${result.pitchOk ? '' : 'text-destructive'}`}>{result.pitch.toFixed(1)}°</p></div>
+            <div className={`rounded-xl p-4 text-center ${result.pitchOk ? 'bg-muted/50' : 'bg-destructive/10'}`}><p className="text-xs text-muted-foreground">Pitch</p><p className={`text-lg font-bold ${result.pitchOk ? '' : 'text-destructive'}`}>{!result.pitchOk && result.pitch < 42.05 ? 'Just over 42' : result.pitch.toFixed(1)}°</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Total Going</p><p className="text-lg font-bold">{result.totalGoing.toFixed(2)}m</p></div>
           </div>
 
@@ -87,7 +89,8 @@ export default function StaircaseCalculator() {
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p className="font-medium text-foreground">{limits.name}: {limits.doc}</p>
-            <p>Riser: {range(limits.minRise, limits.maxRise)} | Going: {range(limits.minGoing, limits.maxGoing)} | Max pitch: 42° | 2R+G: 550-700mm (yours: <span className={result.twiceRiserPlusGoingOk ? '' : 'font-semibold text-destructive'}>{result.twiceRiserPlusGoing.toFixed(0)}mm</span>)</p>
+            <p>Riser: {range(limits.minRise, limits.maxRise)} | Going: {range(limits.minGoing, limits.maxGoing)} | Max pitch: 42° | 2R+G: 550-700mm (yours: <span className={result.twiceRiserPlusGoingOk ? '' : 'font-semibold text-destructive'}>{+result.twiceRiserPlusGoing.toFixed(1)}mm</span>)</p>
+            {!result.flightOk && <p className="mt-2">{limits.name} limits one flight to {limits.maxRises} rises, so split this stair with a landing{limits.maxRises === 36 && ' and a change of direction'}. The total going, stringer and opening above are for one straight flight and leave the landing out.</p>}
             <p className="mt-2">The opening is the shortest length of stairwell, measured back from the top step, that leaves 2 m above a straight flight. It assumes the ceiling and floor above are level. Stair width, handrails, landings and turns are not checked, so have building control{nation === 'scotland' ? ' (building standards in Scotland)' : ''} confirm the design before you order.</p>
           </div>
         </div>

@@ -77,6 +77,9 @@ export default function EmployerPensionCalculator() {
 
   const minTotal = basis === 'all' ? MIN_TOTAL_ALL_PAY : MIN_TOTAL
   const belowMinimum = result.pensionablePay > 0 && (er < MIN_EMPLOYER || ep + er < minTotal)
+  // A payslip under relief at source shows the share before the 20% top-up: 4% there is 5% here
+  const withRelief = ep / 0.8
+  const looksNet = belowMinimum && method === 'relief' && ep > 0 && er >= MIN_EMPLOYER && withRelief + er >= minTotal - 1e-9
   const row = (label: string, value: number, strong = false, sub = false) => (
     <tr className={`border-b border-border/50 ${strong ? 'font-semibold' : ''} ${sub ? 'text-muted-foreground text-xs' : ''}`}>
       <td className={`py-2 pr-2 ${sub ? 'pl-4' : ''}`}>{label}</td>
@@ -91,7 +94,7 @@ export default function EmployerPensionCalculator() {
       <div className="grid grid-cols-2 gap-4">
         <div className="col-span-2 sm:col-span-1"><label htmlFor="erp-pay" className="block text-sm font-medium mb-2">Your Pay</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input id="erp-pay" type="text" inputMode="decimal" value={salary} onChange={(e) => setSalary(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div><p className="text-xs text-muted-foreground mt-1">Before tax</p></div>
         <div><label htmlFor="erp-period" className="block text-sm font-medium mb-2">Pay Is Per</label><select id="erp-period" value={period} onChange={(e) => setPeriod(e.target.value as Period)} className={inputClass}><option value="year">Year</option><option value="month">Month</option><option value="week">Week</option></select></div>
-        <div><label htmlFor="erp-you" className="block text-sm font-medium mb-2">Your Contribution (%)</label><input id="erp-you" type="number" min="0" max="100" step="0.5" value={empPct} onChange={(e) => setEmpPct(e.target.value)} className={inputClass} /><p className="text-xs text-muted-foreground mt-1">Usually {MIN_EMPLOYEE}%; can be less if your employer pays more than {MIN_EMPLOYER}%</p></div>
+        <div><label htmlFor="erp-you" className="block text-sm font-medium mb-2">Your Contribution (%)</label><input id="erp-you" type="number" min="0" max="100" step="0.5" value={empPct} onChange={(e) => setEmpPct(e.target.value)} className={inputClass} /><p className="text-xs text-muted-foreground mt-1">Usually {MIN_EMPLOYEE}%; can be less if your employer pays more than {MIN_EMPLOYER}%.{method === 'relief' ? ' Include tax relief: 4% taken from your pay after tax is 5% here' : ''}</p></div>
         <div><label htmlFor="erp-er" className="block text-sm font-medium mb-2">Employer Contribution (%)</label><input id="erp-er" type="number" min="0" max="100" step="0.5" value={erPct} onChange={(e) => setErPct(e.target.value)} className={inputClass} /><p className="text-xs text-muted-foreground mt-1">Legal minimum {MIN_EMPLOYER}%</p></div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -129,7 +132,10 @@ export default function EmployerPensionCalculator() {
           {result.extraToClaim >= 0.005 && (
             <p className="rounded-xl border border-border p-4 text-sm">You can claim a further <strong>{formatCurrency(result.extraToClaim)}</strong> a year of tax relief from HMRC, on a Self Assessment return or through its online claim service. It is not added for you. Your real cost is then {formatCurrency((result.takeHomeCost - result.extraToClaim) / 12)} a month.</p>
           )}
-          {belowMinimum && (
+          {looksNet && (
+            <p className="rounded-xl border border-border p-4 text-sm">If {ep}% is what your payslip shows after tax, enter <strong>{+withRelief.toFixed(2)}%</strong>: your provider adds 20% tax relief, and that counts towards the {minTotal}% legal minimum. If {ep}% already includes tax relief, the total is below the minimum.</p>
+          )}
+          {belowMinimum && !looksNet && (
             <p className="rounded-xl bg-destructive/10 p-4 text-sm">This is below the legal minimum for anyone enrolled automatically: at least {MIN_EMPLOYER}% from the employer and {minTotal}% in total{basis === 'all' ? ' where the scheme counts all pay' : basis === 'basic' ? ' where the scheme counts basic pay' : ' on qualifying earnings'}.</p>
           )}
           {result.totalContrib > ANNUAL_ALLOWANCE && (

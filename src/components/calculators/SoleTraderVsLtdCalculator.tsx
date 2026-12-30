@@ -13,6 +13,7 @@ const TABLE_PROFITS = [20_000, 30_000, 40_000, 50_000, 60_000, 75_000, 100_000]
 // plus VAT, £900 to £1,428 a year.
 const LTD_ACCOUNTANCY = 1_200
 const ST_ACCOUNTANCY = 0
+const SALARY_STEPS = Array.from({ length: 252 }, (_, i) => i * 50)
 
 function calculate(gross: number, region: TaxRegion, plan: StudentLoanPlan = 'none', ltdAccountancy = LTD_ACCOUNTANCY, stAccountancy = ST_ACCOUNTANCY, job = 0) {
   // `job` is pay from an employment. It uses the allowance and the lower bands first, so each side
@@ -54,9 +55,10 @@ function calculate(gross: number, region: TaxRegion, plan: StudentLoanPlan = 'no
     const ltdTotal = ltdCorpTax + ltdDivTax + ltdSalaryTax + ltdEmployerNI + ltdAccountancy
     return { ltdSalary, ltdEmployerNI, ltdCorpTax, ltdDividends, ltdDivTax, ltdSalaryTax, ltdTotal }
   }
-  // A job uses up the £12,570 allowance, so a smaller company salary, or none, can then cost less
-  const salaries = job > 0 ? [0, 5_000, Math.max(0, 12_570 - job), 12_570] : [12_570]
-  const { ltdSalary, ltdEmployerNI, ltdCorpTax, ltdDividends, ltdDivTax, ltdSalaryTax, ltdTotal } = salaries.map(company).reduce((best, x) => (x.ltdTotal < best.ltdTotal ? x : best))
+  // A job uses up the £12,570 allowance, so a smaller company salary, or none, can then cost less. The round figures
+  // come first; one of the steps in between is used only when it saves more than £1.
+  const salaries = job > 0 ? [0, 5_000, Math.max(0, 12_570 - job), 12_570, ...SALARY_STEPS] : [12_570]
+  const { ltdSalary, ltdEmployerNI, ltdCorpTax, ltdDividends, ltdDivTax, ltdSalaryTax, ltdTotal } = salaries.map(company).reduce((best, x, i) => (x.ltdTotal < best.ltdTotal - (i > 3 ? 1 : 0) ? x : best))
   const ltdLoan = loanDeduction(job + ltdSalary + (ltdDividends > 2_000 ? ltdDividends : 0), loan, 'annual') - jobLoan
   const ltdTakeHome = gross - ltdTotal - ltdLoan
 
@@ -166,7 +168,7 @@ export default function SoleTraderVsLtdCalculator() {
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             {(result.stTakeHome < 0 || result.ltdTakeHome < 0) && <p className="mb-2">A minus figure means the accountancy costs more than the profit.</p>}
-            <p>Ltd assumes: {formatCurrency(result.ltdSalary)} salary + dividends, {formatCurrency(lf)} of accountancy, and that you draw all the profit each year. {jb > 0 ? `Both sides show only the tax the business adds on top of your ${formatCurrency(jb)} of pay.` : 'Both sides assume you have no other income.'} {plan !== 'none' ? 'A sole trader repays a student loan on the whole profit, a director only on salary and dividends, so a loan moves the result towards the company. Lower repayments are not all gain, because the debt lasts longer.' : !startingFees ? `On the figures you entered, ${result.saving === 0 ? 'the two come out level' : result.ltdBetter ? 'the company leaves you more' : 'the sole trader keeps more'} at this profit.` : region === 'scotland' ? 'Scottish rates apply to a sole trader’s profits but not to dividends, so on 2026/27 rates the company comes out ahead between about £55,000 and £76,000 of profit and again between about £108,000 and £143,000. Elsewhere the sole trader keeps more.' : 'On 2026/27 rates that leaves the sole trader ahead at every level of profit: dividend tax, 15% employer NI from £5,000 and the accountancy fee outweigh the National Insurance and Income Tax saved.'} Beyond the tax, a company still wins on limited liability, retained profits, timing dividends across tax years, splitting shares with a spouse and employer pension contributions. Consider IR35, admin burden and mortgage implications.</p>
+            <p>Ltd assumes: {formatCurrency(result.ltdSalary)} salary + dividends{jb > 0 ? ' (the salary up to £12,570 that costs the least tax next to your job)' : ''}, {formatCurrency(lf)} of accountancy, and that you draw all the profit each year. {jb > 0 ? `Both sides show only the tax the business adds on top of your ${formatCurrency(jb)} of pay.` : 'Both sides assume you have no other income.'} {plan !== 'none' ? 'A sole trader repays a student loan on the whole profit, a director only on salary and dividends, so a loan moves the result towards the company. Lower repayments are not all gain, because the debt lasts longer.' : !startingFees ? `On the figures you entered, ${result.saving === 0 ? 'the two come out level' : result.ltdBetter ? 'the company leaves you more' : 'the sole trader keeps more'} at this profit.` : region === 'scotland' ? 'Scottish rates apply to a sole trader’s profits but not to dividends, so on 2026/27 rates the company comes out ahead between about £55,000 and £76,000 of profit and again between about £108,000 and £143,000. Elsewhere the sole trader keeps more.' : 'On 2026/27 rates that leaves the sole trader ahead at every level of profit: dividend tax, 15% employer NI from £5,000 and the accountancy fee outweigh the National Insurance and Income Tax saved.'} Beyond the tax, a company still wins on limited liability, retained profits, timing dividends across tax years, splitting shares with a spouse and employer pension contributions. Consider IR35, admin burden and mortgage implications.</p>
           </div>
         </div>
       )}
@@ -188,7 +190,7 @@ export default function SoleTraderVsLtdCalculator() {
             ))}</tbody>
           </table>
         </div>
-        <p className="text-xs text-muted-foreground">Same assumptions as above, with all profit drawn each year and no student loan. Ltd tax &amp; costs = Corporation Tax + dividend tax + {jb > 0 ? 'extra Income Tax + ' : ''}employer NI + {formatCurrency(lf)} of accountancy. {jb === 0 ? 'The £1,135.50 of employer NI on the £12,570 salary is due because the £10,500 Employment Allowance cannot be claimed when the director is the company’s only employee paid above the £5,000 secondary threshold.' : ''} {sf > 0 ? `The sole trader column includes the ${formatCurrency(sf)} of accountancy you entered.` : 'The sole trader column carries no accountancy cost, so enter one above if you would pay for an accountant.'} The last column is the Ltd take-home minus the sole trader take-home.</p>
+        <p className="text-xs text-muted-foreground">Same assumptions as above, with all profit drawn each year and no student loan. Ltd tax &amp; costs = Corporation Tax + dividend tax + {jb > 0 ? 'extra Income Tax + ' : ''}employer NI + {formatCurrency(lf)} of accountancy. {jb === 0 ? 'The £1,135.50 of employer NI on the £12,570 salary is due because the £10,500 Employment Allowance cannot be claimed when the director is the company’s only employee paid above the £5,000 secondary threshold.' : 'Each row uses the company salary that costs the least tax at that profit.'} {sf > 0 ? `The sole trader column includes the ${formatCurrency(sf)} of accountancy you entered.` : 'The sole trader column carries no accountancy cost, so enter one above if you would pay for an accountant.'} The last column is the Ltd take-home minus the sole trader take-home.</p>
       </section>
     </div>
   )

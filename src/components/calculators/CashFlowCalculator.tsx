@@ -52,20 +52,27 @@ export default function CashFlowCalculator() {
   const [oneOff, setOneOff] = useState('0')
   const [oneOffMonth, setOneOffMonth] = useState('3')
   const [repeat, setRepeat] = useState('0')
+  const [firstIncome, setFirstIncome] = useState('1')
 
   const o = parseFloat(opening.replace(/[£,\s]/g, '')) || 0
   const mi = Math.max(0, parseFloat(monthlyIncome.replace(/[£,\s]/g, '')) || 0)
   const me = Math.max(0, parseFloat(monthlyExpenses.replace(/[£,\s]/g, '')) || 0)
   const nm = clampMonths(numMonths)
   const op = Math.max(0, parseFloat(oneOff.replace(/[£,\s]/g, '')) || 0)
-  const om = Math.min(nm, Math.max(1, parseInt(oneOffMonth) || 1))
+  // Not capped at the last month shown, like the first income below: a payment due after the forecast is not in it
+  const om = Math.max(1, parseInt(oneOffMonth) || 1)
+
+  // Month the first customer money arrives: 1 for a running business, later for a new one that waits to be paid
+  // It is not capped at the last month shown: income that starts after the forecast is not in it
+  const fi = Math.max(1, parseInt(firstIncome) || 1)
+  const startsLate = fi > 1 && mi > 0
 
   const every = parseInt(repeat)
 
   const isDue = (month: number) => month === om || (every > 0 && month > om && (month - om) % every === 0)
-  const months = Array(nm).fill(null).map((_, i) => ({ income: mi, expenses: isDue(i + 1) ? me + op : me }))
+  const months = Array(nm).fill(null).map((_, i) => ({ income: i + 1 >= fi ? mi : 0, expenses: isDue(i + 1) ? me + op : me }))
   const monthlyBurn = me + (every > 0 ? op / every : 0) - mi
-  const result = useMemo(() => calculate(o, months, monthlyBurn), [o, mi, me, nm, op, om, every])
+  const result = useMemo(() => calculate(o, months, monthlyBurn), [o, mi, me, nm, op, om, every, fi])
 
   return (
     <div className="space-y-6">
@@ -75,9 +82,10 @@ export default function CashFlowCalculator() {
         <div><label className="block text-sm font-medium mb-2">Monthly Expenses</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={monthlyExpenses} onChange={(e) => setMonthlyExpenses(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Monthly Expenses" /></div></div>
         <div><label className="block text-sm font-medium mb-2">Months</label><input type="number" min="1" max="24" value={numMonths} onChange={(e) => setNumMonths(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Months" /><p className="text-xs text-muted-foreground mt-1">{MIN_MONTHS} to {MAX_MONTHS}; showing {nm}</p></div>
       </div>
+      <div><label htmlFor="cf-first-income" className="block text-sm font-medium mb-2">First Income in Month</label><input id="cf-first-income" type="number" min="1" max={MAX_MONTHS} value={firstIncome} onChange={(e) => setFirstIncome(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /><p className="text-xs text-muted-foreground mt-1">{startsLate ? `No income before month ${fi}${fi > nm ? ', so none in this forecast' : ''}` : 'Leave at 1 if customers already pay you every month. A new business on 60-day terms may wait until month 3 or later'}</p></div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div><label className="block text-sm font-medium mb-2">Extra Payment (optional)</label><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">£</span><input type="text" inputMode="numeric" value={oneOff} onChange={(e) => setOneOff(e.target.value)} className="w-full rounded-xl border border-input bg-background px-8 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Extra Payment (optional)" /></div></div>
-        <div><label className="block text-sm font-medium mb-2">First Paid in Month</label><input type="number" min="1" max={nm} value={oneOffMonth} onChange={(e) => setOneOffMonth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="First Paid in Month" />{op > 0 && <p className="text-xs text-muted-foreground mt-1">Added to month {om}&rsquo;s outflows</p>}</div>
+        <div><label className="block text-sm font-medium mb-2">First Paid in Month</label><input type="number" min="1" max={MAX_MONTHS} value={oneOffMonth} onChange={(e) => setOneOffMonth(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="First Paid in Month" />{op > 0 && <p className="text-xs text-muted-foreground mt-1">{om > nm ? `Month ${om} is not in this forecast` : `Added to month ${om}’s outflows`}</p>}</div>
         <div className="col-span-2"><label className="block text-sm font-medium mb-2">Extra Payment Falls</label><select value={repeat} onChange={(e) => setRepeat(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Extra Payment Falls">{REPEATS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}</select><p className="text-xs text-muted-foreground mt-1">A quarterly VAT bill falls every 3 months</p></div>
       </div>
 
@@ -89,14 +97,19 @@ export default function CashFlowCalculator() {
           <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Total Expenses</p><p className="text-lg font-bold">{formatCurrency(result.totalExpenses)}</p></div>
         </div>
         <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
-          {result.burnRate > 0 && result.runwayMonths !== null ? (
+          {result.burnRate > 0 && startsLate ? (
+            <p>Burn rate <span className="font-medium text-foreground">{formatCurrency(result.burnRate)}</span> a month once income starts in month {fi}. Before that, all your expenses come out of the balance.</p>
+          ) : result.burnRate > 0 && o <= 0 ? (
+            <p>Burn rate <span className="font-medium text-foreground">{formatCurrency(result.burnRate)}</span> a month, with no opening balance to pay it from.</p>
+          ) : result.burnRate > 0 && result.runwayMonths !== null ? (
             <p>Burn rate <span className="font-medium text-foreground">{formatCurrency(result.burnRate)}</span> a month. Runway: <span className="font-medium text-foreground">{result.runwayMonths.toFixed(1)} months</span> before the opening balance is used up{op > 0 && every === 0 ? ', leaving out the extra payment, which brings that date forward' : op > 0 ? ', with the extra payment spread evenly' : ''}.</p>
-          ) : op > 0 ? (
-            <p>No regular cash burn: monthly income covers monthly expenses. The extra payment of <span className="font-medium text-foreground">{formatCurrency(op)}</span> first falls in month {om}; check the lowest balance above.</p>
+          ) : op > 0 || startsLate ? (
+            <p>No regular cash burn: monthly income covers monthly expenses{startsLate ? ` once it starts in month ${fi}` : ''}.{op > 0 && <> The extra payment of <span className="font-medium text-foreground">{formatCurrency(op)}</span> first falls in month {om}.</>} Check the lowest balance above.</p>
           ) : (
             <p>No cash burn: inflows cover outflows, so the balance does not fall over the period.</p>
           )}
           {o >= 0 && result.firstNegative > 0 && <p className="mt-1 font-medium text-foreground">On these figures the account goes below zero in month {result.firstNegative}. The shortfall reaches {formatCurrency(-result.lowestBalance)} in month {result.lowestMonth}.</p>}
+          {o < 0 && <p className="mt-1 font-medium text-foreground">The account starts {formatCurrency(-o)} overdrawn.{result.lowestBalance < o ? ` The shortfall reaches ${formatCurrency(-result.lowestBalance)} in month ${result.lowestMonth}.` : ''}</p>}
         </div>
         <div className="overflow-x-auto max-h-64 overflow-y-auto">
           <table className="w-full text-sm">

@@ -51,6 +51,8 @@ export default function NightShiftCalculator() {
   const h = Math.min(Math.max(parseFloat(hours) || 0, 0), 24)
   const p = Math.max(0, parseFloat(premium.replace(/[£,\s]/g, '')) || 0)
   const inPounds = unit === 'gbp'
+  const blank = premium.trim() === '' || hours.trim() === ''
+  const extraHours = Math.round((sh * h - ch) * 100) / 100 // night hours beyond the contract
   const result = useMemo(() => calculate(s, ch, sh, h, p, inPounds, region), [s, ch, sh, h, p, inPounds, region])
 
   return (
@@ -63,7 +65,7 @@ export default function NightShiftCalculator() {
         <div><label className="block text-sm font-medium mb-2">Premium is paid as</label><select value={unit} onChange={(e) => { const next = e.target.value as 'pct' | 'gbp'; setUnit(next); setPremium(next === 'gbp' ? '2.35' : '25') }} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Premium is paid as"><option value="pct">% of hourly pay</option><option value="gbp">£ per hour</option></select></div>
         <div><label className="block text-sm font-medium mb-2">Night Premium ({inPounds ? '£ an hour' : '%'})</label><input type="number" min="0" max="200" step="any" value={premium} onChange={(e) => setPremium(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={inPounds ? 'Night premium in pounds an hour' : 'Night premium as a percentage'} /></div>
       </div>
-      <p className="text-xs text-muted-foreground">Premium hours are only the hours your contract pays extra for. A 10pm to 6am shift is 8 hours, but if the premium runs from midnight to 6am, enter 6. In the NHS, if more than half of a weekday night shift falls between 8pm and 6am, the whole shift earns it, so enter all its hours. Leave out unpaid breaks.</p>
+      <p className="text-xs text-muted-foreground">Premium hours are only the hours your contract pays extra for. A 10pm to 6am shift is 8 hours, but if the premium runs from midnight to 6am, enter 6. In the NHS, if more than half of a weekday night shift falls between 8pm and 6am, the whole shift earns it, so enter all its hours. Leave out unpaid breaks. Full-time NHS hours are 37.5 a week, or 36 in Scotland since 1 April 2026, and police pay is worked out on 40.</p>
       <div className={inPounds ? 'hidden' : 'flex flex-wrap gap-2'}>
         {PREMIUM_PICKS.map(([pct, label]) => (
           <button aria-pressed={premium === pct} key={pct} type="button" onClick={() => setPremium(pct)} className={`px-3 py-2 rounded-xl text-sm border transition-colors ${premium === pct ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{label}</button>
@@ -71,7 +73,8 @@ export default function NightShiftCalculator() {
       </div>
       <ScottishToggle region={region} onChange={setRegion} />
 
-      {s > 0 && sh > 0 && (
+      {s > 0 && sh > 0 && blank && <p className="text-sm text-muted-foreground" role="status">Enter the night premium and the premium hours in each shift to see what they add.</p>}
+      {s > 0 && sh > 0 && !blank && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-green-100 dark:bg-green-950 p-6 text-center">
             <p className="text-sm text-muted-foreground">Night Shift Premium</p>
@@ -88,6 +91,7 @@ export default function NightShiftCalculator() {
             <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">Total Annual</p><p className="text-lg font-bold text-primary">{formatCurrency(result.totalAnnual)}</p></div>
           </div>
           <div className="rounded-xl bg-muted/50 p-3 text-center text-sm">Premium after income tax and employee NI: {formatCurrency(result.extraNet)}/year (2026/27 rates for {regionLabel(region)}, before any pension or student loan)</div>
+          {extraHours > 0 && <p className="rounded-xl bg-muted/50 p-3 text-sm">You entered {+(sh * h).toFixed(2)} premium hours a week, more than the {ch} hours in the contract. The figures add the premium on all of them, but not the basic pay for the extra {extraHours} {extraHours === 1 ? 'hour' : 'hours'}.</p>}
         </div>
       )}
     </div>

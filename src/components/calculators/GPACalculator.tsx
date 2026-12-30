@@ -20,7 +20,7 @@ const HEA_SCALE = [
   { min: 0, grade: 'F-', points: 0 },
 ]
 
-const MIN_CREDITS = 5
+const MIN_CREDITS = 1
 const MAX_CREDITS = 120
 
 function gradePoints(mark: number) {
@@ -42,17 +42,19 @@ function isValidModule(m: Module) {
   const mark = Number(m.mark)
   const credits = Number(m.credits)
   return m.mark.trim() !== '' && mark >= 0 && mark <= 100 &&
-    Number.isInteger(credits) && credits >= MIN_CREDITS && credits <= MAX_CREDITS
+    m.credits.trim() !== '' && credits >= MIN_CREDITS && credits <= MAX_CREDITS
 }
 
-function calculate(modules: Module[]) {
+function calculate(all: Module[]) {
+  // A row without a mark is not counted; the result says how many were left out
+  const modules = all.filter(m => m.mark.trim() !== '')
   if (modules.length === 0 || !modules.every(isValidModule)) return null
   const rows = modules.map(m => ({ mark: Number(m.mark), credits: Number(m.credits) }))
   const totalCredits = rows.reduce((s, m) => s + m.credits, 0)
   // two decimals and never rounded up, so 69.96% does not show as 70.0% and a First
   const mean = Math.floor((rows.reduce((s, m) => s + m.mark * m.credits, 0) / totalCredits) * 100 + 1e-6) / 100
   const gpa = rows.reduce((s, m) => s + gradePoints(m.mark) * m.credits, 0) / totalCredits
-  return { mean, gpa, totalCredits, classification: indicativeClass(mean) }
+  return { mean, gpa, totalCredits, classification: indicativeClass(mean), leftOut: all.length - modules.length }
 }
 
 export default function GPACalculator() {
@@ -81,7 +83,7 @@ export default function GPACalculator() {
               <span className="text-xs text-muted-foreground">%</span>
             </div>
             <div className="flex items-center gap-1">
-              <input type="number" min={MIN_CREDITS} max={MAX_CREDITS} step="5" value={m.credits} onChange={(e) => updateModule(i, 'credits', e.target.value)} aria-label={`Module ${i + 1} credits`} className="w-16 rounded-lg border border-input bg-background px-2 py-2 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
+              <input type="number" min={MIN_CREDITS} max={MAX_CREDITS} step="any" value={m.credits} onChange={(e) => updateModule(i, 'credits', e.target.value)} aria-label={`Module ${i + 1} credits`} className="w-16 rounded-lg border border-input bg-background px-2 py-2 text-sm text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring" />
               <span className="text-xs text-muted-foreground">credits</span>
             </div>
             <button onClick={() => removeModule(i)} aria-label={`Remove module ${i + 1}`} className="px-2 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-sm">x</button>
@@ -90,7 +92,7 @@ export default function GPACalculator() {
       </div>
 
       {!result && (
-        <p className="text-sm text-destructive" role="alert">Add at least one module, with a mark from 0 to 100 and credits from {MIN_CREDITS} to {MAX_CREDITS}.</p>
+        <p className="text-sm text-destructive" role="alert">Add at least one module with a mark. Marks go from 0 to 100, and credits from {MIN_CREDITS} to {MAX_CREDITS}.</p>
       )}
 
       {result && (
@@ -99,12 +101,13 @@ export default function GPACalculator() {
             <p className="text-sm text-muted-foreground">Credit-weighted average</p>
             <p className="text-4xl font-bold text-primary mt-1">{result.mean.toFixed(2)}%</p>
             <p className="text-lg font-semibold mt-1">Indicative: {result.classification}</p>
-            <p className="text-sm text-muted-foreground">GPA {result.gpa.toFixed(2)} on the HEA 0 to 4.25 scale &middot; {result.totalCredits} credits</p>
+            <p className="text-sm text-muted-foreground">GPA {result.gpa.toFixed(2)} on the HEA 0 to 4.25 scale &middot; {Math.round(result.totalCredits * 100) / 100} credits</p>
+            {result.leftOut > 0 && <p className="text-sm text-muted-foreground mt-1" role="status">{result.leftOut === 1 ? '1 module has no mark yet, so it is not counted.' : `${result.leftOut} modules have no mark yet, so they are not counted.`}</p>}
           </div>
 
           <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground">
             <p>The class uses the usual 70/60/50/40 boundaries on a plain credit-weighted average. Your university may weight years differently, so its result can differ. Enter percentages only: marks on a Scottish 20 or 22-point scale will give a wrong answer.</p>
-            <p className="font-medium text-foreground mt-3">HEA UK GPA scale (lowest mark in each band):</p>
+            <p className="font-medium text-foreground mt-3">HEA UK GPA scale (lowest mark in each band; a decimal is rounded to the nearest whole mark first, because the scale has no decimals):</p>
             <div className="flex flex-wrap gap-2 mt-1">
               {HEA_SCALE.map(b => <span key={b.grade} className="px-2 py-1 rounded bg-muted text-xs">{b.min}%+ = {b.points}</span>)}
             </div>

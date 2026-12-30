@@ -24,7 +24,7 @@ function readyMixCost(m3: number, end: 0 | 1) {
 }
 
 // Length and width in metres; depth, diameter and height in mm
-function calculate(shape: Shape, length: number, width: number, depth: number, diameter: number, height: number, wastagePct: number, mix: Mix) {
+function calculate(shape: Shape, length: number, width: number, depth: number, diameter: number, height: number, holes: number, wastagePct: number, mix: Mix) {
   let volumeM3: number
 
   switch (shape) {
@@ -33,7 +33,7 @@ function calculate(shape: Shape, length: number, width: number, depth: number, d
       break
     case 'column':
       const radiusM = (Math.max(0, diameter) / 2) / 1000
-      volumeM3 = Math.PI * radiusM * radiusM * (Math.max(0, height) / 1000)
+      volumeM3 = Math.PI * radiusM * radiusM * (Math.max(0, height) / 1000) * holes
       break
     case 'footing':
       volumeM3 = Math.max(0, length) * Math.max(0, width) * (Math.max(0, depth) / 1000)
@@ -63,6 +63,7 @@ export default function ConcreteCalculator() {
   const [depth, setDepth] = useState('100')
   const [diameter, setDiameter] = useState('300')
   const [height, setHeight] = useState('1000')
+  const [holes, setHoles] = useState('1')
   const [wastage, setWastage] = useState('10')
   const [mix, setMix] = useState<Mix>('general')
 
@@ -72,7 +73,13 @@ export default function ConcreteCalculator() {
   const dia = parseFloat(diameter) || 0
   const h = parseFloat(height) || 0
   const waste = parseFloat(wastage) || 0
-  const result = useMemo(() => calculate(shape, l, w, d, dia, h, waste, mix), [shape, l, w, d, dia, h, waste, mix])
+  const count = Math.max(0, Math.floor(parseFloat(holes) || 0))
+  const result = useMemo(() => calculate(shape, l, w, d, dia, h, count, waste, mix), [shape, l, w, d, dia, h, count, waste, mix])
+  // No concrete is laid 25 mm thin, so a smaller figure was typed in metres or centimetres
+  const tooThin = (shape === 'column' ? [dia, h] : [d]).some((mm) => mm > 0 && mm < 25)
+  // Footings are at least 150 mm thick (Approved Document A) and post holes are wider than 75 mm and deeper than 100 mm, so
+  // 30 or 60 was meant as centimetres. A round base 1 m or more across can be thinner than a post hole is deep
+  const maybeCm = tooThin || (shape === 'column' ? (dia > 0 && dia < 75) || (h > 0 && h < (dia < 1000 ? 100 : 50)) : shape === 'footing' && d > 0 && d < 100)
   const looksLikeMm = shape !== 'column' && (l >= 200 || w >= 200)
 
   return (
@@ -94,16 +101,21 @@ export default function ConcreteCalculator() {
           <div><label className="block text-sm font-medium mb-2">Wastage (%)</label><input type="number" min="0" max="50" value={wastage} onChange={(e) => setWastage(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Wastage (%)" /></div>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div><label className="block text-sm font-medium mb-2">Diameter (mm)</label><input type="number" min="0" value={diameter} onChange={(e) => setDiameter(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Diameter (mm)" /></div>
           <div><label className="block text-sm font-medium mb-2">Height (mm)</label><input type="number" min="0" value={height} onChange={(e) => setHeight(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Height (mm)" /></div>
+          <div><label className="block text-sm font-medium mb-2">Number of Holes</label><input type="number" min="1" step="1" value={holes} onChange={(e) => setHoles(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Number of Holes" /></div>
           <div><label className="block text-sm font-medium mb-2">Wastage (%)</label><input type="number" min="0" max="50" value={wastage} onChange={(e) => setWastage(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Wastage (%)" /></div>
         </div>
       )}
 
+      {shape === 'column' && count === 0 && <p role="status" className="text-sm text-muted-foreground">Enter the number of holes or columns, 1 or more.</p>}
+
       {looksLikeMm && <p role="alert" className="text-sm text-destructive">Length and width are in metres here, so enter 3 rather than 3000 for 3,000 mm.</p>}
 
-      {result.volumeM3 > 0 && !looksLikeMm && (
+      {maybeCm && <p role="status" className="text-sm text-destructive">{shape === 'column' ? 'Diameter and height are' : 'Depth is'} in millimetres here, so enter 100 for 100 mm, 10 cm or 0.1 m.</p>}
+
+      {result.volumeM3 > 0 && !looksLikeMm && !tooThin && (
         <div className="space-y-3 animate-fade-in-up">
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Volume</p><p className="text-xl font-bold text-primary">{fmtVolume(result.volumeM3)} m³</p></div>
@@ -119,7 +131,7 @@ export default function ConcreteCalculator() {
                 {(Object.entries(MIXES) as [Mix, typeof MIXES[Mix]][]).map(([k, v]) => <option key={k} value={k}>{v.label} mix</option>)}
               </select>
               <p className="text-sm">{result.cementBags} × 25 kg cement and {fmtVolume(result.orderM3)} m³ of all-in ballast</p>
-              <p className="text-xs text-muted-foreground">Tarmac's quantities, on the volume with wastage.</p>
+              <p className="text-xs text-muted-foreground">Tarmac's quantities, on the volume with wastage.{mix === 'paving' && ' For a drive, order PAV1 ready-mix instead: it resists frost and its strength is tested.'}</p>
             </div>
             <div className="rounded-xl border border-border p-4 space-y-2">
               <p className="text-sm font-medium">Ready-mix delivered</p>
@@ -127,6 +139,7 @@ export default function ConcreteCalculator() {
               <p className="text-xs text-muted-foreground">Checkatrade, August 2026: £100-£160 per m³, £100-£200 delivery per 6 m³ load, minimum order about £500. Concrete only, no labour or sub-base.</p>
             </div>
           </div>
+          {shape === 'column' && <p className="text-sm text-muted-foreground">This fills the whole hole. A post takes up some of it: a 100 mm square post fills about 14% of a hole 300 mm wide.</p>}
           <p className="text-xs text-muted-foreground">Weight and bags include wastage. Bags assume about 0.01 m³ from a 20 kg bag (Wickes) and the same rate for 25 kg, so 0.0125 m³. Check the yield on the bag you buy.</p>
           <p className="text-sm text-muted-foreground">Wet cement burns skin and eyes. Wear waterproof gloves and boots, keep it out of your boots and gloves, never kneel in it, and wash splashes off at once.</p>
         </div>
