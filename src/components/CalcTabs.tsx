@@ -9,6 +9,9 @@ import { useState, useEffect, type ReactNode } from 'react'
  * on the right tool and a tab can be linked or shared. As with useUrlParam, the
  * hash is read after mount: reading it in the initial state would make the
  * first client render differ from the server HTML (React #418).
+ *
+ * A tab that has been opened stays in the page, hidden, so the figures typed in it
+ * are still there when the reader comes back to it.
  */
 export interface CalcTab {
   id: string
@@ -18,6 +21,8 @@ export interface CalcTab {
 
 export default function CalcTabs({ tabs, label }: { tabs: CalcTab[]; label: string }) {
   const [active, setActive] = useState(tabs[0].id)
+  const [opened, setOpened] = useState([tabs[0].id])
+  if (!opened.includes(active)) setOpened([...opened, active])
 
   useEffect(() => {
     const fromHash = () => {
@@ -76,9 +81,11 @@ export default function CalcTabs({ tabs, label }: { tabs: CalcTab[]; label: stri
           )
         })}
       </div>
-      <div role="tabpanel" id={`panel-${current.id}`} aria-labelledby={`tab-${current.id}`}>
-        {current.render()}
-      </div>
+      {tabs.filter((t) => t === current || opened.includes(t.id)).map((t) => (
+        <div key={t.id} role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={t !== current}>
+          {t.render()}
+        </div>
+      ))}
     </div>
   )
 }

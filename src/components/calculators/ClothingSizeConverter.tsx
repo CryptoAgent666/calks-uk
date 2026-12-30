@@ -54,7 +54,7 @@ const LETTERS: { l: string; uk?: string; us?: string; eu: string; menUs?: string
 
 const SYSTEMS: Record<Gender, { v: From; l: string }[]> = {
   women: [{ v: 'eu', l: 'EU size' }, { v: 'us', l: 'US size' }, { v: 'uk', l: 'UK size' }, { v: 'it', l: 'Italian size' }, { v: 'letter', l: 'Letter (S, M, L)' }],
-  men: [{ v: 'eu', l: 'EU size' }, { v: 'us', l: 'UK or US chest (inches)' }, { v: 'waist', l: 'UK or US waist (inches)' }, { v: 'letter', l: 'Letter (S, M, L)' }],
+  men: [{ v: 'eu', l: 'EU or Italian size' }, { v: 'us', l: 'UK or US chest (inches)' }, { v: 'waist', l: 'UK or US waist (inches)' }, { v: 'letter', l: 'Letter (S, M, L)' }],
 }
 // Women's EU is UK + 28, US is UK - 4 and Italian is UK + 32. Men's EU jackets are the chest in inches + 10,
 // and EU trousers the waist in inches + 16.
@@ -142,11 +142,19 @@ export default function ClothingSizeConverter() {
   const cm = unit === 'in' ? n * 2.54 : n
   const rows = gender === 'women' ? WOMEN : MEN
   const results = cm > 0 ? (['ms', 'nx'] as const).map((shop) => ({ shop, size: findSize(rows, shop, part, cm) })) : null
+  // Below 55 cm or above 70 in no adult size fits: the number is nearly always in the other unit
+  const wrongUnit = unit === 'cm' ? n < 55 : n > 70
   const evenInch = Math.max(gender === 'men' && part === 0 ? 34 : 26, Math.ceil((cm / 2.54 - 0.25) / 2) * 2)
 
   const result = convert(gender, from, size)
-  const chooseFrom = (g: Gender, f: From) => { const all = sizesFor(g, f); setFrom(f); setSize(f === 'letter' ? 'M' : all[4]) }
-  const chooseGender = (g: Gender) => { setGender(g); setPart(0); chooseFrom(g, 'eu') }
+  const chooseFrom = (g: Gender, f: From) => {
+    const all = sizesFor(g, f)
+    // The same garment in the new system: EU 44 becomes US 12, and back again
+    const same = g === gender && from !== 'letter' && f !== 'letter' ? String(Number(size) - (OFFSET[g][from] ?? 0) + (OFFSET[g][f] ?? 0)) : ''
+    setFrom(f)
+    setSize(all.includes(same) ? same : f === 'letter' ? 'M' : all[4])
+  }
+  const chooseGender = (g: Gender) => { if (g === gender) return; setGender(g); setPart(0); chooseFrom(g, 'eu') }
 
   return (
     <div className="space-y-6">
@@ -199,7 +207,8 @@ export default function ClothingSizeConverter() {
         </div>
       </div>}
 
-      {mode === 'measure' && results && (
+      {mode === 'measure' && results && wrongUnit && <p className="text-sm text-destructive" aria-live="polite">{n} {unit} is too {unit === 'cm' ? 'small' : 'big'} for an adult. If you measured in {unit === 'cm' ? 'inches' : 'centimetres'}, change the unit.{unit === 'cm' && ' Children’s European sizes are the child’s height in centimetres.'}</p>}
+      {mode === 'measure' && results && !wrongUnit && (
         <div className="space-y-2" aria-live="polite">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {results.map(({ shop, size }) => (

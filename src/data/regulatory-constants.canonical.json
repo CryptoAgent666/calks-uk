@@ -34331,7 +34331,8 @@
         "prose"
       ],
       "used_by": [
-        "src/data/calculator-content.ts"
+        "src/data/calculator-content.ts",
+        "src/components/calculators/BusinessRatesCalculator.tsx"
       ],
       "source_url": "https://www.legislation.gov.uk/uksi/2026/17/made",
       "status": "current",
@@ -63794,10 +63795,437 @@
       "note": "maybeCm: a warning below 100 mm.",
       "verified": "2026-12-29",
       "confidence": "high"
+    },
+    {
+      "key": "fence_post_length",
+      "value": "height of the fence, gravel board included, plus 0.6 m in the ground",
+      "unit": "rule",
+      "law": "Jacksons Fencing: 2.40 m posts for 1.65 or 1.79 m of fence, 2.70 m for 2.00 or 2.14 m",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/FencingCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://jacksons-fencing.co.uk/the-edit/how-deep-to-dig-fence-posts",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "IN_GROUND_M. Gravel boards are 150 or 300 mm high; 1.8 + 0.3 m is over the 2 m limit.",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "tdca_joist_spans_domestic_c16",
+      "value": "150 x 50 mm: 2.97, 2.76, 2.59; 100 x 50 mm: 1.79, 1.77, 1.71",
+      "unit": "m at 400, 500 and 600 mm centres",
+      "law": "TDCA Builder guide, domestic decks",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DeckingCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.marley.co.uk/-/media/files/fixing-instructions/tdca-builders-guide.ashx",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "SPANS. The table starts at 400 mm, so 300 mm shows the 400 mm figure.",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "tdca_board_thickness_by_centres",
+      "value": "27 mm up to 400 mm, 34 mm up to 500 mm, 34 mm in C24 up to 600 mm; one board in three joined on a joist",
+      "unit": "rule",
+      "law": "TDCA code of practice for raised timber decks, table 5",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DeckingCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.marley.co.uk/-/media/files/fixing-instructions/tdca-raised-decks.ashx",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "avs_decking_board_price_2026_12",
+      "value": "14.60",
+      "unit": "GBP for 3.6 m x 145 mm softwood, VAT included",
+      "law": "AVS Fencing, December 2026",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/DeckingCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.avsfencing.co.uk/",
+      "status": "current",
+      "change_frequency": "monthly",
+      "note": "startPrice scales it to the board size until the reader types a price.",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "brickwork_below_ground_garden_wall",
+      "value": "0.3",
+      "unit": "m: 0.45 m strip foundation less 150 mm of concrete",
+      "law": "Approved Document A, section 2E",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BricksCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/structure-approved-document-a",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "COURSES_BELOW_M.",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "bs5534_mechanical_fixing",
+      "value": "ridge and hip tiles, all single-lap tiles, perimeter tiles twice",
+      "unit": "rule",
+      "law": "BS 5534:2014, as explained by Marley",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RoofTilesCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.marley.co.uk/blog/what-are-the-fixing-requirements-of-bs-5534",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "plain_tile_eaves_and_verge",
+      "value": "6 eaves/top tiles a metre, 5 tile-and-a-halves a metre of verge",
+      "unit": "tiles",
+      "law": "Dreadnought technical data",
+      "theme": "building",
+      "surfaces": [
+        "computed"
+      ],
+      "used_by": [
+        "src/components/calculators/RoofTilesCalculator.tsx"
+      ],
+      "source_url": "https://dreadnought-tiles.co.uk/Dreadnought-Technical-Data",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "bathroom_socket_distance_bs7671",
+      "value": "2.5",
+      "unit": "m from the edge of zone 1; IPX4 in zones 1 and 2",
+      "law": "SELECT guide to BS 7671",
+      "theme": "building",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://select.org.uk/common/uploaded%20files/Technical/FreeDownloads/30269_PG_BathOrShower.pdf",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Amendment 4 (April 2026) not read.",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "vat_mobility_aids_over_60",
+      "value": "5",
+      "unit": "% for grab rails, built-in shower seats and showers containing them, walk-in baths, supplied and fitted at home for people aged 60 or over",
+      "law": "VAT Notice 701/7",
+      "theme": "tax",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/guidance/reliefs-from-vat-for-disabled-and-older-people-notice-7017",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "jt_atkinson_paving_prices_2026_12_30",
+      "value": "Type 1 70.22 a bulk bag (900 kg) and 4.38 for 25 kg; sharp sand 70.97 (850 kg) and 4.14; cement 8.57; kiln-dried sand 5.52",
+      "unit": "GBP, VAT included, before delivery",
+      "law": "J T Atkinson list, 30 December 2026",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PavingCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.jtatkinson.co.uk/",
+      "status": "current",
+      "change_frequency": "quarterly",
+      "note": "TYPE_1, SHARP_SAND, CEMENT_PRICE, JOINTING_SAND_PRICE.",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "patio_cost_myjobquote_2026_11",
+      "value": "60 to 120 all in, 20 to 40 labour alone",
+      "unit": "GBP per m2, VAT not stated",
+      "law": "MyJobQuote patio guide, 3 November 2026",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PavingCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.myjobquote.co.uk/costs/patio-design-installation-cost",
+      "status": "current",
+      "change_frequency": "yearly",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "plaster_waste_allowance",
+      "value": "10 for an average job, 15 for DIY work, many openings or sloping ceilings",
+      "unit": "%",
+      "law": "MyJobQuote plaster coverage calculator",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/PlasterCalculator.tsx",
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.myjobquote.co.uk/cost-calculators/plaster-coverage-calculator",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "Waste box starts at 10.",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "wickes_topsoil_per_litre",
+      "value": "0.16",
+      "unit": "GBP (4.00 for 25 litres)",
+      "law": "Wickes, November 2026; B&Q 4.50 and Travis Perkins 5.03 for 25 litres",
+      "theme": "building",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/RaisedBedCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.wickes.co.uk/",
+      "status": "current",
+      "change_frequency": "yearly",
+      "note": "BAG_PRICE for 40, 50, 60 and 100 litres. Read in search results only.",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "greenhouse_scotland_half_of_ground",
+      "value": "less than half of the ground behind the house",
+      "unit": "rule",
+      "law": "mygov.scot, sheds, garages and greenhouses",
+      "theme": "building",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.mygov.scot/build-shed-garage-greenhouse",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "crossrail_supplement_2026_27",
+      "value": "2p above a rateable value of 92,000 (75,000 before)",
+      "unit": "p in the pound, London",
+      "law": "Mayor of London decision MD3465",
+      "theme": "business",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BusinessRatesCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.london.gov.uk/md3465-crossrail-business-rates-supplement-approval-policies-2026-27",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "April 2027",
+      "note": "Reliefs at the same percentage; no transitional relief.",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "empty_property_rates_by_nation",
+      "value": "England and Wales 0 for 3 months, 6 industrial, then full; England empty shops pay the national multiplier, 0 below 2,900; Scotland set by the council; NI up to 50%",
+      "unit": "rule",
+      "law": "GOV.UK empty property relief; Business Wales; mygov.scot; Department of Finance NI",
+      "theme": "business",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/business-rates-relief/empty-property-relief",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "April 2027",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "ssb_relief_follows_the_property",
+      "value": "a change of ratepayer or a vacancy after 31 March 2026 does not end it",
+      "unit": "rule",
+      "law": "Supporting Small Business relief guidance, paragraph 11",
+      "theme": "business",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/BusinessRatesCalculator.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/publications/business-rates-relief-2026-supporting-small-business-relief-local-authority-guidance",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "April 2027",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "mens_italian_size_rule",
+      "value": "the EU number (UK chest plus 10, waist plus 16)",
+      "unit": "rule",
+      "law": "Robert Old and Percival size guides; Hugo Boss long fittings 94 = 38L to 106 = 44L",
+      "theme": "tools",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/ClothingSizeConverter.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.robertold.co.uk/pages/robert-old-size-guide-suits-jackets",
+      "status": "current",
+      "change_frequency": "rare",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "bst_dates_2028",
+      "value": "26 March to 29 October",
+      "unit": "dates",
+      "law": "GOV.UK, When do the clocks change",
+      "theme": "tools",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts",
+        "src/data/faqs.ts"
+      ],
+      "source_url": "https://www.gov.uk/when-do-the-clocks-change",
+      "status": "current",
+      "change_frequency": "yearly",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "canada_permanent_time_2026",
+      "value": "British Columbia UTC-7 and Alberta UTC-6 all year since 8 March 2026",
+      "unit": "rule",
+      "law": "IANA time zone database NEWS, 2026b to 2026e",
+      "theme": "tools",
+      "surfaces": [
+        "computed",
+        "prose"
+      ],
+      "used_by": [
+        "src/components/calculators/TimezoneConverter.tsx",
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://data.iana.org/time-zones/tzdb/NEWS",
+      "status": "current",
+      "change_frequency": "rare",
+      "note": "LAST_CHANGE and SAME_CLOCK in the converter.",
+      "verified": "2026-12-30",
+      "confidence": "high"
+    },
+    {
+      "key": "council_tax_average_per_dwelling_england_2026_27",
+      "value": "1868",
+      "unit": "GBP",
+      "law": "MHCLG, Council Tax levels 2026 to 2027",
+      "theme": "housing",
+      "surfaces": [
+        "prose"
+      ],
+      "used_by": [
+        "src/data/calculator-content.ts"
+      ],
+      "source_url": "https://www.gov.uk/government/statistics/council-tax-levels-set-by-local-authorities-in-england-2026-to-2027",
+      "status": "current",
+      "change_frequency": "yearly",
+      "next_change": "April 2027",
+      "verified": "2026-12-30",
+      "confidence": "high"
     }
   ],
   "status_summary": {
-    "current": 2774,
+    "current": 2795,
     "retired": 27,
     "historical": 33,
     "superseded_by_component": 4,

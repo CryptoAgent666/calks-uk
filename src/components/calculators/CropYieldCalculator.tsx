@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useFigureFor } from '@/components/keep-typed'
 import { formatCurrency } from '@/utils'
 
 type AreaUnit = 'sqm' | 'ha' | 'acre'
@@ -40,27 +41,17 @@ const toNumber = (v: string) => Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')
 
 export default function CropYieldCalculator() {
   const [crop, setCrop] = useState('Potatoes')
-  const [area, setArea] = useState('20')
-  const [unit, setUnit] = useState<AreaUnit>('sqm')
-  const [yieldRate, setYieldRate] = useState('3.3')
-  const [price, setPrice] = useState('')
-  const [cost, setCost] = useState('')
-
   const info = CROPS[crop]
   const field = info.kind === 'field'
   const weight = field ? 'tonnes' : 'kg'
 
-  const chooseCrop = (name: string) => {
-    const next = CROPS[name]
-    if (next.kind !== info.kind) {
-      setArea(next.kind === 'field' ? '50' : '20')
-      setUnit(next.kind === 'field' ? 'ha' : 'sqm')
-      setCost('')
-    }
-    setYieldRate(String(next.yield))
-    setPrice(next.price === undefined ? '' : String(next.price))
-    setCrop(name)
-  }
+  // A field and a garden bed each keep their own area and costs, and each crop its own yield and price
+  const [area, setArea] = useFigureFor(info.kind, (kind) => (kind === 'field' ? '50' : '20'))
+  const [unitText, setUnit] = useFigureFor(info.kind, (kind) => (kind === 'field' ? 'ha' : 'sqm'))
+  const unit = unitText as AreaUnit
+  const [cost, setCost] = useFigureFor(info.kind, () => '')
+  const [yieldRate, setYieldRate] = useFigureFor(crop, (name) => String(CROPS[name].yield))
+  const [price, setPrice] = useFigureFor(crop, (name) => String(CROPS[name].price ?? ''))
 
   const hasYield = yieldRate.trim() !== '' // blank is not 0
   const hasPrice = price.trim() !== ''
@@ -72,7 +63,7 @@ export default function CropYieldCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="crop-name" className="block text-sm font-medium mb-2">Crop</label>
-          <select id="crop-name" value={crop} onChange={(e) => chooseCrop(e.target.value)} className={inputClass}>
+          <select id="crop-name" value={crop} onChange={(e) => setCrop(e.target.value)} className={inputClass}>
             <optgroup label="Garden and allotment">{Object.keys(CROPS).filter((c) => CROPS[c].kind === 'garden').map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>
             <optgroup label="Farm">{Object.keys(CROPS).filter((c) => CROPS[c].kind === 'field').map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>
           </select>

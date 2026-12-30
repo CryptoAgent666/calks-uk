@@ -14,6 +14,9 @@ const DEFAULT_ENTRIES: Entry[] = [
 ]
 const GROUPS: TariffQual['group'][] = ['England, Wales and NI', 'Vocational', 'Scotland', 'International Baccalaureate', 'Music exams']
 
+/** `was`: the grade this row had in other qualifications, for the way back */
+type Row = Entry & { was?: Partial<Record<QualId, string>> }
+
 /** A middle grade to start a new row on, so the total moves visibly but plausibly */
 const startGrade = (id: QualId) => {
   const g = qualById(id).grades
@@ -31,7 +34,7 @@ function describe(total: number): string {
 }
 
 export default function UcasPointsCalculator() {
-  const [entries, setEntries] = useState<Entry[]>(DEFAULT_ENTRIES)
+  const [entries, setEntries] = useState<Row[]>(DEFAULT_ENTRIES)
   const [target, setTarget] = useState('136')
 
   const addEntry = () => {
@@ -42,9 +45,12 @@ export default function UcasPointsCalculator() {
   const updateEntry = (i: number, patch: Partial<Entry>) =>
     setEntries(entries.map((e, idx) => {
       if (idx !== i) return e
-      // a new qualification has its own grade scale
-      if (patch.qual && patch.qual !== e.qual) return { qual: patch.qual, grade: startGrade(patch.qual) }
-      return { ...e, ...patch }
+      if (!patch.qual || patch.qual === e.qual) return { ...e, ...patch }
+      // A new qualification has its own grade scale. A grade that is on both stays, but not between a BTEC and letter
+      // grades: D is a Distinction in one and a low grade in the other
+      const was = { ...e.was, [e.qual]: e.grade }
+      const same = patch.qual.startsWith('btec') === e.qual.startsWith('btec') && qualById(patch.qual).grades.some(([g]) => g === e.grade)
+      return { qual: patch.qual, grade: was[patch.qual] ?? (same ? e.grade : startGrade(patch.qual)), was }
     }))
 
   // Access to HE Diploma: only counted once a credit box is filled in

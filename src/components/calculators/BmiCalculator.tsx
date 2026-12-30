@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useUnitSwitch } from '@/components/keep-typed'
 
 type Unit = 'metric' | 'imperial'
 type Background = 'standard' | 'lower'
@@ -78,26 +79,28 @@ export default function BmiCalculator() {
     setTypedIn(unit)
   }
 
+  // A box the reader did not touch after a switch gets its own figure back, not a rounded copy (171 cm, not 170.9)
+  const convertBox = useUnitSwitch()
   function changeUnit(to: Unit) {
+    if (to === unit) return
     setUnit(to)
-    if (!typedIn || typedIn === to) return
+    if (!typedIn) return
     if (to === 'imperial') {
       const h = parseFloat(heightCm) || 0
       const inches = tenth((h < 3 ? h * 100 : h) / 2.54)
       const lb = tenth((parseFloat(weightKg) || 0) / KG_PER_LB)
       const waist = parseFloat(waistCm) || 0
-      setHeightFt(inches ? String(Math.floor(inches / 12)) : '')
-      setHeightIn(inches ? String(tenth(inches % 12)) : '')
-      setWeightSt(lb ? String(Math.floor(lb / 14)) : '')
-      setWeightLb(lb ? String(tenth(lb % 14)) : '')
-      setWaistIn(waist ? String(tenth(waist / 2.54)) : '')
+      const [ft, inch] = convertBox('height', heightCm, () => (inches ? `${Math.floor(inches / 12)}|${tenth(inches % 12)}` : '|')).split('|')
+      const [st, pounds] = convertBox('weight', weightKg, () => (lb ? `${Math.floor(lb / 14)}|${tenth(lb % 14)}` : '|')).split('|')
+      setHeightFt(ft); setHeightIn(inch); setWeightSt(st); setWeightLb(pounds)
+      setWaistIn(convertBox('waist', waistCm, () => (waist ? String(tenth(waist / 2.54)) : '')))
     } else {
       const inches = (parseFloat(heightFt) || 0) * 12 + (parseFloat(heightIn) || 0)
       const lb = (parseFloat(weightSt) || 0) * 14 + (parseFloat(weightLb) || 0)
       const waist = parseFloat(waistIn) || 0
-      setHeightCm(inches ? String(tenth(inches * 2.54)) : '')
-      setWeightKg(lb ? String(tenth(lb * KG_PER_LB)) : '')
-      setWaistCm(waist ? String(tenth(waist * 2.54)) : '')
+      setHeightCm(convertBox('height', `${heightFt}|${heightIn}`, () => (inches ? String(tenth(inches * 2.54)) : '')))
+      setWeightKg(convertBox('weight', `${weightSt}|${weightLb}`, () => (lb ? String(tenth(lb * KG_PER_LB)) : '')))
+      setWaistCm(convertBox('waist', waistIn, () => (waist ? String(tenth(waist * 2.54)) : '')))
     }
   }
 

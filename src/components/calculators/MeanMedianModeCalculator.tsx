@@ -7,7 +7,9 @@ function calculate(input: string) {
 
   const sorted = [...numbers].sort((a, b) => a - b)
   const n = numbers.length
-  const sum = numbers.reduce((a, b) => a + b, 0)
+  // Adding -0.3, 0.1 and 0.2 leaves 2.8e-17 in the computer's arithmetic, so a sum that tiny beside its values is 0
+  const added = numbers.reduce((a, b) => a + b, 0)
+  const sum = Math.abs(added) < numbers.reduce((a, b) => a + Math.abs(b), 0) * 1e-13 ? 0 : added
   const mean = sum / n
   const median = n % 2 === 0 ? (sorted[n/2 - 1] + sorted[n/2]) / 2 : sorted[Math.floor(n/2)]
 

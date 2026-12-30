@@ -109,6 +109,7 @@ export default function SplitBillCalculator() {
           ))}
         </div>
         <p className="text-xs text-muted-foreground mt-2">Tap a name to leave that person out of an item, such as wine they did not drink. The tip follows what each person had.</p>
+        {items.some((item) => /^\s*£?\s*[-−–]/.test(item.amount)) && <p className="text-sm text-destructive mt-2">A minus amount counts as £0. Take a voucher or a discount off the price of the item it applies to.</p>}
       </div>
 
       <div>

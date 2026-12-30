@@ -31,6 +31,15 @@ function parseHeight(raw: string) {
   return value >= MIN_HEIGHT_CM && value <= MAX_HEIGHT_CM ? value : 0
 }
 
+// Accepts 70, 70 kg, 70,5, 11st 4, 11 stone and 154lb
+function parseWeight(raw: string) {
+  const t = raw.trim().toLowerCase().replace(',', '.')
+  const st = t.match(/^(\d+(?:\.\d+)?)\s*(?:stones?|st)\.?\s*(\d+(?:\.\d+)?)?/)
+  const lb = t.match(/^(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)/)
+  const value = st ? (Number(st[1]) * 14 + Number(st[2] ?? 0)) * 0.45359237 : lb ? Number(lb[1]) * 0.45359237 : parseFloat(t)
+  return value >= 20 && value <= 350 ? value : 0
+}
+
 export default function StepsToMilesCalculator() {
   const [steps, setSteps] = useState('10000')
   const [height, setHeight] = useState('170')
@@ -39,7 +48,7 @@ export default function StepsToMilesCalculator() {
 
   const s = parseSteps(steps)
   const h = parseHeight(height)
-  const w = parseFloat(weight.replace(/\s/g, '').replace(',', '.')) || 0
+  const w = parseWeight(weight)
   const result = useMemo(() => calculate(s, h, gender, w), [s, h, gender, w])
 
   return (
@@ -48,11 +57,12 @@ export default function StepsToMilesCalculator() {
         <div><label className="block text-sm font-medium mb-2">Steps</label><input type="text" inputMode="numeric" value={steps} onChange={(e) => setSteps(e.target.value)} placeholder="10,000" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Steps" />
           <div className="flex gap-2 mt-2">{[5000, 8000, 10000, 15000, 20000].map(v => <button key={v} type="button" onClick={() => setSteps(v.toString())} className="px-2 py-1 rounded-lg bg-muted text-xs font-medium hover:bg-accent">{(v/1000).toFixed(0)}K</button>)}</div></div>
         <div><label className="block text-sm font-medium mb-2">Height (cm or feet)</label><input type="text" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="170 or 5'7" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Height in centimetres, or feet and inches" /></div>
-        <div><label htmlFor="steps-weight" className="block text-sm font-medium mb-2">Weight (kg, for calories)</label><input id="steps-weight" type="text" inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="70" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+        <div><label htmlFor="steps-weight" className="block text-sm font-medium mb-2">Weight (kg or stone, for calories)</label><input id="steps-weight" type="text" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="70" className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
         <div><label className="block text-sm font-medium mb-2">Gender</label><div className="grid grid-cols-2 gap-2"><button type="button" aria-pressed={gender === 'male'} onClick={() => setGender('male')} className={`px-4 py-3 rounded-xl text-sm font-medium border ${gender === 'male' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Male</button><button type="button" aria-pressed={gender === 'female'} onClick={() => setGender('female')} className={`px-4 py-3 rounded-xl text-sm font-medium border ${gender === 'female' ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>Female</button></div></div>
       </div>
 
       {h === 0 && <p className="text-sm text-destructive">Enter a height between {MIN_HEIGHT_CM} and {MAX_HEIGHT_CM} cm, or in feet and inches, such as 5&rsquo;7.</p>}
+      {weight.trim() !== '' && w === 0 && <p className="text-sm text-destructive">Enter a weight between 20 and 350 kg, or in stones and pounds, such as 11st 4.</p>}
       {h > 0 && steps.trim() !== '' && s === 0 && <p className="text-sm text-destructive">Enter your steps as a whole number above 0.</p>}
 
       {s > 0 && h > 0 && (

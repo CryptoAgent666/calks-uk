@@ -63,7 +63,9 @@ export function calculate(input: string, frequencies = '') {
     for (const p of sorted) { seen += p.f; if (position <= seen) return p.x }
     return sorted[sorted.length - 1].x
   }
-  const sum = pairs.reduce((a, p) => a + p.x * p.f, 0)
+  // Adding -0.3, 0.1 and 0.2 leaves 2.8e-17 in the computer's arithmetic, so a sum that tiny beside its values is 0
+  const added = pairs.reduce((a, p) => a + p.x * p.f, 0)
+  const sum = Math.abs(added) < pairs.reduce((a, p) => a + Math.abs(p.x) * p.f, 0) * 1e-13 ? 0 : added
   const min = sorted[0].x
   const max = sorted[sorted.length - 1].x
   // Identical values have no spread; without this, 2.3 repeated shows 4.441e-16

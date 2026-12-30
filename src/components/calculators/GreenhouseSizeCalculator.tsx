@@ -29,8 +29,9 @@ export default function GreenhouseSizeCalculator() {
   const [length, setLength] = useState('3')
   const [width, setWidth] = useState('2')
 
-  const l = Math.min(100, parseFloat(length) || 0)
-  const w = Math.min(100, parseFloat(width) || 0)
+  const l = parseFloat(length) || 0
+  const w = parseFloat(width) || 0
+  const tooBig = Math.max(l, w) > 100
   const result = useMemo(() => calculate(l, w), [l, w])
 
   return (
@@ -50,7 +51,11 @@ export default function GreenhouseSizeCalculator() {
         <p className="text-sm text-destructive" role="alert">Enter the length and width of the greenhouse in metres.</p>
       )}
 
-      {l > 0 && w > 0 && (
+      {l > 0 && w > 0 && (tooBig || Math.min(l, w) >= 4) && (
+        <p className="text-sm text-destructive" role="alert">These boxes are in metres. For a size in feet use a button above, or multiply by 0.305: 8 x 6 ft is 2.44 by 1.83 m.</p>
+      )}
+
+      {l > 0 && w > 0 && !tooBig && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl bg-primary/10 p-4 text-center"><p className="text-xs text-muted-foreground">Floor Area</p><p className="text-xl font-bold text-primary">{result.totalArea.toFixed(1)} m²</p></div>

@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { KM_PER_MILE, timeText } from '@/data/journey-times'
+import { KM_PER_MILE, averageDrive, timeText } from '@/data/journey-times'
 import { parseMath } from '@/utils'
 
 type Mode = 'speed' | 'distance' | 'time'
@@ -34,8 +34,21 @@ function inputProblem(mode: Mode, speed: number, distance: number, times: number
   return null
 }
 
-// Two decimals, three below 10; very small values keep two significant figures
-const fmt = (v: number) => v < 0.1 ? Number(v.toPrecision(2)).toString() : v.toLocaleString('en-GB', { maximumFractionDigits: v < 10 ? 3 : 2 })
+// Two decimals, three below 10; very small values keep three significant figures
+const fmt = (v: number) => v < 0.1 ? Number(v.toPrecision(3)).toString() : v.toLocaleString('en-GB', { maximumFractionDigits: v < 10 ? 3 : 2 })
+
+// Most readers know the distance but not their average speed, so a time answer also shows these
+const OTHER_SPEEDS = { miles: [10, 15, 20, 30, 40, 50, 60, 70], km: [20, 30, 50, 60, 80, 100, 120, 130] }
+
+// The same limits as the table on the page: few drives stay on town roads for over 30 miles or rural ones for over 100
+function averageDrives(miles: number) {
+  const parts = [
+    ...(miles <= 30 ? [`${averageDrive(miles, 'town')} on town A roads`] : []),
+    ...(miles <= 100 ? [`${averageDrive(miles, 'rural')} on rural A roads`] : []),
+    `${averageDrive(miles, 'trunk')} on motorways and trunk roads`,
+  ]
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0]
+}
 
 const inputCls = 'w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 const timeCls = 'w-16 rounded-lg border border-input bg-background px-2 py-3 text-center font-medium focus:outline-none focus:ring-2 focus:ring-ring'
@@ -55,6 +68,7 @@ export default function SpeedDistanceTimeCalculator() {
   const [h, m, sec] = [read(hours), read(mins), read(secs)]
   const problem = inputProblem(mode, s, d, [h, m, sec])
   const result = useMemo(() => problem ? null : calculate(mode, s, d, h * 3600 + m * 60 + sec, u.seconds), [problem, mode, s, d, h, m, sec, u])
+  const miles = units === 'km' ? d / KM_PER_MILE : d
   const tile = (highlight: boolean) => `rounded-xl p-4 text-center ${highlight ? 'bg-primary/10 border-2 border-primary' : 'border border-border'}`
 
   return (
@@ -94,13 +108,24 @@ export default function SpeedDistanceTimeCalculator() {
 
       {result && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 animate-fade-in-up">
-          <div className={tile(mode === 'time')}><p className="text-xs text-muted-foreground">Time</p><p className="text-xl font-bold">{units === 'm' && result.time < 600 ? `${fmt(result.time)} sec` : timeText(result.time)}</p><p className="text-xs text-muted-foreground">{units === 'm' ? `In minutes: ${fmt(result.time / 60)}` : `In hours: ${fmt(result.time / 3600)}`}</p></div>
+          <div className={tile(mode === 'time')}><p className="text-xs text-muted-foreground">Time</p><p className="text-xl font-bold">{units === 'm' && result.time < 600 ? `${fmt(result.time)} sec` : timeText(result.time)}</p><p className="text-xs text-muted-foreground">{units === 'm' ? `In minutes: ${fmt(result.time / 60)}` : `In minutes: ${fmt(result.time / 60)}, in hours: ${fmt(result.time / 3600)}`}</p></div>
           <div className={tile(mode === 'speed')}><p className="text-xs text-muted-foreground">Speed</p><p className="text-xl font-bold">{fmt(result.speed)} {u.speed}</p><p className="text-xs text-muted-foreground">{fmt(result.speed * u.other.perSpeed)} {u.other.speed}</p></div>
           <div className={tile(mode === 'distance')}><p className="text-xs text-muted-foreground">Distance</p><p className="text-xl font-bold">{fmt(result.distance)} {units === 'miles' && result.distance === 1 ? 'mile' : units}</p><p className="text-xs text-muted-foreground">{fmt(result.distance * u.other.perDistance)} {u.other.distance}</p></div>
         </div>
       )}
+      {mode === 'time' && units !== 'm' && d > 0 && d <= 10000 && (
+        <div className="rounded-xl border border-border p-4 text-sm space-y-3">
+          <p className="font-medium text-center">{fmt(d)} {units === 'miles' && d === 1 ? 'mile' : units} at common speeds</p>
+          <div className="grid grid-cols-4 gap-2 text-center">
+            {OTHER_SPEEDS[units].map((v) => (
+              <div key={v} className="rounded-lg bg-muted/50 px-1 py-2"><p className="text-xs text-muted-foreground">{v} {u.speed}</p><p className="font-semibold">{timeText((d / v) * 3600)}</p></div>
+            ))}
+          </div>
+          {miles >= 0.5 && <p className="text-muted-foreground text-center">At average speeds in England, with traffic and junctions: about {averageDrives(miles)}.</p>}
+        </div>
+      )}
       {result && mode !== 'speed' && units !== 'm' && (
-        <p className="text-xs text-muted-foreground text-center">This assumes a constant speed. Real drives average less, because of junctions, traffic and breaks.</p>
+        <p className="text-xs text-muted-foreground text-center">An answer for one set speed assumes that you hold it all the way. Real drives average less, because of junctions, traffic and breaks.</p>
       )}
 
       <div className="rounded-xl border border-border p-4 text-sm text-muted-foreground text-center">

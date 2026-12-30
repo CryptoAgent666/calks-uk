@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useFigureFor } from '@/components/keep-typed'
 import { formatCurrency } from '@/utils'
 import { incomeTaxFor } from '@/data/scottish-income-tax'
 import { STUDENT_LOAN_PLANS, studentLoan, type PlanId } from '@/data/second-job'
@@ -122,12 +123,14 @@ export function takeHomeFor(place: Place, salary: number, plan: PlanId = 'none')
   return { salary, tax, ni, pension, pensionRate, loan, takeHome, monthly: takeHome / 12 }
 }
 
+/** Heads are in groups 1 to 8 in England, Wales and Northern Ireland, under two names; M1-M6 and M2-M6 are both the main scale */
+const kindOf = (s: Scale) => (s.ranges ? 'Head' : s.name.split(' (')[0])
+
 const fieldClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
 
 export default function TeacherPayCalculator() {
   const [place, setPlace] = useState<Place>('england')
   const [scaleIndex, setScaleIndex] = useState(0)
-  const [point, setPoint] = useState(2)
   const [group, setGroup] = useState(0)
   const [rangePct, setRangePct] = useState(0)
   const [london, setLondon] = useState('none')
@@ -137,6 +140,19 @@ export default function TeacherPayCalculator() {
   const inEngland = place === 'england' || place === 'england2027'
   const scales = scalesFor(place, inEngland ? london : 'none')
   const scale = scales[Math.min(scaleIndex, scales.length - 1)]
+  // Each scale keeps the point picked on it, so that this year and next, or two nations, can be compared
+  const [pointText, setPoint] = useFigureFor(scale.name, (name) => (name.startsWith('Main Pay Scale (M1') ? '2' : '0'))
+  const point = parseInt(pointText)
+  // The same scale in the other place, or else the last one picked that it has: Scotland has no Upper Pay Scale, but the
+  // way back to England must still lead to it
+  const [passed, setPassed] = useState<string[]>([])
+  const changePlace = (next: Place) => {
+    const kinds = scalesFor(next, 'none').map(kindOf)
+    const picked = [kindOf(scale), ...passed.filter((k) => k !== kindOf(scale))]
+    setPassed(picked)
+    setPlace(next)
+    setScaleIndex(Math.max(0, kinds.indexOf(picked.find((k) => kinds.includes(k)) ?? '')))
+  }
   const typedShare = parseFloat(share)
   const shareOk = typedShare > 0 && typedShare <= 100
   let fullTime = 0
@@ -152,10 +168,10 @@ export default function TeacherPayCalculator() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div><label className="block text-sm font-medium mb-2">Where You Teach</label><select value={place} onChange={(e) => { setPlace(e.target.value as Place); setScaleIndex(0); setPoint(0) }} className={fieldClass} aria-label="Where You Teach">{Object.entries(PLACES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-        <div><label className="block text-sm font-medium mb-2">Pay Scale</label><select value={scales.indexOf(scale)} onChange={(e) => { setScaleIndex(parseInt(e.target.value)); setPoint(0) }} className={fieldClass} aria-label="Pay Scale">{scales.map((x, i) => <option key={x.name} value={i}>{x.name}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Where You Teach</label><select value={place} onChange={(e) => changePlace(e.target.value as Place)} className={fieldClass} aria-label="Where You Teach">{Object.entries(PLACES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Pay Scale</label><select value={scales.indexOf(scale)} onChange={(e) => setScaleIndex(parseInt(e.target.value))} className={fieldClass} aria-label="Pay Scale">{scales.map((x, i) => <option key={x.name} value={i}>{x.name}</option>)}</select></div>
         {scale.points ? (
-          <div><label className="block text-sm font-medium mb-2">Pay Point</label><select value={Math.min(point, scale.points.length - 1)} onChange={(e) => setPoint(parseInt(e.target.value))} className={fieldClass} aria-label="Pay Point">{scale.points.map(([label], i) => <option key={label} value={i}>{label}</option>)}</select></div>
+          <div><label className="block text-sm font-medium mb-2">Pay Point</label><select value={Math.min(point, scale.points.length - 1)} onChange={(e) => setPoint(e.target.value)} className={fieldClass} aria-label="Pay Point">{scale.points.map(([label], i) => <option key={label} value={i}>{label}</option>)}</select></div>
         ) : (
           <><div><label className="block text-sm font-medium mb-2">School Group</label><select value={group} onChange={(e) => setGroup(parseInt(e.target.value))} className={fieldClass} aria-label="School Group">{scale.ranges!.map(([label], i) => <option key={label} value={i}>{label}</option>)}</select></div>
           <div><label className="block text-sm font-medium mb-2">Point in Range ({rangePct}%)</label><input type="range" min="0" max="100" value={rangePct} onChange={(e) => setRangePct(parseInt(e.target.value))} className="w-full mt-3" aria-label="Point in Range (%)" /></div></>

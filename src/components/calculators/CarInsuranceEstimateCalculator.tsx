@@ -10,6 +10,9 @@ export default function CarInsuranceEstimateCalculator() {
   const [region, setRegion] = useState<Region>('uk')
   const [cover, setCover] = useState<CoverType>('comprehensive')
   const [ncb, setNcb] = useState('5')
+  // A driver aged 17 to 20 cannot have 5 years. The figure is kept for the way back to the age it belongs to, and to
+  // no other: someone of 20 who looks at the price from 21 still has 0
+  const [was, setWas] = useState<{ age: AgeGroup; ncb: string } | null>(null)
   const [group, setGroup] = useState('15')
   const [miles, setMiles] = useState('8000')
 
@@ -30,7 +33,8 @@ export default function CarInsuranceEstimateCalculator() {
           : null
   const chooseAge = (next: AgeGroup) => {
     setAge(next)
-    if (next === '17-20' && !(parseInt(ncb) <= MAX_NCB_YEARS_17_20)) setNcb('0')
+    if (next === '17-20' && !(parseInt(ncb) <= MAX_NCB_YEARS_17_20)) { setWas({ age, ncb }); setNcb('0') }
+    else if (was?.age === next) { setNcb(was.ncb); setWas(null) }
   }
   const result = useMemo(() => estimatePremium(age, cover, n, g, m, region), [age, cover, n, g, m, region])
   const rf = regionFactor(region)
@@ -41,7 +45,7 @@ export default function CarInsuranceEstimateCalculator() {
         <div><label className="block text-sm font-medium mb-2">Age Group</label><select value={age} onChange={(e) => chooseAge(e.target.value as AgeGroup)} className={selectClass} aria-label="Age Group"><option value="17-20">17-20</option><option value="21-29">21-29</option><option value="30-39">30-39</option><option value="40-49">40-49</option><option value="50-59">50-59</option><option value="60-69">60-69</option><option value="70-79">70-79</option><option value="80+">80+</option></select></div>
         <div><label className="block text-sm font-medium mb-2">Where You Live</label><select value={region} onChange={(e) => setRegion(e.target.value as Region)} className={selectClass} aria-label="Where You Live"><option value="uk">UK average</option>{REGION_OPTIONS.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}</select></div>
         <div><label className="block text-sm font-medium mb-2">Cover Level</label><select value={cover} onChange={(e) => setCover(e.target.value as CoverType)} className={selectClass} aria-label="Cover Level"><option value="comprehensive">Comprehensive</option><option value="tpft">Third Party Fire & Theft</option><option value="tpo">Third Party Only</option></select></div>
-        <div><label className="block text-sm font-medium mb-2">No Claims Bonus (years)</label><input type="number" min="0" max={age === '17-20' ? MAX_NCB_YEARS_17_20 : 30} value={ncb} onChange={(e) => setNcb(e.target.value)} className={selectClass} aria-label="No Claims Bonus (years)" /></div>
+        <div><label className="block text-sm font-medium mb-2">No Claims Bonus (years)</label><input type="number" min="0" max={age === '17-20' ? MAX_NCB_YEARS_17_20 : 30} value={ncb} onChange={(e) => { setNcb(e.target.value); setWas(null) }} className={selectClass} aria-label="No Claims Bonus (years)" /></div>
         <div><label className="block text-sm font-medium mb-2">Insurance Group (1-50)</label><input type="text" inputMode="numeric" value={group} onChange={(e) => setGroup(e.target.value)} className={selectClass} aria-label="Insurance Group (1-50)" /></div>
         <div><label className="block text-sm font-medium mb-2">Annual Mileage</label><input type="text" inputMode="numeric" value={miles} onChange={(e) => setMiles(e.target.value)} className={selectClass} aria-label="Annual Mileage" /></div>
       </div>
