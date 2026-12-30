@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useFigureFor } from '@/components/keep-typed'
 import { formatCurrency } from '@/utils'
 import ScottishToggle from '@/components/ScottishToggle'
 import { incomeTaxFor, regionLabel, type TaxRegion } from '@/data/scottish-income-tax'
@@ -40,8 +41,8 @@ export default function NightShiftCalculator() {
   const [contractHours, setContractHours] = useState(String(DEFAULT_CONTRACT_HOURS))
   const [shifts, setShifts] = useState('3')
   const [hours, setHours] = useState('8')
-  const [premium, setPremium] = useState('25')
   const [unit, setUnit] = useState<'pct' | 'gbp'>('pct')
+  const [premium, setPremium] = useFigureFor(unit, (u) => (u === 'gbp' ? '2.35' : '25'))
   const [region, setRegion] = useState<TaxRegion>('ruk')
 
   const s = parseFloat(salary.replace(/[£,\s]/g, '')) || 0
@@ -62,7 +63,7 @@ export default function NightShiftCalculator() {
         <div><label className="block text-sm font-medium mb-2">Contract Hours/Week</label><input type="number" min="1" max="60" step="0.5" value={contractHours} onChange={(e) => setContractHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Contract Hours/Week" /></div>
         <div><label className="block text-sm font-medium mb-2">Night Shifts/Week</label><input type="number" min="0" max="7" step="0.5" value={shifts} onChange={(e) => setShifts(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Night Shifts/Week" /></div>
         <div><label className="block text-sm font-medium mb-2">Premium Hours/Shift</label><input type="number" min="0" max="24" step="0.5" value={hours} onChange={(e) => setHours(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Premium Hours/Shift" /></div>
-        <div><label className="block text-sm font-medium mb-2">Premium is paid as</label><select value={unit} onChange={(e) => { const next = e.target.value as 'pct' | 'gbp'; setUnit(next); setPremium(next === 'gbp' ? '2.35' : '25') }} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Premium is paid as"><option value="pct">% of hourly pay</option><option value="gbp">£ per hour</option></select></div>
+        <div><label className="block text-sm font-medium mb-2">Premium is paid as</label><select value={unit} onChange={(e) => setUnit(e.target.value as 'pct' | 'gbp')} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Premium is paid as"><option value="pct">% of hourly pay</option><option value="gbp">£ per hour</option></select></div>
         <div><label className="block text-sm font-medium mb-2">Night Premium ({inPounds ? '£ an hour' : '%'})</label><input type="number" min="0" max="200" step="any" value={premium} onChange={(e) => setPremium(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label={inPounds ? 'Night premium in pounds an hour' : 'Night premium as a percentage'} /></div>
       </div>
       <p className="text-xs text-muted-foreground">Premium hours are only the hours your contract pays extra for. A 10pm to 6am shift is 8 hours, but if the premium runs from midnight to 6am, enter 6. In the NHS, if more than half of a weekday night shift falls between 8pm and 6am, the whole shift earns it, so enter all its hours. Leave out unpaid breaks. Full-time NHS hours are 37.5 a week, or 36 in Scotland since 1 April 2026, and police pay is worked out on 40.</p>

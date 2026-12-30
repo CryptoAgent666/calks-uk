@@ -48,10 +48,94 @@ function fmt(n: number) {
   return s.includes('.') ? s.replace(/\.?0+$/, '') : s
 }
 
+type Triangle = { sides: number[]; angles: number[] }
+type Solved = { triangles: Triangle[]; method: string } | { error: string } | null
+
+const sinDeg = (deg: number) => specialSin(deg) ?? Math.sin(toRad(deg))
+
+// Half-angle form of the cosine rule: it stays exact for very flat triangles
+function angleFacing(a: number, b: number, c: number) {
+  const s = (a + b + c) / 2
+  return toDeg(2 * Math.atan2(Math.sqrt(Math.max(0, (s - b) * (s - c))), Math.sqrt(Math.max(0, s * (s - a)))))
+}
+
+// Side n faces angle n. A blank box is null. Exactly three values, one of them a side, fix a triangle;
+// two sides and an angle that is not between them can fit two.
+function solveTriangle(sides: (number | null)[], angles: (number | null)[]): Solved {
+  if (sides.some((v) => v !== null && !(v > 0)) || angles.some((v) => v !== null && !(v > 0 && v < 180))) {
+    return { error: 'Sides must be above 0, typed as numbers such as 7, 2.5 or √3. Angles go in degrees, between 0 and 180.' }
+  }
+  const knownSides = [0, 1, 2].filter((i) => sides[i] !== null)
+  const knownAngles = [0, 1, 2].filter((i) => angles[i] !== null)
+  if (knownSides.length + knownAngles.length < 3) return null
+  if (knownSides.length + knownAngles.length > 3) return { error: 'Fill in exactly three boxes, and clear the ones you want to find.' }
+  if (knownSides.length === 0) return { error: 'Three angles fix the shape but not the size. Enter at least one side.' }
+
+  const fromSides = (s: number[]) => [angleFacing(s[0], s[1], s[2]), angleFacing(s[1], s[2], s[0]), angleFacing(s[2], s[0], s[1])]
+
+  if (knownSides.length === 3) {
+    const s = sides as number[]
+    const longest = Math.max(...s)
+    // 0.1 + 0.2 + 0.3 comes out a hair above 0.6, so a flat triangle needs this allowance to be caught
+    if (longest >= (s[0] + s[1] + s[2] - longest) * (1 - 1e-12)) return { error: 'No triangle has these sides: the longest must be shorter than the other two together.' }
+    return { triangles: [{ sides: s, angles: fromSides(s) }], method: 'Three sides: the cosine rule gives each angle.' }
+  }
+
+  if (knownSides.length === 2) {
+    const k = knownAngles[0]
+    const A = angles[k] as number
+    if (sides[k] === null) {
+      const [i, j] = knownSides
+      const [p, q] = [sides[i] as number, sides[j] as number]
+      const s = [...sides] as number[]
+      s[k] = Math.sqrt((p - q) ** 2 + 4 * p * q * sinDeg(A / 2) ** 2)
+      const found = fromSides(s)
+      found[k] = A
+      return { triangles: [{ sides: s, angles: found }], method: A === 90 ? 'Two sides and the right angle between them: Pythagoras gives the third side.' : 'Two sides and the angle between them: the cosine rule gives the third side.' }
+    }
+    const j = knownSides.find((i) => i !== k) as number
+    const m = 3 - k - j
+    const facing = sides[k] as number
+    const ratio = ((sides[j] as number) * sinDeg(A)) / facing
+    const first = Math.abs(ratio - 1) < 1e-12 ? 90 : toDeg(Math.asin(ratio))
+    const triangles = (first === 90 ? [90] : [first, 180 - first])
+      .filter((B) => A + B < 180 - 1e-9)
+      .map((B) => {
+        const s = [...sides] as number[]
+        const found = [...angles] as number[]
+        found[j] = B
+        found[m] = 180 - A - B
+        s[m] = (facing * sinDeg(found[m])) / sinDeg(A)
+        return { sides: s, angles: found }
+      })
+    if (triangles.length === 0) return { error: `No triangle fits: side ${'abc'[k]} is too short for that angle.` }
+    return { triangles, method: `Two sides and an angle that is not between them: the sine rule gives the second angle.${triangles.length > 1 ? ' Two triangles fit, so check which one your question means.' : ''}` }
+  }
+
+  const missing = [0, 1, 2].find((i) => angles[i] === null) as number
+  const found = [...angles] as number[]
+  found[missing] = 180 - knownAngles.reduce((total, i) => total + (angles[i] as number), 0)
+  if (found[missing] < 1e-9) return { error: 'Two angles of a triangle must add up to less than 180°.' }
+  const known = knownSides[0]
+  const size = (sides[known] as number) / sinDeg(found[known])
+  return { triangles: [{ sides: found.map((x, i) => (i === known ? (sides[known] as number) : size * sinDeg(x))), angles: found }], method: 'Two angles and a side: the angles add up to 180°, then the sine rule gives the sides.' }
+}
+
+// Four decimals, or five significant figures below 1, so that a result fits its box on a phone
+const short = (n: number) => Number(n < 1 ? n.toPrecision(5) : n.toFixed(4)).toString()
+
+const NO_TRIANGLE = ['', '', '', '', '', '']
+
 export default function TrigCalculator() {
   const [angle, setAngle] = useState('45')
   const [unit, setUnit] = useState<AngleUnit>('degrees')
   const [invValue, setInvValue] = useState('0.5')
+  const [triangle, setTriangle] = useState(NO_TRIANGLE)
+
+  // A blank box is null and an unreadable entry NaN, which the solver reports
+  // The angles here are in degrees, so one typed with π is a radian value and gets the message too
+  const boxes = triangle.map((v, i) => (v.trim() === '' ? null : i > 2 && /π|pi/i.test(v) ? NaN : parseMath(v.replace(/°\s*$/, '')) ?? NaN))
+  const solved = solveTriangle(boxes.slice(0, 3), boxes.slice(3))
 
   // NaN marks a blank or unreadable entry, which gets a message and no results
   const typedAngle = (unit === 'degrees' ? angle.replace(/°\s*$/, '') : angle).trim()
@@ -87,7 +171,7 @@ export default function TrigCalculator() {
           <div className="rounded-xl bg-primary/10 px-1 py-3 text-center"><p className="text-xs text-muted-foreground">cos({label})</p><p className="text-base sm:text-lg font-bold text-primary">{fmt(cos)}</p></div>
           <div className="rounded-xl bg-primary/10 px-1 py-3 text-center"><p className="text-xs text-muted-foreground">tan({label})</p><p className="text-base sm:text-lg font-bold text-primary">{fmt(tan)}</p></div>
           <div className="rounded-xl bg-muted/50 px-1 py-3 text-center"><p className="text-xs text-muted-foreground">sec</p><p className="text-base sm:text-lg font-bold">{fmt(sec)}</p></div>
-          <div className="rounded-xl bg-muted/50 px-1 py-3 text-center"><p className="text-xs text-muted-foreground">csc</p><p className="text-base sm:text-lg font-bold">{fmt(csc)}</p></div>
+          <div className="rounded-xl bg-muted/50 px-1 py-3 text-center"><p className="text-xs text-muted-foreground">cosec</p><p className="text-base sm:text-lg font-bold">{fmt(csc)}</p></div>
           <div className="rounded-xl bg-muted/50 px-1 py-3 text-center"><p className="text-xs text-muted-foreground">cot</p><p className="text-base sm:text-lg font-bold">{fmt(cot)}</p></div>
         </div>}
         {!Number.isNaN(a) && <p className="text-xs text-muted-foreground text-center">{unit === 'degrees' ? `${label} = ${fmt(toRad(a))} radians` : `${label} = ${fmt(toDeg(a))}°`}</p>}
@@ -111,6 +195,35 @@ export default function TrigCalculator() {
           <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">acos({typedValue})</p><p className="text-lg font-bold text-primary">{fmtAngle(acos)}</p></div>
           <div className="rounded-xl bg-primary/10 p-3 text-center"><p className="text-xs text-muted-foreground">atan({typedValue})</p><p className="text-lg font-bold text-primary">{fmtAngle(atan)}</p></div>
         </div>}
+      </div>
+
+      <div className="rounded-xl border border-border p-5 space-y-4">
+        <h3 className="font-semibold">Solve a Triangle</h3>
+        <p className="text-sm text-muted-foreground">Fill in any three boxes, at least one of them a side. Side a faces angle A, b faces B and c faces C. For a right-angled triangle, type 90 for angle C, and side c is the hypotenuse.</p>
+        <div className="grid grid-cols-3 gap-3">
+          {['Side a', 'Side b', 'Side c', 'Angle A (°)', 'Angle B (°)', 'Angle C (°)'].map((name, i) => (
+            <div key={name}><label htmlFor={`trig-tri-${i}`} className="block text-sm font-medium mb-2">{name}</label><input id={`trig-tri-${i}`} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} value={triangle[i]} onChange={(e) => setTriangle(triangle.map((v, k) => (k === i ? e.target.value : v)))} className="w-full rounded-xl border border-input bg-background px-3 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div>
+          ))}
+        </div>
+        {triangle.some((v) => v !== '') && <button type="button" onClick={() => setTriangle(NO_TRIANGLE)} className="px-3 py-1.5 rounded-lg bg-muted text-sm font-medium hover:bg-accent">Clear the triangle</button>}
+        {solved && 'error' in solved && (
+          <div role="alert" className="rounded-xl border border-border p-4 text-sm text-muted-foreground">{solved.error}</div>
+        )}
+        {solved && 'triangles' in solved && (
+          <>
+            <p className="text-sm text-muted-foreground">{solved.method}</p>
+            {solved.triangles.map((t, n) => (
+              <div key={n} className="space-y-2">
+                {solved.triangles.length > 1 && <p className="text-sm font-medium">Triangle {n + 1}</p>}
+                <div className="grid grid-cols-3 gap-2 text-center break-words">
+                  {t.sides.map((v, i) => <div key={i} className="rounded-xl bg-primary/10 px-1 py-3"><p className="text-xs text-muted-foreground">Side {'abc'[i]}</p><p className="text-sm sm:text-base font-bold text-primary">{short(v)}</p></div>)}
+                  {t.angles.map((v, i) => <div key={i} className="rounded-xl bg-muted/50 px-1 py-3"><p className="text-xs text-muted-foreground">Angle {'ABC'[i]}</p><p className="text-sm sm:text-base font-bold">{short(v)}°</p></div>)}
+                </div>
+                <p className="text-sm text-muted-foreground">Area: ½ × a × b × sin C = {short((t.sides[0] * t.sides[1] * sinDeg(t.angles[2])) / 2)}</p>
+              </div>
+            ))}
+          </>
+        )}
       </div>
     </div>
   )

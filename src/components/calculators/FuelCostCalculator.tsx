@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useUnitSwitch } from '@/components/keep-typed'
 import { formatCurrency } from '@/utils'
 import { PETROL_P, DIESEL_P, FUEL_WEEK } from '@/data/fuel-prices'
 
@@ -47,8 +48,9 @@ export default function FuelCostCalculator() {
   const result = useMemo(() => calculate(d, distanceUnit, fp, eff, efficiencyUnit), [d, distanceUnit, fp, eff, efficiencyUnit])
 
   // 40 mpg is 7.1 L/100km: convert the figure with the unit, or the cost jumps more than fivefold.
+  const convertBox = useUnitSwitch()
   const changeEfficiencyUnit = (unit: Efficiency) => {
-    if (unit !== efficiencyUnit && eff > 0) setEfficiency(String(Math.round((282.481 / eff) * 10) / 10))
+    if (unit !== efficiencyUnit && eff > 0) setEfficiency(convertBox('efficiency', efficiency, () => String(Math.round((282.481 / eff) * 10) / 10)))
     setEfficiencyUnit(unit)
   }
 

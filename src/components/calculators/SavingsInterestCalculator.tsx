@@ -70,6 +70,10 @@ export default function SavingsInterestCalculator() {
   const [product, setProduct] = useState('directSaver')
   const [principal, setPrincipal] = useState('10000')
   const [rate, setRate] = useState('4.00') // NS&I Direct Saver from 19 November 2026
+  // The reader's own account, all of it, to come back to after a look at an NS&I one
+  const [own, setOwn] = useState<{ rate: string; compound: string; taxTiming: string } | null>(null)
+  // The years of the last account without a fixed term, to come back to after a look at a bond
+  const [openYears, setOpenYears] = useState('')
   const [compound, setCompound] = useState('annual')
   const [years, setYears] = useState('3')
   const [taxBand, setTaxBand] = useState('basic')
@@ -86,11 +90,20 @@ export default function SavingsInterestCalculator() {
   const chooseProduct = (id: string) => {
     setProduct(id)
     const next = PRODUCTS[id]
-    if (!next?.rate) return
+    if (!chosen?.years) setOpenYears(years)
+    if (!next?.rate) {
+      if (own && chosen?.rate) {
+        setRate(own.rate); setCompound(own.compound); setTaxTiming(own.taxTiming)
+        if (chosen.years) setYears(openYears)
+      }
+      return
+    }
+    if (!chosen?.rate) setOwn({ rate, compound, taxTiming })
     setRate(next.rate)
     setCompound(next.compound ?? 'annual')
     setTaxTiming(next.timing ?? 'yearly')
     if (next.years) setYears(next.years)
+    else if (chosen?.years) setYears(openYears)
   }
   // A changed rate, or a term other than the bond's own, is no longer the NS&I account that was chosen
   const ownFigures = () => setProduct(chosen?.taxFree ? 'ownIsa' : 'own')

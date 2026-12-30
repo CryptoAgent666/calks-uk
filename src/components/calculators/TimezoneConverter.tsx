@@ -11,6 +11,7 @@ const ZONES = [
   { id: 'PKT', name: 'Karachi / Lahore (PKT)', tz: 'Asia/Karachi' },
   { id: 'IST', name: 'Mumbai (IST)', tz: 'Asia/Kolkata' },
   { id: 'NPT', name: 'Kathmandu (NPT)', tz: 'Asia/Kathmandu' },
+  { id: 'BDT', name: 'Dhaka (Bangladesh)', tz: 'Asia/Dhaka' },
   { id: 'ICT', name: 'Bangkok (ICT)', tz: 'Asia/Bangkok' },
   { id: 'CST', name: 'Beijing / HK / Singapore', tz: 'Asia/Shanghai' },
   { id: 'AWST', name: 'Perth (AWST)', tz: 'Australia/Perth' },
@@ -19,11 +20,19 @@ const ZONES = [
   { id: 'QLD', name: 'Brisbane (AEST all year)', tz: 'Australia/Brisbane' },
   { id: 'AET', name: 'Sydney (AEST/AEDT)', tz: 'Australia/Sydney' },
   { id: 'NZT', name: 'Auckland (NZST/NZDT)', tz: 'Pacific/Auckland' },
-  { id: 'ET', name: 'New York (EST/EDT)', tz: 'America/New_York' },
+  { id: 'ET', name: 'New York / Toronto (EST/EDT)', tz: 'America/New_York' },
   { id: 'CT', name: 'Chicago (CST/CDT)', tz: 'America/Chicago' },
   { id: 'MT', name: 'Denver (MST/MDT)', tz: 'America/Denver' },
+  { id: 'AB', name: 'Calgary (UTC−6 all year since March 2026)', tz: 'America/Edmonton' },
+  { id: 'AZ', name: 'Phoenix (MST all year)', tz: 'America/Phoenix' },
   { id: 'PT', name: 'Los Angeles (PST/PDT)', tz: 'America/Los_Angeles' },
+  { id: 'BC', name: 'Vancouver (UTC−7 all year since March 2026)', tz: 'America/Vancouver' },
 ]
+
+// Alberta and British Columbia put their clocks forward for good on 8 March 2026. A browser with older time zone data
+// still puts them back each November, so from the next day these two read a place that has the same clock all year.
+const LAST_CHANGE = Date.UTC(2026, 2, 9)
+const SAME_CLOCK: Record<string, string> = { 'America/Edmonton': 'America/Regina', 'America/Vancouver': 'America/Phoenix' }
 
 // The prerendered HTML and the first client render must match, so neither may read the
 // clock. This fixed past date is replaced by today's UK date in useEffect after hydration.
@@ -31,7 +40,8 @@ const INITIAL_DATE = '2026-01-15'
 
 const formatters = new Map<string, Intl.DateTimeFormat>()
 
-function localParts(tz: string, ms: number) {
+function localParts(zone: string, ms: number) {
+  const tz = (ms >= LAST_CHANGE && SAME_CLOCK[zone]) || zone
   let f = formatters.get(tz)
   if (!f) {
     f = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' })

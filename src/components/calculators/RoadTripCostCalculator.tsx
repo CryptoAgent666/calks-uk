@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useFigureFor } from '@/components/keep-typed'
 import { formatCurrency } from '@/utils'
 import { DIESEL_P, EV_LOSS_PCT, EV_PUBLIC_RAPID_P, EV_PUBLIC_STANDARD_P, PETROL_P } from '@/data/fuel-prices'
 
@@ -31,7 +32,7 @@ export default function RoadTripCostCalculator() {
   const [fuelType, setFuelType] = useState<Fuel>('petrol')
   const [mpg, setMpg] = useState('40')
   const [miPerKwh, setMiPerKwh] = useState('3.5')
-  const [fuel, setFuel] = useState(String(PETROL_P)) // UK average petrol
+  const [fuel, setFuel] = useFigureFor(fuelType, (f) => String(DEFAULT_PRICE[f]))
   const [passengers, setPassengers] = useState('2')
   const [tolls, setTolls] = useState('0')
   const [parking, setParking] = useState('10')
@@ -49,13 +50,12 @@ export default function RoadTripCostCalculator() {
     : !(p >= 1) || !Number.isInteger(p) ? 'Enter how many people are in the car, 1 or more.'
     : !(t >= 0 && pk >= 0) ? 'Enter tolls and parking in pounds, or 0.' : ''
   const result = calculate(d, fuelType, m, f, p, t, pk)
-  const changeFuel = (next: Fuel) => { setFuelType(next); setFuel(String(DEFAULT_PRICE[next])) }
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">Distance (miles)</label><input type="number" min="1" max="2000" value={distance} onChange={(e) => setDistance(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Distance (miles)" /></div>
-        <div><label className="block text-sm font-medium mb-2">Fuel</label><select value={fuelType} onChange={(e) => changeFuel(e.target.value as Fuel)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Fuel"><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="electric">Electric</option></select></div>
+        <div><label className="block text-sm font-medium mb-2">Fuel</label><select value={fuelType} onChange={(e) => setFuelType(e.target.value as Fuel)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Fuel"><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="electric">Electric</option></select></div>
         {electric
           ? <div><label className="block text-sm font-medium mb-2">Miles per kWh</label><input type="number" min="1" max="7" step="0.1" value={miPerKwh} onChange={(e) => setMiPerKwh(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Miles per kWh" /></div>
           : <div><label className="block text-sm font-medium mb-2">Your MPG</label><input type="number" min="10" max="70" value={mpg} onChange={(e) => setMpg(e.target.value)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Your MPG" /></div>}

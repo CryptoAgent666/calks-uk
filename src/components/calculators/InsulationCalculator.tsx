@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useFigureFor } from '@/components/keep-typed'
 import { formatCurrency } from '@/utils'
 
 type InsulationType = 'loft' | 'topup' | 'cavity' | 'solidInternal' | 'solidExternal' | 'floor' | 'draught'
@@ -31,15 +32,8 @@ const toNumber = (v: string) => Math.max(0, parseFloat(v.replace(/[£,\s]/g, '')
 export default function InsulationCalculator() {
   const [type, setType] = useState<InsulationType>('loft')
   const [nation, setNation] = useState<Nation>('gb')
-  const [cost, setCost] = useState('750')
-  const [fuel, setFuel] = useState('6.5')
-
-  const choose = (t: InsulationType, n: Nation) => {
-    if (n !== nation) setFuel(String(BASE_FUEL_P[n]))
-    setType(t)
-    setNation(n)
-    setCost(String(INSULATION[t][n][0]))
-  }
+  const [cost, setCost] = useFigureFor(`${type} ${nation}`, () => String(INSULATION[type][nation][0]))
+  const [fuel, setFuel] = useFigureFor(nation, (n) => String(BASE_FUEL_P[n]))
 
   const c = toNumber(cost)
   const result = useMemo(() => calculate(type, nation, c, toNumber(fuel)), [type, nation, c, fuel])
@@ -48,14 +42,14 @@ export default function InsulationCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2" role="group" aria-label="Where you live">
         {([['gb', 'England, Scotland or Wales'], ['ni', 'Northern Ireland']] as [Nation, string][]).map(([k, label]) => (
-          <button key={k} type="button" aria-pressed={nation === k} onClick={() => choose(type, k)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${nation === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{label}</button>
+          <button key={k} type="button" aria-pressed={nation === k} onClick={() => setNation(k)} className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors ${nation === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>{label}</button>
         ))}
       </div>
       <div>
         <p className="block text-sm font-medium mb-2">Insulation Type</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {(Object.entries(INSULATION) as [InsulationType, typeof INSULATION[InsulationType]][]).map(([k, v]) => (
-            <button key={k} type="button" aria-pressed={type === k} onClick={() => choose(k, nation)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+            <button key={k} type="button" aria-pressed={type === k} onClick={() => setType(k)} className={`px-4 py-3 rounded-xl text-sm text-left border transition-colors ${type === k ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
               <div className="font-medium">{v.name}</div>
               <div className={`text-xs ${type === k ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{v.description}</div>
             </button>
@@ -71,7 +65,7 @@ export default function InsulationCalculator() {
         <div>
           <label htmlFor="insulation-fuel" className="block text-sm font-medium mb-2">Heating fuel price (p/kWh)</label>
           <input id="insulation-fuel" type="text" inputMode="decimal" value={fuel} onChange={(e) => setFuel(e.target.value)} className={inputClass} />
-          <p className="text-xs text-muted-foreground mt-1">Starts at the {nation === 'gb' ? '6.5p for gas' : '8p for heating oil'} the Energy Saving Trust used. Change it to the unit rate on your bill.{nation === 'gb' ? ' The price cap for gas is 7.97p until 31 December 2026, then 10.96p until 31 March 2027.' : ''}</p>
+          <p className="text-xs text-muted-foreground mt-1">Starts at the {nation === 'gb' ? '6.5p for gas' : '8p for heating oil'} the Energy Saving Trust used. Change it to the unit rate on your bill.{nation === 'gb' ? ' The price cap for gas is 10.96p from 1 January to 31 March 2027.' : ''}</p>
         </div>
       </div>
 

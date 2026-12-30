@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useUnitSwitch } from '@/components/keep-typed'
 
 type Mode = 'pace' | 'time' | 'distance'
 type Unit = 'km' | 'mile'
@@ -50,12 +51,16 @@ export default function PaceCalculator() {
   const perUnit = unit === 'km' ? 1 : KM_PER_MILE
   const result = calculate(mode, num(dist) * perUnit, seconds(time[0], time[1], time[2]), seconds('0', pace[0], pace[1]) / perUnit)
 
+  const convertBox = useUnitSwitch()
   const pickUnit = (next: Unit) => {
     if (next === unit) return
     const factor = next === 'mile' ? KM_PER_MILE : 1 / KM_PER_MILE
-    if (num(dist) > 0) setDist(String(+(num(dist) / factor).toFixed(4)))
-    const p = Math.round(seconds('0', pace[0], pace[1]) * factor * 10) / 10 // whole seconds would move a marathon by up to 20 s
-    if (p > 0) setPace([String(Math.floor(p / 60)), String(+(p % 60).toFixed(1))])
+    if (num(dist) > 0) setDist(convertBox('dist', dist, (v) => String(+(num(v) / factor).toFixed(4))))
+    setPace(convertBox('pace', pace.join(':'), (v) => {
+      const [min, sec] = v.split(':')
+      const p = Math.round(seconds('0', min, sec) * factor * 10) / 10 // whole seconds would move a marathon by up to 20 s
+      return p > 0 ? `${Math.floor(p / 60)}:${+(p % 60).toFixed(1)}` : v
+    }).split(':'))
     setUnit(next)
   }
 

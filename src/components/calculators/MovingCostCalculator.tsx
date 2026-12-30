@@ -45,7 +45,7 @@ export default function MovingCostCalculator() {
   const [mortgaged, setMortgaged] = useState(true)
   const [salePrice, setSalePrice] = useState('300000')
   const [agentPct, setAgentPct] = useState(String(DEFAULT_AGENT_PCT))
-  const [overrides, setOverrides] = useState<Partial<Record<CostKey, string>>>({})
+  const [overrides, setOverrides] = useState<Record<string, string>>({})
 
   const buying = mode !== 'sell'
   const selling = mode !== 'buy'
@@ -56,14 +56,14 @@ export default function MovingCostCalculator() {
   const isFtb = ftb && mode === 'buy' // someone selling a home is not a first-time buyer
   const defaults = defaultCosts(nation, p, mortgaged, sp, bedrooms)
   const visibleItems = COST_ITEMS.filter(({ key, side }) => (side !== 'buy' || p > 0) && (side !== 'sell' || sp > 0) && (key !== 'mortgageFee' || mortgaged) && (key !== 'saleSearches' || nation === 'scotland' || nation === 'ni'))
+  // Some lines mean something else in another nation (an EPC becomes a Home Report), and each size of home has its own
+  // removals estimate. A figure typed there belongs to that nation or size, and is back when the reader is.
+  const slot = (key: CostKey) => (key === 'removals' ? `${key} ${bedrooms}` : /^(survey|searches|saleReport|saleSearches)$/.test(key) ? `${key} ${nation}` : key)
+  const typedHere = visibleItems.map(({ key }) => slot(key)).filter((k) => overrides[k] !== undefined)
   const costs = { ...defaults }
-  for (const { key } of visibleItems) if (overrides[key] !== undefined) costs[key] = num(overrides[key] as string)
+  for (const { key } of visibleItems) if (overrides[slot(key)] !== undefined) costs[key] = num(overrides[slot(key)])
   const result = moveCost({ nation, price: p, buyer: { ftb: isFtb, additional, nonResident: nonResident && isSdlt }, mortgaged, costs, salePrice: sp, agentPct: ap })
 
-  // These lines mean something else in another nation (an EPC becomes a Home Report), so a typed figure does not carry over
-  const changeNation = (n: Nation) => { setNation(n); setOverrides(({ survey: _s, searches: _b, saleReport: _r, saleSearches: _l, ...rest }) => rest) }
-  // A new size brings its own removals estimate, so drop the figure typed for the old one
-  const changeBedrooms = (n: number) => { setBedrooms(n); setOverrides(({ removals: _, ...rest }) => rest) }
   const toggleFtb = (checked: boolean) => { setFtb(checked); if (checked) setAdditional(false) }
   const toggleAdditional = (checked: boolean) => { setAdditional(checked); if (checked) setFtb(false) }
 
@@ -71,8 +71,8 @@ export default function MovingCostCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div><label className="block text-sm font-medium mb-2">What You Are Doing</label><select value={mode} onChange={(e) => setMode(e.target.value as Mode)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="What You Are Doing"><option value="buy">Buying only</option><option value="both">Selling and buying</option><option value="sell">Selling only</option></select></div>
-        <div><label className="block text-sm font-medium mb-2">Where</label><select value={nation} onChange={(e) => changeNation(e.target.value as Nation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where">{(Object.keys(NATION_LABEL) as Nation[]).map(n => <option key={n} value={n}>{NATION_LABEL[n]}</option>)}</select></div>
-        <div><label className="block text-sm font-medium mb-2">Bedrooms to Move</label><select value={bedrooms} onChange={(e) => changeBedrooms(parseInt(e.target.value))} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Bedrooms to Move">{REMOVALS.map((_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Where</label><select value={nation} onChange={(e) => setNation(e.target.value as Nation)} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Where">{(Object.keys(NATION_LABEL) as Nation[]).map(n => <option key={n} value={n}>{NATION_LABEL[n]}</option>)}</select></div>
+        <div><label className="block text-sm font-medium mb-2">Bedrooms to Move</label><select value={bedrooms} onChange={(e) => setBedrooms(parseInt(e.target.value))} className="w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring" aria-label="Bedrooms to Move">{REMOVALS.map((_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></div>
       </div>
 
       {buying && (
@@ -103,14 +103,14 @@ export default function MovingCostCalculator() {
           {isFtb && isSdlt && p > SDLT_FTB_MAX_PRICE && <p className="text-sm text-destructive">First-time buyer relief stops at £500,000, so the standard Stamp Duty rates apply at this price.</p>}
           <div className="flex items-center justify-between">
             <p className="text-xs text-muted-foreground">Estimates are typical figures with VAT. Replace any of them with a real quote.</p>
-            {Object.keys(overrides).length > 0 && <button onClick={() => setOverrides({})} className="px-3 py-1.5 rounded-lg bg-muted hover:bg-accent text-xs font-medium">Reset estimates</button>}
+            {typedHere.length > 0 && <button onClick={() => setOverrides(Object.fromEntries(Object.entries(overrides).filter(([k]) => !typedHere.includes(k))))} className="px-3 py-1.5 rounded-lg bg-muted hover:bg-accent text-xs font-medium">Reset estimates</button>}
           </div>
           <table className="w-full text-sm">
             <tbody>
               {visibleItems.map(item => (
                 <tr key={item.key} className="border-b border-border/50">
                   <td className="py-2"><label htmlFor={`moving-${item.key}`}>{item.key === 'saleReport' && nation === 'scotland' ? 'Home Report' : item.label}</label></td>
-                  <td className="py-1.5 text-right"><div className="relative inline-block w-32"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><input id={`moving-${item.key}`} type="text" inputMode="decimal" value={overrides[item.key] ?? String(defaults[item.key])} onChange={(e) => setOverrides({ ...overrides, [item.key]: e.target.value })} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm text-right tabular-nums font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div></td>
+                  <td className="py-1.5 text-right"><div className="relative inline-block w-32"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">£</span><input id={`moving-${item.key}`} type="text" inputMode="decimal" value={overrides[slot(item.key)] ?? String(defaults[item.key])} onChange={(e) => setOverrides({ ...overrides, [slot(item.key)]: e.target.value })} className="w-full rounded-lg border border-input bg-background pl-6 pr-2 py-2 text-sm text-right tabular-nums font-medium focus:outline-none focus:ring-2 focus:ring-ring" /></div></td>
                 </tr>
               ))}
               {p > 0 && <tr className="border-b border-border/50"><td className="py-2.5">{nation === 'scotland' || nation === 'ni' ? 'Registration fee' : 'Land Registry fee (portal)'}</td><td className="text-right tabular-nums pr-2">{formatCurrency(result.registration)}</td></tr>}

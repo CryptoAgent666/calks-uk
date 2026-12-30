@@ -4,6 +4,18 @@
 
 Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
 
+## 2026-12-30 (round 53) — patios, fences, walls and decks, triangles, business rates, and figures that stay when you switch
+
+Fifty-third `/calkcheck` pass (report: `AUDIT-2026-12-30.md`): the 20 pages from round 35, and every tab, button and list of every calculator chosen and chosen back with the reader's own figures typed in. 44 defects, 5 HIGH, 18 MED, 21 LOW.
+
+**HIGH:** the price of a deck board did not follow its length; fence posts came out too short with gravel boards; a garden wall was counted without the courses below ground; a slab size in millimetres gave "1 slab"; the slab count ignored cut edges.
+
+**New:** a triangle from its sides and angles; journey times at common and at measured average speeds; Phoenix, Vancouver, Calgary and Dhaka; whole lengths of timber for a stud wall; eaves and verge tiles; waste in the plaster tool; raised beds measured inside or outside; last year's 40% relief, the Crossrail supplement and empty premises in business rates; a sole trader tax table.
+
+**Whole site:** 26 calculators no longer lose or change a typed figure when you switch a tab, a unit or an option and come back (`src/components/keep-typed.ts`, `CalcTabs.tsx`). `npm run check:examples` has 477 published examples and 2,521 from our own pages, and leaves out the fields of hidden tabs.
+
+**Second look:** Three fresh reviewers read the changes and found 23 more defects: 0 HIGH, 8 MED, 15 LOW. Two more read those fixes: 0 HIGH, 0 MED, 5 LOW. All are fixed.
+
 ## 2026-12-30 (round 52) — our own examples typed into our own calculators, employer costs, radiators, extensions, protein
 
 Fifty-second `/calkcheck` pass (report: `AUDIT-2026-12-29-c.md`): the 20 pages from round 34, every box of every calculator changed one at a time, and every example, table and sum in the text typed into the calculator beside it. 72 defects, 2 HIGH, 30 MED, 40 LOW.

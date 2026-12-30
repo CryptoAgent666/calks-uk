@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useUnitSwitch } from '@/components/keep-typed'
 import { stLbToKg } from '@/data/weight-units'
 import { ACTIVITY_KEYS, ACTIVITY_LEVELS, type ActivityLevel } from '@/data/activity-levels'
 
@@ -57,13 +58,20 @@ export default function CalorieCalculator() {
   const h = fromMetric ? num(height) : cmFromFt
   const w = fromMetric ? num(weight) : kgFromSt
   const edit = (set: (v: string) => void, value: string) => { set(value); setTypedIn(unit) }
+  // A box the reader did not touch after a switch gets its own figure back, not a rounded copy (171 cm, not 170.9)
+  const convertBox = useUnitSwitch()
   const changeUnit = (to: 'metric' | 'imperial') => {
+    if (to === unit) return
     setUnit(to)
-    if (!typedIn || typedIn === to) return
+    if (!typedIn) return
     if (to === 'imperial') {
-      const [ft, inch] = ftInBoxes(num(height)), [st, lb] = stLbBoxes(num(weight))
+      const [ft, inch] = convertBox('height', height, (v) => ftInBoxes(num(v)).join('|')).split('|')
+      const [st, lb] = convertBox('weight', weight, (v) => stLbBoxes(num(v)).join('|')).split('|')
       setHeightFt(ft); setHeightIn(inch); setWeightSt(st); setWeightLb(lb)
-    } else { setHeight(metricBox(cmFromFt)); setWeight(metricBox(kgFromSt)) }
+    } else {
+      setHeight(convertBox('height', `${heightFt}|${heightIn}`, () => metricBox(cmFromFt)))
+      setWeight(convertBox('weight', `${weightSt}|${weightLb}`, () => metricBox(kgFromSt)))
+    }
   }
   const inRange = a <= 120 && h >= 50 && h <= 250 && w >= 20 && w <= 300
   const result = useMemo(() => (a > 0 && inRange) ? calculate(gender, a, h, w, activity) : null, [gender, a, h, w, activity, inRange])

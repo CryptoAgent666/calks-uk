@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useUnitSwitch } from '@/components/keep-typed'
 
 type Shape = 'rectangle' | 'circle' | 'oval'
 type Unit = 'm' | 'ft'
@@ -59,13 +60,14 @@ export default function PondVolumeCalculator() {
   const { error, result } = useMemo(() => assess(shape, length, width, depth, deepest, unit, parseFloat(overlap)), [shape, length, width, depth, deepest, unit, overlap])
 
   // Changing unit converts what is already typed, so 3 m becomes 9.8 ft rather than 3 ft
+  const convertBox = useUnitSwitch()
   const switchUnit = (next: Unit) => {
     if (next === unit) return
-    const conv = (s: string) => {
+    const conv = (box: string, value: string) => convertBox(box, value, (s) => {
       const v = parseFloat(s)
       return Number.isFinite(v) ? String(Number((next === 'ft' ? v / M_PER_FT : v * M_PER_FT).toFixed(2))) : s
-    }
-    setLength(conv(length)); setWidth(conv(width)); setDepth(conv(depth)); setDeepest(conv(deepest))
+    })
+    setLength(conv('length', length)); setWidth(conv('width', width)); setDepth(conv('depth', depth)); setDeepest(conv('deepest', deepest))
     setUnit(next)
   }
 

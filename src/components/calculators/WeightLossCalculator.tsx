@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react'
+import { useUnitSwitch } from '@/components/keep-typed'
 import { BMI_LOW, BMI_TOP, BMI_TOP_LOWER, stLb, ftInBoxes, stLbBoxes, metricBox } from '@/data/healthy-weight'
 import { stLbToKg } from '@/data/weight-units'
 import { ACTIVITY_KEYS, ACTIVITY_LEVELS, type ActivityLevel } from '@/data/activity-levels'
@@ -150,13 +151,22 @@ export default function WeightLossCalculator() {
   const currentStKg = stLbToKg(n(currentSt), n(currentLb))
   const targetStKg = stLbToKg(n(targetSt), n(targetLb))
   const edit = (set: (v: string) => void) => (v: string) => { set(v); setTypedIn(unit) }
+  // A box the reader did not touch after a switch gets its own figure back, not a rounded copy (171 cm, not 170.9)
+  const convertBox = useUnitSwitch()
   const changeUnit = (to: Unit) => {
+    if (to === unit) return
     setUnit(to)
-    if (!typedIn || typedIn === to) return
+    if (!typedIn) return
     if (to === 'imperial') {
-      const [ft, inch] = ftInBoxes(n(heightCm)), [cs, cl] = stLbBoxes(n(currentKg)), [ts, tl] = stLbBoxes(n(targetKg))
+      const [ft, inch] = convertBox('height', heightCm, (v) => ftInBoxes(n(v)).join('|')).split('|')
+      const [cs, cl] = convertBox('current', currentKg, (v) => stLbBoxes(n(v)).join('|')).split('|')
+      const [ts, tl] = convertBox('target', targetKg, (v) => stLbBoxes(n(v)).join('|')).split('|')
       setHeightFt(ft); setHeightIn(inch); setCurrentSt(cs); setCurrentLb(cl); setTargetSt(ts); setTargetLb(tl)
-    } else { setHeightCm(metricBox(ftCm)); setCurrentKg(metricBox(currentStKg)); setTargetKg(metricBox(targetStKg)) }
+    } else {
+      setHeightCm(convertBox('height', `${heightFt}|${heightIn}`, () => metricBox(ftCm)))
+      setCurrentKg(convertBox('current', `${currentSt}|${currentLb}`, () => metricBox(currentStKg)))
+      setTargetKg(convertBox('target', `${targetSt}|${targetLb}`, () => metricBox(targetStKg)))
+    }
   }
   const nowKg = fromMetric ? n(currentKg) : currentStKg
   const goalKg = fromMetric ? n(targetKg) : targetStKg

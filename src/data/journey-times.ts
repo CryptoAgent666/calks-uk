@@ -1,7 +1,8 @@
 /** Driving-time tables for the speed, distance and time page. Time = distance / speed; the only outside figures are in AVERAGE_SPEED. */
 const MPH = [20, 30, 40, 50, 60, 70]
 const KMH = [30, 50, 80, 100, 120]
-const MILES = [1, 2, 3, 5, 10, 12, 15, 20, 25, 30, 50, 75, 100, 150, 200]
+const DRIVE_MPH = [15, ...MPH]
+const MILES = [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 50, 75, 100, 150, 200]
 const KM = [1, 2, 5, 10, 15, 20, 50, 100, 150, 200, 300]
 
 export const KM_PER_MILE = 1.609344
@@ -43,13 +44,14 @@ function table(distances: number[], speeds: number[], dUnit: string, sUnit: stri
   return `<table><thead><tr><th>Distance</th>${head}</tr></thead><tbody>${rows}</tbody></table>`
 }
 
-export const milesTimeTableHtml = () => table(MILES, MPH, 'miles', 'mph')
+export const milesTimeTableHtml = () => table(MILES, DRIVE_MPH, 'miles', 'mph')
 export const kmTimeTableHtml = () => table(KM, KMH, 'km', 'km/h')
 
 /** The town column stops at 30 miles and the rural one at 100: few drives stay on those roads for longer. */
 export function realTimesTableHtml() {
+  const km = (d: number) => (d * KM_PER_MILE).toLocaleString('en-GB', { maximumFractionDigits: d < 5 ? 1 : 0 })
   const rows = [1, 2, 3, 5, 10, 15, 20, 30, 50, 60, 100, 150, 200].map((d) =>
-    `<tr><td><strong>${d} ${d === 1 ? 'mile' : 'miles'}</strong></td><td>${d <= 30 ? averageDrive(d, 'town') : 'n/a'}</td><td>${d <= 100 ? averageDrive(d, 'rural') : 'n/a'}</td><td>${averageDrive(d, 'trunk')}</td></tr>`).join('')
+    `<tr><td><strong>${d} ${d === 1 ? 'mile' : 'miles'}</strong> (${km(d)} km)</td><td>${d <= 30 ? averageDrive(d, 'town') : 'n/a'}</td><td>${d <= 100 ? averageDrive(d, 'rural') : 'n/a'}</td><td>${averageDrive(d, 'trunk')}</td></tr>`).join('')
   return `<table><thead><tr><th>Distance</th><th>Town A roads (${AVERAGE_SPEED.town} mph)</th><th>Rural A roads (${AVERAGE_SPEED.rural} mph)</th><th>Motorways and trunk roads (${AVERAGE_SPEED.trunk} mph)</th></tr></thead><tbody>${rows}</tbody></table>`
 }
 

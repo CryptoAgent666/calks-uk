@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { useFigureFor } from '@/components/keep-typed'
 import { formatCurrency } from '@/utils'
 
 type Purpose = 'new' | 'overseed' | 'repair'
@@ -23,7 +24,7 @@ export default function LawnSeedCalculator() {
   const [length, setLength] = useState('10')
   const [width, setWidth] = useState('8')
   const [purpose, setPurpose] = useState<Purpose>('new')
-  const [rate, setRate] = useState(String(RATES.new))
+  const [rate, setRate] = useFigureFor(purpose, (p) => String(RATES[p]))
   const [packKg, setPackKg] = useState('1')
   const [price, setPrice] = useState('15')
 
@@ -42,7 +43,7 @@ export default function LawnSeedCalculator() {
         <label className="block text-sm font-medium mb-2">Purpose</label>
         <div className="grid grid-cols-3 gap-2">
           {([{ v: 'new' as Purpose, l: 'New Lawn', d: `${RATES.new}g/m²` }, { v: 'overseed' as Purpose, l: 'Overseed', d: `${RATES.overseed}g/m²` }, { v: 'repair' as Purpose, l: 'Repair Patches', d: `${RATES.repair}g/m²` }]).map(o => (
-            <button key={o.v} type="button" aria-pressed={purpose === o.v} onClick={() => { setPurpose(o.v); setRate(String(RATES[o.v])) }} className={`px-4 py-3 rounded-xl text-sm text-left transition-colors border ${purpose === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
+            <button key={o.v} type="button" aria-pressed={purpose === o.v} onClick={() => setPurpose(o.v)} className={`px-4 py-3 rounded-xl text-sm text-left transition-colors border ${purpose === o.v ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted border-border hover:bg-accent'}`}>
               <div className="font-medium">{o.l}</div>
               <div className={`text-xs ${purpose === o.v ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{o.d}</div>
             </button>

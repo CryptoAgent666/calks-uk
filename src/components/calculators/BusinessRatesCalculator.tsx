@@ -332,7 +332,7 @@ export default function BusinessRatesCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-3">
           <label className="flex items-start gap-3 cursor-pointer"><input type="checkbox" checked={onlyProperty} onChange={(e) => setOnlyProperty(e.target.checked)} className="h-5 w-5 mt-0.5 rounded border-border" /><span className="text-sm">
-            {nation === 'england' && <>This is my only business property <span className="text-muted-foreground">(also tick this if each of the others is below £2,900 and the total is under £20,000, or £28,000 in London)</span></>}
+            {nation === 'england' && <>This is my only business property <span className="text-muted-foreground">(also tick this for your main property if each of the others is below £2,900 and the total is under £20,000, or £28,000 in London, or for 3 years after you take on a second one on or after 27 November 2025)</span></>}
             {nation === 'wales' && <>I claim small business relief on no more than two properties in this council area</>}
             {nation === 'scotland' && <>This is my only business property</>}
             {nation === 'ni' && <>I occupy no more than three business properties</>}
@@ -370,7 +370,7 @@ export default function BusinessRatesCalculator() {
       {nation === 'england' && (
         <div className="rounded-xl border border-border p-4 space-y-3">
           <label className="flex items-start gap-3 cursor-pointer"><input type="checkbox" checked={existing} onChange={(e) => setExisting(e.target.checked)} className="h-5 w-5 mt-0.5 rounded border-border" /><span className="text-sm">The property was already on the rating list before 1 April 2026 <span className="text-muted-foreground">(adds the 1p transitional supplement for 2026/27 unless your bill is capped)</span></span></label>
-          <label className="flex items-start gap-3 cursor-pointer"><input type="checkbox" checked={ssb} onChange={(e) => setSsb(e.target.checked)} className="h-5 w-5 mt-0.5 rounded border-border" /><span className="text-sm">I lost small business, rural, 2023 Supporting Small Business or 40% retail, hospitality and leisure relief on 1 April 2026 <span className="text-muted-foreground">(Supporting Small Business relief)</span></span></label>
+          <label className="flex items-start gap-3 cursor-pointer"><input type="checkbox" checked={ssb} onChange={(e) => setSsb(e.target.checked)} className="h-5 w-5 mt-0.5 rounded border-border" /><span className="text-sm">I lost small business, rural, 2023 Supporting Small Business or 40% retail, hospitality and leisure relief on 1 April 2026, or whoever was here before me did <span className="text-muted-foreground">(Supporting Small Business relief)</span></span></label>
           {(existing || ssb) && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {existing && oldRvField}
@@ -378,13 +378,14 @@ export default function BusinessRatesCalculator() {
               <label className="flex items-center gap-2 cursor-pointer self-end pb-3"><input type="checkbox" checked={london} onChange={(e) => setLondon(e.target.checked)} className="h-4 w-4 rounded border-border" /><span className="text-xs">Property is in London</span></label>
             </div>
           )}
+          {ssb && <p className="text-xs text-muted-foreground">Enter the bill for a full year, even if you were not there for all of it, and before any transitional relief.</p>}
         </div>
       )}
 
       {v > 0 && (
         <div className="space-y-4 animate-fade-in-up">
           <div className="rounded-2xl bg-primary/10 p-6 text-center">
-            <p className="text-sm text-muted-foreground">Business rates for 2026/27</p>
+            <p className="text-sm text-muted-foreground">Business rates for the full year 2026/27</p>
             <p className="text-3xl font-bold text-primary mt-1">{formatCurrency(r.net)}</p>
             <p className="text-sm text-muted-foreground mt-1">{nation === 'ni' ? `${formatCurrency(r.twelveInstalments)} a month on average` : `10 monthly payments of ${formatCurrency(r.tenInstalments)}, or 12 of ${formatCurrency(r.twelveInstalments)} if you ask your council`}</p>
             {r.net === 0 && <p className="text-sm text-green-800 dark:text-green-400 mt-1">Your reliefs cover the whole bill.</p>}
@@ -399,7 +400,11 @@ export default function BusinessRatesCalculator() {
               <tr className="font-semibold"><td className="py-2">You pay</td><td className="text-right tabular-nums text-primary">{formatCurrency(r.net)}</td></tr>
             </tbody>
           </table>
+          {nation === 'england' && existing && !ssb && special !== 'charity' && r.net > 800 && (use !== 'eng-other' || v <= 20_000) && (
+            <p className="rounded-xl border border-border p-3 text-sm">Did this property have {use === 'eng-other' ? 'small business relief' : 'the 40% retail, hospitality and leisure relief, or small business relief,'} on 31 March 2026, with you or an earlier occupier? Then your bill may be lower than this. Tick the box above for Supporting Small Business relief and enter the 2025/26 bill: the rise is limited to £800 or {Math.round(ENG_TR_CAP(v, london) * 100)}%, whichever is more.</p>
+          )}
           {r.ruralTooHigh && <p className="text-xs text-muted-foreground">Rural rate relief needs a rateable value up to £8,500 for a shop or post office, or {nation === 'scotland' ? '£12,750' : '£12,500'} for a pub or petrol station, so it does not apply here.</p>}
+          {nation === 'england' && london && v > 92_000 && <p className="text-xs text-muted-foreground">Not included: the Crossrail supplement of 2p in the pound for London properties with a rateable value above £92,000. Here that is {formatCurrency(v * 0.02)} a year, less any percentage relief you get on the main bill.</p>}
           {r.ssbCapped && <p className="text-xs text-muted-foreground">Supporting Small Business relief limits your 2026/27 bill to {formatCurrency(r.ssbCap)} before any pub relief: last year&rsquo;s bill plus the larger of £800 or the transitional cap, with no 1p supplement.</p>}
           {r.ssbEligible && !r.ssbCapped && <p className="text-xs text-muted-foreground">Your bill is already below the Supporting Small Business limit of {formatCurrency(r.ssbCap)}, so the limit makes no difference.</p>}
           {r.sbtr && <p className="text-xs text-muted-foreground">Small Business Transitional Relief limits your 2026/27 bill to last year&rsquo;s plus 25% of the increase (50% in 2027/28 and 75% in 2028/29). You must still be the ratepayer, and you have to apply.</p>}

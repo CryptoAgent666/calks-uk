@@ -38,8 +38,13 @@ function calculate(length: number, span: number, pitch: number, tileType: TileTy
   const battenMetres = Math.ceil(roofArea * battenPerSqm - 1e-9)
   // 1m rolls lapped 100mm, or 150mm below 35 degrees
   const feltSqm = Math.ceil(roofArea / (pitch < 35 ? 0.85 : 0.9) - 1e-9)
+  // Plain tiles only, Dreadnought: 6 short eaves/top tiles a metre along the eaves and under the ridge, 5 tile-and-a-halves a metre of verge
+  const edgeMetres = shape === 'gable' ? 4 * length : shape === 'hipped' ? 2 * (length + span) + 2 * Math.abs(length - span) : 2 * length
+  const vergeMetres = shape === 'gable' ? (2 * span) / Math.cos(pitchRad) : shape === 'hipped' ? 0 : (2 * span) / Math.cos(pitchRad)
+  const eavesTiles = Math.ceil(edgeMetres * 6 - 1e-9)
+  const vergeTiles = Math.ceil(vergeMetres * 5 - 1e-9)
 
-  return { roofArea, tilesNeeded, ridgeTiles, battenMetres, feltSqm, perSqm }
+  return { roofArea, tilesNeeded, ridgeTiles, battenMetres, feltSqm, perSqm, eavesTiles, vergeTiles }
 }
 
 const inputClass = 'w-full rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring'
@@ -86,7 +91,8 @@ export default function RoofTilesCalculator() {
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Felt</p><p className="text-lg font-bold">{result.feltSqm.toLocaleString('en-GB')} m²</p></div>
             <div className="rounded-xl bg-muted/50 p-4 text-center"><p className="text-xs text-muted-foreground">Roof Area</p><p className="text-lg font-bold">{result.roofArea.toFixed(1)} m²</p></div>
           </div>
-          <p className="text-xs text-muted-foreground">Worked out at {result.perSqm} tiles per m² for this pitch. {tile === 'slate' ? 'Below 30° an exposed site needs a longer lap, so more slates. ' : ''}{tile === 'concrete' || tile === 'redland49' ? 'Tiles with a granular finish need a steeper roof than smooth ones. ' : ''}{shape === 'hipped' ? 'All four slopes are taken at the same pitch. Allow more waste for the cuts along the hips. ' : ''}Check the data sheet for your exact tile before you order.</p>
+          <p className="text-xs text-muted-foreground">Worked out at {result.perSqm} tiles per m² for this pitch. {tile === 'slate' ? 'Below 30° an exposed site needs a longer lap, so more slates. ' : ''}{tile === 'concrete' || tile === 'redland49' ? 'Tiles with a granular finish need a steeper roof than smooth ones. ' : ''}{shape === 'hipped' ? 'All four slopes are taken at the same pitch. Allow more waste for the cuts along the hips. ' : ''}Wastage is added to the tiles only, so allow extra batten for cuts. Check the data sheet for your exact tile before you order.</p>
+          <p className="text-xs text-muted-foreground">{tile === 'clayPlain' ? `Order separately about ${result.eavesTiles.toLocaleString('en-GB')} short eaves tiles, for the under-course at the eaves and the top course${result.vergeTiles > 0 ? `, and about ${result.vergeTiles.toLocaleString('en-GB')} tile-and-a-half tiles for the verges, which take the place of some standard ones` : ''}. ` : tile === 'slate' ? `Slates also need a short under-course at the eaves${shape === 'hipped' ? ', which is' : ' and slate-and-a-half pieces at the verges, which are'} not counted. ` : 'Every one of these tiles needs a nail or clip, and those along the edges need two. '}Nails, clips and dry verge or eaves parts are not counted. Ridge and hip tiles must be screwed or clipped down, not held by mortar alone (BS 5534).</p>
           <p className="text-xs text-muted-foreground">Nearly one in five construction deaths involves roof work, and the HSE says a sloping roof needs scaffolding to stop people and materials falling off the edge. If the building dates from before 2000, have old cement slates and sheets checked for asbestos before anyone breaks them. Bats and their roosts are protected by law, so stop work and get advice if you find signs of them.</p>
         </div>
       )}

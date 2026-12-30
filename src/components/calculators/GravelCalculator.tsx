@@ -4,7 +4,7 @@ import { formatCurrency } from '@/utils'
 const DENSITY_T_PER_M3 = 1.6 // an 800 kg bulk bag covers about 10 m² at 50 mm (Stone Warehouse): 0.8 t / 0.5 m³
 const BULK_BAG_M3 = 0.5
 const BULK_BAG_TONNES = 0.8
-// Same figures as the paving calculator: compacted Type 1 at 2.1 t/m³ and about £80 a tonne with VAT, before delivery
+// Compacted Type 1 at 2.1 t/m³, as in the paving calculator, and about £80 a tonne with VAT, before delivery (a £70.22 bulk bag holds 900 kg)
 const SUBBASE_T = 2.1
 const SUBBASE_PRICE = 80
 

@@ -106,14 +106,16 @@ async function run(page, [list, slug, steps, expected, onPage]) {
     await page.waitForFunction(() => [...document.querySelectorAll('[data-calc-root] :is(input, textarea, select, button)')]
       .some((el) => Object.keys(el).some((key) => key.startsWith('__react'))), null, { timeout: 15_000 })
     const untouched = await textOf(tool)
+    // a tab opened earlier stays in the page, hidden, with its own fields
+    const shown = page.locator(':not([hidden] *)')
     for (const [field, value] of steps) {
       if (field.startsWith('@=')) { await tool.locator(`button:text-is(${JSON.stringify(field.slice(2))})`).first().click(); continue }
       if (field.startsWith('@')) { await tool.getByRole('button', { name: field.slice(1) }).first().click(); continue }
       const el = field.startsWith('#') ? tool.locator(field)
-        : field.startsWith('[') ? tool.locator('input').nth(field.slice(1, -1) - 1)
-        : /^\d:/.test(field) ? tool.getByLabel(field.slice(2)).nth(field[0] - 1)
-        : field.startsWith('=') ? tool.getByLabel(field.slice(1), { exact: true }).first()
-        : tool.getByLabel(field).first()
+        : field.startsWith('[') ? tool.locator('input').and(shown).nth(field.slice(1, -1) - 1)
+        : /^\d:/.test(field) ? tool.getByLabel(field.slice(2)).and(shown).nth(field[0] - 1)
+        : field.startsWith('=') ? tool.getByLabel(field.slice(1), { exact: true }).and(shown).first()
+        : tool.getByLabel(field).and(shown).first()
       // a field inside a closed "work it out" section: open the section first
       const kind = await el.evaluate((node) => { const section = node.closest('details'); if (section) section.open = true; return `${node.tagName} ${node.type}` })
       if (/select/i.test(kind)) await el.selectOption(value)
