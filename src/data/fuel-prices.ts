@@ -27,7 +27,7 @@ export const DIESEL_P = Math.round(DIESEL_PPL)
  * Home electricity rate the EV savings calculator opens with, pence per kWh: the Ofgem cap
  * unit rate. Change it with each cap quarter.
  */
-export const EV_HOME_ELEC_P = 26.32
+export const EV_HOME_ELEC_P = 32.69
 
 export const gbp = (n: number, dp = 0) =>
   `£${n.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp })}`

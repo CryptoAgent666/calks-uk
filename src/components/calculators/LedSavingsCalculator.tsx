@@ -26,7 +26,7 @@ export default function LedSavingsCalculator() {
   const [newW, setNewW] = useState('8')
   const [bulbs, setBulbs] = useState('10')
   const [hours, setHours] = useState('5')
-  const [rate, setRate] = useState('26.32')
+  const [rate, setRate] = useState('32.69')
   const [cost, setCost] = useState('3')
 
   const result = useMemo(() => calculate(pos(oldW), pos(newW), Math.floor(pos(bulbs)), Math.min(24, pos(hours)), pos(rate), pos(cost)), [oldW, newW, bulbs, hours, rate, cost])

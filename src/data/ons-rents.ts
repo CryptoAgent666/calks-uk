@@ -50,8 +50,8 @@ export const ONE_BED_OTHER = { havering: 1_224, kensington: 2_687, sunderland: 5
  *   Cardiff, the Scottish Government's council tax by band table for Edinburgh and Glasgow, 2026/27. The basket uses band B, 7/9 of band D.
  */
 // Ofgem cap for a typical household paying by Direct Debit, a year. ROLL WITH THE CAP: 1 January, April, July, October.
-const ENERGY_YEAR = 1_723
-export const ENERGY_PERIOD = 'October to December 2026'
+const ENERGY_YEAR = 2_166
+export const ENERGY_PERIOD = 'January to March 2027'
 const BUS_MONTH = 80
 export interface CityCosts { rent: number; food: number; transport: number; utilities: number; council: number; scotland: boolean }
 const city = (rent: number, foodWeek: number, transport: number, waterYear: number, bandD: number, scotland = false): CityCosts => ({

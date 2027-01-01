@@ -23,7 +23,7 @@ export default function EVChargingCalculator() {
   const [battery, setBattery] = useState('60')
   const [current, setCurrent] = useState('20')
   const [target, setTarget] = useState('80')
-  const [homeRate, setHomeRate] = useState('26.32')
+  const [homeRate, setHomeRate] = useState('32.69')
   const [publicRate, setPublicRate] = useState(String(EV_PUBLIC_RAPID_P))
   const [efficiency, setEfficiency] = useState('3.5')
   const [loss, setLoss] = useState(String(EV_LOSS_PCT))

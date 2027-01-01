@@ -64,8 +64,8 @@ export default function HeatPumpCalculator() {
   const [fuel, setFuel] = useState('gas')
   const [boilerEff, setBoilerEff] = useState('85')
   const [cop, setCop] = useState('3.0')
-  const [elec, setElec] = useState('26.32')
-  const [gas, setGas] = useState('7.97')
+  const [elec, setElec] = useState('32.69')
+  const [gas, setGas] = useState('10.96')
   const [oil, setOil] = useState(String(DEFAULT_OIL))
   const [installCost, setInstallCost] = useState('12000')
   const [lpg, setLpg] = useState(String(DEFAULT_LPG))
@@ -78,7 +78,7 @@ export default function HeatPumpCalculator() {
   useEffect(() => { setToday(Date.now()) }, [])
   const uplift = today < UPLIFT_ENDS ? 1500 : 0
 
-  const result = useMemo(() => calculate(parseFloat(size)||0, fuel, parseFloat(boilerEff)||85, parseFloat(cop)||3, parseFloat(elec)||26.32, parseFloat(gas)||7.97, parseFloat(oil)||DEFAULT_OIL, parseFloat(lpg)||DEFAULT_LPG, parseFloat(installCost.replace(/[£,\s]/g, ''))||0, useGrant, uplift), [size, fuel, boilerEff, cop, elec, gas, oil, lpg, installCost, useGrant, uplift])
+  const result = useMemo(() => calculate(parseFloat(size)||0, fuel, parseFloat(boilerEff)||85, parseFloat(cop)||3, parseFloat(elec)||32.69, parseFloat(gas)||10.96, parseFloat(oil)||DEFAULT_OIL, parseFloat(lpg)||DEFAULT_LPG, parseFloat(installCost.replace(/[£,\s]/g, ''))||0, useGrant, uplift), [size, fuel, boilerEff, cop, elec, gas, oil, lpg, installCost, useGrant, uplift])
   const boilerAvoidedValue = parseFloat(boilerAvoided.replace(/[£,\s]/g, '')) || 0
 
   // Costs scale with heat demand, so a yearly figure from the bill replaces the floor-area estimate

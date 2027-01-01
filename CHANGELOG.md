@@ -1,5 +1,9 @@
 # CHANGELOG — Calks.uk
 
+## 2027-01-01 — Ofgem price cap 1 January to 31 March 2027
+
+Ofgem cap announced 25 November 2026 (prepared on branch `rates/ofgem-2027-01`): electricity 32.69p/kWh + 54.77p/day, gas 10.96p/kWh + 29.65p/day, Direct Debit GB average, typical bill £2,166 (+26% on £1,723). Defaults in 13 calculators, worked examples recomputed, heat pump now cheaper per kWh of heat than a 90% gas boiler. Merged with main on 1 December 2026: EV savings example recomputed at the merged defaults (petrol 162p, home electricity 32.69p: fuel saving about £695 a year, net five-year saving about £2,820), and the standard home rate on EV charging and solar FAQs moved from 24-28p / 26p to the capped 32.69p.
+
 ## 2026-12-30 (round 53) — patios, fences, walls and decks, triangles, business rates, and figures that stay when you switch
 
 Fifty-third `/calkcheck` pass (report: `AUDIT-2026-12-30.md`): the 20 pages from round 35, and every tab, button and list of every calculator chosen and chosen back with the reader's own figures typed in. 44 defects, 5 HIGH, 18 MED, 21 LOW.

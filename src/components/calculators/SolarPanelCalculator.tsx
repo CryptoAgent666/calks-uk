@@ -36,7 +36,7 @@ export default function SolarPanelCalculator() {
   const [region, setRegion] = useState('England average')
   const [roof, setRoof] = useState<'south' | 'eastwest'>('south')
   const [ownCost, setOwnCost] = useState<string | null>(null) // null until the reader types a price
-  const [elecRate, setElecRate] = useState('26.32')
+  const [elecRate, setElecRate] = useState('32.69')
   const [exportRate, setExportRate] = useState('12')
   const [selfUse, setSelfUse] = useState('30')
 

@@ -13,11 +13,11 @@ const BAND_KWH: Record<string, { gas: number; elec: number }> = {
   G: { gas: 11118, elec: 3549 },
 }
 // Ofgem price cap, Direct Debit, GB average. Reset every quarter, as in EnergyBillCalculator.tsx
-const CAP_PERIOD = '1 October to 31 December 2026'
-const ELEC_UNIT = 26.32 // p/kWh
-const ELEC_STANDING = 54.83 // p/day
-const GAS_UNIT = 7.97 // p/kWh
-const GAS_STANDING = 29.68 // p/day
+const CAP_PERIOD = '1 January to 31 March 2027'
+const ELEC_UNIT = 32.69 // p/kWh
+const ELEC_STANDING = 54.77 // p/day
+const GAS_UNIT = 10.96 // p/kWh
+const GAS_STANDING = 29.65 // p/day
 const EPC_COSTS: Record<string, number> = Object.fromEntries(
   Object.entries(BAND_KWH).map(([band, use]) => [
     band,

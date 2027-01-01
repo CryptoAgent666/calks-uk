@@ -36,8 +36,8 @@ function calculate(appliances: { watts: number; hours: number }[], elecRate: num
 export default function SmartMeterCalculator() {
   // The typed text is kept: turning it into a number on each key press made "0.75" 24 hours and "1.5" 5 hours
   const [items, setItems] = useState(APPLIANCES.map(a => ({ name: a.name, watts: String(a.watts), hours: String(a.hours) })))
-  const [rate, setRate] = useState('26.32')
-  const [standing, setStanding] = useState('54.83')
+  const [rate, setRate] = useState('32.69')
+  const [standing, setStanding] = useState('54.77')
 
   const r = amount(rate) ?? 0
   const sc = amount(standing)
@@ -56,7 +56,7 @@ export default function SmartMeterCalculator() {
         <div><label className="block text-sm font-medium mb-2">Electricity Rate (p/kWh)</label><input type="number" min="0" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} className="w-48 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Electricity Rate (p/kWh)" /></div>
         <div><label className="block text-sm font-medium mb-2">Standing Charge (p/day)</label><input type="number" min="0" step="0.1" value={standing} onChange={(e) => setStanding(e.target.value)} className="w-48 rounded-xl border border-input bg-background px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-ring"  aria-label="Standing Charge (p/day)" /></div>
       </div>
-      <p className="text-xs text-muted-foreground">Rates start at the Ofgem cap average for Direct Debit, October to December 2026. Appliance rows show usage only.</p>
+      <p className="text-xs text-muted-foreground">Rates start at the Ofgem cap average for Direct Debit, January to March 2027. Appliance rows show usage only.</p>
 
       <p className="text-xs text-muted-foreground">The rows are examples, so change them to match your home. For a kettle, TV or lamp, enter the watts on its label. A fridge, washing machine, dishwasher or dryer uses much less on average than its label watts, so work from the kWh on its energy label. That figure is for a year or for 100 cycles, as the label says, so divide it by 365 or by 100 first. Then enter the result as watts for 1 hour: 0.85 kWh is 850 watts.</p>
 

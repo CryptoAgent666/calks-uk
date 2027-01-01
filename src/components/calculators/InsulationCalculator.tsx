@@ -65,7 +65,7 @@ export default function InsulationCalculator() {
         <div>
           <label htmlFor="insulation-fuel" className="block text-sm font-medium mb-2">Heating fuel price (p/kWh)</label>
           <input id="insulation-fuel" type="text" inputMode="decimal" value={fuel} onChange={(e) => setFuel(e.target.value)} className={inputClass} />
-          <p className="text-xs text-muted-foreground mt-1">Starts at the {nation === 'gb' ? '6.5p for gas' : '8p for heating oil'} the Energy Saving Trust used. Change it to the unit rate on your bill.{nation === 'gb' ? ' The price cap for gas is 7.97p until 31 December 2026, then 10.96p until 31 March 2027.' : ''}</p>
+          <p className="text-xs text-muted-foreground mt-1">Starts at the {nation === 'gb' ? '6.5p for gas' : '8p for heating oil'} the Energy Saving Trust used. Change it to the unit rate on your bill.{nation === 'gb' ? ' The price cap for gas is 10.96p from 1 January to 31 March 2027.' : ''}</p>
         </div>
       </div>
 

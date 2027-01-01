@@ -12,7 +12,7 @@ const APPLIANCES = [
   { name: 'Laptop', watts: 65, defaultHours: 6 },
   { name: 'Desktop PC', watts: 300, defaultHours: 6 },
   { name: 'Games Console', watts: 150, defaultHours: 2 },
-  // 24-hour average draw, not the compressor's running watts: 30 W x 24 h = 263 kWh a year (~£69 at 26.32p)
+  // 24-hour average draw, not the compressor's running watts: 30 W x 24 h = 263 kWh a year (~£86 at 32.69p)
   { name: 'Fridge-Freezer (average draw)', watts: 30, defaultHours: 24 },
   { name: 'Electric Shower', watts: 8500, defaultHours: 0.17 },
   { name: 'Hair Dryer', watts: 2200, defaultHours: 0.17 },
@@ -30,7 +30,7 @@ function calculate(watts: number, hoursPerDay: number, elecRate: number) {
 export default function ElectricityCostCalculator() {
   const [watts, setWatts] = useState('2000')
   const [hours, setHours] = useState('1')
-  const [rate, setRate] = useState('26.32')
+  const [rate, setRate] = useState('32.69')
   const [preset, setPreset] = useState('')
 
   const w = Math.max(0, parseFloat(watts) || 0)
